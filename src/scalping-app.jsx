@@ -5787,71 +5787,38 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
       boxShadow: '0 4px 20px rgba(245, 158, 11, 0.08)'
     }
   },
-    /* Header: Only Heading and Left Side History */
+    /* Header: Heading Only */
     /*#__PURE__*/React.createElement("div", {
       style: {
         display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'flex-start',
-        gap: '6px',
+        alignItems: 'center',
+        gap: '8px',
+        flexWrap: 'wrap',
         borderBottom: '1px solid var(--card-border, #e2e8f0)',
         paddingBottom: '14px',
         marginBottom: '18px'
       }
     },
-      /* Left Heading Row */
-      /*#__PURE__*/React.createElement("div", {
+      /*#__PURE__*/React.createElement("span", { style: { fontSize: '20px' } }, "⚡"),
+      /*#__PURE__*/React.createElement("h2", {
         style: {
-          display: 'flex',
-          alignItems: 'center',
-          gap: '8px',
-          flexWrap: 'wrap'
+          fontSize: '18px',
+          fontWeight: 800,
+          color: 'var(--text, #0f172a)',
+          margin: 0
         }
-      },
-        /*#__PURE__*/React.createElement("span", { style: { fontSize: '20px' } }, "⚡"),
-        /*#__PURE__*/React.createElement("h2", {
-          style: {
-            fontSize: '18px',
-            fontWeight: 800,
-            color: 'var(--text, #0f172a)',
-            margin: 0
-          }
-        }, "09:20 AM SYSTEMATIC STRANGLE ENGINE (THETA HARVESTER)"),
-        /*#__PURE__*/React.createElement("span", {
-          style: {
-            background: '#10b981',
-            color: '#ffffff',
-            fontSize: '11px',
-            fontWeight: 800,
-            padding: '2px 8px',
-            borderRadius: '4px',
-            letterSpacing: '0.5px'
-          }
-        }, "LIVE ARMED")
-      ),
-      /* Subtitle */
-      /*#__PURE__*/React.createElement("div", {
+      }, "09:20 AM SYSTEMATIC STRANGLE ENGINE (THETA HARVESTER)"),
+      /*#__PURE__*/React.createElement("span", {
         style: {
-          fontSize: '12px',
-          color: 'var(--text-muted, #64748b)'
+          background: '#10b981',
+          color: '#ffffff',
+          fontSize: '11px',
+          fontWeight: 800,
+          padding: '2px 8px',
+          borderRadius: '4px',
+          letterSpacing: '0.5px'
         }
-      }, "Mechanical Options Theta Selling · 1.0% OTM Delta Neutral · 25% Stop-Loss · EOD 15:15 Exit"),
-      /* Left Side History */
-      /*#__PURE__*/React.createElement("div", {
-        style: {
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: '8px',
-          background: 'rgba(16, 185, 129, 0.1)',
-          border: '1px solid rgba(16, 185, 129, 0.3)',
-          borderRadius: '6px',
-          padding: '4px 10px',
-          marginTop: '2px'
-        }
-      },
-        /*#__PURE__*/React.createElement("span", { style: { fontSize: '10.5px', color: '#10b981', fontWeight: 800, letterSpacing: '0.3px' } }, "VERIFIED BACKTEST (297 SESSIONS):"),
-        /*#__PURE__*/React.createElement("span", { style: { fontSize: '12px', fontWeight: 800, color: '#10b981' } }, "97.31% Win Rate · +₹6,50,020 Net (+₹2,188/d)")
-      )
+      }, "LIVE ARMED")
     ),
 
     /* Grand Live Session Tracker Banner (When Live Tracking is Active) */
