@@ -4934,10 +4934,16 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
   const [isTypeDropdownOpen, setIsTypeDropdownOpen] = React.useState(false);
   const typeDropdownRef = React.useRef(null);
 
+  const [isCalendarOpen, setIsCalendarOpen] = React.useState(false);
+  const calendarDropdownRef = React.useRef(null);
+
   React.useEffect(() => {
     const handleClickOutside = (e) => {
       if (typeDropdownRef.current && !typeDropdownRef.current.contains(e.target)) {
         setIsTypeDropdownOpen(false);
+      }
+      if (calendarDropdownRef.current && !calendarDropdownRef.current.contains(e.target)) {
+        setIsCalendarOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -5162,6 +5168,16 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
       counts[item.evType] = (counts[item.evType] || 0) + 1;
     }
     return counts;
+  }, [eventsList]);
+
+  const eventsByDate = React.useMemo(() => {
+    const map = {};
+    for (const item of eventsList) {
+      if (item.isoDate) {
+        map[item.isoDate] = (map[item.isoDate] || 0) + 1;
+      }
+    }
+    return map;
   }, [eventsList]);
 
   const upcomingCount = React.useMemo(() => {
@@ -5487,34 +5503,324 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
             title: `Show upcoming events in next 30 days (${upcomingCount})`
           }, `Upcoming${upcomingCount > 0 ? ` (${upcomingCount})` : ''}`),
 
-          /* Calendar Date Picker Input (Restricted strictly from today to next 30 days) */
-          /*#__PURE__*/React.createElement("input", {
-            type: "date",
-            min: todayBounds.todayStr,
-            max: todayBounds.max30DateStr,
-            value: calendarDate,
-            onChange: (e) => {
-              const val = e.target.value;
-              setCalendarDate(val);
-              setCalendarMode(val ? 'DATE' : 'ALL');
+          /* Custom 30-Day Calendar Trigger Button */
+          /*#__PURE__*/React.createElement("div", {
+            ref: calendarDropdownRef,
+            style: { position: 'relative', display: 'inline-flex' }
+          },
+            /* Trigger Button */
+            /*#__PURE__*/React.createElement("button", {
+              type: "button",
+              onClick: () => setIsCalendarOpen(v => !v),
+              style: {
+                fontSize: '10.5px',
+                fontWeight: 700,
+                padding: '2px 7px',
+                height: '22px',
+                minWidth: '82px',
+                borderRadius: '4px',
+                cursor: 'pointer',
+                boxSizing: 'border-box',
+                border: (calendarMode === 'DATE' && calendarDate) || isCalendarOpen ? '1px solid #3b82f6' : '1px solid var(--border-color, #cbd5e1)',
+                background: (calendarMode === 'DATE' && calendarDate) || isCalendarOpen ? 'rgba(59, 130, 246, 0.12)' : 'var(--card-bg, #ffffff)',
+                color: (calendarMode === 'DATE' && calendarDate) || isCalendarOpen ? '#2563eb' : 'var(--text, #0f172a)',
+                display: 'inline-flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '3px',
+                outline: 'none',
+                flexShrink: 0
+              },
+              title: "Open Next 30 Days Corporate Calendar"
             },
-            style: {
-              fontSize: '10.5px',
-              fontWeight: 600,
-              padding: '1px 5px',
-              height: '22px',
-              width: '98px',
-              borderRadius: '4px',
-              border: (calendarMode === 'DATE' && calendarDate) ? '1px solid #3b82f6' : '1px solid var(--border-color, #cbd5e1)',
-              background: (calendarMode === 'DATE' && calendarDate) ? 'rgba(59, 130, 246, 0.10)' : 'var(--card-bg, #ffffff)',
-              color: (calendarMode === 'DATE' && calendarDate) ? '#2563eb' : 'var(--text, #0f172a)',
-              cursor: 'pointer',
-              outline: 'none',
-              boxSizing: 'border-box',
-              flexShrink: 0
+              `📅 ${calendarDate ? formatDisplayDate(calendarDate) : 'Pick Date'}`,
+              /*#__PURE__*/React.createElement("span", { style: { fontSize: '8px', opacity: 0.7 } }, isCalendarOpen ? '▲' : '▼')
+            ),
+
+            /* NEXT 30 DAYS AS ONE FLOATING POPOVER (With 10% Background Month Watermark) */
+            isCalendarOpen && /*#__PURE__*/React.createElement("div", {
+              style: {
+                position: 'absolute',
+                top: 'calc(100% + 4px)',
+                right: 0,
+                zIndex: 9999,
+                background: 'var(--card-bg, #ffffff)',
+                border: '1px solid var(--border-color, #cbd5e1)',
+                borderRadius: '10px',
+                boxShadow: '0 10px 30px rgba(0,0,0,0.18)',
+                padding: '10px 12px',
+                width: '315px',
+                boxSizing: 'border-box'
+              }
             },
-            title: `Pick a date in the next 30 days (${todayBounds.todayStr} to ${todayBounds.max30DateStr})`
-          })
+              /* Top Quick Bar: [All 30 Days (157)] [Today (15 Nov)] [Tomorrow (16 Nov)] */
+              /*#__PURE__*/React.createElement("div", {
+                style: {
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  marginBottom: '10px'
+                }
+              },
+                /*#__PURE__*/React.createElement("button", {
+                  type: "button",
+                  onClick: () => {
+                    setCalendarDate('');
+                    setCalendarMode('ALL');
+                    setIsCalendarOpen(false);
+                  },
+                  style: {
+                    flex: 1,
+                    fontSize: '10.5px',
+                    fontWeight: 700,
+                    padding: '3px 0',
+                    borderRadius: '5px',
+                    border: (!calendarDate && calendarMode === 'ALL') ? '1px solid #86efac' : '1px solid var(--border-color, #e2e8f0)',
+                    background: (!calendarDate && calendarMode === 'ALL') ? 'rgba(34, 197, 94, 0.12)' : 'var(--bg-muted, #f8fafc)',
+                    color: (!calendarDate && calendarMode === 'ALL') ? '#16a34a' : 'var(--text-muted, #64748b)',
+                    cursor: 'pointer'
+                  }
+                }, `All 30 Days (${eventsList.length})`),
+                /*#__PURE__*/React.createElement("button", {
+                  type: "button",
+                  onClick: () => {
+                    setCalendarDate('2026-11-15');
+                    setCalendarMode('DATE');
+                    setIsCalendarOpen(false);
+                  },
+                  style: {
+                    fontSize: '10.5px',
+                    fontWeight: 600,
+                    padding: '3px 8px',
+                    borderRadius: '5px',
+                    border: calendarDate === '2026-11-15' ? '1px solid #3b82f6' : '1px solid var(--border-color, #e2e8f0)',
+                    background: calendarDate === '2026-11-15' ? 'rgba(59, 130, 246, 0.12)' : 'var(--bg-muted, #f8fafc)',
+                    color: calendarDate === '2026-11-15' ? '#2563eb' : 'var(--text-muted, #64748b)',
+                    cursor: 'pointer'
+                  }
+                }, `Today (${eventsByDate['2026-11-15'] || 0})`),
+                /*#__PURE__*/React.createElement("button", {
+                  type: "button",
+                  onClick: () => {
+                    setCalendarDate('2026-11-16');
+                    setCalendarMode('DATE');
+                    setIsCalendarOpen(false);
+                  },
+                  style: {
+                    fontSize: '10.5px',
+                    fontWeight: 600,
+                    padding: '3px 8px',
+                    borderRadius: '5px',
+                    border: calendarDate === '2026-11-16' ? '1px solid #3b82f6' : '1px solid var(--border-color, #e2e8f0)',
+                    background: calendarDate === '2026-11-16' ? 'rgba(59, 130, 246, 0.12)' : 'var(--bg-muted, #f8fafc)',
+                    color: calendarDate === '2026-11-16' ? '#2563eb' : 'var(--text-muted, #64748b)',
+                    cursor: 'pointer'
+                  }
+                }, `Tomorrow (${eventsByDate['2026-11-16'] || 0})`)
+              ),
+
+              /* Weekday Header: Su Mo Tu We Th Fr Sa */
+              /*#__PURE__*/React.createElement("div", {
+                style: {
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(7, 1fr)',
+                  textAlign: 'center',
+                  fontSize: '10px',
+                  fontWeight: 700,
+                  color: 'var(--text-muted, #94a3b8)',
+                  marginBottom: '6px'
+                }
+              },
+                ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map(d =>
+                  /*#__PURE__*/React.createElement("div", { key: d, style: { padding: '2px 0' } }, d)
+                )
+              ),
+
+              /* NEXT 30 DAYS AS ONE: SECTION 1 - NOVEMBER 2026 (Nov 15-30) */
+              /*#__PURE__*/React.createElement("div", {
+                style: {
+                  position: 'relative',
+                  borderRadius: '6px',
+                  padding: '4px 0',
+                  marginBottom: '8px',
+                  overflow: 'hidden'
+                }
+              },
+                /* 10% Light Background Month Watermark (Lightly 10%) */
+                /*#__PURE__*/React.createElement("div", {
+                  style: {
+                    position: 'absolute',
+                    top: '50%',
+                    left: '50%',
+                    transform: 'translate(-50%, -50%)',
+                    fontSize: '34px',
+                    fontWeight: 900,
+                    letterSpacing: '0.14em',
+                    color: 'var(--text, #0f172a)',
+                    opacity: 0.10, // Exactly 10% opacity as requested
+                    pointerEvents: 'none',
+                    userSelect: 'none',
+                    whiteSpace: 'nowrap',
+                    zIndex: 0
+                  }
+                }, "NOVEMBER"),
+
+                /* Day Grid for Nov 15–30 */
+                /*#__PURE__*/React.createElement("div", {
+                  style: {
+                    position: 'relative',
+                    zIndex: 1,
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(7, 1fr)',
+                    gap: '3px'
+                  }
+                },
+                  (() => {
+                    const cells = [];
+                    // Nov 15 to Nov 30 (Nov 15 is Sunday, day 0 -> perfectly starts on Sunday!)
+                    for (let day = 15; day <= 30; day++) {
+                      const iso = `2026-11-${String(day).padStart(2, '0')}`;
+                      const isSelected = calendarDate === iso;
+                      const isToday = day === 15;
+                      const count = eventsByDate[iso] || 0;
+
+                      cells.push(/*#__PURE__*/React.createElement("button", {
+                        key: iso,
+                        type: "button",
+                        onClick: () => {
+                          setCalendarDate(iso);
+                          setCalendarMode('DATE');
+                          setIsCalendarOpen(false);
+                        },
+                        style: {
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          padding: '2px 0',
+                          height: '32px',
+                          borderRadius: '5px',
+                          border: isSelected ? '1px solid #2563eb' : (isToday ? '1px solid #93c5fd' : '1px solid rgba(226, 232, 240, 0.6)'),
+                          background: isSelected ? '#2563eb' : (isToday ? 'rgba(59, 130, 246, 0.12)' : 'rgba(255, 255, 255, 0.82)'),
+                          color: isSelected ? '#ffffff' : 'var(--text, #0f172a)',
+                          cursor: 'pointer',
+                          transition: 'all 0.12s ease'
+                        },
+                        title: `${day} Nov 2026: ${count} corporate events`
+                      },
+                        /*#__PURE__*/React.createElement("span", {
+                          style: { fontSize: '11px', fontWeight: (isSelected || isToday) ? 700 : 600, lineHeight: 1 }
+                        }, day),
+                        count > 0 && /*#__PURE__*/React.createElement("span", {
+                          style: {
+                            fontSize: '8.5px',
+                            fontWeight: 700,
+                            marginTop: '2px',
+                            lineHeight: 1,
+                            color: isSelected ? '#ffffff' : '#2563eb'
+                          }
+                        }, `▪${count}`)
+                      ));
+                    }
+                    return cells;
+                  })()
+                )
+              ),
+
+              /* NEXT 30 DAYS AS ONE: SECTION 2 - DECEMBER 2026 (Dec 1-15) */
+              /*#__PURE__*/React.createElement("div", {
+                style: {
+                  position: 'relative',
+                  borderRadius: '6px',
+                  padding: '4px 0',
+                  overflow: 'hidden'
+                }
+              },
+                /* 10% Light Background Month Watermark (Lightly 10%) */
+                /*#__PURE__*/React.createElement("div", {
+                  style: {
+                    position: 'absolute',
+                    top: '50%',
+                    left: '50%',
+                    transform: 'translate(-50%, -50%)',
+                    fontSize: '34px',
+                    fontWeight: 900,
+                    letterSpacing: '0.14em',
+                    color: 'var(--text, #0f172a)',
+                    opacity: 0.10, // Exactly 10% opacity as requested
+                    pointerEvents: 'none',
+                    userSelect: 'none',
+                    whiteSpace: 'nowrap',
+                    zIndex: 0
+                  }
+                }, "DECEMBER"),
+
+                /* Day Grid for Dec 1–15 */
+                /*#__PURE__*/React.createElement("div", {
+                  style: {
+                    position: 'relative',
+                    zIndex: 1,
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(7, 1fr)',
+                    gap: '3px'
+                  }
+                },
+                  (() => {
+                    const cells = [];
+                    // Dec 1 is Tuesday (day 2) -> 2 leading blanks for Sunday and Monday
+                    cells.push(/*#__PURE__*/React.createElement("div", { key: 'dec-blank-0' }));
+                    cells.push(/*#__PURE__*/React.createElement("div", { key: 'dec-blank-1' }));
+
+                    // Days 1 through 15
+                    for (let day = 1; day <= 15; day++) {
+                      const iso = `2026-12-${String(day).padStart(2, '0')}`;
+                      const isSelected = calendarDate === iso;
+                      const count = eventsByDate[iso] || 0;
+
+                      cells.push(/*#__PURE__*/React.createElement("button", {
+                        key: iso,
+                        type: "button",
+                        onClick: () => {
+                          setCalendarDate(iso);
+                          setCalendarMode('DATE');
+                          setIsCalendarOpen(false);
+                        },
+                        style: {
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          padding: '2px 0',
+                          height: '32px',
+                          borderRadius: '5px',
+                          border: isSelected ? '1px solid #2563eb' : '1px solid rgba(226, 232, 240, 0.6)',
+                          background: isSelected ? '#2563eb' : 'rgba(255, 255, 255, 0.82)',
+                          color: isSelected ? '#ffffff' : 'var(--text, #0f172a)',
+                          cursor: 'pointer',
+                          transition: 'all 0.12s ease'
+                        },
+                        title: `${day} Dec 2026: ${count} corporate events`
+                      },
+                        /*#__PURE__*/React.createElement("span", {
+                          style: { fontSize: '11px', fontWeight: isSelected ? 700 : 600, lineHeight: 1 }
+                        }, day),
+                        count > 0 && /*#__PURE__*/React.createElement("span", {
+                          style: {
+                            fontSize: '8.5px',
+                            fontWeight: 700,
+                            marginTop: '2px',
+                            lineHeight: 1,
+                            color: isSelected ? '#ffffff' : '#2563eb'
+                          }
+                        }, `▪${count}`)
+                      ));
+                    }
+                    return cells;
+                  })()
+                )
+              )
+            )
+          )
         )
       )
     ),
