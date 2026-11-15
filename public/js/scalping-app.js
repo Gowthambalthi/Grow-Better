@@ -3677,20 +3677,40 @@ function TopNewsSquareBox({
               }
             }, safeBtnLabel);
           })(),
-          /* Row 2 (BELOW BUY): After-news percentage changed (NOT day PnL!) */
+          /* Row 2 (BELOW BUY): Points and percentage moved: e.g. -32(-1.0)% or +131.5(+1.9%) */
           (() => {
-            if (!isLiveMarket2 || isNonMarketHour || c.isFutureScheduled) return null;
-            const effAfterNews = (() => {
+            if (c.isFutureScheduled) return null;
+            const effMovePct = (() => {
               if (c.postNewsMovePct != null) return Number(c.postNewsMovePct);
               if (timingAI && timingAI.postNewsMovePct != null) return Number(timingAI.postNewsMovePct);
+              if (c.movePct != null) return Number(c.movePct);
               return null;
             })();
-            if (effAfterNews == null) return null;
-            const isAfterPos = effAfterNews > 0;
-            const isAfterNeg = effAfterNews < 0;
+            if (effMovePct == null) return null;
+            const isAfterPos = effMovePct > 0;
+            const isAfterNeg = effMovePct < 0;
             const afterColor = isAfterPos ? "#059669" : isAfterNeg ? "#dc2626" : "var(--text-muted, #64748b)";
-            const afterSign = isAfterPos ? "+" : "";
-            const afterLabel = `${afterSign}${effAfterNews.toFixed(1)}%`;
+            const afterSign = isAfterPos ? "+" : isAfterNeg ? "-" : "";
+            let effPoints = (() => {
+              if (c.postNewsMovePts != null) return Number(c.postNewsMovePts);
+              if (c.postNewsMove != null) return Number(c.postNewsMove);
+              if (c.change != null && c.postNewsMovePct == null) return Number(c.change);
+              if (ltp > 0 && Math.abs(effMovePct) >= 1e-3) {
+                const prev = ltp / (1 + effMovePct / 100);
+                return ltp - prev;
+              }
+              return 0;
+            })();
+            const absPts = Math.abs(effPoints);
+            let ptStr;
+            if (absPts >= 10 && Math.abs(absPts - Math.round(absPts)) < 0.05) {
+              ptStr = Math.round(absPts).toString();
+            } else if (absPts >= 10) {
+              ptStr = absPts.toFixed(1);
+            } else {
+              ptStr = absPts.toFixed(2);
+            }
+            const afterLabel = `${afterSign}${ptStr}(${afterSign}${Math.abs(effMovePct).toFixed(1)}%)`;
             return /* @__PURE__ */ React.createElement("span", {
               style: {
                 fontSize: "11px",
@@ -3704,7 +3724,7 @@ function TopNewsSquareBox({
                 whiteSpace: "nowrap",
                 lineHeight: 1.2
               },
-              title: `Stock move after news announcement: ${afterSign}${effAfterNews.toFixed(2)}%`
+              title: `Stock move after news announcement: ${afterSign}${absPts.toFixed(2)} (${afterSign}${Math.abs(effMovePct).toFixed(2)}%)`
             }, afterLabel);
           })()
         )
