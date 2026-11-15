@@ -6149,8 +6149,8 @@ function ScalpingApp() {
   })), /* @__PURE__ */ React.createElement("div", {
     className: "cat-section-header",
     style: {
-      marginTop: "28px",
-      marginBottom: "16px",
+      marginTop: "10px",
+      marginBottom: "8px",
       paddingLeft: 0,
       display: "flex",
       justifyContent: "center",
@@ -6161,13 +6161,13 @@ function ScalpingApp() {
   }, /* @__PURE__ */ React.createElement("h2", {
     style: {
       margin: "0 auto",
-      fontSize: "15px",
-      fontWeight: 800,
+      fontSize: "13.5px",
+      fontWeight: 600,
       fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       color: "var(--text, #0f172a)",
-      letterSpacing: "0.06em",
+      letterSpacing: "0.04em",
       textTransform: "uppercase",
-      lineHeight: 1.3,
+      lineHeight: 1.2,
       display: "inline-flex",
       alignItems: "center",
       justifyContent: "center",
