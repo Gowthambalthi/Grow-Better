@@ -1058,15 +1058,6 @@ const CatalystCard = React.memo(function CatalystCard2({
           title: `${tier.name} Company`
         }, tier.name);
       })(),
-      /* @__PURE__ */ React.createElement("span", {
-        className: "cat-prob-badge",
-        style: {
-          background: probBg,
-          color: probColor,
-          border: `1px solid ${probBorder}`
-        },
-        title: `ML & Event Study Probability: ${probVal}%`
-      }, isBull ? "\u{1F7E2}" : isBear ? "\u{1F534}" : "\u26AA", " ", probVal, "%"),
       isUntradeablePenny && /* @__PURE__ */ React.createElement("span", {
         style: {
           fontSize: "10px",
@@ -1080,9 +1071,34 @@ const CatalystCard = React.memo(function CatalystCard2({
         },
         title: "Untradeable Penny Stock (< \u20B930) \u2014 Trade calls strictly refused"
       }, "\u26A0\uFE0F < \u20B930 PENNY")
-    ), /* @__PURE__ */ React.createElement("div", {
-      className: `cat-price-val ${flash}`
-    }, ltp > 0 ? `\u20B9${ltp.toFixed(2)}` : "Price pending")),
+    ), (() => {
+      const effMove = hasPostNewsMove && Math.abs(postNewsMove) >= 0.01 ? postNewsMove : movePct;
+      const isPos = effMove > 0;
+      const isNeg = effMove < 0;
+      const moveColor = isPos ? "#059669" : isNeg ? "#dc2626" : "var(--text, #0f172a)";
+      const formattedLtp = ltp > 0 ? ltp.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "Price pending";
+      return /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          className: `cat-price-val ${flash}`,
+          style: {
+            fontSize: "13.5px",
+            fontWeight: 700,
+            color: moveColor,
+            fontVariantNumeric: "tabular-nums",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "flex-end",
+            gap: "4px",
+            lineHeight: 1.2
+          }
+        },
+        (isPos || isNeg) && /* @__PURE__ */ React.createElement("span", {
+          style: { fontSize: "8px", color: moveColor, lineHeight: 1 }
+        }, isPos ? "\u25B2" : "\u25BC"),
+        formattedLtp
+      );
+    })()),
     /* @__PURE__ */ React.createElement("div", {
       className: "cat-row-meta-compact",
       style: {
@@ -1125,26 +1141,41 @@ const CatalystCard = React.memo(function CatalystCard2({
         style: {
           display: "flex",
           alignItems: "center",
-          gap: "5px"
+          justifyContent: "flex-end",
+          gap: "6px",
+          lineHeight: 1.2
         }
       },
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: { display: "flex", alignItems: "center", gap: "5px", flexWrap: "wrap" }
+      /* Day Move % — NO BOX, clean slate text */
+      /* @__PURE__ */ React.createElement("span", {
+        style: {
+          fontSize: "11px",
+          fontWeight: 500,
+          color: "var(--text-muted, #64748b)",
+          fontVariantNumeric: "tabular-nums",
+          whiteSpace: "nowrap",
+          background: "none",
+          border: "none",
+          padding: 0,
+          margin: 0
         },
-        /* @__PURE__ */ React.createElement("span", {
-          className: `cat-pct-badge ${pctClass}`,
-          title: `Full Day session move: ${signPct}${movePct.toFixed(2)}%`
-        }, `${signPct}${movePct.toFixed(1)}%`),
-        /* @__PURE__ */ React.createElement("span", {
-          className: `cat-pct-badge ${postClass}`,
-          style: {
-            border: `1px solid ${postNewsMove > 0 ? "rgba(22, 163, 74, 0.35)" : postNewsMove < 0 ? "rgba(220, 38, 38, 0.35)" : "rgba(100, 116, 139, 0.25)"}`
-          },
-          title: `After-News Move: ${postSign}${postNewsMove.toFixed(2)}% after announcement (Filing Price: \u20B9${Number(c.priceAtFiling || ltp || 0).toFixed(2)} \u2192 Live: \u20B9${ltp.toFixed(2)})`
-        }, `${postSign}${postNewsMove.toFixed(1)}%`)
-      )
+        title: `Full Day session move: ${signPct}${movePct.toFixed(2)}%`
+      }, `${signPct}${movePct.toFixed(1)}%`),
+      /* After-News Move % — NO BOX, clean slate text */
+      hasPostNewsMove && /* @__PURE__ */ React.createElement("span", {
+        style: {
+          fontSize: "11px",
+          fontWeight: 500,
+          color: "var(--text-muted, #64748b)",
+          fontVariantNumeric: "tabular-nums",
+          whiteSpace: "nowrap",
+          background: "none",
+          border: "none",
+          padding: 0,
+          margin: 0
+        },
+        title: `After-News Move: ${postSign}${postNewsMove.toFixed(2)}% after announcement`
+      }, `${postSign}${postNewsMove.toFixed(1)}%`)
     )),
     /* @__PURE__ */ React.createElement("div", {
       style: {
