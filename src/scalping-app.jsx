@@ -7439,7 +7439,7 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
             },
               /* Angel One Basket Link */
               /*#__PURE__*/React.createElement("a", {
-                href: "https://trade.angelone.in/order/basket",
+                href: "https://www.angelone.in/trade/orders/basket-order",
                 target: "_blank",
                 rel: "noopener noreferrer",
                 style: {
@@ -7949,7 +7949,7 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
             style: { display: 'flex', alignItems: 'center', gap: '8px' }
           },
             /*#__PURE__*/React.createElement("a", {
-              href: "https://trade.angelone.in/order/basket",
+              href: "https://www.angelone.in/trade/orders/basket-order",
               target: "_blank",
               rel: "noopener noreferrer",
               style: {

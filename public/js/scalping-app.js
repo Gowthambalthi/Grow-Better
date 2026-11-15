@@ -6479,7 +6479,7 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
               /* @__PURE__ */ React.createElement(
                 "a",
                 {
-                  href: "https://trade.angelone.in/order/basket",
+                  href: "https://www.angelone.in/trade/orders/basket-order",
                   target: "_blank",
                   rel: "noopener noreferrer",
                   style: {
@@ -7052,7 +7052,7 @@ Product: CF / MIS | Execution: BUY Hedges first, then SELL Main strikes.`;
             /* @__PURE__ */ React.createElement(
               "a",
               {
-                href: "https://trade.angelone.in/order/basket",
+                href: "https://www.angelone.in/trade/orders/basket-order",
                 target: "_blank",
                 rel: "noopener noreferrer",
                 style: {
