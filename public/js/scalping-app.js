@@ -4297,7 +4297,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                     color: !calendarDate && calendarMode === "ALL" ? "#16a34a" : "var(--text-muted, #64748b)",
                     cursor: "pointer"
                   }
-                }, `All 30 Days (${eventsList.length})`),
+                }, "30 Days"),
                 /* @__PURE__ */ React.createElement("button", {
                   type: "button",
                   onClick: () => {
@@ -4415,10 +4415,8 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                           },
                           style: {
                             display: "flex",
-                            flexDirection: "column",
                             alignItems: "center",
                             justifyContent: "center",
-                            padding: "2px 0",
                             height: "32px",
                             borderRadius: "5px",
                             border: isSelected ? "1px solid #2563eb" : isToday ? "1px solid #93c5fd" : "1px solid rgba(226, 232, 240, 0.6)",
@@ -4430,17 +4428,8 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                           title: `${day} Nov 2026: ${count} corporate events`
                         },
                         /* @__PURE__ */ React.createElement("span", {
-                          style: { fontSize: "11px", fontWeight: isSelected || isToday ? 700 : 600, lineHeight: 1 }
-                        }, day),
-                        count > 0 && /* @__PURE__ */ React.createElement("span", {
-                          style: {
-                            fontSize: "8.5px",
-                            fontWeight: 700,
-                            marginTop: "2px",
-                            lineHeight: 1,
-                            color: isSelected ? "#ffffff" : "#2563eb"
-                          }
-                        }, `\u25AA${count}`)
+                          style: { fontSize: "12px", fontWeight: isSelected || isToday ? 700 : 500, lineHeight: 1 }
+                        }, day)
                       ));
                     }
                     return cells;
@@ -4509,10 +4498,8 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                           },
                           style: {
                             display: "flex",
-                            flexDirection: "column",
                             alignItems: "center",
                             justifyContent: "center",
-                            padding: "2px 0",
                             height: "32px",
                             borderRadius: "5px",
                             border: isSelected ? "1px solid #2563eb" : "1px solid rgba(226, 232, 240, 0.6)",
@@ -4524,17 +4511,8 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                           title: `${day} Dec 2026: ${count} corporate events`
                         },
                         /* @__PURE__ */ React.createElement("span", {
-                          style: { fontSize: "11px", fontWeight: isSelected ? 700 : 600, lineHeight: 1 }
-                        }, day),
-                        count > 0 && /* @__PURE__ */ React.createElement("span", {
-                          style: {
-                            fontSize: "8.5px",
-                            fontWeight: 700,
-                            marginTop: "2px",
-                            lineHeight: 1,
-                            color: isSelected ? "#ffffff" : "#2563eb"
-                          }
-                        }, `\u25AA${count}`)
+                          style: { fontSize: "12px", fontWeight: isSelected ? 700 : 500, lineHeight: 1 }
+                        }, day)
                       ));
                     }
                     return cells;
