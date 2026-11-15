@@ -1608,7 +1608,7 @@ const CatalystCard = React.memo(function CatalystCard({
 
   }, [ltp]);
 
-  const movePct = Number(c.movePct || 0);
+  const movePct = Number(c.dayMovePct ?? c.movePct ?? 0);
 
   const move1m = Number(c.move1mPct || 0);
 
@@ -1933,12 +1933,12 @@ const CatalystCard = React.memo(function CatalystCard({
           padding: 0
         }
       },
-        /* Day Move % — NO BOX, clean slate text */
+        /* Day Move % — NO BOX, clean slate text with clear up/down color */
         /*#__PURE__*/React.createElement("span", {
           style: {
             fontSize: '11px',
-            fontWeight: 500,
-            color: 'var(--text-muted, #64748b)',
+            fontWeight: 600,
+            color: movePct > 0 ? '#059669' : (movePct < 0 ? '#dc2626' : 'var(--text-muted, #64748b)'),
             fontVariantNumeric: 'tabular-nums',
             whiteSpace: 'nowrap',
             background: 'none',
@@ -1947,7 +1947,7 @@ const CatalystCard = React.memo(function CatalystCard({
             margin: 0
           },
           title: `Full Day session move: ${signPct}${movePct.toFixed(2)}%`
-        }, `${signPct}${movePct.toFixed(1)}%`),
+        }, (movePct > 0 ? '▲ ' : (movePct < 0 ? '▼ ' : '')) + `${signPct}${movePct.toFixed(1)}%`),
         /* After-News Move % — only shown when active non-zero move exists */
         hasPostNewsMove && /*#__PURE__*/React.createElement("span", {
           style: {
@@ -5650,7 +5650,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
         : displayList.slice(0, 50).map(item => {
             const c = item.c;
             const ltp = Number(c.ltp || c.price || 0);
-            const movePct = Number(c.movePct || 0);
+            const movePct = Number(c.dayMovePct ?? c.movePct ?? 0);
             const isPos = movePct >= 0;
             const sign = isPos ? '+' : '';
 

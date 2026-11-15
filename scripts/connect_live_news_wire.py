@@ -276,6 +276,8 @@ def fetch_editorial_feed(feed_info, universe, name_mapping, quotes, now_ist, is_
                 comb_low = f"{title} {desc}".lower()
                 if any(w in comb_low for w in FOREIGN_EXCLUSION_WORDS):
                     continue
+                if re.search(r"share\s+price\s+highlights|stock\s+price\s+history|stock\s+price\s+today\s+live|live\s+updates|liveblog", comb_low):
+                    continue
 
                 ts_ms = int(now_ist.timestamp() * 1000)
                 time_formatted = now_ist.strftime("%H:%M IST")
@@ -692,6 +694,9 @@ def run_wire_pipeline():
         for item in merged_chrono:
             sym = item.get("symbol")
             if not sym or sym in seen or sym not in universe:
+                continue
+            title_low = (item.get("title") or "").lower()
+            if re.search(r"share\s+price\s+highlights|stock\s+price\s+history|stock\s+price\s+today\s+live|live\s+updates|liveblog", title_low):
                 continue
             ltp = float(item.get("ltp") or 0.0)
             vol = int(item.get("volume") or 0)
