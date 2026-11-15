@@ -6259,93 +6259,6 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
         )
       )
     ),
-    /* Grand Live Session Tracker Banner (When Live Tracking is Active) */
-    trk && trk.combinedPnl != null && /* @__PURE__ */ React.createElement(
-      "div",
-      {
-        style: {
-          background: "linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(59, 130, 246, 0.08) 100%)",
-          border: "1.5px solid #10b981",
-          borderRadius: "10px",
-          padding: "16px 20px",
-          marginBottom: "20px",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: "14px",
-          boxShadow: "0 2px 10px rgba(16, 185, 129, 0.1)"
-        }
-      },
-      /* Left */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        null,
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: { display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", fontWeight: 800, color: "var(--text, #0f172a)" }
-          },
-          /* @__PURE__ */ React.createElement("span", { style: { fontSize: "18px" } }, "\u{1F4C8}"),
-          /* @__PURE__ */ React.createElement("span", null, "09:20 STRANGLE LIVE MTM TRACKER (09:20 \u2192 15:15):"),
-          /* @__PURE__ */ React.createElement("span", {
-            style: {
-              background: "#10b981",
-              color: "#ffffff",
-              fontSize: "10.5px",
-              fontWeight: 800,
-              padding: "2px 8px",
-              borderRadius: "4px",
-              letterSpacing: "0.4px"
-            }
-          }, String(trk.status || "ACTIVE").replace(/_/g, " "))
-        ),
-        /* @__PURE__ */ React.createElement("div", {
-          style: { fontSize: "12px", color: "var(--text-muted, #64748b)", marginTop: "4px" }
-        }, trk.dailySummary || "Automatic tracking: 09:20 AM entry, 15:15 PM exit.")
-      ),
-      /* Right: PnL pills */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: { display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }
-        },
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { textAlign: "right" } },
-          /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10.5px", color: "var(--text-muted)", fontWeight: 700 } }, "NIFTY LIVE P&L"),
-          /* @__PURE__ */ React.createElement("div", {
-            style: { fontSize: "16px", fontWeight: 800, color: trk.nifty && trk.nifty.netPnl >= 0 ? "#10b981" : "#ef4444" }
-          }, trk.nifty && trk.nifty.netPnl != null ? `\u20B9${trk.nifty.netPnl >= 0 ? "+" : ""}${Number(trk.nifty.netPnl).toLocaleString("en-IN")}` : "\u20B90")
-        ),
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { textAlign: "right" } },
-          /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10.5px", color: "var(--text-muted)", fontWeight: 700 } }, "BANKNIFTY LIVE P&L"),
-          /* @__PURE__ */ React.createElement("div", {
-            style: { fontSize: "16px", fontWeight: 800, color: trk.bankNifty && trk.bankNifty.netPnl >= 0 ? "#10b981" : "#ef4444" }
-          }, trk.bankNifty && trk.bankNifty.netPnl != null ? `\u20B9${trk.bankNifty.netPnl >= 0 ? "+" : ""}${Number(trk.bankNifty.netPnl).toLocaleString("en-IN")}` : "\u20B90")
-        ),
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: {
-              background: "#10b981",
-              color: "#ffffff",
-              borderRadius: "8px",
-              padding: "8px 16px",
-              textAlign: "right"
-            }
-          },
-          /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px" } }, "TOTAL LIVE PROFIT"),
-          /* @__PURE__ */ React.createElement(
-            "div",
-            { style: { fontSize: "20px", fontWeight: 900 } },
-            `\u20B9${Number(trk.combinedPnl || 0) >= 0 ? "+" : ""}${Number(trk.combinedPnl || 0).toLocaleString("en-IN")}`
-          )
-        )
-      )
-    ),
     /* Grid of Index Calls */
     /* @__PURE__ */ React.createElement(
       "div",
@@ -6696,6 +6609,94 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
           )
         );
       })
+    ),
+    /* Grand Live Session Tracker Banner (Down below Nifty and BankNifty) */
+    trk && trk.combinedPnl != null && /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        style: {
+          background: "linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(59, 130, 246, 0.08) 100%)",
+          border: "1.5px solid #10b981",
+          borderRadius: "10px",
+          padding: "16px 20px",
+          marginTop: "20px",
+          marginBottom: "0px",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: "14px",
+          boxShadow: "0 2px 10px rgba(16, 185, 129, 0.1)"
+        }
+      },
+      /* Left */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        null,
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: { display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", fontWeight: 800, color: "var(--text, #0f172a)" }
+          },
+          /* @__PURE__ */ React.createElement("span", { style: { fontSize: "18px" } }, "\u{1F4C8}"),
+          /* @__PURE__ */ React.createElement("span", null, "09:20 STRANGLE LIVE MTM TRACKER (09:20 \u2192 15:15):"),
+          /* @__PURE__ */ React.createElement("span", {
+            style: {
+              background: "#10b981",
+              color: "#ffffff",
+              fontSize: "10.5px",
+              fontWeight: 800,
+              padding: "2px 8px",
+              borderRadius: "4px",
+              letterSpacing: "0.4px"
+            }
+          }, String(trk.status || "ACTIVE").replace(/_/g, " "))
+        ),
+        /* @__PURE__ */ React.createElement("div", {
+          style: { fontSize: "12px", color: "var(--text-muted, #64748b)", marginTop: "4px" }
+        }, trk.dailySummary || "Automatic tracking: 09:20 AM entry, 15:15 PM exit.")
+      ),
+      /* Right: PnL pills */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          style: { display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }
+        },
+        /* @__PURE__ */ React.createElement(
+          "div",
+          { style: { textAlign: "right" } },
+          /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10.5px", color: "var(--text-muted)", fontWeight: 700 } }, "NIFTY LIVE P&L"),
+          /* @__PURE__ */ React.createElement("div", {
+            style: { fontSize: "16px", fontWeight: 800, color: trk.nifty && trk.nifty.netPnl >= 0 ? "#10b981" : "#ef4444" }
+          }, trk.nifty && trk.nifty.netPnl != null ? `\u20B9${trk.nifty.netPnl >= 0 ? "+" : ""}${Number(trk.nifty.netPnl).toLocaleString("en-IN")}` : "\u20B90")
+        ),
+        /* @__PURE__ */ React.createElement(
+          "div",
+          { style: { textAlign: "right" } },
+          /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10.5px", color: "var(--text-muted)", fontWeight: 700 } }, "BANKNIFTY LIVE P&L"),
+          /* @__PURE__ */ React.createElement("div", {
+            style: { fontSize: "16px", fontWeight: 800, color: trk.bankNifty && trk.bankNifty.netPnl >= 0 ? "#10b981" : "#ef4444" }
+          }, trk.bankNifty && trk.bankNifty.netPnl != null ? `\u20B9${trk.bankNifty.netPnl >= 0 ? "+" : ""}${Number(trk.bankNifty.netPnl).toLocaleString("en-IN")}` : "\u20B90")
+        ),
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              background: "#10b981",
+              color: "#ffffff",
+              borderRadius: "8px",
+              padding: "8px 16px",
+              textAlign: "right"
+            }
+          },
+          /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px" } }, "TOTAL LIVE PROFIT"),
+          /* @__PURE__ */ React.createElement(
+            "div",
+            { style: { fontSize: "20px", fontWeight: 900 } },
+            `\u20B9${Number(trk.combinedPnl || 0) >= 0 ? "+" : ""}${Number(trk.combinedPnl || 0).toLocaleString("en-IN")}`
+          )
+        )
+      )
     ),
     /* Interactive 4-Leg Order Basket Modal */
     activeBasketCall && /* @__PURE__ */ React.createElement(
