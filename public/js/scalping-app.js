@@ -1012,6 +1012,27 @@ const CatalystCard = React.memo(function CatalystCard2({
   const filingTsNum = Number(c.ts || 0);
   const filingHourMinItem = filingTsNum > 0 ? new Date(filingTsNum + 330 * 6e4).getUTCHours() * 100 + new Date(filingTsNum + 330 * 6e4).getUTCMinutes() : 0;
   const isPreOpenItem = filingHourMinItem >= 1530 || filingHourMinItem < 915;
+  const isPreMarketFiling = (() => {
+    if (c.isPreMarket || c.isOvernight || c.isPreOpenFiling) return true;
+    if (filingTsNum > 0) {
+      const d = new Date(filingTsNum + 330 * 6e4);
+      const day = d.getUTCDay();
+      if (day === 0 || day === 6) return true;
+      const hours = d.getUTCHours();
+      const mins = d.getUTCMinutes();
+      const tNum = hours * 100 + mins;
+      return tNum < 915 || tNum >= 1530;
+    }
+    const timeStr = String(c.filingTime || "");
+    if (/[A-Za-z]{3}\s+\d{1,2}:\d{2}|\d{1,2}\s+[A-Za-z]{3}/.test(timeStr)) return true;
+    const match = timeStr.match(/(\d{1,2}):(\d{2})/);
+    if (match) {
+      const tNum = parseInt(match[1], 10) * 100 + parseInt(match[2], 10);
+      return tNum < 915 || tNum >= 1530;
+    }
+    return !isMarketOpenNowItem;
+  })();
+  const dateLabel = isPreMarketFiling ? "Pre-Market" : `${filingTimeFormatted}${liveTimeAgo ? ` (${liveTimeAgo})` : ""}`;
   const isAwaitingTradeCard = !isMarketOpenNowItem || isPreOpenItem || c.isPreMarket || c.isOvernight;
   const postNewsMove = isAwaitingTradeCard ? 0 : Number(c.postNewsMovePct || 0);
   const hasPostNewsMove = !isAwaitingTradeCard && Math.abs(postNewsMove) >= 0.1;
@@ -1054,62 +1075,79 @@ const CatalystCard = React.memo(function CatalystCard2({
           alignItems: "flex-start",
           justifyContent: "space-between",
           gap: "8px",
-          marginBottom: "6px"
+          marginBottom: "4px"
         }
       },
-      /* Left Column: Symbol, Tier & Time (Zero gap between company name and time) */
+      /* Left Column: Symbol & Tier on Line 1, Date/Pre-Market below name on Line 2 */
       /* @__PURE__ */ React.createElement(
         "div",
         {
-          className: "cat-sym-wrap",
-          style: { display: "flex", alignItems: "center", gap: "5px", minWidth: 0, flex: 1, flexWrap: "wrap" }
+          className: "cat-sym-col",
+          style: {
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-start",
+            justifyContent: "flex-start",
+            gap: "2px",
+            minWidth: 0,
+            flex: 1
+          }
         },
-        /* @__PURE__ */ React.createElement("span", {
-          className: `cat-symbol-title ${isCopied ? "copied-flash" : ""}`,
-          onClick: () => onCopy(c.symbol),
-          title: `Tap to copy ${c.symbol}`
-        }, c.symbol, isCopied && /* @__PURE__ */ React.createElement("span", {
-          className: "cat-copied-badge"
-        }, "\u2713")),
-        (() => {
-          const tier = getCompanyTier(c.symbol);
-          if (!tier) return null;
-          return /* @__PURE__ */ React.createElement("span", {
+        /* Line 1: Name (Symbol + Tier) */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: { display: "flex", alignItems: "center", gap: "5px", flexWrap: "nowrap" }
+          },
+          /* @__PURE__ */ React.createElement("span", {
+            className: `cat-symbol-title ${isCopied ? "copied-flash" : ""}`,
+            onClick: () => onCopy(c.symbol),
+            title: `Tap to copy ${c.symbol}`
+          }, c.symbol, isCopied && /* @__PURE__ */ React.createElement("span", {
+            className: "cat-copied-badge"
+          }, "\u2713")),
+          (() => {
+            const tier = getCompanyTier(c.symbol);
+            if (!tier) return null;
+            return /* @__PURE__ */ React.createElement("span", {
+              style: {
+                fontSize: "10px",
+                fontWeight: 600,
+                color: "var(--text-muted, #64748b)",
+                whiteSpace: "nowrap",
+                background: "none",
+                border: "none",
+                padding: 0
+              },
+              title: `${tier.name} Company`
+            }, tier.name);
+          })(),
+          isUntradeablePenny && /* @__PURE__ */ React.createElement("span", {
             style: {
-              fontSize: "11px",
-              fontWeight: 600,
-              color: "var(--text-muted, #64748b)",
-              whiteSpace: "nowrap",
-              background: "none",
-              border: "none",
-              padding: 0
+              fontSize: "9px",
+              fontWeight: 700,
+              background: "rgba(239, 68, 68, 0.1)",
+              color: "#dc2626",
+              border: "1px solid rgba(239, 68, 68, 0.3)",
+              padding: "1px 4px",
+              borderRadius: "4px",
+              letterSpacing: "0.2px"
             },
-            title: `${tier.name} Company`
-          }, tier.name);
-        })(),
-        /* Timestamp placed directly beside company name — NO gap, NO floating line */
-        /* @__PURE__ */ React.createElement("span", {
-          className: "cat-time-inline",
+            title: "Untradeable Penny Stock (< \u20B930) \u2014 Trade calls strictly refused"
+          }, "\u26A0\uFE0F < \u20B930")
+        ),
+        /* Line 2: Date / Pre-Market below name */
+        /* @__PURE__ */ React.createElement("div", {
+          className: "cat-time-row",
           style: {
             fontSize: "10px",
+            fontWeight: 500,
             color: "var(--text-muted, #64748b)",
             whiteSpace: "nowrap",
-            marginLeft: "2px"
-          }
-        }, `\xB7 ${filingTimeFormatted}${liveTimeAgo ? ` (${liveTimeAgo})` : ""}`),
-        isUntradeablePenny && /* @__PURE__ */ React.createElement("span", {
-          style: {
-            fontSize: "10px",
-            fontWeight: 700,
-            background: "rgba(239, 68, 68, 0.1)",
-            color: "#dc2626",
-            border: "1px solid rgba(239, 68, 68, 0.3)",
-            padding: "1px 5px",
-            borderRadius: "4px",
-            letterSpacing: "0.2px"
+            lineHeight: 1.2
           },
-          title: "Untradeable Penny Stock (< \u20B930) \u2014 Trade calls strictly refused"
-        }, "\u26A0\uFE0F < \u20B930 PENNY")
+          title: filingTimeFormatted ? `Filing timestamp: ${filingTimeFormatted}` : "Pre-Market"
+        }, dateLabel)
       ),
       /* Right Column: Price with arrow on right, Points and Percentage underneath exactly matching 2nd pic */
       /* @__PURE__ */ React.createElement(
