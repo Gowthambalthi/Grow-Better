@@ -5477,7 +5477,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                     overflow: "hidden"
                   }
                 },
-                /* 10% Light Background Month Watermark (Lightly 10%) */
+                /* 25% Background Month Watermark (Increased to 25%) */
                 /* @__PURE__ */ React.createElement("div", {
                   style: {
                     position: "absolute",
@@ -5488,8 +5488,8 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                     fontWeight: 900,
                     letterSpacing: "0.14em",
                     color: "var(--text, #0f172a)",
-                    opacity: 0.1,
-                    // Exactly 10% opacity as requested
+                    opacity: 0.25,
+                    // Increased to 25% opacity as requested
                     pointerEvents: "none",
                     userSelect: "none",
                     whiteSpace: "nowrap",
@@ -5582,7 +5582,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                     overflow: "hidden"
                   }
                 },
-                /* 10% Light Background Month Watermark (Lightly 10%) */
+                /* 25% Background Month Watermark (Increased to 25%) */
                 /* @__PURE__ */ React.createElement("div", {
                   style: {
                     position: "absolute",
@@ -5593,8 +5593,8 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                     fontWeight: 900,
                     letterSpacing: "0.14em",
                     color: "var(--text, #0f172a)",
-                    opacity: 0.1,
-                    // Exactly 10% opacity as requested
+                    opacity: 0.25,
+                    // Increased to 25% opacity as requested
                     pointerEvents: "none",
                     userSelect: "none",
                     whiteSpace: "nowrap",
