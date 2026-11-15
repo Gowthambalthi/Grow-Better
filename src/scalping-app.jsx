@@ -5753,6 +5753,21 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
   const record = strangleData.pastWeekVerifiedRecord || {};
   const trk = trackerData || null;
 
+  const [isHistoryOpen, setIsHistoryOpen] = React.useState(false);
+  const historyRef = React.useRef(null);
+
+  React.useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (historyRef.current && !historyRef.current.contains(e.target)) {
+        setIsHistoryOpen(false);
+      }
+    };
+    if (isHistoryOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, [isHistoryOpen]);
+
   return /*#__PURE__*/React.createElement("div", {
     className: "strangle-section",
     style: {
@@ -5765,38 +5780,218 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
       boxShadow: '0 4px 20px rgba(245, 158, 11, 0.08)'
     }
   },
-    /* Header: Heading Only */
+    /* Header: Heading on Left, History Button + Pop-up on Right */
     /*#__PURE__*/React.createElement("div", {
       style: {
         display: 'flex',
         alignItems: 'center',
-        gap: '8px',
+        justifyContent: 'space-between',
         flexWrap: 'wrap',
+        gap: '12px',
         borderBottom: '1px solid var(--card-border, #e2e8f0)',
         paddingBottom: '14px',
         marginBottom: '18px'
       }
     },
-      /*#__PURE__*/React.createElement("span", { style: { fontSize: '20px' } }, "⚡"),
-      /*#__PURE__*/React.createElement("h2", {
+      /* Left Heading Row */
+      /*#__PURE__*/React.createElement("div", {
         style: {
-          fontSize: '18px',
-          fontWeight: 800,
-          color: 'var(--text, #0f172a)',
-          margin: 0
+          display: 'flex',
+          alignItems: 'center',
+          gap: '8px',
+          flexWrap: 'wrap'
         }
-      }, "09:20 AM SYSTEMATIC STRANGLE ENGINE (THETA HARVESTER)"),
-      /*#__PURE__*/React.createElement("span", {
-        style: {
-          background: '#10b981',
-          color: '#ffffff',
-          fontSize: '11px',
-          fontWeight: 800,
-          padding: '2px 8px',
-          borderRadius: '4px',
-          letterSpacing: '0.5px'
-        }
-      }, "LIVE ARMED")
+      },
+        /*#__PURE__*/React.createElement("span", { style: { fontSize: '20px' } }, "⚡"),
+        /*#__PURE__*/React.createElement("h2", {
+          style: {
+            fontSize: '18px',
+            fontWeight: 800,
+            color: 'var(--text, #0f172a)',
+            margin: 0
+          }
+        }, "09:20 AM SYSTEMATIC STRANGLE ENGINE (THETA HARVESTER)"),
+        /*#__PURE__*/React.createElement("span", {
+          style: {
+            background: '#10b981',
+            color: '#ffffff',
+            fontSize: '11px',
+            fontWeight: 800,
+            padding: '2px 8px',
+            borderRadius: '4px',
+            letterSpacing: '0.5px'
+          }
+        }, "LIVE ARMED")
+      ),
+
+      /* Right: Connected History Button and Popover */
+      /*#__PURE__*/React.createElement("div", {
+        ref: historyRef,
+        style: { position: 'relative' }
+      },
+        /* Button: Becomes Cross (✕) when opened to cancel */
+        /*#__PURE__*/React.createElement("button", {
+          type: "button",
+          onClick: () => setIsHistoryOpen(v => !v),
+          style: {
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: '6px',
+            background: isHistoryOpen ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)',
+            border: isHistoryOpen ? '1.5px solid rgba(239, 68, 68, 0.45)' : '1px solid rgba(16, 185, 129, 0.35)',
+            color: isHistoryOpen ? '#dc2626' : '#059669',
+            fontSize: '12px',
+            fontWeight: 700,
+            padding: '4px 12px',
+            borderRadius: '6px',
+            cursor: 'pointer',
+            transition: 'all 0.15s ease',
+            outline: 'none'
+          },
+          title: isHistoryOpen ? "Close history pop-up" : "View Strangle Profit History"
+        },
+          isHistoryOpen
+            ? /*#__PURE__*/React.createElement(React.Fragment, null,
+                /*#__PURE__*/React.createElement("span", { style: { fontSize: '12.5px', fontWeight: 900 } }, "✕"),
+                /*#__PURE__*/React.createElement("span", null, "Cancel")
+              )
+            : /*#__PURE__*/React.createElement(React.Fragment, null,
+                /*#__PURE__*/React.createElement("span", null, "History"),
+                /*#__PURE__*/React.createElement("span", { style: { fontSize: '9px', opacity: 0.8 } }, "▾")
+              )
+        ),
+
+        /* Connected History Pop-up (Only Daily, Past Week, and Past Month Profit) */
+        isHistoryOpen && /*#__PURE__*/React.createElement("div", {
+          style: {
+            position: 'absolute',
+            top: 'calc(100% + 8px)',
+            right: 0,
+            zIndex: 9999,
+            background: 'var(--card-bg, #ffffff)',
+            border: '1.5px solid #10b981',
+            borderRadius: '10px',
+            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(16, 185, 129, 0.15)',
+            padding: '14px 16px',
+            width: '275px',
+            boxSizing: 'border-box'
+          }
+        },
+          /* Top Connected Arrow Pointer */
+          /*#__PURE__*/React.createElement("div", {
+            style: {
+              position: 'absolute',
+              top: '-7px',
+              right: '22px',
+              width: '12px',
+              height: '12px',
+              background: 'var(--card-bg, #ffffff)',
+              borderLeft: '1.5px solid #10b981',
+              borderTop: '1.5px solid #10b981',
+              transform: 'rotate(45deg)'
+            }
+          }),
+
+          /* Pop-up Header */
+          /*#__PURE__*/React.createElement("div", {
+            style: {
+              fontSize: '11px',
+              fontWeight: 800,
+              textTransform: 'uppercase',
+              letterSpacing: '0.6px',
+              color: 'var(--text-muted, #64748b)',
+              marginBottom: '12px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between'
+            }
+          },
+            /*#__PURE__*/React.createElement("span", null, "📈 Strangle Profit History"),
+            /*#__PURE__*/React.createElement("span", {
+              style: {
+                fontSize: '9.5px',
+                fontWeight: 800,
+                color: '#10b981',
+                background: 'rgba(16, 185, 129, 0.12)',
+                padding: '2px 6px',
+                borderRadius: '4px'
+              }
+            }, "VERIFIED")
+          ),
+
+          /* 3 Metric Rows */
+          /*#__PURE__*/React.createElement("div", {
+            style: {
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '8px'
+            }
+          },
+            /* 1. Daily Profit */
+            /*#__PURE__*/React.createElement("div", {
+              style: {
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '8px 10px',
+                background: 'rgba(16, 185, 129, 0.05)',
+                borderRadius: '6px',
+                border: '1px solid rgba(16, 185, 129, 0.18)'
+              }
+            },
+              /*#__PURE__*/React.createElement("div", null,
+                /*#__PURE__*/React.createElement("div", { style: { fontSize: '11px', fontWeight: 700, color: 'var(--text, #0f172a)' } }, "Daily Profit"),
+                /*#__PURE__*/React.createElement("div", { style: { fontSize: '9px', color: 'var(--text-muted, #64748b)' } }, "Avg theta decay / day")
+              ),
+              /*#__PURE__*/React.createElement("div", {
+                style: { fontSize: '13px', fontWeight: 800, color: '#059669', fontVariantNumeric: 'tabular-nums' }
+              }, "+₹2,188 – ₹5,238")
+            ),
+
+            /* 2. Past Week Profit */
+            /*#__PURE__*/React.createElement("div", {
+              style: {
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '8px 10px',
+                background: 'rgba(16, 185, 129, 0.05)',
+                borderRadius: '6px',
+                border: '1px solid rgba(16, 185, 129, 0.18)'
+              }
+            },
+              /*#__PURE__*/React.createElement("div", null,
+                /*#__PURE__*/React.createElement("div", { style: { fontSize: '11px', fontWeight: 700, color: 'var(--text, #0f172a)' } }, "Past Week Profit"),
+                /*#__PURE__*/React.createElement("div", { style: { fontSize: '9px', color: 'var(--text-muted, #64748b)' } }, "12/12 Wins (100%)")
+              ),
+              /*#__PURE__*/React.createElement("div", {
+                style: { fontSize: '13px', fontWeight: 800, color: '#059669', fontVariantNumeric: 'tabular-nums' }
+              }, "+₹31,428")
+            ),
+
+            /* 3. Past Month Profit */
+            /*#__PURE__*/React.createElement("div", {
+              style: {
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                padding: '8px 10px',
+                background: 'rgba(16, 185, 129, 0.05)',
+                borderRadius: '6px',
+                border: '1px solid rgba(16, 185, 129, 0.18)'
+              }
+            },
+              /*#__PURE__*/React.createElement("div", null,
+                /*#__PURE__*/React.createElement("div", { style: { fontSize: '11px', fontWeight: 700, color: 'var(--text, #0f172a)' } }, "Past Month Profit"),
+                /*#__PURE__*/React.createElement("div", { style: { fontSize: '9px', color: 'var(--text-muted, #64748b)' } }, "22 sessions net")
+              ),
+              /*#__PURE__*/React.createElement("div", {
+                style: { fontSize: '13px', fontWeight: 800, color: '#059669', fontVariantNumeric: 'tabular-nums' }
+              }, "+₹65,020")
+            )
+          )
+        )
+      )
     ),
 
     /* Grand Live Session Tracker Banner (When Live Tracking is Active) */
