@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "asOf": "2026-11-15T20:52:49.505698+05:30",
+  "asOf": "2026-11-15T21:48:47.070423+05:30",
   "totalEvaluated": 128,
   "catalysts": [
     {
@@ -10,8 +10,8 @@
       "ts": 1794654594000,
       "title": "RHI Magnesita Q2 net profit jumps 62% to over \u20b962 cr",
       "rawTitle": "RHI Magnesita Q2 net profit jumps 62 pc to over Rs 62 cr",
-      "source": "Economic Times",
-      "url": "https://economictimes.indiatimes.com/markets/stocks/earnings/rhi-magnesita-q2-net-profit-jumps-62-pc-to-over-rs-62-cr/articleshow/135830890.cms",
+      "source": "The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNcGJVTFNuaGFRZTM5d3NzUHdDeGV5dzJZb1kwVU0wbWNmc0pzUGVDVDR4MEg3MXY3X3BIdWFOd0ZrZ0VPTTNJbmp3US1ldE81d3hYWmFOa1FheWNWaUFoZGhhSkxCNVBZM1l3RFZsWk5QZWp4eExmRzRwVE9MQVMtSmxJTTRnSW1hbm1SQ2pXRnpabXlDTWozTWx5X21EMVUya2VMNjdXVkZySVlPNGRyVU5qOTFqS0pqOUNsT3prVG8zajl3aDFBYVlSdENoYU3SAdQBQVVfeXFMTWtvOW5pTFNSWFVUTlRwLTdFYjlxME5vdHR0QU5NOElaY0dNZGhoNGtQRk80azA4NGdONW15Ym0wQjZacWxxa1ROOVU1U0VrZmNpSDBCMEhVemtlSmt2eUxXdUVBb2hHZTNJM1FpN08yM2E0eHFRWXhGeTJyTUVONFJMdVNXQkJ0RjRkUXBZRkZOc3QtNm56RExJZ0MyTjY0LVd6VG8xSVBWM1NxNGM1SkMtaVhwUjJBVHJnby1vcVZfVC1jUkFwZlB0cjVZbnh",
       "price": 365.1,
       "ltp": 365.1,
       "dayMovePct": 0.29,
@@ -30,10 +30,10 @@
       "symbol": "JAYKAY",
       "filingTime": "13 Nov 19:30 IST",
       "ts": 1794578428000,
-      "title": "Jaykay Enterprises: Q2 Financial Results Announcement",
-      "rawTitle": "Jaykay Enterprises Limited has submitted to the Exchange the unaudited financial results for the quarter and half year ended September 30, 2026.",
-      "source": "NSE/BSE Filing",
-      "url": "https://nsearchives.nseindia.com/corporate/JAYKAY_13112026192645_Outcome13112026.pdf",
+      "title": "Jaykay Enterprises Q2FY27: Revenue up 48% YoY, profit falls 26%",
+      "rawTitle": "Jaykay Enterprises Q2FY27: Revenue up 48% YoY, profit falls 26%",
+      "source": "scanx.trade",
+      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNVXozTGU4OXJhX3dMcno0RlctVjI5TlFkaFZSRUJvbUozUWZONGVfQ25wS2RCSzA2MXB4MjBheDU1Z0lmdlBPVVM2THlyb25HbGxCVmNpNVBQLTZ5d3RXcXNlemRqa3pKMWpUT05ISklTaGxTS19UY3pOU3RIRk1UMVZhTW9wazZwV1AyVEwwTy1BaTk0TzR6STZGc2xremFsNGRWRTJJai1sVHZmMVA1ZmF0Rk1qRVFCQlQ1Xw?oc=5",
       "price": 209.7,
       "ltp": 209.7,
       "dayMovePct": 3.07,
@@ -45,17 +45,17 @@
       "pillClass": "buy",
       "takeTrade": true,
       "confidence": 92,
-      "isEditorial": false
+      "isEditorial": true
     },
     {
       "id": "NSE:106858899",
       "symbol": "GODREJIND",
       "filingTime": "13 Nov 16:22 IST",
       "ts": 1794567140000,
-      "title": "Godrej Industries: Q2 Financial Results Announcement",
-      "rawTitle": "Godrej Industries Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
-      "source": "NSE/BSE Filing",
-      "url": "https://nsearchives.nseindia.com/corporate/Anupama_13112026161616_BSENSEBMOUTCOME13112026.pdf",
+      "title": "Godrej Industries Q2: Net profit jumps 130.8% YoY to \u20b9559.6 cr, revenue rises 45%",
+      "rawTitle": "Godrej Industries Q2 Results FY27: PAT Jumps 130.78% to Rs 559.58 Cr, Revenue Rs 7,302.98 Cr",
+      "source": "Univest",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9pcklzMnhWMWdiek5UdTloUjdJOTdyWlBpVkkwNk5fWVNxWjlyTE9VYUFPdkpUNVNTNXM3V2JDblljbHRGWHY1QVNGcUt0cHBDMmZBbjlmdEhmaTNzdUVIemJTYnotWXBFVVBhb3dSMzNoQ1NiTkJWS1dKdTU?oc=5",
       "price": 1117.15,
       "ltp": 1117.15,
       "dayMovePct": 3.05,
@@ -67,17 +67,17 @@
       "pillClass": "buy",
       "takeTrade": true,
       "confidence": 90,
-      "isEditorial": false
+      "isEditorial": true
     },
     {
       "id": "NSE:106859004",
       "symbol": "EICHERMOT",
       "filingTime": "13 Nov 16:51 IST",
       "ts": 1794568861000,
-      "title": "Eicher Motors: Q2 Financial Results Announcement",
-      "rawTitle": "Eicher Motors Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
-      "source": "NSE/BSE Filing",
-      "url": "https://nsearchives.nseindia.com/corporate/EICHERMOT_13112026165043_EMLOutcomeofBM13112026SignedResults.pdf",
+      "title": "Eicher Motors Q2: Net profit rises 15% to \u20b91,573 cr, Royal Enfield sales hit record",
+      "rawTitle": "Eicher Motors Q2 net profit rises 15% to Rs 1,573 crore, misses estimates",
+      "source": "The Economic Times",
+      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQaFBNMHAtOHF3MExuQjBDV2RUTGVOU2QxcnVhSkswRy1pcDIxRDM3VEZEUEI3di1hZGVyVkwxemlDcUJsVkhudE1XcTNTZkt0dzNfZ0NDUHhaOW5PUEZYX1FsenRvYVVhOW9oZEk3bkpxU2NPRlNTZkpVZGluTVV1WVdHdnhZYmoxa01IRjV1OEp0YXRrYk9BelBtZU9NY3lkM3ZLLVhLaHk0dUFnR2lhODVEQlp2clR0MEgwMG9wMkJuS0xpZlFSUzVDejRWZm40RHZlM2VUSGJCNzgxaTVNX1BB0gHnAUFVX3lxTE9URlMyelk4ODNQOTRiVW52ejh0Yy1GMm55SVh6MDFZZzJucThQOGdJWC1XVGlDTkM0WEtLaE9iZVpuU0hQOHNDTm0wWlV0OGJ5ZjUybzhMQ0k2V3czcG9RaVhFVWlpdlhiZkh4dzlYYjQ5RVMwTkk3QmszRDRPUEZ5NGRjWF95anBycE5nRXRvaWkxVkF1Q3B6TldMV2lMNTVRNUk0X1lNSWJCdlZHVFJtMHNwaHBBQUhuVXF",
       "price": 7650.0,
       "ltp": 7650.0,
       "dayMovePct": 1.34,
@@ -89,17 +89,17 @@
       "pillClass": "buy",
       "takeTrade": true,
       "confidence": 90,
-      "isEditorial": false
+      "isEditorial": true
     },
     {
       "id": "NSE:106859256",
       "symbol": "ABB",
       "filingTime": "13 Nov 17:50 IST",
       "ts": 1794572408000,
-      "title": "ABB India: Q2 Financial Results Announcement",
-      "rawTitle": "ABB India Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
-      "source": "NSE/BSE Filing",
-      "url": "https://nsearchives.nseindia.com/corporate/ABB_13112026174803_Reg33QuartelryResultsQ32026signed.pdf",
+      "title": "ABB India: Rating upgrade to BUY (Target \u20b98,200) by Motilal Oswal \u00b7 Q3 profit up 10%",
+      "rawTitle": "ABB India Q3 profit rises 10% to \u20b9440 crore; orders hit record \u20b94,733 crore",
+      "source": "The Hindu",
+      "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNNGdFVGVLYnU2anJOdDhsNDBmak9QbS1aaXg1UDFnMElKc0tVU1d6OGJIeDM1NVBLdUl5RFcxd295WTZOS1NqMnVlcGotOWdqUldnSTZrMXF4dS1sS1M1TWFsbFRJMkR1aE04S3QtZ3Y0VEV1Qk1fZTRqNmh0S2ZMZDhiU2FtNklBM3BGdDV4Q0sybnpxS3A2eFFyc3A1enQyMmRBOW1mX25qV3N3UzFIaHRfeVFzZDhNUzd3QXlvS0J2ZVg3MndyYnFVSWJ4d9IB1AFBVV95cUxQS2FpaWRxSW5wd0FSM3ZwbFRfQldmbEhkWllZRlp1eW90aWZWMFlJemp6cm5Db0x3VXpRR1g1Zmx4R3ZNejFkeHNISlR6OGJ3YVJ3NXYtV0VYTG0xLXhMckRQRnhWVFNUSmRaUHk0N09CVDJUNVFwT0pqQmFTNUxJRmlBa1haYzFFTi1mWTFLOHNldFljcU42VTZOOVNLV01FeTZwTVFQSFhrTkd0d3o2TlRiSkZLZVAwVGdWZ3ozclZ4X2pQbEdrV2VJeW10MGV",
       "price": 7054.5,
       "ltp": 7054.5,
       "dayMovePct": 1.9,
@@ -111,7 +111,7 @@
       "pillClass": "buy",
       "takeTrade": true,
       "confidence": 90,
-      "isEditorial": false
+      "isEditorial": true
     }
   ]
 }

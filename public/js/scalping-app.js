@@ -12,7 +12,9 @@ function sweetAndShortSubject(title, description, symbol, materiality) {
   if (pipeMatch) subjectTag = pipeMatch[1].trim();
   let t = rawTitle.replace(/\|SUBJECT:.*$/i, "").replace(/\|.*$/i, "").trim();
   let d = rawDesc.replace(/\|SUBJECT:.*$/i, "").replace(/\|.*$/i, "").trim();
-  let s = d && d.length > 10 && !/^\s*http/i.test(d) ? d : t;
+  const tHasMetrics = /(?:\d+%\s*|\d+\s*cr\b|\d+\s*crore|₹\s*\d+|Rs\.?\s*\d+|profit|pat\b|revenue|ebitda|jumps?|rises?|falls?|drops?|surges?|soars?|target|upgrade)/i.test(t);
+  const dIsBoilerplate = /has submitted to the Exchange|has informed the Exchange|hereby informs the Exchange|pursuant to regulation|we enclose|please refer/i.test(d);
+  let s = t && (tHasMetrics || dIsBoilerplate || !d || d.length <= 10) ? t : d && d.length > 10 && !/^\s*http/i.test(d) ? d : t;
   if (!s || s.length === 0) s = t || materiality || "Corporate Announcement";
   s = s.replace(/_/g, " ").replace(/\s+/g, " ").trim();
   s = s.replace(/^.*?(?:has informed the Exchange (?:about|regarding)|has submitted to the Exchange,?|hereby informs the Exchange that)\s*[:\-]?\s*/i, "");
@@ -53,9 +55,9 @@ function sweetAndShortSubject(title, description, symbol, materiality) {
     s = "Delayed / Non-submission of Financial Results";
   } else if (/Newspaper Publication/i.test(s) || /Newspapers Publication/i.test(s) || /copy of newspaper/i.test(s) || /paper cutting/i.test(s) || /newspaper clipping/i.test(s)) {
     s = /Financial Results|Quarterly Results/i.test(s + " " + d) ? "\u{1F4C4} Newspaper Publication of Q2 Financial Results (Reg 47 Clipping)" : "\u{1F4C4} Newspaper Publication (Statutory Notice)";
-  } else if (/Press Release.*?Financial Results/i.test(s) || /press release.*?Financial Results/i.test(d)) {
+  } else if (!/(?:\d+%\s*|\d+\s*cr\b|\d+\s*crore|₹\s*\d+|Rs\.?\s*\d+|profit|pat\b|revenue|ebitda|jumps?|rises?|falls?|drops?)/i.test(s) && (/Press Release.*?Financial Results/i.test(s) || /press release.*?Financial Results/i.test(d))) {
     s = /Q2|half.?year|September 30|30th September/i.test(s + " " + d) ? "Q2 FY27 Financial Results (Press Release)" : "Quarterly Financial Results (Press Release)";
-  } else if (/financial results for the period ended/i.test(s) || /Unaudited Financial Results/i.test(s)) {
+  } else if (!/(?:\d+%\s*|\d+\s*cr\b|\d+\s*crore|₹\s*\d+|Rs\.?\s*\d+|profit|pat\b|revenue|ebitda|jumps?|rises?|falls?|drops?)/i.test(s) && (/financial results for the period ended/i.test(s) || /Unaudited Financial Results/i.test(s))) {
     s = /Q2|half.?year|September 30|30th September/i.test(s + " " + d) ? "Q2 FY27 Unaudited Financial Results" : "Quarterly Financial Results";
   } else if (/Allotment of [0-9,]+ (equity )?shares/i.test(s) || /Allotment of Shares/i.test(s)) {
     const num = (s.match(/[0-9,]+/) || [""])[0];
@@ -3673,20 +3675,23 @@ function TopNewsSquareBox({
           }
         },
         /* Matter (Headline text) */
-        /* @__PURE__ */ React.createElement("div", {
-          className: "top-news-headline",
-          style: {
-            whiteSpace: "nowrap",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            fontSize: "12px",
-            color: "var(--text-muted, #64748b)",
-            lineHeight: 1.3
-          },
-          title: `${c.title || c.description || "Corporate Announcement"}${timingAI && timingAI.detail ? `
+        (() => {
+          const headlineText = sweetAndShortSubject(c.metricHeadline || c.title, c.description || c.text || "", c.symbol, c.materiality);
+          return /* @__PURE__ */ React.createElement("div", {
+            className: "top-news-headline",
+            style: {
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              fontSize: "12px",
+              color: "var(--text-muted, #64748b)",
+              lineHeight: 1.3
+            },
+            title: `${headlineText}${timingAI && timingAI.detail ? `
 
 AI Timing: ${timingAI.detail}` : ""}`
-        }, c.title || c.description || "Corporate Announcement")
+          }, headlineText);
+        })()
       )
     );
   })));
