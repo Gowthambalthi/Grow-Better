@@ -5546,8 +5546,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                             transition: "all 0.12s ease",
                             transform: isHovered ? "scale(1.05)" : "none",
                             zIndex: isHovered ? 2 : 1
-                          },
-                          title: `${day} Nov 2026: ${count} scheduled corporate events`
+                          }
                         },
                         /* Day Number */
                         /* @__PURE__ */ React.createElement("span", {
@@ -5653,8 +5652,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                             transition: "all 0.12s ease",
                             transform: isHovered ? "scale(1.05)" : "none",
                             zIndex: isHovered ? 2 : 1
-                          },
-                          title: `${day} Dec 2026: ${count} scheduled corporate events`
+                          }
                         },
                         /* Day Number */
                         /* @__PURE__ */ React.createElement("span", {
