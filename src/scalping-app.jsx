@@ -66,7 +66,23 @@ function sweetAndShortSubject(title, description, symbol, materiality) {
 
   }
 
+  // Ruthless clickbait and question prefix stripping to keep MAIN INFORMATION
+  s = s.replace(/^.*?shares\s+\d+%\s+up\s+in\s+\d+:\s*(?:Time\s+to\s+buy\?|Check\s+target\s+price|Should\s+you\s+buy\?)?\s*/i, '');
+  s = s.replace(/^.*?(?:Time to buy\?|Should you buy\?|Check target price|Why you should buy|What investors should do)\s*[:\-]?\s*/i, '');
+  s = s.replace(/^(?:Mutlibaggers|Multibaggers)\s*:\s*(?:\d+\s+stocks\s+)?/i, '');
+  s = s.replace(/^.*?\b(?:among\s+\d+\s+stocks\s+showing|stocks\s+showing)\b.*$/i, '');
+  s = s.replace(/\s*[-|:]\s*Details\s+here\b.*$/i, '');
+  s = s.replace(/\s*[-|:]\s*Check\s+target.*$/i, '');
+  s = s.replace(/\s*[-|:]\s*Check\s+details.*$/i, '');
+  s = s.replace(/\s*[-|:]\s*Read\s+more.*$/i, '');
+  s = s.replace(/\s*[-|:]\s*All\s+you\s+need\s+to\s+know.*$/i, '');
+  s = s.replace(/\s*\|\s*Should\s+you\s+buy\?\s*/i, '');
+  s = s.replace(/\s*\|\s*Targets,\s*stop-loss.*$/i, '');
+  s = s.replace(/\s*\(Scheduled:[^)]*\)/gi, '');
   s = s.replace(/\s*\(DIN\s*\d+\)/gi, '');
+  s = s.replace(/\bpc\b/gi, '%');
+  s = s.replace(/(\d+)\s*%/g, '$1%');
+  s = s.replace(/\bRs\.?\s*([0-9])/g, '₹$1');
 
   s = s.replace(/\s*w\.e\.f\.?\s+[A-Za-z0-9\s,]+$/i, '');
 
@@ -1833,10 +1849,10 @@ const CatalystCard = React.memo(function CatalystCard({
       marginBottom: '6px'
     }
   },
-    /* Left Column: Symbol & Tier */
+    /* Left Column: Symbol, Tier & Time (Zero gap between company name and time) */
     /*#__PURE__*/React.createElement("div", {
       className: "cat-sym-wrap",
-      style: { display: 'flex', alignItems: 'center', gap: '6px', minWidth: 0, flex: 1 }
+      style: { display: 'flex', alignItems: 'center', gap: '5px', minWidth: 0, flex: 1, flexWrap: 'wrap' }
     },
       /*#__PURE__*/React.createElement("span", {
         className: `cat-symbol-title ${isCopied ? 'copied-flash' : ''}`,
@@ -1861,6 +1877,16 @@ const CatalystCard = React.memo(function CatalystCard({
           title: `${tier.name} Company`
         }, tier.name);
       })(),
+      /* Timestamp placed directly beside company name — NO gap, NO floating line */
+      /*#__PURE__*/React.createElement("span", {
+        className: "cat-time-inline",
+        style: {
+          fontSize: '10px',
+          color: 'var(--text-muted, #64748b)',
+          whiteSpace: 'nowrap',
+          marginLeft: '2px'
+        }
+      }, `· ${filingTimeFormatted}${liveTimeAgo ? ` (${liveTimeAgo})` : ''}`),
       isUntradeablePenny && /*#__PURE__*/React.createElement("span", {
         style: {
           fontSize: '10px',
@@ -1966,29 +1992,8 @@ const CatalystCard = React.memo(function CatalystCard({
       )
     )
   ), /*#__PURE__*/React.createElement("div", {
-
-    style: {
-
-      fontSize: '10.5px',
-
-      color: 'var(--text-muted, #64748b)',
-
-      margin: '1px 0 3px',
-
-      display: 'flex',
-
-      alignItems: 'center',
-
-      gap: '5px'
-
-    }
-
-  }, /*#__PURE__*/React.createElement("span", null, filingTimeFormatted, " (", liveTimeAgo, ")")), /*#__PURE__*/React.createElement("div", {
-
     className: "cat-headline-compact",
-
     title: c.title || ''
-
   }, displayHeadline),
 
   c.financialComparison && c.financialComparison.metricsList && c.financialComparison.metricsList.length > 0 && /*#__PURE__*/React.createElement("div", {

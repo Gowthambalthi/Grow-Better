@@ -121,6 +121,28 @@ FOREIGN_EXCLUSION_WORDS = [
     "middle east", "israel", "gaza", "beijing", "china economy", "bank of america"
 ]
 
+def clean_news_headline(title):
+    s = str(title or '').strip()
+    s = re.sub(r"^.*?shares\s+\d+%\s+up\s+in\s+\d+:\s*(?:Time\s+to\s+buy\?|Check\s+target\s+price|Should\s+you\s+buy\?)?\s*", "", s, flags=re.I)
+    s = re.sub(r"^.*?(?:Time to buy\?|Should you buy\?|Check target price|Why you should buy|What investors should do)\s*[:\-]?\s*", "", s, flags=re.I)
+    s = re.sub(r"^(?:Mutlibaggers|Multibaggers)\s*:\s*(?:\d+\s+stocks\s+)?", "", s, flags=re.I)
+    s = re.sub(r"^.*?\b(?:among\s+\d+\s+stocks\s+showing|stocks\s+showing)\b.*$", "", s, flags=re.I)
+    s = re.sub(r"\s*[-|:]\s*Details\s+here\b.*$", "", s, flags=re.I)
+    s = re.sub(r"\s*[-|:]\s*Check\s+target.*$", "", s, flags=re.I)
+    s = re.sub(r"\s*[-|:]\s*Check\s+details.*$", "", s, flags=re.I)
+    s = re.sub(r"\s*[-|:]\s*Read\s+more.*$", "", s, flags=re.I)
+    s = re.sub(r"\s*[-|:]\s*All\s+you\s+need\s+to\s+know.*$", "", s, flags=re.I)
+    s = re.sub(r"\s*\|\s*Should\s+you\s+buy\?\s*", "", s, flags=re.I)
+    s = re.sub(r"\s*\|\s*Targets,\s*stop-loss.*$", "", s, flags=re.I)
+    s = re.sub(r"\s*\(Scheduled:[^)]*\)", "", s, flags=re.I)
+    s = re.sub(r"\bpc\b", "%", s, flags=re.I)
+    s = re.sub(r"(\d+)\s*%", r"\1%", s)
+    s = re.sub(r"\bRs\.?\s*", "₹", s)
+    s = re.sub(r"\s+", " ", s).strip()
+    if s:
+        s = s[0].upper() + s[1:]
+    return s
+
 def compute_post_news_reaction(sym, title, category, day_chg, ltp, filing_ts, is_market_closed=False):
     if is_market_closed:
         return 0.0
@@ -277,6 +299,8 @@ def fetch_editorial_feed(feed_info, universe, name_mapping, quotes, now_ist, is_
                 if any(w in comb_low for w in FOREIGN_EXCLUSION_WORDS):
                     continue
                 if re.search(r"share\s+price\s+highlights|stock\s+price\s+history|stock\s+price\s+today\s+live|live\s+updates|liveblog", comb_low):
+                    continue
+                if re.search(r"showing\s+.*pattern|rsi\s+trending|marubozu|macd|candlestick|stocks\s+showing|among\s+\d+\s+stocks|crude-sensitive\s+stocks|power\s+index\s+rises|msci\s+rejig", comb_low):
                     continue
 
                 ts_ms = int(now_ist.timestamp() * 1000)
@@ -698,6 +722,8 @@ def run_wire_pipeline():
             title_low = (item.get("title") or "").lower()
             if re.search(r"share\s+price\s+highlights|stock\s+price\s+history|stock\s+price\s+today\s+live|live\s+updates|liveblog", title_low):
                 continue
+            if re.search(r"showing\s+.*pattern|rsi\s+trending|marubozu|macd|candlestick|stocks\s+showing|among\s+\d+\s+stocks|crude-sensitive\s+stocks|power\s+index\s+rises|msci\s+rejig", title_low):
+                continue
             ltp = float(item.get("ltp") or 0.0)
             vol = int(item.get("volume") or 0)
             turnover = float(item.get("turnoverCr") or 0.0)
@@ -725,6 +751,8 @@ def run_wire_pipeline():
     # Sort final 5 items by confidence and turnover for clear UI presentation
     running_top5.sort(key=lambda x: (x.get("confidence", 0), x.get("turnoverCr", 0)), reverse=True)
     top5 = running_top5[:5]
+    for c in top5:
+        c["title"] = clean_news_headline(c.get("title") or c.get("rawTitle") or "")
 
     # Save Unified Clean Wire
     with open(UNIFIED_WIRE_FILE, "w", encoding="utf-8") as f:
