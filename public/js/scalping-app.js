@@ -4829,6 +4829,7 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
   const record = strangleData.pastWeekVerifiedRecord || {};
   const trk = trackerData || null;
   const [isHistoryOpen, setIsHistoryOpen] = React.useState(false);
+  const [activeBasketCall, setActiveBasketCall] = React.useState(null);
   const historyRef = React.useRef(null);
   React.useEffect(() => {
     const handleClickOutside = (e) => {
@@ -5263,7 +5264,7 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                 }
               }, `Expiry: ${c.expiry || "17-NOV-2026"} ${c.symbol === "BANKNIFTY" ? "(Monthly Expiry)" : "(Weekly Expiry)"}`)
             ),
-            /* Right: Angel One & Basket */
+            /* Right: Angel One Basket & In-App Basket Modal */
             /* @__PURE__ */ React.createElement(
               "div",
               {
@@ -5273,11 +5274,11 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                   gap: "8px"
                 }
               },
-              /* Angel One */
+              /* Angel One Basket Link */
               /* @__PURE__ */ React.createElement(
                 "a",
                 {
-                  href: "https://trade.angelone.in",
+                  href: "https://trade.angelone.in/order/basket",
                   target: "_blank",
                   rel: "noopener noreferrer",
                   style: {
@@ -5297,18 +5298,18 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                     transition: "all 0.15s ease"
                   },
                   onClick: (e) => {
-                    e.stopPropagation();
                     if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
                       navigator.clipboard.writeText(liveBasketText);
                     }
                     onCopy && onCopy(liveBasketText);
+                    setActiveBasketCall(c);
                   },
-                  title: "Open Angel One trade terminal and copy basket"
+                  title: "Open Angel One Basket Orders terminal and view full 4-leg basket"
                 },
                 /* @__PURE__ */ React.createElement("span", null, "\u{1F47C}"),
                 /* @__PURE__ */ React.createElement("span", null, "Angel One \u2197")
               ),
-              /* Basket */
+              /* In-App Basket Modal Button */
               /* @__PURE__ */ React.createElement(
                 "button",
                 {
@@ -5328,11 +5329,15 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                     transition: "all 0.15s ease"
                   },
                   onClick: () => {
+                    if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+                      navigator.clipboard.writeText(liveBasketText);
+                    }
                     onCopy && onCopy(liveBasketText);
+                    setActiveBasketCall(c);
                   },
-                  title: "Click to copy full 4-leg order basket"
+                  title: "Open 4-Leg Order Basket Modal & Copy"
                 },
-                /* @__PURE__ */ React.createElement("span", null, "\u{1F4CB}"),
+                /* @__PURE__ */ React.createElement("span", null, "\u{1F9FA}"),
                 /* @__PURE__ */ React.createElement("span", null, "Basket")
               )
             )
@@ -5473,34 +5478,34 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                     /* @__PURE__ */ React.createElement("div", { style: { fontWeight: 800, fontSize: "13px" } }, `Est \u20B9${leg.estPremium}`),
                     isSell ? /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10.5px", color: "#ef4444", fontWeight: 700 } }, `SL: \u20B9${leg.stopLoss} (+25%)`) : /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", color: "#10b981", fontWeight: 600 } }, "No SL (Hedge)")
                   ),
-                  /* Action Links: Angel One Trade + Live Chart */
+                  /* Action Links: Open That Respective Strike Chart */
                   /* @__PURE__ */ React.createElement(
                     "div",
                     {
                       style: { display: "flex", alignItems: "center", gap: "6px" }
                     },
-                    /* Primary Angel One Link */
+                    /* Dedicated Live Chart Link for This Specific Strike */
                     /* @__PURE__ */ React.createElement(
                       "a",
                       {
-                        href: "https://trade.angelone.in",
+                        href: chartUrl,
                         target: "_blank",
                         rel: "noopener noreferrer",
                         style: {
-                          background: "#ff5722",
-                          border: "1px solid #e64a19",
-                          color: "#ffffff",
+                          background: isSell ? "rgba(59, 130, 246, 0.12)" : "rgba(16, 185, 129, 0.12)",
+                          border: isSell ? "1.5px solid #3b82f6" : "1.5px solid #10b981",
+                          color: isSell ? "#2563eb" : "#059669",
                           fontSize: "11px",
-                          fontWeight: 800,
-                          padding: "5px 10px",
-                          borderRadius: "5px",
+                          fontWeight: 700,
+                          padding: "6px 12px",
+                          borderRadius: "6px",
                           cursor: "pointer",
                           whiteSpace: "nowrap",
-                          display: "flex",
+                          display: "inline-flex",
                           alignItems: "center",
                           gap: "4px",
                           textDecoration: "none",
-                          boxShadow: "0 1px 3px rgba(255, 87, 34, 0.25)",
+                          boxShadow: "0 1px 3px rgba(0, 0, 0, 0.06)",
                           transition: "all 0.15s ease"
                         },
                         onClick: (e) => {
@@ -5511,42 +5516,10 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                           }
                           onCopy && onCopy(copyTarget);
                         },
-                        title: `Open Angel One trade terminal (Copies "${leg.brokerSymbol || `${c.symbol} ${leg.name}`}" to clipboard)`
-                      },
-                      /* @__PURE__ */ React.createElement("span", { style: { fontSize: "11px" } }, "\u{1F47C}"),
-                      /* @__PURE__ */ React.createElement("span", null, "Angel One \u2197")
-                    ),
-                    /* Secondary Live Chart Link */
-                    /* @__PURE__ */ React.createElement(
-                      "a",
-                      {
-                        href: chartUrl,
-                        target: "_blank",
-                        rel: "noopener noreferrer",
-                        style: {
-                          background: isSell ? "rgba(59, 130, 246, 0.12)" : "rgba(16, 185, 129, 0.12)",
-                          border: isSell ? "1px solid #3b82f6" : "1px solid #10b981",
-                          color: isSell ? "#2563eb" : "#059669",
-                          fontSize: "10.5px",
-                          fontWeight: 700,
-                          padding: "5px 8px",
-                          borderRadius: "5px",
-                          cursor: "pointer",
-                          whiteSpace: "nowrap",
-                          display: "flex",
-                          alignItems: "center",
-                          gap: "3px",
-                          textDecoration: "none",
-                          transition: "all 0.15s ease"
-                        },
-                        onClick: (e) => {
-                          e.stopPropagation();
-                          onCopy && onCopy(leg.brokerSymbol || copyStr);
-                        },
-                        title: `Open live candlestick chart for ${leg.brokerSymbol || `${c.symbol} ${leg.name}`}`
+                        title: `Open live chart for ${leg.brokerSymbol || `${c.symbol} ${leg.name}`}`
                       },
                       /* @__PURE__ */ React.createElement("span", null, "\u{1F4C8}"),
-                      /* @__PURE__ */ React.createElement("span", null, "Chart")
+                      /* @__PURE__ */ React.createElement("span", null, "Chart \u2197")
                     )
                   )
                 )
@@ -5555,6 +5528,366 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
           )
         );
       })
+    ),
+    /* Interactive 4-Leg Order Basket Modal */
+    activeBasketCall && /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        style: {
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: "rgba(15, 23, 42, 0.65)",
+          backdropFilter: "blur(3px)",
+          zIndex: 99999,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "16px",
+          boxSizing: "border-box"
+        },
+        onClick: () => setActiveBasketCall(null)
+      },
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          style: {
+            backgroundColor: "var(--card-bg, #ffffff)",
+            border: "1.5px solid #10b981",
+            borderRadius: "14px",
+            width: "100%",
+            maxWidth: "680px",
+            maxHeight: "90vh",
+            overflowY: "auto",
+            boxShadow: "0 20px 40px rgba(0, 0, 0, 0.25)",
+            padding: "24px",
+            boxSizing: "border-box"
+          },
+          onClick: (e) => e.stopPropagation()
+        },
+        /* Modal Header */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              display: "flex",
+              alignItems: "flex-start",
+              justifyContent: "space-between",
+              borderBottom: "1px solid var(--card-border, #e2e8f0)",
+              paddingBottom: "14px",
+              marginBottom: "16px"
+            }
+          },
+          /* @__PURE__ */ React.createElement(
+            "div",
+            null,
+            /* @__PURE__ */ React.createElement(
+              "div",
+              {
+                style: {
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px"
+                }
+              },
+              /* @__PURE__ */ React.createElement("span", { style: { fontSize: "20px" } }, "\u{1F9FA}"),
+              /* @__PURE__ */ React.createElement("h3", {
+                style: {
+                  fontSize: "17px",
+                  fontWeight: 800,
+                  color: "var(--text, #0f172a)",
+                  margin: 0
+                }
+              }, `${activeBasketCall.symbol} STRANGLE BASKET (4 Orders)`),
+              /* @__PURE__ */ React.createElement("span", {
+                style: {
+                  background: "#10b981",
+                  color: "#ffffff",
+                  fontSize: "10px",
+                  fontWeight: 800,
+                  padding: "2px 7px",
+                  borderRadius: "4px"
+                }
+              }, activeBasketCall.expiry || "17-NOV-2026")
+            ),
+            /* @__PURE__ */ React.createElement("div", {
+              style: {
+                fontSize: "11.5px",
+                color: "var(--text-muted, #64748b)",
+                marginTop: "4px"
+              }
+            }, "Ready-to-execute 4-leg order basket with margin optimization")
+          ),
+          /* Close Button */
+          /* @__PURE__ */ React.createElement("button", {
+            type: "button",
+            onClick: () => setActiveBasketCall(null),
+            style: {
+              background: "transparent",
+              border: "none",
+              fontSize: "18px",
+              fontWeight: 800,
+              color: "var(--text-muted, #64748b)",
+              cursor: "pointer",
+              padding: "4px 8px",
+              borderRadius: "6px",
+              lineHeight: 1
+            },
+            title: "Close Basket"
+          }, "\u2715")
+        ),
+        /* Order Table */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              display: "flex",
+              flexDirection: "column",
+              gap: "8px",
+              marginBottom: "18px"
+            }
+          },
+          (activeBasketCall.legs || []).map((leg, idx) => {
+            const isSell = leg.type.startsWith("SELL");
+            const isCall = leg.type.includes("CALL");
+            const role = isSell ? isCall ? "Leg 1 (Main Call)" : "Leg 2 (Main Put)" : isCall ? "Leg 3 (Hedge Call)" : "Leg 4 (Hedge Put)";
+            const legSym = leg.brokerSymbol || `${activeBasketCall.symbol} ${leg.name}`;
+            const parts = String(activeBasketCall.expiry || "").split("-");
+            const dd = parts[0] ? parts[0].padStart(2, "0") : "17";
+            const monthMap = { "JAN": "01", "FEB": "02", "MAR": "03", "APR": "04", "MAY": "05", "JUN": "06", "JUL": "07", "AUG": "08", "SEP": "09", "OCT": "10", "NOV": "11", "DEC": "12" };
+            const mm = parts[1] ? monthMap[parts[1].toUpperCase()] || "11" : "11";
+            const yy = parts[2] ? parts[2].slice(-2) : "26";
+            const symClean = String(activeBasketCall.symbol).toUpperCase().replace(/[^A-Z]/g, "");
+            const tvSym = `NSE:${symClean}${yy}${mm}${dd}${isCall ? "C" : "P"}${leg.strike}`;
+            const chartUrl = `https://in.tradingview.com/chart/?symbol=${encodeURIComponent(tvSym)}`;
+            return /* @__PURE__ */ React.createElement(
+              "div",
+              {
+                key: idx,
+                style: {
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "10px 14px",
+                  background: isSell ? "rgba(239, 68, 68, 0.04)" : "rgba(16, 185, 129, 0.04)",
+                  border: isSell ? "1.5px solid rgba(239, 68, 68, 0.25)" : "1.5px solid rgba(16, 185, 129, 0.25)",
+                  borderRadius: "8px",
+                  gap: "12px"
+                }
+              },
+              /* Left: Action Tag + Scrip Name */
+              /* @__PURE__ */ React.createElement(
+                "div",
+                {
+                  style: { display: "flex", alignItems: "center", gap: "10px" }
+                },
+                /* Action Tag: B or S */
+                /* @__PURE__ */ React.createElement("span", {
+                  style: {
+                    background: isSell ? "#ef4444" : "#10b981",
+                    color: "#ffffff",
+                    fontSize: "11px",
+                    fontWeight: 900,
+                    width: "26px",
+                    height: "26px",
+                    borderRadius: "6px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center"
+                  }
+                }, isSell ? "S" : "B"),
+                /* Contract Details */
+                /* @__PURE__ */ React.createElement(
+                  "div",
+                  null,
+                  /* @__PURE__ */ React.createElement("div", {
+                    style: { fontSize: "13px", fontWeight: 800, color: "var(--text, #0f172a)" }
+                  }, legSym),
+                  /* @__PURE__ */ React.createElement("div", {
+                    style: { fontSize: "10.5px", color: "var(--text-muted, #64748b)", marginTop: "2px" }
+                  }, `${role} \xB7 Qty: ${activeBasketCall.lotSize} \xB7 Product: CF / MIS`)
+                )
+              ),
+              /* Right: Price / SL + Chart Link */
+              /* @__PURE__ */ React.createElement(
+                "div",
+                {
+                  style: { display: "flex", alignItems: "center", gap: "10px" }
+                },
+                /* Price info */
+                /* @__PURE__ */ React.createElement(
+                  "div",
+                  {
+                    style: { textAlign: "right" }
+                  },
+                  /* @__PURE__ */ React.createElement("div", {
+                    style: { fontSize: "12.5px", fontWeight: 800, color: isSell ? "#ef4444" : "#10b981" }
+                  }, `\u20B9${leg.estPremium || "Market"}`),
+                  isSell && leg.stopLoss && /* @__PURE__ */ React.createElement("div", {
+                    style: { fontSize: "10px", color: "#dc2626", fontWeight: 700 }
+                  }, `SL: \u20B9${leg.stopLoss}`)
+                ),
+                /* Respective Chart Link */
+                /* @__PURE__ */ React.createElement(
+                  "a",
+                  {
+                    href: chartUrl,
+                    target: "_blank",
+                    rel: "noopener noreferrer",
+                    style: {
+                      background: isSell ? "rgba(59, 130, 246, 0.1)" : "rgba(16, 185, 129, 0.1)",
+                      border: isSell ? "1px solid #3b82f6" : "1px solid #10b981",
+                      color: isSell ? "#2563eb" : "#059669",
+                      fontSize: "10.5px",
+                      fontWeight: 700,
+                      padding: "4px 8px",
+                      borderRadius: "5px",
+                      textDecoration: "none",
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "3px"
+                    },
+                    title: `Open chart for ${legSym}`
+                  },
+                  /* @__PURE__ */ React.createElement("span", null, "\u{1F4C8}"),
+                  /* @__PURE__ */ React.createElement("span", null, "Chart")
+                )
+              )
+            );
+          })
+        ),
+        /* Margin Guidance Banner */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              background: "rgba(245, 158, 11, 0.08)",
+              border: "1px solid rgba(245, 158, 11, 0.3)",
+              borderRadius: "8px",
+              padding: "10px 14px",
+              marginBottom: "18px",
+              fontSize: "11.5px",
+              color: "var(--text, #0f172a)",
+              lineHeight: 1.4
+            }
+          },
+          /* @__PURE__ */ React.createElement("div", {
+            style: { fontWeight: 800, color: "#d97706", marginBottom: "3px" }
+          }, "\u{1F4A1} Order Placement & Margin Rules:"),
+          /* @__PURE__ */ React.createElement(
+            "div",
+            null,
+            "1. ",
+            /* @__PURE__ */ React.createElement("strong", null, "Execution Order:"),
+            " Execute BUY Hedges (Leg 3 & 4) first to activate SEBI margin benefit. Then execute SELL main strikes (Leg 1 & 2)."
+          ),
+          /* @__PURE__ */ React.createElement(
+            "div",
+            { style: { marginTop: "3px" } },
+            "2. ",
+            /* @__PURE__ */ React.createElement("strong", null, "Margin Required:"),
+            " Intraday (MIS) is ",
+            /* @__PURE__ */ React.createElement("strong", null, "~\u20B948,500"),
+            ". Carry Forward (CF) overnight requires ",
+            /* @__PURE__ */ React.createElement("strong", null, "~\u20B983,500"),
+            " per lot."
+          )
+        ),
+        /* Modal Footer Actions */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexWrap: "wrap",
+              gap: "10px"
+            }
+          },
+          /* Left: Copy Basket */
+          /* @__PURE__ */ React.createElement(
+            "button",
+            {
+              type: "button",
+              onClick: () => {
+                const lines = (activeBasketCall.legs || []).map((l, i) => {
+                  const isSell = l.type.startsWith("SELL");
+                  return isSell ? `${i + 1}. SELL ${l.brokerSymbol || `${activeBasketCall.symbol} ${l.name}`} | Qty: ${activeBasketCall.lotSize} | Price: Limit \u20B9${l.estPremium} | SL: \u20B9${l.stopLoss}` : `${i + 1}. BUY  ${l.brokerSymbol || `${activeBasketCall.symbol} ${l.name}`} | Qty: ${activeBasketCall.lotSize} | Price: Market (Hedge Wing)`;
+                });
+                const bText = `=== ${activeBasketCall.symbol} 09:20 STRANGLE BASKET ===
+` + lines.join("\n") + `
+Product: CF / MIS | Execution: BUY Hedges first, then SELL Main strikes.`;
+                if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+                  navigator.clipboard.writeText(bText);
+                }
+                onCopy && onCopy(bText);
+              },
+              style: {
+                background: "#2563eb",
+                color: "#ffffff",
+                border: "none",
+                borderRadius: "6px",
+                padding: "8px 16px",
+                fontSize: "12px",
+                fontWeight: 700,
+                cursor: "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px"
+              }
+            },
+            /* @__PURE__ */ React.createElement("span", null, "\u{1F4CB}"),
+            /* @__PURE__ */ React.createElement("span", null, "Copy 4-Leg Basket Orders")
+          ),
+          /* Right: Open Angel One Basket Page + Close */
+          /* @__PURE__ */ React.createElement(
+            "div",
+            {
+              style: { display: "flex", alignItems: "center", gap: "8px" }
+            },
+            /* @__PURE__ */ React.createElement(
+              "a",
+              {
+                href: "https://trade.angelone.in/order/basket",
+                target: "_blank",
+                rel: "noopener noreferrer",
+                style: {
+                  background: "#ff5722",
+                  color: "#ffffff",
+                  border: "none",
+                  borderRadius: "6px",
+                  padding: "8px 16px",
+                  fontSize: "12px",
+                  fontWeight: 700,
+                  textDecoration: "none",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "6px"
+                }
+              },
+              /* @__PURE__ */ React.createElement("span", null, "\u{1F47C}"),
+              /* @__PURE__ */ React.createElement("span", null, "Open Angel One Basket Page \u2197")
+            ),
+            /* @__PURE__ */ React.createElement("button", {
+              type: "button",
+              onClick: () => setActiveBasketCall(null),
+              style: {
+                background: "rgba(100, 116, 139, 0.1)",
+                color: "var(--text, #0f172a)",
+                border: "1px solid var(--card-border, #cbd5e1)",
+                borderRadius: "6px",
+                padding: "8px 14px",
+                fontSize: "12px",
+                fontWeight: 600,
+                cursor: "pointer"
+              }
+            }, "Close")
+          )
+        )
+      )
     )
   );
 }
