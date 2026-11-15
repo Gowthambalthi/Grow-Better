@@ -5104,26 +5104,27 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
         overflow: 'visible'
       }
     },
-      /* Left Title with pulse dot */
+      /* Left Title with pulse dot - moved with generous padding and gap */
       /*#__PURE__*/React.createElement("div", {
         className: "top-news-box-title",
         style: {
           display: 'flex',
           alignItems: 'center',
-          gap: '5px',
+          gap: '8px',
           fontWeight: 700,
-          fontSize: '11.5px',
-          letterSpacing: '0.01em',
+          fontSize: '12px',
+          letterSpacing: '0.02em',
           color: 'var(--text, #0f172a)',
           minWidth: 0,
           whiteSpace: 'nowrap',
-          overflow: 'hidden'
+          overflow: 'hidden',
+          paddingLeft: '4px'
         }
       },
         /* Blue bulbing light */
         /*#__PURE__*/React.createElement("span", {
-          className: "live-pulse-dot",
-          style: { background: '#2563eb', boxShadow: '0 0 8px #2563eb', flexShrink: 0 }
+          className: "blue-pulse-dot",
+          style: { flexShrink: 0 }
         }),
         /* Clean text title */
         /*#__PURE__*/React.createElement("span", {

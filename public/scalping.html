@@ -1180,6 +1180,20 @@
       animation: pulseLive 1.4s infinite;
       box-shadow: 0 0 8px var(--gain);
     }
+    @keyframes pulseBlue {
+      0% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.6); }
+      70% { transform: scale(1.18); box-shadow: 0 0 0 5px rgba(37, 99, 235, 0); }
+      100% { transform: scale(0.92); box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+    }
+    .blue-pulse-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #2563eb;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulseBlue 1.4s infinite;
+      box-shadow: 0 0 6px #2563eb;
+    }
     .price-flash-up {
       animation: flashGreen 0.7s ease-out;
     }
@@ -1695,6 +1709,6 @@
   </script>
 
   <!-- Precompiled React 18 Application (Native JS, 0ms compile overhead, cache-busting timestamp) -->
-  <script src="/js/scalping-app.js?v=20261115_remove_awaiting_iep_badge_v69"></script>
+  <script src="/js/scalping-app.js?v=20261115_move_upcoming_events_title_v70"></script>
 </body>
 </html>
