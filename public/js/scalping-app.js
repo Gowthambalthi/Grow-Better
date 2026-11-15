@@ -4754,6 +4754,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
   const [isTypeDropdownOpen, setIsTypeDropdownOpen] = React.useState(false);
   const typeDropdownRef = React.useRef(null);
   const [isCalendarOpen, setIsCalendarOpen] = React.useState(false);
+  const [hoveredDate, setHoveredDate] = React.useState(null);
   const calendarDropdownRef = React.useRef(null);
   React.useEffect(() => {
     const handleClickOutside = (e) => {
@@ -4978,6 +4979,23 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
     for (const item of eventsList) {
       if (item.isoDate) {
         map[item.isoDate] = (map[item.isoDate] || 0) + 1;
+      }
+    }
+    return map;
+  }, [eventsList]);
+  const eventsByDateDetails = React.useMemo(() => {
+    const map = {};
+    for (const item of eventsList) {
+      if (item.isoDate) {
+        if (!map[item.isoDate]) {
+          map[item.isoDate] = { total: 0, byType: {}, items: [] };
+        }
+        map[item.isoDate].total += 1;
+        const b = item.badge || item.evType || "Event";
+        map[item.isoDate].byType[b] = (map[item.isoDate].byType[b] || 0) + 1;
+        if (item.sym && map[item.isoDate].items.length < 4 && !map[item.isoDate].items.includes(item.sym)) {
+          map[item.isoDate].items.push(item.sym);
+        }
       }
     }
     return map;
@@ -5300,6 +5318,8 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                     setCalendarMode("ALL");
                     setIsCalendarOpen(false);
                   },
+                  onMouseEnter: () => setHoveredDate("ALL_30_DAYS"),
+                  onMouseLeave: () => setHoveredDate(null),
                   style: {
                     flex: 1,
                     fontSize: "10.5px",
@@ -5319,6 +5339,8 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                     setCalendarMode("DATE");
                     setIsCalendarOpen(false);
                   },
+                  onMouseEnter: () => setHoveredDate("2026-11-15"),
+                  onMouseLeave: () => setHoveredDate(null),
                   style: {
                     fontSize: "10.5px",
                     fontWeight: 600,
@@ -5337,6 +5359,8 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                     setCalendarMode("DATE");
                     setIsCalendarOpen(false);
                   },
+                  onMouseEnter: () => setHoveredDate("2026-11-16"),
+                  onMouseLeave: () => setHoveredDate(null),
                   style: {
                     fontSize: "10.5px",
                     fontWeight: 600,
@@ -5416,6 +5440,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                       const iso = `2026-11-${String(day).padStart(2, "0")}`;
                       const isSelected = calendarDate === iso;
                       const isToday = day === 15;
+                      const isHovered = hoveredDate === iso;
                       const count = eventsByDate[iso] || 0;
                       cells.push(/* @__PURE__ */ React.createElement(
                         "button",
@@ -5427,23 +5452,46 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                             setCalendarMode("DATE");
                             setIsCalendarOpen(false);
                           },
+                          onMouseEnter: () => setHoveredDate(iso),
+                          onMouseMove: () => {
+                            if (hoveredDate !== iso) setHoveredDate(iso);
+                          },
+                          onMouseLeave: () => setHoveredDate(null),
                           style: {
+                            position: "relative",
                             display: "flex",
+                            flexDirection: "column",
                             alignItems: "center",
                             justifyContent: "center",
-                            height: "32px",
+                            height: "34px",
                             borderRadius: "5px",
-                            border: isSelected ? "1px solid #2563eb" : isToday ? "1px solid #93c5fd" : "1px solid rgba(226, 232, 240, 0.6)",
-                            background: isSelected ? "#2563eb" : isToday ? "rgba(59, 130, 246, 0.12)" : "rgba(255, 255, 255, 0.82)",
-                            color: isSelected ? "#ffffff" : "var(--text, #0f172a)",
+                            border: isSelected ? "1.5px solid #2563eb" : isHovered ? "1.5px solid #3b82f6" : isToday ? "1px solid #93c5fd" : "1px solid rgba(226, 232, 240, 0.7)",
+                            background: isSelected ? "#2563eb" : isHovered ? "rgba(59, 130, 246, 0.15)" : isToday ? "rgba(59, 130, 246, 0.10)" : "rgba(255, 255, 255, 0.90)",
+                            color: isSelected ? "#ffffff" : isHovered ? "#1d4ed8" : "var(--text, #0f172a)",
                             cursor: "pointer",
-                            transition: "all 0.12s ease"
+                            transition: "all 0.12s ease",
+                            transform: isHovered ? "scale(1.05)" : "none",
+                            zIndex: isHovered ? 2 : 1
                           },
-                          title: `${day} Nov 2026: ${count} corporate events`
+                          title: `${day} Nov 2026: ${count} scheduled corporate events`
                         },
+                        /* Day Number */
                         /* @__PURE__ */ React.createElement("span", {
-                          style: { fontSize: "12px", fontWeight: isSelected || isToday ? 700 : 500, lineHeight: 1 }
-                        }, day)
+                          style: { fontSize: "11.5px", fontWeight: isSelected || isToday || isHovered ? 700 : 500, lineHeight: 1 }
+                        }, day),
+                        /* Count pill below day number */
+                        count > 0 && /* @__PURE__ */ React.createElement("span", {
+                          style: {
+                            fontSize: "8px",
+                            fontWeight: 700,
+                            lineHeight: 1,
+                            padding: "1px 3px",
+                            borderRadius: "3px",
+                            marginTop: "2px",
+                            background: isSelected ? "rgba(255, 255, 255, 0.35)" : isHovered ? "#2563eb" : count >= 5 ? "rgba(34, 197, 94, 0.20)" : "rgba(59, 130, 246, 0.16)",
+                            color: isSelected ? "#ffffff" : isHovered ? "#ffffff" : count >= 5 ? "#15803d" : "#1d4ed8"
+                          }
+                        }, count)
                       ));
                     }
                     return cells;
@@ -5499,6 +5547,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                     for (let day = 1; day <= 15; day++) {
                       const iso = `2026-12-${String(day).padStart(2, "0")}`;
                       const isSelected = calendarDate === iso;
+                      const isHovered = hoveredDate === iso;
                       const count = eventsByDate[iso] || 0;
                       cells.push(/* @__PURE__ */ React.createElement(
                         "button",
@@ -5510,27 +5559,147 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                             setCalendarMode("DATE");
                             setIsCalendarOpen(false);
                           },
+                          onMouseEnter: () => setHoveredDate(iso),
+                          onMouseMove: () => {
+                            if (hoveredDate !== iso) setHoveredDate(iso);
+                          },
+                          onMouseLeave: () => setHoveredDate(null),
                           style: {
+                            position: "relative",
                             display: "flex",
+                            flexDirection: "column",
                             alignItems: "center",
                             justifyContent: "center",
-                            height: "32px",
+                            height: "34px",
                             borderRadius: "5px",
-                            border: isSelected ? "1px solid #2563eb" : "1px solid rgba(226, 232, 240, 0.6)",
-                            background: isSelected ? "#2563eb" : "rgba(255, 255, 255, 0.82)",
-                            color: isSelected ? "#ffffff" : "var(--text, #0f172a)",
+                            border: isSelected ? "1.5px solid #2563eb" : isHovered ? "1.5px solid #3b82f6" : "1px solid rgba(226, 232, 240, 0.7)",
+                            background: isSelected ? "#2563eb" : isHovered ? "rgba(59, 130, 246, 0.14)" : "rgba(255, 255, 255, 0.88)",
+                            color: isSelected ? "#ffffff" : isHovered ? "#1d4ed8" : "var(--text, #0f172a)",
                             cursor: "pointer",
-                            transition: "all 0.12s ease"
+                            transition: "all 0.12s ease",
+                            transform: isHovered ? "scale(1.05)" : "none",
+                            zIndex: isHovered ? 2 : 1
                           },
-                          title: `${day} Dec 2026: ${count} corporate events`
+                          title: `${day} Dec 2026: ${count} scheduled corporate events`
                         },
+                        /* Day Number */
                         /* @__PURE__ */ React.createElement("span", {
-                          style: { fontSize: "12px", fontWeight: isSelected ? 700 : 500, lineHeight: 1 }
-                        }, day)
+                          style: { fontSize: "11.5px", fontWeight: isSelected || isHovered ? 700 : 500, lineHeight: 1 }
+                        }, day),
+                        /* Count pill below day number */
+                        count > 0 && /* @__PURE__ */ React.createElement("span", {
+                          style: {
+                            fontSize: "8px",
+                            fontWeight: 700,
+                            lineHeight: 1,
+                            padding: "1px 3px",
+                            borderRadius: "3px",
+                            marginTop: "2px",
+                            background: isSelected ? "rgba(255, 255, 255, 0.35)" : isHovered ? "#2563eb" : count >= 5 ? "rgba(34, 197, 94, 0.20)" : "rgba(59, 130, 246, 0.16)",
+                            color: isSelected ? "#ffffff" : isHovered ? "#ffffff" : count >= 5 ? "#15803d" : "#1d4ed8"
+                          }
+                        }, count)
                       ));
                     }
                     return cells;
                   })()
+                )
+              ),
+              /* Live Hover Inspector Bar at Bottom of Calendar */
+              /* @__PURE__ */ React.createElement(
+                "div",
+                {
+                  style: {
+                    marginTop: "8px",
+                    padding: "7px 10px",
+                    background: hoveredDate ? "rgba(37, 99, 235, 0.08)" : "var(--bg-muted, #f8fafc)",
+                    border: hoveredDate ? "1px solid rgba(37, 99, 235, 0.25)" : "1px solid var(--border-color, #e2e8f0)",
+                    borderRadius: "6px",
+                    transition: "all 0.15s ease",
+                    minHeight: "36px",
+                    display: "flex",
+                    flexDirection: "column",
+                    justifyContent: "center",
+                    boxSizing: "border-box"
+                  }
+                },
+                hoveredDate === "ALL_30_DAYS" ? /* @__PURE__ */ React.createElement(
+                  "div",
+                  {
+                    style: {
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "center",
+                      lineHeight: 1.2
+                    }
+                  },
+                  /* @__PURE__ */ React.createElement("span", {
+                    style: { fontSize: "11px", fontWeight: 700, color: "#16a34a" }
+                  }, "\u{1F4C5} All Next 30 Days"),
+                  /* @__PURE__ */ React.createElement("span", {
+                    style: { fontSize: "11px", fontWeight: 800, color: "#16a34a" }
+                  }, `${eventsList.length} Scheduled Events`)
+                ) : hoveredDate ? (() => {
+                  const detail = eventsByDateDetails[hoveredDate] || { total: 0, byType: {}, items: [] };
+                  const parts = hoveredDate.split("-");
+                  const dayNum = parseInt(parts[2], 10);
+                  const mStr = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][parseInt(parts[1], 10) - 1];
+                  const isToday = hoveredDate === "2026-11-15";
+                  const isTmrw = hoveredDate === "2026-11-16";
+                  const tag = isToday ? " (Today)" : isTmrw ? " (Tomorrow)" : "";
+                  const typeStr = Object.entries(detail.byType).map(([k, v]) => `${v} ${k}`).join(" \xB7 ");
+                  return /* @__PURE__ */ React.createElement(
+                    React.Fragment,
+                    null,
+                    /* Line 1: Date + Count */
+                    /* @__PURE__ */ React.createElement(
+                      "div",
+                      {
+                        style: {
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "center",
+                          lineHeight: 1.2
+                        }
+                      },
+                      /* @__PURE__ */ React.createElement("span", {
+                        style: { fontSize: "11px", fontWeight: 700, color: "#1e40af" }
+                      }, `\u{1F4C5} ${dayNum} ${mStr} 2026${tag}`),
+                      /* @__PURE__ */ React.createElement("span", {
+                        style: {
+                          fontSize: "11px",
+                          fontWeight: 800,
+                          color: detail.total > 0 ? "#16a34a" : "var(--text-muted, #64748b)"
+                        }
+                      }, detail.total > 0 ? `${detail.total} ${detail.total === 1 ? "Event" : "Events"}` : "0 Events")
+                    ),
+                    /* Line 2: Breakdown of types if available */
+                    detail.total > 0 && typeStr && /* @__PURE__ */ React.createElement("div", {
+                      style: {
+                        fontSize: "9.5px",
+                        color: "var(--text-muted, #64748b)",
+                        marginTop: "2px",
+                        whiteSpace: "nowrap",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        lineHeight: 1.2
+                      }
+                    }, `${typeStr}${detail.items && detail.items.length ? ` \xB7 ${detail.items.join(", ")}` : ""}`)
+                  );
+                })() : /* @__PURE__ */ React.createElement(
+                  "div",
+                  {
+                    style: {
+                      fontSize: "10.5px",
+                      color: "var(--text-muted, #64748b)",
+                      textAlign: "center",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: "4px"
+                    }
+                  },
+                  /* @__PURE__ */ React.createElement("span", null, "\u{1F5B1}\uFE0F Move mouse over any date to see events")
                 )
               )
             )
