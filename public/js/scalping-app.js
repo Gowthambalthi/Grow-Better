@@ -4849,88 +4849,76 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
         boxShadow: "0 4px 20px rgba(245, 158, 11, 0.08)"
       }
     },
-    /* Header */
+    /* Header: Only Heading and Left Side History */
     /* @__PURE__ */ React.createElement(
       "div",
       {
         style: {
           display: "flex",
-          justifyContent: "space-between",
+          flexDirection: "column",
           alignItems: "flex-start",
-          flexWrap: "wrap",
-          gap: "12px",
+          gap: "6px",
           borderBottom: "1px solid var(--card-border, #e2e8f0)",
-          paddingBottom: "16px",
-          marginBottom: "20px"
+          paddingBottom: "14px",
+          marginBottom: "18px"
         }
       },
-      /* Left Header Info */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        null,
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-              marginBottom: "4px"
-            }
-          },
-          /* @__PURE__ */ React.createElement("span", { style: { fontSize: "20px" } }, "\u26A1"),
-          /* @__PURE__ */ React.createElement("h2", {
-            style: {
-              fontSize: "18px",
-              fontWeight: 800,
-              color: "var(--text, #0f172a)",
-              margin: 0
-            }
-          }, "09:20 AM SYSTEMATIC STRANGLE ENGINE (THETA HARVESTER)"),
-          /* @__PURE__ */ React.createElement("span", {
-            style: {
-              background: "#10b981",
-              color: "#ffffff",
-              fontSize: "11px",
-              fontWeight: 800,
-              padding: "3px 8px",
-              borderRadius: "4px",
-              letterSpacing: "0.5px"
-            }
-          }, "LIVE ARMED")
-        ),
-        /* @__PURE__ */ React.createElement("div", {
-          style: {
-            fontSize: "12px",
-            color: "var(--text-muted, #64748b)"
-          }
-        }, "Mechanical Options Theta Selling \xB7 1.0% OTM Delta Neutral \xB7 25% Stop-Loss \xB7 EOD 15:15 Exit")
-      ),
-      /* Right Stats Badges: Only Verified Backtest History */
+      /* Left Heading Row */
       /* @__PURE__ */ React.createElement(
         "div",
         {
           style: {
             display: "flex",
-            gap: "8px",
             alignItems: "center",
+            gap: "8px",
             flexWrap: "wrap"
           }
         },
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: {
-              background: "rgba(16, 185, 129, 0.1)",
-              border: "1px solid rgba(16, 185, 129, 0.3)",
-              borderRadius: "8px",
-              padding: "6px 12px",
-              textAlign: "right"
-            }
-          },
-          /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", color: "#10b981", fontWeight: 700 } }, "VERIFIED BACKTEST (297 SESSIONS)"),
-          /* @__PURE__ */ React.createElement("div", { style: { fontSize: "13px", fontWeight: 800, color: "#10b981" } }, "97.31% Win Rate \xB7 +\u20B96,50,020 Net (+\u20B92,188/d)")
-        )
+        /* @__PURE__ */ React.createElement("span", { style: { fontSize: "20px" } }, "\u26A1"),
+        /* @__PURE__ */ React.createElement("h2", {
+          style: {
+            fontSize: "18px",
+            fontWeight: 800,
+            color: "var(--text, #0f172a)",
+            margin: 0
+          }
+        }, "09:20 AM SYSTEMATIC STRANGLE ENGINE (THETA HARVESTER)"),
+        /* @__PURE__ */ React.createElement("span", {
+          style: {
+            background: "#10b981",
+            color: "#ffffff",
+            fontSize: "11px",
+            fontWeight: 800,
+            padding: "2px 8px",
+            borderRadius: "4px",
+            letterSpacing: "0.5px"
+          }
+        }, "LIVE ARMED")
+      ),
+      /* Subtitle */
+      /* @__PURE__ */ React.createElement("div", {
+        style: {
+          fontSize: "12px",
+          color: "var(--text-muted, #64748b)"
+        }
+      }, "Mechanical Options Theta Selling \xB7 1.0% OTM Delta Neutral \xB7 25% Stop-Loss \xB7 EOD 15:15 Exit"),
+      /* Left Side History */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          style: {
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "8px",
+            background: "rgba(16, 185, 129, 0.1)",
+            border: "1px solid rgba(16, 185, 129, 0.3)",
+            borderRadius: "6px",
+            padding: "4px 10px",
+            marginTop: "2px"
+          }
+        },
+        /* @__PURE__ */ React.createElement("span", { style: { fontSize: "10.5px", color: "#10b981", fontWeight: 800, letterSpacing: "0.3px" } }, "VERIFIED BACKTEST (297 SESSIONS):"),
+        /* @__PURE__ */ React.createElement("span", { style: { fontSize: "12px", fontWeight: 800, color: "#10b981" } }, "97.31% Win Rate \xB7 +\u20B96,50,020 Net (+\u20B92,188/d)")
       )
     ),
     /* Grand Live Session Tracker Banner (When Live Tracking is Active) */
