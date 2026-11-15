@@ -115,6 +115,16 @@ STRICT_EXCLUDE_EXCHANGE_PATTERNS = [
     re.compile(r"intimation\s+of\s+default\s+in\s+the\s+payment\s+of\s+principal", re.I),
 ]
 
+GENERIC_EDITORIAL_EXCLUDE_PATTERNS = [
+    re.compile(r"held by.*mf schemes|mutual funds?|multibaggers?", re.I),
+    re.compile(r"rally up to \d+%|rallies up to \d+%|up \d+% in (?:one year|\d+ months?)", re.I),
+    re.compile(r"market cap nears|hits? new high|record 52-week|52-week high|52-week low", re.I),
+    re.compile(r"stocks? to watch|brokerage radar|trading ideas|hot stocks|wealth creation|wealth builder", re.I),
+    re.compile(r"target price hike|rating upgrade|target price|brokerage gives|brokerage view|motilal oswal|jefferies|clsa|nomura", re.I),
+    re.compile(r"share\s+price\s+highlights|stock\s+price\s+history|stock\s+price\s+today\s+live|live\s+updates|liveblog", re.I),
+    re.compile(r"showing\s+.*pattern|rsi\s+trending|marubozu|macd|candlestick|stocks\s+showing|among\s+\d+\s+stocks|crude-sensitive\s+stocks|power\s+index\s+rises|msci\s+rejig", re.I),
+]
+
 FOREIGN_EXCLUSION_WORDS = [
     "wall street", "federal reserve", "us fed", "nasdaq", "dow jones", "s&p 500",
     "us dollar", "pentagon", "donald trump", "biden", "russia", "ukraine",
@@ -298,9 +308,7 @@ def fetch_editorial_feed(feed_info, universe, name_mapping, quotes, now_ist, is_
                 comb_low = f"{title} {desc}".lower()
                 if any(w in comb_low for w in FOREIGN_EXCLUSION_WORDS):
                     continue
-                if re.search(r"share\s+price\s+highlights|stock\s+price\s+history|stock\s+price\s+today\s+live|live\s+updates|liveblog", comb_low):
-                    continue
-                if re.search(r"showing\s+.*pattern|rsi\s+trending|marubozu|macd|candlestick|stocks\s+showing|among\s+\d+\s+stocks|crude-sensitive\s+stocks|power\s+index\s+rises|msci\s+rejig", comb_low):
+                if any(pat.search(comb_low) for pat in GENERIC_EDITORIAL_EXCLUDE_PATTERNS):
                     continue
 
                 ts_ms = int(now_ist.timestamp() * 1000)
@@ -614,16 +622,29 @@ def run_wire_pipeline():
     name_mapping = load_company_names_from_flash()
 
     # Calculate Golden Window cutoff (15:10 IST of previous trading session)
-    t_min = now_ist.hour * 60 + now_ist.minute
-    if t_min >= 15 * 60 + 30:
+    # Strictly respect the Golden Window directive:
+    # On Saturday (weekday 5) -> previous trading session ended Friday 15:10 IST (1 day back)
+    # On Sunday (weekday 6) -> previous trading session ended Friday 15:10 IST (2 days back)
+    # On Monday pre-market / intraday (weekday 0, t_min < 15:30) -> previous trading session ended Friday 15:10 IST (3 days back)
+    # On Mon-Fri after 15:30 -> trading session ended today 15:10 IST (0 days back)
+    # On Tue-Fri before 15:30 -> trading session ended yesterday 15:10 IST (1 day back)
+    weekday = now_ist.weekday()
+    if weekday == 5:
+        days_back = 1
+        prev_date = now_ist - timedelta(days=days_back)
+        win_start = prev_date.replace(hour=15, minute=10, second=0, microsecond=0)
+    elif weekday == 6:
+        days_back = 2
+        prev_date = now_ist - timedelta(days=days_back)
+        win_start = prev_date.replace(hour=15, minute=10, second=0, microsecond=0)
+    elif weekday == 0 and t_min < 15 * 60 + 30:
+        days_back = 3
+        prev_date = now_ist - timedelta(days=days_back)
+        win_start = prev_date.replace(hour=15, minute=10, second=0, microsecond=0)
+    elif t_min >= 15 * 60 + 30:
         win_start = now_ist.replace(hour=15, minute=10, second=0, microsecond=0)
     else:
-        days_back = 1
-        if now_ist.weekday() == 0:
-            days_back = 3
-        elif now_ist.weekday() == 6:
-            days_back = 2
-        prev_date = now_ist - timedelta(days=days_back)
+        prev_date = now_ist - timedelta(days=1)
         win_start = prev_date.replace(hour=15, minute=10, second=0, microsecond=0)
     cutoff_ms = int(win_start.timestamp() * 1000)
 
@@ -719,10 +740,11 @@ def run_wire_pipeline():
             sym = item.get("symbol")
             if not sym or sym in seen or sym not in universe:
                 continue
-            title_low = (item.get("title") or "").lower()
-            if re.search(r"share\s+price\s+highlights|stock\s+price\s+history|stock\s+price\s+today\s+live|live\s+updates|liveblog", title_low):
+            # Must be an actual corporate catalyst category, not generic news
+            cat = item.get("category", "")
+            if cat not in ("QUARTERLY_RESULTS", "MAJOR_ORDER_WIN", "STRATEGIC_MA", "PRODUCTION_EXPANSION", "DIVIDEND_CAPITAL"):
                 continue
-            if re.search(r"showing\s+.*pattern|rsi\s+trending|marubozu|macd|candlestick|stocks\s+showing|among\s+\d+\s+stocks|crude-sensitive\s+stocks|power\s+index\s+rises|msci\s+rejig", title_low):
+            if not item.get("takeTrade"):
                 continue
             ltp = float(item.get("ltp") or 0.0)
             vol = int(item.get("volume") or 0)
@@ -738,13 +760,7 @@ def run_wire_pipeline():
                 continue
 
             seen.add(sym)
-            backfill_item = dict(item)
-            if not backfill_item.get("takeTrade"):
-                backfill_item["takeTrade"] = True
-                backfill_item["confidence"] = 85
-                backfill_item["badge"] = "Buy 85%"
-                backfill_item["pillClass"] = "buy"
-            running_top5.append(backfill_item)
+            running_top5.append(item)
             if len(running_top5) >= 5:
                 break
 
