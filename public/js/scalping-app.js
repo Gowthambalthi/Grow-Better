@@ -5372,44 +5372,6 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                 )
               );
             })
-          ),
-          /* Metrics Grid */
-          /* @__PURE__ */ React.createElement(
-            "div",
-            {
-              style: {
-                display: "grid",
-                gridTemplateColumns: "repeat(2, 1fr)",
-                gap: "8px",
-                paddingTop: "8px",
-                borderTop: "1px solid var(--card-border, #e2e8f0)",
-                fontSize: "11px"
-              }
-            },
-            /* @__PURE__ */ React.createElement(
-              "div",
-              null,
-              /* @__PURE__ */ React.createElement("div", { style: { color: "var(--text-muted)" } }, "Margin Required (Hedged):"),
-              /* @__PURE__ */ React.createElement("div", { style: { fontSize: "14px", fontWeight: 800, color: "#10b981" } }, c.marginRequiredHedged)
-            ),
-            /* @__PURE__ */ React.createElement(
-              "div",
-              null,
-              /* @__PURE__ */ React.createElement("div", { style: { color: "var(--text-muted)" } }, "Expected Daily Profit:"),
-              /* @__PURE__ */ React.createElement("div", { style: { fontSize: "14px", fontWeight: 800, color: "#059669" } }, c.expectedDailyGain)
-            ),
-            /* @__PURE__ */ React.createElement(
-              "div",
-              null,
-              /* @__PURE__ */ React.createElement("div", { style: { color: "var(--text-muted)" } }, "Max Risk (25% SL Capped):"),
-              /* @__PURE__ */ React.createElement("div", { style: { fontWeight: 700, color: "#ef4444" } }, c.maxRiskPerTrade)
-            ),
-            /* @__PURE__ */ React.createElement(
-              "div",
-              null,
-              /* @__PURE__ */ React.createElement("div", { style: { color: "var(--text-muted)" } }, "Total Premium Sold:"),
-              /* @__PURE__ */ React.createElement("div", { style: { fontWeight: 700 } }, `\u20B9${Number(c.totalPremiumCollected || 0).toLocaleString("en-IN")}`)
-            )
           )
         );
       })
