@@ -6577,19 +6577,19 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                       },
                         /* Day Number */
                         /*#__PURE__*/React.createElement("span", {
-                          style: { fontSize: '11.5px', fontWeight: (isSelected || isToday || isHovered) ? 700 : 500, lineHeight: 1 }
+                          style: { fontSize: (isHovered && count > 0) ? '11px' : '12px', fontWeight: (isSelected || isToday || isHovered) ? 700 : 500, lineHeight: 1 }
                         }, day),
-                        /* Count pill below day number */
-                        count > 0 && /*#__PURE__*/React.createElement("span", {
+                        /* Count pill below day number — ONLY visible when mouse on it */
+                        (isHovered && count > 0) && /*#__PURE__*/React.createElement("span", {
                           style: {
                             fontSize: '8px',
                             fontWeight: 700,
                             lineHeight: 1,
-                            padding: '1px 3px',
+                            padding: '1px 4px',
                             borderRadius: '3px',
                             marginTop: '2px',
-                            background: isSelected ? 'rgba(255, 255, 255, 0.35)' : (isHovered ? '#2563eb' : (count >= 5 ? 'rgba(34, 197, 94, 0.20)' : 'rgba(59, 130, 246, 0.16)')),
-                            color: isSelected ? '#ffffff' : (isHovered ? '#ffffff' : (count >= 5 ? '#15803d' : '#1d4ed8'))
+                            background: isSelected ? 'rgba(255, 255, 255, 0.35)' : (count >= 5 ? '#15803d' : '#2563eb'),
+                            color: '#ffffff'
                           }
                         }, count)
                       ));
@@ -6681,19 +6681,19 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                       },
                         /* Day Number */
                         /*#__PURE__*/React.createElement("span", {
-                          style: { fontSize: '11.5px', fontWeight: (isSelected || isHovered) ? 700 : 500, lineHeight: 1 }
+                          style: { fontSize: (isHovered && count > 0) ? '11px' : '12px', fontWeight: (isSelected || isHovered) ? 700 : 500, lineHeight: 1 }
                         }, day),
-                        /* Count pill below day number */
-                        count > 0 && /*#__PURE__*/React.createElement("span", {
+                        /* Count pill below day number — ONLY visible when mouse on it */
+                        (isHovered && count > 0) && /*#__PURE__*/React.createElement("span", {
                           style: {
                             fontSize: '8px',
                             fontWeight: 700,
                             lineHeight: 1,
-                            padding: '1px 3px',
+                            padding: '1px 4px',
                             borderRadius: '3px',
                             marginTop: '2px',
-                            background: isSelected ? 'rgba(255, 255, 255, 0.35)' : (isHovered ? '#2563eb' : (count >= 5 ? 'rgba(34, 197, 94, 0.20)' : 'rgba(59, 130, 246, 0.16)')),
-                            color: isSelected ? '#ffffff' : (isHovered ? '#ffffff' : (count >= 5 ? '#15803d' : '#1d4ed8'))
+                            background: isSelected ? 'rgba(255, 255, 255, 0.35)' : (count >= 5 ? '#15803d' : '#2563eb'),
+                            color: '#ffffff'
                           }
                         }, count)
                       ));
