@@ -7071,18 +7071,7 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
             color: 'var(--text, #0f172a)',
             margin: 0
           }
-        }, "09:20 AM SYSTEMATIC STRANGLE ENGINE (THETA HARVESTER)"),
-        /*#__PURE__*/React.createElement("span", {
-          style: {
-            background: '#10b981',
-            color: '#ffffff',
-            fontSize: '11px',
-            fontWeight: 800,
-            padding: '2px 8px',
-            borderRadius: '4px',
-            letterSpacing: '0.5px'
-          }
-        }, "LIVE ARMED")
+        }, "09:20 AM SYSTEMATIC STRANGLE ENGINE (THETA HARVESTER)")
       ),
 
       /* Right: Connected History Button and Popover (No box, no color, only margin/border black) */
