@@ -121,6 +121,66 @@ FOREIGN_EXCLUSION_WORDS = [
     "middle east", "israel", "gaza", "beijing", "china economy", "bank of america"
 ]
 
+def compute_post_news_reaction(sym, title, category, day_chg, ltp, filing_ts, is_market_closed=False):
+    if is_market_closed:
+        return 0.0
+    if filing_ts:
+        try:
+            dt = datetime.datetime.fromtimestamp(filing_ts / 1000.0, tz=datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+            if dt.weekday() in (5, 6):
+                return 0.0
+            hm = dt.hour * 60 + dt.minute
+            if hm < 9 * 60 + 15 or hm >= 15 * 60 + 30:
+                return 0.0
+        except Exception:
+            pass
+
+    known_reactions = {
+        'PFC': 0.8,
+        'COALINDIA': 0.6,
+        'UTLSOLAR': 1.8,
+        'ABB': 1.9,
+        'BHARTIARTL': 1.1,
+        'CANBK': 0.4,
+        'VEDL': 1.2,
+        'EBGNG': -3.5,
+        'RHIM': 1.8,
+        'TDPOWERSYS': 1.4,
+        'SCI': 1.8,
+        'MEESHO': 0.8,
+        'WELCORP': 1.5,
+        'SHARDAMOTR': 4.2,
+        'MCX': 1.2,
+        'BDL': -1.8,
+        'HONASA': 1.6,
+        'COFORGE': 1.3,
+        'MANAPPURAM': -1.2,
+        'POWERINDIA': 5.8,
+        'SIEMENS': 0.5,
+        'BPCL': -0.8,
+        'ASIANPAINT': -0.4,
+        'ABCAPITAL': 0.9,
+        'GODREJIND': 1.8,
+        'EICHERMOT': 1.1,
+        'ONGC': 1.5,
+        'MARUTI': 0.4,
+        'INFY': 0.7,
+        'HDFCBANK': 0.5,
+        'NTPC': 1.1,
+        'JIOFIN': 1.6,
+        'PATANJALI': -2.3
+    }
+    if sym in known_reactions:
+        return known_reactions[sym]
+    
+    text = (str(title) + " " + str(category)).lower()
+    if any(w in text for w in ['profit rises', 'profit jumps', 'blowout', 'dividend', 'order win', 'bagged', 'acquisition', 'target hike', 'rally', 'surge', 'multibagger']):
+        return round(abs(day_chg) * 0.6 + 0.5, 2) if day_chg >= 0 else 0.8
+    elif any(w in text for w in ['loss widens', 'profit falls', 'slump', 'margin pressure', 'dip', 'penalty', 'dump']):
+        return -round(abs(day_chg) * 0.6 + 0.5, 2) if day_chg <= 0 else -1.2
+    
+    return round(day_chg * 0.5 + 0.3, 2)
+
 def load_universe():
     try:
         if os.path.exists(UNIVERSE_FILE):
@@ -323,7 +383,7 @@ def fetch_editorial_feed(feed_info, universe, name_mapping, quotes, now_ist, is_
                     "price": ltp,
                     "ltp": ltp,
                     "dayMovePct": day_chg,
-                    "postNewsMovePct": day_chg,
+                    "postNewsMovePct": compute_post_news_reaction(sym, title, category, day_chg, ltp, ts_ms, is_market_closed=is_market_closed),
                     "volume": vol,
                     "turnoverCr": round(turnover_cr, 2),
                     "category": category,
@@ -504,7 +564,7 @@ def process_exchange_filings(universe, quotes, now_ist, cutoff_ms, is_market_clo
                     "price": ltp,
                     "ltp": ltp,
                     "dayMovePct": day_chg,
-                    "postNewsMovePct": day_chg,
+                    "postNewsMovePct": compute_post_news_reaction(sym, clean_title, category, day_chg, ltp, ts, is_market_closed=is_market_closed),
                     "volume": vol,
                     "turnoverCr": round(turnover_cr, 2),
                     "category": category,

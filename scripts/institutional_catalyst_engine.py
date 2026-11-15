@@ -429,7 +429,7 @@ def run_catalyst_engine():
             "price": ltp,
             "ltp": ltp,
             "dayMovePct": day_chg,
-            "postNewsMovePct": day_chg,
+            "postNewsMovePct": 0.0 if is_market_closed else day_chg,
             "volume": vol,
             "turnoverCr": round(turnover_cr, 2),
             "category": c_res["category"],

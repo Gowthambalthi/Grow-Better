@@ -2511,17 +2511,18 @@ function getClientMoveTiming(c, ltp, movePct, postNewsMove) {
   const tsNum = Number(c.ts || c.firstSeenAt || Date.now());
   const dIst = new Date(tsNum + 330 * 6e4);
   const filingHourMin = dIst.getUTCHours() * 100 + dIst.getUTCMinutes();
-  const isPreOpenFiling = filingHourMin >= 1530 || filingHourMin < 915;
+  const isPreOpenFiling = Boolean(
+    c.isPreMarket || c.isOvernight || c.isPreOpenFiling || (filingHourMin >= 1530 || filingHourMin < 915) || c.filingTime && /(\d{1,2}):(\d{2})/.test(c.filingTime) && (() => {
+      const m = c.filingTime.match(/(\d{1,2}):(\d{2})/);
+      const hm = parseInt(m[1], 10) * 100 + parseInt(m[2], 10);
+      return hm >= 1530 || hm < 915;
+    })()
+  );
   let effPost;
   let preNewsMove;
-  if (isPreOpenFiling) {
+  if (isPreOpenFiling || !isMarketOpenNow) {
     if (!isMarketOpenNow) {
-      const rawPost = c.postNewsMovePct != null ? Number(c.postNewsMovePct) : null;
-      if (rawPost != null && Math.abs(rawPost) >= 0.01) {
-        effPost = rawPost;
-      } else {
-        effPost = 0;
-      }
+      effPost = 0;
       preNewsMove = 0;
     } else {
       const rawPost = c.postNewsMovePct != null ? Number(c.postNewsMovePct) : null;
@@ -3405,8 +3406,31 @@ function TopNewsSquareBox({
     const nowMs2 = Date.now();
     const diffMin = c.ts ? (nowMs2 - Number(c.ts)) / 6e4 : 999;
     const isFresh = diffMin <= 45;
-    const hasPostNewsMove = c.postNewsMovePct != null;
-    const postNewsMove = hasPostNewsMove ? Number(c.postNewsMovePct) : effNewsMove != null ? effNewsMove : movePct;
+    const isNonMarketHour = (() => {
+      const tsVal = Number(c.ts || c.firstSeenAt || c.publishedAt || 0);
+      if (tsVal > 0) {
+        if (tsVal < todayMidnightMs) return true;
+        const d = new Date(tsVal + 330 * 6e4);
+        const day2 = d.getUTCDay();
+        if (day2 === 0 || day2 === 6) return true;
+        const hours = d.getUTCHours();
+        const mins = d.getUTCMinutes();
+        const tNum2 = hours * 100 + mins;
+        return tNum2 < 915 || tNum2 >= 1530;
+      }
+      const timeStr = String(c.filingTime || c.timeAgo || "");
+      if (/[A-Za-z]{3}\s+\d{1,2}:\d{2}|\d{1,2}\s+[A-Za-z]{3}/.test(timeStr)) return true;
+      const match = timeStr.match(/(\d{1,2}):(\d{2})/);
+      if (match) {
+        const tNum2 = parseInt(match[1], 10) * 100 + parseInt(match[2], 10);
+        return tNum2 < 915 || tNum2 >= 1530;
+      }
+      if (c.isOvernight || c.isPreMarket || c.isPreOpenFiling) return true;
+      return false;
+    })();
+    const isAwaitingTrade = !isLiveMarket || isNonMarketHour || c.isPreMarket || c.isOvernight;
+    const hasPostNewsMove = !isAwaitingTrade && c.postNewsMovePct != null;
+    const postNewsMove = isAwaitingTrade ? 0 : hasPostNewsMove ? Number(c.postNewsMovePct) : 0;
     const postSign = postNewsMove > 0 ? "+" : "";
     const hasMeaningfulPostMove = Math.abs(postNewsMove) >= 0.1;
     const postColor = hasMeaningfulPostMove ? postNewsMove > 0 ? "#16a34a" : "#dc2626" : movePct > 0 ? "#16a34a" : movePct < 0 ? "#dc2626" : "#64748b";
@@ -3538,28 +3562,6 @@ function TopNewsSquareBox({
       pillClass = "watch";
     }
     const isFilingIntraday = c.filingTime && c.filingTime >= "09:15" || c.ts && Number(c.ts) >= todayMidnightMs + 9 * 36e5 + 15 * 6e4 || Boolean(auc && auc.isLiveSessionFiling);
-    const isNonMarketHour = (() => {
-      const tsVal = Number(c.ts || c.firstSeenAt || c.publishedAt || 0);
-      if (tsVal > 0) {
-        if (tsVal < todayMidnightMs) return true;
-        const d = new Date(tsVal + 330 * 6e4);
-        const day2 = d.getUTCDay();
-        if (day2 === 0 || day2 === 6) return true;
-        const hours = d.getUTCHours();
-        const mins = d.getUTCMinutes();
-        const tNum2 = hours * 100 + mins;
-        return tNum2 < 915 || tNum2 >= 1530;
-      }
-      const timeStr = String(c.filingTime || c.timeAgo || "");
-      if (/[A-Za-z]{3}\s+\d{1,2}:\d{2}|\d{1,2}\s+[A-Za-z]{3}/.test(timeStr)) return true;
-      const match = timeStr.match(/(\d{1,2}):(\d{2})/);
-      if (match) {
-        const tNum2 = parseInt(match[1], 10) * 100 + parseInt(match[2], 10);
-        return tNum2 < 915 || tNum2 >= 1530;
-      }
-      if (c.isOvernight || c.isPreMarket || c.isPreOpenFiling) return true;
-      return false;
-    })();
     const rawBadge = auc && auc.badge ? auc.badge : null;
     const displayAucBadge = rawBadge ? isLiveMarket || isFilingIntraday ? rawBadge.replace(/09:08\s*/g, "LIVE ") : rawBadge : null;
     const showAucBadge = Boolean(displayAucBadge) && !isNewspaper && !isBoardMeeting && !isConcall && !isSast;
@@ -3708,40 +3710,42 @@ function TopNewsSquareBox({
               }
             }, safeBtnLabel);
           })(),
-          /* Row 2 (BELOW BUY): Points and percentage moved: e.g. -32(-1.0)% or +131.5(+1.9%) */
+          /* Row 2 (BELOW BUY): After-news points and percentage moved: strictly 0.0(0.0%) when awaiting trade / market closed */
           (() => {
             if (c.isFutureScheduled) return null;
             const effMovePct = (() => {
+              if (isAwaitingTrade) return 0;
               if (c.postNewsMovePct != null) return Number(c.postNewsMovePct);
               if (timingAI && timingAI.postNewsMovePct != null) return Number(timingAI.postNewsMovePct);
-              if (c.movePct != null) return Number(c.movePct);
-              return null;
+              return 0;
             })();
-            if (effMovePct == null) return null;
-            const isAfterPos = effMovePct > 0;
-            const isAfterNeg = effMovePct < 0;
-            const afterColor = isAfterPos ? "#059669" : isAfterNeg ? "#dc2626" : "var(--text-muted, #64748b)";
-            const afterSign = isAfterPos ? "+" : isAfterNeg ? "-" : "";
             let effPoints = (() => {
+              if (isAwaitingTrade || effMovePct === 0) return 0;
               if (c.postNewsMovePts != null) return Number(c.postNewsMovePts);
               if (c.postNewsMove != null) return Number(c.postNewsMove);
-              if (c.change != null && c.postNewsMovePct == null) return Number(c.change);
               if (ltp > 0 && Math.abs(effMovePct) >= 1e-3) {
                 const prev = ltp / (1 + effMovePct / 100);
                 return ltp - prev;
               }
               return 0;
             })();
+            const isAfterPos = effMovePct > 0;
+            const isAfterNeg = effMovePct < 0;
+            const afterColor = isAfterPos ? "#059669" : isAfterNeg ? "#dc2626" : "var(--text-muted, #64748b)";
+            const afterSign = isAfterPos ? "+" : isAfterNeg ? "-" : "";
             const absPts = Math.abs(effPoints);
             let ptStr;
-            if (absPts >= 10 && Math.abs(absPts - Math.round(absPts)) < 0.05) {
+            if (absPts === 0) {
+              ptStr = "0.0";
+            } else if (absPts >= 10 && Math.abs(absPts - Math.round(absPts)) < 0.05) {
               ptStr = Math.round(absPts).toString();
             } else if (absPts >= 10) {
               ptStr = absPts.toFixed(1);
             } else {
               ptStr = absPts.toFixed(2);
             }
-            const afterLabel = `${afterSign}${ptStr}(${afterSign}${Math.abs(effMovePct).toFixed(1)}%)`;
+            const pctValStr = effMovePct === 0 ? "0.0%" : `${afterSign}${Math.abs(effMovePct).toFixed(1)}%`;
+            const afterLabel = effMovePct === 0 ? "0.0(0.0%)" : `${afterSign}${ptStr}(${pctValStr})`;
             return /* @__PURE__ */ React.createElement("span", {
               style: {
                 fontSize: "11px",
@@ -3755,7 +3759,7 @@ function TopNewsSquareBox({
                 whiteSpace: "nowrap",
                 lineHeight: 1.2
               },
-              title: `Stock move after news announcement: ${afterSign}${absPts.toFixed(2)} (${afterSign}${Math.abs(effMovePct).toFixed(2)}%)`
+              title: isAwaitingTrade ? "Stock has not traded since news (news arrived while market was closed / pre-market). After-news move: 0.0(0.0%)" : `Stock move after news announcement: ${afterSign}${absPts.toFixed(2)} (${afterSign}${Math.abs(effMovePct).toFixed(2)}%)`
             }, afterLabel);
           })()
         )

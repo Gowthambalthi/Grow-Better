@@ -138,6 +138,12 @@ function computePostNewsMove(symbol, filingTs, currentLtp, fallbackOpen = null, 
   const dayOfWeek = nowIst.getUTCDay(); // 0 is Sun, 6 is Sat
   const isMarketOpenNow = (dayOfWeek >= 1 && dayOfWeek <= 5 && nowHourMin >= 915 && nowHourMin < 1530);
 
+  // If cash market is currently CLOSED (weekend, overnight, pre-market):
+  // ZERO cash trades have occurred post-news. Post-news move is strictly 0.00%.
+  if (!isMarketOpenNow) {
+    return 0.00;
+  }
+
   const tsNum = Number(filingTs || 0);
   let isPreOpenOrOvernight = false;
   if (tsNum > 0) {
