@@ -1040,93 +1040,49 @@ const CatalystCard = React.memo(function CatalystCard2({
           marginBottom: "6px"
         }
       },
-      /* Left Column: Symbol & Tier (Top) + Auction Status (Bottom) */
+      /* Left Column: Symbol & Tier */
       /* @__PURE__ */ React.createElement(
         "div",
         {
-          style: {
-            display: "flex",
-            flexDirection: "column",
-            gap: "4px",
-            flex: 1,
-            minWidth: 0
-          }
+          className: "cat-sym-wrap",
+          style: { display: "flex", alignItems: "center", gap: "6px", minWidth: 0, flex: 1 }
         },
-        /* Row 1: Symbol + Company Tier */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            className: "cat-sym-wrap",
-            style: { display: "flex", alignItems: "center", gap: "6px", minWidth: 0 }
-          },
-          /* @__PURE__ */ React.createElement("span", {
-            className: `cat-symbol-title ${isCopied ? "copied-flash" : ""}`,
-            onClick: () => onCopy(c.symbol),
-            title: `Tap to copy ${c.symbol}`
-          }, c.symbol, isCopied && /* @__PURE__ */ React.createElement("span", {
-            className: "cat-copied-badge"
-          }, "\u2713")),
-          (() => {
-            const tier = getCompanyTier(c.symbol);
-            if (!tier) return null;
-            return /* @__PURE__ */ React.createElement("span", {
-              style: {
-                fontSize: "11px",
-                fontWeight: 600,
-                color: "var(--text-muted, #64748b)",
-                whiteSpace: "nowrap",
-                background: "none",
-                border: "none",
-                padding: 0
-              },
-              title: `${tier.name} Company`
-            }, tier.name);
-          })(),
-          isUntradeablePenny && /* @__PURE__ */ React.createElement("span", {
+        /* @__PURE__ */ React.createElement("span", {
+          className: `cat-symbol-title ${isCopied ? "copied-flash" : ""}`,
+          onClick: () => onCopy(c.symbol),
+          title: `Tap to copy ${c.symbol}`
+        }, c.symbol, isCopied && /* @__PURE__ */ React.createElement("span", {
+          className: "cat-copied-badge"
+        }, "\u2713")),
+        (() => {
+          const tier = getCompanyTier(c.symbol);
+          if (!tier) return null;
+          return /* @__PURE__ */ React.createElement("span", {
             style: {
-              fontSize: "10px",
-              fontWeight: 700,
-              background: "rgba(239, 68, 68, 0.1)",
-              color: "#dc2626",
-              border: "1px solid rgba(239, 68, 68, 0.3)",
-              padding: "1px 5px",
-              borderRadius: "4px",
-              letterSpacing: "0.2px"
+              fontSize: "11px",
+              fontWeight: 600,
+              color: "var(--text-muted, #64748b)",
+              whiteSpace: "nowrap",
+              background: "none",
+              border: "none",
+              padding: 0
             },
-            title: "Untradeable Penny Stock (< \u20B930) \u2014 Trade calls strictly refused"
-          }, "\u26A0\uFE0F < \u20B930 PENNY")
-        ),
-        /* Row 2: Auction status pill */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            className: "cat-meta-line",
-            style: { display: "flex", alignItems: "center", gap: "6px" }
+            title: `${tier.name} Company`
+          }, tier.name);
+        })(),
+        isUntradeablePenny && /* @__PURE__ */ React.createElement("span", {
+          style: {
+            fontSize: "10px",
+            fontWeight: 700,
+            background: "rgba(239, 68, 68, 0.1)",
+            color: "#dc2626",
+            border: "1px solid rgba(239, 68, 68, 0.3)",
+            padding: "1px 5px",
+            borderRadius: "4px",
+            letterSpacing: "0.2px"
           },
-          auc && auc.label ? /* @__PURE__ */ React.createElement("span", {
-            className: "cat-auction-pill",
-            style: {
-              background: auc.bg || "rgba(100, 116, 139, 0.12)",
-              color: auc.color || "#64748b",
-              border: `1px solid ${auc.border || "rgba(100, 116, 139, 0.3)"}`
-            },
-            title: auc.plan
-          }, auc.label) : isMarketOpenNowItem ? /* @__PURE__ */ React.createElement("span", {
-            className: "cat-auction-pill",
-            style: {
-              background: "rgba(34, 197, 94, 0.12)",
-              color: "#16a34a",
-              border: "1px solid rgba(34, 197, 94, 0.3)"
-            }
-          }, "\u{1F7E2} LIVE SESSION") : /* @__PURE__ */ React.createElement("span", {
-            className: "cat-auction-pill",
-            style: {
-              background: "rgba(100,116,139,0.12)",
-              color: "#64748b",
-              border: "1px solid rgba(100,116,139,0.3)"
-            }
-          }, "\u23F3 AWAITING 09:08 IEP")
-        )
+          title: "Untradeable Penny Stock (< \u20B930) \u2014 Trade calls strictly refused"
+        }, "\u26A0\uFE0F < \u20B930 PENNY")
       ),
       /* Right Column: Price on top, Percentages directly underneath with TIGHT 2px gap (NO huge empty space) */
       /* @__PURE__ */ React.createElement(
