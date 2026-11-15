@@ -5772,12 +5772,12 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
     className: "strangle-section",
     style: {
       background: 'var(--card-bg, #ffffff)',
-      border: '1.5px solid var(--accent, #f59e0b)',
+      border: '1.5px solid #10b981',
       borderRadius: '12px',
       padding: '24px',
       marginTop: '28px',
       marginBottom: '28px',
-      boxShadow: '0 4px 20px rgba(245, 158, 11, 0.08)'
+      boxShadow: '0 4px 20px rgba(16, 185, 129, 0.08)'
     }
   },
     /* Header: Heading on Left, History Button + Pop-up on Right */
@@ -6107,131 +6107,55 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
         return /*#__PURE__*/React.createElement("div", {
           key: c.symbol || idx,
           style: {
-            background: 'var(--bg, #f8fafc)',
-            border: '1px solid var(--card-border, #e2e8f0)',
+            background: '#ffffff',
+            border: '1.5px solid #10b981',
             borderRadius: '10px',
             padding: '18px',
             display: 'flex',
             flexDirection: 'column',
-            gap: '14px'
+            gap: '14px',
+            boxShadow: '0 2px 10px rgba(16, 185, 129, 0.08)'
           }
         },
-          /* Card Header */
+          /* Card Header: Symbol on Left with Expiry Date below, Angel One & Basket on Right */
           /*#__PURE__*/React.createElement("div", {
             style: {
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
               borderBottom: '1px solid var(--card-border, #e2e8f0)',
-              paddingBottom: '10px'
+              paddingBottom: '12px'
             }
           },
+            /* Left: Symbol and Expiry Date below it */
             /*#__PURE__*/React.createElement("div", null,
               /*#__PURE__*/React.createElement("div", {
                 style: {
                   fontSize: '18px',
                   fontWeight: 800,
                   color: 'var(--text, #0f172a)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px'
+                  lineHeight: 1.2
                 }
-              }, c.symbol,
-                /*#__PURE__*/React.createElement("span", {
-                  style: {
-                    background: c.symbol === 'BANKNIFTY' ? '#d97706' : '#2563eb',
-                    color: '#ffffff',
-                    fontSize: '10px',
-                    fontWeight: 800,
-                    padding: '2px 8px',
-                    borderRadius: '4px',
-                    letterSpacing: '0.4px'
-                  }
-                }, c.symbol === 'BANKNIFTY' ? '👑 HIGHEST PROFIT (+₹18.6k/wk)' : '🛡️ ROCK SOLID (+₹12.8k/wk)')
-              ),
+              }, c.symbol),
               /*#__PURE__*/React.createElement("div", {
-                style: { fontSize: '11px', color: 'var(--text-muted)', display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap', marginTop: '2px' }
-              },
-                /*#__PURE__*/React.createElement("span", null, `09:20 Spot: ₹${Number(c.spotPrice || 0).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`),
-                liveSpot && /*#__PURE__*/React.createElement("strong", { style: { color: 'var(--text, #0f172a)' } }, `→ Now: ₹${Number(liveSpot).toLocaleString('en-IN', { minimumFractionDigits: 2 })}`),
-                /*#__PURE__*/React.createElement("span", null, `· Lot: ${c.lotSize} Qty`)
-              )
+                style: {
+                  fontSize: '12px',
+                  color: 'var(--text-muted, #64748b)',
+                  fontWeight: 600,
+                  marginTop: '4px'
+                }
+              }, `Expiry: ${c.expiry || "17-NOV-2026"} ${c.symbol === 'BANKNIFTY' ? '(Monthly Expiry)' : '(Weekly Expiry)'}`)
             ),
-            /* Right Side of Header: Live PnL Pill or Entry State */
+
+            /* Right: Angel One & Basket */
             /*#__PURE__*/React.createElement("div", {
-              style: { display: 'flex', alignItems: 'center', gap: '8px' }
+              style: {
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px'
+              }
             },
-              idxLivePnl != null ? /*#__PURE__*/React.createElement("div", {
-                style: {
-                  background: idxLivePnl >= 0 ? '#10b981' : '#ef4444',
-                  color: '#ffffff',
-                  fontSize: '11.5px',
-                  fontWeight: 800,
-                  padding: '4px 10px',
-                  borderRadius: '6px',
-                  whiteSpace: 'nowrap'
-                }
-              }, `🟢 LIVE P&L: ₹${idxLivePnl >= 0 ? '+' : ''}${Number(idxLivePnl).toLocaleString('en-IN')} (+${idxLivePts} pts)`) : /*#__PURE__*/React.createElement("div", {
-                style: {
-                  background: isEntryWindow ? '#10b981' : '#f59e0b',
-                  color: '#ffffff',
-                  fontSize: '11px',
-                  fontWeight: 800,
-                  padding: '4px 10px',
-                  borderRadius: '6px'
-                }
-              }, isEntryWindow ? '⚡ EXECUTE AT 09:20 AM' : (isTradeRunning ? '🟢 POSITION RUNNING' : (isSessionClosed ? '🏁 CLOSED' : '⏳ AWAIT 09:20 AM')))
-            )
-          ),
-
-          /* Entry Guidance Status Banner */
-          /*#__PURE__*/React.createElement("div", {
-            style: {
-              padding: '8px 12px',
-              borderRadius: '6px',
-              background: isEntryWindow ? 'rgba(16, 185, 129, 0.12)' : (isTradeRunning ? 'rgba(59, 130, 246, 0.08)' : 'rgba(245, 158, 11, 0.08)'),
-              border: isEntryWindow ? '1.5px solid #10b981' : (isTradeRunning ? '1px solid #3b82f6' : '1px solid #f59e0b'),
-              fontSize: '11.5px',
-              color: 'var(--text, #0f172a)',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              lineHeight: '1.4'
-            }
-          },
-            /*#__PURE__*/React.createElement("span", { style: { fontSize: '14px' } }, isEntryWindow ? '⚡' : (isTradeRunning ? 'ℹ️' : '⏳')),
-            /*#__PURE__*/React.createElement("span", null,
-              isEntryWindow
-                ? "ACTIVE ENTRY WINDOW (09:20 AM): Execute now at current live prices! Copy complete basket or individual legs below."
-                : (isTradeRunning
-                    ? `09:20 Entry completed. Trade is actively running with +₹${Number(idxLivePnl || 0).toLocaleString('en-IN')} profit. Copy buttons below provide CURRENT LIVE PRICES (LTP) for order tracking.`
-                    : (isSessionClosed
-                        ? "Session completed at 15:15 PM. All positions auto squared off. Next entry tomorrow at 09:20 AM."
-                        : "Awaiting 09:20 AM systematic entry. Live orders arm at 09:18 AM IST."))
-            )
-          ),
-
-          /* Contract Expiry & One-Click Basket Copy Strip */
-          /*#__PURE__*/React.createElement("div", {
-            style: {
-              background: 'rgba(37, 99, 235, 0.07)',
-              border: '1px solid rgba(37, 99, 235, 0.22)',
-              borderRadius: '6px',
-              padding: '8px 12px',
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'center',
-              flexWrap: 'wrap',
-              gap: '8px',
-              fontSize: '11.5px'
-            }
-          },
-            /*#__PURE__*/React.createElement("div", null,
-              /*#__PURE__*/React.createElement("strong", { style: { color: '#1d4ed8' } }, "📅 Expiry Date: "),
-              /*#__PURE__*/React.createElement("span", { style: { fontWeight: 800, color: 'var(--text, #0f172a)' } }, c.expiry || "17-NOV-2026"),
-              /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)', marginLeft: '6px', fontSize: '10.5px' } }, c.symbol === 'BANKNIFTY' ? '(Monthly Expiry)' : '(Weekly Expiry)')
-            ),
-            /*#__PURE__*/React.createElement("div", { style: { display: 'flex', alignItems: 'center', gap: '8px' } },
+              /* Angel One */
               /*#__PURE__*/React.createElement("a", {
                 href: "https://trade.angelone.in",
                 target: "_blank",
@@ -6240,14 +6164,14 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
                   background: '#ff5722',
                   border: '1px solid #e64a19',
                   color: '#ffffff',
-                  fontSize: '11px',
-                  fontWeight: 800,
-                  padding: '6px 11px',
-                  borderRadius: '4px',
+                  fontSize: '11.5px',
+                  fontWeight: 700,
+                  padding: '5px 12px',
+                  borderRadius: '6px',
                   cursor: 'pointer',
-                  display: 'flex',
+                  display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '4px',
+                  gap: '5px',
                   textDecoration: 'none',
                   boxShadow: '0 1px 3px rgba(255, 87, 34, 0.25)',
                   transition: 'all 0.15s ease'
@@ -6264,25 +6188,31 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
                 /*#__PURE__*/React.createElement("span", null, "👼"),
                 /*#__PURE__*/React.createElement("span", null, "Angel One ↗")
               ),
+              /* Basket */
               /*#__PURE__*/React.createElement("button", {
+                type: "button",
                 style: {
-                  background: isEntryWindow ? '#10b981' : '#2563eb',
+                  background: '#2563eb',
                   color: '#ffffff',
-                  border: 'none',
-                  borderRadius: '4px',
-                  padding: '6px 12px',
-                  fontSize: '11px',
-                  fontWeight: 800,
+                  border: '1px solid #1d4ed8',
+                  borderRadius: '6px',
+                  padding: '5px 13px',
+                  fontSize: '11.5px',
+                  fontWeight: 700,
                   cursor: 'pointer',
-                  display: 'flex',
+                  display: 'inline-flex',
                   alignItems: 'center',
-                  gap: '4px'
+                  gap: '5px',
+                  transition: 'all 0.15s ease'
                 },
                 onClick: () => {
                   onCopy && onCopy(liveBasketText);
                 },
-                title: "Click to copy full 4-leg order basket with CURRENT LIVE PRICES"
-              }, isEntryWindow ? "⚡ Copy Basket" : "📋 Copy Basket")
+                title: "Click to copy full 4-leg order basket"
+              },
+                /*#__PURE__*/React.createElement("span", null, "📋"),
+                /*#__PURE__*/React.createElement("span", null, "Basket")
+              )
             )
           ),
 
