@@ -2051,69 +2051,7 @@ const CatalystCard = React.memo(function CatalystCard({
 
     }
 
-  }, categoryName), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, filingTimeFormatted, " (", liveTimeAgo, ")")), (() => {
-
-    const dCard = new Date(Date.now() + 330 * 60000);
-
-    const cardDay = dCard.getUTCDay();
-
-    const cardTNum = dCard.getUTCHours() * 100 + dCard.getUTCMinutes();
-
-    const filingTsNum = Number(c.ts || 0);
-    const dFiling = filingTsNum > 0 ? new Date(filingTsNum + 330 * 60000) : null;
-    const fH = dFiling ? (dFiling.getUTCHours() * 100 + dFiling.getUTCMinutes()) : (c.filingTime ? parseInt(c.filingTime.replace(':', ''), 10) : 0);
-    const isTodayFiling = dFiling ? (dFiling.getUTCDate() === dCard.getUTCDate() && dFiling.getUTCMonth() === dCard.getUTCMonth()) : true;
-
-    let timingLabel = '(Pre-Market)';
-    if (!isTodayFiling || fH >= 1530) {
-      timingLabel = '(Overnight)';
-    } else if (fH >= 915 && fH < 1530) {
-      timingLabel = '(Intraday)';
-    } else {
-      timingLabel = '(Pre-Market)';
-    }
-    const sessionStatus = `${filingTimeFormatted} ${timingLabel}`;
-
-    return /*#__PURE__*/React.createElement("div", {
-
-      style: {
-
-        display: 'flex',
-
-        alignItems: 'center',
-
-        justifyContent: 'space-between',
-
-        fontSize: '9.5px',
-
-        padding: '2px 5px',
-
-        borderRadius: '4px',
-
-        background: 'rgba(0,0,0,0.03)',
-
-        border: '1px solid var(--card-border, #f1f5f9)',
-
-        margin: '1px 0 3px',
-
-        color: 'var(--text-muted)'
-
-      }
-
-    }, /*#__PURE__*/React.createElement("span", null, "\u23F1\uFE0F ", sessionStatus),
-      /*#__PURE__*/React.createElement("div", {
-        style: { display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 700 }
-      },
-        /*#__PURE__*/React.createElement("span", {
-          style: { color: movePct > 0 ? '#16a34a' : movePct < 0 ? '#dc2626' : 'var(--text-muted)' }
-        }, `Day: ${signPct}${movePct.toFixed(1)}%`),
-        /*#__PURE__*/React.createElement("span", { style: { opacity: 0.6 } }, "·"),
-        /*#__PURE__*/React.createElement("span", {
-          style: { color: postNewsMove > 0 ? '#16a34a' : postNewsMove < 0 ? '#dc2626' : 'var(--text-muted)' }
-        }, `Post: ${postSign}${postNewsMove.toFixed(1)}%`)
-      ));
-
-  })(), /*#__PURE__*/React.createElement("div", {
+  }, categoryName), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, filingTimeFormatted, " (", liveTimeAgo, ")")), /*#__PURE__*/React.createElement("div", {
 
     className: "cat-headline-compact",
 
