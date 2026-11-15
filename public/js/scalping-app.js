@@ -158,7 +158,7 @@ function getBiasInfo(c) {
   const pred = String(c.prediction || "").toUpperCase();
   const move1m = Number(c.move1mPct || 0);
   const move5m = Number(c.move5mPct || 0);
-  const movePct = Number(c.movePct || 0);
+  const movePct = Number(c.dayMovePct != null ? c.dayMovePct : c.movePct != null ? c.movePct : c.changePct != null ? c.changePct : 0);
   const p = Number(c.ltp || c.close || c.effectivePrice || 0);
   const vol = Number(c.volume || 0);
   const isPenny = Boolean(c.isPennyStock || p > 0 && p < 20 || /^\d+$/.test(c.symbol));
@@ -545,18 +545,39 @@ function Topbar({
   brokerStatus,
   quotes
 }) {
-  const qNifty = quotes && (quotes.NIFTY || quotes.nifty) || null;
-  const qBank = quotes && (quotes.BANKNIFTY || quotes.banknifty) || null;
-  const niftyPrice = qNifty && qNifty.price != null ? Number(qNifty.price).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "25,144.30";
-  const niftyChg = qNifty ? Number(qNifty.change || 0) : -155.05;
-  const niftyPct = qNifty ? Number(qNifty.pChange || qNifty.changePct || 0) : -0.61;
-  const isNiftyPos = niftyChg >= 0;
-  const niftySub = `${isNiftyPos ? "+" : ""}${niftyChg.toFixed(2)} (${isNiftyPos ? "+" : ""}${niftyPct.toFixed(2)}%)`;
-  const bankPrice = qBank && qBank.price != null ? Number(qBank.price).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "61,034.10";
-  const bankChg = qBank ? Number(qBank.change || 0) : -484.4;
-  const bankPct = qBank ? Number(qBank.pChange || qBank.changePct || 0) : -0.79;
-  const isBankPos = bankChg >= 0;
-  const bankSub = `${isBankPos ? "+" : ""}${bankChg.toFixed(2)} (${isBankPos ? "+" : ""}${bankPct.toFixed(2)}%)`;
+  const cachedQuotes = React.useMemo(() => {
+    try {
+      const c = sessionStorage.getItem("openalgo_live_quotes");
+      return c ? JSON.parse(c) : null;
+    } catch (_) {
+      return null;
+    }
+  }, []);
+  const activeQuotes = quotes || cachedQuotes;
+  React.useEffect(() => {
+    if (quotes && (quotes.NIFTY || quotes.BANKNIFTY)) {
+      try {
+        sessionStorage.setItem("openalgo_live_quotes", JSON.stringify(quotes));
+      } catch (_) {
+      }
+    }
+  }, [quotes]);
+  const qNifty = activeQuotes && (activeQuotes.NIFTY || activeQuotes.nifty) || null;
+  const qBank = activeQuotes && (activeQuotes.BANKNIFTY || activeQuotes.banknifty) || null;
+  const hasLiveNifty = !!(qNifty && qNifty.price != null);
+  const niftyPrice = hasLiveNifty ? Number(qNifty.price).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "\u2014";
+  const hasNiftyChg = hasLiveNifty && (qNifty.change != null || qNifty.pChange != null);
+  const niftyChg = hasNiftyChg ? Number(qNifty.change || 0) : null;
+  const niftyPct = hasNiftyChg ? Number(qNifty.pChange || qNifty.changePct || 0) : null;
+  const isNiftyPos = niftyChg != null ? niftyChg >= 0 : true;
+  const niftySub = hasNiftyChg ? `${isNiftyPos ? "+" : ""}${niftyChg.toFixed(2)} (${isNiftyPos ? "+" : ""}${niftyPct.toFixed(2)}%)` : "\u2014";
+  const hasLiveBank = !!(qBank && qBank.price != null);
+  const bankPrice = hasLiveBank ? Number(qBank.price).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "\u2014";
+  const hasBankChg = hasLiveBank && (qBank.change != null || qBank.pChange != null);
+  const bankChg = hasBankChg ? Number(qBank.change || 0) : null;
+  const bankPct = hasBankChg ? Number(qBank.pChange || qBank.changePct || 0) : null;
+  const isBankPos = bankChg != null ? bankChg >= 0 : true;
+  const bankSub = hasBankChg ? `${isBankPos ? "+" : ""}${bankChg.toFixed(2)} (${isBankPos ? "+" : ""}${bankPct.toFixed(2)}%)` : "\u2014";
   return /* @__PURE__ */ React.createElement(
     "header",
     {
@@ -640,31 +661,40 @@ function Topbar({
             className: "topbar-index-col",
             title: "NIFTY 50 Live Index Quote"
           },
-          /* Top row: NIFTY (Not bold - Angel One clean medium weight) */
+          /* Top row: NIFTY */
           /* @__PURE__ */ React.createElement("span", {
             className: "topbar-index-title",
             style: { fontWeight: 500, fontSize: "12px", color: "#1E293B", textTransform: "uppercase" }
           }, "NIFTY"),
-          /* Bottom row: 25,144.30 ▼ -155.05 (-0.61%) */
+          /* Bottom row: Live price & change, or lines (—) if not live */
           /* @__PURE__ */ React.createElement(
             "div",
             {
-              className: `topbar-index-data ${isNiftyPos ? "positive" : "negative"}`
+              className: `topbar-index-data ${hasNiftyChg ? isNiftyPos ? "positive" : "negative" : ""}`
             },
-            /* Main price: soft lighter red or green */
+            /* Main price */
             /* @__PURE__ */ React.createElement("span", {
               className: "index-price",
-              style: { color: isNiftyPos ? "#10B981" : "#D64D4D", fontWeight: 600, fontSize: "12.5px" }
+              style: {
+                color: hasNiftyChg ? isNiftyPos ? "#10B981" : "#D64D4D" : "var(--text, #1E293B)",
+                fontWeight: 600,
+                fontSize: "12.5px"
+              }
             }, niftyPrice),
             /* Triangle */
-            /* @__PURE__ */ React.createElement("span", {
+            hasNiftyChg && /* @__PURE__ */ React.createElement("span", {
               className: "topbar-index-triangle",
               style: { color: isNiftyPos ? "#10B981" : "#D64D4D", fontSize: "8px" }
             }, isNiftyPos ? "\u25B2" : "\u25BC"),
-            /* Change & Percentage: Angel One light black / charcoal grey */
+            /* Change & Percentage */
             /* @__PURE__ */ React.createElement("span", {
               className: "index-change",
-              style: { color: "#475569", fontWeight: 500, fontSize: "11.5px", marginLeft: "3px" }
+              style: {
+                color: "var(--text-muted, #64748b)",
+                fontWeight: 500,
+                fontSize: "11.5px",
+                marginLeft: hasNiftyChg ? "3px" : "0"
+              }
             }, niftySub)
           )
         ),
@@ -679,35 +709,43 @@ function Topbar({
             className: "topbar-index-col",
             title: "BANKNIFTY Live Index Quote"
           },
-          /* Top row: BANKNIFTY (Not bold - Angel One clean medium weight) */
+          /* Top row: BANKNIFTY */
           /* @__PURE__ */ React.createElement("span", {
             className: "topbar-index-title",
             style: { fontWeight: 500, fontSize: "12px", color: "#1E293B", textTransform: "uppercase" }
           }, "BANKNIFTY"),
-          /* Bottom row: 61,034.10 ▼ -484.40 (-0.79%) */
+          /* Bottom row: Live price & change, or lines (—) if not live */
           /* @__PURE__ */ React.createElement(
             "div",
             {
-              className: `topbar-index-data ${isBankPos ? "positive" : "negative"}`
+              className: `topbar-index-data ${hasBankChg ? isBankPos ? "positive" : "negative" : ""}`
             },
-            /* Main price: soft lighter red or green */
+            /* Main price */
             /* @__PURE__ */ React.createElement("span", {
               className: "index-price",
-              style: { color: isBankPos ? "#10B981" : "#D64D4D", fontWeight: 600, fontSize: "12.5px" }
+              style: {
+                color: hasBankChg ? isBankPos ? "#10B981" : "#D64D4D" : "var(--text, #1E293B)",
+                fontWeight: 600,
+                fontSize: "12.5px"
+              }
             }, bankPrice),
             /* Triangle */
-            /* @__PURE__ */ React.createElement("span", {
+            hasBankChg && /* @__PURE__ */ React.createElement("span", {
               className: "topbar-index-triangle",
               style: { color: isBankPos ? "#10B981" : "#D64D4D", fontSize: "8px" }
             }, isBankPos ? "\u25B2" : "\u25BC"),
-            /* Change & Percentage: Angel One light black / charcoal grey */
+            /* Change & Percentage */
             /* @__PURE__ */ React.createElement("span", {
               className: "index-change",
-              style: { color: "#475569", fontWeight: 500, fontSize: "11.5px", marginLeft: "3px" }
+              style: {
+                color: "var(--text-muted, #64748b)",
+                fontWeight: 500,
+                fontSize: "11.5px",
+                marginLeft: hasBankChg ? "3px" : "0"
+              }
             }, bankSub)
           )
         ),
-        /* Down Arrow Button [ ⌵ ] */
         /* @__PURE__ */ React.createElement(
           "button",
           {
@@ -991,35 +1029,58 @@ const CatalystCard = React.memo(function CatalystCard2({
     },
     /* @__PURE__ */ React.createElement("div", {
       className: "cat-row-top"
-    }, /* @__PURE__ */ React.createElement("div", {
-      className: "cat-sym-wrap"
-    }, /* @__PURE__ */ React.createElement("span", {
-      className: `cat-symbol-title ${isCopied ? "copied-flash" : ""}`,
-      onClick: () => onCopy(c.symbol),
-      title: `Tap to copy ${c.symbol}`
-    }, c.symbol, isCopied && /* @__PURE__ */ React.createElement("span", {
-      className: "cat-copied-badge"
-    }, "\u2713")), /* @__PURE__ */ React.createElement("span", {
-      className: "cat-prob-badge",
-      style: {
-        background: probBg,
-        color: probColor,
-        border: `1px solid ${probBorder}`
+    }, /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        className: "cat-sym-wrap",
+        style: { display: "flex", alignItems: "center", gap: "6px" }
       },
-      title: `ML & Event Study Probability: ${probVal}%`
-    }, isBull ? "\u{1F7E2}" : isBear ? "\u{1F534}" : "\u26AA", " ", probVal, "%"), isUntradeablePenny && /* @__PURE__ */ React.createElement("span", {
-      style: {
-        fontSize: "10px",
-        fontWeight: 700,
-        background: "rgba(239, 68, 68, 0.1)",
-        color: "#dc2626",
-        border: "1px solid rgba(239, 68, 68, 0.3)",
-        padding: "1px 5px",
-        borderRadius: "4px",
-        letterSpacing: "0.2px"
-      },
-      title: "Untradeable Penny Stock (< \u20B930) \u2014 Trade calls strictly refused"
-    }, "\u26A0\uFE0F < \u20B930 PENNY")), /* @__PURE__ */ React.createElement("div", {
+      /* @__PURE__ */ React.createElement("span", {
+        className: `cat-symbol-title ${isCopied ? "copied-flash" : ""}`,
+        onClick: () => onCopy(c.symbol),
+        title: `Tap to copy ${c.symbol}`
+      }, c.symbol, isCopied && /* @__PURE__ */ React.createElement("span", {
+        className: "cat-copied-badge"
+      }, "\u2713")),
+      (() => {
+        const tier = getCompanyTier(c.symbol);
+        if (!tier) return null;
+        return /* @__PURE__ */ React.createElement("span", {
+          style: {
+            fontSize: "11px",
+            fontWeight: 600,
+            color: "var(--text-muted, #64748b)",
+            whiteSpace: "nowrap",
+            background: "none",
+            border: "none",
+            padding: 0
+          },
+          title: `${tier.name} Company`
+        }, tier.name);
+      })(),
+      /* @__PURE__ */ React.createElement("span", {
+        className: "cat-prob-badge",
+        style: {
+          background: probBg,
+          color: probColor,
+          border: `1px solid ${probBorder}`
+        },
+        title: `ML & Event Study Probability: ${probVal}%`
+      }, isBull ? "\u{1F7E2}" : isBear ? "\u{1F534}" : "\u26AA", " ", probVal, "%"),
+      isUntradeablePenny && /* @__PURE__ */ React.createElement("span", {
+        style: {
+          fontSize: "10px",
+          fontWeight: 700,
+          background: "rgba(239, 68, 68, 0.1)",
+          color: "#dc2626",
+          border: "1px solid rgba(239, 68, 68, 0.3)",
+          padding: "1px 5px",
+          borderRadius: "4px",
+          letterSpacing: "0.2px"
+        },
+        title: "Untradeable Penny Stock (< \u20B930) \u2014 Trade calls strictly refused"
+      }, "\u26A0\uFE0F < \u20B930 PENNY")
+    ), /* @__PURE__ */ React.createElement("div", {
       className: `cat-price-val ${flash}`
     }, ltp > 0 ? `\u20B9${ltp.toFixed(2)}` : "Price pending")),
     /* @__PURE__ */ React.createElement("div", {
@@ -1235,10 +1296,6 @@ const CatalystCard = React.memo(function CatalystCard2({
         fontStyle: "italic"
       }
     }, `\u{1F56F}\uFE0F ${c.fiveCandleVerdict}`),
-    /* @__PURE__ */ React.createElement("div", {
-      className: "cat-reason-compact",
-      title: finalThesisText
-    }, finalThesisText),
     /* @__PURE__ */ React.createElement("div", {
       className: "cat-buttons-compact"
     }, /* @__PURE__ */ React.createElement("div", {
@@ -2428,7 +2485,12 @@ function getClientMoveTiming(c, ltp, movePct, postNewsMove) {
   let preNewsMove;
   if (isPreOpenFiling) {
     if (!isMarketOpenNow) {
-      effPost = 0;
+      const rawPost = c.postNewsMovePct != null ? Number(c.postNewsMovePct) : null;
+      if (rawPost != null && Math.abs(rawPost) >= 0.01) {
+        effPost = rawPost;
+      } else {
+        effPost = 0;
+      }
       preNewsMove = 0;
     } else {
       const rawPost = c.postNewsMovePct != null ? Number(c.postNewsMovePct) : null;
@@ -2446,7 +2508,7 @@ function getClientMoveTiming(c, ltp, movePct, postNewsMove) {
   let badgeBg = "rgba(100, 116, 139, 0.08)";
   let badgeBorder = "rgba(100, 116, 139, 0.2)";
   let detail = "Stock has not moved post-news.";
-  if (isPreOpenFiling && !isMarketOpenNow) {
+  if (isPreOpenFiling && !isMarketOpenNow && effPost === 0) {
     badgeLabel = "0.0%";
     badgeColor = "#64748b";
     badgeBg = "rgba(100, 116, 139, 0.08)";
@@ -3002,7 +3064,7 @@ function getCompanyTier(symbol) {
     return { name: "NIFTY 50", score: 1e3, color: "var(--text-muted, #64748b)" };
   }
   if (NIFTY_NEXT_50_SYMBOLS.has(sym)) {
-    return { name: "NEXT 50", score: 800, color: "var(--text-muted, #64748b)" };
+    return { name: "NIFTY 100", score: 800, color: "var(--text-muted, #64748b)" };
   }
   if (NIFTY_MIDCAP_150_SYMBOLS.has(sym)) {
     return { name: "MIDCAP", score: 600, color: "var(--text-muted, #64748b)" };
@@ -3047,6 +3109,37 @@ function getNewsScopeScore(c) {
   if (isGeneralUpdate) score -= 40;
   return score;
 }
+function getCatalystProbability(c) {
+  if (!c) return 0;
+  const labelStr = String((c.badge || "") + " " + (c.actionBtnLabel || "") + " " + (c.tradeStatus || ""));
+  if (/already\s+(?:moved|dumped)|priced\s+in|do\s+not\s+chase|stale|routine|untradeable/i.test(labelStr)) {
+    return 0;
+  }
+  const tradeMatch = labelStr.match(/(?:buy|sell|long|short)\s*(\d+)%/i);
+  if (tradeMatch) {
+    return parseInt(tradeMatch[1], 10);
+  }
+  if (c.financialComparison && c.financialComparison.convictionProb) {
+    const grade = c.financialComparison.strengthGrade;
+    if (grade === "BLOWOUT_BEAT" || grade === "STRONG_BEAT" || grade === "SEVERE_MISS") {
+      return Number(c.financialComparison.convictionProb);
+    }
+  }
+  const bias = getBiasInfo(c);
+  if (bias.isUntradeable || bias.isRoutine || bias.isStaleYesterday || bias.hasAlreadyMoved || bias.hasDownsideExhaustion) {
+    return 0;
+  }
+  if (bias.isBlowoutBeat) {
+    return Math.max(95, bias.conf || 90);
+  }
+  if (bias.takeTrade || bias.isBull || bias.isBear || c.tradeStatus === "TAKE_TRADE_BUY" || c.tradeStatus === "TAKE_TRADE_SHORT") {
+    return Number(bias.conf || c.confidence || 88);
+  }
+  if (c.confidence && Number(c.confidence) > 50) {
+    return Number(c.confidence);
+  }
+  return 0;
+}
 function TopNewsSquareBox({
   catalysts,
   onCopy,
@@ -3055,14 +3148,15 @@ function TopNewsSquareBox({
   const [sortMode, setSortMode] = React.useState(() => {
     try {
       const saved = localStorage.getItem("growbetter_news_sort_mode");
-      if (saved === "news" || saved === "company" || saved === "index") return saved;
-      return "normal";
+      if (saved === "probability" || saved === "company" || saved === "index") return saved;
+      if (saved === "news") return "probability";
+      return "probability";
     } catch (e) {
-      return "normal";
+      return "probability";
     }
   });
   const handleSortChange = (mode) => {
-    const isCurrentlyActive = mode === "news" && sortMode === "news" || (mode === "company" || mode === "index") && (sortMode === "company" || sortMode === "index");
+    const isCurrentlyActive = mode === "probability" && sortMode === "probability" || (mode === "company" || mode === "index") && (sortMode === "company" || sortMode === "index");
     const nextMode = isCurrentlyActive ? "normal" : mode;
     setSortMode(nextMode);
     try {
@@ -3074,7 +3168,7 @@ function TopNewsSquareBox({
   const ist = new Date(nowMs + 330 * 6e4);
   const day = ist.getUTCDay();
   const tNum = ist.getUTCHours() * 100 + ist.getUTCMinutes();
-  const isLiveMarket = day !== 0 && day !== 6 && tNum >= 915 && tNum < 1530;
+  const isLiveMarket2 = day !== 0 && day !== 6 && tNum >= 915 && tNum < 1530;
   const todayMidnightMs = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate(), 0, 0, 0) - 330 * 6e4;
   const cutoffStartMs = React.useMemo(() => {
     const curHour = ist.getUTCHours();
@@ -3105,12 +3199,15 @@ function TopNewsSquareBox({
       const isFresh = ts > 0 && nowMs - ts < 30 * 60 * 1e3;
       const isUntradeableStrict = !isFresh && c.isUntradeable;
       if (c.isPennyStock || isUntradeableStrict || p > 0 && p < 20 || /^\d+$/.test(c.symbol)) return false;
+      if (c.isFutureScheduled) return false;
+      const todayIsoStr = new Date(nowMs + 330 * 6e4).toISOString().slice(0, 10);
+      if (c.isoDate && c.isoDate > todayIsoStr) return false;
       if (c.symbol === "BSE" && !/bse\s+limited/i.test((c.title || "") + " " + (c.description || ""))) return false;
       if (c.symbol === "NSE" && !/national\s+stock\s+exchange/i.test((c.title || "") + " " + (c.description || ""))) return false;
       if (c.symbol === "MCX" && !/multi\s+commodity\s+exchange/i.test((c.title || "") + " " + (c.description || ""))) return false;
       if (!isFresh && v > 0 && v < 2e4) return false;
       if (ts > 0 && ts < cutoffStartMs) return false;
-      if (isLiveMarket && ts > 0 && ts < todayMidnightMs) return false;
+      if (isLiveMarket2 && ts > 0 && ts < todayMidnightMs) return false;
       const text = ((c.title || "") + " " + (c.description || "") + " " + (c.kind || "") + " " + (c.category || "")).toLowerCase();
       const isGenericSubmission = /has submitted to the exchange.*?financial results|submission of (?:unaudited|audited|financial) results|financial results for (?:the )?(?:quarter|period|half)|in terms of regulation 30 read with|pursuant to regulations? (?:30|51)|newspaper publication|erratum|rectification of inadvertent|press release dated .*?press release on unau/i.test(text);
       const isCompliancePaperwork = /regulation\s*29|regulation\s*47|prior\s+intimation\s+of\s+board|meeting\s+of\s+the\s+board\s+of\s+directors\s+to\s+consider|audio\s+recording|transcript\s+of|concall\s+transcript|loss\s+of\s+share\s+certificates?|duplicate\s+share\s+certificate|allotment\s+of\s+(?:non-convertible\s+)?debentures|commercial\s+paper/i.test(text);
@@ -3134,14 +3231,27 @@ function TopNewsSquareBox({
         if (tierB.score !== tierA.score) {
           return tierB.score - tierA.score;
         }
-        const scopeA = getNewsScopeScore(a);
-        const scopeB = getNewsScopeScore(b);
-        if (scopeB !== scopeA) {
-          return scopeB - scopeA;
+        const probA = getCatalystProbability(a);
+        const probB = getCatalystProbability(b);
+        if (probB !== probA) {
+          return probB - probA;
         }
+        const moveA = Math.abs(Number(a.postNewsMovePct || a.movePct || 0));
+        const moveB = Math.abs(Number(b.postNewsMovePct || b.movePct || 0));
+        if (moveB !== moveA) return moveB - moveA;
         return tsB - tsA;
       }
-      if (sortMode === "news") {
+      if (sortMode === "probability" || sortMode === "news") {
+        const probA = getCatalystProbability(a);
+        const probB = getCatalystProbability(b);
+        if (probB !== probA) {
+          return probB - probA;
+        }
+        const moveA = Math.abs(Number(a.postNewsMovePct || a.movePct || 0));
+        const moveB = Math.abs(Number(b.postNewsMovePct || b.movePct || 0));
+        if (moveB !== moveA) {
+          return moveB - moveA;
+        }
         const scopeA = getNewsScopeScore(a);
         const scopeB = getNewsScopeScore(b);
         if (scopeB !== scopeA) {
@@ -3151,14 +3261,14 @@ function TopNewsSquareBox({
       }
       return tsB - tsA;
     }).slice(0, 50);
-  }, [catalysts, nowMs, isLiveMarket, todayMidnightMs, cutoffStartMs, sortMode]);
+  }, [catalysts, nowMs, isLiveMarket2, todayMidnightMs, cutoffStartMs, sortMode]);
   return /* @__PURE__ */ React.createElement("div", {
     className: "top-news-square-box"
   }, /* @__PURE__ */ React.createElement(
     "div",
     {
       className: "top-news-box-head",
-      style: { display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "8px" }
+      style: { display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "nowrap", gap: "8px", height: "32px", minHeight: "32px", maxHeight: "32px", boxSizing: "border-box" }
     },
     /* @__PURE__ */ React.createElement("div", {
       className: "top-news-box-title"
@@ -3184,11 +3294,11 @@ function TopNewsSquareBox({
       }, "Priority by:"),
       /* @__PURE__ */ React.createElement("button", {
         type: "button",
-        onClick: () => handleSortChange("news"),
+        onClick: () => handleSortChange("probability"),
         style: {
           fontSize: "11px",
           fontWeight: 700,
-          minWidth: "66px",
+          minWidth: "82px",
           height: "24px",
           padding: "3px 12px",
           display: "inline-flex",
@@ -3199,13 +3309,13 @@ function TopNewsSquareBox({
           borderRadius: "6px",
           cursor: "pointer",
           boxSizing: "border-box",
-          border: sortMode === "news" ? "1px solid #86efac" : "1px solid var(--border-color, #cbd5e1)",
-          background: sortMode === "news" ? "rgba(34, 197, 94, 0.10)" : "transparent",
-          color: sortMode === "news" ? "#16a34a" : "var(--text-muted, #64748b)",
+          border: sortMode === "probability" ? "1px solid #86efac" : "1px solid var(--border-color, #cbd5e1)",
+          background: sortMode === "probability" ? "rgba(34, 197, 94, 0.10)" : "transparent",
+          color: sortMode === "probability" ? "#16a34a" : "var(--text-muted, #64748b)",
           transition: "all 0.15s ease"
         },
-        title: sortMode === "news" ? "Active. Click again to return to Normal Live News" : "Priority by News: High-impact corporate catalysts first (Blowout Results, Order Wins, Acquisitions, Dividends)"
-      }, "News"),
+        title: sortMode === "probability" ? "Active. Click again to return to Normal Live News" : "Priority by Probability: Highest trade conviction & probability calls first (Buy 95%, Buy 92%, Buy 90%, Sell 88%)"
+      }, "Probability"),
       /* @__PURE__ */ React.createElement("button", {
         type: "button",
         onClick: () => handleSortChange("company"),
@@ -3257,7 +3367,7 @@ function TopNewsSquareBox({
     const pred = String(c.prediction || "").toUpperCase();
     const auc = c.auctionAssessment || null;
     const ltp = Number(c.ltp || c.price || 0);
-    const movePct = Number(c.movePct || 0);
+    const movePct = Number(c.dayMovePct != null ? c.dayMovePct : c.movePct != null ? c.movePct : c.changePct != null ? c.changePct : 0);
     const move1m = Number(c.move1mPct || 0);
     const move5m = Number(c.move5mPct || 0);
     const signPct = movePct > 0 ? "+" : "";
@@ -3352,10 +3462,10 @@ function TopNewsSquareBox({
         btnLabel = "Results (Tape Watch)";
         pillClass = "watch";
       } else if (takeTrade && isBear) {
-        btnLabel = isLiveMarket ? c.actionBtnLabel || `Sell ${conf}%` : `Sell ${conf}%`;
+        btnLabel = isLiveMarket2 ? c.actionBtnLabel || `Sell ${conf}%` : `Sell ${conf}%`;
         pillClass = "sell";
       } else if (takeTrade && isBull) {
-        btnLabel = isLiveMarket ? c.actionBtnLabel || `Buy ${conf}%` : `Buy ${conf}%`;
+        btnLabel = isLiveMarket2 ? c.actionBtnLabel || `Buy ${conf}%` : `Buy ${conf}%`;
         pillClass = "buy";
       } else {
         btnLabel = "Results (Tape Watch)";
@@ -3366,7 +3476,7 @@ function TopNewsSquareBox({
         btnLabel = "Awaiting Tape Impact";
         pillClass = "watch";
       } else {
-        btnLabel = isLiveMarket ? c.actionBtnLabel || `Buy ${conf}%` : auc && auc.actionBtnLabel ? auc.actionBtnLabel : `Buy ${conf}%`;
+        btnLabel = isLiveMarket2 ? c.actionBtnLabel || `Buy ${conf}%` : auc && auc.actionBtnLabel ? auc.actionBtnLabel : `Buy ${conf}%`;
         pillClass = "buy";
       }
     } else if (takeTrade && isBear) {
@@ -3374,7 +3484,7 @@ function TopNewsSquareBox({
         btnLabel = "Awaiting Tape Impact";
         pillClass = "watch";
       } else {
-        btnLabel = isLiveMarket ? c.actionBtnLabel || `Sell ${conf}%` : auc && auc.actionBtnLabel ? auc.actionBtnLabel : `Sell ${conf}%`;
+        btnLabel = isLiveMarket2 ? c.actionBtnLabel || `Sell ${conf}%` : auc && auc.actionBtnLabel ? auc.actionBtnLabel : `Sell ${conf}%`;
         pillClass = "sell";
       }
     } else if ((hasDownsideExhaustion || effNewsMove <= -3.8) && effNewsMove <= -2) {
@@ -3420,7 +3530,7 @@ function TopNewsSquareBox({
       return false;
     })();
     const rawBadge = auc && auc.badge ? auc.badge : null;
-    const displayAucBadge = rawBadge ? isLiveMarket || isFilingIntraday ? rawBadge.replace(/09:08\s*/g, "LIVE ") : rawBadge : null;
+    const displayAucBadge = rawBadge ? isLiveMarket2 || isFilingIntraday ? rawBadge.replace(/09:08\s*/g, "LIVE ") : rawBadge : null;
     const showAucBadge = Boolean(displayAucBadge) && !isNewspaper && !isBoardMeeting && !isConcall && !isSast;
     return /* @__PURE__ */ React.createElement(
       "div",
@@ -3471,70 +3581,86 @@ function TopNewsSquareBox({
               }, tier.name);
             })()
           ),
-          /* Row 2: LTP Price and Day Move % (In Next Line, Plain text, NO background box) */
-          ltp > 0 && /* @__PURE__ */ React.createElement(
-            "div",
-            {
-              style: { display: "flex", alignItems: "center", gap: "6px" }
-            },
-            /* @__PURE__ */ React.createElement("span", {
-              className: "top-news-price",
-              style: { fontWeight: 800, fontSize: "12px" }
-            }, `\u20B9${ltp.toFixed(2)}`),
-            /* Day Percentage: pure text, NO "Day" label, NO background box */
-            /* @__PURE__ */ React.createElement("span", {
-              style: {
-                fontSize: "11px",
-                fontWeight: 600,
-                color: movePct > 0 ? "#16a34a" : movePct < 0 ? "#dc2626" : "#64748b",
-                fontVariantNumeric: "tabular-nums",
-                whiteSpace: "nowrap",
-                background: "none",
-                border: "none",
-                padding: 0
+          /* Row 2: Price ▲/▼ point_change (pct%) — exactly matching user image: 7,054.50 ▲ +131.50 (+1.90%), ALL IN A LINE with SAME COLORING, NO ₹ symbol */
+          ltp > 0 && (() => {
+            const isPos = movePct > 0;
+            const isNeg = movePct < 0;
+            const moveColor = isPos ? "#059669" : isNeg ? "#dc2626" : "var(--text-muted, #64748b)";
+            const formattedLtp = ltp.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            let dayChgVal = c.change != null ? Number(c.change) : c.dayChange != null ? Number(c.dayChange) : null;
+            if (dayChgVal == null && ltp > 0 && Math.abs(movePct) >= 1e-3) {
+              const prevClose = ltp / (1 + movePct / 100);
+              dayChgVal = ltp - prevClose;
+            }
+            const hasPointChg = dayChgVal != null && Math.abs(dayChgVal) >= 0.01;
+            const pointStr = hasPointChg ? `${isPos ? "+" : isNeg ? "-" : ""}${Math.abs(dayChgVal).toFixed(2)}` : "";
+            const pctStr = `(${isPos ? "+" : isNeg ? "-" : ""}${Math.abs(movePct).toFixed(2)}%)`;
+            const chgCombined = hasPointChg ? `${pointStr} ${pctStr}` : `${isPos ? "+" : isNeg ? "-" : ""}${Math.abs(movePct).toFixed(1)}%`;
+            return /* @__PURE__ */ React.createElement(
+              "div",
+              {
+                style: {
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "5px",
+                  color: "inherit",
+                  lineHeight: 1.2
+                },
+                title: `Full Day session move: ${isPos ? "+" : isNeg ? "-" : ""}${Math.abs(movePct).toFixed(2)}%`
               },
-              title: `Full Day session move from 09:15 open: ${signPct}${movePct.toFixed(2)}%`
-            }, `${signPct}${movePct.toFixed(1)}%`)
-          )
+              /* Main Value: Price without ₹ symbol (ONLY THIS IS RED OR GREEN!) */
+              /* @__PURE__ */ React.createElement("span", {
+                style: {
+                  fontWeight: 700,
+                  fontSize: "12px",
+                  color: moveColor,
+                  fontVariantNumeric: "tabular-nums"
+                }
+              }, formattedLtp),
+              /* Triangle indicator in matching color */
+              (isPos || isNeg) && /* @__PURE__ */ React.createElement("span", {
+                style: {
+                  fontSize: "8px",
+                  color: moveColor,
+                  lineHeight: 1
+                }
+              }, isPos ? "\u25B2" : "\u25BC"),
+              /* Remaining Values (point change & percentage) — NOT RED OR GREEN, clean slate/grey text! */
+              /* @__PURE__ */ React.createElement("span", {
+                style: {
+                  fontSize: "11px",
+                  fontWeight: 500,
+                  color: "var(--text-muted, #64748b)",
+                  fontVariantNumeric: "tabular-nums",
+                  whiteSpace: "nowrap"
+                }
+              }, chgCombined)
+            );
+          })()
         ),
-        /* Right side: Two percentages at UP (NO background boxes) */
+        /* Right side: Row 1 = Buy Signal, Row 2 (BELOW BUY) = After-News Moved % */
         /* @__PURE__ */ React.createElement(
           "div",
           {
             className: "top-news-item-right",
             style: {
               display: "flex",
-              alignItems: "center",
-              justifyContent: "flex-end",
-              gap: "6px",
+              flexDirection: "column",
+              alignItems: "flex-end",
+              justifyContent: "center",
+              gap: "2px",
               flexShrink: 0,
               textAlign: "right"
             }
           },
-          /* Value 1: Percentage move pill (Clean text, NO box) */
-          /* @__PURE__ */ React.createElement("span", {
-            style: {
-              fontSize: "11px",
-              fontWeight: 700,
-              color: timingAI.badgeColor || "#64748b",
-              background: "none",
-              border: "none",
-              padding: 0,
-              margin: 0,
-              fontVariantNumeric: "tabular-nums",
-              whiteSpace: "nowrap",
-              lineHeight: 1.2
-            },
-            title: timingAI.detail || ""
-          }, timingAI.badgeLabel),
-          /* Value 2: Trade action / probability / move % (Clean text, NO box) */
+          /* Row 1: Trade action / Buy Signal (e.g. Buy 92%) */
           (() => {
             const isRoutineBtn = /routine|watch|stale|already|untradeable/i.test(btnLabel);
             const isSellAction = !isRoutineBtn && (isBear || c.tradeStatus === "TAKE_TRADE_SHORT" || /sell|short/i.test(btnLabel) && !isBull) && !isBull;
             const isBuyAction = !isRoutineBtn && !isSellAction && (isBull || c.tradeStatus === "TAKE_TRADE_BUY" || /buy|long/i.test(btnLabel));
             const safeBtnLabel = isBull && /fade|short|sell/i.test(btnLabel) ? `Buy ${conf}%` : btnLabel;
             const pClass = isSellAction ? "sell" : isBuyAction ? "buy" : "watch";
-            const txtColor = isSellAction ? "#dc2626" : isBuyAction ? "#16a34a" : "var(--text-muted, #64748b)";
+            const txtColor = isSellAction ? "#dc2626" : isBuyAction ? "#059669" : "var(--text-muted, #64748b)";
             return /* @__PURE__ */ React.createElement("span", {
               className: `top-news-trade-pill ${pClass}`,
               style: {
@@ -3550,6 +3676,36 @@ function TopNewsSquareBox({
                 lineHeight: 1.2
               }
             }, safeBtnLabel);
+          })(),
+          /* Row 2 (BELOW BUY): After-news percentage changed (NOT day PnL!) */
+          (() => {
+            if (!isLiveMarket2 || isNonMarketHour || c.isFutureScheduled) return null;
+            const effAfterNews = (() => {
+              if (c.postNewsMovePct != null) return Number(c.postNewsMovePct);
+              if (timingAI && timingAI.postNewsMovePct != null) return Number(timingAI.postNewsMovePct);
+              return null;
+            })();
+            if (effAfterNews == null) return null;
+            const isAfterPos = effAfterNews > 0;
+            const isAfterNeg = effAfterNews < 0;
+            const afterColor = isAfterPos ? "#059669" : isAfterNeg ? "#dc2626" : "var(--text-muted, #64748b)";
+            const afterSign = isAfterPos ? "+" : "";
+            const afterLabel = `${afterSign}${effAfterNews.toFixed(1)}%`;
+            return /* @__PURE__ */ React.createElement("span", {
+              style: {
+                fontSize: "11px",
+                fontWeight: 700,
+                color: afterColor,
+                background: "none",
+                border: "none",
+                padding: 0,
+                margin: 0,
+                fontVariantNumeric: "tabular-nums",
+                whiteSpace: "nowrap",
+                lineHeight: 1.2
+              },
+              title: `Stock move after news announcement: ${afterSign}${effAfterNews.toFixed(2)}%`
+            }, afterLabel);
           })()
         )
       ),
@@ -3593,8 +3749,8 @@ AI Timing: ${timingAI.detail}` : ""}`
             flexShrink: 0,
             textAlign: "right"
           },
-          title: isNonMarketHour ? c.filingTime ? `Pre-Market filing (${c.filingTime})` : "Pre-Market News" : c.filingTime ? `Filing timestamp: ${c.filingTime}` : ""
-        }, isNonMarketHour ? "Pre-Market" : c.filingTime ? c.filingTime.toUpperCase().includes("IST") ? c.filingTime : `${c.filingTime} IST` : c.timeAgo || "Recent")
+          title: !isLiveMarket2 || isNonMarketHour ? "Pre-Market News (Market is currently closed)" : c.filingTime ? `Filing timestamp: ${c.filingTime}` : ""
+        }, !isLiveMarket2 || isNonMarketHour || c.isPreMarket || c.isOvernight ? "Pre-Market" : c.filingTime ? c.filingTime.toUpperCase().includes("IST") ? c.filingTime : `${c.filingTime} IST` : c.timeAgo || "Recent")
       )
     );
   })));
@@ -3634,6 +3790,15 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+  const formatDisplayDate = (iso) => {
+    if (!iso) return "";
+    const parts = iso.split("-");
+    if (parts.length !== 3) return iso;
+    const day = parseInt(parts[2], 10);
+    const m = parseInt(parts[1], 10) - 1;
+    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    return `${day} ${months[m] || ""}`;
+  };
   const toggleType = (typeKey) => {
     if (typeKey === "ALL") {
       setSelectedTypes(["ALL"]);
@@ -3676,7 +3841,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
       december: 11
     };
     const cleaned = rawText.replace(/(?:quarter|half[\s-]*year|year|period)\s*(?:and\s*half[\s-]*year)?\s*ended\s*(?:on)?\s*\d{1,2}(?:st|nd|rd|th)?\s*[a-z]+(?:\s*\d{4})?/gi, " ").replace(/(?:quarter|half[\s-]*year|year|period)\s*(?:and\s*half[\s-]*year)?\s*ended\s*(?:on)?\s*[a-z]+\s*\d{1,2}(?:st|nd|rd|th)?(?:\s*\d{4})?/gi, " ").replace(/(?:quarter|half[\s-]*year|year|period)\s*(?:and\s*half[\s-]*year)?\s*ended\s*(?:on)?\s*\d{1,2}[-/]\d{1,2}[-/]\d{2,4}/gi, " ");
-    const numMatch = cleaned.match(/\b(\d{1,2})[-/](\d{1,2})[-/](\d{4})\b/);
+    const numMatch = cleaned.match(/\b(\d{1,2})[-/](d{1,2})[-/](\d{4})\b/);
     if (numMatch) {
       const day = parseInt(numMatch[1], 10);
       const m = parseInt(numMatch[2], 10) - 1;
@@ -3690,14 +3855,14 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
             eventDateStr: `${day} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]}`
           };
         }
-        return { isPastOrFar: true };
       }
     }
-    const d1 = cleaned.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)(?:\s+(\d{4}))?\b/i);
-    if (d1) {
-      const day = parseInt(d1[1], 10);
-      const m = monthMap[d1[2].toLowerCase()];
-      const y = d1[3] ? parseInt(d1[3], 10) : 2026;
+    const wordMatch1 = cleaned.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+([a-z]+)(?:\s*,?\s*(\d{4}))?\b/i);
+    if (wordMatch1) {
+      const day = parseInt(wordMatch1[1], 10);
+      const mStr = wordMatch1[2].toLowerCase();
+      const m = monthMap[mStr];
+      const y = wordMatch1[3] ? parseInt(wordMatch1[3], 10) : 2026;
       if (m !== void 0 && day >= 1 && day <= 31) {
         const dt = new Date(Date.UTC(y, m, day, 12, 0, 0));
         const t = dt.getTime();
@@ -3707,14 +3872,14 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
             eventDateStr: `${day} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]}`
           };
         }
-        return { isPastOrFar: true };
       }
     }
-    const d2 = cleaned.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{1,2})(?:st|nd|rd|th)?(?:\s*,?\s*(\d{4}))?\b/i);
-    if (d2) {
-      const m = monthMap[d2[1].toLowerCase()];
-      const day = parseInt(d2[2], 10);
-      const y = d2[3] ? parseInt(d2[3], 10) : 2026;
+    const wordMatch2 = cleaned.match(/\b([a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?(?:\s*,?\s*(\d{4}))?\b/i);
+    if (wordMatch2) {
+      const mStr = wordMatch2[1].toLowerCase();
+      const day = parseInt(wordMatch2[2], 10);
+      const m = monthMap[mStr];
+      const y = wordMatch2[3] ? parseInt(wordMatch2[3], 10) : 2026;
       if (m !== void 0 && day >= 1 && day <= 31) {
         const dt = new Date(Date.UTC(y, m, day, 12, 0, 0));
         const t = dt.getTime();
@@ -3724,137 +3889,107 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
             eventDateStr: `${day} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]}`
           };
         }
-        return { isPastOrFar: true };
       }
     }
     return null;
   }, []);
   const eventsList = React.useMemo(() => {
-    if (!catalysts || catalysts.length === 0) return [];
-    const { todayStr, startOfToday, endOf30Days } = todayBounds;
-    const classified = [];
+    const list = [];
     const seen = /* @__PURE__ */ new Set();
+    const { startOfToday, endOf30Days, todayStr } = todayBounds;
     for (const c of catalysts) {
-      const sym = c.symbol;
-      if (!sym) continue;
-      const rawText = (c.kind || "") + " " + (c.title || "") + " " + (c.description || "");
-      const fullText = rawText.toLowerCase();
+      const text = (c.description || c.title || c.details || c.thesis || "").trim();
+      const lower = text.toLowerCase();
+      const catType = (c.catalystType || "").toUpperCase();
+      const headline = (c.title || c.headline || "").toLowerCase();
+      const sym = (c.symbol || "STOCK").toUpperCase();
       let evType = null;
-      let badge = null;
-      let badgeColor = "#2563eb";
-      let badgeBg = "rgba(37, 99, 235, 0.12)";
-      let badgeBorder = "rgba(37, 99, 235, 0.3)";
-      let priority = 10;
-      if (/dividend|record\s*date|ex-date|interim\s*dividend|final\s*dividend|payout/i.test(fullText)) {
-        const amt = rawText.match(/(?:₹|rs\.?)\s*(\d+(?:\.\d+)?)/i);
-        badge = amt ? `\u20B9${amt[1]} Div` : "Dividend";
-        badgeColor = "#059669";
-        badgeBg = "rgba(16, 185, 129, 0.12)";
-        badgeBorder = "rgba(16, 185, 129, 0.3)";
-        evType = "DIVIDEND";
-        priority = 1;
-      } else if (/financial\s*result|quarterly\s*result|q[1-4]\s*result|earnings|unaudited\s*result|audited\s*result|pat\s*(?:rises|climbs|jumps|drops|falls)/i.test(fullText)) {
-        const q = fullText.match(/\b(q[1-4])\b/i);
-        badge = q ? `${q[1].toUpperCase()} Results` : "Results";
-        badgeColor = "#2563eb";
-        badgeBg = "rgba(37, 99, 235, 0.12)";
-        badgeBorder = "rgba(37, 99, 235, 0.3)";
+      let badge = "Corporate Event";
+      let badgeColor = "#059669";
+      if (catType.includes("RESULT") || lower.includes("financial result") || lower.includes("q2 result") || lower.includes("q3 result") || lower.includes("quarterly result") || lower.includes("earnings") || headline.includes("result")) {
         evType = "RESULTS";
-        priority = 2;
-      } else if (/board\s*meeting|meeting\s*of\s*(?:the\s*)?board|scheduled.*meeting/i.test(fullText)) {
+        badge = "Results";
+        badgeColor = "#2563eb";
+      } else if (catType.includes("DIVIDEND") || lower.includes("dividend") || headline.includes("dividend") || lower.includes("record date for dividend")) {
+        evType = "DIVIDEND";
+        badge = "Dividend";
+        badgeColor = "#059669";
+      } else if (lower.includes("board meeting") || lower.includes("reg 29") || lower.includes("regulation 29") || lower.includes("meeting of the board") || headline.includes("board meet")) {
+        evType = "BOARD_MEET";
         badge = "Board Meet";
         badgeColor = "#d97706";
-        badgeBg = "rgba(217, 119, 6, 0.12)";
-        badgeBorder = "rgba(217, 119, 6, 0.3)";
-        evType = "BOARD_MEET";
-        priority = 3;
-      } else if (/bonus|split|sub-division|buyback|amalgamation|merger|demerger|rights\s*issue/i.test(fullText)) {
-        badge = "Corp Action";
-        badgeColor = "#0891b2";
-        badgeBg = "rgba(8, 145, 178, 0.12)";
-        badgeBorder = "rgba(8, 145, 178, 0.3)";
+      } else if (lower.includes("split") || lower.includes("bonus") || lower.includes("buyback") || lower.includes("rights issue") || lower.includes("record date") || headline.includes("split") || headline.includes("bonus")) {
         evType = "CORP_ACTION";
-        priority = 4;
-      } else if (/concall|earnings\s*call|analyst\s*meet|investor\s*meet|interaction\s*with/i.test(fullText)) {
-        badge = "Concall";
+        badge = "Corp Action";
         badgeColor = "#7c3aed";
-        badgeBg = "rgba(124, 58, 237, 0.12)";
-        badgeBorder = "rgba(124, 58, 237, 0.3)";
+      } else if (lower.includes("concall") || lower.includes("earnings call") || lower.includes("analyst meet") || lower.includes("investor call") || headline.includes("concall")) {
         evType = "CONCALL";
-        priority = 5;
-      } else if (/\bagm\b|\begm\b|annual\s*general\s*meeting/i.test(fullText)) {
-        badge = "AGM / EGM";
-        badgeColor = "#4f46e5";
-        badgeBg = "rgba(79, 70, 229, 0.12)";
-        badgeBorder = "rgba(79, 70, 229, 0.3)";
+        badge = "Concall";
+        badgeColor = "#0284c7";
+      } else if (lower.includes("annual general meeting") || lower.includes("agm") || lower.includes("egm") || lower.includes("extraordinary general")) {
         evType = "AGM";
-        priority = 6;
-      } else if (/order\s*win|awarded|contract|expansion|acquisition|partnership/i.test(fullText)) {
-        badge = "Key Catalyst";
-        badgeColor = "#ea580c";
-        badgeBg = "rgba(234, 88, 12, 0.12)";
-        badgeBorder = "rgba(234, 88, 12, 0.3)";
+        badge = "AGM / EGM";
+        badgeColor = "#475569";
+      } else if (c.isFutureScheduled || c.eventTime && c.eventTime > Date.now() || lower.includes("scheduled") || lower.includes("upcoming")) {
         evType = "CATALYST";
-        priority = 7;
+        badge = "Key Catalyst";
+        badgeColor = "#dc2626";
       }
-      if (!badge) continue;
-      const dateRes = parseScheduledDate(rawText, startOfToday, endOf30Days);
-      let eventDateStr = "Upcoming";
-      let isoDate = todayStr;
-      let isFutureScheduled = false;
-      if (dateRes) {
-        if (dateRes.isPastOrFar) {
+      if (evType) {
+        let parsed = parseScheduledDate(text, startOfToday, endOf30Days);
+        if (!parsed && c.eventDate) {
+          const dt = /* @__PURE__ */ new Date(c.eventDate + "T12:00:00Z");
+          const t = dt.getTime();
+          if (t >= startOfToday && t <= endOf30Days) {
+            const m = dt.getUTCMonth();
+            const day = dt.getUTCDate();
+            parsed = {
+              isoDate: c.eventDate,
+              eventDateStr: `${day} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]}`
+            };
+          }
+        }
+        if (!parsed && c.eventTime) {
+          const t = Number(c.eventTime);
+          if (t >= startOfToday && t <= endOf30Days) {
+            const dt = new Date(t);
+            const iso = dt.toISOString().slice(0, 10);
+            const m = dt.getUTCMonth();
+            const day = dt.getUTCDate();
+            parsed = {
+              isoDate: iso,
+              eventDateStr: `${day} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]}`
+            };
+          }
+        }
+        const rawEventDateStr = c.eventDateStr || "";
+        const isUpcomingPlaceholder = !parsed && (c.isFutureScheduled || lower.includes("scheduled") || lower.includes("upcoming") || rawEventDateStr.toLowerCase().includes("upcoming") || c.eventTime && Number(c.eventTime) > Date.now());
+        if (!parsed && !isUpcomingPlaceholder) {
           continue;
         }
-        eventDateStr = dateRes.eventDateStr;
-        isoDate = dateRes.isoDate;
-        isFutureScheduled = true;
-      } else {
-        const filingTs = Number(c.ts || c.timeMs || 0);
-        if (filingTs > 0 && filingTs >= startOfToday - 48 * 3600 * 1e3) {
-          eventDateStr = "Upcoming";
-          isoDate = todayStr;
-        } else {
-          continue;
-        }
-      }
-      const key = `${sym}-${evType}-${eventDateStr}`;
-      if (!seen.has(key)) {
-        seen.add(key);
-        const tsVal = Number(c.ts || c.timeMs || 0);
-        classified.push({
+        const dateKey = parsed ? parsed.isoDate : "UPCOMING";
+        const uniqueKey = `${sym}_${evType}_${dateKey}`;
+        if (seen.has(uniqueKey)) continue;
+        seen.add(uniqueKey);
+        const isoDate = parsed ? parsed.isoDate : null;
+        const eventDateStr = parsed ? parsed.eventDateStr : rawEventDateStr || "Upcoming";
+        const sortTs = parsed ? (/* @__PURE__ */ new Date(parsed.isoDate + "T00:00:00Z")).getTime() : endOf30Days + 1;
+        list.push({
           c,
           sym,
           evType,
           badge,
           badgeColor,
-          badgeBg,
-          badgeBorder,
-          priority,
-          eventDateStr,
+          ts: sortTs,
           isoDate,
-          isFutureScheduled,
-          ts: tsVal
+          eventDateStr,
+          text
         });
       }
     }
-    return classified.sort((a, b) => {
-      if (a.isFutureScheduled && !b.isFutureScheduled) return -1;
-      if (!a.isFutureScheduled && b.isFutureScheduled) return 1;
-      const tierA = getCompanyTier(a.sym);
-      const tierB = getCompanyTier(b.sym);
-      const scoreA = tierA ? tierA.score : 100;
-      const scoreB = tierB ? tierB.score : 100;
-      if (scoreB !== scoreA) {
-        return scoreB - scoreA;
-      }
-      if (a.priority !== b.priority) return a.priority - b.priority;
-      return b.ts - a.ts;
-    });
+    list.sort((a, b) => a.ts - b.ts);
+    return list;
   }, [catalysts, todayBounds, parseScheduledDate]);
-  const upcomingCount = React.useMemo(() => {
-    return eventsList.filter((item) => (item.eventDateStr || "Upcoming") === "Upcoming").length;
-  }, [eventsList]);
   const typeCounts = React.useMemo(() => {
     const counts = {};
     for (const item of eventsList) {
@@ -3862,16 +3997,9 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
     }
     return counts;
   }, [eventsList]);
-  const typeButtonLabel = React.useMemo(() => {
-    if (selectedTypes.includes("ALL") || selectedTypes.length === 0) {
-      return "Types \u25BE";
-    }
-    if (selectedTypes.length === 1) {
-      const found = EVENT_TYPES.find((t) => t.key === selectedTypes[0]);
-      return `${found ? found.label : selectedTypes[0]} \u25BE`;
-    }
-    return `${selectedTypes.length} Types \u25BE`;
-  }, [selectedTypes, EVENT_TYPES]);
+  const upcomingCount = React.useMemo(() => {
+    return eventsList.filter((item) => (item.eventDateStr || "Upcoming") === "Upcoming").length;
+  }, [eventsList]);
   const displayList = React.useMemo(() => {
     return eventsList.filter((item) => {
       if (!selectedTypes.includes("ALL") && selectedTypes.length > 0) {
@@ -3899,7 +4027,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
     {
       className: "top-news-square-box"
     },
-    /* Head */
+    /* Head: strictly ONE row, fixed 32px height, perfectly parallel to LIVE NEWS */
     /* @__PURE__ */ React.createElement(
       "div",
       {
@@ -3908,12 +4036,16 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
           display: "flex",
           justifyContent: "space-between",
           alignItems: "center",
-          flexWrap: "wrap",
-          gap: "8px",
-          position: "relative"
+          flexWrap: "nowrap",
+          gap: "6px",
+          height: "32px",
+          minHeight: "32px",
+          maxHeight: "32px",
+          boxSizing: "border-box",
+          overflow: "visible"
         }
       },
-      /* Left Title: with blue bulbing light */
+      /* Left Title with pulse dot and count badge */
       /* @__PURE__ */ React.createElement(
         "div",
         {
@@ -3921,43 +4053,48 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
           style: {
             display: "flex",
             alignItems: "center",
-            gap: "6px",
+            gap: "5px",
             fontWeight: 700,
-            fontSize: "12.5px",
-            letterSpacing: "0.02em",
-            color: "var(--text, #0f172a)"
+            fontSize: "11.5px",
+            letterSpacing: "0.01em",
+            color: "var(--text, #0f172a)",
+            minWidth: 0,
+            whiteSpace: "nowrap",
+            overflow: "hidden"
           }
         },
         /* Blue bulbing light */
         /* @__PURE__ */ React.createElement("span", {
           className: "live-pulse-dot",
-          style: { background: "#2563eb", boxShadow: "0 0 8px #2563eb" }
+          style: { background: "#2563eb", boxShadow: "0 0 8px #2563eb", flexShrink: 0 }
         }),
         /* Clean text title */
-        /* @__PURE__ */ React.createElement("span", null, "UPCOMING EVENTS & CORPORATE CALENDAR"),
+        /* @__PURE__ */ React.createElement("span", {
+          style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }
+        }, "UPCOMING EVENTS & CORPORATE CALENDAR"),
         /* Scheduled Count Badge */
         /* @__PURE__ */ React.createElement("span", {
           style: {
-            fontSize: "10px",
+            fontSize: "9.5px",
             fontWeight: 700,
-            padding: "2px 7px",
+            padding: "1px 6px",
             borderRadius: "9999px",
             background: "rgba(37, 99, 235, 0.10)",
             color: "#2563eb",
-            marginLeft: "4px"
+            flexShrink: 0
           }
         }, `${eventsList.length} NEXT 30D`)
       ),
-      /* Right Controls: Type filter on left, Calendar on right (Both have All + select as your wish) */
+      /* Right Controls: Type filter + Calendar Selector on single line */
       /* @__PURE__ */ React.createElement(
         "div",
         {
           style: {
             display: "flex",
             alignItems: "center",
-            flexWrap: "wrap",
-            gap: "10px",
-            justifyContent: "flex-end"
+            gap: "6px",
+            flexShrink: 0,
+            whiteSpace: "nowrap"
           }
         },
         /* 1. Type Filter: [All] button + [Types ▾] multi-select dropdown */
@@ -3965,12 +4102,12 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
           "div",
           {
             ref: typeDropdownRef,
-            style: { position: "relative", display: "flex", alignItems: "center", gap: "4px" }
+            style: { position: "relative", display: "flex", alignItems: "center", gap: "3px", flexShrink: 0 }
           },
           /* "Type:" label */
           /* @__PURE__ */ React.createElement("span", {
             style: {
-              fontSize: "11px",
+              fontSize: "10.5px",
               fontWeight: 600,
               color: "var(--text-muted, #64748b)",
               whiteSpace: "nowrap"
@@ -3981,11 +4118,11 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
             type: "button",
             onClick: () => setSelectedTypes(["ALL"]),
             style: {
-              fontSize: "11px",
+              fontSize: "10.5px",
               fontWeight: 700,
-              padding: "2px 8px",
-              height: "24px",
-              borderRadius: "5px",
+              padding: "2px 7px",
+              height: "22px",
+              borderRadius: "4px",
               cursor: "pointer",
               boxSizing: "border-box",
               border: selectedTypes.includes("ALL") || selectedTypes.length === 0 ? "1px solid #86efac" : "1px solid var(--border-color, #cbd5e1)",
@@ -3994,22 +4131,23 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
               display: "inline-flex",
               alignItems: "center",
               outline: "none",
-              transition: "all 0.15s ease"
+              flexShrink: 0
             },
             title: "Show all event types"
           }, "All"),
-          /* Multi-Select Dropdown Button for Type ("select as your wish") */
+          /* Types Dropdown Button (Fixed width so it NEVER shifts layout) */
           /* @__PURE__ */ React.createElement(
             "button",
             {
               type: "button",
               onClick: () => setIsTypeDropdownOpen((v) => !v),
               style: {
-                fontSize: "11px",
+                fontSize: "10.5px",
                 fontWeight: 700,
-                padding: "2px 8px",
-                height: "24px",
-                borderRadius: "5px",
+                padding: "2px 6px",
+                height: "22px",
+                minWidth: "56px",
+                borderRadius: "4px",
                 cursor: "pointer",
                 boxSizing: "border-box",
                 border: !selectedTypes.includes("ALL") && selectedTypes.length > 0 ? "1px solid #3b82f6" : "1px solid var(--border-color, #cbd5e1)",
@@ -4017,14 +4155,15 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                 color: !selectedTypes.includes("ALL") && selectedTypes.length > 0 ? "#2563eb" : "var(--text, #0f172a)",
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "4px",
+                justifyContent: "center",
+                gap: "3px",
                 outline: "none",
-                transition: "all 0.15s ease"
+                flexShrink: 0
               },
-              title: "Select individual event types as your wish"
+              title: "Filter by specific event types"
             },
-            typeButtonLabel,
-            /* @__PURE__ */ React.createElement("span", { style: { fontSize: "9px", opacity: 0.7 } }, isTypeDropdownOpen ? "\u25B2" : "\u25BC")
+            !selectedTypes.includes("ALL") && selectedTypes.length > 0 ? `Types (${selectedTypes.length})` : "Types",
+            /* @__PURE__ */ React.createElement("span", { style: { fontSize: "8px", opacity: 0.7 } }, isTypeDropdownOpen ? "\u25B2" : "\u25BC")
           ),
           /* Floating Multi-Select Dropdown Menu */
           isTypeDropdownOpen && /* @__PURE__ */ React.createElement(
@@ -4032,9 +4171,8 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
             {
               style: {
                 position: "absolute",
-                top: "100%",
-                left: 0,
-                marginTop: "4px",
+                top: "calc(100% + 4px)",
+                right: 0,
                 zIndex: 9999,
                 background: "var(--card-bg, #ffffff)",
                 border: "1px solid var(--border-color, #cbd5e1)",
@@ -4131,12 +4269,12 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
         /* @__PURE__ */ React.createElement(
           "div",
           {
-            style: { display: "flex", alignItems: "center", gap: "4px" }
+            style: { display: "flex", alignItems: "center", gap: "3px", flexShrink: 0 }
           },
           /* "Calendar:" label */
           /* @__PURE__ */ React.createElement("span", {
             style: {
-              fontSize: "11px",
+              fontSize: "10.5px",
               fontWeight: 600,
               color: "var(--text-muted, #64748b)",
               whiteSpace: "nowrap"
@@ -4150,22 +4288,22 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
               setCalendarDate("");
             },
             style: {
-              fontSize: "11px",
+              fontSize: "10.5px",
               fontWeight: 700,
-              padding: "2px 8px",
-              height: "24px",
-              borderRadius: "5px",
+              padding: "2px 7px",
+              height: "22px",
+              borderRadius: "4px",
               cursor: "pointer",
               boxSizing: "border-box",
-              border: calendarMode === "ALL" ? "1px solid #86efac" : "1px solid var(--border-color, #cbd5e1)",
-              background: calendarMode === "ALL" ? "rgba(34, 197, 94, 0.12)" : "var(--card-bg, #ffffff)",
-              color: calendarMode === "ALL" ? "#16a34a" : "var(--text-muted, #64748b)",
+              border: calendarMode === "ALL" && !calendarDate ? "1px solid #86efac" : "1px solid var(--border-color, #cbd5e1)",
+              background: calendarMode === "ALL" && !calendarDate ? "rgba(34, 197, 94, 0.12)" : "var(--card-bg, #ffffff)",
+              color: calendarMode === "ALL" && !calendarDate ? "#16a34a" : "var(--text-muted, #64748b)",
               display: "inline-flex",
               alignItems: "center",
               outline: "none",
-              transition: "all 0.15s ease"
+              flexShrink: 0
             },
-            title: `Show all events from ${todayBounds.todayStr} to ${todayBounds.max30DateStr}`
+            title: `Show all ${eventsList.length} events across next 30 days`
           }, "All"),
           /* "Upcoming" button */
           /* @__PURE__ */ React.createElement("button", {
@@ -4175,11 +4313,11 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
               setCalendarDate("");
             },
             style: {
-              fontSize: "11px",
+              fontSize: "10.5px",
               fontWeight: 700,
-              padding: "2px 8px",
-              height: "24px",
-              borderRadius: "5px",
+              padding: "2px 7px",
+              height: "22px",
+              borderRadius: "4px",
               cursor: "pointer",
               boxSizing: "border-box",
               border: calendarMode === "UPCOMING" ? "1px solid #3b82f6" : "1px solid var(--border-color, #cbd5e1)",
@@ -4188,7 +4326,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
               display: "inline-flex",
               alignItems: "center",
               outline: "none",
-              transition: "all 0.15s ease"
+              flexShrink: 0
             },
             title: `Show upcoming events in next 30 days (${upcomingCount})`
           }, `Upcoming${upcomingCount > 0 ? ` (${upcomingCount})` : ""}`),
@@ -4201,32 +4339,29 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
             onChange: (e) => {
               const val = e.target.value;
               setCalendarDate(val);
-              if (val) {
-                setCalendarMode("DATE");
-              } else {
-                setCalendarMode("ALL");
-              }
+              setCalendarMode(val ? "DATE" : "ALL");
             },
             style: {
-              fontSize: "11px",
-              fontWeight: calendarMode === "DATE" && calendarDate ? 700 : 500,
-              padding: "1px 6px",
-              height: "24px",
-              borderRadius: "5px",
-              cursor: "pointer",
-              boxSizing: "border-box",
+              fontSize: "10.5px",
+              fontWeight: 600,
+              padding: "1px 5px",
+              height: "22px",
+              width: "98px",
+              borderRadius: "4px",
               border: calendarMode === "DATE" && calendarDate ? "1px solid #3b82f6" : "1px solid var(--border-color, #cbd5e1)",
               background: calendarMode === "DATE" && calendarDate ? "rgba(59, 130, 246, 0.10)" : "var(--card-bg, #ffffff)",
               color: calendarMode === "DATE" && calendarDate ? "#2563eb" : "var(--text, #0f172a)",
+              cursor: "pointer",
               outline: "none",
-              transition: "all 0.15s ease"
+              boxSizing: "border-box",
+              flexShrink: 0
             },
             title: `Pick a date in the next 30 days (${todayBounds.todayStr} to ${todayBounds.max30DateStr})`
           })
         )
       )
     ),
-    /* List of Events */
+    /* List of Events: directly below the 32px header, no jumping, full card height available */
     /* @__PURE__ */ React.createElement(
       "div",
       {
@@ -4320,33 +4455,64 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                   }, tier.name);
                 })()
               ),
-              /* Row 2: LTP Price and Day Move % (In Next Line, Plain text, NO background box) */
-              ltp > 0 && /* @__PURE__ */ React.createElement(
-                "div",
-                {
-                  style: { display: "flex", alignItems: "center", gap: "6px" }
-                },
-                /* @__PURE__ */ React.createElement("span", {
-                  className: "top-news-price",
-                  style: { fontWeight: 800, fontSize: "12px" }
-                }, `\u20B9${ltp.toFixed(2)}`),
-                /* Day Percentage: pure text, NO background box */
-                /* @__PURE__ */ React.createElement("span", {
-                  style: {
-                    fontSize: "11px",
-                    fontWeight: 600,
-                    color: movePct > 0 ? "#16a34a" : movePct < 0 ? "#dc2626" : "#64748b",
-                    fontVariantNumeric: "tabular-nums",
-                    whiteSpace: "nowrap",
-                    background: "none",
-                    border: "none",
-                    padding: 0
+              /* Row 2: Price ▲/▼ point_change (pct%) — exactly matching user image: 7,054.50 ▲ +131.50 (+1.90%), ALL IN A LINE with SAME COLORING, NO ₹ symbol */
+              ltp > 0 && (() => {
+                const isPos2 = movePct > 0;
+                const isNeg = movePct < 0;
+                const moveColor = isPos2 ? "#059669" : isNeg ? "#dc2626" : "var(--text-muted, #64748b)";
+                const formattedLtp = ltp.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                let dayChgVal = item.change != null ? Number(item.change) : item.dayChange != null ? Number(item.dayChange) : null;
+                if (dayChgVal == null && ltp > 0 && Math.abs(movePct) >= 1e-3) {
+                  const prevClose = ltp / (1 + movePct / 100);
+                  dayChgVal = ltp - prevClose;
+                }
+                const hasPointChg = dayChgVal != null && Math.abs(dayChgVal) >= 0.01;
+                const pointStr = hasPointChg ? `${isPos2 ? "+" : isNeg ? "-" : ""}${Math.abs(dayChgVal).toFixed(2)}` : "";
+                const pctStr = `(${isPos2 ? "+" : isNeg ? "-" : ""}${Math.abs(movePct).toFixed(2)}%)`;
+                const chgCombined = hasPointChg ? `${pointStr} ${pctStr}` : `${isPos2 ? "+" : isNeg ? "-" : ""}${Math.abs(movePct).toFixed(1)}%`;
+                return /* @__PURE__ */ React.createElement(
+                  "div",
+                  {
+                    style: {
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "5px",
+                      color: "inherit",
+                      lineHeight: 1.2
+                    },
+                    title: `Full Day session move: ${isPos2 ? "+" : isNeg ? "-" : ""}${Math.abs(movePct).toFixed(2)}%`
                   },
-                  title: `Day session move: ${sign}${movePct.toFixed(2)}%`
-                }, `${sign}${movePct.toFixed(1)}%`)
-              )
+                  /* Main Value: Price without ₹ symbol (ONLY THIS IS RED OR GREEN!) */
+                  /* @__PURE__ */ React.createElement("span", {
+                    style: {
+                      fontWeight: 700,
+                      fontSize: "12px",
+                      color: moveColor,
+                      fontVariantNumeric: "tabular-nums"
+                    }
+                  }, formattedLtp),
+                  /* Triangle indicator in matching color */
+                  (isPos2 || isNeg) && /* @__PURE__ */ React.createElement("span", {
+                    style: {
+                      fontSize: "8px",
+                      color: moveColor,
+                      lineHeight: 1
+                    }
+                  }, isPos2 ? "\u25B2" : "\u25BC"),
+                  /* Remaining Values (point change & percentage) — NOT RED OR GREEN, clean slate/grey text! */
+                  /* @__PURE__ */ React.createElement("span", {
+                    style: {
+                      fontSize: "11px",
+                      fontWeight: 500,
+                      color: "var(--text-muted, #64748b)",
+                      fontVariantNumeric: "tabular-nums",
+                      whiteSpace: "nowrap"
+                    }
+                  }, chgCombined)
+                );
+              })()
             ),
-            /* Right side: Day % change at top, Event Badge below (Clean text, NO background box, exactly like First Image) */
+            /* Right side: Event Badge (Clean text, NO box, e.g. Results, Dividend, Board Meet) */
             /* @__PURE__ */ React.createElement(
               "div",
               {
@@ -4355,28 +4521,13 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "flex-end",
+                  justifyContent: "center",
                   gap: "2px",
                   flexShrink: 0,
                   textAlign: "right"
                 }
               },
-              /* Row 1: Stock Day % Change (Clean text, NO box, like +1.9%) */
-              /* @__PURE__ */ React.createElement("span", {
-                style: {
-                  fontSize: "11px",
-                  fontWeight: 700,
-                  color: movePct > 0 ? "#16a34a" : movePct < 0 ? "#dc2626" : "#16a34a",
-                  background: "none",
-                  border: "none",
-                  padding: 0,
-                  margin: 0,
-                  fontVariantNumeric: "tabular-nums",
-                  whiteSpace: "nowrap",
-                  lineHeight: 1.2
-                },
-                title: `Day session move: ${sign}${movePct.toFixed(2)}%`
-              }, `${sign}${movePct.toFixed(1)}%`),
-              /* Row 2: Event Badge (Clean text, NO box, like Buy 92%) */
+              /* Event Badge / Signal (Clean text, NO box, e.g. Results, Dividend, Board Meet) */
               /* @__PURE__ */ React.createElement("span", {
                 className: "top-news-trade-pill",
                 style: {
@@ -4435,7 +4586,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                 textAlign: "right"
               },
               title: item.eventDateStr ? `Scheduled Date: ${item.eventDateStr}` : "Upcoming Event"
-            }, item.eventDateStr || "Upcoming")
+            }, item.isoDate === todayBounds.todayStr && !isLiveMarket ? "Pre-Market" : item.eventDateStr || "Upcoming")
           )
         );
       })
@@ -5726,7 +5877,7 @@ function ScalpingApp() {
     style: {
       marginTop: "24px",
       marginBottom: "14px",
-      paddingLeft: "12px"
+      paddingLeft: "20px"
     }
   }, /* @__PURE__ */ React.createElement("h2", {
     style: {
