@@ -6246,19 +6246,29 @@ function ScalpingApp() {
   })), /* @__PURE__ */ React.createElement("div", {
     className: "cat-section-header",
     style: {
-      marginTop: "24px",
-      marginBottom: "14px",
-      paddingLeft: "20px"
+      marginTop: "28px",
+      marginBottom: "16px",
+      paddingLeft: 0,
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      textAlign: "center",
+      width: "100%"
     }
   }, /* @__PURE__ */ React.createElement("h2", {
     style: {
-      margin: 0,
+      margin: "0 auto",
       fontSize: "15px",
-      fontWeight: 700,
+      fontWeight: 800,
+      fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
       color: "var(--text, #0f172a)",
-      letterSpacing: "0.02em",
+      letterSpacing: "0.06em",
       textTransform: "uppercase",
-      lineHeight: 1.3
+      lineHeight: 1.3,
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "8px"
     }
   }, "PROBABILITY CATALYSTS")), /* @__PURE__ */ React.createElement("div", {
     className: "top5-catalyst-row",
