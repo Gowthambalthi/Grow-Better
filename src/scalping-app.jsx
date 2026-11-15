@@ -5909,7 +5909,7 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
           }
         }, "Mechanical Options Theta Selling · 1.0% OTM Delta Neutral · 25% Stop-Loss · EOD 15:15 Exit")
       ),
-      /* Right Stats Badges */
+      /* Right Stats Badges: Only Verified Backtest History */
       /*#__PURE__*/React.createElement("div", {
         style: {
           display: 'flex',
@@ -5929,50 +5929,7 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
         },
           /*#__PURE__*/React.createElement("div", { style: { fontSize: '10px', color: '#10b981', fontWeight: 700 } }, "VERIFIED BACKTEST (297 SESSIONS)"),
           /*#__PURE__*/React.createElement("div", { style: { fontSize: '13px', fontWeight: 800, color: '#10b981' } }, "97.31% Win Rate · +₹6,50,020 Net (+₹2,188/d)")
-        ),
-        /*#__PURE__*/React.createElement("div", {
-          style: {
-            background: 'rgba(245, 158, 11, 0.1)',
-            border: '1px solid rgba(245, 158, 11, 0.3)',
-            borderRadius: '8px',
-            padding: '6px 12px',
-            textAlign: 'right'
-          }
-        },
-          /*#__PURE__*/React.createElement("div", { style: { fontSize: '10px', color: '#d97706', fontWeight: 700 } }, "PAST WEEK LIVE (NOV 3–11)"),
-          /*#__PURE__*/React.createElement("div", { style: { fontSize: '13px', fontWeight: 800, color: '#d97706' } }, "12/12 Wins (100%) · +₹31,428 Net Profit")
         )
-      )
-    ),
-
-    /* Strategy Rules Banner */
-    /*#__PURE__*/React.createElement("div", {
-      style: {
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-        gap: '12px',
-        background: 'var(--bg, #f8fafc)',
-        padding: '12px 16px',
-        borderRadius: '8px',
-        marginBottom: '16px',
-        fontSize: '12px'
-      }
-    },
-      /*#__PURE__*/React.createElement("div", null,
-        /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)', fontWeight: 600 } }, "Entry Rule: "),
-        /*#__PURE__*/React.createElement("strong", null, rules.entryTime || "09:20 AM IST sharp")
-      ),
-      /*#__PURE__*/React.createElement("div", null,
-        /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)', fontWeight: 600 } }, "Exit Rule: "),
-        /*#__PURE__*/React.createElement("strong", null, rules.exitTime || "15:15 PM IST (Auto Square-off)")
-      ),
-      /*#__PURE__*/React.createElement("div", null,
-        /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)', fontWeight: 600 } }, "Stop-Loss: "),
-        /*#__PURE__*/React.createElement("strong", { style: { color: '#ef4444' } }, rules.stopLossRule || "25% on individual sold leg")
-      ),
-      /*#__PURE__*/React.createElement("div", null,
-        /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)', fontWeight: 600 } }, "SEBI Margin: "),
-        /*#__PURE__*/React.createElement("strong", { style: { color: '#10b981' } }, "₹48.5k–₹55k (with Hedge Wings)")
       )
     ),
 
