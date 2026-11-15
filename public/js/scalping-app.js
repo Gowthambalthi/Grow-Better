@@ -5148,6 +5148,7 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
         });
         const liveBasketText = `=== ${c.symbol} 09:20 STRANGLE BASKET (${c.expiry || "12-NOV-2026"}) ===
 ` + basketLines.join("\n") + `
+Product: INTRADAY (MIS ~\u20B948k margin) or CARRY FORWARD (CF ~\u20B983.5k SEBI overnight margin).
 Execution Rule: BUY Hedges (Leg 3 & 4) first for margin relief, then SELL Main strikes (Leg 1 & 2).
 Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : isTradeRunning ? `\u{1F7E2} POSITION RUNNING (Current LTP Updated, +\u20B9${Number(idxLivePnl || 0).toLocaleString("en-IN")} P&L)` : isSessionClosed ? "\u{1F3C1} SESSION CLOSED (15:15 PM)" : "\u23F3 AWAITING 09:20 AM ENTRY"}`;
         return /* @__PURE__ */ React.createElement(
