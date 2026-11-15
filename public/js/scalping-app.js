@@ -6108,16 +6108,16 @@ function ScalpingApp() {
     style: {
       marginTop: "10px",
       marginBottom: "8px",
-      paddingLeft: 0,
+      paddingLeft: "4px",
       display: "flex",
-      justifyContent: "center",
+      justifyContent: "flex-start",
       alignItems: "center",
-      textAlign: "center",
+      textAlign: "left",
       width: "100%"
     }
   }, /* @__PURE__ */ React.createElement("h2", {
     style: {
-      margin: "0 auto",
+      margin: 0,
       fontSize: "13.5px",
       fontWeight: 600,
       fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
@@ -6127,7 +6127,7 @@ function ScalpingApp() {
       lineHeight: 1.2,
       display: "inline-flex",
       alignItems: "center",
-      justifyContent: "center",
+      justifyContent: "flex-start",
       gap: "8px"
     }
   }, "PROBABILITY CATALYSTS")), /* @__PURE__ */ React.createElement("div", {
