@@ -995,8 +995,9 @@ const CatalystCard = React.memo(function CatalystCard2({
   const filingTsNum = Number(c.ts || 0);
   const filingHourMinItem = filingTsNum > 0 ? new Date(filingTsNum + 330 * 6e4).getUTCHours() * 100 + new Date(filingTsNum + 330 * 6e4).getUTCMinutes() : 0;
   const isPreOpenItem = filingHourMinItem >= 1530 || filingHourMinItem < 915;
-  const postNewsMove = isPreOpenItem && isMarketOpenNowItem && (c.postNewsMovePct == null || Math.abs(c.postNewsMovePct) < 0.01) ? Number(movePct || 0) : Number(c.postNewsMovePct || 0);
-  const hasPostNewsMove = Math.abs(postNewsMove) >= 0.1;
+  const isAwaitingTradeCard = !isMarketOpenNowItem || isPreOpenItem || c.isPreMarket || c.isOvernight;
+  const postNewsMove = isAwaitingTradeCard ? 0 : Number(c.postNewsMovePct || 0);
+  const hasPostNewsMove = !isAwaitingTradeCard && Math.abs(postNewsMove) >= 0.1;
   const postSign = postNewsMove > 0 ? "+" : "";
   const postClass = postNewsMove > 0 ? "pos" : postNewsMove < 0 ? "neg" : "zero";
   const reasonBoxClass = isBear ? "box-bear" : takeTrade ? "box-bull" : "box-neutral";
@@ -1027,156 +1028,200 @@ const CatalystCard = React.memo(function CatalystCard2({
         boxSizing: "border-box"
       }
     },
-    /* @__PURE__ */ React.createElement("div", {
-      className: "cat-row-top"
-    }, /* @__PURE__ */ React.createElement(
+    /* @__PURE__ */ React.createElement(
       "div",
       {
-        className: "cat-sym-wrap",
-        style: { display: "flex", alignItems: "center", gap: "6px" }
-      },
-      /* @__PURE__ */ React.createElement("span", {
-        className: `cat-symbol-title ${isCopied ? "copied-flash" : ""}`,
-        onClick: () => onCopy(c.symbol),
-        title: `Tap to copy ${c.symbol}`
-      }, c.symbol, isCopied && /* @__PURE__ */ React.createElement("span", {
-        className: "cat-copied-badge"
-      }, "\u2713")),
-      (() => {
-        const tier = getCompanyTier(c.symbol);
-        if (!tier) return null;
-        return /* @__PURE__ */ React.createElement("span", {
-          style: {
-            fontSize: "11px",
-            fontWeight: 600,
-            color: "var(--text-muted, #64748b)",
-            whiteSpace: "nowrap",
-            background: "none",
-            border: "none",
-            padding: 0
-          },
-          title: `${tier.name} Company`
-        }, tier.name);
-      })(),
-      isUntradeablePenny && /* @__PURE__ */ React.createElement("span", {
-        style: {
-          fontSize: "10px",
-          fontWeight: 700,
-          background: "rgba(239, 68, 68, 0.1)",
-          color: "#dc2626",
-          border: "1px solid rgba(239, 68, 68, 0.3)",
-          padding: "1px 5px",
-          borderRadius: "4px",
-          letterSpacing: "0.2px"
-        },
-        title: "Untradeable Penny Stock (< \u20B930) \u2014 Trade calls strictly refused"
-      }, "\u26A0\uFE0F < \u20B930 PENNY")
-    ), (() => {
-      const effMove = hasPostNewsMove && Math.abs(postNewsMove) >= 0.01 ? postNewsMove : movePct;
-      const isPos = effMove > 0;
-      const isNeg = effMove < 0;
-      const moveColor = isPos ? "#059669" : isNeg ? "#dc2626" : "var(--text, #0f172a)";
-      const formattedLtp = ltp > 0 ? ltp.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "Price pending";
-      return /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          className: `cat-price-val ${flash}`,
-          style: {
-            fontSize: "13.5px",
-            fontWeight: 700,
-            color: moveColor,
-            fontVariantNumeric: "tabular-nums",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "flex-end",
-            gap: "4px",
-            lineHeight: 1.2
-          }
-        },
-        (isPos || isNeg) && /* @__PURE__ */ React.createElement("span", {
-          style: { fontSize: "8px", color: moveColor, lineHeight: 1 }
-        }, isPos ? "\u25B2" : "\u25BC"),
-        formattedLtp
-      );
-    })()),
-    /* @__PURE__ */ React.createElement("div", {
-      className: "cat-row-meta-compact",
-      style: {
-        marginTop: "2px",
-        marginBottom: "4px"
-      }
-    }, /* @__PURE__ */ React.createElement("div", {
-      className: "cat-meta-line",
-      style: {
-        display: "flex",
-        alignItems: "center",
-        gap: "6px"
-      }
-    }, auc && auc.label ? /* @__PURE__ */ React.createElement("span", {
-      className: "cat-auction-pill",
-      style: {
-        background: auc.bg || "rgba(100, 116, 139, 0.12)",
-        color: auc.color || "#64748b",
-        border: `1px solid ${auc.border || "rgba(100, 116, 139, 0.3)"}`
-      },
-      title: auc.plan
-    }, auc.label) : isMarketOpenNowItem ? /* @__PURE__ */ React.createElement("span", {
-      className: "cat-auction-pill",
-      style: {
-        background: "rgba(34, 197, 94, 0.12)",
-        color: "#16a34a",
-        border: "1px solid rgba(34, 197, 94, 0.3)"
-      }
-    }, "\u{1F7E2} LIVE SESSION") : /* @__PURE__ */ React.createElement("span", {
-      className: "cat-auction-pill",
-      style: {
-        background: "rgba(100,116,139,0.12)",
-        color: "#64748b",
-        border: "1px solid rgba(100,116,139,0.3)"
-      }
-    }, "\u23F3 AWAITING 09:08 IEP")), /* @__PURE__ */ React.createElement(
-      "div",
-      {
-        className: "cat-pct-wrap",
+        className: "cat-header-wrap",
         style: {
           display: "flex",
-          alignItems: "center",
-          justifyContent: "flex-end",
-          gap: "6px",
-          lineHeight: 1.2
+          alignItems: "flex-start",
+          justifyContent: "space-between",
+          gap: "8px",
+          marginBottom: "6px"
         }
       },
-      /* Day Move % — NO BOX, clean slate text */
-      /* @__PURE__ */ React.createElement("span", {
-        style: {
-          fontSize: "11px",
-          fontWeight: 500,
-          color: "var(--text-muted, #64748b)",
-          fontVariantNumeric: "tabular-nums",
-          whiteSpace: "nowrap",
-          background: "none",
-          border: "none",
-          padding: 0,
-          margin: 0
+      /* Left Column: Symbol & Tier (Top) + Auction Status (Bottom) */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          style: {
+            display: "flex",
+            flexDirection: "column",
+            gap: "4px",
+            flex: 1,
+            minWidth: 0
+          }
         },
-        title: `Full Day session move: ${signPct}${movePct.toFixed(2)}%`
-      }, `${signPct}${movePct.toFixed(1)}%`),
-      /* After-News Move % — NO BOX, clean slate text */
-      hasPostNewsMove && /* @__PURE__ */ React.createElement("span", {
-        style: {
-          fontSize: "11px",
-          fontWeight: 500,
-          color: "var(--text-muted, #64748b)",
-          fontVariantNumeric: "tabular-nums",
-          whiteSpace: "nowrap",
-          background: "none",
-          border: "none",
-          padding: 0,
-          margin: 0
+        /* Row 1: Symbol + Company Tier */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            className: "cat-sym-wrap",
+            style: { display: "flex", alignItems: "center", gap: "6px", minWidth: 0 }
+          },
+          /* @__PURE__ */ React.createElement("span", {
+            className: `cat-symbol-title ${isCopied ? "copied-flash" : ""}`,
+            onClick: () => onCopy(c.symbol),
+            title: `Tap to copy ${c.symbol}`
+          }, c.symbol, isCopied && /* @__PURE__ */ React.createElement("span", {
+            className: "cat-copied-badge"
+          }, "\u2713")),
+          (() => {
+            const tier = getCompanyTier(c.symbol);
+            if (!tier) return null;
+            return /* @__PURE__ */ React.createElement("span", {
+              style: {
+                fontSize: "11px",
+                fontWeight: 600,
+                color: "var(--text-muted, #64748b)",
+                whiteSpace: "nowrap",
+                background: "none",
+                border: "none",
+                padding: 0
+              },
+              title: `${tier.name} Company`
+            }, tier.name);
+          })(),
+          isUntradeablePenny && /* @__PURE__ */ React.createElement("span", {
+            style: {
+              fontSize: "10px",
+              fontWeight: 700,
+              background: "rgba(239, 68, 68, 0.1)",
+              color: "#dc2626",
+              border: "1px solid rgba(239, 68, 68, 0.3)",
+              padding: "1px 5px",
+              borderRadius: "4px",
+              letterSpacing: "0.2px"
+            },
+            title: "Untradeable Penny Stock (< \u20B930) \u2014 Trade calls strictly refused"
+          }, "\u26A0\uFE0F < \u20B930 PENNY")
+        ),
+        /* Row 2: Auction status pill */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            className: "cat-meta-line",
+            style: { display: "flex", alignItems: "center", gap: "6px" }
+          },
+          auc && auc.label ? /* @__PURE__ */ React.createElement("span", {
+            className: "cat-auction-pill",
+            style: {
+              background: auc.bg || "rgba(100, 116, 139, 0.12)",
+              color: auc.color || "#64748b",
+              border: `1px solid ${auc.border || "rgba(100, 116, 139, 0.3)"}`
+            },
+            title: auc.plan
+          }, auc.label) : isMarketOpenNowItem ? /* @__PURE__ */ React.createElement("span", {
+            className: "cat-auction-pill",
+            style: {
+              background: "rgba(34, 197, 94, 0.12)",
+              color: "#16a34a",
+              border: "1px solid rgba(34, 197, 94, 0.3)"
+            }
+          }, "\u{1F7E2} LIVE SESSION") : /* @__PURE__ */ React.createElement("span", {
+            className: "cat-auction-pill",
+            style: {
+              background: "rgba(100,116,139,0.12)",
+              color: "#64748b",
+              border: "1px solid rgba(100,116,139,0.3)"
+            }
+          }, "\u23F3 AWAITING 09:08 IEP")
+        )
+      ),
+      /* Right Column: Price on top, Percentages directly underneath with TIGHT 2px gap (NO huge empty space) */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          className: "cat-price-col",
+          style: {
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "flex-end",
+            justifyContent: "flex-start",
+            gap: "2px",
+            flexShrink: 0,
+            textAlign: "right"
+          }
         },
-        title: `After-News Move: ${postSign}${postNewsMove.toFixed(2)}% after announcement`
-      }, `${postSign}${postNewsMove.toFixed(1)}%`)
-    )),
+        /* Price (e.g. ▲ 7,054.50) */
+        (() => {
+          const effMove = hasPostNewsMove && Math.abs(postNewsMove) >= 0.01 ? postNewsMove : movePct;
+          const isPos = effMove > 0;
+          const isNeg = effMove < 0;
+          const moveColor = isPos ? "#059669" : isNeg ? "#dc2626" : "var(--text, #0f172a)";
+          const formattedLtp = ltp > 0 ? ltp.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "Price pending";
+          return /* @__PURE__ */ React.createElement(
+            "div",
+            {
+              className: `cat-price-val ${flash}`,
+              style: {
+                fontSize: "13.5px",
+                fontWeight: 700,
+                color: moveColor,
+                fontVariantNumeric: "tabular-nums",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-end",
+                gap: "4px",
+                lineHeight: 1.1,
+                margin: 0,
+                padding: 0
+              }
+            },
+            (isPos || isNeg) && /* @__PURE__ */ React.createElement("span", {
+              style: { fontSize: "8px", color: moveColor, lineHeight: 1 }
+            }, isPos ? "\u25B2" : "\u25BC"),
+            formattedLtp
+          );
+        })(),
+        /* Percentages directly underneath price (tight gap) */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            className: "cat-pct-wrap",
+            style: {
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "flex-end",
+              gap: "5px",
+              lineHeight: 1.1,
+              margin: 0,
+              padding: 0
+            }
+          },
+          /* Day Move % — NO BOX, clean slate text */
+          /* @__PURE__ */ React.createElement("span", {
+            style: {
+              fontSize: "11px",
+              fontWeight: 500,
+              color: "var(--text-muted, #64748b)",
+              fontVariantNumeric: "tabular-nums",
+              whiteSpace: "nowrap",
+              background: "none",
+              border: "none",
+              padding: 0,
+              margin: 0
+            },
+            title: `Full Day session move: ${signPct}${movePct.toFixed(2)}%`
+          }, `${signPct}${movePct.toFixed(1)}%`),
+          /* After-News Move % — only shown when active non-zero move exists */
+          hasPostNewsMove && /* @__PURE__ */ React.createElement("span", {
+            style: {
+              fontSize: "11px",
+              fontWeight: 500,
+              color: "var(--text-muted, #64748b)",
+              fontVariantNumeric: "tabular-nums",
+              whiteSpace: "nowrap",
+              background: "none",
+              border: "none",
+              padding: 0,
+              margin: 0
+            },
+            title: `After-News Move: ${postSign}${postNewsMove.toFixed(2)}% after announcement`
+          }, `${postSign}${postNewsMove.toFixed(1)}%`)
+        )
+      )
+    ),
     /* @__PURE__ */ React.createElement("div", {
       style: {
         fontSize: "10.5px",
