@@ -5794,7 +5794,7 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
         marginBottom: '18px'
       }
     },
-      /* Left Heading Row */
+      /* Left Heading Row (No symbol) */
       /*#__PURE__*/React.createElement("div", {
         style: {
           display: 'flex',
@@ -5803,7 +5803,6 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
           flexWrap: 'wrap'
         }
       },
-        /*#__PURE__*/React.createElement("span", { style: { fontSize: '20px' } }, "⚡"),
         /*#__PURE__*/React.createElement("h2", {
           style: {
             fontSize: '18px',
@@ -5825,7 +5824,7 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
         }, "LIVE ARMED")
       ),
 
-      /* Right: Connected History Button and Popover */
+      /* Right: Connected History Button and Popover (No box, no color, only margin/border black) */
       /*#__PURE__*/React.createElement("div", {
         ref: historyRef,
         style: { position: 'relative' }
@@ -5838,9 +5837,9 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
             display: 'inline-flex',
             alignItems: 'center',
             gap: '6px',
-            background: isHistoryOpen ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)',
-            border: isHistoryOpen ? '1.5px solid rgba(239, 68, 68, 0.45)' : '1px solid rgba(16, 185, 129, 0.35)',
-            color: isHistoryOpen ? '#dc2626' : '#059669',
+            background: 'transparent',
+            border: '1px solid #000000',
+            color: '#000000',
             fontSize: '12px',
             fontWeight: 700,
             padding: '4px 12px',
@@ -5870,9 +5869,9 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
             right: 0,
             zIndex: 9999,
             background: 'var(--card-bg, #ffffff)',
-            border: '1.5px solid #10b981',
+            border: '1.5px solid #000000',
             borderRadius: '10px',
-            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.18), 0 2px 10px rgba(16, 185, 129, 0.15)',
+            boxShadow: '0 10px 30px rgba(0, 0, 0, 0.18)',
             padding: '14px 16px',
             width: '275px',
             boxSizing: 'border-box'
@@ -5887,8 +5886,8 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
               width: '12px',
               height: '12px',
               background: 'var(--card-bg, #ffffff)',
-              borderLeft: '1.5px solid #10b981',
-              borderTop: '1.5px solid #10b981',
+              borderLeft: '1.5px solid #000000',
+              borderTop: '1.5px solid #000000',
               transform: 'rotate(45deg)'
             }
           }),
