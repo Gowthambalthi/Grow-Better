@@ -5162,7 +5162,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
         overflow: 'visible'
       }
     },
-      /* Left Title with pulse dot and count badge */
+      /* Left Title with pulse dot */
       /*#__PURE__*/React.createElement("div", {
         className: "top-news-box-title",
         style: {
@@ -5186,19 +5186,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
         /* Clean text title */
         /*#__PURE__*/React.createElement("span", {
           style: { overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }
-        }, "UPCOMING EVENTS & CORPORATE CALENDAR"),
-        /* Scheduled Count Badge */
-        /*#__PURE__*/React.createElement("span", {
-          style: {
-            fontSize: '9.5px',
-            fontWeight: 700,
-            padding: '1px 6px',
-            borderRadius: '9999px',
-            background: 'rgba(37, 99, 235, 0.10)',
-            color: '#2563eb',
-            flexShrink: 0
-          }
-        }, `${eventsList.length} NEXT 30D`)
+        }, "UPCOMING EVENTS")
       ),
 
       /* Right Controls: Type filter + Calendar Selector on single line */
@@ -5211,10 +5199,10 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
           whiteSpace: 'nowrap'
         }
       },
-        /* 1. Type Filter: [All] button + [Types ▾] multi-select dropdown */
+        /* 1. Type Filter: [Types ▾] multi-select dropdown */
         /*#__PURE__*/React.createElement("div", {
           ref: typeDropdownRef,
-          style: { position: 'relative', display: 'flex', alignItems: 'center', gap: '3px', flexShrink: 0 }
+          style: { position: 'relative', display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }
         },
           /* "Type:" label */
           /*#__PURE__*/React.createElement("span", {
@@ -5225,29 +5213,6 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
               whiteSpace: 'nowrap'
             }
           }, "Type:"),
-
-          /* "All" button for Type */
-          /*#__PURE__*/React.createElement("button", {
-            type: "button",
-            onClick: () => setSelectedTypes(['ALL']),
-            style: {
-              fontSize: '10.5px',
-              fontWeight: 700,
-              padding: '2px 7px',
-              height: '22px',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              boxSizing: 'border-box',
-              border: (selectedTypes.includes('ALL') || selectedTypes.length === 0) ? '1px solid #86efac' : '1px solid var(--border-color, #cbd5e1)',
-              background: (selectedTypes.includes('ALL') || selectedTypes.length === 0) ? 'rgba(34, 197, 94, 0.12)' : 'var(--card-bg, #ffffff)',
-              color: (selectedTypes.includes('ALL') || selectedTypes.length === 0) ? '#16a34a' : 'var(--text-muted, #64748b)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              outline: 'none',
-              flexShrink: 0
-            },
-            title: "Show all event types"
-          }, "All"),
 
           /* Types Dropdown Button (Fixed width so it NEVER shifts layout) */
           /*#__PURE__*/React.createElement("button", {
@@ -5371,9 +5336,9 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
           )
         ),
 
-        /* 2. Calendar Selector: [All] button + [Upcoming] button + Calendar Date Picker (strictly Next 30 Days) */
+        /* 2. Calendar Selector: Calendar Date Picker (strictly Next 30 Days) */
         /*#__PURE__*/React.createElement("div", {
-          style: { display: 'flex', alignItems: 'center', gap: '3px', flexShrink: 0 }
+          style: { display: 'flex', alignItems: 'center', gap: '4px', flexShrink: 0 }
         },
           /* "Calendar:" label */
           /*#__PURE__*/React.createElement("span", {
@@ -5384,58 +5349,6 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
               whiteSpace: 'nowrap'
             }
           }, "Calendar:"),
-
-          /* "All" button for Calendar (All Next 30 Days) */
-          /*#__PURE__*/React.createElement("button", {
-            type: "button",
-            onClick: () => {
-              setCalendarMode('ALL');
-              setCalendarDate('');
-            },
-            style: {
-              fontSize: '10.5px',
-              fontWeight: 700,
-              padding: '2px 7px',
-              height: '22px',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              boxSizing: 'border-box',
-              border: (calendarMode === 'ALL' && !calendarDate) ? '1px solid #86efac' : '1px solid var(--border-color, #cbd5e1)',
-              background: (calendarMode === 'ALL' && !calendarDate) ? 'rgba(34, 197, 94, 0.12)' : 'var(--card-bg, #ffffff)',
-              color: (calendarMode === 'ALL' && !calendarDate) ? '#16a34a' : 'var(--text-muted, #64748b)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              outline: 'none',
-              flexShrink: 0
-            },
-            title: `Show all ${eventsList.length} events across next 30 days`
-          }, "All"),
-
-          /* "Upcoming" button */
-          /*#__PURE__*/React.createElement("button", {
-            type: "button",
-            onClick: () => {
-              setCalendarMode('UPCOMING');
-              setCalendarDate('');
-            },
-            style: {
-              fontSize: '10.5px',
-              fontWeight: 700,
-              padding: '2px 7px',
-              height: '22px',
-              borderRadius: '4px',
-              cursor: 'pointer',
-              boxSizing: 'border-box',
-              border: calendarMode === 'UPCOMING' ? '1px solid #3b82f6' : '1px solid var(--border-color, #cbd5e1)',
-              background: calendarMode === 'UPCOMING' ? 'rgba(59, 130, 246, 0.12)' : 'var(--card-bg, #ffffff)',
-              color: calendarMode === 'UPCOMING' ? '#2563eb' : 'var(--text-muted, #64748b)',
-              display: 'inline-flex',
-              alignItems: 'center',
-              outline: 'none',
-              flexShrink: 0
-            },
-            title: `Show upcoming events in next 30 days (${upcomingCount})`
-          }, `Upcoming${upcomingCount > 0 ? ` (${upcomingCount})` : ''}`),
 
           /* Custom 30-Day Calendar Trigger Button */
           /*#__PURE__*/React.createElement("div", {
