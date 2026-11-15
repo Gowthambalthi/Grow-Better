@@ -2982,13 +2982,13 @@ const CatalystCard = React.memo(function CatalystCard({
             }, isPos ? '▲' : '▼')
           ),
 
-          /* Line 2: Points + Percentage in brackets: e.g. -0.30 (-0.04%) or +1.06 (+0.29%) */
+          /* Line 2: Points + Percentage in brackets: neutral muted text, NOT colored */
           /*#__PURE__*/React.createElement("div", {
             className: "cat-pct-wrap",
             style: {
               fontSize: '10.5px',
-              fontWeight: 600,
-              color: moveColor,
+              fontWeight: 500,
+              color: 'var(--text-muted, #64748b)',
               fontVariantNumeric: 'tabular-nums',
               whiteSpace: 'nowrap',
               lineHeight: 1.1,
@@ -5664,12 +5664,12 @@ function TopNewsSquareBox({
               style: { fontSize: '8.5px', color: moveColor, lineHeight: 1 }
             }, isPos ? '▲' : '▼')
           ),
-          /* Line 2: +131.54 (+1.90%) or -0.30 (-0.04%) */
+          /* Line 2: +131.54 (+1.90%) or -0.30 (-0.04%): neutral muted text, NOT colored */
           /*#__PURE__*/React.createElement("div", {
             style: {
               fontSize: '10.5px',
-              fontWeight: 600,
-              color: moveColor,
+              fontWeight: 500,
+              color: 'var(--text-muted, #64748b)',
               fontVariantNumeric: 'tabular-nums',
               whiteSpace: 'nowrap',
               lineHeight: 1.1,
@@ -6885,12 +6885,12 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                           style: { fontSize: '8.5px', color: moveColor, lineHeight: 1 }
                         }, isPos ? '▲' : '▼')
                       ),
-                      /* Line 2: +Points (+Pct%) */
+                      /* Line 2: +Points (+Pct%): neutral muted text, NOT colored */
                       /*#__PURE__*/React.createElement("div", {
                         style: {
                           fontSize: '10.5px',
-                          fontWeight: 600,
-                          color: moveColor,
+                          fontWeight: 500,
+                          color: 'var(--text-muted, #64748b)',
                           fontVariantNumeric: 'tabular-nums',
                           whiteSpace: 'nowrap',
                           lineHeight: 1.1,
