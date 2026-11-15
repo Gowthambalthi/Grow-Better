@@ -4177,9 +4177,8 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
               style: {
                 fontSize: "10.5px",
                 fontWeight: 700,
-                padding: "2px 6px",
+                padding: "2px 7px",
                 height: "22px",
-                minWidth: "56px",
                 borderRadius: "4px",
                 cursor: "pointer",
                 boxSizing: "border-box",
@@ -4189,14 +4188,12 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: "3px",
                 outline: "none",
                 flexShrink: 0
               },
               title: "Filter by specific event types"
             },
-            !selectedTypes.includes("ALL") && selectedTypes.length > 0 ? `Types (${selectedTypes.length})` : "Types",
-            /* @__PURE__ */ React.createElement("span", { style: { fontSize: "8px", opacity: 0.7 } }, isTypeDropdownOpen ? "\u25B2" : "\u25BC")
+            !selectedTypes.includes("ALL") && selectedTypes.length > 0 ? `Select (${selectedTypes.length})` : "Select"
           ),
           /* Floating Multi-Select Dropdown Menu */
           isTypeDropdownOpen && /* @__PURE__ */ React.createElement(
@@ -4329,9 +4326,8 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                 style: {
                   fontSize: "10.5px",
                   fontWeight: 700,
-                  padding: "2px 7px",
+                  padding: "2px 8px",
                   height: "22px",
-                  minWidth: "82px",
                   borderRadius: "4px",
                   cursor: "pointer",
                   boxSizing: "border-box",
@@ -4341,14 +4337,12 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                   display: "inline-flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  gap: "3px",
                   outline: "none",
                   flexShrink: 0
                 },
                 title: "Open Next 30 Days Corporate Calendar"
               },
-              `\u{1F4C5} ${calendarDate ? formatDisplayDate(calendarDate) : "Pick Date"}`,
-              /* @__PURE__ */ React.createElement("span", { style: { fontSize: "8px", opacity: 0.7 } }, isCalendarOpen ? "\u25B2" : "\u25BC")
+              calendarDate ? formatDisplayDate(calendarDate) : "Pick Date"
             ),
             /* NEXT 30 DAYS AS ONE FLOATING POPOVER (With 10% Background Month Watermark) */
             isCalendarOpen && /* @__PURE__ */ React.createElement(
