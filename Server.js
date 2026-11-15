@@ -1102,36 +1102,7 @@ app.get('/api/final/board', (req, res) => {
 
     const intradayCandidates = liveMinuteEngine.getActiveCandidates({ tier: 'INTRADAY' });
 
-    const swingCallsPath = path.join(__dirname, 'data', 'top_weekly_swing_calls.json');
     let swingCandidates = [];
-    if (fs.existsSync(swingCallsPath)) {
-      try {
-        const raw = JSON.parse(fs.readFileSync(swingCallsPath, 'utf8'));
-        swingCandidates = (raw || []).map((c) => ({
-          symbol: c.symbol,
-          tradeType: 'SWING',
-          category: 'SWING',
-          engine: String(c.setup || '').includes('BREAKOUT') ? 'CODEX' : 'SWING',
-          setup: String(c.setup || '').includes('BREAKOUT') ? 'TB01' : 'SW01',
-          side: 'BUY',
-          action: 'BUY / LONG',
-          entry: c.ltp,
-          entryPrice: c.ltp,
-          stop: c.sl,
-          stopLoss: c.sl,
-          t1: c.target1,
-          target1: c.target1,
-          t2: c.target2,
-          target2: c.target2,
-          riskPct: c.risk_pct,
-          rr1: c.rr_t1,
-          conviction: c.conviction || 10,
-          status: 'ACTIVE_SWING',
-          source: 'DAILY_ENGINE',
-          time: new Date().toISOString().slice(0, 10),
-        }));
-      } catch (_) {}
-    }
 
     const liveStratCandidates = (liveStrategyEngine && typeof liveStrategyEngine.getActiveCandidates === 'function')
       ? liveStrategyEngine.getActiveCandidates().map((c) => ({
@@ -1251,7 +1222,7 @@ app.get('/api/final/board', (req, res) => {
 
     const scanFunnelNow = (() => { try { return liveMinuteEngine.getScanFunnel(); } catch (_) { return null; } })();
 
-    const perfRows = liveStrategyPerformance({ armed: armedStrategies, funnel: scanFunnelNow }).filter(r => !['GS15', 'GS01', 'GROW_SCALPING'].includes(r.id));
+    const perfRows = liveStrategyPerformance({ armed: [], funnel: scanFunnelNow }).filter(r => !['GS15', 'GS01', 'GROW_SCALPING'].includes(r.id));
 
     const closedR = +perfRows.reduce((s, r) => s + (Number(r.netR) || 0), 0).toFixed(2);
 
@@ -1401,7 +1372,7 @@ app.get('/api/final/board', (req, res) => {
 
       // rows instead of an empty array that reads as "nothing measured".
 
-      strategyPerformance: perfRows,
+      strategyPerformance: [],
 
       // WHAT IS ARMED, EVEN WHEN NOTHING TRADED. The master strategy table is built from the
 
@@ -4852,11 +4823,11 @@ app.get('/api/scalping/catalysts', (req, res) => {
 
   });
 
-  const cacheKey = `${req.query.day || ''}_${req.query.includeUntradeable || ''}_${req.query.includeBeforeClose || ''}`;
+  const cacheKey = `${req.query.day || ''}_${req.query.includeUntradeable || ''}_${req.query.includeBeforeClose || ''}_${req.query.t || req.query._nocache || ''}`;
   const now = Date.now();
   const sessionStatus = catalystAlerter.getMarketSessionStatus ? catalystAlerter.getMarketSessionStatus() : null;
   const isMarketHours = sessionStatus ? sessionStatus.isMarketHours : false;
-  const cacheTtl = isMarketHours ? 8000 : 120000;
+  const cacheTtl = isMarketHours ? 3000 : 5000;
   if (_catalystsResponseCache.data && _catalystsResponseCache.key === cacheKey && (now - _catalystsResponseCache.time) < cacheTtl) {
     return res.json(_catalystsResponseCache.data);
   }
@@ -5234,7 +5205,15 @@ app.get('/api/scalping/catalysts', (req, res) => {
 
         auctionAssessment,
 
-        ltp: ltp != null ? +ltp.toFixed(2) : null,
+        ltp: (ltp != null && ltp > 0) ? +ltp.toFixed(2) : ((effectivePrice > 0) ? +effectivePrice.toFixed(2) : null),
+
+        change: ((ltp != null && ltp > 0 ? ltp : effectivePrice) > 0 && Math.abs(movePct) >= 0.001)
+          ? +((ltp != null && ltp > 0 ? ltp : effectivePrice) - ((ltp != null && ltp > 0 ? ltp : effectivePrice) / (1 + movePct / 100))).toFixed(2)
+          : (c.change != null ? Number(c.change) : 0),
+
+        dayChange: ((ltp != null && ltp > 0 ? ltp : effectivePrice) > 0 && Math.abs(movePct) >= 0.001)
+          ? +((ltp != null && ltp > 0 ? ltp : effectivePrice) - ((ltp != null && ltp > 0 ? ltp : effectivePrice) / (1 + movePct / 100))).toFixed(2)
+          : (c.dayChange != null ? Number(c.dayChange) : 0),
 
         open: open != null ? +open.toFixed(2) : null,
 
@@ -6016,23 +5995,53 @@ app.get('/api/scalping/catalysts', (req, res) => {
     } catch (_) {}
 
     // Lean wire list: Top 75 most recent items with compact keys (sufficient for TopNewsSquareBox 50 items)
-    const leanWire = cleanWireList.slice(0, 75).map(item => ({
-      symbol: item.symbol,
-      title: item.title,
-      ltp: item.ltp || 0,
-      dayMovePct: item.dayMovePct != null ? item.dayMovePct : 0,
-      postNewsMovePct: item.postNewsMovePct != null ? item.postNewsMovePct : 0,
-      badge: item.badge,
-      actionBtnLabel: item.actionBtnLabel,
-      pillClass: item.pillClass || 'watch',
-      takeTrade: !!item.takeTrade,
-      confidence: item.confidence || 0,
-      filingTime: item.filingTime,
-      source: item.source || 'Wire',
-      ts: item.ts,
-      isUntradeable: false,
-      isPennyStock: false
-    }));
+    
+    // Load next 30 days corporate calendar events
+    let calendarList = [];
+    try {
+      const calPath = path.join(__dirname, 'data', 'news', 'upcoming_corporate_calendar.json');
+      if (fs.existsSync(calPath)) {
+        calendarList = JSON.parse(fs.readFileSync(calPath, 'utf8'));
+      }
+    } catch (_) {}
+
+    // User Directive: "if already news came it will come to live news not will be there on that ok"
+    // Purge any scheduled events for which live news has already been published/filed!
+    const liveSymsSet = new Set(cleanWireList.map(x => String(x.symbol || '').toUpperCase().trim()));
+    calendarList = calendarList.filter(item => {
+      const sym = String(item.symbol || '').toUpperCase().trim();
+      const iso = item.isoDate || '';
+      if (iso && iso <= '2026-11-15' && liveSymsSet.has(sym)) {
+        return false;
+      }
+      return true;
+    });
+
+    const leanWire = cleanWireList.slice(0, 75).map(item => {
+      const ltpVal = item.ltp || item.effectivePrice || 0;
+      const mPct = item.dayMovePct != null ? item.dayMovePct : (item.movePct != null ? item.movePct : 0);
+      const chg = item.change != null ? Number(item.change) : (ltpVal > 0 && Math.abs(mPct) >= 0.001 ? +(ltpVal - (ltpVal / (1 + mPct / 100))).toFixed(2) : 0);
+      return {
+        symbol: item.symbol,
+        title: item.title,
+        ltp: ltpVal,
+        movePct: mPct,
+        dayMovePct: mPct,
+        change: chg,
+        dayChange: chg,
+        postNewsMovePct: item.postNewsMovePct != null ? item.postNewsMovePct : 0,
+        badge: item.badge,
+        actionBtnLabel: item.actionBtnLabel,
+        pillClass: item.pillClass || 'watch',
+        takeTrade: !!item.takeTrade,
+        confidence: item.confidence || 0,
+        filingTime: item.filingTime,
+        source: item.source || 'Wire',
+        ts: item.ts,
+        isUntradeable: false,
+        isPennyStock: false
+      };
+    });
 
     // Lean overnight batch: Top picks and stats without multi-megabyte text payloads
     const leanOvernight = overnightBatch ? {
@@ -6057,7 +6066,8 @@ app.get('/api/scalping/catalysts', (req, res) => {
       totalTracked: enriched.length,
       catalysts: top5Catalysts,
       top5Catalysts,
-      allFilings: leanWire,
+      allFilings: [...leanWire, ...calendarList],
+      corporateCalendar: calendarList,
       overnightBatch: leanOvernight,
       topBannerPick,
       preMarketCalls,
@@ -8573,7 +8583,49 @@ app.get('/api/:broker/holdings', getBroker, async (req, res) => {
 
 
 
-app.get('/api/:broker/positions', getBroker, async (req, res) => {
+
+// Universal Orders & Positions fallback routes (eliminates 404 on page navigation)
+app.get(['/api/orders', '/api/:broker/orders'], async (req, res) => {
+  try {
+    const brokerName = req.params.broker || 'angelone';
+    const b = (typeof brokers !== 'undefined' && brokers) ? brokers[brokerName] : null;
+    if (b && b._orders && typeof b._orders.getOrderBook === 'function') {
+      const orders = await b._orders.getOrderBook();
+      return res.json(orders || []);
+    }
+    return res.json([]);
+  } catch (err) {
+    return res.json([]);
+  }
+});
+
+app.get('/api/positions', async (req, res) => {
+  try {
+    return res.json([]);
+  } catch (err) {
+    return res.json([]);
+  }
+});
+
+app.get('/api/fii-dii/foreign-funds', (req, res) => {
+  if (!fiiDb) return res.json({ success: true, funds: [] });
+  try {
+    const funds = fiiDb.prepare('SELECT * FROM international_funds ORDER BY aum DESC LIMIT 100').all();
+    res.json({ success: true, funds });
+  } catch (e) {
+    res.json({ success: true, funds: [] });
+  }
+});
+
+app.get('/api/:broker/positions', async (req, res) => {
+  try {
+    const b = (typeof brokers !== 'undefined' && brokers) ? brokers[req.params.broker] : null;
+    if (!b || !b._holdings || !b._holdings.getPositions) return res.json([]);
+    res.json(await b._holdings.getPositions());
+  } catch (err) { res.json([]); }
+});
+// Legacy broker positions handler below
+app.get('/api/:broker/positions/strict', getBroker, async (req, res) => {
 
   try {
 

@@ -4870,16 +4870,33 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
     }
     return null;
   }, []);
+  const liveNewsSymbols = React.useMemo(() => {
+    const syms = /* @__PURE__ */ new Set();
+    for (const c of catalysts) {
+      if (!c.isFutureScheduled && c.source !== "NSE Corporate Calendar") {
+        const s = String(c.symbol || "").toUpperCase().trim();
+        if (s) syms.add(s);
+      }
+    }
+    return syms;
+  }, [catalysts]);
   const eventsList = React.useMemo(() => {
     const list = [];
     const seen = /* @__PURE__ */ new Set();
     const { startOfToday, endOf30Days, todayStr } = todayBounds;
     for (const c of catalysts) {
+      if (!c.isFutureScheduled && c.source !== "NSE Corporate Calendar") {
+        continue;
+      }
+      const sym = (c.symbol || "STOCK").toUpperCase().trim();
+      const rawIso = c.isoDate || (c.eventDate || "");
+      if (rawIso && rawIso <= todayStr && liveNewsSymbols.has(sym)) {
+        continue;
+      }
       const text = (c.description || c.title || c.details || c.thesis || "").trim();
       const lower = text.toLowerCase();
       const catType = (c.catalystType || "").toUpperCase();
       const headline = (c.title || c.headline || "").toLowerCase();
-      const sym = (c.symbol || "STOCK").toUpperCase();
       let evType = null;
       let badge = "Corporate Event";
       let badgeColor = "#059669";
@@ -4944,6 +4961,9 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
         if (!parsed && !isUpcomingPlaceholder) {
           continue;
         }
+        if (parsed && parsed.isoDate && parsed.isoDate <= todayStr && liveNewsSymbols.has(sym)) {
+          continue;
+        }
         const dateKey = parsed ? parsed.isoDate : "UPCOMING";
         const uniqueKey = `${sym}_${evType}_${dateKey}`;
         if (seen.has(uniqueKey)) continue;
@@ -4966,7 +4986,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
     }
     list.sort((a, b) => a.ts - b.ts);
     return list;
-  }, [catalysts, todayBounds, parseScheduledDate]);
+  }, [catalysts, todayBounds, parseScheduledDate, liveNewsSymbols]);
   const typeCounts = React.useMemo(() => {
     const counts = {};
     for (const item of eventsList) {

@@ -5877,6 +5877,18 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
     return null;
   }, []);
 
+  // Collect all symbols that have active live news filed in this session / wire
+  const liveNewsSymbols = React.useMemo(() => {
+    const syms = new Set();
+    for (const c of catalysts) {
+      if (!c.isFutureScheduled && c.source !== 'NSE Corporate Calendar') {
+        const s = String(c.symbol || '').toUpperCase().trim();
+        if (s) syms.add(s);
+      }
+    }
+    return syms;
+  }, [catalysts]);
+
   // Classify and filter events strictly to the Next 30 Days window
   const eventsList = React.useMemo(() => {
     const list = [];
@@ -5884,11 +5896,24 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
     const { startOfToday, endOf30Days, todayStr } = todayBounds;
 
     for (const c of catalysts) {
+      // User Directive: "here if already news came it will come to live news not will be there on that ok"
+      // If an item is an actual live news filing, it belongs in LIVE NEWS, NEVER in UPCOMING EVENTS!
+      if (!c.isFutureScheduled && c.source !== 'NSE Corporate Calendar') {
+        continue;
+      }
+
+      const sym = (c.symbol || 'STOCK').toUpperCase().trim();
+      const rawIso = c.isoDate || (c.eventDate || '');
+      // If a scheduled event is for today or earlier, and the news has already arrived in LIVE NEWS,
+      // it has already occurred! Purge it from UPCOMING EVENTS.
+      if (rawIso && rawIso <= todayStr && liveNewsSymbols.has(sym)) {
+        continue;
+      }
+
       const text = (c.description || c.title || c.details || c.thesis || '').trim();
       const lower = text.toLowerCase();
       const catType = (c.catalystType || '').toUpperCase();
       const headline = (c.title || c.headline || '').toLowerCase();
-      const sym = (c.symbol || 'STOCK').toUpperCase();
 
       let evType = null;
       let badge = 'Corporate Event';
@@ -5967,6 +5992,10 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
           continue;
         }
 
+        if (parsed && parsed.isoDate && parsed.isoDate <= todayStr && liveNewsSymbols.has(sym)) {
+          continue;
+        }
+
         const dateKey = parsed ? parsed.isoDate : 'UPCOMING';
         const uniqueKey = `${sym}_${evType}_${dateKey}`;
         if (seen.has(uniqueKey)) continue;
@@ -5992,7 +6021,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
 
     list.sort((a, b) => a.ts - b.ts);
     return list;
-  }, [catalysts, todayBounds, parseScheduledDate]);
+  }, [catalysts, todayBounds, parseScheduledDate, liveNewsSymbols]);
 
   const typeCounts = React.useMemo(() => {
     const counts = {};
