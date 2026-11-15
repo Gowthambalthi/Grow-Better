@@ -4922,44 +4922,6 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
         )
       )
     ),
-    /* Educational Guide: What is Leg 1, Leg 2, and Which Date to select */
-    /* @__PURE__ */ React.createElement(
-      "div",
-      {
-        style: {
-          background: "rgba(245, 158, 11, 0.08)",
-          border: "1.5px solid rgba(245, 158, 11, 0.35)",
-          borderRadius: "8px",
-          padding: "12px 16px",
-          marginBottom: "20px",
-          fontSize: "12px",
-          lineHeight: "1.6"
-        }
-      },
-      /* @__PURE__ */ React.createElement("div", {
-        style: { fontWeight: 800, color: "#d97706", fontSize: "13px", marginBottom: "6px", display: "flex", alignItems: "center", gap: "6px" }
-      }, "\u{1F4A1} WHAT ARE LEG 1 & LEG 2? WHICH EXPIRY DATE TO SELECT?"),
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: { display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "10px" }
-        },
-        /* @__PURE__ */ React.createElement(
-          "div",
-          null,
-          /* @__PURE__ */ React.createElement("div", null, "\u2022 ", /* @__PURE__ */ React.createElement("strong", { style: { color: "#ef4444" } }, "Leg 1 (SELL CE): "), "Call option sold 1% above market. Makes money when market stays below strike or moves sideways."),
-          /* @__PURE__ */ React.createElement("div", null, "\u2022 ", /* @__PURE__ */ React.createElement("strong", { style: { color: "#3b82f6" } }, "Leg 2 (SELL PE): "), "Put option sold 1% below market. Makes money when market stays above strike or moves sideways."),
-          /* @__PURE__ */ React.createElement("div", null, "\u2022 ", /* @__PURE__ */ React.createElement("strong", { style: { color: "#10b981" } }, "Why both together? "), "Market stays in the middle \u2192 BOTH options lose value to time decay \u2192 you collect the profit!")
-        ),
-        /* @__PURE__ */ React.createElement(
-          "div",
-          null,
-          /* @__PURE__ */ React.createElement("div", null, "\u2022 ", /* @__PURE__ */ React.createElement("strong", { style: { color: "#7c3aed" } }, "Leg 3 & 4 (BUY Hedges): "), "Cheap \u20B93\u2013\u20B95 options bought ONLY to cut broker margin from \u20B91.2 Lakhs down to \u20B948.5k."),
-          /* @__PURE__ */ React.createElement("div", null, "\u2022 ", /* @__PURE__ */ React.createElement("strong", { style: { color: "#d97706" } }, "Which Expiry Date? "), "Select ", /* @__PURE__ */ React.createElement("strong", null, "Current Weekly Expiry (12-NOV-2026 for Today, or 19-NOV-2026 for Tomorrow)"), "."),
-          /* @__PURE__ */ React.createElement("div", null, "\u2022 ", /* @__PURE__ */ React.createElement("strong", null, "Broker Search Format: "), /* @__PURE__ */ React.createElement("code", { style: { background: "#ffffff", padding: "2px 6px", borderRadius: "4px", border: "1px solid #cbd5e1", fontWeight: 700 } }, "NIFTY 12NOV 25600 CE"))
-        )
-      )
-    ),
     /* Grid of Index Calls */
     /* @__PURE__ */ React.createElement(
       "div",
