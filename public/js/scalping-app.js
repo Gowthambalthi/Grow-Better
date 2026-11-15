@@ -3816,8 +3816,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
     setSelectedTypes((prev) => {
       const withoutAll = prev.filter((t) => t !== "ALL");
       if (withoutAll.includes(typeKey)) {
-        const remaining = withoutAll.filter((t) => t !== typeKey);
-        return remaining.length === 0 ? ["ALL"] : remaining;
+        return withoutAll.filter((t) => t !== typeKey);
       } else {
         return [...withoutAll, typeKey];
       }
@@ -4020,7 +4019,8 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
   }, [eventsList]);
   const displayList = React.useMemo(() => {
     return eventsList.filter((item) => {
-      if (!selectedTypes.includes("ALL") && selectedTypes.length > 0) {
+      if (!selectedTypes.includes("ALL")) {
+        if (selectedTypes.length === 0) return false;
         if (!selectedTypes.includes(item.evType)) return false;
       }
       if (calendarMode === "UPCOMING") {
@@ -4134,9 +4134,9 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                 borderRadius: "4px",
                 cursor: "pointer",
                 boxSizing: "border-box",
-                border: !selectedTypes.includes("ALL") && selectedTypes.length > 0 ? "1px solid #3b82f6" : "1px solid var(--border-color, #cbd5e1)",
-                background: !selectedTypes.includes("ALL") && selectedTypes.length > 0 ? "rgba(59, 130, 246, 0.10)" : "var(--card-bg, #ffffff)",
-                color: !selectedTypes.includes("ALL") && selectedTypes.length > 0 ? "#2563eb" : "var(--text, #0f172a)",
+                border: !selectedTypes.includes("ALL") ? "1px solid #3b82f6" : "1px solid var(--border-color, #cbd5e1)",
+                background: !selectedTypes.includes("ALL") ? "rgba(59, 130, 246, 0.10)" : "var(--card-bg, #ffffff)",
+                color: !selectedTypes.includes("ALL") ? "#2563eb" : "var(--text, #0f172a)",
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
@@ -4145,7 +4145,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
               },
               title: "Filter by specific event types"
             },
-            !selectedTypes.includes("ALL") && selectedTypes.length > 0 ? `Select (${selectedTypes.length})` : "Select"
+            !selectedTypes.includes("ALL") ? `Select (${selectedTypes.length})` : "Select"
           ),
           /* Floating Multi-Select Dropdown Menu */
           isTypeDropdownOpen && /* @__PURE__ */ React.createElement(
@@ -4179,7 +4179,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                   fontWeight: 600,
                   cursor: "pointer",
                   color: "var(--text, #0f172a)",
-                  background: selectedTypes.includes("ALL") || selectedTypes.length === 0 ? "rgba(34, 197, 94, 0.08)" : "transparent"
+                  background: selectedTypes.includes("ALL") ? "rgba(34, 197, 94, 0.08)" : "transparent"
                 },
                 onClick: (e) => {
                   e.stopPropagation();
@@ -4188,9 +4188,9 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
               },
               /* @__PURE__ */ React.createElement("input", {
                 type: "checkbox",
-                checked: selectedTypes.includes("ALL") || selectedTypes.length === 0,
-                onChange: () => setSelectedTypes(["ALL"]),
-                style: { cursor: "pointer", accentColor: "#16a34a" }
+                checked: selectedTypes.includes("ALL"),
+                readOnly: true,
+                style: { cursor: "pointer", accentColor: "#16a34a", pointerEvents: "none" }
               }),
               "All Types"
             ),
@@ -4230,8 +4230,8 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                   /* @__PURE__ */ React.createElement("input", {
                     type: "checkbox",
                     checked: isChecked,
-                    onChange: () => toggleType(t.key),
-                    style: { cursor: "pointer", accentColor: "#2563eb" }
+                    readOnly: true,
+                    style: { cursor: "pointer", accentColor: "#2563eb", pointerEvents: "none" }
                   }),
                   t.label
                 ),
