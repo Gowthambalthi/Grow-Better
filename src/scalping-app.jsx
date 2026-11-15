@@ -5681,24 +5681,18 @@ function TopNewsSquareBox({
         }, safeBtnLabel);
       })(),
 
-      /* Row 2 (BELOW BUY / SELL): After-news points and percentage moved: strictly active trades only */
+      /* Row 2 (BELOW BUY / SELL): After-news points and percentage moved (Between Buy signal and Timing) */
       (() => {
         if (c.isFutureScheduled) return null;
-        const isRoutineBtn = /routine|watch|stale|already|untradeable/i.test(btnLabel);
-        const isSellAction = !isRoutineBtn && (isBear || c.tradeStatus === 'TAKE_TRADE_SHORT' || (/sell|short/i.test(btnLabel) && !isBull)) && !isBull;
-        const isBuyAction = !isRoutineBtn && !isSellAction && (isBull || c.tradeStatus === 'TAKE_TRADE_BUY' || /buy|long/i.test(btnLabel));
-        if (!isBuyAction && !isSellAction) return null;
-        if (isAwaitingTrade) return null;
 
         const effMovePct = (() => {
-          if (isAwaitingTrade) return 0.0;
           if (c.postNewsMovePct != null) return Number(c.postNewsMovePct);
           if (timingAI && timingAI.postNewsMovePct != null) return Number(timingAI.postNewsMovePct);
           return 0.0;
         })();
 
         let effPoints = (() => {
-          if (isAwaitingTrade || effMovePct === 0) return 0.0;
+          if (effMovePct === 0) return 0.0;
           if (c.postNewsMovePts != null) return Number(c.postNewsMovePts);
           if (c.postNewsMove != null) return Number(c.postNewsMove);
           if (ltp > 0 && Math.abs(effMovePct) >= 0.001) {
@@ -5726,7 +5720,7 @@ function TopNewsSquareBox({
         }
 
         const pctValStr = effMovePct === 0 ? '0.0%' : `${afterSign}${Math.abs(effMovePct).toFixed(1)}%`;
-        const afterLabel = effMovePct === 0 ? '0.0(0.0%)' : `${afterSign}${ptStr}(${pctValStr})`;
+        const afterLabel = effMovePct === 0 ? '0.0 (0.0%)' : `${afterSign}${ptStr} (${pctValStr})`;
 
         return /*#__PURE__*/React.createElement("span", {
           style: {
@@ -5742,7 +5736,7 @@ function TopNewsSquareBox({
             lineHeight: 1.2
           },
           title: isAwaitingTrade
-            ? "Stock has not traded since news (news arrived while market was closed / pre-market). After-news move: 0.0(0.0%)"
+            ? "Stock has not traded since news (news arrived while market was closed / pre-market). After-news move: 0.0 (0.0%)"
             : `Stock move after news announcement: ${afterSign}${absPts.toFixed(2)} (${afterSign}${Math.abs(effMovePct).toFixed(2)}%)`
         }, afterLabel);
       })()
@@ -6777,19 +6771,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                       }
                     }, `${typeStr}${detail.items && detail.items.length ? ` · ${detail.items.join(', ')}` : ''}`)
                   );
-                })() : /*#__PURE__*/React.createElement("div", {
-                  style: {
-                    fontSize: '10.5px',
-                    color: 'var(--text-muted, #64748b)',
-                    textAlign: 'center',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '4px'
-                  }
-                },
-                  /*#__PURE__*/React.createElement("span", null, "🖱️ Move mouse over any date to see events")
-                )
+                })() : null
               )
             )
           )
