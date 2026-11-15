@@ -1902,7 +1902,7 @@ const CatalystCard = React.memo(function CatalystCard({
       }, "\u26A0\uFE0F < \u20B930 PENNY")
     ),
 
-    /* Right Column: Price on top, Percentages directly underneath with TIGHT 2px gap (NO huge empty space) */
+    /* Right Column: Price on top, Points and Percentages directly underneath matching Image 1 */
     /*#__PURE__*/React.createElement("div", {
       className: "cat-price-col",
       style: {
@@ -1910,86 +1910,81 @@ const CatalystCard = React.memo(function CatalystCard({
         flexDirection: 'column',
         alignItems: 'flex-end',
         justifyContent: 'flex-start',
-        gap: '2px',
+        gap: '1px',
         flexShrink: 0,
         textAlign: 'right'
       }
     },
-      /* Price (e.g. ▲ 7,054.50) */
       (() => {
         const effMove = (hasPostNewsMove && Math.abs(postNewsMove) >= 0.01) ? postNewsMove : movePct;
         const isPos = effMove > 0;
         const isNeg = effMove < 0;
-        const moveColor = isPos ? '#059669' : (isNeg ? '#dc2626' : 'var(--text, #0f172a)');
+        const moveColor = isPos ? '#059669' : (isNeg ? '#dc2626' : 'var(--text-muted, #64748b)');
         const formattedLtp = ltp > 0 ? ltp.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : 'Price pending';
 
-        return /*#__PURE__*/React.createElement("div", {
-          className: `cat-price-val ${flash}`,
-          style: {
-            fontSize: '13.5px',
-            fontWeight: 700,
-            color: moveColor,
-            fontVariantNumeric: 'tabular-nums',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'flex-end',
-            gap: '4px',
-            lineHeight: 1.1,
-            margin: 0,
-            padding: 0
-          }
-        },
-          (isPos || isNeg) && /*#__PURE__*/React.createElement("span", {
-            style: { fontSize: '8px', color: moveColor, lineHeight: 1 }
-          }, isPos ? '▲' : '▼'),
-          formattedLtp
-        );
-      })(),
-
-      /* Percentages directly underneath price (tight gap) */
-      /*#__PURE__*/React.createElement("div", {
-        className: "cat-pct-wrap",
-        style: {
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'flex-end',
-          gap: '5px',
-          lineHeight: 1.1,
-          margin: 0,
-          padding: 0
+        let dayChgVal = c.change != null ? Number(c.change) : (c.dayChange != null ? Number(c.dayChange) : null);
+        if (dayChgVal == null && ltp > 0 && Math.abs(effMove) >= 0.001) {
+          const prevClose = ltp / (1 + effMove / 100);
+          dayChgVal = ltp - prevClose;
         }
-      },
-        /* Day Move % — NO BOX, clean slate text with clear up/down color */
-        /*#__PURE__*/React.createElement("span", {
-          style: {
-            fontSize: '11px',
-            fontWeight: 600,
-            color: movePct > 0 ? '#059669' : (movePct < 0 ? '#dc2626' : 'var(--text-muted, #64748b)'),
-            fontVariantNumeric: 'tabular-nums',
-            whiteSpace: 'nowrap',
-            background: 'none',
-            border: 'none',
-            padding: 0,
-            margin: 0
+        const absPts = dayChgVal != null ? Math.abs(dayChgVal) : (effMove !== 0 ? (ltp * Math.abs(effMove) / 100) : 0);
+        const pointStr = `${isPos ? '+' : (isNeg ? '-' : '')}${absPts.toFixed(2)}`;
+        const pctStr = `(${isPos ? '+' : (isNeg ? '-' : '')}${Math.abs(effMove).toFixed(2)}%)`;
+
+        return /*#__PURE__*/React.createElement(React.Fragment, null,
+          /* Line 1: Price + Arrow on right (e.g. 2,640.00 ▲) */
+          /*#__PURE__*/React.createElement("div", {
+            className: `cat-price-val ${flash}`,
+            style: {
+              fontSize: '13px',
+              fontWeight: 700,
+              color: moveColor,
+              fontVariantNumeric: 'tabular-nums',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'flex-end',
+              gap: '4px',
+              lineHeight: 1.1,
+              margin: 0,
+              padding: 0
+            }
           },
-          title: `Full Day session move: ${signPct}${movePct.toFixed(2)}%`
-        }, `${signPct}${movePct.toFixed(1)}%`),
-        /* After-News Move % — only shown when active non-zero move exists */
-        hasPostNewsMove && /*#__PURE__*/React.createElement("span", {
-          style: {
-            fontSize: '11px',
-            fontWeight: 500,
-            color: 'var(--text-muted, #64748b)',
-            fontVariantNumeric: 'tabular-nums',
-            whiteSpace: 'nowrap',
-            background: 'none',
-            border: 'none',
-            padding: 0,
-            margin: 0
+            formattedLtp,
+            (isPos || isNeg) && /*#__PURE__*/React.createElement("span", {
+              style: { fontSize: '8px', color: moveColor, lineHeight: 1 }
+            }, isPos ? '▲' : '▼')
+          ),
+
+          /* Line 2: +pointStr (pctStr) e.g. +1.40 (+0.05%) */
+          /*#__PURE__*/React.createElement("div", {
+            className: "cat-pct-wrap",
+            style: {
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'flex-end',
+              lineHeight: 1.1,
+              margin: 0,
+              padding: 0
+            }
           },
-          title: `After-News Move: ${postSign}${postNewsMove.toFixed(2)}% after announcement`
-        }, `${postSign}${postNewsMove.toFixed(1)}%`)
-      )
+            /* Day Move Points + % — Matching user Image 1 */
+            /*#__PURE__*/React.createElement("span", {
+              style: {
+                fontSize: '11px',
+                fontWeight: 600,
+                color: moveColor,
+                fontVariantNumeric: 'tabular-nums',
+                whiteSpace: 'nowrap',
+                background: 'none',
+                border: 'none',
+                padding: 0,
+                margin: 0
+              },
+              title: `Full Day session move: ${pointStr} ${pctStr}`
+            }, `${pointStr} ${pctStr}`)
+          )
+        );
+      })()
     )
   ), /*#__PURE__*/React.createElement("div", {
     className: "cat-headline-compact",
@@ -4551,190 +4546,124 @@ function TopNewsSquareBox({
       style: { alignItems: 'flex-start', justifyContent: 'space-between', gap: '8px' }
     }, /*#__PURE__*/React.createElement("div", {
       className: "top-news-item-left",
-      style: { display: 'flex', flexDirection: 'column', gap: '3px', flex: 1 }
+      style: { display: 'flex', alignItems: 'center', gap: '6px', flex: 1, minWidth: 0, flexWrap: 'wrap' }
     },
-    /* Row 1: Symbol + Company Tier (Plain text, NO background box) */
-    /*#__PURE__*/React.createElement("div", {
-      style: { display: 'flex', alignItems: 'center', gap: '6px' }
-    },
-    /*#__PURE__*/React.createElement("span", {
-      className: "top-news-sym"
-    }, c.symbol),
-    (() => {
-      const tier = getCompanyTier(c.symbol);
-      if (!tier) return null;
-      return /*#__PURE__*/React.createElement("span", {
-        style: {
-          fontSize: '10.5px',
-          fontWeight: 600,
-          color: 'var(--text-muted, #64748b)',
-          whiteSpace: 'nowrap',
-          background: 'none',
-          border: 'none',
-          padding: 0
-        },
-        title: `${tier.name} Company`
-      }, tier.name);
-    })()),
-    /* Row 2: Price ▲/▼ point_change (pct%) — exactly matching user image: 7,054.50 ▲ +131.50 (+1.90%), ALL IN A LINE with SAME COLORING, NO ₹ symbol */
-    ltp > 0 && (() => {
-      const isPos = movePct > 0;
-      const isNeg = movePct < 0;
-      const moveColor = isPos ? '#059669' : (isNeg ? '#dc2626' : 'var(--text-muted, #64748b)');
-      const formattedLtp = ltp.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      
-      let dayChgVal = c.change != null ? Number(c.change) : (c.dayChange != null ? Number(c.dayChange) : null);
-      if (dayChgVal == null && ltp > 0 && Math.abs(movePct) >= 0.001) {
-        const prevClose = ltp / (1 + movePct / 100);
-        dayChgVal = ltp - prevClose;
-      }
-      
-      const hasPointChg = dayChgVal != null && Math.abs(dayChgVal) >= 0.01;
-      const pointStr = hasPointChg ? `${isPos ? '+' : (isNeg ? '-' : '')}${Math.abs(dayChgVal).toFixed(2)}` : '';
-      const pctStr = `(${isPos ? '+' : (isNeg ? '-' : '')}${Math.abs(movePct).toFixed(2)}%)`;
-      const chgCombined = hasPointChg ? `${pointStr} ${pctStr}` : `${isPos ? '+' : (isNeg ? '-' : '')}${Math.abs(movePct).toFixed(1)}%`;
-
-      return /*#__PURE__*/React.createElement("div", {
-        style: {
-          display: 'flex',
-          alignItems: 'center',
-          gap: '5px',
-          color: 'inherit',
-          lineHeight: 1.2
-        },
-        title: `Full Day session move: ${isPos ? '+' : (isNeg ? '-' : '')}${Math.abs(movePct).toFixed(2)}%`
-      },
-        /* Main Value: Price without ₹ symbol (ONLY THIS IS RED OR GREEN!) */
-        /*#__PURE__*/React.createElement("span", {
+      /* Symbol */
+      /*#__PURE__*/React.createElement("span", {
+        className: "top-news-sym"
+      }, c.symbol),
+      /* Company Tier */
+      (() => {
+        const tier = getCompanyTier(c.symbol);
+        if (!tier) return null;
+        return /*#__PURE__*/React.createElement("span", {
           style: {
-            fontWeight: 700,
-            fontSize: '12px',
-            color: moveColor,
-            fontVariantNumeric: 'tabular-nums'
-          }
-        }, formattedLtp),
-        /* Triangle indicator in matching color */
-        (isPos || isNeg) && /*#__PURE__*/React.createElement("span", {
-          style: {
-            fontSize: '8px',
-            color: moveColor,
-            lineHeight: 1
-          }
-        }, isPos ? '▲' : '▼'),
-        /* Remaining Values (point change & percentage) — NOT RED OR GREEN, clean slate/grey text! */
-        /*#__PURE__*/React.createElement("span", {
-          style: {
-            fontSize: '11px',
-            fontWeight: 500,
+            fontSize: '10.5px',
+            fontWeight: 600,
             color: 'var(--text-muted, #64748b)',
-            fontVariantNumeric: 'tabular-nums',
-            whiteSpace: 'nowrap'
+            whiteSpace: 'nowrap',
+            background: 'none',
+            border: 'none',
+            padding: 0
+          },
+          title: `${tier.name} Company`
+        }, tier.name);
+      })(),
+      /* Signal Badge inline with Symbol & Tier on left */
+      (() => {
+        const isRoutineBtn = /routine|watch|stale|already|untradeable/i.test(btnLabel);
+        const isSellAction = !isRoutineBtn && (isBear || c.tradeStatus === 'TAKE_TRADE_SHORT' || (/sell|short/i.test(btnLabel) && !isBull)) && !isBull;
+        const isBuyAction = !isRoutineBtn && !isSellAction && (isBull || c.tradeStatus === 'TAKE_TRADE_BUY' || /buy|long/i.test(btnLabel));
+        if (!isBuyAction && !isSellAction) return null;
+        const safeBtnLabel = (isBull && /fade|short|sell/i.test(btnLabel)) ? `Buy ${conf}%` : btnLabel;
+        const pClass = isSellAction ? 'sell' : 'buy';
+        const txtColor = isSellAction ? '#dc2626' : '#059669';
+
+        return /*#__PURE__*/React.createElement("span", {
+          className: `top-news-trade-pill ${pClass}`,
+          style: {
+            fontSize: '10.5px',
+            fontWeight: 700,
+            color: txtColor,
+            background: 'none',
+            border: 'none',
+            padding: 0,
+            marginLeft: '2px',
+            letterSpacing: '0.01em',
+            whiteSpace: 'nowrap',
+            lineHeight: 1.2
           }
-        }, chgCombined)
-      );
-    })()),
-    /* Right side: Row 1 = Buy Signal, Row 2 (BELOW BUY) = After-News Moved % */
+        }, safeBtnLabel);
+      })()
+    ),
+    /* Right side: Exactly matching user Image 1:
+       Row 1: 2,640.00 ▲ (Price + Arrow on right)
+       Row 2: +1.40 (+0.05%) (Points + Percentage in parentheses)
+    */
     /*#__PURE__*/React.createElement("div", {
       className: "top-news-item-right",
       style: {
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'flex-end',
-        justifyContent: 'center',
-        gap: '2px',
+        justifyContent: 'flex-start',
+        gap: '1px',
         flexShrink: 0,
         textAlign: 'right'
       }
     },
-      /* Row 1: Trade action / Buy Signal (e.g. Buy 92%) */
       (() => {
-        const isRoutineBtn = /routine|watch|stale|already|untradeable/i.test(btnLabel);
-        const isSellAction = !isRoutineBtn && (isBear || c.tradeStatus === 'TAKE_TRADE_SHORT' || (/sell|short/i.test(btnLabel) && !isBull)) && !isBull;
-        const isBuyAction = !isRoutineBtn && !isSellAction && (isBull || c.tradeStatus === 'TAKE_TRADE_BUY' || /buy|long/i.test(btnLabel));
-        const safeBtnLabel = (isBull && /fade|short|sell/i.test(btnLabel)) ? `Buy ${conf}%` : btnLabel;
-        const pClass = isSellAction ? 'sell' : (isBuyAction ? 'buy' : 'watch');
-        const txtColor = isSellAction ? '#dc2626' : (isBuyAction ? '#059669' : 'var(--text-muted, #64748b)');
-
-        return /*#__PURE__*/React.createElement("span", {
-          className: `top-news-trade-pill ${pClass}`,
-          style: {
-            fontSize: '11px',
-            fontWeight: 700,
-            color: txtColor,
-            background: 'none',
-            border: 'none',
-            padding: 0,
-            margin: 0,
-            letterSpacing: '0.01em',
-            whiteSpace: 'nowrap',
-            lineHeight: 1.2
-          }
-        }, safeBtnLabel);
-      })(),
-
-      /* Row 2 (BELOW BUY / SELL): After-news points and percentage moved: strictly active trades only */
-      (() => {
-        if (c.isFutureScheduled) return null;
-        const isRoutineBtn = /routine|watch|stale|already|untradeable/i.test(btnLabel);
-        const isSellAction = !isRoutineBtn && (isBear || c.tradeStatus === 'TAKE_TRADE_SHORT' || (/sell|short/i.test(btnLabel) && !isBull)) && !isBull;
-        const isBuyAction = !isRoutineBtn && !isSellAction && (isBull || c.tradeStatus === 'TAKE_TRADE_BUY' || /buy|long/i.test(btnLabel));
-        if (!isBuyAction && !isSellAction) return null;
-
-        const effMovePct = (() => {
-          if (isAwaitingTrade) return 0.0;
-          if (c.postNewsMovePct != null) return Number(c.postNewsMovePct);
-          if (timingAI && timingAI.postNewsMovePct != null) return Number(timingAI.postNewsMovePct);
-          return 0.0;
-        })();
-
-        let effPoints = (() => {
-          if (isAwaitingTrade || effMovePct === 0) return 0.0;
-          if (c.postNewsMovePts != null) return Number(c.postNewsMovePts);
-          if (c.postNewsMove != null) return Number(c.postNewsMove);
-          if (ltp > 0 && Math.abs(effMovePct) >= 0.001) {
-            const prev = ltp / (1 + effMovePct / 100);
-            return ltp - prev;
-          }
-          return 0.0;
-        })();
-
-        const isAfterPos = effMovePct > 0;
-        const isAfterNeg = effMovePct < 0;
-        const afterColor = isAfterPos ? '#059669' : (isAfterNeg ? '#dc2626' : 'var(--text-muted, #64748b)');
-        const afterSign = isAfterPos ? '+' : (isAfterNeg ? '-' : '');
-
-        const absPts = Math.abs(effPoints);
-        let ptStr;
-        if (absPts === 0) {
-          ptStr = '0.0';
-        } else if (absPts >= 10 && Math.abs(absPts - Math.round(absPts)) < 0.05) {
-          ptStr = Math.round(absPts).toString();
-        } else if (absPts >= 10) {
-          ptStr = absPts.toFixed(1);
-        } else {
-          ptStr = absPts.toFixed(2);
+        if (!ltp || ltp <= 0) return null;
+        let dayChgVal = c.change != null ? Number(c.change) : (c.dayChange != null ? Number(c.dayChange) : null);
+        if (dayChgVal == null && ltp > 0 && Math.abs(movePct) >= 0.001) {
+          const prevClose = ltp / (1 + movePct / 100);
+          dayChgVal = ltp - prevClose;
         }
+        const isPos = (dayChgVal != null ? dayChgVal : movePct) > 0;
+        const isNeg = (dayChgVal != null ? dayChgVal : movePct) < 0;
+        const moveColor = isPos ? '#059669' : (isNeg ? '#dc2626' : 'var(--text-muted, #64748b)');
+        const formattedLtp = ltp.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const absPts = dayChgVal != null ? Math.abs(dayChgVal) : (movePct !== 0 ? (ltp * Math.abs(movePct)/100) : 0);
+        const pointStr = `${isPos ? '+' : (isNeg ? '-' : '')}${absPts.toFixed(2)}`;
+        const pctStr = `(${isPos ? '+' : (isNeg ? '-' : '')}${Math.abs(movePct).toFixed(2)}%)`;
 
-        const pctValStr = effMovePct === 0 ? '0.0%' : `${afterSign}${Math.abs(effMovePct).toFixed(1)}%`;
-        const afterLabel = effMovePct === 0 ? '0.0(0.0%)' : `${afterSign}${ptStr}(${pctValStr})`;
-
-        return /*#__PURE__*/React.createElement("span", {
-          style: {
-            fontSize: '11px',
-            fontWeight: 700,
-            color: afterColor,
-            background: 'none',
-            border: 'none',
-            padding: 0,
-            margin: 0,
-            fontVariantNumeric: 'tabular-nums',
-            whiteSpace: 'nowrap',
-            lineHeight: 1.2
+        return /*#__PURE__*/React.createElement(React.Fragment, null,
+          /* Line 1: Price ▲ (e.g. 2,640.00 ▲) */
+          /*#__PURE__*/React.createElement("div", {
+            className: "top-news-price",
+            style: {
+              fontSize: '12.5px',
+              fontWeight: 700,
+              color: moveColor,
+              fontVariantNumeric: 'tabular-nums',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'flex-end',
+              gap: '3px',
+              lineHeight: 1.1,
+              margin: 0,
+              padding: 0
+            }
           },
-          title: isAwaitingTrade
-            ? "Stock has not traded since news (news arrived while market was closed / pre-market). After-news move: 0.0(0.0%)"
-            : `Stock move after news announcement: ${afterSign}${absPts.toFixed(2)} (${afterSign}${Math.abs(effMovePct).toFixed(2)}%)`
-        }, afterLabel);
+            formattedLtp,
+            (isPos || isNeg) && /*#__PURE__*/React.createElement("span", {
+              style: { fontSize: '8.5px', color: moveColor, lineHeight: 1 }
+            }, isPos ? '▲' : '▼')
+          ),
+          /* Line 2: +1.40 (+0.05%) */
+          /*#__PURE__*/React.createElement("div", {
+            style: {
+              fontSize: '10.5px',
+              fontWeight: 600,
+              color: moveColor,
+              fontVariantNumeric: 'tabular-nums',
+              whiteSpace: 'nowrap',
+              lineHeight: 1.1,
+              margin: 0,
+              padding: 0
+            }
+          }, `${pointStr} ${pctStr}`)
+        );
       })()
     )),
     /* Row 2: Headline matter parallel with timing at the end of the right side */
@@ -5670,126 +5599,121 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
                 className: "top-news-item-top",
                 style: { display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '8px' }
               },
-                /* Left side: Symbol + Tier on row 1, Price + Day % on row 2 (Exactly like First Image) */
+                /* Left side: Symbol + Tier + Event Badge */
                 /*#__PURE__*/React.createElement("div", {
                   className: "top-news-item-left",
-                  style: { display: 'flex', flexDirection: 'column', gap: '2px' }
+                  style: { display: 'flex', alignItems: 'center', gap: '6px', flex: 1, minWidth: 0, flexWrap: 'wrap' }
                 },
-                  /* Row 1: Symbol + Company Tier */
-                  /*#__PURE__*/React.createElement("div", {
-                    style: { display: 'flex', alignItems: 'center', gap: '6px' }
-                  },
-                    /*#__PURE__*/React.createElement("span", {
-                      className: "top-news-sym"
-                    }, item.sym),
-                    (() => {
-                      const tier = getCompanyTier(item.sym);
-                      if (!tier) return null;
-                      return /*#__PURE__*/React.createElement("span", {
-                        style: {
-                          fontSize: '10.5px',
-                          fontWeight: 600,
-                          color: 'var(--text-muted, #64748b)',
-                          whiteSpace: 'nowrap',
-                          background: 'none',
-                          border: 'none',
-                          padding: 0
-                        },
-                        title: `${tier.name} Company`
-                      }, tier.name);
-                    })()
-                  ),
-                  /* Row 2: Price ▲/▼ point_change (pct%) — exactly matching user image: 7,054.50 ▲ +131.50 (+1.90%), ALL IN A LINE with SAME COLORING, NO ₹ symbol */
-                  ltp > 0 && (() => {
-                    const isPos = movePct > 0;
-                    const isNeg = movePct < 0;
-                    const moveColor = isPos ? '#059669' : (isNeg ? '#dc2626' : 'var(--text-muted, #64748b)');
-                    const formattedLtp = ltp.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-                    
-                    let dayChgVal = item.change != null ? Number(item.change) : (item.dayChange != null ? Number(item.dayChange) : null);
-                    if (dayChgVal == null && ltp > 0 && Math.abs(movePct) >= 0.001) {
-                      const prevClose = ltp / (1 + movePct / 100);
-                      dayChgVal = ltp - prevClose;
-                    }
-                    
-                    const hasPointChg = dayChgVal != null && Math.abs(dayChgVal) >= 0.01;
-                    const pointStr = hasPointChg ? `${isPos ? '+' : (isNeg ? '-' : '')}${Math.abs(dayChgVal).toFixed(2)}` : '';
-                    const pctStr = `(${isPos ? '+' : (isNeg ? '-' : '')}${Math.abs(movePct).toFixed(2)}%)`;
-                    const chgCombined = hasPointChg ? `${pointStr} ${pctStr}` : `${isPos ? '+' : (isNeg ? '-' : '')}${Math.abs(movePct).toFixed(1)}%`;
-
-                    return /*#__PURE__*/React.createElement("div", {
+                  /* Symbol */
+                  /*#__PURE__*/React.createElement("span", {
+                    className: "top-news-sym"
+                  }, item.sym),
+                  (() => {
+                    const tier = getCompanyTier(item.sym);
+                    if (!tier) return null;
+                    return /*#__PURE__*/React.createElement("span", {
                       style: {
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '5px',
-                        color: 'inherit',
-                        lineHeight: 1.2
+                        fontSize: '10.5px',
+                        fontWeight: 600,
+                        color: 'var(--text-muted, #64748b)',
+                        whiteSpace: 'nowrap',
+                        background: 'none',
+                        border: 'none',
+                        padding: 0
                       },
-                      title: `Full Day session move: ${isPos ? '+' : (isNeg ? '-' : '')}${Math.abs(movePct).toFixed(2)}%`
-                    },
-                      /* Main Value: Price without ₹ symbol (ONLY THIS IS RED OR GREEN!) */
-                      /*#__PURE__*/React.createElement("span", {
-                        style: {
-                          fontWeight: 700,
-                          fontSize: '12px',
-                          color: moveColor,
-                          fontVariantNumeric: 'tabular-nums'
-                        }
-                      }, formattedLtp),
-                      /* Triangle indicator in matching color */
-                      (isPos || isNeg) && /*#__PURE__*/React.createElement("span", {
-                        style: {
-                          fontSize: '8px',
-                          color: moveColor,
-                          lineHeight: 1
-                        }
-                      }, isPos ? '▲' : '▼'),
-                      /* Remaining Values (point change & percentage) — NOT RED OR GREEN, clean slate/grey text! */
-                      /*#__PURE__*/React.createElement("span", {
-                        style: {
-                          fontSize: '11px',
-                          fontWeight: 500,
-                          color: 'var(--text-muted, #64748b)',
-                          fontVariantNumeric: 'tabular-nums',
-                          whiteSpace: 'nowrap'
-                        }
-                      }, chgCombined)
-                    );
-                  })()
-                ),
-
-                /* Right side: Event Badge (Clean text, NO box, e.g. Results, Dividend, Board Meet) */
-                /*#__PURE__*/React.createElement("div", {
-                  className: "top-news-item-right",
-                  style: {
-                    display: 'flex',
-                    flexDirection: 'column',
-                    alignItems: 'flex-end',
-                    justifyContent: 'center',
-                    gap: '2px',
-                    flexShrink: 0,
-                    textAlign: 'right'
-                  }
-                },
-                  /* Event Badge / Signal (Clean text, NO box, e.g. Results, Dividend, Board Meet) */
+                      title: `${tier.name} Company`
+                    }, tier.name);
+                  })(),
+                  /* Event Badge inline with Symbol & Tier on left */
                   /*#__PURE__*/React.createElement("span", {
                     className: "top-news-trade-pill",
                     style: {
-                      fontSize: '11px',
+                      fontSize: '10.5px',
                       fontWeight: 700,
                       color: item.badgeColor || '#059669',
                       background: 'none',
                       border: 'none',
                       padding: 0,
-                      margin: 0,
+                      marginLeft: '2px',
                       letterSpacing: '0.01em',
                       whiteSpace: 'nowrap',
                       lineHeight: 1.2
                     },
                     title: `Corporate Event: ${item.badge}`
                   }, item.badge)
-                )
-              ),
+                ),
+
+                  /* Right side: Exactly matching user Image 1:
+                     Row 1: 2,640.00 ▲ (Price + Arrow on right)
+                     Row 2: +1.40 (+0.05%) (Points + Percentage in parentheses)
+                  */
+                  /*#__PURE__*/React.createElement("div", {
+                    className: "top-news-item-right",
+                    style: {
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'flex-end',
+                      justifyContent: 'flex-start',
+                      gap: '1px',
+                      flexShrink: 0,
+                      textAlign: 'right'
+                    }
+                  },
+                    (() => {
+                      if (!ltp || ltp <= 0) return null;
+                      let dayChgVal = item.change != null ? Number(item.change) : (item.dayChange != null ? Number(item.dayChange) : null);
+                      if (dayChgVal == null && ltp > 0 && Math.abs(movePct) >= 0.001) {
+                        const prevClose = ltp / (1 + movePct / 100);
+                        dayChgVal = ltp - prevClose;
+                      }
+                      const isPos = (dayChgVal != null ? dayChgVal : movePct) > 0;
+                      const isNeg = (dayChgVal != null ? dayChgVal : movePct) < 0;
+                      const moveColor = isPos ? '#059669' : (isNeg ? '#dc2626' : 'var(--text-muted, #64748b)');
+                      const formattedLtp = ltp.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+                      const absPts = dayChgVal != null ? Math.abs(dayChgVal) : (movePct !== 0 ? (ltp * Math.abs(movePct)/100) : 0);
+                      const pointStr = `${isPos ? '+' : (isNeg ? '-' : '')}${absPts.toFixed(2)}`;
+                      const pctStr = `(${isPos ? '+' : (isNeg ? '-' : '')}${Math.abs(movePct).toFixed(2)}%)`;
+
+                      return /*#__PURE__*/React.createElement(React.Fragment, null,
+                        /* Line 1: Price ▲ */
+                        /*#__PURE__*/React.createElement("div", {
+                          className: "top-news-price",
+                          style: {
+                            fontSize: '12.5px',
+                            fontWeight: 700,
+                            color: moveColor,
+                            fontVariantNumeric: 'tabular-nums',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'flex-end',
+                            gap: '3px',
+                            lineHeight: 1.1,
+                            margin: 0,
+                            padding: 0
+                          }
+                        },
+                          formattedLtp,
+                          (isPos || isNeg) && /*#__PURE__*/React.createElement("span", {
+                            style: { fontSize: '8.5px', color: moveColor, lineHeight: 1 }
+                          }, isPos ? '▲' : '▼')
+                        ),
+                        /* Line 2: +1.40 (+0.05%) */
+                        /*#__PURE__*/React.createElement("div", {
+                          style: {
+                            fontSize: '10.5px',
+                            fontWeight: 600,
+                            color: moveColor,
+                            fontVariantNumeric: 'tabular-nums',
+                            whiteSpace: 'nowrap',
+                            lineHeight: 1.1,
+                            margin: 0,
+                            padding: 0
+                          }
+                        }, `${pointStr} ${pctStr}`)
+                      );
+                    })()
+                  )
+                ),
 
               /* Row 2: Headline matter parallel with timing at the end of the right side (Exactly like First Image) */
               /*#__PURE__*/React.createElement("div", {
