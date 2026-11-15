@@ -1671,7 +1671,7 @@ const CatalystCard = React.memo(function CatalystCard({
     : isStaleYesterday
       ? 'Stale (Yesterday)'
       : isActuallyMoved
-        ? `Already Moved (${displayMovedPct > 0 ? '+' : ''}${displayMovedPct.toFixed(1)}%) — Do Not Chase`
+        ? 'Already Moved'
         : (c.tradeStatus === 'ROUTINE_DISCLOSURE' || (!takeTrade && !isBlowoutBeat))
           ? 'Routine (Watch)'
           : (isBlowoutBeat || takeTrade)
@@ -4449,21 +4449,9 @@ function TopNewsSquareBox({
 
       pillClass = 'watch';
 
-    } else if (isAlreadyMovedItem) {
+    } else if (isAlreadyMovedItem || isPricedInSurge || isPricedInDump) {
 
-      btnLabel = `Already Moved (${displayMovedPct > 0 ? '+' : ''}${displayMovedPct.toFixed(1)}%) — Do Not Chase`;
-
-      pillClass = 'watch';
-
-    } else if (isPricedInSurge) {
-
-      btnLabel = `Priced In (+${effPreMove.toFixed(1)}%)`;
-
-      pillClass = 'watch';
-
-    } else if (isPricedInDump) {
-
-      btnLabel = `Priced In (${effPreMove.toFixed(1)}%)`;
+      btnLabel = 'Already Moved';
 
       pillClass = 'watch';
 
@@ -4549,13 +4537,13 @@ function TopNewsSquareBox({
 
     } else if ((hasDownsideExhaustion || effNewsMove <= -3.8) && effNewsMove <= -2.0) {
 
-      btnLabel = `Already Dumped (${postNewsMove.toFixed(1)}%)`;
+      btnLabel = 'Already Moved';
 
       pillClass = 'watch';
 
     } else if (hasAlreadyMoved || (hasPostNewsMove ? postNewsMove >= 2.5 : movePct >= 2.5)) {
 
-      btnLabel = `Already Moved (${postSign}${postNewsMove.toFixed(1)}%)`;
+      btnLabel = 'Already Moved';
 
       pillClass = 'watch';
 
@@ -4729,9 +4717,13 @@ function TopNewsSquareBox({
         }, safeBtnLabel);
       })(),
 
-      /* Row 2 (BELOW BUY): After-news points and percentage moved: strictly 0.0(0.0%) when awaiting trade / market closed */
+      /* Row 2 (BELOW BUY / SELL): After-news points and percentage moved: strictly active trades only */
       (() => {
         if (c.isFutureScheduled) return null;
+        const isRoutineBtn = /routine|watch|stale|already|untradeable/i.test(btnLabel);
+        const isSellAction = !isRoutineBtn && (isBear || c.tradeStatus === 'TAKE_TRADE_SHORT' || (/sell|short/i.test(btnLabel) && !isBull)) && !isBull;
+        const isBuyAction = !isRoutineBtn && !isSellAction && (isBull || c.tradeStatus === 'TAKE_TRADE_BUY' || /buy|long/i.test(btnLabel));
+        if (!isBuyAction && !isSellAction) return null;
 
         const effMovePct = (() => {
           if (isAwaitingTrade) return 0.0;
