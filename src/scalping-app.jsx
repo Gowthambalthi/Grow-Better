@@ -2023,17 +2023,7 @@ const CatalystCard = React.memo(function CatalystCard({
 
     }
 
-  }, /*#__PURE__*/React.createElement("span", {
-
-    style: {
-
-      fontWeight: 700,
-
-      color: 'var(--text, #334155)'
-
-    }
-
-  }, categoryName), /*#__PURE__*/React.createElement("span", null, "\xB7"), /*#__PURE__*/React.createElement("span", null, filingTimeFormatted, " (", liveTimeAgo, ")")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("span", null, filingTimeFormatted, " (", liveTimeAgo, ")")), /*#__PURE__*/React.createElement("div", {
 
     className: "cat-headline-compact",
 
