@@ -4925,8 +4925,13 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
     const startOfToday = new Date(todayStr + 'T00:00:00Z').getTime();
     const endOf30Days = startOfToday + 30 * 24 * 60 * 60 * 1000;
     const max30DateStr = new Date(endOf30Days).toISOString().slice(0, 10);
-    return { todayStr, startOfToday, endOf30Days, max30DateStr };
+    const day = istNow.getUTCDay();
+    const tNum = istNow.getUTCHours() * 100 + istNow.getUTCMinutes();
+    const isLiveMarket = (day !== 0 && day !== 6 && tNum >= 915 && tNum < 1530);
+    return { todayStr, startOfToday, endOf30Days, max30DateStr, isLiveMarket };
   }, []);
+
+  const isLiveMarket = todayBounds.isLiveMarket;
 
   const [selectedTypes, setSelectedTypes] = React.useState(['ALL']);
   const [calendarMode, setCalendarMode] = React.useState('ALL'); // 'ALL' | 'UPCOMING' | 'DATE'

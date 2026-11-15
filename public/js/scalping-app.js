@@ -3199,7 +3199,7 @@ function TopNewsSquareBox({
   const ist = new Date(nowMs + 330 * 6e4);
   const day = ist.getUTCDay();
   const tNum = ist.getUTCHours() * 100 + ist.getUTCMinutes();
-  const isLiveMarket2 = day !== 0 && day !== 6 && tNum >= 915 && tNum < 1530;
+  const isLiveMarket = day !== 0 && day !== 6 && tNum >= 915 && tNum < 1530;
   const todayMidnightMs = Date.UTC(ist.getUTCFullYear(), ist.getUTCMonth(), ist.getUTCDate(), 0, 0, 0) - 330 * 6e4;
   const cutoffStartMs = React.useMemo(() => {
     const curHour = ist.getUTCHours();
@@ -3238,7 +3238,7 @@ function TopNewsSquareBox({
       if (c.symbol === "MCX" && !/multi\s+commodity\s+exchange/i.test((c.title || "") + " " + (c.description || ""))) return false;
       if (!isFresh && v > 0 && v < 2e4) return false;
       if (ts > 0 && ts < cutoffStartMs) return false;
-      if (isLiveMarket2 && ts > 0 && ts < todayMidnightMs) return false;
+      if (isLiveMarket && ts > 0 && ts < todayMidnightMs) return false;
       const text = ((c.title || "") + " " + (c.description || "") + " " + (c.kind || "") + " " + (c.category || "")).toLowerCase();
       const isGenericSubmission = /has submitted to the exchange.*?financial results|submission of (?:unaudited|audited|financial) results|financial results for (?:the )?(?:quarter|period|half)|in terms of regulation 30 read with|pursuant to regulations? (?:30|51)|newspaper publication|erratum|rectification of inadvertent|press release dated .*?press release on unau/i.test(text);
       const isCompliancePaperwork = /regulation\s*29|regulation\s*47|prior\s+intimation\s+of\s+board|meeting\s+of\s+the\s+board\s+of\s+directors\s+to\s+consider|audio\s+recording|transcript\s+of|concall\s+transcript|loss\s+of\s+share\s+certificates?|duplicate\s+share\s+certificate|allotment\s+of\s+(?:non-convertible\s+)?debentures|commercial\s+paper/i.test(text);
@@ -3292,7 +3292,7 @@ function TopNewsSquareBox({
       }
       return tsB - tsA;
     }).slice(0, 50);
-  }, [catalysts, nowMs, isLiveMarket2, todayMidnightMs, cutoffStartMs, sortMode]);
+  }, [catalysts, nowMs, isLiveMarket, todayMidnightMs, cutoffStartMs, sortMode]);
   return /* @__PURE__ */ React.createElement("div", {
     className: "top-news-square-box"
   }, /* @__PURE__ */ React.createElement(
@@ -3493,10 +3493,10 @@ function TopNewsSquareBox({
         btnLabel = "Results (Tape Watch)";
         pillClass = "watch";
       } else if (takeTrade && isBear) {
-        btnLabel = isLiveMarket2 ? c.actionBtnLabel || `Sell ${conf}%` : `Sell ${conf}%`;
+        btnLabel = isLiveMarket ? c.actionBtnLabel || `Sell ${conf}%` : `Sell ${conf}%`;
         pillClass = "sell";
       } else if (takeTrade && isBull) {
-        btnLabel = isLiveMarket2 ? c.actionBtnLabel || `Buy ${conf}%` : `Buy ${conf}%`;
+        btnLabel = isLiveMarket ? c.actionBtnLabel || `Buy ${conf}%` : `Buy ${conf}%`;
         pillClass = "buy";
       } else {
         btnLabel = "Results (Tape Watch)";
@@ -3507,7 +3507,7 @@ function TopNewsSquareBox({
         btnLabel = "Awaiting Tape Impact";
         pillClass = "watch";
       } else {
-        btnLabel = isLiveMarket2 ? c.actionBtnLabel || `Buy ${conf}%` : auc && auc.actionBtnLabel ? auc.actionBtnLabel : `Buy ${conf}%`;
+        btnLabel = isLiveMarket ? c.actionBtnLabel || `Buy ${conf}%` : auc && auc.actionBtnLabel ? auc.actionBtnLabel : `Buy ${conf}%`;
         pillClass = "buy";
       }
     } else if (takeTrade && isBear) {
@@ -3515,7 +3515,7 @@ function TopNewsSquareBox({
         btnLabel = "Awaiting Tape Impact";
         pillClass = "watch";
       } else {
-        btnLabel = isLiveMarket2 ? c.actionBtnLabel || `Sell ${conf}%` : auc && auc.actionBtnLabel ? auc.actionBtnLabel : `Sell ${conf}%`;
+        btnLabel = isLiveMarket ? c.actionBtnLabel || `Sell ${conf}%` : auc && auc.actionBtnLabel ? auc.actionBtnLabel : `Sell ${conf}%`;
         pillClass = "sell";
       }
     } else if ((hasDownsideExhaustion || effNewsMove <= -3.8) && effNewsMove <= -2) {
@@ -3561,7 +3561,7 @@ function TopNewsSquareBox({
       return false;
     })();
     const rawBadge = auc && auc.badge ? auc.badge : null;
-    const displayAucBadge = rawBadge ? isLiveMarket2 || isFilingIntraday ? rawBadge.replace(/09:08\s*/g, "LIVE ") : rawBadge : null;
+    const displayAucBadge = rawBadge ? isLiveMarket || isFilingIntraday ? rawBadge.replace(/09:08\s*/g, "LIVE ") : rawBadge : null;
     const showAucBadge = Boolean(displayAucBadge) && !isNewspaper && !isBoardMeeting && !isConcall && !isSast;
     return /* @__PURE__ */ React.createElement(
       "div",
@@ -3800,8 +3800,8 @@ AI Timing: ${timingAI.detail}` : ""}`
             flexShrink: 0,
             textAlign: "right"
           },
-          title: !isLiveMarket2 || isNonMarketHour ? "Pre-Market News (Market is currently closed)" : c.filingTime ? `Filing timestamp: ${c.filingTime}` : ""
-        }, !isLiveMarket2 || isNonMarketHour || c.isPreMarket || c.isOvernight ? "Pre-Market" : c.filingTime ? c.filingTime.toUpperCase().includes("IST") ? c.filingTime : `${c.filingTime} IST` : c.timeAgo || "Recent")
+          title: !isLiveMarket || isNonMarketHour ? "Pre-Market News (Market is currently closed)" : c.filingTime ? `Filing timestamp: ${c.filingTime}` : ""
+        }, !isLiveMarket || isNonMarketHour || c.isPreMarket || c.isOvernight ? "Pre-Market" : c.filingTime ? c.filingTime.toUpperCase().includes("IST") ? c.filingTime : `${c.filingTime} IST` : c.timeAgo || "Recent")
       )
     );
   })));
@@ -3825,8 +3825,12 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
     const startOfToday = (/* @__PURE__ */ new Date(todayStr + "T00:00:00Z")).getTime();
     const endOf30Days = startOfToday + 30 * 24 * 60 * 60 * 1e3;
     const max30DateStr = new Date(endOf30Days).toISOString().slice(0, 10);
-    return { todayStr, startOfToday, endOf30Days, max30DateStr };
+    const day = istNow.getUTCDay();
+    const tNum = istNow.getUTCHours() * 100 + istNow.getUTCMinutes();
+    const isLiveMarket2 = day !== 0 && day !== 6 && tNum >= 915 && tNum < 1530;
+    return { todayStr, startOfToday, endOf30Days, max30DateStr, isLiveMarket: isLiveMarket2 };
   }, []);
+  const isLiveMarket = todayBounds.isLiveMarket;
   const [selectedTypes, setSelectedTypes] = React.useState(["ALL"]);
   const [calendarMode, setCalendarMode] = React.useState("ALL");
   const [calendarDate, setCalendarDate] = React.useState("");
