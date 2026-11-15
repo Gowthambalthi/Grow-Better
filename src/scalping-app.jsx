@@ -1947,7 +1947,7 @@ const CatalystCard = React.memo(function CatalystCard({
             margin: 0
           },
           title: `Full Day session move: ${signPct}${movePct.toFixed(2)}%`
-        }, (movePct > 0 ? '▲ ' : (movePct < 0 ? '▼ ' : '')) + `${signPct}${movePct.toFixed(1)}%`),
+        }, `${signPct}${movePct.toFixed(1)}%`),
         /* After-News Move % — only shown when active non-zero move exists */
         hasPostNewsMove && /*#__PURE__*/React.createElement("span", {
           style: {
