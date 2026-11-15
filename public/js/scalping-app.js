@@ -5913,13 +5913,6 @@ function ScalpingApp() {
     onCopy: triggerCopy,
     copiedSymbol
   }), /* @__PURE__ */ React.createElement("div", {
-    className: "section-head",
-    style: {
-      marginTop: "32px"
-    }
-  }, /* @__PURE__ */ React.createElement("h2", null, /* @__PURE__ */ React.createElement("span", null, "\u{1F4CA} Institutional Swing Opportunities Overview (Live Engine Distribution & Setups)"))), /* @__PURE__ */ React.createElement(KpiSummary, {
-    scorecard: boardData.scorecard
-  }), /* @__PURE__ */ React.createElement("div", {
     className: "section-head"
   }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, /* @__PURE__ */ React.createElement("span", null, breakoutTab === "TREND" ? "\u{1F4C8} Institutional Trend Follow (Stage 2 Relative Strength Leaders)" : breakoutTab === "SUPPORT" ? "\u{1F6E1}\uFE0F High-Conviction Support Bounces (Re-accumulation Held)" : breakoutTab === "CURRENT" ? "\u26A1 Actionable Current Breakouts (In Buy Pocket)" : breakoutTab === "PRE" ? "\u{1F3AF} Pre-Breakout Watchlist for Tomorrow" : "\u{1F3DB}\uFE0F Institutional Swing Opportunities for Tomorrow"), /* @__PURE__ */ React.createElement("span", {
     style: {
