@@ -3,31 +3,31 @@
   "status": "LIVE_TRACKING_IN_PROGRESS",
   "entryTime": "09:20:00 IST",
   "exitTime": "15:15:00 IST",
-  "lastUpdated": "2026-11-16 10:31:11 IST",
+  "lastUpdated": "2026-11-16 10:55:36 IST",
   "nifty": {
     "symbol": "NIFTY",
     "expiry": "17-NOV-2026",
     "lotSize": 25,
     "entrySpot": 25190.0,
-    "currentSpot": 25249.7,
+    "currentSpot": 25202.35,
     "callLeg": {
       "strike": 25400,
       "entryPrem": 85.9,
-      "currentPrem": 45.2,
+      "currentPrem": 36.9,
       "sl": 107.4,
       "slHit": false,
-      "pnl": 1017.5
+      "pnl": 1225.0
     },
     "putLeg": {
       "strike": 24850,
       "entryPrem": 46.6,
-      "currentPrem": 10.0,
+      "currentPrem": 12.25,
       "sl": 58.3,
       "slHit": false,
-      "pnl": 915.0
+      "pnl": 858.75
     },
-    "netPnl": 1932.5,
-    "netPoints": 77.3,
+    "netPnl": 2083.75,
+    "netPoints": 83.4,
     "status": "ACTIVE"
   },
   "bankNifty": {
@@ -35,27 +35,27 @@
     "expiry": "23-NOV-2026",
     "lotSize": 15,
     "entrySpot": 61040.0,
-    "currentSpot": 61503.3,
+    "currentSpot": 61305.0,
     "callLeg": {
       "strike": 61700,
       "entryPrem": 387.5,
-      "currentPrem": 442.45,
+      "currentPrem": 379.15,
       "sl": 484.4,
       "slHit": true,
-      "pnl": -824.25
+      "pnl": 125.25
     },
     "putLeg": {
       "strike": 60200,
       "entryPrem": 387.0,
-      "currentPrem": 167.5,
+      "currentPrem": 201.4,
       "sl": 483.8,
       "slHit": false,
-      "pnl": 3292.5
+      "pnl": 2784.0
     },
-    "netPnl": 2468.25,
-    "netPoints": 164.6,
+    "netPnl": 2909.25,
+    "netPoints": 194.0,
     "status": "ACTIVE"
   },
-  "combinedPnl": 4400.75,
-  "dailySummary": "Live Session Tracking: Combined Running MTM = \u20b9+4,400.75 (BankNifty: \u20b9+2,468.25, Nifty: \u20b9+1,932.50)"
+  "combinedPnl": 4993.0,
+  "dailySummary": "Live Session Tracking: Combined Running MTM = \u20b9+4,993.00 (BankNifty: \u20b9+2,909.25, Nifty: \u20b9+2,083.75)"
 }
