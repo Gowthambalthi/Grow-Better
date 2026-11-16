@@ -5323,6 +5323,7 @@ function TopNewsSquareBox({
     const postSign = postNewsMove > 0 ? '+' : '';
 
     const hasMeaningfulPostMove = Math.abs(postNewsMove) >= 0.10;
+    const hasPostNewsMove = hasMeaningfulPostMove;
 
     const postColor = hasMeaningfulPostMove ? (postNewsMove > 0 ? '#16a34a' : '#dc2626') : (movePct > 0 ? '#16a34a' : movePct < 0 ? '#dc2626' : '#64748b');
 

@@ -2026,7 +2026,7 @@ const CatalystCard = React.memo(function CatalystCard2({
   const dateLabel = isPreMarketFiling ? "Pre-Market" : `${filingTimeFormatted}${liveTimeAgo ? ` (${liveTimeAgo})` : ""}`;
   const isAwaitingTradeCard = !isMarketOpenNowItem && (isPreOpenItem || c.isPreMarket || c.isOvernight) && (!c.ltp || Math.abs(Number(c.postNewsMovePct || c.movePct || 0)) < 0.01);
   const postNewsMove = c.postNewsMovePct != null && Number(c.postNewsMovePct) !== 0 ? Number(c.postNewsMovePct) : isAwaitingTradeCard ? 0 : Number(c.dayMovePct || c.movePct || 0);
-  const hasPostNewsMove2 = Math.abs(postNewsMove) >= 0.1;
+  const hasPostNewsMove = Math.abs(postNewsMove) >= 0.1;
   const postSign = postNewsMove > 0 ? "+" : "";
   const postClass = postNewsMove > 0 ? "pos" : postNewsMove < 0 ? "neg" : "zero";
   const reasonBoxClass = isBear ? "box-bear" : isBull || takeTrade ? "box-bull" : "box-neutral";
@@ -2157,7 +2157,7 @@ const CatalystCard = React.memo(function CatalystCard2({
         },
         (() => {
           if (!ltp || ltp <= 0) return null;
-          const effMove = hasPostNewsMove2 && Math.abs(postNewsMove) >= 0.01 ? postNewsMove : movePct;
+          const effMove = hasPostNewsMove && Math.abs(postNewsMove) >= 0.01 ? postNewsMove : movePct;
           const isPos = effMove > 0;
           const isNeg = effMove < 0;
           const moveColor = isPos ? "#059669" : isNeg ? "#dc2626" : "var(--text-muted, #64748b)";
@@ -4406,6 +4406,7 @@ function TopNewsSquareBox({
     const postNewsMove = c.postNewsMovePct != null && Number(c.postNewsMovePct) !== 0 ? Number(c.postNewsMovePct) : c.priceAtFiling && ltp > 0 ? +((ltp - c.priceAtFiling) / c.priceAtFiling * 100).toFixed(2) : Number(movePct || 0);
     const postSign = postNewsMove > 0 ? "+" : "";
     const hasMeaningfulPostMove = Math.abs(postNewsMove) >= 0.1;
+    const hasPostNewsMove = hasMeaningfulPostMove;
     const postColor = hasMeaningfulPostMove ? postNewsMove > 0 ? "#16a34a" : "#dc2626" : movePct > 0 ? "#16a34a" : movePct < 0 ? "#dc2626" : "#64748b";
     const postBg = hasMeaningfulPostMove ? postNewsMove > 0 ? "rgba(22, 163, 74, 0.12)" : "rgba(220, 38, 38, 0.12)" : movePct > 0 ? "rgba(22, 163, 74, 0.12)" : movePct < 0 ? "rgba(220, 38, 38, 0.12)" : "rgba(100, 116, 139, 0.12)";
     const timingAI = getClientMoveTiming(c, ltp, movePct, postNewsMove);
