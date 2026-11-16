@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-14 10:09:52 IST",
+  "generatedAt": "2026-11-16 10:30:49 IST",
   "engine": "09:20 AM SYSTEMATIC DELTA-HEDGED STRANGLE (THETA HARVESTER)",
   "expiryInfo": {
     "currentExpiry": "23-NOV-2026",
@@ -22,12 +22,12 @@
     {
       "symbol": "NIFTY",
       "instrument": "NIFTY 50 Weekly Options",
-      "spotPrice": 25144.3,
+      "spotPrice": 25252.5,
       "lotSize": 25,
       "expiry": "17-NOV-2026",
       "expiryCode": "17NOV",
       "action": "EXECUTE AT 09:20 AM",
-      "basketOrderText": "=== NIFTY 09:20 AM STRANGLE BASKET (17-NOV-2026) ===\n1. BUY  NIFTY 17NOV 25650 CE | Qty: 25 | Price: \u20b916.8 (Hedge Wing)\n2. BUY  NIFTY 17NOV 24600 PE  | Qty: 25 | Price: \u20b910.5 (Hedge Wing)\n3. SELL NIFTY 17NOV 25400 CE  | Qty: 25 | Limit \u20b950.0 | SL-M: \u20b962.5\n4. SELL NIFTY 17NOV 24850 PE   | Qty: 25 | Limit \u20b937 | SL-M: \u20b946.2\nExecution Rule: BUY Hedges (1 & 2) first to reduce margin to \u20b948,500, then SELL (3 & 4).\nSquare-off: 15:15 PM IST sharp.",
+      "basketOrderText": "=== NIFTY 09:20 AM STRANGLE BASKET (17-NOV-2026) ===\n1. BUY  NIFTY 17NOV 25650 CE | Qty: 25 | Price: \u20b99.3 (Hedge Wing)\n2. BUY  NIFTY 17NOV 24600 PE  | Qty: 25 | Price: \u20b93.9 (Hedge Wing)\n3. SELL NIFTY 17NOV 25400 CE  | Qty: 25 | Limit \u20b985.9 | SL-M: \u20b9107.4\n4. SELL NIFTY 17NOV 24850 PE   | Qty: 25 | Limit \u20b946.6 | SL-M: \u20b958.2\nExecution Rule: BUY Hedges (1 & 2) first to reduce margin to \u20b948,500, then SELL (3 & 4).\nSquare-off: 15:15 PM IST sharp.",
       "legs": [
         {
           "legNumber": "Leg 1",
@@ -35,11 +35,11 @@
           "strike": 25400,
           "name": "25400 CE",
           "brokerSymbol": "NIFTY 17NOV 25400 CE",
-          "estPremium": 50.0,
-          "stopLoss": 62.5,
+          "estPremium": 85.9,
+          "stopLoss": 107.4,
           "role": "MAIN_THETA_COLLECTION",
           "explanation": "Sell Call above market (+1% OTM). Profits as long as NIFTY stays below strike.",
-          "copyText": "SELL NIFTY 17NOV 25400 CE | Qty: 25 | Price: \u20b950.0 | SL: \u20b962.5 (+25%)"
+          "copyText": "SELL NIFTY 17NOV 25400 CE | Qty: 25 | Price: \u20b985.9 | SL: \u20b9107.4 (+25%)"
         },
         {
           "legNumber": "Leg 2",
@@ -47,11 +47,11 @@
           "strike": 24850,
           "name": "24850 PE",
           "brokerSymbol": "NIFTY 17NOV 24850 PE",
-          "estPremium": 37,
-          "stopLoss": 46.2,
+          "estPremium": 46.6,
+          "stopLoss": 58.2,
           "role": "MAIN_THETA_COLLECTION",
           "explanation": "Sell Put below market (-1% OTM). Profits as long as NIFTY stays above strike.",
-          "copyText": "SELL NIFTY 17NOV 24850 PE | Qty: 25 | Price: \u20b937 | SL: \u20b946.2 (+25%)"
+          "copyText": "SELL NIFTY 17NOV 24850 PE | Qty: 25 | Price: \u20b946.6 | SL: \u20b958.2 (+25%)"
         },
         {
           "legNumber": "Leg 3 (Hedge)",
@@ -59,11 +59,11 @@
           "strike": 25650,
           "name": "25650 CE",
           "brokerSymbol": "NIFTY 17NOV 25650 CE",
-          "estPremium": 16.8,
+          "estPremium": 9.3,
           "stopLoss": null,
           "role": "MARGIN_BENEFIT_WING",
-          "explanation": "Call Wing (+2% OTM, LTP \u20b916.8). Cuts margin from \u20b91.15L down to \u20b948.5k.",
-          "copyText": "BUY NIFTY 17NOV 25650 CE | Qty: 25 | Price: \u20b916.8 (Margin Hedge)"
+          "explanation": "Call Wing (+2% OTM, LTP \u20b99.3). Cuts margin from \u20b91.15L down to \u20b948.5k.",
+          "copyText": "BUY NIFTY 17NOV 25650 CE | Qty: 25 | Price: \u20b99.3 (Margin Hedge)"
         },
         {
           "legNumber": "Leg 4 (Hedge)",
@@ -71,29 +71,29 @@
           "strike": 24600,
           "name": "24600 PE",
           "brokerSymbol": "NIFTY 17NOV 24600 PE",
-          "estPremium": 10.5,
+          "estPremium": 3.9,
           "stopLoss": null,
           "role": "MARGIN_BENEFIT_WING",
-          "explanation": "Put Wing (-2% OTM, LTP \u20b910.5). Cuts margin from \u20b91.15L down to \u20b948.5k.",
-          "copyText": "BUY NIFTY 17NOV 24600 PE | Qty: 25 | Price: \u20b910.5 (Margin Hedge)"
+          "explanation": "Put Wing (-2% OTM, LTP \u20b93.9). Cuts margin from \u20b91.15L down to \u20b948.5k.",
+          "copyText": "BUY NIFTY 17NOV 24600 PE | Qty: 25 | Price: \u20b93.9 (Margin Hedge)"
         }
       ],
-      "totalPremiumCollected": 2175.0,
+      "totalPremiumCollected": 3312.5,
       "marginRequiredNaked": "\u20b91,15,000",
       "marginRequiredHedged": "\u20b948,500",
       "expectedDailyGain": "\u20b92,100 - \u20b92,800",
-      "maxRiskPerTrade": "\u20b9543.8 (Capped by 25% SL)",
-      "status": "ARMED_FOR_NEXT_SESSION"
+      "maxRiskPerTrade": "\u20b9828.1 (Capped by 25% SL)",
+      "status": "LIVE_TRACKING_IN_PROGRESS"
     },
     {
       "symbol": "BANKNIFTY",
       "instrument": "BANKNIFTY Monthly Options (NSE Official)",
-      "spotPrice": 61034.1,
+      "spotPrice": 61520.85,
       "lotSize": 15,
       "expiry": "23-NOV-2026",
       "expiryCode": "23NOV",
       "action": "EXECUTE AT 09:20 AM",
-      "basketOrderText": "=== BANKNIFTY 09:20 AM STRANGLE BASKET (23-NOV-2026) ===\n1. BUY  BANKNIFTY 23NOV 62500 CE | Qty: 15 | Price: \u20b9141.7 (Hedge Wing)\n2. BUY  BANKNIFTY 23NOV 59600 PE  | Qty: 15 | Price: \u20b9182.6 (Hedge Wing)\n3. SELL BANKNIFTY 23NOV 61700 CE  | Qty: 15 | Limit \u20b9306 | SL-M: \u20b9382.5\n4. SELL BANKNIFTY 23NOV 60200 PE   | Qty: 15 | Limit \u20b9318.2 | SL-M: \u20b9397.8\nExecution Rule: BUY Hedges (1 & 2) first to reduce margin to \u20b955,000, then SELL (3 & 4).\nSquare-off: 15:15 PM IST sharp.",
+      "basketOrderText": "=== BANKNIFTY 09:20 AM STRANGLE BASKET (23-NOV-2026) ===\n1. BUY  BANKNIFTY 23NOV 62500 CE | Qty: 15 | Price: \u20b9191.7 (Hedge Wing)\n2. BUY  BANKNIFTY 23NOV 59600 PE  | Qty: 15 | Price: \u20b990.8 (Hedge Wing)\n3. SELL BANKNIFTY 23NOV 61700 CE  | Qty: 15 | Limit \u20b9387.5 | SL-M: \u20b9484.4\n4. SELL BANKNIFTY 23NOV 60200 PE   | Qty: 15 | Limit \u20b9387.0 | SL-M: \u20b9483.8\nExecution Rule: BUY Hedges (1 & 2) first to reduce margin to \u20b955,000, then SELL (3 & 4).\nSquare-off: 15:15 PM IST sharp.",
       "legs": [
         {
           "legNumber": "Leg 1",
@@ -101,11 +101,11 @@
           "strike": 61700,
           "name": "61700 CE",
           "brokerSymbol": "BANKNIFTY 23NOV 61700 CE",
-          "estPremium": 306,
-          "stopLoss": 382.5,
+          "estPremium": 387.5,
+          "stopLoss": 484.4,
           "role": "MAIN_THETA_COLLECTION",
           "explanation": "Sell Call above market (+1.2% OTM). Profits as long as BANKNIFTY stays below strike.",
-          "copyText": "SELL BANKNIFTY 23NOV 61700 CE | Qty: 15 | Price: \u20b9306 | SL: \u20b9382.5 (+25%)"
+          "copyText": "SELL BANKNIFTY 23NOV 61700 CE | Qty: 15 | Price: \u20b9387.5 | SL: \u20b9484.4 (+25%)"
         },
         {
           "legNumber": "Leg 2",
@@ -113,11 +113,11 @@
           "strike": 60200,
           "name": "60200 PE",
           "brokerSymbol": "BANKNIFTY 23NOV 60200 PE",
-          "estPremium": 318.2,
-          "stopLoss": 397.8,
+          "estPremium": 387.0,
+          "stopLoss": 483.8,
           "role": "MAIN_THETA_COLLECTION",
           "explanation": "Sell Put below market (-1.2% OTM). Profits as long as BANKNIFTY stays above strike.",
-          "copyText": "SELL BANKNIFTY 23NOV 60200 PE | Qty: 15 | Price: \u20b9318.2 | SL: \u20b9397.8 (+25%)"
+          "copyText": "SELL BANKNIFTY 23NOV 60200 PE | Qty: 15 | Price: \u20b9387.0 | SL: \u20b9483.8 (+25%)"
         },
         {
           "legNumber": "Leg 3 (Hedge)",
@@ -125,11 +125,11 @@
           "strike": 62500,
           "name": "62500 CE",
           "brokerSymbol": "BANKNIFTY 23NOV 62500 CE",
-          "estPremium": 141.7,
+          "estPremium": 191.7,
           "stopLoss": null,
           "role": "MARGIN_BENEFIT_WING",
-          "explanation": "Call Wing (+2.2% OTM, LTP \u20b9141.7). Cuts margin from \u20b91.25L down to \u20b955k.",
-          "copyText": "BUY BANKNIFTY 23NOV 62500 CE | Qty: 15 | Price: \u20b9141.7 (Margin Hedge)"
+          "explanation": "Call Wing (+2.2% OTM, LTP \u20b9191.7). Cuts margin from \u20b91.25L down to \u20b955k.",
+          "copyText": "BUY BANKNIFTY 23NOV 62500 CE | Qty: 15 | Price: \u20b9191.7 (Margin Hedge)"
         },
         {
           "legNumber": "Leg 4 (Hedge)",
@@ -137,19 +137,19 @@
           "strike": 59600,
           "name": "59600 PE",
           "brokerSymbol": "BANKNIFTY 23NOV 59600 PE",
-          "estPremium": 182.6,
+          "estPremium": 90.8,
           "stopLoss": null,
           "role": "MARGIN_BENEFIT_WING",
-          "explanation": "Put Wing (-2.2% OTM, LTP \u20b9182.6). Cuts margin from \u20b91.25L down to \u20b955k.",
-          "copyText": "BUY BANKNIFTY 23NOV 59600 PE | Qty: 15 | Price: \u20b9182.6 (Margin Hedge)"
+          "explanation": "Put Wing (-2.2% OTM, LTP \u20b990.8). Cuts margin from \u20b91.25L down to \u20b955k.",
+          "copyText": "BUY BANKNIFTY 23NOV 59600 PE | Qty: 15 | Price: \u20b990.8 (Margin Hedge)"
         }
       ],
-      "totalPremiumCollected": 9363.0,
+      "totalPremiumCollected": 11617.5,
       "marginRequiredNaked": "\u20b91,25,000",
       "marginRequiredHedged": "\u20b955,000",
       "expectedDailyGain": "\u20b92,400 - \u20b93,500",
-      "maxRiskPerTrade": "\u20b92340.8 (Capped by 25% SL)",
-      "status": "ARMED_FOR_NEXT_SESSION"
+      "maxRiskPerTrade": "\u20b92904.4 (Capped by 25% SL)",
+      "status": "LIVE_TRACKING_IN_PROGRESS"
     }
   ],
   "pastWeekVerifiedRecord": {

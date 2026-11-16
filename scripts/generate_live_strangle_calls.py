@@ -17,7 +17,7 @@ import sys
 import json
 import math
 import subprocess
-from datetime import datetime
+from datetime import datetime, time
 
 sys.stdout.reconfigure(encoding='utf-8')
 
@@ -126,6 +126,16 @@ def generate_calls():
                     locked_trk = t_obj
         except Exception:
             pass
+
+    if locked_trk:
+        nf_c_sell_prem = locked_trk.get('nifty', {}).get('callLeg', {}).get('entryPrem', nf_c_sell_prem)
+        nf_p_sell_prem = locked_trk.get('nifty', {}).get('putLeg', {}).get('entryPrem', nf_p_sell_prem)
+        bn_c_sell_prem = locked_trk.get('bankNifty', {}).get('callLeg', {}).get('entryPrem', bn_c_sell_prem)
+        bn_p_sell_prem = locked_trk.get('bankNifty', {}).get('putLeg', {}).get('entryPrem', bn_p_sell_prem)
+
+    now_time = datetime.now().time()
+    is_market_hours = time(9, 15) <= now_time <= time(15, 30)
+    call_status = "LIVE_TRACKING_IN_PROGRESS" if is_market_hours else "ARMED_FOR_NEXT_SESSION"
 
     # 1. NIFTY 50 Setup (Lot Size = 25)
     # Expiry: Tuesday 17-NOV-2026 (17NOV)
@@ -257,7 +267,7 @@ def generate_calls():
                 "marginRequiredHedged": "₹48,500",
                 "expectedDailyGain": "₹2,100 - ₹2,800",
                 "maxRiskPerTrade": f"₹{round((nf_c_sell_prem * 0.25 + nf_p_sell_prem * 0.25) * 25, 1)} (Capped by 25% SL)",
-                "status": "ARMED_FOR_NEXT_SESSION"
+                "status": call_status
             },
             {
                 "symbol": "BANKNIFTY",
@@ -323,7 +333,7 @@ def generate_calls():
                 "marginRequiredHedged": "₹55,000",
                 "expectedDailyGain": "₹2,400 - ₹3,500",
                 "maxRiskPerTrade": f"₹{round((bn_c_sell_prem * 0.25 + bn_p_sell_prem * 0.25) * 15, 1)} (Capped by 25% SL)",
-                "status": "ARMED_FOR_NEXT_SESSION"
+                "status": call_status
             }
         ],
         "pastWeekVerifiedRecord": {

@@ -1,33 +1,33 @@
 {
-  "date": "2026-11-14",
+  "date": "2026-11-16",
   "status": "LIVE_TRACKING_IN_PROGRESS",
   "entryTime": "09:20:00 IST",
   "exitTime": "15:15:00 IST",
-  "lastUpdated": "2026-11-14 10:09:54 IST",
+  "lastUpdated": "2026-11-16 10:31:11 IST",
   "nifty": {
     "symbol": "NIFTY",
     "expiry": "17-NOV-2026",
     "lotSize": 25,
     "entrySpot": 25190.0,
-    "currentSpot": 25190.0,
+    "currentSpot": 25249.7,
     "callLeg": {
       "strike": 25400,
       "entryPrem": 85.9,
-      "currentPrem": 85.9,
+      "currentPrem": 45.2,
       "sl": 107.4,
       "slHit": false,
-      "pnl": 0.0
+      "pnl": 1017.5
     },
     "putLeg": {
       "strike": 24850,
       "entryPrem": 46.6,
-      "currentPrem": 46.6,
+      "currentPrem": 10.0,
       "sl": 58.3,
       "slHit": false,
-      "pnl": 0.0
+      "pnl": 915.0
     },
-    "netPnl": 0.0,
-    "netPoints": 0.0,
+    "netPnl": 1932.5,
+    "netPoints": 77.3,
     "status": "ACTIVE"
   },
   "bankNifty": {
@@ -35,27 +35,27 @@
     "expiry": "23-NOV-2026",
     "lotSize": 15,
     "entrySpot": 61040.0,
-    "currentSpot": 61040.0,
+    "currentSpot": 61503.3,
     "callLeg": {
       "strike": 61700,
       "entryPrem": 387.5,
-      "currentPrem": 387.5,
+      "currentPrem": 442.45,
       "sl": 484.4,
-      "slHit": false,
-      "pnl": 0.0
+      "slHit": true,
+      "pnl": -824.25
     },
     "putLeg": {
       "strike": 60200,
       "entryPrem": 387.0,
-      "currentPrem": 387.0,
+      "currentPrem": 167.5,
       "sl": 483.8,
       "slHit": false,
-      "pnl": 0.0
+      "pnl": 3292.5
     },
-    "netPnl": 0.0,
-    "netPoints": 0.0,
+    "netPnl": 2468.25,
+    "netPoints": 164.6,
     "status": "ACTIVE"
   },
-  "combinedPnl": 0.0,
-  "dailySummary": "Live Session Tracking: Combined Running MTM = \u20b9+0.00 (BankNifty: \u20b9+0.00, Nifty: \u20b9+0.00)"
+  "combinedPnl": 4400.75,
+  "dailySummary": "Live Session Tracking: Combined Running MTM = \u20b9+4,400.75 (BankNifty: \u20b9+2,468.25, Nifty: \u20b9+1,932.50)"
 }

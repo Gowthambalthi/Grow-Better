@@ -4205,7 +4205,6 @@ function TopNewsSquareBox({
       if (c.symbol === "MCX" && !/multi\s+commodity\s+exchange/i.test((c.title || "") + " " + (c.description || ""))) return false;
       if (!isFresh && v > 0 && v < 2e4) return false;
       if (ts > 0 && ts < cutoffStartMs) return false;
-      if (isLiveMarket && ts > 0 && ts < todayMidnightMs) return false;
       const text = ((c.title || "") + " " + (c.description || "") + " " + (c.kind || "") + " " + (c.category || "")).toLowerCase();
       const isGenericSubmission = /has submitted to the exchange.*?financial results|submission of (?:unaudited|audited|financial) results|financial results for (?:the )?(?:quarter|period|half)|in terms of regulation 30 read with|pursuant to regulations? (?:30|51)|newspaper publication|erratum|rectification of inadvertent|press release dated .*?press release on unau/i.test(text);
       const isCompliancePaperwork = /regulation\s*29|regulation\s*47|prior\s+intimation\s+of\s+board|meeting\s+of\s+the\s+board\s+of\s+directors\s+to\s+consider|audio\s+recording|transcript\s+of|concall\s+transcript|loss\s+of\s+share\s+certificates?|duplicate\s+share\s+certificate|allotment\s+of\s+(?:non-convertible\s+)?debentures|commercial\s+paper/i.test(text);
@@ -6538,21 +6537,33 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                       "div",
                       {
                         style: {
-                          background: "rgba(16, 185, 129, 0.12)",
-                          border: "1px solid rgba(16, 185, 129, 0.35)",
+                          background: liveLeg && liveLeg.slHit || legPnl != null && legPnl < 0 ? "rgba(239, 68, 68, 0.12)" : "rgba(16, 185, 129, 0.12)",
+                          border: liveLeg && liveLeg.slHit || legPnl != null && legPnl < 0 ? "1px solid rgba(239, 68, 68, 0.35)" : "1px solid rgba(16, 185, 129, 0.35)",
                           borderRadius: "5px",
                           padding: "2px 7px",
                           textAlign: "right"
                         }
                       },
-                      /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9.5px", color: "#059669", fontWeight: 700 } }, `\u25BC -${decayPts.toFixed(1)} pts (${decayPct.toFixed(0)}%)`),
-                      /* @__PURE__ */ React.createElement("div", { style: { fontSize: "12.5px", fontWeight: 800, color: "#10b981" } }, `+\u20B9${Number(legPnl).toLocaleString("en-IN")}`)
+                      /* @__PURE__ */ React.createElement("div", {
+                        style: {
+                          fontSize: "9.5px",
+                          color: liveLeg && liveLeg.slHit || legPnl != null && legPnl < 0 ? "#dc2626" : "#059669",
+                          fontWeight: 700
+                        }
+                      }, liveLeg && liveLeg.slHit ? "\u25B2 SL HIT (+25%)" : decayPts >= 0 ? `\u25BC -${decayPts.toFixed(1)} pts (${decayPct.toFixed(0)}%)` : `\u25B2 +${Math.abs(decayPts).toFixed(1)} pts`),
+                      /* @__PURE__ */ React.createElement("div", {
+                        style: {
+                          fontSize: "12.5px",
+                          fontWeight: 800,
+                          color: liveLeg && liveLeg.slHit || legPnl != null && legPnl < 0 ? "#ef4444" : "#10b981"
+                        }
+                      }, `${legPnl != null && legPnl < 0 ? "-" : "+"}\u20B9${Math.abs(Number(legPnl || 0)).toLocaleString("en-IN")}`)
                     ),
                     /* SL */
                     /* @__PURE__ */ React.createElement(
                       "div",
                       { style: { fontSize: "10.5px", color: "#ef4444", fontWeight: 700 } },
-                      `SL: \u20B9${liveLeg.sl || leg.stopLoss}`
+                      `${liveLeg && liveLeg.slHit ? "SL Hit" : "SL"}: \u20B9${liveLeg && liveLeg.sl || leg.stopLoss}`
                     )
                   ) : /* @__PURE__ */ React.createElement(
                     "div",

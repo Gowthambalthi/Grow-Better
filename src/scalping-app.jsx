@@ -5036,10 +5036,6 @@ function TopNewsSquareBox({
 
       if (ts > 0 && ts < cutoffStartMs) return false;
 
-      // During live market hours: exclude filings from previous sessions older than today
-
-      if (isLiveMarket && ts > 0 && ts < todayMidnightMs) return false;
-
       // User Directive: Purge routine administrative compliance filings with zero market reaction / no trade
       const text = ((c.title || '') + ' ' + (c.description || '') + ' ' + (c.kind || '') + ' ' + (c.category || '')).toLowerCase();
       const isGenericSubmission = /has submitted to the exchange.*?financial results|submission of (?:unaudited|audited|financial) results|financial results for (?:the )?(?:quarter|period|half)|in terms of regulation 30 read with|pursuant to regulations? (?:30|51)|newspaper publication|erratum|rectification of inadvertent|press release dated .*?press release on unau/i.test(text);
@@ -7501,19 +7497,31 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
                     /* Decay points and Live PnL */
                     /*#__PURE__*/React.createElement("div", {
                       style: {
-                        background: 'rgba(16, 185, 129, 0.12)',
-                        border: '1px solid rgba(16, 185, 129, 0.35)',
+                        background: (liveLeg && liveLeg.slHit) || (legPnl != null && legPnl < 0) ? 'rgba(239, 68, 68, 0.12)' : 'rgba(16, 185, 129, 0.12)',
+                        border: (liveLeg && liveLeg.slHit) || (legPnl != null && legPnl < 0) ? '1px solid rgba(239, 68, 68, 0.35)' : '1px solid rgba(16, 185, 129, 0.35)',
                         borderRadius: '5px',
                         padding: '2px 7px',
                         textAlign: 'right'
                       }
                     },
-                      /*#__PURE__*/React.createElement("div", { style: { fontSize: '9.5px', color: '#059669', fontWeight: 700 } }, `▼ -${decayPts.toFixed(1)} pts (${decayPct.toFixed(0)}%)`),
-                      /*#__PURE__*/React.createElement("div", { style: { fontSize: '12.5px', fontWeight: 800, color: '#10b981' } }, `+₹${Number(legPnl).toLocaleString('en-IN')}`)
+                      /*#__PURE__*/React.createElement("div", {
+                        style: {
+                          fontSize: '9.5px',
+                          color: (liveLeg && liveLeg.slHit) || (legPnl != null && legPnl < 0) ? '#dc2626' : '#059669',
+                          fontWeight: 700
+                        }
+                      }, (liveLeg && liveLeg.slHit) ? '▲ SL HIT (+25%)' : (decayPts >= 0 ? `▼ -${decayPts.toFixed(1)} pts (${decayPct.toFixed(0)}%)` : `▲ +${Math.abs(decayPts).toFixed(1)} pts`)),
+                      /*#__PURE__*/React.createElement("div", {
+                        style: {
+                          fontSize: '12.5px',
+                          fontWeight: 800,
+                          color: (liveLeg && liveLeg.slHit) || (legPnl != null && legPnl < 0) ? '#ef4444' : '#10b981'
+                        }
+                      }, `${(legPnl != null && legPnl < 0) ? '-' : '+'}₹${Math.abs(Number(legPnl || 0)).toLocaleString('en-IN')}`)
                     ),
                     /* SL */
                     /*#__PURE__*/React.createElement("div", { style: { fontSize: '10.5px', color: '#ef4444', fontWeight: 700 } },
-                      `SL: ₹${(liveLeg.sl || leg.stopLoss)}`
+                      `${liveLeg && liveLeg.slHit ? 'SL Hit' : 'SL'}: ₹${(liveLeg && liveLeg.sl) || leg.stopLoss}`
                     )
                   ) : /*#__PURE__*/React.createElement("div", null,
                     /*#__PURE__*/React.createElement("div", { style: { fontWeight: 800, fontSize: '13px' } }, `Est ₹${leg.estPremium}`),

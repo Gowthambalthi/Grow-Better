@@ -4354,6 +4354,9 @@ app.get('/api/scalping/board', (req, res) => {
 
     // Attach Live 09:20 AM Strangle Calls (Theta Harvester)
     try {
+      if (typeof global.runStrangleTrackerSync === 'function') {
+        global.runStrangleTrackerSync();
+      }
       const stranglePath = path.join(__dirname, 'data', 'options', 'live_strangle_calls.json');
       if (fs.existsSync(stranglePath)) {
         board.strangleCalls = JSON.parse(fs.readFileSync(stranglePath, 'utf8'));
@@ -4442,6 +4445,9 @@ app.get('/api/options/tracker', (req, res) => {
     'Pragma': 'no-cache'
   });
   try {
+    if (typeof global.runStrangleTrackerSync === 'function') {
+      global.runStrangleTrackerSync();
+    }
     const trackerPath = path.join(__dirname, 'data', 'options', 'live_strangle_tracker.json');
     if (fs.existsSync(trackerPath)) {
       return res.json(JSON.parse(fs.readFileSync(trackerPath, 'utf8')));
@@ -4804,6 +4810,26 @@ function runPythonCatalystEngine() {
 }
 setInterval(runPythonCatalystEngine, 30000);
 setTimeout(runPythonCatalystEngine, 3000);
+
+let _lastStrangleTrackTime = 0;
+function runStrangleTrackerSync() {
+  const now = Date.now();
+  const istOffsetMs = 330 * 60 * 1000;
+  const istDate = new Date(now + istOffsetMs);
+  const day = istDate.getUTCDay();
+  const currentTotalMin = istDate.getUTCHours() * 60 + istDate.getUTCMinutes();
+  const isMarketHours = (day >= 1 && day <= 5) && (currentTotalMin >= 9 * 60 + 15 && currentTotalMin <= 15 * 60 + 30);
+
+  if (!isMarketHours && now - _lastStrangleTrackTime < 300000) return;
+  _lastStrangleTrackTime = now;
+
+  execPy('python scripts/track_live_strangle_pnl.py', (err) => {
+    if (err && !err.killed) console.warn('[track_live_strangle_pnl] note:', err.message);
+  });
+}
+global.runStrangleTrackerSync = runStrangleTrackerSync;
+setInterval(runStrangleTrackerSync, 20000);
+setTimeout(runStrangleTrackerSync, 4000);
 
 let _catalystsResponseCache = {
   time: 0,
