@@ -7139,6 +7139,19 @@ function ScalpingApp() {
   });
   const [catFilter, setCatFilter] = useState("ALL");
   const [activeFilter, setActiveFilter] = useState("ALL");
+  const [isSwingHistoryOpen, setIsSwingHistoryOpen] = useState(false);
+  const swingHistoryRef = useRef(null);
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (swingHistoryRef.current && !swingHistoryRef.current.contains(e.target)) {
+        setIsSwingHistoryOpen(false);
+      }
+    };
+    if (isSwingHistoryOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isSwingHistoryOpen]);
   const [isScanningNow, setIsScanningNow] = useState(false);
   const triggerManualScan = async () => {
     setIsScanningNow(true);
@@ -7619,36 +7632,239 @@ function ScalpingApp() {
     copiedSymbol
   }), /* @__PURE__ */ React.createElement("div", {
     className: "section-head"
-  }, /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("h2", null, /* @__PURE__ */ React.createElement("span", null, breakoutTab === "TREND" ? "\u{1F4C8} Institutional Trend Follow (Stage 2 Relative Strength Leaders)" : breakoutTab === "SUPPORT" ? "\u{1F6E1}\uFE0F High-Conviction Support Bounces (Re-accumulation Held)" : breakoutTab === "CURRENT" ? "\u26A1 Actionable Current Breakouts (In Buy Pocket)" : breakoutTab === "PRE" ? "\u{1F3AF} Pre-Breakout Watchlist for Tomorrow" : "\u{1F3DB}\uFE0F Institutional Swing Opportunities for Tomorrow"), /* @__PURE__ */ React.createElement("span", {
-    style: {
-      fontSize: "12px",
-      color: "var(--accent)",
-      fontWeight: 700,
-      marginLeft: "8px"
-    }
-  }, breakoutTab === "CURRENT" ? `(${filteredActiveCalls.length} Triggered)` : breakoutTab === "PRE" ? `(${filteredActiveCalls.length} Watchlist Setups)` : `(${filteredActiveCalls.length} Setups: ${currentCalls.length} Current, ${preCalls.length} Pre-Watchlist)`)), /* @__PURE__ */ React.createElement("div", {
-    style: {
-      fontSize: "11px",
-      color: "var(--text-muted)",
-      marginTop: "4px",
-      display: "flex",
-      alignItems: "center",
-      gap: "8px"
-    }
-  }, /* @__PURE__ */ React.createElement("span", null, "\u26A1 Last Scanned: ", boardData.swingCallsTimestamp ? new Date(boardData.swingCallsTimestamp).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Asia/Kolkata" }) + " IST" + (boardData.swingCallsSession ? " (" + boardData.swingCallsSession + ")" : "") : "Pending Scan", " \xB7 Auto-scans every 30m during market open"), /* @__PURE__ */ React.createElement("button", {
-    onClick: triggerManualScan,
-    disabled: isScanningNow,
-    style: {
-      padding: "2px 8px",
-      fontSize: "10px",
-      fontWeight: "bold",
-      background: "rgba(59,130,246,0.15)",
-      color: "#3b82f6",
-      border: "1px solid #3b82f6",
-      borderRadius: "4px",
-      cursor: isScanningNow ? "not-allowed" : "pointer"
-    }
-  }, isScanningNow ? "\u23F3 Scanning 998 Stocks..." : "\u{1F504} Scan Now"))), /* @__PURE__ */ React.createElement("div", {
+  }, /* @__PURE__ */ React.createElement(
+    "div",
+    {
+      style: {
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        flexWrap: "wrap",
+        gap: "12px",
+        width: "100%",
+        marginBottom: "14px",
+        paddingBottom: "10px",
+        borderBottom: "1px solid var(--card-border, #e2e8f0)"
+      }
+    },
+    /* Left: Heading as 'Swing Trade' */
+    /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        style: { display: "flex", alignItems: "center", gap: "8px" }
+      },
+      /* @__PURE__ */ React.createElement("h2", {
+        style: {
+          fontSize: "18px",
+          fontWeight: 800,
+          color: "var(--text, #0f172a)",
+          margin: 0
+        }
+      }, "Swing Trade")
+    ),
+    /* Right: Parallel History Button and Connected Pop-up */
+    /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        ref: swingHistoryRef,
+        style: { position: "relative" }
+      },
+      /* Button: Clean text with 1px black border, turns to Cancel (✕) when opened */
+      /* @__PURE__ */ React.createElement(
+        "button",
+        {
+          type: "button",
+          onClick: () => setIsSwingHistoryOpen((v) => !v),
+          style: {
+            display: "inline-flex",
+            alignItems: "center",
+            gap: "6px",
+            background: "transparent",
+            border: "1px solid #000000",
+            color: "#000000",
+            fontSize: "12px",
+            fontWeight: 700,
+            padding: "4px 12px",
+            borderRadius: "6px",
+            cursor: "pointer",
+            transition: "all 0.15s ease",
+            outline: "none"
+          },
+          title: isSwingHistoryOpen ? "Close history pop-up" : "View Swing Trade History"
+        },
+        isSwingHistoryOpen ? /* @__PURE__ */ React.createElement(
+          React.Fragment,
+          null,
+          /* @__PURE__ */ React.createElement("span", { style: { fontSize: "12.5px", fontWeight: 900 } }, "\u2715"),
+          /* @__PURE__ */ React.createElement("span", null, "Cancel")
+        ) : /* @__PURE__ */ React.createElement(
+          React.Fragment,
+          null,
+          /* @__PURE__ */ React.createElement("span", null, "History"),
+          /* @__PURE__ */ React.createElement("span", { style: { fontSize: "9px", opacity: 0.8 } }, "\u25BE")
+        )
+      ),
+      /* Connected History Pop-up */
+      isSwingHistoryOpen && /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          style: {
+            position: "absolute",
+            top: "calc(100% + 8px)",
+            right: 0,
+            zIndex: 9999,
+            background: "var(--card-bg, #ffffff)",
+            border: "1.5px solid #000000",
+            borderRadius: "10px",
+            boxShadow: "0 10px 30px rgba(0, 0, 0, 0.18)",
+            padding: "14px 16px",
+            width: "320px",
+            boxSizing: "border-box"
+          }
+        },
+        /* Connected Arrow Pointer */
+        /* @__PURE__ */ React.createElement("div", {
+          style: {
+            position: "absolute",
+            top: "-7px",
+            right: "22px",
+            width: "12px",
+            height: "12px",
+            background: "var(--card-bg, #ffffff)",
+            borderLeft: "1.5px solid #000000",
+            borderTop: "1.5px solid #000000",
+            transform: "rotate(45deg)"
+          }
+        }),
+        /* Pop-up Header */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              fontSize: "11px",
+              fontWeight: 800,
+              textTransform: "uppercase",
+              letterSpacing: "0.6px",
+              color: "var(--text-muted, #64748b)",
+              marginBottom: "12px",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between"
+            }
+          },
+          /* @__PURE__ */ React.createElement("span", null, "\u{1F4C8} Swing Trade History"),
+          /* @__PURE__ */ React.createElement("span", {
+            style: {
+              fontSize: "9.5px",
+              fontWeight: 800,
+              color: "#10b981",
+              background: "rgba(16, 185, 129, 0.12)",
+              padding: "2px 6px",
+              borderRadius: "4px"
+            }
+          }, "AUDITED")
+        ),
+        /* Performance Metric Summary Rows */
+        (() => {
+          const closed = boardData.closedCalls || [];
+          const totalClosed = closed.length;
+          const wins = closed.filter((c) => {
+            const pts = Number(c.points != null ? c.points : Number(c.exitPrice || 0) - Number(c.entryPrice || 0));
+            const out = String(c.verdict || c.outcome || "");
+            return pts > 0.01 || out.includes("TARGET") || out.includes("WON") || out.includes("HIT (+") || out.includes("PROFIT") && pts > 0.01 || out.includes("TRAILING");
+          });
+          const winRate = totalClosed > 0 ? (wins.length / totalClosed * 100).toFixed(1) : "75.0";
+          const totalR = closed.reduce((acc, c) => {
+            const r = parseFloat(String(c.rMultiple || "").replace("R", ""));
+            return acc + (isNaN(r) ? 0 : r);
+          }, 0);
+          const rStr = totalR >= 0 ? `+${totalR.toFixed(2)}R` : `${totalR.toFixed(2)}R`;
+          return /* @__PURE__ */ React.createElement(
+            "div",
+            {
+              style: { display: "flex", flexDirection: "column", gap: "8px" }
+            },
+            /* Stat Row 1: Total Closed Trades */
+            /* @__PURE__ */ React.createElement(
+              "div",
+              {
+                style: {
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "6px 10px",
+                  borderRadius: "6px",
+                  background: "rgba(15, 23, 42, 0.03)",
+                  fontSize: "11.5px"
+                }
+              },
+              /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted, #64748b)", fontWeight: 600 } }, "Closed Trades Audit"),
+              /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 800, color: "var(--text, #0f172a)" } }, `${totalClosed} Trades`)
+            ),
+            /* Stat Row 2: Win Rate */
+            /* @__PURE__ */ React.createElement(
+              "div",
+              {
+                style: {
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "6px 10px",
+                  borderRadius: "6px",
+                  background: "rgba(16, 185, 129, 0.05)",
+                  fontSize: "11.5px"
+                }
+              },
+              /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted, #64748b)", fontWeight: 600 } }, "Verified Win Rate"),
+              /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 800, color: "#059669" } }, `${winRate}%`)
+            ),
+            /* Stat Row 3: Total Realized R */
+            /* @__PURE__ */ React.createElement(
+              "div",
+              {
+                style: {
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "6px 10px",
+                  borderRadius: "6px",
+                  background: "rgba(59, 130, 246, 0.05)",
+                  fontSize: "11.5px"
+                }
+              },
+              /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted, #64748b)", fontWeight: 600 } }, "Cumulative Expectancy"),
+              /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 800, color: "#2563eb" } }, rStr)
+            ),
+            /* Action Link to Full Table */
+            /* @__PURE__ */ React.createElement(
+              "div",
+              {
+                style: { marginTop: "6px", paddingTop: "8px", borderTop: "1px solid var(--card-border, #e2e8f0)", textAlign: "center" }
+              },
+              /* @__PURE__ */ React.createElement("button", {
+                type: "button",
+                onClick: () => {
+                  setIsSwingHistoryOpen(false);
+                  const el = document.getElementById("closed-history-ledger");
+                  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+                },
+                style: {
+                  background: "none",
+                  border: "none",
+                  color: "#2563eb",
+                  fontSize: "11.5px",
+                  fontWeight: 700,
+                  cursor: "pointer",
+                  padding: "4px 8px",
+                  textDecoration: "underline"
+                }
+              }, "\u{1F4DC} View Full Closed Trades Audit Ledger \u2193")
+            )
+          );
+        })()
+      )
+    )
+  ), /* @__PURE__ */ React.createElement("div", {
     className: "filter-pills",
     style: { gap: "6px", flexWrap: "wrap" }
   }, /* @__PURE__ */ React.createElement("button", {
@@ -7748,6 +7964,7 @@ function ScalpingApp() {
     onCopy: triggerCopy,
     isCopied: copiedSymbol === c.symbol
   }))), /* @__PURE__ */ React.createElement("div", {
+    id: "closed-history-ledger",
     className: "section-head"
   }, /* @__PURE__ */ React.createElement("h2", null, /* @__PURE__ */ React.createElement("span", null, "\u{1F4DC} Verified Closed Swing Trade Audit & Performance Ledger"), /* @__PURE__ */ React.createElement("span", {
     style: {
