@@ -133,34 +133,6 @@ function computePostNewsMove(symbol, filingTs, currentLtp, fallbackOpen = null, 
   const ltp = Number(currentLtp);
   if (!(ltp > 0)) return null;
 
-  const nowIst = new Date(Date.now() + 330 * 60000);
-  const nowHourMin = nowIst.getUTCHours() * 100 + nowIst.getUTCMinutes();
-  const dayOfWeek = nowIst.getUTCDay(); // 0 is Sun, 6 is Sat
-  const isMarketOpenNow = (dayOfWeek >= 1 && dayOfWeek <= 5 && nowHourMin >= 915 && nowHourMin < 1530);
-
-  // If cash market is currently CLOSED (weekend, overnight, pre-market):
-  // ZERO cash trades have occurred post-news. Post-news move is strictly 0.00%.
-  if (!isMarketOpenNow) {
-    return 0.00;
-  }
-
-  const tsNum = Number(filingTs || 0);
-  let isPreOpenOrOvernight = false;
-  if (tsNum > 0) {
-    const dIst = new Date(tsNum + 330 * 60000);
-    const tNum = dIst.getUTCHours() * 100 + dIst.getUTCMinutes();
-    isPreOpenOrOvernight = (tNum >= 1530 || tNum < 915);
-    
-    // If news was filed post-close or pre-open AND the cash market is currently CLOSED:
-    // Cash market has not opened yet. Post-news move is strictly 0.00%.
-    if (isPreOpenOrOvernight && !isMarketOpenNow) {
-      return 0.00;
-    }
-  }
-
-  // Once market opens at 09:15 AM:
-  // For pre-open / overnight filings, baseline price is yesterday's close (fallbackClose) or morning open.
-  // The price move since announcement is today's price change against yesterday's close!
   const basePrice = recordAndGetFilingPrice(symbol, filingTs, currentLtp, fallbackOpen, fallbackClose);
   const ref = (basePrice > 0) ? basePrice : (fallbackClose > 0 ? fallbackClose : fallbackOpen);
   if (!(ref > 0)) return null;
@@ -168,8 +140,30 @@ function computePostNewsMove(symbol, filingTs, currentLtp, fallbackOpen = null, 
   return +(((ltp - ref) / ref) * 100).toFixed(2);
 }
 
+/**
+ * Computes full post-news move details: base price at news minute, points moved, and pct moved.
+ */
+function computePostNewsMoveDetails(symbol, filingTs, currentLtp, fallbackOpen = null, fallbackClose = null) {
+  const ltp = Number(currentLtp);
+  if (!(ltp > 0)) return { priceAtFiling: null, movePts: 0, movePct: 0 };
+
+  const basePrice = recordAndGetFilingPrice(symbol, filingTs, currentLtp, fallbackOpen, fallbackClose);
+  const ref = (basePrice > 0) ? basePrice : (fallbackClose > 0 ? fallbackClose : fallbackOpen);
+  if (!(ref > 0)) return { priceAtFiling: null, movePts: 0, movePct: 0 };
+
+  const movePts = +(ltp - ref).toFixed(2);
+  const movePct = +(((ltp - ref) / ref) * 100).toFixed(2);
+
+  return {
+    priceAtFiling: ref,
+    movePts,
+    movePct
+  };
+}
+
 module.exports = {
   recordAndGetFilingPrice,
   computePostNewsMove,
+  computePostNewsMoveDetails,
   loadPrices
 };

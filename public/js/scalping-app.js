@@ -2015,9 +2015,9 @@ const CatalystCard = React.memo(function CatalystCard2({
     return !isMarketOpenNowItem;
   })();
   const dateLabel = isPreMarketFiling ? "Pre-Market" : `${filingTimeFormatted}${liveTimeAgo ? ` (${liveTimeAgo})` : ""}`;
-  const isAwaitingTradeCard = !isMarketOpenNowItem || isPreOpenItem || c.isPreMarket || c.isOvernight;
-  const postNewsMove = isAwaitingTradeCard ? 0 : Number(c.postNewsMovePct || 0);
-  const hasPostNewsMove = !isAwaitingTradeCard && Math.abs(postNewsMove) >= 0.1;
+  const isAwaitingTradeCard = !isMarketOpenNowItem && (isPreOpenItem || c.isPreMarket || c.isOvernight) && (!c.ltp || Math.abs(Number(c.postNewsMovePct || c.movePct || 0)) < 0.01);
+  const postNewsMove = c.postNewsMovePct != null && Number(c.postNewsMovePct) !== 0 ? Number(c.postNewsMovePct) : isAwaitingTradeCard ? 0 : Number(c.dayMovePct || c.movePct || 0);
+  const hasPostNewsMove2 = Math.abs(postNewsMove) >= 0.1;
   const postSign = postNewsMove > 0 ? "+" : "";
   const postClass = postNewsMove > 0 ? "pos" : postNewsMove < 0 ? "neg" : "zero";
   const reasonBoxClass = isBear ? "box-bear" : takeTrade ? "box-bull" : "box-neutral";
@@ -2148,7 +2148,7 @@ const CatalystCard = React.memo(function CatalystCard2({
         },
         (() => {
           if (!ltp || ltp <= 0) return null;
-          const effMove = hasPostNewsMove && Math.abs(postNewsMove) >= 0.01 ? postNewsMove : movePct;
+          const effMove = hasPostNewsMove2 && Math.abs(postNewsMove) >= 0.01 ? postNewsMove : movePct;
           const isPos = effMove > 0;
           const isNeg = effMove < 0;
           const moveColor = isPos ? "#059669" : isNeg ? "#dc2626" : "var(--text-muted, #64748b)";
@@ -4393,9 +4393,8 @@ function TopNewsSquareBox({
       if (c.isOvernight || c.isPreMarket || c.isPreOpenFiling) return true;
       return false;
     })();
-    const isAwaitingTrade = !isLiveMarket || isNonMarketHour || c.isPreMarket || c.isOvernight;
-    const hasPostNewsMove = !isAwaitingTrade && c.postNewsMovePct != null;
-    const postNewsMove = isAwaitingTrade ? 0 : hasPostNewsMove ? Number(c.postNewsMovePct) : 0;
+    const isAwaitingTrade = !isLiveMarket && (isNonMarketHour || c.isPreMarket || c.isOvernight) && (!ltp || Math.abs(movePct) < 0.01);
+    const postNewsMove = c.postNewsMovePct != null && Number(c.postNewsMovePct) !== 0 ? Number(c.postNewsMovePct) : c.priceAtFiling && ltp > 0 ? +((ltp - c.priceAtFiling) / c.priceAtFiling * 100).toFixed(2) : Number(movePct || 0);
     const postSign = postNewsMove > 0 ? "+" : "";
     const hasMeaningfulPostMove = Math.abs(postNewsMove) >= 0.1;
     const postColor = hasMeaningfulPostMove ? postNewsMove > 0 ? "#16a34a" : "#dc2626" : movePct > 0 ? "#16a34a" : movePct < 0 ? "#dc2626" : "#64748b";
@@ -4672,18 +4671,36 @@ function TopNewsSquareBox({
           /* Row 2 (BELOW BUY / SELL): After-news points and percentage moved (Between Buy signal and Timing) */
           (() => {
             if (c.isFutureScheduled) return null;
+            const basePrice = (() => {
+              if (c.priceAtFiling && Number(c.priceAtFiling) > 0) return Number(c.priceAtFiling);
+              if (ltp > 0 && c.postNewsMovePct != null && Math.abs(Number(c.postNewsMovePct)) >= 1e-3) {
+                return +(ltp / (1 + Number(c.postNewsMovePct) / 100)).toFixed(2);
+              }
+              if (ltp > 0 && c.change != null && Number(c.change) !== 0) {
+                return +(ltp - Number(c.change)).toFixed(2);
+              }
+              if (ltp > 0 && movePct != null && Math.abs(Number(movePct)) >= 1e-3) {
+                return +(ltp / (1 + Number(movePct) / 100)).toFixed(2);
+              }
+              return null;
+            })();
             const effMovePct = (() => {
-              if (c.postNewsMovePct != null) return Number(c.postNewsMovePct);
-              if (timingAI && timingAI.postNewsMovePct != null) return Number(timingAI.postNewsMovePct);
+              if (c.postNewsMovePct != null && Number(c.postNewsMovePct) !== 0) return Number(c.postNewsMovePct);
+              if (basePrice && ltp > 0 && basePrice > 0) return +((ltp - basePrice) / basePrice * 100).toFixed(2);
+              if (timingAI && timingAI.postNewsMovePct != null && Number(timingAI.postNewsMovePct) !== 0) return Number(timingAI.postNewsMovePct);
+              if (movePct != null && Number(movePct) !== 0) return Number(movePct);
+              if (c.dayMovePct != null && Number(c.dayMovePct) !== 0) return Number(c.dayMovePct);
               return 0;
             })();
             let effPoints = (() => {
-              if (effMovePct === 0) return 0;
-              if (c.postNewsMovePts != null) return Number(c.postNewsMovePts);
-              if (c.postNewsMove != null) return Number(c.postNewsMove);
+              if (c.postNewsMovePts != null && Number(c.postNewsMovePts) !== 0) return Number(c.postNewsMovePts);
+              if (basePrice && ltp > 0 && basePrice > 0) return +(ltp - basePrice).toFixed(2);
+              if (c.postNewsMove != null && Number(c.postNewsMove) !== 0) return Number(c.postNewsMove);
+              if (c.change != null && Number(c.change) !== 0) return Number(c.change);
+              if (c.dayChange != null && Number(c.dayChange) !== 0) return Number(c.dayChange);
               if (ltp > 0 && Math.abs(effMovePct) >= 1e-3) {
                 const prev = ltp / (1 + effMovePct / 100);
-                return ltp - prev;
+                return +(ltp - prev).toFixed(2);
               }
               return 0;
             })();
@@ -4717,7 +4734,7 @@ function TopNewsSquareBox({
                 whiteSpace: "nowrap",
                 lineHeight: 1.2
               },
-              title: isAwaitingTrade ? "Stock has not traded since news (news arrived while market was closed / pre-market). After-news move: 0.0 (0.0%)" : `Stock move after news announcement: ${afterSign}${absPts.toFixed(2)} (${afterSign}${Math.abs(effMovePct).toFixed(2)}%)`
+              title: basePrice > 0 ? `Stock move after news announcement (Price at news minute: \u20B9${basePrice.toFixed(2)} \u2192 Now: \u20B9${ltp.toFixed(2)}): ${afterSign}${absPts.toFixed(2)} (${afterSign}${Math.abs(effMovePct).toFixed(2)}%)` : `Stock move after news announcement: ${afterSign}${absPts.toFixed(2)} (${afterSign}${Math.abs(effMovePct).toFixed(2)}%)`
             }, afterLabel);
           })()
         )
@@ -4771,8 +4788,8 @@ AI Timing: ${timingAI.detail}` : ""}`
             lineHeight: 1.2,
             flexShrink: 0
           },
-          title: !isLiveMarket || isNonMarketHour ? "Pre-Market News (Market is currently closed)" : c.filingTime ? `Filing timestamp: ${c.filingTime}` : ""
-        }, !isLiveMarket || isNonMarketHour || c.isPreMarket || c.isOvernight ? "Pre-Market" : c.filingTime ? c.filingTime.toUpperCase().includes("IST") ? c.filingTime : `${c.filingTime} IST` : c.timeAgo || "Recent")
+          title: !isLiveMarket && isNonMarketHour ? "Pre-Market News (Market is currently closed)" : c.filingTime ? `Filing timestamp: ${c.filingTime}` : ""
+        }, !isLiveMarket && (isNonMarketHour || c.isPreMarket || c.isOvernight) ? "Pre-Market" : c.filingTime ? c.filingTime.toUpperCase().includes("IST") ? c.filingTime : `${c.filingTime} IST` : c.timeAgo || "Recent")
       )
     );
   })));

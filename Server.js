@@ -6011,11 +6011,28 @@ app.get('/api/scalping/catalysts', (req, res) => {
             const sym = item.symbol;
             const existing = cleanCatalysts.find(x => x.symbol === sym) || {};
             const cq = (_catalystStockQuotes && _catalystStockQuotes[sym]) || {};
+            const ltpVal = Number(item.ltp || existing.ltp || (cq && cq.ltp) || 0);
+            const openVal = Number(item.open || existing.open || (cq && cq.open) || 0);
+            const closeVal = Number((cq && cq.close) || (ltpVal > 0 && item.dayMovePct != null ? +(ltpVal / (1 + item.dayMovePct / 100)).toFixed(2) : 0));
+            const tsVal = Number(item.ts || existing.ts || 0);
+
+            // Exact post-news reaction calculation benchmarking against filing minute
+            const computedPost = filingPriceTracker.computePostNewsMoveDetails(sym, tsVal, ltpVal, openVal, closeVal);
+            const postMovePct = (computedPost.movePct !== 0 || !item.postNewsMovePct)
+              ? computedPost.movePct
+              : Number(item.postNewsMovePct);
+            const postMovePts = (computedPost.movePts !== 0 || !item.postNewsMovePts)
+              ? computedPost.movePts
+              : Number(item.postNewsMovePts);
+            const finalBasePrice = computedPost.priceAtFiling || item.priceAtFiling || closeVal || openVal || null;
+
             return Object.assign({}, existing, item, {
               symbol: sym,
-              ltp: item.ltp || existing.ltp || (cq && cq.ltp) || 0,
-              dayMovePct: item.dayMovePct != null ? item.dayMovePct : (existing.movePct != null ? existing.movePct : 0),
-              postNewsMovePct: item.postNewsMovePct != null ? item.postNewsMovePct : 0,
+              ltp: ltpVal,
+              dayMovePct: item.dayMovePct != null ? item.dayMovePct : (existing.movePct != null ? existing.movePct : (cq && cq.changePct != null ? cq.changePct : 0)),
+              postNewsMovePct: postMovePct,
+              postNewsMovePts: postMovePts,
+              priceAtFiling: finalBasePrice,
               badge: item.badge,
               actionBtnLabel: item.badge,
               pillClass: item.pillClass || 'watch',
@@ -6059,6 +6076,8 @@ app.get('/api/scalping/catalysts', (req, res) => {
       const ltpVal = item.ltp || item.effectivePrice || 0;
       const mPct = item.dayMovePct != null ? item.dayMovePct : (item.movePct != null ? item.movePct : 0);
       const chg = item.change != null ? Number(item.change) : (ltpVal > 0 && Math.abs(mPct) >= 0.001 ? +(ltpVal - (ltpVal / (1 + mPct / 100))).toFixed(2) : 0);
+      const postMove = (item.postNewsMovePct != null && Number(item.postNewsMovePct) !== 0) ? Number(item.postNewsMovePct) : mPct;
+      const postPts = (item.postNewsMovePts != null && Number(item.postNewsMovePts) !== 0) ? Number(item.postNewsMovePts) : chg;
       return {
         symbol: item.symbol,
         title: item.title,
@@ -6067,7 +6086,9 @@ app.get('/api/scalping/catalysts', (req, res) => {
         dayMovePct: mPct,
         change: chg,
         dayChange: chg,
-        postNewsMovePct: item.postNewsMovePct != null ? item.postNewsMovePct : 0,
+        postNewsMovePct: postMove,
+        postNewsMovePts: postPts,
+        priceAtFiling: item.priceAtFiling || null,
         badge: item.badge,
         actionBtnLabel: item.actionBtnLabel,
         pillClass: item.pillClass || 'watch',
