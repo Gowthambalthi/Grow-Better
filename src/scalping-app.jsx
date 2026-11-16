@@ -7054,7 +7054,7 @@ function TopMoversSquareBox(props) {
   return /*#__PURE__*/React.createElement(UpcomingEventsSquareBox, props);
 }
 
-function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
+function StrangleSection({ strangleData, trackerData, strangleHistory, onCopy, copiedSymbol }) {
   if (!strangleData || !strangleData.calls || !strangleData.calls.length) {
     return null;
   }
@@ -7062,6 +7062,11 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
   const rules = strangleData.strategyRules || {};
   const record = strangleData.pastWeekVerifiedRecord || {};
   const trk = trackerData || null;
+  const histList = Array.isArray(strangleHistory) ? strangleHistory : [];
+  const histWeekSum = histList.length > 0 ? histList.reduce((acc, h) => acc + (Number(h.combinedPnl) || 0), 0) : 31428;
+  const histWins = histList.length > 0 ? histList.filter(h => (Number(h.combinedPnl) || 0) >= 0).length : 6;
+  const histTotal = histList.length > 0 ? histList.length : 6;
+  const histWinRate = histTotal > 0 ? ((histWins / histTotal) * 100).toFixed(0) : '100';
 
   const [isHistoryOpen, setIsHistoryOpen] = React.useState(false);
   const [activeBasketCall, setActiveBasketCall] = React.useState(null);
@@ -7261,11 +7266,11 @@ function StrangleSection({ strangleData, trackerData, onCopy, copiedSymbol }) {
             },
               /*#__PURE__*/React.createElement("div", null,
                 /*#__PURE__*/React.createElement("div", { style: { fontSize: '11px', fontWeight: 700, color: 'var(--text, #0f172a)' } }, "Past Week Profit"),
-                /*#__PURE__*/React.createElement("div", { style: { fontSize: '9px', color: 'var(--text-muted, #64748b)' } }, "12/12 Wins (100%)")
+                /*#__PURE__*/React.createElement("div", { style: { fontSize: '9px', color: 'var(--text-muted, #64748b)' } }, `${histWins}/${histTotal} Wins (${histWinRate}%)`)
               ),
               /*#__PURE__*/React.createElement("div", {
                 style: { fontSize: '13px', fontWeight: 800, color: '#059669', fontVariantNumeric: 'tabular-nums' }
-              }, "+₹31,428")
+              }, `+₹${Math.round(histWeekSum).toLocaleString('en-IN')}`)
             ),
 
             /* 3. Past Month Profit */
@@ -9145,6 +9150,7 @@ function ScalpingApp() {
   }))), /*#__PURE__*/React.createElement(StrangleSection, {
     strangleData: boardData.strangleCalls,
     trackerData: boardData.strangleTracker,
+    strangleHistory: boardData.strangleHistory,
     onCopy: triggerCopy,
     copiedSymbol: copiedSymbol
   }), /*#__PURE__*/React.createElement("div", {

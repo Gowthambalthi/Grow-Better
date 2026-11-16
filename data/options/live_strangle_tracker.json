@@ -3,59 +3,99 @@
   "status": "LIVE_TRACKING_IN_PROGRESS",
   "entryTime": "09:20:00 IST",
   "exitTime": "15:15:00 IST",
-  "lastUpdated": "2026-11-16 10:55:36 IST",
+  "lastUpdated": "2026-11-16 11:50:32 IST",
   "nifty": {
     "symbol": "NIFTY",
     "expiry": "17-NOV-2026",
     "lotSize": 25,
-    "entrySpot": 25190.0,
-    "currentSpot": 25202.35,
+    "entrySpot": 25216.6,
+    "currentSpot": 25214.15,
     "callLeg": {
-      "strike": 25400,
-      "entryPrem": 85.9,
-      "currentPrem": 36.9,
-      "sl": 107.4,
+      "strike": 25450,
+      "token": "64470",
+      "brokerSymbol": "NIFTY 23NOV 25450 CE",
+      "tradingSymbol": "NIFTY23NOV2625450CE",
+      "entryPrem": 108.5,
+      "currentPrem": 122.3,
+      "sl": 135.6,
       "slHit": false,
-      "pnl": 1225.0
+      "pnl": -345.0
     },
     "putLeg": {
-      "strike": 24850,
-      "entryPrem": 46.6,
-      "currentPrem": 12.25,
-      "sl": 58.3,
+      "strike": 24950,
+      "token": "64438",
+      "brokerSymbol": "NIFTY 23NOV 24950 PE",
+      "tradingSymbol": "NIFTY23NOV2624950PE",
+      "entryPrem": 107.5,
+      "currentPrem": 96.5,
+      "sl": 134.4,
       "slHit": false,
-      "pnl": 858.75
+      "pnl": 275.0
     },
-    "netPnl": 2083.75,
-    "netPoints": 83.4,
-    "status": "ACTIVE"
+    "netPnl": -70.0,
+    "netPoints": -2.8,
+    "status": "ACTIVE",
+    "callHedge": {
+      "strike": 25700,
+      "token": "64481",
+      "brokerSymbol": "NIFTY 23NOV 25700 CE",
+      "prem": 51.5
+    },
+    "putHedge": {
+      "strike": 24700,
+      "token": "64426",
+      "brokerSymbol": "NIFTY 23NOV 24700 PE",
+      "prem": 45.0
+    },
+    "roiPct": -0.14
   },
   "bankNifty": {
     "symbol": "BANKNIFTY",
     "expiry": "23-NOV-2026",
     "lotSize": 15,
-    "entrySpot": 61040.0,
-    "currentSpot": 61305.0,
+    "entrySpot": 61374.0,
+    "currentSpot": 61380.3,
     "callLeg": {
-      "strike": 61700,
-      "entryPrem": 387.5,
-      "currentPrem": 379.15,
-      "sl": 484.4,
-      "slHit": true,
-      "pnl": 125.25
+      "strike": 62100,
+      "token": "62461",
+      "brokerSymbol": "BANKNIFTY 23NOV 62100 CE",
+      "tradingSymbol": "BANKNIFTY23NOV2662100CE",
+      "entryPrem": 233.0,
+      "currentPrem": 261.1,
+      "sl": 291.2,
+      "slHit": false,
+      "pnl": -421.5
     },
     "putLeg": {
-      "strike": 60200,
-      "entryPrem": 387.0,
-      "currentPrem": 201.4,
-      "sl": 483.8,
+      "strike": 60600,
+      "token": "62316",
+      "brokerSymbol": "BANKNIFTY 23NOV 60600 PE",
+      "tradingSymbol": "BANKNIFTY23NOV2660600PE",
+      "entryPrem": 298.0,
+      "currentPrem": 275.2,
+      "sl": 372.5,
       "slHit": false,
-      "pnl": 2784.0
+      "pnl": 342.0
     },
-    "netPnl": 2909.25,
-    "netPoints": 194.0,
-    "status": "ACTIVE"
+    "netPnl": -79.5,
+    "netPoints": -5.3,
+    "status": "ACTIVE",
+    "callHedge": {
+      "strike": 62700,
+      "token": "62507",
+      "brokerSymbol": "BANKNIFTY 23NOV 62700 CE",
+      "prem": 115.0
+    },
+    "putHedge": {
+      "strike": 60000,
+      "token": "62304",
+      "brokerSymbol": "BANKNIFTY 23NOV 60000 PE",
+      "prem": 159.0
+    },
+    "roiPct": -0.14
   },
-  "combinedPnl": 4993.0,
-  "dailySummary": "Live Session Tracking: Combined Running MTM = \u20b9+4,993.00 (BankNifty: \u20b9+2,909.25, Nifty: \u20b9+2,083.75)"
+  "combinedPnl": -149.5,
+  "dailySummary": "Live Session Tracking: Combined Running MTM = \u20b9-149.50 (BankNifty: \u20b9-79.50, Nifty: \u20b9-70.00)",
+  "isLocked": true,
+  "combinedRoiPct": -0.14
 }

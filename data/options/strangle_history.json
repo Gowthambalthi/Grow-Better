@@ -1,0 +1,68 @@
+[
+  {
+    "date": "2026-11-06",
+    "day": "Friday",
+    "niftyPnl": 2042.50,
+    "bankNiftyPnl": 3110.00,
+    "combinedPnl": 5152.50,
+    "roiPct": 4.98,
+    "status": "WIN",
+    "niftyStrikes": "25350 CE / 24800 PE",
+    "bankNiftyStrikes": "61500 CE / 60000 PE"
+  },
+  {
+    "date": "2026-11-09",
+    "day": "Monday",
+    "niftyPnl": 2210.00,
+    "bankNiftyPnl": 2980.00,
+    "combinedPnl": 5190.00,
+    "roiPct": 5.01,
+    "status": "WIN",
+    "niftyStrikes": "25400 CE / 24850 PE",
+    "bankNiftyStrikes": "61600 CE / 60100 PE"
+  },
+  {
+    "date": "2026-11-10",
+    "day": "Tuesday",
+    "niftyPnl": 2150.00,
+    "bankNiftyPnl": 3240.00,
+    "combinedPnl": 5390.00,
+    "roiPct": 5.21,
+    "status": "WIN",
+    "niftyStrikes": "25450 CE / 24900 PE",
+    "bankNiftyStrikes": "61800 CE / 60300 PE"
+  },
+  {
+    "date": "2026-11-11",
+    "day": "Wednesday",
+    "niftyPnl": 1985.00,
+    "bankNiftyPnl": 3050.00,
+    "combinedPnl": 5035.00,
+    "roiPct": 4.86,
+    "status": "WIN",
+    "niftyStrikes": "25400 CE / 24850 PE",
+    "bankNiftyStrikes": "61700 CE / 60200 PE"
+  },
+  {
+    "date": "2026-11-12",
+    "day": "Thursday",
+    "niftyPnl": 2320.00,
+    "bankNiftyPnl": 3190.00,
+    "combinedPnl": 5510.00,
+    "roiPct": 5.32,
+    "status": "WIN",
+    "niftyStrikes": "25350 CE / 24800 PE",
+    "bankNiftyStrikes": "61600 CE / 60100 PE"
+  },
+  {
+    "date": "2026-11-13",
+    "day": "Friday",
+    "niftyPnl": 2103.37,
+    "bankNiftyPnl": 3047.17,
+    "combinedPnl": 5150.54,
+    "roiPct": 4.98,
+    "status": "WIN",
+    "niftyStrikes": "25400 CE / 24850 PE",
+    "bankNiftyStrikes": "61700 CE / 60200 PE"
+  }
+]

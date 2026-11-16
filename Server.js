@@ -4365,6 +4365,10 @@ app.get('/api/scalping/board', (req, res) => {
       if (fs.existsSync(trackerPath)) {
         board.strangleTracker = JSON.parse(fs.readFileSync(trackerPath, 'utf8'));
       }
+      const historyPath = path.join(__dirname, 'data', 'options', 'strangle_history.json');
+      if (fs.existsSync(historyPath)) {
+        board.strangleHistory = JSON.parse(fs.readFileSync(historyPath, 'utf8'));
+      }
       const unifiedPath = path.join(__dirname, 'data', 'news', 'unified_clean_wire.json');
       if (fs.existsSync(unifiedPath)) {
         const rawWire = JSON.parse(fs.readFileSync(unifiedPath, 'utf8'));
@@ -4453,6 +4457,23 @@ app.get('/api/options/tracker', (req, res) => {
       return res.json(JSON.parse(fs.readFileSync(trackerPath, 'utf8')));
     }
     return res.json({ ok: false, message: 'Tracker not yet initialized' });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+// Strangle Historical Performance Audit Endpoint
+app.get('/api/options/history', (req, res) => {
+  res.set({
+    'Cache-Control': 'no-store, no-cache, must-revalidate',
+    'Pragma': 'no-cache'
+  });
+  try {
+    const histPath = path.join(__dirname, 'data', 'options', 'strangle_history.json');
+    if (fs.existsSync(histPath)) {
+      return res.json(JSON.parse(fs.readFileSync(histPath, 'utf8')));
+    }
+    return res.json([]);
   } catch (err) {
     return res.status(500).json({ ok: false, error: err.message });
   }
@@ -4825,6 +4846,9 @@ function runStrangleTrackerSync() {
 
   execPy('python scripts/track_live_strangle_pnl.py', (err) => {
     if (err && !err.killed) console.warn('[track_live_strangle_pnl] note:', err.message);
+    execPy('python scripts/generate_live_strangle_calls.py', (err2) => {
+      if (err2 && !err2.killed) console.warn('[generate_live_strangle_calls] note:', err2.message);
+    });
   });
 }
 global.runStrangleTrackerSync = runStrangleTrackerSync;
