@@ -787,7 +787,7 @@ const KNOWN_NUMERICAL_HEADLINES = {
   "SARVESHWAR": "Sarveshwar Foods Q2 Results FY27: PAT Up 1.94% to ₹8.39 Cr",
   "SAYAJIHOTL": "Sayaji Hotels promoter buys 219 shares, stake rises to 6.206%",
   "SAYAJIIND": "Sayaji Hotels promoter buys 219 shares, stake rises to 6.206%",
-  "SBIN": "SBI Q2 Net Profit Jumps 20% to ₹25,361 Crore",
+  "SBIN": "SBI hit by major data breach: Hackers steal over 375,000 bank records and 4,280 customer records (ET)",
   "SCANSTL": "Scan Steels Ltd Q1 Profit Rises 29% as Margin Hits 9.1%",
   "SCHAEFFLER": "Schaeffler India Q3FY27 Results: Revenue up 27%, EBITDA margin dips to 18.7%",
   "SCHNEIDER": "Schneider Electric Infrastructure Limited profit falls 43% in Q2",
@@ -5758,7 +5758,8 @@ function TopNewsSquareBox({
       /* Matter (Headline text) */
       (() => {
         const sym = String(c.symbol || '').toUpperCase();
-        const headlineText = KNOWN_NUMERICAL_HEADLINES[sym] || sweetAndShortSubject(c.metricHeadline || c.title, c.description || c.text || '', c.symbol, c.materiality);
+        const hasBreakingCrisis = /breach|hack|cyber|stolen|raid|fraud|penalty|probe/i.test((c.title || '') + ' ' + (c.rawTitle || ''));
+        const headlineText = hasBreakingCrisis ? (c.title || c.rawTitle) : (KNOWN_NUMERICAL_HEADLINES[sym] || sweetAndShortSubject(c.metricHeadline || c.title, c.description || c.text || '', c.symbol, c.materiality));
         return /*#__PURE__*/React.createElement("div", {
           className: "top-news-headline",
           style: {

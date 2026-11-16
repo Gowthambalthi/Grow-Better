@@ -260,7 +260,13 @@ def load_company_names_from_flash():
 def extract_symbol_from_text(title, text, universe, name_mapping):
     combined = f"{title} {text}".lower()
     
-    # 1. Check exact company name matches first (highest precision)
+    # 1. Check exact curated company aliases (highest precision, covers sbi, tcs, itc, pnb, lt, etc.)
+    for name, sym in CORE_COMPANY_ALIASES.items():
+        if re.search(r"\b" + re.escape(name) + r"\b", combined, re.I):
+            if sym in universe:
+                return sym
+
+    # 2. Check dynamic name matches from filings
     for name, sym in name_mapping.items():
         if len(name) < 4:
             continue
@@ -268,7 +274,7 @@ def extract_symbol_from_text(title, text, universe, name_mapping):
             if sym in universe:
                 return sym
 
-    # 2. Check uppercase stock tickers with word boundaries
+    # 3. Check uppercase stock tickers with word boundaries
     words = re.findall(r"\b[A-Z]{3,12}\b", f"{title} {text}")
     for w in words:
         if w in universe and w not in ["THE", "FOR", "AND", "NEW", "TOP", "BUY", "SELL", "NSE", "BSE", "LTD", "ALL", "NOW", "ONE"]:
@@ -404,6 +410,18 @@ def fetch_editorial_feed(feed_info, universe, name_mapping, quotes, now_ist, is_
                         pill_class = "buy"
                         take_trade = True
                         confidence = 85
+                elif re.search(r"data\s+breach|hackers?\s+(?:stealing|stole|breached|hacked)|cyber\s*attack|records?\s+stolen|security\s+incident|ransomware", comb_low):
+                    category = "CYBER_SECURITY_BREACH"
+                    badge = "Sell 91%"
+                    pill_class = "sell"
+                    take_trade = True
+                    confidence = 91
+                elif re.search(r"cbi\s+raids?|ed\s+raids?|sebi\s+(?:bans?|orders?\s+probe)|it\s+raids?|fraud\s+investigation|whistleblower", comb_low):
+                    category = "REGULATORY_INVESTIGATION"
+                    badge = "Sell 89%"
+                    pill_class = "sell"
+                    take_trade = True
+                    confidence = 89
 
                 items.append({
                     "id": f"NEWS:{sym}:{ts_ms}",
@@ -499,6 +517,7 @@ def load_numerical_news_headlines():
 
     # Specific tuned headlines for key catalyst stocks to guarantee maximum clarity & values
     tuned = {
+        "SBIN": "SBI hit by major data breach: Hackers steal over 375,000 bank records & 4,280 customer records (ET)",
         "JAYKAY": "Jaykay Enterprises Q2FY27: Revenue up 48% YoY, profit falls 26%",
         "GODREJIND": "Godrej Industries Q2: Net profit jumps 130.8% YoY to ₹559.6 cr, revenue rises 45%",
         "EICHERMOT": "Eicher Motors Q2: Net profit rises 15% to ₹1,573 cr, Royal Enfield sales hit record",
