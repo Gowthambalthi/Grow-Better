@@ -8277,7 +8277,7 @@ function ScalpingApp() {
 
     fetchCatalysts();
 
-    const interval = setInterval(fetchCatalysts, 2500);
+    const interval = setInterval(fetchCatalysts, 3500);
 
     return () => {
 

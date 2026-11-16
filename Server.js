@@ -4849,13 +4849,25 @@ app.get('/api/scalping/catalysts', (req, res) => {
 
   });
 
-  const cacheKey = `${req.query.day || ''}_${req.query.includeUntradeable || ''}_${req.query.includeBeforeClose || ''}_${req.query.t || req.query._nocache || ''}`;
+  const cacheKey = `${req.query.day || ''}_${req.query.includeUntradeable || ''}_${req.query.includeBeforeClose || ''}`;
   const now = Date.now();
-  const sessionStatus = catalystAlerter.getMarketSessionStatus ? catalystAlerter.getMarketSessionStatus() : null;
-  const isMarketHours = sessionStatus ? sessionStatus.isMarketHours : false;
-  const cacheTtl = isMarketHours ? 3000 : 5000;
-  if (_catalystsResponseCache.data && _catalystsResponseCache.key === cacheKey && (now - _catalystsResponseCache.time) < cacheTtl) {
-    return res.json(_catalystsResponseCache.data);
+  const isBypass = req.query._nocache === 'true';
+
+  // Fast Stale-While-Revalidate: Return pre-warmed cache immediately (0ms latency, zero UI blocking)
+  if (_catalystsResponseCache.data && !isBypass) {
+    res.json(_catalystsResponseCache.data);
+    // Background refresh if cache is older than 5 seconds
+    if ((now - _catalystsResponseCache.time) >= 5000 && !global._isRefreshingCatalystsBg) {
+      global._isRefreshingCatalystsBg = true;
+      setImmediate(() => {
+        const httpBg = require('http');
+        const reqBg = httpBg.get(`http://127.0.0.1:${process.env.PORT || 4000}/api/scalping/catalysts?_nocache=true`, (rBg) => {
+          rBg.resume();
+        });
+        reqBg.on('error', () => { global._isRefreshingCatalystsBg = false; });
+      });
+    }
+    return;
   }
 
   try {
@@ -6112,11 +6124,13 @@ app.get('/api/scalping/catalysts', (req, res) => {
       key: cacheKey,
       data: payload
     };
+    global._isRefreshingCatalystsBg = false;
 
     return res.json(payload);
 
   } catch (err) {
 
+    global._isRefreshingCatalystsBg = false;
     return res.status(500).json({ ok: false, error: err.message });
 
   }
