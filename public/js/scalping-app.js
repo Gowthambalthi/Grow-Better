@@ -1208,15 +1208,22 @@ function getBiasInfo(c) {
   );
   const isFalling = Boolean(c.tradeStatus === "SELL_FADE" || move5m <= -0.5 || move1m <= -0.2 && move5m <= -0.3);
   const isLowMom = Boolean(c.isLowMomentum || pred.includes("LOW MOMENTUM") || pred.includes("STAGNANT"));
-  const isBear = !isUntradeable && !isStaleYesterday && !isRoutineStrict && (c.tradeStatus === "TAKE_TRADE_SHORT" || (bias === "BEARISH" || pred.includes("SELL") || pred.includes("SHORT") || c.direction === "DOWN" || c.direction === "BEARISH") && (c.takeTrade === true || c.tradeStatus === "TAKE_TRADE_SHORT"));
-  const isBull = !isUntradeable && !isStaleYesterday && !isRoutineStrict && !isBear && (c.tradeStatus === "TAKE_TRADE_BUY" || c.tradeStatus === "TAKE_TRADE" || (bias === "BULLISH" || pred.includes("BUY") || pred.includes("LONG") || c.direction === "UP" || c.direction === "BULLISH") && (c.takeTrade === true || c.tradeStatus === "TAKE_TRADE_BUY" || c.tradeStatus === "TAKE_TRADE"));
-  const takeTrade = Boolean(c.takeTrade === true || c.tradeStatus === "TAKE_TRADE_BUY" || c.tradeStatus === "TAKE_TRADE_SHORT" || c.tradeStatus === "TAKE_TRADE");
+  const hasSellBadge = Boolean(
+    c.badge && /sell/i.test(c.badge) || c.actionBtnLabel && /sell/i.test(c.actionBtnLabel) || c.pillClass === "sell" || c.action === "SELL"
+  );
+  const hasBuyBadge = Boolean(
+    c.badge && /buy/i.test(c.badge) || c.actionBtnLabel && /buy/i.test(c.actionBtnLabel) || c.pillClass === "buy" || c.action === "BUY"
+  );
+  const isCrisisHeadline = /breach|hackers?|cyber\s*attack|stolen|scam|fraud|cbi|ed\s+raid|penalty|investigation|sebi\s+probe|crisis/i.test(fullTitleLower);
+  const isBear = !isUntradeable && !isStaleYesterday && !isRoutineStrict && (c.tradeStatus === "TAKE_TRADE_SHORT" || hasSellBadge || isCrisisHeadline || (bias === "BEARISH" || pred.includes("SELL") || pred.includes("SHORT") || c.direction === "DOWN" || c.direction === "BEARISH") && (c.takeTrade === true || c.tradeStatus === "TAKE_TRADE_SHORT"));
+  const isBull = !isUntradeable && !isStaleYesterday && !isRoutineStrict && !isBear && (c.tradeStatus === "TAKE_TRADE_BUY" || c.tradeStatus === "TAKE_TRADE" || hasBuyBadge || (bias === "BULLISH" || pred.includes("BUY") || pred.includes("LONG") || c.direction === "UP" || c.direction === "BULLISH") && (c.takeTrade === true || c.tradeStatus === "TAKE_TRADE_BUY" || c.tradeStatus === "TAKE_TRADE"));
+  const takeTrade = Boolean(c.takeTrade === true || c.tradeStatus === "TAKE_TRADE_BUY" || c.tradeStatus === "TAKE_TRADE_SHORT" || c.tradeStatus === "TAKE_TRADE" || hasSellBadge || hasBuyBadge);
   const isTapeWatch = Boolean(c.tradeStatus === "OBSERVING_POST_NEWS_TAPE" || c.tradeStatus === "RESULTS_UNCERTAIN" || c.tradeStatus === "DO_NOT_TRADE_LOW_MOMENTUM" || isResults && !takeTrade && !isBear);
   const conf = isUntradeable ? 0 : c.confidence || (takeTrade ? 88 : 65);
-  const cardBiasClass = isUntradeable ? "bias-neutral" : takeTrade ? "bias-bull" : hasDownsideExhaustion && effNewsMove <= -2 ? "bias-bear" : hasAlreadyMoved ? "bias-warn" : isBear ? "bias-bear" : "bias-neutral";
-  const boxClass = isUntradeable ? "box-watch" : isRoutine ? "box-routine" : takeTrade ? "box-buy" : hasDownsideExhaustion && effNewsMove <= -2 ? "box-sell" : hasAlreadyMoved ? "box-warn" : isBear ? "box-sell" : "box-watch";
-  const boxIcon = isUntradeable ? "\u{1F6AB}" : isRoutine ? "\u{1F4C4}" : takeTrade ? "\u26A1" : hasDownsideExhaustion && effNewsMove <= -2 ? "\u{1F4C9}" : hasAlreadyMoved ? "\u{1F6AB}" : isBear ? "\u{1F534}" : isTapeWatch ? "\u23F3" : "\u{1F440}";
-  const boxLabel = isUntradeable ? "UNTRADEABLE" : isRoutine ? "ROUTINE" : takeTrade ? "\u26A1 TAKE TRADE" : hasDownsideExhaustion && effNewsMove <= -2 ? "ALREADY DUMPED" : hasAlreadyMoved ? "ALREADY MOVED" : isStaleYesterday ? "STALE" : isBear ? "\u26A1 TAKE SHORT" : isTapeWatch ? "TAPE WATCH" : "WATCH";
+  const cardBiasClass = isUntradeable ? "bias-neutral" : isBear ? "bias-bear" : isBull || takeTrade ? "bias-bull" : hasDownsideExhaustion && effNewsMove <= -2 ? "bias-bear" : hasAlreadyMoved ? "bias-warn" : "bias-neutral";
+  const boxClass = isUntradeable ? "box-watch" : isRoutine ? "box-routine" : isBear ? "box-sell" : isBull || takeTrade ? "box-buy" : hasDownsideExhaustion && effNewsMove <= -2 ? "box-sell" : hasAlreadyMoved ? "box-warn" : "box-watch";
+  const boxIcon = isUntradeable ? "\u{1F6AB}" : isRoutine ? "\u{1F4C4}" : isBear ? "\u{1F534}" : isBull || takeTrade ? "\u26A1" : hasDownsideExhaustion && effNewsMove <= -2 ? "\u{1F4C9}" : hasAlreadyMoved ? "\u{1F6AB}" : isTapeWatch ? "\u23F3" : "\u{1F440}";
+  const boxLabel = isUntradeable ? "UNTRADEABLE" : isRoutine ? "ROUTINE" : isBear ? "\u26A1 TAKE SHORT" : isBull || takeTrade ? "\u26A1 TAKE TRADE" : hasDownsideExhaustion && effNewsMove <= -2 ? "ALREADY DUMPED" : hasAlreadyMoved ? "ALREADY MOVED" : isStaleYesterday ? "STALE" : isTapeWatch ? "TAPE WATCH" : "WATCH";
   return {
     isBull,
     isBear,
@@ -1955,7 +1962,7 @@ const CatalystCard = React.memo(function CatalystCard2({
   const isUntradeablePenny = Boolean(isUntradeable || c.isPennyStock || c.isUntradeable || ltp > 0 && ltp < 30 || c.volume > 0 && c.volume < 25e3);
   const displayMovedPct = effNewsMove != null && Math.abs(effNewsMove) >= 1 ? effNewsMove : movePct;
   const isActuallyMoved = hasAlreadyMoved && Math.abs(displayMovedPct) >= 1.5;
-  const btnLabel = isLearnedBlocked ? c.badge || "\u{1F6E1}\uFE0F Learned Non-Mover" : isUntradeablePenny ? "Untradeable (< \u20B930 / Low Vol)" : isStaleYesterday ? "Stale (Yesterday)" : isActuallyMoved ? "Already Moved" : c.tradeStatus === "ROUTINE_DISCLOSURE" || !takeTrade && !isBlowoutBeat ? "Routine (Watch)" : isBlowoutBeat || takeTrade ? `\u26A1 TAKE TRADE: BUY ${isBlowoutBeat ? Math.max(conf, 92) : conf}%` : isBear ? `Sell / Fade ${conf}%` : "Watch";
+  const btnLabel = isLearnedBlocked ? c.badge || "\u{1F6E1}\uFE0F Learned Non-Mover" : isUntradeablePenny ? "Untradeable (< \u20B930 / Low Vol)" : isStaleYesterday ? "Stale (Yesterday)" : isActuallyMoved ? "Already Moved" : c.tradeStatus === "ROUTINE_DISCLOSURE" || !takeTrade && !isBlowoutBeat && !isBear && !isBull ? "Routine (Watch)" : isBear ? `\u26A1 TAKE TRADE: SELL ${conf}%` : isBlowoutBeat || isBull || takeTrade ? `\u26A1 TAKE TRADE: BUY ${isBlowoutBeat ? Math.max(conf, 92) : conf}%` : "Watch";
   const displayHeadline = sweetAndShortSubject(c.title, c.description || c.text || "", c.symbol, c.materiality);
   const rawReason = isUntradeablePenny ? `Untradeable: ${ltp > 0 && ltp < 30 ? `Penny stock (\u20B9${ltp.toFixed(2)} < \u20B930 floor)` : `Low volume (${(c.volume || 0).toLocaleString()} < 25,000 shares)`} \xB7 High risk of circuit locks / zero depth; trade calls strictly refused.` : sweetAndShortRationale(c.rationale, isBull ? "BULLISH" : isBear ? "BEARISH" : "NEUTRAL", c.materiality, displayHeadline, move1m);
   let cleanThesisText = String(rawReason || "").replace(/^Reason:\s*/i, "").trim();
@@ -1969,6 +1976,8 @@ const CatalystCard = React.memo(function CatalystCard2({
     cleanThesisText = `\u{1F6AB} Stock already surged +${displayMovedPct.toFixed(1)}% into/after the filing. Entering now is buying the top into profit taking. DO NOT CHASE.`;
   } else if (isActuallyMoved && displayMovedPct <= -1.5) {
     cleanThesisText = `\u26A0\uFE0F Stock already dropped ${displayMovedPct.toFixed(1)}% into/after the filing. Downside move exhausted; avoid chasing short into bounce.`;
+  } else if (isBear) {
+    cleanThesisText = `\u{1F534} Major negative corporate crisis / breach disclosure (${conf}% conviction). High-probability institutional fade / short sell setup.`;
   } else if (isBlowoutBeat) {
     cleanThesisText = `\u26A1 Fresh Q2 earnings blowout with strong institutional accumulation potential. Prime entry before extended runup.`;
   } else if (takeTrade) {
@@ -2020,8 +2029,8 @@ const CatalystCard = React.memo(function CatalystCard2({
   const hasPostNewsMove2 = Math.abs(postNewsMove) >= 0.1;
   const postSign = postNewsMove > 0 ? "+" : "";
   const postClass = postNewsMove > 0 ? "pos" : postNewsMove < 0 ? "neg" : "zero";
-  const reasonBoxClass = isBear ? "box-bear" : takeTrade ? "box-bull" : "box-neutral";
-  const tradeBtnClass = isUntradeablePenny ? "btn-trade-disabled" : isStaleYesterday ? "btn-trade-stale" : hasAlreadyMoved ? "btn-trade-warn" : takeTrade ? "btn-trade-buy" : isBear ? "btn-trade-sell" : "btn-trade-watch";
+  const reasonBoxClass = isBear ? "box-bear" : isBull || takeTrade ? "box-bull" : "box-neutral";
+  const tradeBtnClass = isUntradeablePenny ? "btn-trade-disabled" : isStaleYesterday ? "btn-trade-stale" : hasAlreadyMoved ? "btn-trade-warn" : isBear ? "btn-trade-sell" : isBlowoutBeat || isBull || takeTrade ? "btn-trade-buy" : "btn-trade-watch";
   const categoryName = formatCategory(c.materiality, c.kind);
   const filingTimeFormatted = String(c.filingTime || "17:09").replace(/\s*IST/i, "").trim();
   const scoreDisplay = c.impactScore ? Number(c.impactScore) : 60;
@@ -2031,8 +2040,8 @@ const CatalystCard = React.memo(function CatalystCard2({
     !takeTrade || c.takeTrade === false || c.tradeStatus === "ROUTINE_DISCLOSURE" || c.tradeStatus === "ALREADY_MOVED" || c.tradeStatus === "HISTORICAL_FADE" || c.tradeStatus === "ALREADY_FILLED" || isUntradeablePenny || isStaleYesterday || hasAlreadyMoved
   );
   const safeAucLabel = auc && auc.actionBtnLabel && !/Buy|Sell/i.test(auc.actionBtnLabel) ? auc.actionBtnLabel : null;
-  const finalBtnLabel = isNonActionable ? safeAucLabel || btnLabel : auc && auc.actionBtnLabel ? auc.actionBtnLabel : btnLabel;
-  const finalBtnClass = isNonActionable ? "btn-trade-watch" : auc && auc.actionBtnClass ? auc.actionBtnClass : tradeBtnClass;
+  const finalBtnLabel = isNonActionable ? safeAucLabel || btnLabel : isBear ? btnLabel || (auc && auc.actionBtnLabel ? auc.actionBtnLabel : `\u26A1 TAKE TRADE: SELL ${conf}%`) : auc && auc.actionBtnLabel ? auc.actionBtnLabel : btnLabel;
+  const finalBtnClass = isNonActionable ? "btn-trade-watch" : isBear ? "btn-trade-sell" : auc && auc.actionBtnClass ? auc.actionBtnClass : tradeBtnClass;
   const finalThesisText = auc && auc.plan ? auc.plan : cleanThesisText;
   const probColor = isBull ? "#16a34a" : isBear ? "#dc2626" : "#64748b";
   const probBg = isBull ? "rgba(22, 163, 74, 0.12)" : isBear ? "rgba(220, 38, 38, 0.12)" : "rgba(100, 116, 139, 0.12)";

@@ -1484,9 +1484,27 @@ function getBiasInfo(c) {
 
 
 
-  // 6. Confirmed short trade (BEAR) - MUST be confirmed trade call from backend, NEVER inferred from passive market move!
+  const hasSellBadge = Boolean(
+    (c.badge && /sell/i.test(c.badge)) ||
+    (c.actionBtnLabel && /sell/i.test(c.actionBtnLabel)) ||
+    c.pillClass === 'sell' ||
+    c.action === 'SELL'
+  );
+
+  const hasBuyBadge = Boolean(
+    (c.badge && /buy/i.test(c.badge)) ||
+    (c.actionBtnLabel && /buy/i.test(c.actionBtnLabel)) ||
+    c.pillClass === 'buy' ||
+    c.action === 'BUY'
+  );
+
+  const isCrisisHeadline = /breach|hackers?|cyber\s*attack|stolen|scam|fraud|cbi|ed\s+raid|penalty|investigation|sebi\s+probe|crisis/i.test(fullTitleLower);
+
+  // 6. Confirmed short trade (BEAR) - MUST be confirmed trade call from backend or explicit Sell badge/crisis
   const isBear = !isUntradeable && !isStaleYesterday && !isRoutineStrict && (
     c.tradeStatus === 'TAKE_TRADE_SHORT' ||
+    hasSellBadge ||
+    isCrisisHeadline ||
     ((bias === 'BEARISH' || pred.includes('SELL') || pred.includes('SHORT') || c.direction === 'DOWN' || c.direction === 'BEARISH') && (c.takeTrade === true || c.tradeStatus === 'TAKE_TRADE_SHORT'))
   );
 
@@ -1494,22 +1512,23 @@ function getBiasInfo(c) {
   const isBull = !isUntradeable && !isStaleYesterday && !isRoutineStrict && !isBear && (
     c.tradeStatus === 'TAKE_TRADE_BUY' ||
     c.tradeStatus === 'TAKE_TRADE' ||
+    hasBuyBadge ||
     ((bias === 'BULLISH' || pred.includes('BUY') || pred.includes('LONG') || c.direction === 'UP' || c.direction === 'BULLISH') && (c.takeTrade === true || c.tradeStatus === 'TAKE_TRADE_BUY' || c.tradeStatus === 'TAKE_TRADE'))
   );
 
-  const takeTrade = Boolean(c.takeTrade === true || c.tradeStatus === 'TAKE_TRADE_BUY' || c.tradeStatus === 'TAKE_TRADE_SHORT' || c.tradeStatus === 'TAKE_TRADE');
+  const takeTrade = Boolean(c.takeTrade === true || c.tradeStatus === 'TAKE_TRADE_BUY' || c.tradeStatus === 'TAKE_TRADE_SHORT' || c.tradeStatus === 'TAKE_TRADE' || hasSellBadge || hasBuyBadge);
 
   const isTapeWatch = Boolean(c.tradeStatus === 'OBSERVING_POST_NEWS_TAPE' || c.tradeStatus === 'RESULTS_UNCERTAIN' || c.tradeStatus === 'DO_NOT_TRADE_LOW_MOMENTUM' || (isResults && !takeTrade && !isBear));
 
   const conf = isUntradeable ? 0 : c.confidence || (takeTrade ? 88 : 65);
 
-  const cardBiasClass = isUntradeable ? 'bias-neutral' : takeTrade ? 'bias-bull' : (hasDownsideExhaustion && effNewsMove <= -2.0) ? 'bias-bear' : hasAlreadyMoved ? 'bias-warn' : isBear ? 'bias-bear' : 'bias-neutral';
+  const cardBiasClass = isUntradeable ? 'bias-neutral' : isBear ? 'bias-bear' : (isBull || takeTrade) ? 'bias-bull' : (hasDownsideExhaustion && effNewsMove <= -2.0) ? 'bias-bear' : hasAlreadyMoved ? 'bias-warn' : 'bias-neutral';
 
-  const boxClass = isUntradeable ? 'box-watch' : isRoutine ? 'box-routine' : takeTrade ? 'box-buy' : (hasDownsideExhaustion && effNewsMove <= -2.0) ? 'box-sell' : hasAlreadyMoved ? 'box-warn' : isBear ? 'box-sell' : 'box-watch';
+  const boxClass = isUntradeable ? 'box-watch' : isRoutine ? 'box-routine' : isBear ? 'box-sell' : (isBull || takeTrade) ? 'box-buy' : (hasDownsideExhaustion && effNewsMove <= -2.0) ? 'box-sell' : hasAlreadyMoved ? 'box-warn' : 'box-watch';
 
-  const boxIcon = isUntradeable ? '🚫' : isRoutine ? '📄' : takeTrade ? '⚡' : (hasDownsideExhaustion && effNewsMove <= -2.0) ? '📉' : hasAlreadyMoved ? '🚫' : isBear ? '🔴' : isTapeWatch ? '⏳' : '👀';
+  const boxIcon = isUntradeable ? '🚫' : isRoutine ? '📄' : isBear ? '🔴' : (isBull || takeTrade) ? '⚡' : (hasDownsideExhaustion && effNewsMove <= -2.0) ? '📉' : hasAlreadyMoved ? '🚫' : isTapeWatch ? '⏳' : '👀';
 
-  const boxLabel = isUntradeable ? 'UNTRADEABLE' : isRoutine ? 'ROUTINE' : takeTrade ? '⚡ TAKE TRADE' : (hasDownsideExhaustion && effNewsMove <= -2.0) ? 'ALREADY DUMPED' : hasAlreadyMoved ? 'ALREADY MOVED' : isStaleYesterday ? 'STALE' : isBear ? '⚡ TAKE SHORT' : isTapeWatch ? 'TAPE WATCH' : 'WATCH';
+  const boxLabel = isUntradeable ? 'UNTRADEABLE' : isRoutine ? 'ROUTINE' : isBear ? '⚡ TAKE SHORT' : (isBull || takeTrade) ? '⚡ TAKE TRADE' : (hasDownsideExhaustion && effNewsMove <= -2.0) ? 'ALREADY DUMPED' : hasAlreadyMoved ? 'ALREADY MOVED' : isStaleYesterday ? 'STALE' : isTapeWatch ? 'TAPE WATCH' : 'WATCH';
 
   return {
 
@@ -2676,12 +2695,12 @@ const CatalystCard = React.memo(function CatalystCard({
       ? 'Stale (Yesterday)'
       : isActuallyMoved
         ? 'Already Moved'
-        : (c.tradeStatus === 'ROUTINE_DISCLOSURE' || (!takeTrade && !isBlowoutBeat))
+        : (c.tradeStatus === 'ROUTINE_DISCLOSURE' || (!takeTrade && !isBlowoutBeat && !isBear && !isBull))
           ? 'Routine (Watch)'
-          : (isBlowoutBeat || takeTrade)
-            ? `⚡ TAKE TRADE: BUY ${isBlowoutBeat ? Math.max(conf, 92) : conf}%`
-            : isBear
-              ? `Sell / Fade ${conf}%`
+          : isBear
+            ? `⚡ TAKE TRADE: SELL ${conf}%`
+            : (isBlowoutBeat || isBull || takeTrade)
+              ? `⚡ TAKE TRADE: BUY ${isBlowoutBeat ? Math.max(conf, 92) : conf}%`
               : 'Watch';
 
   const displayHeadline = sweetAndShortSubject(c.title, c.description || c.text || '', c.symbol, c.materiality);
@@ -2707,6 +2726,10 @@ const CatalystCard = React.memo(function CatalystCard({
   } else if (isActuallyMoved && displayMovedPct <= -1.5) {
 
     cleanThesisText = `⚠️ Stock already dropped ${displayMovedPct.toFixed(1)}% into/after the filing. Downside move exhausted; avoid chasing short into bounce.`;
+
+  } else if (isBear) {
+
+    cleanThesisText = `🔴 Major negative corporate crisis / breach disclosure (${conf}% conviction). High-probability institutional fade / short sell setup.`;
 
   } else if (isBlowoutBeat) {
 
@@ -2784,9 +2807,19 @@ const CatalystCard = React.memo(function CatalystCard({
 
   const postClass = postNewsMove > 0 ? 'pos' : postNewsMove < 0 ? 'neg' : 'zero';
 
-  const reasonBoxClass = isBear ? 'box-bear' : takeTrade ? 'box-bull' : 'box-neutral';
+  const reasonBoxClass = isBear ? 'box-bear' : (isBull || takeTrade) ? 'box-bull' : 'box-neutral';
 
-  const tradeBtnClass = isUntradeablePenny ? 'btn-trade-disabled' : isStaleYesterday ? 'btn-trade-stale' : hasAlreadyMoved ? 'btn-trade-warn' : takeTrade ? 'btn-trade-buy' : isBear ? 'btn-trade-sell' : 'btn-trade-watch';
+  const tradeBtnClass = isUntradeablePenny
+    ? 'btn-trade-disabled'
+    : isStaleYesterday
+    ? 'btn-trade-stale'
+    : hasAlreadyMoved
+    ? 'btn-trade-warn'
+    : isBear
+    ? 'btn-trade-sell'
+    : (isBlowoutBeat || isBull || takeTrade)
+    ? 'btn-trade-buy'
+    : 'btn-trade-watch';
 
   const categoryName = formatCategory(c.materiality, c.kind);
 
@@ -2799,32 +2832,30 @@ const CatalystCard = React.memo(function CatalystCard({
   const auc = c.auctionAssessment || null;
 
   const isNonActionable = Boolean(
-
     !takeTrade ||
-
     c.takeTrade === false ||
-
     c.tradeStatus === 'ROUTINE_DISCLOSURE' ||
-
     c.tradeStatus === 'ALREADY_MOVED' ||
-
     c.tradeStatus === 'HISTORICAL_FADE' ||
-
     c.tradeStatus === 'ALREADY_FILLED' ||
-
     isUntradeablePenny ||
-
     isStaleYesterday ||
-
     hasAlreadyMoved
-
   );
 
   const safeAucLabel = (auc && auc.actionBtnLabel && !/Buy|Sell/i.test(auc.actionBtnLabel)) ? auc.actionBtnLabel : null;
 
-  const finalBtnLabel = isNonActionable ? (safeAucLabel || btnLabel) : (auc && auc.actionBtnLabel ? auc.actionBtnLabel : btnLabel);
+  const finalBtnLabel = isNonActionable
+    ? (safeAucLabel || btnLabel)
+    : isBear
+    ? (btnLabel || (auc && auc.actionBtnLabel ? auc.actionBtnLabel : `⚡ TAKE TRADE: SELL ${conf}%`))
+    : (auc && auc.actionBtnLabel ? auc.actionBtnLabel : btnLabel);
 
-  const finalBtnClass = isNonActionable ? 'btn-trade-watch' : (auc && auc.actionBtnClass ? auc.actionBtnClass : tradeBtnClass);
+  const finalBtnClass = isNonActionable
+    ? 'btn-trade-watch'
+    : isBear
+    ? 'btn-trade-sell'
+    : (auc && auc.actionBtnClass ? auc.actionBtnClass : tradeBtnClass);
 
   const finalThesisText = auc && auc.plan ? auc.plan : cleanThesisText;
 

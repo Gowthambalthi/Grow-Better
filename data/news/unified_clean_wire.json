@@ -21,7 +21,13 @@
     "confidence": 91,
     "isEditorial": true,
     "priceAtFiling": 1061.2,
-    "postNewsMovePts": 25.3
+    "postNewsMovePts": 25.3,
+    "bias": "BEARISH",
+    "direction": "DOWN",
+    "prediction": "SELL / SHORT 91% (CYBER BREACH)",
+    "tradeStatus": "TAKE_TRADE_SHORT",
+    "action": "SELL",
+    "actionBtnLabel": "⚡ TAKE TRADE: SELL 91%"
   },
   {
     "id": "BSE:https://www.bseindia.com/xml-data/corpfiling/AttachLive/f7a1e402-82fa-4a82-a5e8-93d4922230d3.pdf",
