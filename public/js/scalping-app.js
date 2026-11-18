@@ -7368,81 +7368,20 @@ function StrangleSection({ strangleData, trackerData, strangleHistory, onCopy, c
         )
       )
     ),
-    /* Institutional GIFT NIFTY & Constituent Catalyst Verdict Banner */
+    /* Institutional Multi-Index Silence Radar & Backtest Priority Banner */
     catalystVerdict && /* @__PURE__ */ React.createElement(
       "div",
       {
         style: {
-          background: catalystVerdict.nifty?.regime === "CLEAN_NEUTRAL_HARVEST" ? "#f0fdf4" : catalystVerdict.nifty?.regime?.includes("NO_TRADE") ? "#fefce8" : "#f8fafc",
-          border: `1.5px solid ${catalystVerdict.nifty?.regime === "CLEAN_NEUTRAL_HARVEST" ? "#10b981" : catalystVerdict.nifty?.regime?.includes("NO_TRADE") ? "#f59e0b" : "#3b82f6"}`,
-          borderRadius: "10px",
-          padding: "14px 18px",
+          background: catalystVerdict.silenceRadar?.allSilent ?? true ? "#f0fdf4" : catalystVerdict.silenceRadar?.stopTriggered ? "#fef2f2" : "#fffbeb",
+          border: `1.5px solid ${catalystVerdict.silenceRadar?.allSilent ?? true ? "#10b981" : catalystVerdict.silenceRadar?.stopTriggered ? "#ef4444" : "#f59e0b"}`,
+          borderRadius: "12px",
+          padding: "16px 20px",
           marginBottom: "18px",
-          boxShadow: "0 2px 8px rgba(0, 0, 0, 0.04)"
+          boxShadow: "0 4px 12px rgba(0, 0, 0, 0.05)"
         }
       },
-      /* Header Row: Title on Left, Regime Action Badge on Right */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: {
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: "10px",
-            borderBottom: "1px solid rgba(0, 0, 0, 0.08)",
-            paddingBottom: "10px",
-            marginBottom: "10px"
-          }
-        },
-        /* Left: Title + Subtitle */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { display: "flex", alignItems: "center", gap: "8px" } },
-          /* @__PURE__ */ React.createElement("span", { style: { fontSize: "16px" } }, "\u{1F310}"),
-          /* @__PURE__ */ React.createElement(
-            "div",
-            null,
-            /* @__PURE__ */ React.createElement("div", {
-              style: {
-                fontSize: "13px",
-                fontWeight: 800,
-                color: "var(--text, #0f172a)",
-                fontFamily: "'Inter', sans-serif"
-              }
-            }, "GIFT NIFTY & Heavyweight Catalyst Consensus"),
-            /* @__PURE__ */ React.createElement("div", {
-              style: {
-                fontSize: "10px",
-                color: "var(--text-muted, #64748b)"
-              }
-            }, "Constituent-Weighted News Analysis (HDFC 29%, ICICI 23%, RIL 9.5%) \xB7 09:20 Entry Intelligence")
-          )
-        ),
-        /* Right: Regime Badge */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: {
-              fontSize: "11px",
-              fontWeight: 800,
-              padding: "4px 10px",
-              borderRadius: "6px",
-              background: catalystVerdict.nifty?.regime === "CLEAN_NEUTRAL_HARVEST" ? "#059669" : catalystVerdict.nifty?.regime?.includes("NO_TRADE") ? "#d97706" : "#2563eb",
-              color: "#ffffff",
-              letterSpacing: "0.4px",
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "6px",
-              boxShadow: "0 2px 4px rgba(0,0,0,0.1)"
-            }
-          },
-          /* @__PURE__ */ React.createElement("span", null, catalystVerdict.nifty?.regime === "CLEAN_NEUTRAL_HARVEST" ? "\u{1F7E2}" : catalystVerdict.nifty?.regime?.includes("NO_TRADE") ? "\u26A0\uFE0F" : "\u{1F680}"),
-          /* @__PURE__ */ React.createElement("span", null, catalystVerdict.nifty?.action || "HARVEST THETA (09:20 STRANGLE)")
-        )
-      ),
-      /* Middle Metrics Row: GIFT NIFTY Live Quote + Heavyweights Summary */
+      /* Header Row: Title & Subtitle on Left, Master Directive on Right */
       /* @__PURE__ */ React.createElement(
         "div",
         {
@@ -7452,8 +7391,225 @@ function StrangleSection({ strangleData, trackerData, strangleHistory, onCopy, c
             alignItems: "center",
             flexWrap: "wrap",
             gap: "12px",
+            borderBottom: "1px solid rgba(0, 0, 0, 0.08)",
+            paddingBottom: "12px",
+            marginBottom: "14px"
+          }
+        },
+        /* Left: Title + Subtitle */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          { style: { display: "flex", alignItems: "center", gap: "10px" } },
+          /* @__PURE__ */ React.createElement("span", { style: { fontSize: "20px" } }, "\u{1F3AF}"),
+          /* @__PURE__ */ React.createElement(
+            "div",
+            null,
+            /* @__PURE__ */ React.createElement(
+              "div",
+              {
+                style: {
+                  fontSize: "13.5px",
+                  fontWeight: 800,
+                  color: "var(--text, #0f172a)",
+                  fontFamily: "'Inter', sans-serif",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "8px"
+                }
+              },
+              "Tomorrow's Market Silence Radar & Overnight News Intelligence",
+              /* @__PURE__ */ React.createElement("span", {
+                style: {
+                  fontSize: "10px",
+                  fontWeight: 700,
+                  padding: "2px 7px",
+                  borderRadius: "10px",
+                  background: "rgba(16, 185, 129, 0.15)",
+                  color: "#059669"
+                }
+              }, `Scan: ${catalystVerdict.silenceRadar?.scanTimestamp || "Live"}`)
+            ),
+            /* @__PURE__ */ React.createElement("div", {
+              style: {
+                fontSize: "10.5px",
+                color: "var(--text-muted, #64748b)",
+                marginTop: "2px"
+              }
+            }, "Scans all overnight corporate news, heavyweight weights & GIFT Nifty gap to determine silent vs volatile indices")
+          )
+        ),
+        /* Right: Master Directive Action Badge */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              fontSize: "11.5px",
+              fontWeight: 800,
+              padding: "5px 12px",
+              borderRadius: "6px",
+              background: catalystVerdict.silenceRadar?.badgeColor || "#059669",
+              color: "#ffffff",
+              letterSpacing: "0.3px",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              boxShadow: "0 2px 6px rgba(0,0,0,0.12)"
+            }
+          },
+          /* @__PURE__ */ React.createElement("span", null, catalystVerdict.silenceRadar?.allSilent ?? true ? "\u{1F7E2}" : catalystVerdict.silenceRadar?.stopTriggered ? "\u{1F6D1}" : "\u26A0\uFE0F"),
+          /* @__PURE__ */ React.createElement("span", null, catalystVerdict.silenceRadar?.action || "EXECUTE 09:20 STRANGLES (BACKTEST PRIORITY)")
+        )
+      ),
+      /* Middle Grid: Multi-Index Silence Probability Cards (NIFTY, BANKNIFTY, FINNIFTY, MIDCPNIFTY) */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          style: {
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+            gap: "10px",
+            marginBottom: "14px"
+          }
+        },
+        (catalystVerdict.silenceRadar?.indices || []).map((idx) => /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            key: idx.symbol,
+            style: {
+              background: "#ffffff",
+              border: `1.5px solid ${idx.silenceProbability >= 75 ? "rgba(16, 185, 129, 0.35)" : idx.silenceProbability < 50 ? "rgba(239, 68, 68, 0.35)" : "rgba(245, 158, 11, 0.35)"}`,
+              borderRadius: "8px",
+              padding: "10px 12px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "6px",
+              boxShadow: "0 1px 4px rgba(0,0,0,0.03)"
+            }
+          },
+          /* Top row: Symbol + Status Badge */
+          /* @__PURE__ */ React.createElement(
+            "div",
+            {
+              style: { display: "flex", justifyContent: "space-between", alignItems: "center" }
+            },
+            /* @__PURE__ */ React.createElement("span", {
+              style: { fontWeight: 800, fontSize: "12px", color: "var(--text, #0f172a)" }
+            }, idx.symbol),
+            /* @__PURE__ */ React.createElement("span", {
+              style: {
+                fontSize: "9.5px",
+                fontWeight: 800,
+                padding: "2px 6px",
+                borderRadius: "4px",
+                background: idx.silenceProbability >= 75 ? "rgba(16, 185, 129, 0.12)" : idx.silenceProbability < 50 ? "rgba(239, 68, 68, 0.12)" : "rgba(245, 158, 11, 0.12)",
+                color: idx.badgeColor,
+                border: `1px solid ${idx.badgeColor}`
+              }
+            }, idx.status)
+          ),
+          /* Silence Probability Bar & Number */
+          /* @__PURE__ */ React.createElement(
+            "div",
+            {
+              style: { display: "flex", alignItems: "center", justifyContent: "space-between", marginTop: "2px" }
+            },
+            /* @__PURE__ */ React.createElement(
+              "div",
+              null,
+              /* @__PURE__ */ React.createElement("div", {
+                style: { fontSize: "10px", color: "var(--text-muted, #64748b)", fontWeight: 600 }
+              }, "Silence Probability"),
+              /* @__PURE__ */ React.createElement("div", {
+                style: {
+                  fontSize: "18px",
+                  fontWeight: 900,
+                  color: idx.badgeColor,
+                  fontFamily: "monospace"
+                }
+              }, `${idx.silenceProbability}%`)
+            ),
+            /* Mini meter */
+            /* @__PURE__ */ React.createElement(
+              "div",
+              {
+                style: {
+                  width: "60px",
+                  height: "8px",
+                  borderRadius: "4px",
+                  background: "#e2e8f0",
+                  overflow: "hidden"
+                }
+              },
+              /* @__PURE__ */ React.createElement("div", {
+                style: {
+                  width: `${idx.silenceProbability}%`,
+                  height: "100%",
+                  background: idx.badgeColor,
+                  borderRadius: "4px"
+                }
+              })
+            )
+          ),
+          /* News driver summary */
+          /* @__PURE__ */ React.createElement("div", {
+            style: { fontSize: "10px", color: "var(--text-muted, #64748b)", fontWeight: 600 }
+          }, idx.newsSummary),
+          /* Backtest rule snippet */
+          idx.backtestRules && /* @__PURE__ */ React.createElement(
+            "div",
+            {
+              style: {
+                fontSize: "9.5px",
+                padding: "4px 6px",
+                borderRadius: "4px",
+                background: "rgba(15, 23, 42, 0.04)",
+                color: "var(--text, #1e293b)",
+                fontWeight: 700,
+                borderTop: "1px dashed rgba(0,0,0,0.08)"
+              }
+            },
+            /* @__PURE__ */ React.createElement("span", { style: { color: "#059669", fontWeight: 800 } }, `Win Rate: ${idx.backtestRules.historicalWinRate}`),
+            /* @__PURE__ */ React.createElement("span", { style: { margin: "0 4px", color: "#94a3b8" } }, "\xB7"),
+            /* @__PURE__ */ React.createElement("span", null, idx.backtestRules.expectedPnl)
+          )
+        ))
+      ),
+      /* Backtest Priority Directive Box (User Directive) */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          style: {
+            padding: "10px 14px",
+            borderRadius: "8px",
             fontSize: "11px",
-            color: "var(--text, #0f172a)"
+            fontWeight: 700,
+            lineHeight: "1.5",
+            background: catalystVerdict.silenceRadar?.allSilent ?? true ? "rgba(16, 185, 129, 0.12)" : catalystVerdict.silenceRadar?.stopTriggered ? "#fee2e2" : "#fef3c7",
+            border: `1px solid ${catalystVerdict.silenceRadar?.allSilent ?? true ? "#10b981" : catalystVerdict.silenceRadar?.stopTriggered ? "#ef4444" : "#f59e0b"}`,
+            color: catalystVerdict.silenceRadar?.allSilent ?? true ? "#065f46" : catalystVerdict.silenceRadar?.stopTriggered ? "#991b1b" : "#92400e",
+            marginBottom: "10px"
+          }
+        },
+        /* @__PURE__ */ React.createElement(
+          "span",
+          { style: { fontWeight: 900 } },
+          catalystVerdict.silenceRadar?.allSilent ?? true ? "\u{1F3AF} STRATEGY DIRECTIVE: " : "\u{1F6D1} SAFETY GATE DIRECTIVE: "
+        ),
+        catalystVerdict.silenceRadar?.advisory || "All indices projected silent tomorrow. Verified backtest parameters given 100% priority."
+      ),
+      /* Bottom Strip: GIFT NIFTY Live Context + Heavyweights Badges */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          style: {
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "10px",
+            paddingTop: "8px",
+            borderTop: "1px dashed rgba(0, 0, 0, 0.08)",
+            fontSize: "10.5px"
           }
         },
         /* GIFT NIFTY Live Tape */
@@ -7465,13 +7621,17 @@ function StrangleSection({ strangleData, trackerData, strangleHistory, onCopy, c
               alignItems: "center",
               gap: "6px",
               background: "rgba(0, 0, 0, 0.04)",
-              padding: "4px 8px",
-              borderRadius: "5px",
+              padding: "3px 8px",
+              borderRadius: "4px",
               fontWeight: 700
             }
           },
           /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted, #64748b)" } }, "GIFT NIFTY:"),
-          /* @__PURE__ */ React.createElement("span", { style: { fontFamily: "monospace", fontWeight: 800 } }, Number(catalystVerdict.giftNifty.price || 0).toLocaleString("en-IN", { minimumFractionDigits: 1 })),
+          /* @__PURE__ */ React.createElement(
+            "span",
+            { style: { fontFamily: "monospace", fontWeight: 800 } },
+            Number(catalystVerdict.giftNifty.price || 0).toLocaleString("en-IN", { minimumFractionDigits: 1 })
+          ),
           /* @__PURE__ */ React.createElement("span", {
             style: {
               color: (catalystVerdict.giftNifty.changePct || 0) >= 0 ? "#059669" : "#dc2626",
@@ -7486,69 +7646,27 @@ function StrangleSection({ strangleData, trackerData, strangleHistory, onCopy, c
               background: "#e2e8f0",
               color: "#334155"
             }
-          }, catalystVerdict.giftNifty.bias?.replace("_", " ") || "BALANCED")
+          }, catalystVerdict.giftNifty.bias?.replace("_", " ") || "RANGEBOUND")
         ),
-        /* Top 4 Heavyweights Sentiment Badges */
+        /* Heavyweight Badges */
         /* @__PURE__ */ React.createElement(
           "div",
           {
-            style: {
-              display: "flex",
-              alignItems: "center",
-              gap: "8px",
-              flexWrap: "wrap"
-            }
+            style: { display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }
           },
-          (catalystVerdict.bankNifty?.heavyweights || []).slice(0, 3).concat((catalystVerdict.nifty?.heavyweights || []).filter((h) => h.symbol === "RELIANCE")).map((hw) => /* @__PURE__ */ React.createElement(
-            "div",
-            {
-              key: hw.symbol,
-              style: {
-                fontSize: "10px",
-                padding: "2px 7px",
-                borderRadius: "4px",
-                background: hw.bias === "BULLISH" ? "rgba(5, 150, 105, 0.12)" : hw.bias === "BEARISH" ? "rgba(220, 38, 38, 0.12)" : "rgba(100, 116, 139, 0.1)",
-                border: `1px solid ${hw.bias === "BULLISH" ? "#059669" : hw.bias === "BEARISH" ? "#dc2626" : "#cbd5e1"}`,
-                color: hw.bias === "BULLISH" ? "#059669" : hw.bias === "BEARISH" ? "#dc2626" : "#475569",
-                fontWeight: 700
-              }
-            },
-            `${hw.symbol}: ${hw.bias}`
-          ))
+          (catalystVerdict.bankNifty?.heavyweights || []).slice(0, 3).concat((catalystVerdict.nifty?.heavyweights || []).filter((h) => h.symbol === "RELIANCE")).map((hw) => /* @__PURE__ */ React.createElement("div", {
+            key: hw.symbol,
+            style: {
+              fontSize: "9.5px",
+              padding: "2px 6px",
+              borderRadius: "4px",
+              background: hw.bias === "BULLISH" ? "rgba(5, 150, 105, 0.12)" : hw.bias === "BEARISH" ? "rgba(220, 38, 38, 0.12)" : "rgba(100, 116, 139, 0.08)",
+              border: `1px solid ${hw.bias === "BULLISH" ? "#059669" : hw.bias === "BEARISH" ? "#dc2626" : "#cbd5e1"}`,
+              color: hw.bias === "BULLISH" ? "#059669" : hw.bias === "BEARISH" ? "#dc2626" : "#475569",
+              fontWeight: 700
+            }
+          }, `${hw.symbol}: ${hw.bias}`))
         )
-      ),
-      /* Gap Dynamics & Exhaustion Warning */
-      catalystVerdict.gapDynamics && catalystVerdict.gapDynamics.classification !== "NORMAL_OPEN" && /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: {
-            marginTop: "8px",
-            padding: "6px 10px",
-            borderRadius: "5px",
-            fontSize: "10.5px",
-            fontWeight: 700,
-            background: catalystVerdict.gapDynamics.isRunawayShock ? "#fef2f2" : "#fffbeb",
-            border: `1px solid ${catalystVerdict.gapDynamics.isRunawayShock ? "#dc2626" : "#d97706"}`,
-            color: catalystVerdict.gapDynamics.isRunawayShock ? "#991b1b" : "#92400e"
-          }
-        },
-        catalystVerdict.gapDynamics.advisory
-      ),
-      /* Bottom Explanation Text */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: {
-            fontSize: "11px",
-            lineHeight: "1.45",
-            marginTop: "8px",
-            paddingTop: "8px",
-            borderTop: "1px dashed rgba(0, 0, 0, 0.08)",
-            color: "var(--text-muted, #475569)"
-          }
-        },
-        /* @__PURE__ */ React.createElement("b", { style: { color: "var(--text, #0f172a)" } }, "Institutional Advisory: "),
-        catalystVerdict.nifty?.explanation || "Neutral pre-market tape. Rangebound theta harvest confirmed."
       )
     ),
     /* Grid of Index Calls */

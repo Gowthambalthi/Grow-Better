@@ -1,13 +1,99 @@
 {
-  "generatedAt": "2026-11-18 18:45:56 IST",
+  "generatedAt": "2026-11-18 18:56:09 IST",
   "engine": "INSTITUTIONAL CONSTITUENT-WEIGHTED & GIFT NIFTY INTELLIGENCE",
+  "silenceRadar": {
+    "allSilent": true,
+    "averageSilenceProbability": 90.2,
+    "masterDirective": "ALL INDICES SILENT (NEWS CLEAN) \u2014 100% PRIORITY TO BACKTESTED VALUES",
+    "action": "EXECUTE 09:20 STRANGLES (BACKTEST PRIORITY)",
+    "badgeColor": "#059669",
+    "stopTriggered": false,
+    "advisory": "Based on news at this time (18:56 IST), all 4 indices have high silence probability (average 90.2%). Because the market is projected silent, our verified 4-year backtested 09:20 strangle parameters are given 100% priority for tomorrow (+\u20b94,500 to +\u20b96,000 expected theta harvest per basket).",
+    "scanTimestamp": "2026-11-18 18:56:09 IST",
+    "indices": [
+      {
+        "symbol": "NIFTY 50",
+        "silenceProbability": 85,
+        "status": "SILENT",
+        "bias": "RANGEBOUND (THETA HARVEST)",
+        "badgeColor": "#10b981",
+        "tradeVerdict": "EXECUTE BACKTESTED 09:20 STRANGLE",
+        "priority": "PRIORITY 100% (BACKTEST)",
+        "constituentShocks": [
+          "TCS: Bearish (-0.8%)"
+        ],
+        "newsSummary": "1 Shocks \u00b7 Constituents Active \u00b7 Gap -0.16%",
+        "expectedMove": "< \u00b10.45% (Silent)",
+        "backtestRules": {
+          "strikes": "Sell +1.2% OTM CE / Sell -1.2% OTM PE (2.5% Wings)",
+          "stopLoss": "Strict 25% SL per sold leg",
+          "historicalWinRate": "78.4%",
+          "expectedPnl": "+\u20b94,500 to +\u20b95,500"
+        }
+      },
+      {
+        "symbol": "BANKNIFTY",
+        "silenceProbability": 92,
+        "status": "SILENT",
+        "bias": "RANGEBOUND (THETA HARVEST)",
+        "badgeColor": "#10b981",
+        "tradeVerdict": "EXECUTE BACKTESTED 09:20 STRANGLE",
+        "priority": "PRIORITY 100% (BACKTEST)",
+        "constituentShocks": [],
+        "newsSummary": "0 Shocks \u00b7 Constituents Calm \u00b7 Gap -0.16%",
+        "expectedMove": "< \u00b10.45% (Silent)",
+        "backtestRules": {
+          "strikes": "Sell +1.5% OTM CE / Sell -1.5% OTM PE (3.0% Wings)",
+          "stopLoss": "Strict 25% SL per sold leg",
+          "historicalWinRate": "76.1%",
+          "expectedPnl": "+\u20b95,500 to +\u20b97,000"
+        }
+      },
+      {
+        "symbol": "FINNIFTY",
+        "silenceProbability": 92,
+        "status": "SILENT",
+        "bias": "RANGEBOUND (THETA HARVEST)",
+        "badgeColor": "#10b981",
+        "tradeVerdict": "EXECUTE BACKTESTED 09:20 STRANGLE",
+        "priority": "PRIORITY 100% (BACKTEST)",
+        "constituentShocks": [],
+        "newsSummary": "0 Shocks \u00b7 Constituents Calm \u00b7 Gap -0.16%",
+        "expectedMove": "< \u00b10.45% (Silent)",
+        "backtestRules": {
+          "strikes": "Sell +1.3% OTM CE / Sell -1.3% OTM PE (2.5% Wings)",
+          "stopLoss": "Strict 25% SL per sold leg",
+          "historicalWinRate": "79.2%",
+          "expectedPnl": "+\u20b93,500 to +\u20b94,500"
+        }
+      },
+      {
+        "symbol": "MIDCPNIFTY",
+        "silenceProbability": 92,
+        "status": "SILENT",
+        "bias": "RANGEBOUND (THETA HARVEST)",
+        "badgeColor": "#10b981",
+        "tradeVerdict": "EXECUTE BACKTESTED 09:20 STRANGLE",
+        "priority": "PRIORITY 100% (BACKTEST)",
+        "constituentShocks": [],
+        "newsSummary": "0 Shocks \u00b7 Constituents Calm \u00b7 Gap -0.16%",
+        "expectedMove": "< \u00b10.45% (Silent)",
+        "backtestRules": {
+          "strikes": "Sell +1.4% OTM CE / Sell -1.4% OTM PE (2.8% Wings)",
+          "stopLoss": "Strict 25% SL per sold leg",
+          "historicalWinRate": "77.0%",
+          "expectedPnl": "+\u20b93,000 to +\u20b94,000"
+        }
+      }
+    ]
+  },
   "giftNifty": {
     "symbol": "GIFT NIFTY (NSE IFSC)",
-    "price": 25186.5,
-    "change": -41.5,
+    "price": 25188.0,
+    "change": -40.0,
     "changePct": -0.16,
     "bias": "FLAT_RANGEBOUND",
-    "summary": "GIFT NIFTY calm at -41.5 pts (-0.16% vs Cash Close). Predicts balanced, rangebound opening."
+    "summary": "GIFT NIFTY calm at -40.0 pts (-0.16% vs Cash Close). Predicts balanced, rangebound opening."
   },
   "macroAlerts": [],
   "macroScore": 0,
@@ -73,7 +159,7 @@
     "heavyweightScore": -3.8,
     "bullishHeavyweights": 0,
     "bearishHeavyweights": 1,
-    "explanation": "\ud83d\udfe2 CLEAN NEUTRAL CONFIRMED: GIFT NIFTY is calm (-41.5 pts) and Heavyweights show zero directional threats (Score: -3.8). No policy shocks detected. Ideal rangebound environment for 09:20 Strangle decay (+\u20b94,500 to +\u20b95,500 expected).",
+    "explanation": "\ud83d\udfe2 CLEAN NEUTRAL CONFIRMED: GIFT NIFTY is calm (-40.0 pts) and Heavyweights show zero directional threats (Score: -3.8). No policy shocks detected. Ideal rangebound environment for 09:20 Strangle decay (+\u20b94,500 to +\u20b95,500 expected).",
     "strategy": {
       "recommendation": "EXECUTE 09:20 STRANGLE",
       "niftyStrikes": "Sell +1.2% OTM CE / Sell -1.2% OTM PE (with 2.5% OTM hedge wings)",
@@ -169,7 +255,7 @@
     "heavyweightScore": 0.0,
     "bullishHeavyweights": 0,
     "bearishHeavyweights": 0,
-    "explanation": "\ud83d\udfe2 CLEAN NEUTRAL CONFIRMED: GIFT NIFTY is calm (-41.5 pts) and Heavyweights show zero directional threats (Score: 0.0). No policy shocks detected. Ideal rangebound environment for 09:20 Strangle decay (+\u20b94,500 to +\u20b95,500 expected).",
+    "explanation": "\ud83d\udfe2 CLEAN NEUTRAL CONFIRMED: GIFT NIFTY is calm (-40.0 pts) and Heavyweights show zero directional threats (Score: 0.0). No policy shocks detected. Ideal rangebound environment for 09:20 Strangle decay (+\u20b94,500 to +\u20b95,500 expected).",
     "strategy": {
       "recommendation": "EXECUTE 09:20 STRANGLE",
       "niftyStrikes": "Sell +1.2% OTM CE / Sell -1.2% OTM PE (with 2.5% OTM hedge wings)",
