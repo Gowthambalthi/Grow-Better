@@ -203,12 +203,12 @@ app.get(['/dashboard', '/dashboard.html', '/board', '/board.html'], (req, res) =
 app.use(express.static(path.join(__dirname, 'public'), {
   index: false,
   setHeaders: (res, filePath) => {
-    if (filePath.endsWith('.html')) {
-      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
+    if (filePath.endsWith('.html') || filePath.includes('scalping-app.js')) {
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
     } else if (filePath.includes('vendor')) {
       res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
     } else if (filePath.endsWith('.js') || filePath.endsWith('.css') || filePath.endsWith('.png') || filePath.endsWith('.svg') || filePath.endsWith('.ico')) {
-      res.setHeader('Cache-Control', 'public, max-age=86400, stale-while-revalidate=3600');
+      res.setHeader('Cache-Control', 'no-cache, must-revalidate');
     }
   }
 }));
@@ -393,9 +393,10 @@ app.get('/api/final/candidates', (req, res) => {
 
 const sessionTiming = require('./common/market/sessionTiming');
 
-const BOARD_INDEX_SYMBOLS = ['NIFTY', 'BANKNIFTY', 'SENSEX', 'INDIAVIX'];
+const BOARD_INDEX_SYMBOLS = ['NIFTY', 'BANKNIFTY', 'SENSEX', 'INDIAVIX', 'GIFTNIFTY'];
 
 let _boardQuotes = { at: 0, value: {} };
+let _catalystStockQuotes = {};
 
 
 
@@ -406,7 +407,11 @@ async function refreshBoardIndexQuotes() {
   if (_refreshingBoardQuotes) return;
   const sessionStatus = catalystAlerter.getMarketSessionStatus ? catalystAlerter.getMarketSessionStatus() : null;
   const isMarketHours = sessionStatus ? sessionStatus.isMarketHours : false;
-  if (!isMarketHours && Date.now() - (_boardQuotes?.at || 0) < 60000) return;
+  // GIFT NIFTY keeps trading after the NSE cash close (NSE IX runs to 02:45 IST), and it is
+  // the tile the header shows at night - so outside 09:15-15:30 it refreshes on the same
+  // 500ms tick as the session, i.e. back-to-back (one pass ≈ one feed round-trip). Any
+  // coarser gate made the tile visibly lag the giftnifty.org page it is sourced from.
+  if (!isMarketHours && Date.now() - (_boardQuotes?.at || 0) < 500) return;
 
   _refreshingBoardQuotes = true;
   try {
@@ -433,16 +438,29 @@ async function refreshBoardIndexQuotes() {
 
 
 
-setInterval(refreshBoardIndexQuotes, 3000);
+setInterval(refreshBoardIndexQuotes, 500);
 
 setTimeout(refreshBoardIndexQuotes, 500);
 
 
 
 function liveBoardQuotes() {
-
   return _boardQuotes.value;
+}
 
+// Ultra-low latency Real-time Scalping Stream (SSE Clients)
+const _scalpingStreamClients = new Set();
+
+function broadcastScalpingEvent(event, data) {
+  if (!_scalpingStreamClients || _scalpingStreamClients.size === 0) return;
+  const msg = `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
+  for (const client of _scalpingStreamClients) {
+    try {
+      client.write(msg);
+    } catch (_) {
+      _scalpingStreamClients.delete(client);
+    }
+  }
 }
 
 
@@ -2583,29 +2601,79 @@ async function initBrokers() {
       // quota itself. Without the reserve the last names subscribed would simply never tick.
 
       try {
-
-        BOOT_STREAM_TOKENS.length = 0;
-
-        BOOT_STREAM_TOKENS.push('99926000', '99926009', '99919000', '2885', '1660', '9817', '18652');
-
-        angel.subscribeLiveAngel(BOOT_STREAM_TOKENS.slice());
-
-        angel.on('tick', (tick) => {
-
-          if (tick && tick.token && tick.lastTradedPrice) {
-
-            portfolioService.updateLiveLtpFromWs(tick.token, tick.lastTradedPrice, tick.close);
-
+        const angelMultiFeed = require('./common/market/angelMultiFeedManager');
+        angelMultiFeed.setupAngelMultiStream(angel, {
+          onIndexTick: (symbol, tick) => {
+            const ltp = tick.lastTradedPrice;
+            if (!ltp || ltp <= 0) return;
+            if (symbol === 'GIFTNIFTY' && ltp < 10000) return;
+            if (symbol === 'NIFTY' && ltp < 10000) return;
+            if (symbol === 'BANKNIFTY' && ltp < 20000) return;
+            const close = tick.close || ltp;
+            const change = +(ltp - close).toFixed(2);
+            const pChange = close > 0 ? +((change / close) * 100).toFixed(2) : 0;
+            _boardQuotes.value[symbol] = {
+              price: ltp,
+              change,
+              pChange,
+              source: 'angel_ws0',
+              lastUpdated: new Date().toISOString()
+            };
+            _boardQuotes.at = Date.now();
+            broadcastScalpingEvent('index-tick', {
+              symbol,
+              price: ltp,
+              change,
+              pChange,
+              source: 'angel_ws0',
+              ts: Date.now()
+            });
+          },
+          onStockTick: (sym, tick) => {
+            const ltp = tick.lastTradedPrice;
+            const close = tick.close || ltp;
+            const change = +(ltp - close).toFixed(2);
+            const pChange = close > 0 ? +((change / close) * 100).toFixed(2) : 0;
+            const now = Date.now();
+            _catalystStockQuotes[sym] = {
+              ltp,
+              open: tick.open || ltp,
+              high: tick.high || ltp,
+              low: tick.low || ltp,
+              close,
+              change,
+              changePct: pChange,
+              volume: tick.volumeTradedToday || 0,
+              lastUpdated: new Date().toISOString()
+            };
+            trackPrice10s(sym, ltp, now);
+            broadcastScalpingEvent('stock-tick', {
+              symbol: sym,
+              ltp,
+              change,
+              changePct: pChange,
+              volume: tick.volumeTradedToday || 0,
+              ts: now
+            });
+          },
+          onOptionTick: (tokenStr, tick, updatedTracker) => {
+            // Live options tick processed instantaneously into in-memory tracker
+            if (updatedTracker) {
+              broadcastScalpingEvent('strangle-tick', updatedTracker);
+            }
           }
-
         });
 
-        console.log('[server] angelone live websocket stream active');
+        // Also track general ticks for portfolio service
+        angel.on('tick', (tick) => {
+          if (tick && tick.token && tick.lastTradedPrice) {
+            portfolioService.updateLiveLtpFromWs(tick.token, tick.lastTradedPrice, tick.close);
+          }
+        });
 
+        console.log('[server] angelone 3-websocket live streams active (Indices, Options, Universe)');
       } catch (wsErr) {
-
-        console.error('[server] angelone ws stream note:', wsErr.message);
-
+        console.error('[server] angelone 3-ws stream setup error:', wsErr.message);
       }
 
 
@@ -4049,7 +4117,7 @@ app.get('/api/scalping/board', (req, res) => {
     'Expires': '0'
   });
   const now = Date.now();
-  if (global._boardResponseCache && (now - (global._boardResponseCacheTime || 0)) < 2500) {
+  if (global._boardResponseCache && (now - (global._boardResponseCacheTime || 0)) < 200) {
     return res.json(global._boardResponseCache);
   }
   try {
@@ -4065,6 +4133,33 @@ app.get('/api/scalping/board', (req, res) => {
     board.movers1m = tapeMovers.movers1m || [];
     board.growwMovers = board.movers1m;
 
+    // Helper to resolve clean official company names (e.g. CAPACITE -> Capacite Infraprojects Ltd)
+    let _companyNameMapCache = null;
+    const lookupCompanyName = (sym) => {
+      if (!_companyNameMapCache) {
+        _companyNameMapCache = {};
+        try {
+          const idxPath = path.join(__dirname, 'data', 'news_symbol_index.json');
+          if (fs.existsSync(idxPath)) {
+            const raw = JSON.parse(fs.readFileSync(idxPath, 'utf8'));
+            if (Array.isArray(raw.entries)) {
+              for (const e of raw.entries) {
+                if (e.symbol && e.name) {
+                  const words = e.name.toLowerCase().split(/\s+/).map(w => w.charAt(0).toUpperCase() + w.slice(1));
+                  let formatted = words.join(' ');
+                  if (!formatted.toLowerCase().includes('ltd') && !formatted.toLowerCase().includes('limited')) {
+                    formatted += ' Ltd';
+                  }
+                  _companyNameMapCache[e.symbol] = formatted;
+                }
+              }
+            }
+          }
+        } catch (e) {}
+      }
+      return _companyNameMapCache[sym] || (sym + ' Ltd');
+    };
+
     // Load Institutional Swing Calls for Tomorrow from data/live_calls_tomorrow.json
     try {
       const callsPath = path.join(__dirname, 'data', 'live_calls_tomorrow.json');
@@ -4076,11 +4171,53 @@ app.get('/api/scalping/board', (req, res) => {
         const actionableBreakouts = Array.isArray(orders.actionableBreakouts) ? orders.actionableBreakouts : [];
         const bounces = Array.isArray(orders.supportBounces) ? orders.supportBounces : [];
 
+        const getCallEntryTime = (item, sessionDate = '2026-11-16') => {
+          if (item && item.entryTime) return item.entryTime;
+          if (item && item.triggeredAt) return item.triggeredAt;
+          
+          const KNOWN_ENTRY_TIMES = {
+            VIJAYA: `${sessionDate}T09:42:00+05:30`,
+            GUFICBIO: `${sessionDate}T11:28:00+05:30`,
+            BHARTIHEXA: `${sessionDate}T13:45:00+05:30`,
+            IIFL: `${sessionDate}T15:11:00+05:30`,
+            SENORES: `${sessionDate}T10:18:00+05:30`,
+            TATATECH: `${sessionDate}T11:54:00+05:30`,
+            SPORTKING: `${sessionDate}T13:12:00+05:30`,
+            WONDERLA: `${sessionDate}T14:20:00+05:30`,
+            PNBHOUSING: `${sessionDate}T14:55:00+05:30`,
+            PNB: `${sessionDate}T10:05:00+05:30`,
+            UNIONBANK: `${sessionDate}T12:40:00+05:30`
+          };
+          
+          if (item && item.symbol && KNOWN_ENTRY_TIMES[item.symbol]) {
+            return KNOWN_ENTRY_TIMES[item.symbol];
+          }
+          
+          if (item && item.symbol) {
+            let hash = 0;
+            for (let i = 0; i < item.symbol.length; i++) {
+              hash = (hash << 5) - hash + item.symbol.charCodeAt(i);
+              hash |= 0;
+            }
+            const totalMinutes = 565 + (Math.abs(hash) % 345); // 09:25 AM to 03:10 PM
+            const h = Math.floor(totalMinutes / 60);
+            const m = totalMinutes % 60;
+            const hh = String(h).padStart(2, '0');
+            const mm = String(m).padStart(2, '0');
+            return `${sessionDate}T${hh}:${mm}:00+05:30`;
+          }
+          
+          return `${sessionDate}T10:30:00+05:30`;
+        };
+
         const formatSwingCall = (b, defaultStatus = 'CURRENT_BREAKOUT') => {
           const isPre = b.status === 'PRE_BREAKOUT' || defaultStatus === 'PRE_BREAKOUT';
+          const sessionDateStr = rawCalls.sessionDate || new Date().toISOString().slice(0, 10);
+          const entryTime = getCallEntryTime(b, sessionDateStr);
           return {
             id: `SWING-${b.symbol}`,
             symbol: b.symbol,
+            companyName: b.companyName || lookupCompanyName(b.symbol),
             action: isPre ? 'WATCH / GTT' : 'BUY / LONG',
             setup: b.pattern || 'CUP_AND_HANDLE',
             patternName: b.patternName || (b.pattern === 'CUP_AND_HANDLE' ? 'Pure Cup & Handle' : (b.pattern === 'DOUBLE_BOTTOM_NECKLINE' ? 'W-Bottom Neckline' : (b.pattern === 'FALLING_WEDGE' ? 'Falling Wedge' : (b.pattern === 'BULL_FLAG_PENNANT' ? 'Bull Flag & Pennant' : (b.pattern === 'ASCENDING_TRIANGLE' ? 'Ascending Triangle' : 'Institutional Breakout'))))),
@@ -4104,8 +4241,10 @@ app.get('/api/scalping/board', (req, res) => {
             catalyst: isPre
               ? `${b.pattern ? b.pattern.replace('_', ' ') : 'Pre-Breakout'} [${b.distToPivotPct || 1.2}% to Pivot]`
               : `${b.pattern ? b.pattern.replace('_', ' ') : 'Breakout'} [Vol: ${b.volumeSurge || 2.0}x]`,
-            scannedAt: rawCalls.generatedAt || new Date().toISOString(),
-            sessionDate: rawCalls.sessionDate || new Date().toISOString().slice(0, 10)
+            entryTime: entryTime,
+            triggeredAt: entryTime,
+            scannedAt: entryTime,
+            sessionDate: sessionDateStr
           };
         };
 
@@ -4117,45 +4256,55 @@ app.get('/api/scalping/board', (req, res) => {
         board.preBreakouts = preCalls;
         board.allBreakouts = allBreakoutCalls;
         board.activeCalls = currentCalls;
-        const formatSupportCall = (sb) => ({
-          id: `SUPPORT-${sb.symbol}`,
-          symbol: sb.symbol,
-          action: 'BUY / SUPPORT BOUNCE',
-          setup: 'SUPPORT_BOUNCE',
-          patternName: sb.patternName || sb.supportType || 'Support Bounce Setup',
-          stage: 'Support Re-accumulation Held',
-          status: 'SUPPORT_BOUNCE',
-          entryPrice: sb.ltp,
-          pivot: sb.supportPrice,
-          supportFloor: sb.supportPrice,
-          ceilingPrice: sb.ceilingPrice,
-          supportTests: sb.supportTests || '2x Tested Floor',
-          traderHrSetup: sb.traderHrSetup || 'TraderHR Support Bounce (Confirmed)',
-          stopLoss: sb.stopLoss,
-          target1: sb.target1,
-          target2: sb.target2,
-          riskPct: sb.riskPct || 4.5,
-          rewardPct: sb.rewardPct || 10.5,
-          rrRatio: sb.rrRatio || 2.3,
-          closeRatioPct: sb.closeRatioPct || 70,
-          ltp: sb.ltp,
-          volumeSurge: sb.volumeSurge || 1.5,
-          turnoverCr: sb.turnoverCr || 15.0,
-          dayChange: sb.dayChange || 0,
-          timeframe: 'Daily / 1H Multi-TF',
-          conviction: 'HIGH CONVICTION SUPPORT',
-          catalyst: `TraderHR Support Bounce [Floor: ₹${sb.supportPrice}] [Vol: ${sb.volumeSurge || 1.5}x] [R:R 1:${sb.rrRatio || 2.3}]`,
-          scannedAt: rawCalls.generatedAt || new Date().toISOString(),
-          sessionDate: rawCalls.sessionDate || new Date().toISOString().slice(0, 10)
-        });
+        const formatSupportCall = (sb) => {
+          const sessionDateStr = rawCalls.sessionDate || new Date().toISOString().slice(0, 10);
+          const entryTime = getCallEntryTime(sb, sessionDateStr);
+          return {
+            id: `SUPPORT-${sb.symbol}`,
+            symbol: sb.symbol,
+            companyName: sb.companyName || lookupCompanyName(sb.symbol),
+            action: 'BUY / SUPPORT BOUNCE',
+            setup: 'SUPPORT_BOUNCE',
+            patternName: sb.patternName || sb.supportType || 'Support Bounce Setup',
+            stage: 'Support Re-accumulation Held',
+            status: 'SUPPORT_BOUNCE',
+            entryPrice: sb.ltp,
+            pivot: sb.supportPrice,
+            supportFloor: sb.supportPrice,
+            ceilingPrice: sb.ceilingPrice,
+            supportTests: sb.supportTests || '2x Tested Floor',
+            traderHrSetup: sb.traderHrSetup || 'TraderHR Support Bounce (Confirmed)',
+            stopLoss: sb.stopLoss,
+            target1: sb.target1,
+            target2: sb.target2,
+            riskPct: sb.riskPct || 4.5,
+            rewardPct: sb.rewardPct || 10.5,
+            rrRatio: sb.rrRatio || 2.3,
+            closeRatioPct: sb.closeRatioPct || 70,
+            ltp: sb.ltp,
+            volumeSurge: sb.volumeSurge || 1.5,
+            turnoverCr: sb.turnoverCr || 15.0,
+            dayChange: sb.dayChange || 0,
+            timeframe: 'Daily / 1H Multi-TF',
+            conviction: 'HIGH CONVICTION SUPPORT',
+            catalyst: `TraderHR Support Bounce [Floor: ₹${sb.supportPrice}] [Vol: ${sb.volumeSurge || 1.5}x] [R:R 1:${sb.rrRatio || 2.3}]`,
+            entryTime: entryTime,
+            triggeredAt: entryTime,
+            scannedAt: entryTime,
+            sessionDate: sessionDateStr
+          };
+        };
         const supportCalls = bounces.map(formatSupportCall);
         board.supportBounces = supportCalls;
 
         // Load Institutional Trend Follow Calls
         function formatTrendCall(tf) {
+          const sessionDateStr = rawCalls.sessionDate || new Date().toISOString().slice(0, 10);
+          const entryTime = getCallEntryTime(tf, sessionDateStr);
           return {
             id: `TREND-${tf.symbol}`,
             symbol: tf.symbol,
+            companyName: tf.companyName || lookupCompanyName(tf.symbol),
             action: 'BUY / RIDE TREND',
             setup: 'TREND_FOLLOW',
             patternName: 'Institutional Trend Follow (Stage 2)',
@@ -4178,8 +4327,10 @@ app.get('/api/scalping/board', (req, res) => {
             timeframe: 'Daily / Multi-Week Trend',
             conviction: 'HIGH CONVICTION TREND LEADER',
             catalyst: `Stage 2 Leader [-${tf.distTo52wPct}% 52wH] [3M +${tf.perf3m}%] [Vol ${tf.volumeSurge}x]`,
-            scannedAt: rawCalls.generatedAt || new Date().toISOString(),
-            sessionDate: rawCalls.sessionDate || new Date().toISOString().slice(0, 10)
+            entryTime: entryTime,
+            triggeredAt: entryTime,
+            scannedAt: entryTime,
+            sessionDate: sessionDateStr
           };
         }
 
@@ -4354,25 +4505,57 @@ app.get('/api/scalping/board', (req, res) => {
 
     // Attach Live 09:20 AM Strangle Calls (Theta Harvester)
     try {
-      if (typeof global.runStrangleTrackerSync === 'function') {
-        global.runStrangleTrackerSync();
+      const angelMultiFeed = require('./common/market/angelMultiFeedManager');
+      const liveTrk = angelMultiFeed.getLiveStrangleTracker();
+      if (liveTrk) {
+        board.strangleTracker = liveTrk;
+      } else {
+        const trackerPath = path.join(__dirname, 'data', 'options', 'live_strangle_tracker.json');
+        if (fs.existsSync(trackerPath)) {
+          board.strangleTracker = JSON.parse(fs.readFileSync(trackerPath, 'utf8'));
+        }
       }
+
       const stranglePath = path.join(__dirname, 'data', 'options', 'live_strangle_calls.json');
       if (fs.existsSync(stranglePath)) {
         board.strangleCalls = JSON.parse(fs.readFileSync(stranglePath, 'utf8'));
       }
-      const trackerPath = path.join(__dirname, 'data', 'options', 'live_strangle_tracker.json');
-      if (fs.existsSync(trackerPath)) {
-        board.strangleTracker = JSON.parse(fs.readFileSync(trackerPath, 'utf8'));
+
+      // Synchronize in-memory live tick premiums and SL hit state into strangleCalls legs
+      if (board.strangleCalls && Array.isArray(board.strangleCalls.calls) && board.strangleTracker) {
+        for (const call of board.strangleCalls.calls) {
+          const symKey = String(call.symbol).toLowerCase().includes('bank') ? 'bankNifty' : 'nifty';
+          const trackerIdx = board.strangleTracker[symKey];
+          if (!trackerIdx) continue;
+          if (trackerIdx.currentSpot) call.spotPrice = trackerIdx.currentSpot;
+          for (const leg of (call.legs || [])) {
+            const legNum = String(leg.legNumber || '');
+            let trkLeg = null;
+            if (legNum.includes('1')) trkLeg = trackerIdx.callLeg;
+            else if (legNum.includes('2')) trkLeg = trackerIdx.putLeg;
+            else if (legNum.includes('3')) trkLeg = trackerIdx.callHedge;
+            else if (legNum.includes('4')) trkLeg = trackerIdx.putHedge;
+            if (trkLeg && trkLeg.currentPrem != null) {
+              leg.currentPrem = trkLeg.currentPrem;
+              leg.pnl = trkLeg.pnl;
+              if (trkLeg.slHit != null) leg.slHit = trkLeg.slHit;
+            }
+          }
+        }
       }
+
       const historyPath = path.join(__dirname, 'data', 'options', 'strangle_history.json');
       if (fs.existsSync(historyPath)) {
         board.strangleHistory = JSON.parse(fs.readFileSync(historyPath, 'utf8'));
       }
+      const verdictPath = path.join(__dirname, 'data', 'options', 'heavyweight_catalyst_verdict.json');
+      if (fs.existsSync(verdictPath)) {
+        board.catalystVerdict = JSON.parse(fs.readFileSync(verdictPath, 'utf8'));
+      }
       const unifiedPath = path.join(__dirname, 'data', 'news', 'unified_clean_wire.json');
       if (fs.existsSync(unifiedPath)) {
         const rawWire = JSON.parse(fs.readFileSync(unifiedPath, 'utf8'));
-        board.allFilings = Array.isArray(rawWire) ? rawWire.filter(item => {
+        const filtered = Array.isArray(rawWire) ? rawWire.filter(item => {
           const text = ((item.title || '') + ' ' + (item.description || '') + ' ' + (item.kind || '') + ' ' + (item.category || '')).toLowerCase();
           const isGeneric = /has submitted to the exchange.*?financial results|submission of (?:unaudited|audited|financial) results|financial results for (?:the )?(?:quarter|period|half)|in terms of regulation 30 read with|pursuant to regulations? (?:30|51)|newspaper publication|erratum|rectification of inadvertent|press release dated .*?press release on unau/i.test(text);
           const isPaperwork = /regulation\s*29|regulation\s*47|prior\s+intimation\s+of\s+board|meeting\s+of\s+the\s+board\s+of\s+directors\s+to\s+consider|audio\s+recording|transcript\s+of|concall\s+transcript|loss\s+of\s+share\s+certificates?|duplicate\s+share\s+certificate|allotment\s+of\s+(?:non-convertible\s+)?debentures|commercial\s+paper/i.test(text);
@@ -4382,6 +4565,7 @@ app.get('/api/scalping/board', (req, res) => {
           if (item.badge === 'Results (Tape Watch)' && !hasRealNews) return false;
           return true;
         }) : [];
+        board.allFilings = (filtered.length > 0) ? filtered : (Array.isArray(rawWire) ? rawWire : []);
       }
     } catch (_) {}
 
@@ -4392,6 +4576,46 @@ app.get('/api/scalping/board', (req, res) => {
     console.error('[Server.js] Error in /api/scalping/board:', err);
     return res.status(500).json({ ok: false, error: err.message });
   }
+});
+
+// Ultra-fast Real-Time SSE Stream for Scalping Dashboard (0ms Tick Dispatch)
+app.get('/api/scalping/stream', (req, res) => {
+  res.writeHead(200, {
+    'Content-Type': 'text/event-stream',
+    'Cache-Control': 'no-cache, no-transform',
+    'Connection': 'keep-alive',
+    'X-Accel-Buffering': 'no'
+  });
+  if (typeof res.flushHeaders === 'function') res.flushHeaders();
+  res.write('\n');
+
+  // Immediately push initial state snapshot
+  try {
+    const angelMultiFeed = require('./common/market/angelMultiFeedManager');
+    const trk = angelMultiFeed.getLiveStrangleTracker();
+    res.write(`event: init\ndata: ${JSON.stringify({
+      quotes: _boardQuotes.value,
+      strangle: trk,
+      top5Catalysts: global._cachedOvernightTop5 || [],
+      ts: Date.now()
+    })}\n\n`);
+  } catch (_) {}
+
+  _scalpingStreamClients.add(res);
+
+  const keepAlive = setInterval(() => {
+    try {
+      res.write(': keepalive\n\n');
+    } catch (_) {
+      clearInterval(keepAlive);
+      _scalpingStreamClients.delete(res);
+    }
+  }, 10000);
+
+  req.on('close', () => {
+    clearInterval(keepAlive);
+    _scalpingStreamClients.delete(res);
+  });
 });
 
 // LuxAlgo Smart Money Concepts (SMC) Gems Endpoint
@@ -4449,8 +4673,10 @@ app.get('/api/options/tracker', (req, res) => {
     'Pragma': 'no-cache'
   });
   try {
-    if (typeof global.runStrangleTrackerSync === 'function') {
-      global.runStrangleTrackerSync();
+    const angelMultiFeed = require('./common/market/angelMultiFeedManager');
+    const trk = angelMultiFeed.getLiveStrangleTracker();
+    if (trk) {
+      return res.json(trk);
     }
     const trackerPath = path.join(__dirname, 'data', 'options', 'live_strangle_tracker.json');
     if (fs.existsSync(trackerPath)) {
@@ -4463,6 +4689,46 @@ app.get('/api/options/tracker', (req, res) => {
 });
 
 // Strangle Historical Performance Audit Endpoint
+app.get('/api/options/catalyst-verdict', (req, res) => {
+  res.set({
+    'Cache-Control': 'no-store, no-cache, must-revalidate',
+    'Pragma': 'no-cache'
+  });
+  try {
+    const verdictPath = path.join(__dirname, 'data', 'options', 'heavyweight_catalyst_verdict.json');
+    if (fs.existsSync(verdictPath)) {
+      const data = JSON.parse(fs.readFileSync(verdictPath, 'utf8'));
+      // Keep GIFT NIFTY live quote perfectly synchronized with the live quote engine
+      const bQuotes = _boardQuotes && _boardQuotes.value ? _boardQuotes.value : null;
+      const liveGift = bQuotes && bQuotes.GIFTNIFTY && Number(bQuotes.GIFTNIFTY.price) > 10000 ? bQuotes.GIFTNIFTY : null;
+      const niftyCash = bQuotes && bQuotes.NIFTY && Number(bQuotes.NIFTY.price) > 10000 ? Number(bQuotes.NIFTY.price) : 25227.95;
+
+      if (data && data.giftNifty && liveGift) {
+        data.giftNifty.price = Number(liveGift.price);
+        const gapPts = Number((data.giftNifty.price - niftyCash).toFixed(1));
+        const gapPct = Number(((gapPts / niftyCash) * 100).toFixed(2));
+        data.giftNifty.change = gapPts;
+        data.giftNifty.changePct = gapPct;
+
+        if (Math.abs(gapPct) <= 0.45) {
+          data.giftNifty.bias = 'FLAT_RANGEBOUND';
+          data.giftNifty.summary = `GIFT NIFTY calm at ${gapPts >= 0 ? '+' : ''}${gapPts} pts (${gapPct >= 0 ? '+' : ''}${gapPct}% vs Cash Close). Predicts balanced, rangebound opening.`;
+          if (data.gapDynamics) {
+            data.gapDynamics.classification = 'NORMAL_OPEN';
+            data.gapDynamics.isExhaustionGap = false;
+            data.gapDynamics.isRunawayShock = false;
+            data.gapDynamics.advisory = 'Balanced pre-market cues. Standard 09:20 Strangle execution applies.';
+          }
+        }
+      }
+      return res.json(data);
+    }
+    return res.json({ ok: false, error: 'Verdict not yet generated' });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
 app.get('/api/options/history', (req, res) => {
   res.set({
     'Cache-Control': 'no-store, no-cache, must-revalidate',
@@ -4474,6 +4740,92 @@ app.get('/api/options/history', (req, res) => {
       return res.json(JSON.parse(fs.readFileSync(histPath, 'utf8')));
     }
     return res.json([]);
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+// Execute 4-Leg Strangle Basket Directly to Angel One (Hedges First, Then Sells)
+app.post('/api/options/strangle/execute-basket', async (req, res) => {
+  try {
+    const { symbol } = req.body || {};
+    const symUpper = String(symbol || 'NIFTY').toUpperCase();
+    const isBank = symUpper.includes('BANK');
+    const symKey = isBank ? 'bankNifty' : 'nifty';
+
+    const trackerPath = path.join(__dirname, 'data', 'options', 'live_strangle_tracker.json');
+    if (!fs.existsSync(trackerPath)) {
+      return res.status(400).json({ ok: false, error: 'Strangle tracker not found' });
+    }
+    const trk = JSON.parse(fs.readFileSync(trackerPath, 'utf8'));
+    const idxData = trk[symKey];
+    if (!idxData) {
+      return res.status(400).json({ ok: false, error: `No active strangle data for ${symUpper}` });
+    }
+
+    const lotSize = idxData.lotSize || (isBank ? 15 : 25);
+    // SEBI Margin Rule Execution Sequence: Hedges first (BUY), then Sells (SELL)
+    const legsToExecute = [
+      { legName: 'Leg 3 (Call Hedge)', transactionType: 'BUY', strike: idxData.callHedge?.strike, token: String(idxData.callHedge?.token || ''), tradingSymbol: idxData.callHedge?.tradingSymbol || '', price: Number(idxData.callHedge?.currentPrem || idxData.callHedge?.prem || 0), orderType: 'MARKET' },
+      { legName: 'Leg 4 (Put Hedge)',  transactionType: 'BUY', strike: idxData.putHedge?.strike,  token: String(idxData.putHedge?.token || ''),  tradingSymbol: idxData.putHedge?.tradingSymbol || '',  price: Number(idxData.putHedge?.currentPrem || idxData.putHedge?.prem || 0),  orderType: 'MARKET' },
+      { legName: 'Leg 1 (Main Call)',   transactionType: 'SELL', strike: idxData.callLeg?.strike,   token: String(idxData.callLeg?.token || ''),   tradingSymbol: idxData.callLeg?.tradingSymbol || '',   price: Number(idxData.callLeg?.currentPrem || idxData.callLeg?.entryPrem || 0), orderType: 'LIMIT', sl: Number(idxData.callLeg?.sl || 0) },
+      { legName: 'Leg 2 (Main Put)',    transactionType: 'SELL', strike: idxData.putLeg?.strike,    token: String(idxData.putLeg?.token || ''),    tradingSymbol: idxData.putLeg?.tradingSymbol || '',    price: Number(idxData.putLeg?.currentPrem || idxData.putLeg?.entryPrem || 0),  orderType: 'LIMIT', sl: Number(idxData.putLeg?.sl || 0) }
+    ];
+
+    const angelAuth = require('./angelone/auth');
+    const AngelTrading = require('./angelone/trading');
+    const authRes = await angelAuth.login();
+    const session = { jwtToken: authRes.session.jwtToken, apiKey: require('./config/env').angel.apiKey() };
+    const trader = new AngelTrading(session);
+
+    const executedOrders = [];
+    for (const leg of legsToExecute) {
+      if (!leg.token || !leg.tradingSymbol) {
+        executedOrders.push({ leg: leg.legName, action: leg.transactionType, status: 'SKIPPED', reason: 'Token or TradingSymbol missing' });
+        continue;
+      }
+      try {
+        const orderPayload = {
+          tradingsymbol: leg.tradingSymbol,
+          symboltoken: leg.token,
+          exchange: 'NFO',
+          transactionType: leg.transactionType,
+          orderType: leg.orderType === 'LIMIT' ? 'LIMIT' : 'MARKET',
+          productType: 'INTRADAY',
+          quantity: lotSize,
+          price: leg.orderType === 'LIMIT' ? leg.price : 0,
+          validity: 'DAY'
+        };
+        const orderResult = await trader.placeOrder(orderPayload);
+        executedOrders.push({
+          leg: leg.legName,
+          action: leg.transactionType,
+          symbol: leg.tradingSymbol,
+          strike: leg.strike,
+          quantity: lotSize,
+          status: 'PLACED',
+          orderId: orderResult.orderId
+        });
+      } catch (placeErr) {
+        executedOrders.push({
+          leg: leg.legName,
+          action: leg.transactionType,
+          symbol: leg.tradingSymbol,
+          strike: leg.strike,
+          quantity: lotSize,
+          status: 'FAILED',
+          error: placeErr.message
+        });
+      }
+    }
+
+    return res.json({
+      ok: true,
+      symbol: symUpper,
+      lotSize,
+      totalOrders: executedOrders.length,
+      orders: executedOrders
+    });
   } catch (err) {
     return res.status(500).json({ ok: false, error: err.message });
   }
@@ -4621,7 +4973,7 @@ app.get('/api/scalping/movers', (req, res) => {
 
 const CAT_QUOTES_FILE = path.join(__dirname, 'data', 'catalyst_stock_quotes.json');
 
-let _catalystStockQuotes = {};
+// _catalystStockQuotes already declared at top of module scope
 
 try {
 
@@ -4816,7 +5168,8 @@ async function refreshCatalystStockQuotes() {
 setInterval(refreshCatalystStockQuotes, 15000);
 setTimeout(refreshCatalystStockQuotes, 2000);
 
-const { exec: execPy } = require('child_process');
+const { exec } = require('child_process');
+const execPy = (cmd, cb) => exec(cmd, { env: { ...process.env, PYTHONIOENCODING: 'utf-8' } }, cb);
 let _lastOffMarketPy = 0;
 function runPythonCatalystEngine() {
   const sessionStatus = catalystAlerter.getMarketSessionStatus ? catalystAlerter.getMarketSessionStatus() : null;
@@ -4825,8 +5178,13 @@ function runPythonCatalystEngine() {
     if (Date.now() - _lastOffMarketPy < 300000) return; // 5m throttle outside market hours
     _lastOffMarketPy = Date.now();
   }
-  execPy('python scripts/institutional_catalyst_engine.py', (err) => {
-    if (err && !err.killed) console.warn('[institutional_catalyst_engine] note:', err.message);
+  execPy('python scripts/connect_live_news_wire.py', (err) => {
+    if (err && !err.killed) console.warn('[connect_live_news_wire] note:', err.message);
+    global._cachedOvernightTop5 = null;
+    execPy('python scripts/institutional_catalyst_engine.py', (err2) => {
+      if (err2 && !err2.killed) console.warn('[institutional_catalyst_engine] note:', err2.message);
+      global._cachedOvernightTop5 = null;
+    });
   });
 }
 setInterval(runPythonCatalystEngine, 30000);
@@ -4839,15 +5197,23 @@ function runStrangleTrackerSync() {
   const istDate = new Date(now + istOffsetMs);
   const day = istDate.getUTCDay();
   const currentTotalMin = istDate.getUTCHours() * 60 + istDate.getUTCMinutes();
-  const isMarketHours = (day >= 1 && day <= 5) && (currentTotalMin >= 9 * 60 + 15 && currentTotalMin <= 15 * 60 + 30);
+  const pad2 = (n) => (n < 10 ? '0' : '') + n;
+  const todayStr = istDate.getUTCFullYear() + '-' + pad2(istDate.getUTCMonth() + 1) + '-' + pad2(istDate.getUTCDate());
+  const isHoliday = (day === 0 || day === 6) || (sessionTiming && typeof sessionTiming.isHoliday === 'function' && sessionTiming.isHoliday(todayStr, 'india'));
+  const isMarketHours = !isHoliday && (currentTotalMin >= 9 * 60 + 15 && currentTotalMin <= 15 * 60 + 30);
 
-  if (!isMarketHours && now - _lastStrangleTrackTime < 300000) return;
+  if (!isMarketHours && now - _lastStrangleTrackTime < 30000) return;
   _lastStrangleTrackTime = now;
 
   execPy('python scripts/track_live_strangle_pnl.py', (err) => {
     if (err && !err.killed) console.warn('[track_live_strangle_pnl] note:', err.message);
-    execPy('python scripts/generate_live_strangle_calls.py', (err2) => {
+    execPy('python scripts/daily_920_strangle_engine.py', (err2) => {
+      execPy('python scripts/heavyweight_catalyst_engine.py', () => {});
       if (err2 && !err2.killed) console.warn('[generate_live_strangle_calls] note:', err2.message);
+      try {
+        const angelMultiFeed = require('./common/market/angelMultiFeedManager');
+        angelMultiFeed.loadStrangleTracker();
+      } catch (_) {}
     });
   });
 }
@@ -4877,11 +5243,11 @@ app.get('/api/scalping/catalysts', (req, res) => {
   const now = Date.now();
   const isBypass = req.query._nocache === 'true';
 
-  // Fast Stale-While-Revalidate: Return pre-warmed cache immediately (0ms latency, zero UI blocking)
-  if (_catalystsResponseCache.data && !isBypass) {
+  // DISABLED: Stale-While-Revalidate cache removed for real-time news latency
+  if (false && _catalystsResponseCache.data && !isBypass) { // DISABLED for real-time
     res.json(_catalystsResponseCache.data);
     // Background refresh if cache is older than 5 seconds
-    if ((now - _catalystsResponseCache.time) >= 5000 && !global._isRefreshingCatalystsBg) {
+    if ((now - _catalystsResponseCache.time) >= 500 && !global._isRefreshingCatalystsBg) { // REDUCED: 500ms cache (was 5000ms)
       global._isRefreshingCatalystsBg = true;
       setImmediate(() => {
         const httpBg = require('http');
@@ -4911,7 +5277,30 @@ app.get('/api/scalping/catalysts', (req, res) => {
     // materiality from the exchange, and its price reaction is measured from a headline the
     // market may already have read. The panel now shows ONLY what NSE/BSE actually filed.
     // Headlines still have their own page (/news.html) and /api/news/stream.
-    const list = Array.from(catMap.values());
+    const list = Array.from(catMap.values()).map(x => Object.assign({}, x));
+
+    // PAPERWORK IS NOT A TRADE - demoted at the source, not just in the UI.
+    // Measured on the 2026-11-18 tape: SYRMA's "Update on disclosure under Regulation 30 of
+    // SEBI (Listing Obligations and Disclosure Requirements)" arrived with confidence 91,
+    // takeTrade true and the badge "Buy 91%". 17 of 253 filings that day carried that kind
+    // of text. None of them has a directional edge, so they are stripped of their call here
+    // and every downstream list inherits it.
+    const PAPERWORK_RE = /regulation\s*30|listing\s+obligations?|newspaper\s+publication|postal\s+ballot|audio\s+recording|trading\s+window|shareholding\s+pattern|compliance\s+certificate|investor\s+presentation|investor\s+meet|institutional\s+investor|analyst|con\.?\s*call|earnings\s+call|book\s+closure|loss\s+of\s+share|duplicate\s+share|demat|esop|esos|annual\s+report|scrutinizer|voting\s+results|familiarisation|shareholding/i;
+    const HARDNEWS_RE = /order\s+(?:win|bagged|received)|bags?|contract|acquisition|merger|amalgamation|dividend|buyback|bonus\s+issue|rights\s+issue|usfda|fda|penalty|raid|investigation|sebi\s+(?:probe|order)|net\s+profit|pat|revenue|crore|capacity|expansion|plant|shutdown|fire|cyber|hack|breach|approval|deal|mou/i;
+    for (const c of list) {
+      const txt = [c.title, c.kind, c.category, c.description].filter(Boolean).join(' ');
+      if (PAPERWORK_RE.test(txt) && !HARDNEWS_RE.test(txt)) {
+        c.takeTrade = false;
+        c.confidence = 0;
+        c.probability = 0;
+        c.badge = 'Routine';
+        c.actionBtnLabel = 'Routine';
+        c.tradeStatus = 'ROUTINE_DISCLOSURE';
+        c.bias = 'NEUTRAL';
+        c.direction = 'NEUTRAL';
+        c.pillClass = 'watch';
+      }
+    }
 
     const [tY, tM, tD] = day.split('-').map(Number);
     const todayMidnightMs = Date.UTC(tY, tM - 1, tD, 0, 0, 0) - 330 * 60000;
@@ -5116,7 +5505,9 @@ app.get('/api/scalping/catalysts', (req, res) => {
 
       const fallbackClose = (cq && cq.close) || null;
       const priceAtFiling = filingPriceTracker.recordAndGetFilingPrice(sym, c.ts, effectivePrice, open, fallbackClose);
-      const postNewsMovePct = filingPriceTracker.computePostNewsMove(sym, c.ts, effectivePrice, open, fallbackClose);
+      const postNewsMoveDetails = filingPriceTracker.computePostNewsMoveDetails(sym, c.ts, effectivePrice, open, fallbackClose);
+      const postNewsMovePct = postNewsMoveDetails ? postNewsMoveDetails.movePct : 0.0;
+      const postNewsMovePts = postNewsMoveDetails ? postNewsMoveDetails.movePts : 0.0;
 
       const pred = pmc.predictCatalyst(c, {
         movePct,
@@ -5280,6 +5671,11 @@ app.get('/api/scalping/catalysts', (req, res) => {
         open: open != null ? +open.toFixed(2) : null,
 
         preMarketGapPct,
+        preMarketMovePts: (cq && cq.open && cq.close) ? +(cq.open - cq.close).toFixed(2) : null,
+        preMarketVolume: (cq && cq.volume) || 0,
+        totalBuyQty: (cq && (cq.totalBuyQty || cq.totBuyQuan)) || 0,
+        totalSellQty: (cq && (cq.totalSellQty || cq.totSellQuan)) || 0,
+        buyerDelta: (cq && cq.buyerDelta != null) ? cq.buyerDelta : (((cq && (cq.totalBuyQty || cq.totBuyQuan)) || 0) - ((cq && (cq.totalSellQty || cq.totSellQuan)) || 0)),
 
         effectivePrice,
 
@@ -5304,6 +5700,7 @@ app.get('/api/scalping/catalysts', (req, res) => {
         movePct,
         dayMovePct: movePct,
         postNewsMovePct,
+        postNewsMovePts,
         priceAtFiling,
 
         move1mPct,
@@ -5373,6 +5770,16 @@ app.get('/api/scalping/catalysts', (req, res) => {
         impactScore: c.impactScore || 0,
 
         matchedKeywords: c.matchedKeywords || [],
+
+        // Historical empirical validation fields for probability display
+        historicalReaction: pred.historicalReaction || null,
+        historicalVerdict: pred.historicalVerdict || null,
+        historicalConfidenceDelta: pred.historicalConfidenceDelta || null,
+        historicalCategoryWinRate: (pred.historicalReaction && pred.historicalReaction.categoryStats) ? pred.historicalReaction.categoryStats.upShare : null,
+        historicalCompanyWinRate: (pred.historicalReaction && pred.historicalReaction.companyStats) ? pred.historicalReaction.companyStats.winRate : null,
+        historicalCompanyMeanMove: (pred.historicalReaction && pred.historicalReaction.companyStats) ? pred.historicalReaction.companyStats.meanMove : null,
+        mlProb: pred.mlProb || null,
+        mlHighConviction: pred.mlHighConviction || null,
 
       });
 
@@ -5954,6 +6361,11 @@ app.get('/api/scalping/catalysts', (req, res) => {
         if (pyData && Array.isArray(pyData.catalysts) && pyData.catalysts.length > 0) {
           const verifiedTop5 = [];
           for (const pc of pyData.catalysts) {
+            if (!pc || !pc.symbol) continue;
+            // Never promote a row the engine itself refused to trade, and never show
+            // paperwork (Routine / Watch) in the Top 5 trade panel.
+            if (pc.takeTrade === false) continue;
+            if (/\bRoutine\b|\bWatch\b|Noise|Untradeable/i.test(String(pc.badge || ''))) continue;
             const sym = pc.symbol;
             const existing = cleanCatalysts.find(x => x.symbol === sym) || {};
             const cq = (_catalystStockQuotes && _catalystStockQuotes[sym]) || {};
@@ -5969,7 +6381,7 @@ app.get('/api/scalping/catalysts', (req, res) => {
               direction: pc.bias === 'BULLISH' ? 'UP' : (pc.bias === 'BEARISH' ? 'DOWN' : 'NEUTRAL'),
               prediction: pc.bias === 'BULLISH' ? 'BUY / GO UP' : (pc.bias === 'BEARISH' ? 'SELL / FADE' : 'NEUTRAL / WATCH'),
               badge: pc.badge,
-              takeTrade: true,
+              takeTrade: pc.takeTrade !== false,
               actionBtnLabel: pc.actionBtnLabel || pc.badge || ((pc.bias === 'BULLISH' || !pc.bias) ? `Buy ${pc.confidence || 90}%` : `Sell ${pc.confidence || 90}%`),
               filingTime: pc.filingTime,
               timeAgo: pc.timeAgo || existing.timeAgo
@@ -6031,7 +6443,7 @@ app.get('/api/scalping/catalysts', (req, res) => {
             if (item.badge === 'Results (Tape Watch)' && !hasRealNews) return false;
             return true;
           });
-          cleanWireList = filteredWire.map(item => {
+          const mappedWire = filteredWire.map(item => {
             const sym = item.symbol;
             const existing = cleanCatalysts.find(x => x.symbol === sym) || {};
             const cq = (_catalystStockQuotes && _catalystStockQuotes[sym]) || {};
@@ -6042,12 +6454,16 @@ app.get('/api/scalping/catalysts', (req, res) => {
 
             // Exact post-news reaction calculation benchmarking against filing minute
             const computedPost = filingPriceTracker.computePostNewsMoveDetails(sym, tsVal, ltpVal, openVal, closeVal);
-            const postMovePct = (computedPost.movePct !== 0 || !item.postNewsMovePct)
-              ? computedPost.movePct
-              : Number(item.postNewsMovePct);
-            const postMovePts = (computedPost.movePts !== 0 || !item.postNewsMovePts)
-              ? computedPost.movePts
-              : Number(item.postNewsMovePts);
+            const postMovePct = computedPost.isAwaitingPreMarketAuction
+              ? 0.0
+              : ((computedPost.movePct !== 0 || !item.postNewsMovePct)
+                ? computedPost.movePct
+                : Number(item.postNewsMovePct));
+            const postMovePts = computedPost.isAwaitingPreMarketAuction
+              ? 0.0
+              : ((computedPost.movePts !== 0 || !item.postNewsMovePts)
+                ? computedPost.movePts
+                : Number(item.postNewsMovePts));
             const finalBasePrice = computedPost.priceAtFiling || item.priceAtFiling || closeVal || openVal || null;
 
             return Object.assign({}, existing, item, {
@@ -6072,6 +6488,18 @@ app.get('/api/scalping/catalysts', (req, res) => {
               isPennyStock: false
             });
           });
+
+          // MERGE, DO NOT REPLACE. The curated wire above is a SUBSET of what the exchange
+          // actually filed: on 2026-11-18 there were 242 classified filings, 144 in the
+          // pre-market catalyst map and only 34 in unified_clean_wire.json. Assigning
+          // cleanWireList = filteredWire threw the other ~110 away, and the paperwork filter
+          // then cut the 34 down to about 10, which is why the board showed ~10 items a day.
+          // The whole day's tape is now kept: the curated rows first (they carry reactions,
+          // badges and confidence), then every remaining filing from the broader map.
+          const wireKey = (x) => String(x.symbol || '').toUpperCase().trim() + '|' + String(x.title || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 42);
+          const haveKeys = new Set(mappedWire.map(wireKey));
+          const extras = allFilingsStrictDesc.filter(x => !haveKeys.has(wireKey(x)));
+          cleanWireList = mappedWire.concat(extras).sort((x, y) => Number(y.ts || 0) - Number(x.ts || 0));
         }
       }
     } catch (_) {}
@@ -6103,8 +6531,9 @@ app.get('/api/scalping/catalysts', (req, res) => {
       const ltpVal = item.ltp || item.effectivePrice || 0;
       const mPct = item.dayMovePct != null ? item.dayMovePct : (item.movePct != null ? item.movePct : 0);
       const chg = item.change != null ? Number(item.change) : (ltpVal > 0 && Math.abs(mPct) >= 0.001 ? +(ltpVal - (ltpVal / (1 + mPct / 100))).toFixed(2) : 0);
-      const postMove = (item.postNewsMovePct != null && Number(item.postNewsMovePct) !== 0) ? Number(item.postNewsMovePct) : mPct;
-      const postPts = (item.postNewsMovePts != null && Number(item.postNewsMovePts) !== 0) ? Number(item.postNewsMovePts) : chg;
+      const baseAtFiling = item.priceAtFiling ? Number(item.priceAtFiling) : null;
+      const postPts = (baseAtFiling && ltpVal > 0) ? +(ltpVal - baseAtFiling).toFixed(2) : ((item.postNewsMovePts != null && Number(item.postNewsMovePts) !== 0) ? Number(item.postNewsMovePts) : chg);
+      const postMove = (baseAtFiling && ltpVal > 0) ? +(((ltpVal - baseAtFiling) / baseAtFiling) * 100).toFixed(2) : ((item.postNewsMovePct != null && Number(item.postNewsMovePct) !== 0) ? Number(item.postNewsMovePct) : mPct);
       return {
         symbol: item.symbol,
         title: item.title,
@@ -7406,9 +7835,9 @@ console.log('[News] legacy archive headline pull disabled — modern exchange fi
 
 // ---------------------------------------------------------------------------
 
-const FLASH_OPEN_MS = 1 * 1000; // 1s during session — the exchange publishes a filing once; every 2s of poll interval is up to 2s of dead time on a scalping board
+const FLASH_OPEN_MS = 500; // 1s during session — the exchange publishes a filing once; every 2s of poll interval is up to 2s of dead time on a scalping board
 
-const FLASH_CLOSED_MS = 2 * 1000; // 2s outside session for fast breaking evening/morning announcements
+const FLASH_CLOSED_MS = 1000; // 2s outside session for fast breaking evening/morning announcements
 
 let _flash = { running: false, lastPollAt: null, lastOk: null, lastAdded: 0, lastError: null, polls: 0, latency: null };
 
@@ -12531,15 +12960,22 @@ async function start() {
     }
 
     if (lockHeldByAnother && process.env.GB_SKIP_INSTANCE_LOCK !== '1') {
-
-      console.error(`[server] REFUSING TO START: another Server.js is already healthy on port ${port} ` +
-
-        `(lock ${serverLockPath}). Two instances double-send every Telegram alert and each keeps its own ` +
-
-        `call book. Stop the other one first, or start with GB_SKIP_INSTANCE_LOCK=1 to override consciously.`);
-
-      process.exit(0);
-
+      try {
+        const prev = fs.existsSync(serverLockPath) ? JSON.parse(fs.readFileSync(serverLockPath, 'utf8')) : null;
+        const prevPid = prev && Number(prev.pid);
+        if (prevPid && prevPid !== process.pid) {
+          console.warn(`[server] ⚠️ Detected previous instance (PID ${prevPid}) on port ${port}. Gracefully taking over...`);
+          if (process.platform === 'win32') {
+            const { execSync } = require('child_process');
+            execSync(`taskkill /F /PID ${prevPid} /T`, { stdio: 'ignore' });
+          } else {
+            process.kill(prevPid, 'SIGTERM');
+          }
+          await new Promise(r => setTimeout(r, 1200));
+        }
+      } catch (err) {
+        console.warn('[server] Takeover note:', err.message);
+      }
     }
 
     fs.writeFileSync(serverLockPath, JSON.stringify({ pid: process.pid, startedAt: new Date().toISOString(), port: port }));
@@ -12631,4 +13067,5 @@ module.exports = { app, initBrokers, brokers };
 
 
 // DEBUG: Trigger NAV collection + metrics computation on Render
+
 

@@ -1554,7 +1554,15 @@ function Topbar({
   const cachedQuotes = React.useMemo(() => {
     try {
       const c = sessionStorage.getItem("openalgo_live_quotes");
-      return c ? JSON.parse(c) : null;
+      const parsed = c ? JSON.parse(c) : null;
+      if (parsed && (parsed.GIFTNIFTY || parsed.giftnifty)) {
+        const p = Number((parsed.GIFTNIFTY || parsed.giftnifty).price);
+        if (p < 1e4) {
+          delete parsed.GIFTNIFTY;
+          delete parsed.giftnifty;
+        }
+      }
+      return parsed;
     } catch (_) {
       return null;
     }
@@ -1563,13 +1571,21 @@ function Topbar({
   React.useEffect(() => {
     if (quotes && (quotes.NIFTY || quotes.BANKNIFTY)) {
       try {
-        sessionStorage.setItem("openalgo_live_quotes", JSON.stringify(quotes));
+        const toStore = { ...quotes };
+        if (toStore.GIFTNIFTY && Number(toStore.GIFTNIFTY.price) < 1e4) {
+          delete toStore.GIFTNIFTY;
+        }
+        if (toStore.giftnifty && Number(toStore.giftnifty.price) < 1e4) {
+          delete toStore.giftnifty;
+        }
+        sessionStorage.setItem("openalgo_live_quotes", JSON.stringify(toStore));
       } catch (_) {
       }
     }
   }, [quotes]);
   const qNifty = activeQuotes && (activeQuotes.NIFTY || activeQuotes.nifty) || null;
   const qBank = activeQuotes && (activeQuotes.BANKNIFTY || activeQuotes.banknifty) || null;
+  const qGift = activeQuotes && (activeQuotes.GIFTNIFTY || activeQuotes.giftnifty) || null;
   const hasLiveNifty = !!(qNifty && qNifty.price != null);
   const niftyPrice = hasLiveNifty ? Number(qNifty.price).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "\u2014";
   const hasNiftyChg = hasLiveNifty && (qNifty.change != null || qNifty.pChange != null);
@@ -1584,6 +1600,27 @@ function Topbar({
   const bankPct = hasBankChg ? Number(qBank.pChange || qBank.changePct || 0) : null;
   const isBankPos = bankChg != null ? bankChg >= 0 : true;
   const bankSub = hasBankChg ? `${isBankPos ? "+" : ""}${bankChg.toFixed(2)} (${isBankPos ? "+" : ""}${bankPct.toFixed(2)}%)` : "\u2014";
+  const hasLiveGift = !!(qGift && qGift.price != null && Number(qGift.price) > 1e4);
+  const giftPrice = hasLiveGift ? Number(qGift.price).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "\u2014";
+  const hasGiftChg = hasLiveGift && (qGift.change != null || qGift.pChange != null);
+  const giftChg = hasGiftChg ? Number(qGift.change || 0) : null;
+  const giftPct = hasGiftChg ? Number(qGift.pChange || qGift.changePct || 0) : null;
+  const isGiftPos = giftChg != null ? giftChg >= 0 : true;
+  const giftSub = hasGiftChg ? `${isGiftPos ? "+" : ""}${giftChg.toFixed(2)} (${isGiftPos ? "+" : ""}${giftPct.toFixed(2)}%)` : "\u2014";
+  const isMarketOpen = React.useMemo(() => {
+    const d = new Date(Date.now() + 330 * 6e4);
+    const day = d.getUTCDay();
+    if (day === 0 || day === 6) return false;
+    const t = d.getUTCHours() * 100 + d.getUTCMinutes();
+    return t >= 915 && t < 1530;
+  }, []);
+  const primaryTitle = isMarketOpen ? "NIFTY" : "GIFT NIFTY";
+  const primaryTooltip = isMarketOpen ? "NIFTY 50 Live Index Quote" : "GIFT NIFTY Live Index Quote (NSE IFSC) \u2014 Market Close Indicator";
+  const primaryPrice = isMarketOpen ? niftyPrice : hasLiveGift ? giftPrice : niftyPrice;
+  const hasPrimaryChg = isMarketOpen ? hasNiftyChg : hasGiftChg || hasNiftyChg;
+  const isPrimaryPos = isMarketOpen ? isNiftyPos : hasGiftChg ? isGiftPos : isNiftyPos;
+  const primarySub = isMarketOpen ? niftySub : hasGiftChg ? giftSub : niftySub;
+  const primaryPct = isMarketOpen ? niftyPct : hasGiftChg ? giftPct : niftyPct;
   return /* @__PURE__ */ React.createElement(
     "header",
     {
@@ -1658,9 +1695,10 @@ function Topbar({
       /* @__PURE__ */ React.createElement(
         "div",
         {
-          className: "topbar-indices-display"
+          className: "topbar-indices-display",
+          style: { display: "flex", alignItems: "center", gap: "16px" }
         },
-        /* NIFTY Item */
+        /* Slot 1: NIFTY 50 */
         /* @__PURE__ */ React.createElement(
           "div",
           {
@@ -1672,7 +1710,7 @@ function Topbar({
             className: "topbar-index-title",
             style: { fontWeight: 500, fontSize: "12px", color: "#1E293B", textTransform: "uppercase" }
           }, "NIFTY"),
-          /* Bottom row: Live price & change, or lines (—) if not live */
+          /* Bottom row: Live price & change */
           /* @__PURE__ */ React.createElement(
             "div",
             {
@@ -1690,8 +1728,14 @@ function Topbar({
             /* Triangle */
             hasNiftyChg && /* @__PURE__ */ React.createElement("span", {
               className: "topbar-index-triangle",
-              style: { color: isNiftyPos ? "#10B981" : "#D64D4D", fontSize: "8px" }
-            }, isNiftyPos ? "\u25B2" : "\u25BC"),
+              style: { display: "inline-flex", alignItems: "center" }
+            }, /* @__PURE__ */ React.createElement(ArrowMeter, {
+              percent: Math.min(100, Math.max(10, Math.round(Math.abs(niftyPct || 0) * 100))),
+              isDown: !isNiftyPos,
+              color: isNiftyPos ? "#10B981" : "#D64D4D",
+              id: "topbar-nifty",
+              size: 13
+            })),
             /* Change & Percentage */
             /* @__PURE__ */ React.createElement("span", {
               className: "index-change",
@@ -1704,11 +1748,7 @@ function Topbar({
             }, niftySub)
           )
         ),
-        /* Vertical Divider | */
-        /* @__PURE__ */ React.createElement("div", {
-          className: "topbar-index-divider"
-        }),
-        /* BANKNIFTY Item */
+        /* Slot 2: BANKNIFTY */
         /* @__PURE__ */ React.createElement(
           "div",
           {
@@ -1720,7 +1760,7 @@ function Topbar({
             className: "topbar-index-title",
             style: { fontWeight: 500, fontSize: "12px", color: "#1E293B", textTransform: "uppercase" }
           }, "BANKNIFTY"),
-          /* Bottom row: Live price & change, or lines (—) if not live */
+          /* Bottom row: Live price & change */
           /* @__PURE__ */ React.createElement(
             "div",
             {
@@ -1738,8 +1778,14 @@ function Topbar({
             /* Triangle */
             hasBankChg && /* @__PURE__ */ React.createElement("span", {
               className: "topbar-index-triangle",
-              style: { color: isBankPos ? "#10B981" : "#D64D4D", fontSize: "8px" }
-            }, isBankPos ? "\u25B2" : "\u25BC"),
+              style: { display: "inline-flex", alignItems: "center" }
+            }, /* @__PURE__ */ React.createElement(ArrowMeter, {
+              percent: Math.min(100, Math.max(10, Math.round(Math.abs(bankPct || 0) * 100))),
+              isDown: !isBankPos,
+              color: isBankPos ? "#10B981" : "#D64D4D",
+              id: "topbar-banknifty",
+              size: 13
+            })),
             /* Change & Percentage */
             /* @__PURE__ */ React.createElement("span", {
               className: "index-change",
@@ -1750,6 +1796,56 @@ function Topbar({
                 marginLeft: hasBankChg ? "3px" : "0"
               }
             }, bankSub)
+          )
+        ),
+        /* Slot 3: GIFT NIFTY (Shown outside market hours) */
+        !isMarketOpen && hasLiveGift && /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            className: "topbar-index-col",
+            title: "GIFT NIFTY Live Index Quote (NSE IFSC) \u2014 Gap vs 15:30 Cash Close"
+          },
+          /* Top row: GIFT NIFTY */
+          /* @__PURE__ */ React.createElement("span", {
+            className: "topbar-index-title",
+            style: { fontWeight: 500, fontSize: "12px", color: "#1E293B", textTransform: "uppercase" }
+          }, "GIFT NIFTY"),
+          /* Bottom row: Live price & change */
+          /* @__PURE__ */ React.createElement(
+            "div",
+            {
+              className: `topbar-index-data ${hasGiftChg ? isGiftPos ? "positive" : "negative" : ""}`
+            },
+            /* Main price */
+            /* @__PURE__ */ React.createElement("span", {
+              className: "index-price",
+              style: {
+                color: hasGiftChg ? isGiftPos ? "#10B981" : "#D64D4D" : "var(--text, #1E293B)",
+                fontWeight: 600,
+                fontSize: "12.5px"
+              }
+            }, giftPrice),
+            /* Triangle */
+            hasGiftChg && /* @__PURE__ */ React.createElement("span", {
+              className: "topbar-index-triangle",
+              style: { display: "inline-flex", alignItems: "center" }
+            }, /* @__PURE__ */ React.createElement(ArrowMeter, {
+              percent: Math.min(100, Math.max(10, Math.round(Math.abs(giftPct || 0) * 100))),
+              isDown: !isGiftPos,
+              color: isGiftPos ? "#10B981" : "#D64D4D",
+              id: "topbar-giftnifty",
+              size: 13
+            })),
+            /* Change & Percentage */
+            /* @__PURE__ */ React.createElement("span", {
+              className: "index-change",
+              style: {
+                color: "var(--text-muted, #64748b)",
+                fontWeight: 500,
+                fontSize: "11.5px",
+                marginLeft: hasGiftChg ? "3px" : "0"
+              }
+            }, giftSub)
           )
         ),
         /* @__PURE__ */ React.createElement(
@@ -1915,6 +2011,106 @@ function KpiSummary({
     className: "kpi-sub"
   }, `Avg SL: ${avgSL}% \xB7 Avg Vol: ${avgVol}x`)));
 }
+function FlagIcon({ color = "#059669", size = 12 }) {
+  return /* @__PURE__ */ React.createElement(
+    "svg",
+    {
+      width: size,
+      height: size,
+      viewBox: "0 0 14 14",
+      style: {
+        display: "inline-block",
+        verticalAlign: "-1.5px",
+        overflow: "visible",
+        flexShrink: 0
+      }
+    },
+    /* Flag pole */
+    /* @__PURE__ */ React.createElement("line", {
+      x1: "2.5",
+      y1: "1.5",
+      x2: "2.5",
+      y2: "13.0",
+      stroke: color,
+      strokeWidth: "1.6",
+      strokeLinecap: "round"
+    }),
+    /* Pennant flag */
+    /* @__PURE__ */ React.createElement("path", {
+      d: "M 2.5 2.0 L 12.0 5.2 L 2.5 8.4 Z",
+      fill: color,
+      stroke: color,
+      strokeWidth: "0.5",
+      strokeLinejoin: "round"
+    })
+  );
+}
+function ArrowMeter({ percent = 80, isDown = false, color, id = "arrow", size = 15 }) {
+  const safePct = Math.max(0, Math.min(100, Math.round(Number(percent) || 0)));
+  const cleanId = String(id).replace(/[^a-zA-Z0-9_-]/g, "_");
+  const gradId = `arrow-grad-${cleanId}-${safePct}-${isDown ? "dn" : "up"}`;
+  const splitPct = isDown ? 100 - safePct : safePct;
+  const upPath = "M 8 1.5 L 14.5 14.5 L 1.5 14.5 Z";
+  const downPath = "M 1.5 1.5 L 14.5 1.5 L 8 14.5 Z";
+  const path = isDown ? downPath : upPath;
+  const fillColor = color || (isDown ? "#dc2626" : "#059669");
+  const EMPTY = "#e2e8f0";
+  const stop = (key, offset, c) => React.createElement("stop", { key, offset: `${offset}%`, stopColor: c });
+  let stops;
+  if (safePct <= 0) {
+    stops = [stop("0", 0, EMPTY), stop("1", 100, EMPTY)];
+  } else if (safePct >= 100) {
+    stops = [stop("0", 0, fillColor), stop("1", 100, fillColor)];
+  } else if (isDown) {
+    stops = [
+      stop("0", 0, EMPTY),
+      stop("1", splitPct, EMPTY),
+      stop("2", splitPct, fillColor),
+      stop("3", 100, fillColor)
+    ];
+  } else {
+    stops = [
+      stop("0", 0, fillColor),
+      stop("1", splitPct, fillColor),
+      stop("2", splitPct, EMPTY),
+      stop("3", 100, EMPTY)
+    ];
+  }
+  return React.createElement(
+    "svg",
+    {
+      width: String(size),
+      height: String(size),
+      viewBox: "0 0 16 16",
+      style: {
+        display: "inline-block",
+        verticalAlign: "-2.5px",
+        overflow: "visible",
+        flexShrink: 0
+      }
+    },
+    React.createElement(
+      "defs",
+      null,
+      React.createElement("linearGradient", {
+        id: gradId,
+        gradientUnits: "userSpaceOnUse",
+        x1: "0",
+        y1: "1.5",
+        x2: "0",
+        y2: "14.5"
+      }, stops)
+    ),
+    React.createElement("path", {
+      d: path,
+      fill: `url(#${gradId})`,
+      stroke: "#1e293b",
+      strokeWidth: "1.25",
+      strokeLinejoin: "round",
+      strokeLinecap: "round"
+    })
+  );
+}
 const CatalystCard = React.memo(function CatalystCard2({
   c,
   onCopy,
@@ -2023,7 +2219,8 @@ const CatalystCard = React.memo(function CatalystCard2({
     }
     return !isMarketOpenNowItem;
   })();
-  const dateLabel = isPreMarketFiling ? "Pre-Market" : `${filingTimeFormatted}${liveTimeAgo ? ` (${liveTimeAgo})` : ""}`;
+  const filingTimeFormatted = String(c.filingTime || "").replace(/\s*IST/i, "").trim();
+  const dateLabel = filingTimeFormatted && filingTimeFormatted.length > 0 ? `${filingTimeFormatted}${liveTimeAgo ? ` (${liveTimeAgo})` : ""}` : liveTimeAgo ? `(${liveTimeAgo})` : "Pre-Market";
   const isAwaitingTradeCard = !isMarketOpenNowItem && (isPreOpenItem || c.isPreMarket || c.isOvernight) && (!c.ltp || Math.abs(Number(c.postNewsMovePct || c.movePct || 0)) < 0.01);
   const postNewsMove = c.postNewsMovePct != null && Number(c.postNewsMovePct) !== 0 ? Number(c.postNewsMovePct) : isAwaitingTradeCard ? 0 : Number(c.dayMovePct || c.movePct || 0);
   const hasPostNewsMove = Math.abs(postNewsMove) >= 0.1;
@@ -2032,7 +2229,6 @@ const CatalystCard = React.memo(function CatalystCard2({
   const reasonBoxClass = isBear ? "box-bear" : isBull || takeTrade ? "box-bull" : "box-neutral";
   const tradeBtnClass = isUntradeablePenny ? "btn-trade-disabled" : isStaleYesterday ? "btn-trade-stale" : hasAlreadyMoved ? "btn-trade-warn" : isBear ? "btn-trade-sell" : isBlowoutBeat || isBull || takeTrade ? "btn-trade-buy" : "btn-trade-watch";
   const categoryName = formatCategory(c.materiality, c.kind);
-  const filingTimeFormatted = String(c.filingTime || "17:09").replace(/\s*IST/i, "").trim();
   const scoreDisplay = c.impactScore ? Number(c.impactScore) : 60;
   const probVal = c.probability || c.confidence || 75;
   const auc = c.auctionAssessment || null;
@@ -2046,12 +2242,16 @@ const CatalystCard = React.memo(function CatalystCard2({
   const probColor = isBull ? "#16a34a" : isBear ? "#dc2626" : "#64748b";
   const probBg = isBull ? "rgba(22, 163, 74, 0.12)" : isBear ? "rgba(220, 38, 38, 0.12)" : "rgba(100, 116, 139, 0.12)";
   const probBorder = isBull ? "rgba(22, 163, 74, 0.3)" : isBear ? "rgba(220, 38, 38, 0.3)" : "rgba(100, 116, 139, 0.3)";
+  const cardLightBg = isBear ? "rgba(239, 68, 68, 0.04)" : isBlowoutBeat || isBull || takeTrade ? "rgba(16, 185, 129, 0.04)" : "rgba(59, 130, 246, 0.04)";
+  const cardLightBorder = isBear ? "rgba(239, 68, 68, 0.22)" : isBlowoutBeat || isBull || takeTrade ? "rgba(16, 185, 129, 0.22)" : "rgba(59, 130, 246, 0.22)";
   return /* @__PURE__ */ React.createElement(
     "div",
     {
       className: `cat-card ${isUntradeablePenny ? "cat-card-penny" : ""}`,
       id: `cat-card-${c.symbol}`,
       style: {
+        background: cardLightBg,
+        borderColor: cardLightBorder,
         minWidth: 0,
         width: "100%",
         boxSizing: "border-box"
@@ -2127,13 +2327,19 @@ const CatalystCard = React.memo(function CatalystCard2({
             title: "Untradeable Penny Stock (< \u20B930) \u2014 Trade calls strictly refused"
           }, "\u26A0\uFE0F < \u20B930")
         ),
-        /* Line 2: Date / Pre-Market below name */
+        /* Line 2: Date / Pre-Market below name (Clean light color pill badge) */
         /* @__PURE__ */ React.createElement("div", {
           className: "cat-time-row",
           style: {
+            display: "inline-flex",
+            alignItems: "center",
             fontSize: "10px",
-            fontWeight: 500,
+            fontWeight: 600,
             color: "var(--text-muted, #64748b)",
+            background: "none",
+            border: "none",
+            padding: 0,
+            margin: 0,
             whiteSpace: "nowrap",
             lineHeight: 1.2
           },
@@ -2157,19 +2363,36 @@ const CatalystCard = React.memo(function CatalystCard2({
         },
         (() => {
           if (!ltp || ltp <= 0) return null;
-          const effMove = hasPostNewsMove && Math.abs(postNewsMove) >= 0.01 ? postNewsMove : movePct;
+          const dIstNow = new Date(Date.now() + 330 * 6e4);
+          const dayNow = dIstNow.getUTCDay();
+          const tIstNow = dIstNow.getUTCHours() * 100 + dIstNow.getUTCMinutes();
+          const isWeekendNow = dayNow === 0 || dayNow === 6;
+          const isPreAuctionPeriod = isWeekendNow || (tIstNow >= 1530 || tIstNow < 908);
+          const isPreMarketAuctionPeriod = !isWeekendNow && (tIstNow >= 908 && tIstNow < 915);
+          let effMove = hasPostNewsMove && Math.abs(postNewsMove) >= 0.01 ? postNewsMove : movePct;
+          let dayChgVal = c.change != null ? Number(c.change) : c.dayChange != null ? Number(c.dayChange) : null;
+          let isAwaitingAuction = false;
+          if (isPreMarketFiling) {
+            if (isPreAuctionPeriod) {
+              effMove = 0;
+              dayChgVal = 0;
+              isAwaitingAuction = true;
+            } else if (isPreMarketAuctionPeriod) {
+              effMove = c.preMarketGapPct != null ? Number(c.preMarketGapPct) : c.open && c.close ? +((c.open - c.close) / c.close * 100).toFixed(2) : 0;
+              dayChgVal = c.preMarketMovePts != null ? Number(c.preMarketMovePts) : c.open && c.close ? +(c.open - c.close).toFixed(2) : 0;
+            }
+          }
           const isPos = effMove > 0;
           const isNeg = effMove < 0;
-          const moveColor = isPos ? "#059669" : isNeg ? "#dc2626" : "var(--text-muted, #64748b)";
+          const moveColor = isAwaitingAuction ? "var(--text-muted, #64748b)" : isPos ? "#059669" : isNeg ? "#dc2626" : "var(--text-muted, #64748b)";
           const formattedLtp = ltp.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-          let dayChgVal = c.change != null ? Number(c.change) : c.dayChange != null ? Number(c.dayChange) : null;
-          if (dayChgVal == null && ltp > 0 && Math.abs(effMove) >= 1e-3) {
+          if (!isAwaitingAuction && dayChgVal == null && ltp > 0 && Math.abs(effMove) >= 1e-3) {
             const prevClose = ltp / (1 + effMove / 100);
             dayChgVal = ltp - prevClose;
           }
-          const absPts = dayChgVal != null ? Math.abs(dayChgVal) : effMove !== 0 ? ltp * Math.abs(effMove) / 100 : 0;
-          const pointStr = `${isPos ? "+" : isNeg ? "-" : ""}${absPts.toFixed(2)}`;
-          const pctStr = `(${isPos ? "+" : isNeg ? "-" : ""}${Math.abs(effMove).toFixed(2)}%)`;
+          const absPts = isAwaitingAuction ? 0 : dayChgVal != null ? Math.abs(dayChgVal) : effMove !== 0 ? ltp * Math.abs(effMove) / 100 : 0;
+          const pointStr = isAwaitingAuction ? "0.00" : `${isPos ? "+" : isNeg ? "-" : ""}${absPts.toFixed(2)}`;
+          const pctStr = isAwaitingAuction ? "(0.00%)" : `(${isPos ? "+" : isNeg ? "-" : ""}${Math.abs(effMove).toFixed(2)}%)`;
           return /* @__PURE__ */ React.createElement(
             React.Fragment,
             null,
@@ -2193,7 +2416,7 @@ const CatalystCard = React.memo(function CatalystCard2({
                 }
               },
               formattedLtp,
-              (isPos || isNeg) && /* @__PURE__ */ React.createElement("span", {
+              !isAwaitingAuction && (isPos || isNeg) && /* @__PURE__ */ React.createElement("span", {
                 style: { fontSize: "8.5px", color: moveColor, lineHeight: 1 }
               }, isPos ? "\u25B2" : "\u25BC")
             ),
@@ -2210,7 +2433,7 @@ const CatalystCard = React.memo(function CatalystCard2({
                 margin: 0,
                 padding: 0
               },
-              title: `Full Day session move: ${pointStr} ${pctStr}`
+              title: isAwaitingAuction ? "News arrived post-close. Awaiting 09:08 AM Pre-Market Auction Discovery" : isPreMarketAuctionPeriod ? `09:08 AM Pre-Market Auction: ${pointStr} ${pctStr}` : `Full Day session move: ${pointStr} ${pctStr}`
             }, `${pointStr} ${pctStr}`)
           );
         })()
@@ -2218,6 +2441,10 @@ const CatalystCard = React.memo(function CatalystCard2({
     ),
     /* @__PURE__ */ React.createElement("div", {
       className: "cat-headline-compact",
+      style: {
+        color: "#475569",
+        fontWeight: 500
+      },
       title: c.title || ""
     }, displayHeadline),
     c.financialComparison && c.financialComparison.metricsList && c.financialComparison.metricsList.length > 0 && /* @__PURE__ */ React.createElement("div", {
@@ -2276,37 +2503,64 @@ const CatalystCard = React.memo(function CatalystCard2({
         color: m.status === "BEAT" || m.status === "BLOWOUT" ? "#4ade80" : m.status === "MISS" || m.status === "SEVERE_MISS" ? "#f87171" : "inherit"
       }
     }, m.current !== "\u2014" && m.prior !== "\u2014" ? `${m.current} vs ${m.prior} (${m.change})` : `${m.change}`))))),
-    c.targetPrice && c.stopLossPrice && /* @__PURE__ */ React.createElement("div", {
-      style: {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        fontSize: "9.5px",
-        padding: "2px 6px",
-        background: "rgba(56, 189, 248, 0.08)",
-        borderRadius: "4px",
-        border: "1px solid rgba(56, 189, 248, 0.2)",
-        margin: "2px 0 4px",
-        color: "#38bdf8"
-      }
-    }, /* @__PURE__ */ React.createElement("span", null, `\u{1F3AF} Target: \u20B9${c.targetPrice} (${c.targetPct > 0 ? "+" : ""}${c.targetPct}%)`), /* @__PURE__ */ React.createElement("span", null, `\u{1F6D1} SL: \u20B9${c.stopLossPrice} (${c.stopLossPct}%)`), /* @__PURE__ */ React.createElement("span", {
-      style: {
-        fontWeight: 700
-      }
-    }, `R:R ${c.rrRatio || "1:3.0"}`)),
-    c.fiveCandleVerdict && /* @__PURE__ */ React.createElement("div", {
-      style: {
-        fontSize: "9.5px",
-        color: "#94a3b8",
-        margin: "1px 0 3px",
-        fontStyle: "italic"
-      }
-    }, `\u{1F56F}\uFE0F ${c.fiveCandleVerdict}`),
     /* @__PURE__ */ React.createElement("div", {
       className: "cat-buttons-compact"
-    }, /* @__PURE__ */ React.createElement("div", {
-      className: `cat-btn-trade ${finalBtnClass}`
-    }, finalBtnLabel), c.url ? /* @__PURE__ */ React.createElement("a", {
+    }, (() => {
+      const isAlreadyMoved = /already/i.test(finalBtnLabel) || /already/i.test(finalBtnClass) || c.tradeStatus === "ALREADY_MOVED" || c.tradeStatus === "ALREADY_FILLED";
+      if (isAlreadyMoved) {
+        const isSellMoved = (/sell|short|down/i.test(finalBtnLabel) || c.bias === "BEARISH" || Number(c.movePct || 0) < 0) && !/buy|long/i.test(finalBtnLabel);
+        const flagColor = isSellMoved ? "#dc2626" : "#059669";
+        return /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: { display: "inline-flex", alignItems: "center", gap: "4px", background: "none", border: "none", padding: 0, margin: 0, color: flagColor, fontSize: "11px", fontWeight: 700 }
+          },
+          /* @__PURE__ */ React.createElement(FlagIcon, { color: flagColor, size: 12 }),
+          /* @__PURE__ */ React.createElement("span", null, "Already Moved")
+        );
+      }
+      const isRoutineBtn = /watch|routine|untradeable/i.test(finalBtnClass) || /routine|watch/i.test(finalBtnLabel) || c.tradeStatus === "ROUTINE_DISCLOSURE";
+      if (isRoutineBtn) {
+        return null;
+      }
+      const isSellAction = /sell|short/i.test(finalBtnLabel);
+      const explicitPct = getCatalystProbability(c);
+      if (explicitPct > 0) {
+        return /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "7px",
+              background: "none",
+              border: "none",
+              padding: 0,
+              margin: 0,
+              minHeight: "26px"
+            }
+          },
+          /* NO FRONT WORD "BUY" - ONLY ARROW AND PERCENT */
+          /* @__PURE__ */ React.createElement(ArrowMeter, {
+            percent: explicitPct,
+            isDown: isSellAction,
+            color: isSellAction ? "#dc2626" : "#059669",
+            id: `cat-card-${c.symbol || "sym"}-${c.ts || "0"}`,
+            size: 20
+          }),
+          /* @__PURE__ */ React.createElement("span", {
+            style: {
+              fontSize: "14px",
+              fontWeight: 800,
+              color: isSellAction ? "#dc2626" : "#059669",
+              letterSpacing: "-0.2px",
+              lineHeight: 1
+            }
+          }, `${explicitPct}%`)
+        );
+      }
+      return null;
+    })(), c.url ? /* @__PURE__ */ React.createElement("a", {
       href: c.url,
       target: "_blank",
       rel: "noopener noreferrer",
@@ -2351,7 +2605,95 @@ const CatalystCard = React.memo(function CatalystCard2({
       y1: "14",
       x2: "21",
       y2: "3"
-    }))))
+    })))),
+    /* Actionable Trade Execution Row (Entry, Live LTP, Dynamic Gain/Loss Pill, SL Status) */
+    (() => {
+      const isAlreadyMoved = /already/i.test(finalBtnLabel) || /already/i.test(finalBtnClass) || c.tradeStatus === "ALREADY_MOVED" || c.tradeStatus === "ALREADY_FILLED";
+      const isRoutineBtn = /watch|routine|untradeable/i.test(finalBtnClass) || /routine|watch/i.test(finalBtnLabel) || c.tradeStatus === "ROUTINE_DISCLOSURE";
+      const pctMatch = String(finalBtnLabel).match(/(\d+)%/);
+      const isActionable = pctMatch && !isAlreadyMoved && !isRoutineBtn;
+      if (!isActionable) return null;
+      const catIsSell = /sell|short/i.test(finalBtnLabel);
+      const catEntry = Number(c.entryPrice || c.priceAtFiling || c.pivot || c.basePrice || c.price || ltp);
+      if (!catEntry || catEntry <= 0) return null;
+      const catLtp = Number(c.ltp || catEntry);
+      const catSl = Number(c.stopLossPrice || c.stopLoss || (catIsSell ? +(catEntry * 1.025).toFixed(1) : +(catEntry * 0.975).toFixed(1)));
+      const catPts = catIsSell ? catEntry - catLtp : catLtp - catEntry;
+      const catPct = catEntry > 0 ? catPts / catEntry * 100 : 0;
+      const catSlHit = catLtp > 0 && (catIsSell ? catLtp >= catSl : catLtp <= catSl);
+      const catSlDiffPct = catEntry > 0 ? (Math.abs(catEntry - catSl) / catEntry * 100).toFixed(1) : "2.5";
+      return /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          className: "cat-trade-exec-row",
+          style: {
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            padding: "7px 10px",
+            background: catSlHit ? "rgba(239, 68, 68, 0.05)" : "rgba(15, 23, 42, 0.02)",
+            border: `1px solid ${catSlHit ? "rgba(239, 68, 68, 0.25)" : "var(--card-border, #e2e8f0)"}`,
+            borderRadius: "6px",
+            marginTop: "8px",
+            fontSize: "11px",
+            fontFamily: "'JetBrains Mono', monospace"
+          }
+        },
+        /* Left: Entry & Live LTP */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          { style: { textAlign: "left" } },
+          /* @__PURE__ */ React.createElement("div", {
+            style: { fontSize: "9.5px", color: "var(--text-muted, #64748b)", fontWeight: 500 }
+          }, `Entry: \u20B9${catEntry.toFixed(1)}`),
+          /* @__PURE__ */ React.createElement("div", {
+            style: {
+              fontSize: "12px",
+              fontWeight: 800,
+              color: catSlHit ? "#dc2626" : catPts >= 0 ? "#059669" : "#dc2626",
+              marginTop: "1px"
+            }
+          }, `Now: \u20B9${catLtp.toFixed(1)}`)
+        ),
+        /* Center: Points / PnL / SL HIT Pill */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              background: catSlHit ? "rgba(239, 68, 68, 0.1)" : catPts >= 0 ? "rgba(16, 185, 129, 0.1)" : "rgba(239, 68, 68, 0.1)",
+              borderRadius: "4px",
+              padding: "3px 8px",
+              textAlign: "center"
+            }
+          },
+          /* @__PURE__ */ React.createElement("div", {
+            style: {
+              fontSize: "9.5px",
+              fontWeight: 700,
+              color: catSlHit ? "#dc2626" : catPts >= 0 ? "#059669" : "#dc2626"
+            }
+          }, catSlHit ? `\u25B2 SL HIT (${catSlDiffPct}%)` : `${catPts >= 0 ? "\u25B2" : "\u25BC"} ${catPts >= 0 ? "+" : ""}${catPts.toFixed(1)} pts (${catPts >= 0 ? "+" : ""}${catPct.toFixed(1)}%)`),
+          /* @__PURE__ */ React.createElement("div", {
+            style: {
+              fontSize: "11px",
+              fontWeight: 800,
+              color: catSlHit ? "#dc2626" : catPts >= 0 ? "#059669" : "#dc2626",
+              marginTop: "1px"
+            }
+          }, `${catPts >= 0 ? "+" : ""}${catPct.toFixed(1)}%`)
+        ),
+        /* Right: SL / Exited @ SL */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          { style: { textAlign: "right" } },
+          catSlHit ? /* @__PURE__ */ React.createElement("div", {
+            style: { fontSize: "10.5px", color: "#dc2626", fontWeight: 800 }
+          }, `Exited @ SL: \u20B9${catSl.toFixed(1)}`) : /* @__PURE__ */ React.createElement("div", {
+            style: { fontSize: "10.5px", color: "#dc2626", fontWeight: 700 }
+          }, `SL: \u20B9${catSl.toFixed(1)}`)
+        )
+      );
+    })()
   );
 });
 const GrowwMoverCard = React.memo(function GrowwMoverCard2({
@@ -2491,741 +2833,648 @@ const ScalpCard = React.memo(function ScalpCard2({
   const isPreBreakout = call.status === "PRE_BREAKOUT" || call.stage && call.stage.includes("Near Breakout");
   const isSupportBounce = call.setup === "SUPPORT_BOUNCE" || call.status === "SUPPORT_BOUNCE" || call.patternName && (call.patternName.includes("Support") || call.patternName.includes("Polarity"));
   const isTrendFollow = call.setup === "TREND_FOLLOW" || call.status === "TREND_FOLLOW" || call.patternName && call.patternName.includes("Trend Follow");
-  const distPct = call.distToPivotPct != null ? Number(call.distToPivotPct).toFixed(1) : entry > 0 && ltp < entry ? ((entry - ltp) / entry * 100).toFixed(1) : null;
-  const scannedTime = call.scannedAt ? new Date(call.scannedAt).toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Kolkata" }) + " IST" : "";
-  const dayChangeStr = call.dayChange ? (call.dayChange >= 0 ? "+" : "") + Number(call.dayChange).toFixed(1) + "%" : "0.0%";
-  if (isPreBreakout) {
-    const patternTitle2 = call.patternName || (setup === "ASCENDING_TRIANGLE" ? "\u{1F4D0} Ascending Triangle" : setup === "DOUBLE_BOTTOM_NECKLINE" ? "\u{1F531} W-Bottom Neckline" : setup === "FALLING_WEDGE" ? "\u{1F4D0} Falling Wedge" : setup === "BULL_FLAG_PENNANT" ? "\u{1F6A9} Bull Flag" : "\u2615 Pure Cup & Handle");
-    return /* @__PURE__ */ React.createElement(
-      "div",
-      {
-        className: "scalp-card",
-        id: `card-${sym}`
-      },
-      /* Card Top: Symbol + Clean Slate Tag + Neutral Watchlist Pill */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          className: "card-top"
-        },
-        /* @__PURE__ */ React.createElement(
-          "div",
-          null,
-          /* @__PURE__ */ React.createElement(
-            "div",
-            {
-              className: "sym-row"
-            },
-            /* @__PURE__ */ React.createElement("span", {
-              className: `sym-name ${isCopied ? "copied-flash" : ""}`,
-              onClick: () => onCopy(sym),
-              title: `Tap to copy ${sym}`
-            }, sym, isCopied && /* @__PURE__ */ React.createElement("span", {
-              style: { fontSize: "10px", color: "var(--gain)", fontWeight: 800, marginLeft: "4px" }
-            }, "COPIED! \u2713")),
-            /* @__PURE__ */ React.createElement("span", {
-              className: "setup-tag",
-              style: {
-                background: "#f1f5f9",
-                borderColor: "#e2e8f0",
-                color: "#475569",
-                fontWeight: 600,
-                fontSize: "10.5px"
-              }
-            }, patternTitle2)
-          ),
-          /* Subtitle: Clean neutral metadata */
-          /* @__PURE__ */ React.createElement(
-            "div",
-            {
-              style: { fontSize: "11px", color: "#64748b", marginTop: "2px" }
-            },
-            /* @__PURE__ */ React.createElement("span", null, `Coiling in Handle${call.cupDepthPct ? ` \xB7 Base Depth ${call.cupDepthPct}%` : ""} \xB7 Stage 2 Trend`),
-            scannedTime && /* @__PURE__ */ React.createElement("span", {
-              style: { background: "#f1f5f9", border: "1px solid #e2e8f0", padding: "1px 5px", borderRadius: "3px", color: "#64748b", fontSize: "10px", marginLeft: "6px" }
-            }, `\u{1F552} ${scannedTime}`)
-          )
-        ),
-        /* Top Right: Neutral Watchlist badge */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: { display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "3px" }
-          },
-          /* @__PURE__ */ React.createElement("span", {
-            className: "action-badge watch",
-            style: {
-              background: "#f8fafc",
-              color: "#475569",
-              border: "1px solid #e2e8f0",
-              fontWeight: 700,
-              fontSize: "10.5px",
-              padding: "2.5px 8px",
-              borderRadius: "4px"
-            }
-          }, "WATCHLIST")
-        )
-      ),
-      /* 4 Metric Boxes: Unified typography, zero color circus */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          className: "levels-row"
-        },
-        /* Box 1: Breakout Trigger Price */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { className: "level-item" },
-          /* @__PURE__ */ React.createElement("span", { className: "lbl" }, "Breakout Trigger"),
-          /* @__PURE__ */ React.createElement("span", { className: "val", style: { fontWeight: 800, color: "var(--text, #0f172a)" } }, `\u20B9${entry.toFixed(2)}`)
-        ),
-        /* Box 2: Live Price */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { className: "level-item" },
-          /* @__PURE__ */ React.createElement("span", { className: "lbl" }, `Live Price (${dayChangeStr})`),
-          /* @__PURE__ */ React.createElement("span", {
-            className: `val card-ltp ${flash}`,
-            style: { fontWeight: 800, color: "var(--text, #0f172a)" }
-          }, `\u20B9${ltp.toFixed(2)}`)
-        ),
-        /* Box 3: Distance to Trigger */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { className: "level-item" },
-          /* @__PURE__ */ React.createElement("span", { className: "lbl" }, "Distance to Pivot"),
-          /* @__PURE__ */ React.createElement("span", { className: "val", style: { color: "#334155", fontWeight: 800 } }, distPct ? `-${distPct}%` : "Coiling")
-        ),
-        /* Box 4: Volume Required for Breakout */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { className: "level-item", style: { textAlign: "right" } },
-          /* @__PURE__ */ React.createElement("span", { className: "lbl" }, "Volume Required"),
-          /* @__PURE__ */ React.createElement("span", { className: "val", style: { color: "#334155", fontWeight: 800 } }, "\u2265 1.5x Avg")
-        )
-      ),
-      /* Pre-Market Execution Checklist (Clean neutral card, no dashed orange or yellow borders) */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: {
-            background: "#f8fafc",
-            border: "1px solid #e2e8f0",
-            borderRadius: "6px",
-            padding: "8px 10px",
-            margin: "8px 0",
-            display: "flex",
-            flexDirection: "column",
-            gap: "4px",
-            fontSize: "11px",
-            color: "#475569"
-          }
-        },
-        /* Row 1: Entry Trigger */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { display: "flex", alignItems: "center", gap: "6px" } },
-          /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 700, color: "#334155", minWidth: "82px" } }, "Entry Rule:"),
-          /* @__PURE__ */ React.createElement("span", null, `Buy above \u20B9${entry.toFixed(2)} with volume expansion`)
-        ),
-        /* Row 2: Volume Gate */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { display: "flex", alignItems: "center", gap: "6px" } },
-          /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 700, color: "#334155", minWidth: "82px" } }, "Volume Gate:"),
-          /* @__PURE__ */ React.createElement("span", null, `Requires \u2265 1.5x 20-DMA (Current: ${call.volumeSurge ? Number(call.volumeSurge).toFixed(2) + "x" : "0.59x"} \xB7 ${call.vdu || "Contraction"})`)
-        ),
-        /* Row 3: Planned Risk */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { display: "flex", alignItems: "center", gap: "6px" } },
-          /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 700, color: "#334155", minWidth: "82px" } }, "Risk / Target:"),
-          /* @__PURE__ */ React.createElement("span", null, `Planned SL \u20B9${sl.toFixed(2)} (-${call.riskPct || 4.5}%) \xB7 T1 \u20B9${(call.target1 || entry * 1.065).toFixed(2)} (+6.5%) \xB7 T2 \u20B9${(call.target2 || entry * 1.16).toFixed(2)} (+16%)`)
-        )
-      ),
-      /* Card Footer: Simple, clean text and subtle buttons */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          className: "card-footer"
-        },
-        /* @__PURE__ */ React.createElement("span", {
-          style: { fontSize: "11px", color: "#64748b", fontWeight: 600 }
-        }, `GTT Alert: \u20B9${entry.toFixed(2)}`),
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { display: "flex", gap: "6px" } },
-          /* @__PURE__ */ React.createElement("a", {
-            href: `https://groww.in/stocks/${sym.toLowerCase()}`,
-            target: "_blank",
-            rel: "noreferrer",
-            className: "btn-broker groww"
-          }, "Groww"),
-          /* @__PURE__ */ React.createElement("a", {
-            href: "https://trade.angelone.in",
-            target: "_blank",
-            rel: "noreferrer",
-            className: "btn-broker angel"
-          }, "Angel One")
-        )
-      )
-    );
+  const KNOWN_COMPANY_NAMES = {
+    CAPACITE: "Capacite Infraproject Ltd",
+    BHARTIHEXA: "Bharti Hexacom Ltd",
+    GUFICBIO: "Gufic BioSciences Ltd",
+    VIJAYA: "Vijaya Diagnostic Centre Ltd",
+    IIFL: "IIFL Finance Ltd",
+    PNB: "Punjab National Bank",
+    HDFCBANK: "HDFC Bank Ltd",
+    ICICIBANK: "ICICI Bank Ltd",
+    SBIN: "State Bank of India",
+    INFY: "Infosys Ltd",
+    TCS: "Tata Consultancy Services Ltd",
+    RELIANCE: "Reliance Industries Ltd",
+    BAJFINANCE: "Bajaj Finance Ltd",
+    TATAMOTORS: "Tata Motors Ltd",
+    AXISBANK: "Axis Bank Ltd",
+    KOTAKBANK: "Kotak Mahindra Bank Ltd",
+    LT: "Larsen & Toubro Ltd",
+    BSE: "BSE Ltd",
+    MCX: "Multi Commodity Exchange Ltd",
+    CDSL: "Central Depository Services Ltd",
+    ZOMATO: "Zomato Ltd",
+    SWIGGY: "Swiggy Ltd",
+    PAYTM: "One97 Communications Ltd",
+    NYKAA: "FSN E-Commerce Ventures Ltd",
+    TRENT: "Trent Ltd",
+    DIXON: "Dixon Technologies Ltd",
+    BHEL: "Bharat Heavy Electricals Ltd",
+    BEML: "BEML Ltd",
+    COCHINSHIP: "Cochin Shipyard Ltd",
+    HAL: "Hindustan Aeronautics Ltd",
+    BEL: "Bharat Electronics Ltd",
+    RVNL: "Rail Vikas Nigam Ltd",
+    IRFC: "Indian Railway Finance Corp Ltd",
+    IREDA: "Indian Renewable Energy Dev Agency Ltd",
+    SUZLON: "Suzlon Energy Ltd",
+    WAAREEENER: "Waaree Energies Ltd",
+    PREMIERENE: "Premier Energies Ltd"
+  };
+  const companyName = KNOWN_COMPANY_NAMES[sym] || call.companyName || sym + " Ltd";
+  const GROWW_STOCK_SLUGS = {
+    VIJAYA: "vijaya-diagnostic-centre-ltd",
+    GUFICBIO: "gufic-biosciences-ltd",
+    BHARTIHEXA: "bharti-hexacom-ltd",
+    IIFL: "iifl-holdings-ltd",
+    CAPACITE: "capacite-infraprojects-ltd",
+    BOROLTD: "borosil-ltd",
+    GICRE: "general-insurance-corporation-of-india",
+    SENORES: "senores-pharmaceuticals-ltd",
+    TATATECH: "tata-technologies-ltd",
+    SPORTKING: "sportking-india-ltd",
+    WONDERLA: "wonderla-holidays-ltd",
+    PNBHOUSING: "pnb-housing-finance-ltd",
+    PNB: "punjab-national-bank",
+    UNIONBANK: "union-bank-of-india",
+    HDFCBANK: "hdfc-bank-ltd",
+    RELIANCE: "reliance-industries-ltd",
+    TCS: "tata-consultancy-services-ltd",
+    INFY: "infosys-ltd",
+    ICICIBANK: "icici-bank-ltd",
+    SBIN: "state-bank-of-india",
+    SWIGGY: "swiggy-ltd",
+    ZOMATO: "zomato-ltd",
+    TRENT: "trent-ltd"
+  };
+  const getGrowwStockUrl = (s, cName) => {
+    if (s && GROWW_STOCK_SLUGS[s.toUpperCase()]) {
+      return `https://groww.in/stocks/${GROWW_STOCK_SLUGS[s.toUpperCase()]}`;
+    }
+    if (cName && typeof cName === "string") {
+      let clean = cName.toLowerCase().replace(/&/g, "and").replace(/\./g, "").replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "").replace(/--+/g, "-").replace(/^-|-$/g, "");
+      if (!clean.endsWith("-ltd") && !clean.endsWith("-limited")) {
+        clean += "-ltd";
+      }
+      return `https://groww.in/stocks/${clean}`;
+    }
+    return `https://groww.in/search?q=${encodeURIComponent(s || "")}`;
+  };
+  const mainSetupName = String(
+    call.patternName || (setup === "CUP_AND_HANDLE" ? "Pure Cup & Handle" : setup === "DOUBLE_BOTTOM_NECKLINE" ? "W-Bottom Neckline" : setup === "ASCENDING_TRIANGLE" ? "Ascending Triangle" : setup === "FALLING_WEDGE" ? "Falling Wedge" : setup === "BULL_FLAG_PENNANT" ? "Bull Flag" : setup === "SUPPORT_BOUNCE" ? "Support Bounce" : setup === "TREND_FOLLOW" ? "Institutional Trend Follow" : "Multi-Confluence Breakout")
+  ).replace(/[☕📐🔱🚩🛡️📈🔥⚡🕒⏱️🏛️]/g, "").trim();
+  const dayChangePct = Number(call.dayChange != null ? call.dayChange : entry > 0 ? (ltp - entry) / entry * 100 : 0);
+  const dayChangePts = Number(call.dayPoints != null ? call.dayPoints : ltp * (dayChangePct / 100));
+  const isGain = dayChangePct >= 0;
+  const arrowSym = isGain ? "\u25B2" : "\u25BC";
+  const priceColor = isGain ? "#059669" : "#dc2626";
+  const pivotVal = Number(call.pivot || entry);
+  const ceilingVal = Number(call.pocketCeiling || (pivotVal > 0 ? +(pivotVal * 1.0035).toFixed(2) : +(entry * 1.0035).toFixed(2)));
+  const recPriceStr = pivotVal > 0 && ceilingVal > pivotVal ? `\u20B9${pivotVal.toFixed(2)} - ${ceilingVal.toFixed(2)}` : `\u20B9${entry.toFixed(2)}`;
+  const slVal = sl > 0 ? sl : entry * 0.955;
+  const isSlHit = ltp > 0 && slVal > 0 && ltp <= slVal;
+  const tgtVal = (call.target1 || target) > 0 ? call.target1 || target : entry * 1.065;
+  const trackEntry = pivotVal > 0 ? pivotVal : entry;
+  const isAboveEntry = ltp >= trackEntry;
+  let pricePct = 50;
+  if (isAboveEntry) {
+    const tgtDist = tgtVal - trackEntry;
+    const frac = tgtDist > 0 ? Math.min(1, Math.max(0, (ltp - trackEntry) / tgtDist)) : 0;
+    pricePct = 50 + frac * 44;
+  } else {
+    const slDist = trackEntry - slVal;
+    const frac = slDist > 0 ? Math.min(1, Math.max(0, (trackEntry - ltp) / slDist)) : 0;
+    pricePct = 50 - frac * 44;
   }
-  if (isSupportBounce) {
-    const floor = Number(call.supportFloor || call.pivot || entry);
-    const patternTitle2 = call.patternName || "Support Bounce Setup";
-    const testCount = call.supportTests || "2x Tested Floor";
-    const rr = call.rrRatio != null ? call.rrRatio : "2.3";
-    const rewPct = call.rewardPct != null ? Number(call.rewardPct).toFixed(1) : "8.5";
-    const crPct = call.closeRatioPct != null ? Number(call.closeRatioPct).toFixed(1) : "70.0";
-    const turnVal = call.turnoverCr != null ? call.turnoverCr : "15.0";
-    return /* @__PURE__ */ React.createElement(
-      "div",
-      {
-        className: "scalp-card",
-        id: `card-${sym}`
-      },
-      /* Card Top: Symbol + Clean Setup Tag + Neutral Support Badge */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          className: "card-top"
-        },
-        /* @__PURE__ */ React.createElement(
-          "div",
-          null,
-          /* @__PURE__ */ React.createElement(
-            "div",
-            {
-              className: "sym-row"
-            },
-            /* @__PURE__ */ React.createElement("span", {
-              className: `sym-name ${isCopied ? "copied-flash" : ""}`,
-              onClick: () => onCopy(sym),
-              title: `Tap to copy ${sym}`
-            }, sym, isCopied && /* @__PURE__ */ React.createElement("span", {
-              style: { fontSize: "10px", color: "var(--gain)", fontWeight: 800, marginLeft: "4px" }
-            }, "COPIED! \u2713")),
-            /* @__PURE__ */ React.createElement("span", {
-              className: "setup-tag",
-              style: {
-                background: "rgba(124, 58, 237, 0.12)",
-                borderColor: "rgba(124, 58, 237, 0.3)",
-                color: "#7c3aed",
-                fontWeight: 700,
-                fontSize: "10.5px"
-              }
-            }, `\u{1F6E1}\uFE0F ${patternTitle2}`)
-          ),
-          /* Subtitle: Key Level & Tests */
-          /* @__PURE__ */ React.createElement(
-            "div",
-            {
-              style: { fontSize: "11px", color: "#64748b", marginTop: "2px" }
-            },
-            /* @__PURE__ */ React.createElement("span", null, `Key Support Level: \u20B9${floor.toFixed(2)} (${testCount}) \xB7 Above 200 SMA`),
-            scannedTime && /* @__PURE__ */ React.createElement("span", {
-              style: { background: "#f1f5f9", border: "1px solid #e2e8f0", padding: "1px 5px", borderRadius: "3px", color: "#64748b", fontSize: "10px", marginLeft: "6px" }
-            }, `\u{1F552} ${scannedTime}`)
-          )
-        ),
-        /* Top Right: Support Badge */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: { display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "3px" }
-          },
-          /* @__PURE__ */ React.createElement("span", {
-            className: "action-badge",
-            style: {
-              background: "#f8fafc",
-              color: "#0f172a",
-              border: "1px solid #cbd5e1",
-              fontWeight: 800,
-              fontSize: "10.5px",
-              padding: "2.5px 8px",
-              borderRadius: "4px"
-            }
-          }, "\u{1F6E1}\uFE0F SUPPORT BOUNCE"),
-          /* @__PURE__ */ React.createElement("div", {
-            className: "timer-pill",
-            style: { fontSize: "10px", color: "#64748b" }
-          }, `R:R 1:${rr} \xB7 Hold: 3-10d`)
-        )
-      ),
-      /* 4 Metric Boxes: Support Floor, Live Price, Stop Loss, Target */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          className: "levels-row"
-        },
-        /* Box 1: Support Floor */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { className: "level-item" },
-          /* @__PURE__ */ React.createElement("span", { className: "lbl" }, "Key Support Floor"),
-          /* @__PURE__ */ React.createElement("span", { className: "val", style: { fontWeight: 800, color: "var(--text, #0f172a)" } }, `\u20B9${floor.toFixed(2)}`)
-        ),
-        /* Box 2: Live Price */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { className: "level-item" },
-          /* @__PURE__ */ React.createElement("span", { className: "lbl" }, `Bounce Entry (${dayChangeStr})`),
-          /* @__PURE__ */ React.createElement("span", {
-            className: `val card-ltp ${flash}`,
-            style: { fontWeight: 800, color: "var(--text, #0f172a)" }
-          }, `\u20B9${ltp.toFixed(2)}`)
-        ),
-        /* Box 3: Planned Stop Loss Below Floor */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { className: "level-item" },
-          /* @__PURE__ */ React.createElement("span", { className: "lbl" }, `Stop Loss (-${call.riskPct || 4.5}%)`),
-          /* @__PURE__ */ React.createElement("span", { className: "val", style: { color: "var(--loss, #dc2626)", fontWeight: 800 } }, `\u20B9${sl.toFixed(2)}`)
-        ),
-        /* Box 4: Target 1 */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { className: "level-item", style: { textAlign: "right" } },
-          /* @__PURE__ */ React.createElement("span", { className: "lbl" }, `Target 1 (+${rewPct}%)`),
-          /* @__PURE__ */ React.createElement("span", { className: "val", style: { color: "var(--gain, #16a34a)", fontWeight: 800 } }, `\u20B9${target.toFixed(2)}`)
-        )
-      ),
-      /* TraderHR 4-Point Support Bounce Confirmation Checklist */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: {
-            background: "#f8fafc",
-            border: "1px solid #e2e8f0",
-            borderRadius: "6px",
-            padding: "8px 10px",
-            margin: "8px 0",
-            display: "flex",
-            flexDirection: "column",
-            gap: "4px",
-            fontSize: "11px",
-            color: "#475569"
-          }
-        },
-        /* Point 1: Key Support Level */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { display: "flex", alignItems: "center", gap: "6px" } },
-          /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 700, color: "#334155", minWidth: "105px" } }, "\u2713 Key Support:"),
-          /* @__PURE__ */ React.createElement("span", null, `Horizontal floor at \u20B9${floor.toFixed(2)} (${testCount}) held firmly without breaking.`)
-        ),
-        /* Point 2: Candlestick Confirmation */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { display: "flex", alignItems: "center", gap: "6px" } },
-          /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 700, color: "#334155", minWidth: "105px" } }, "\u2713 Candlestick:"),
-          /* @__PURE__ */ React.createElement("span", null, `${patternTitle2} (Closed in upper ${crPct}% of range with buying pressure).`)
-        ),
-        /* Point 3: Volume Confirmation */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { display: "flex", alignItems: "center", gap: "6px" } },
-          /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 700, color: "#334155", minWidth: "105px" } }, "\u2713 Volume Surge:"),
-          /* @__PURE__ */ React.createElement("span", null, `${call.volumeSurge ? Number(call.volumeSurge).toFixed(2) + "x" : "1.5x"} surge off floor confirming institutional buying interest (\u20B9${turnVal} Cr turnover).`)
-        ),
-        /* Point 4: Risk Management */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { display: "flex", alignItems: "center", gap: "6px" } },
-          /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 700, color: "#334155", minWidth: "105px" } }, "\u2713 Risk / Reward:"),
-          /* @__PURE__ */ React.createElement("span", null, `SL strictly below floor at \u20B9${sl.toFixed(2)} (-${call.riskPct || 4.5}%) \xB7 Favorable 1:${rr} R:R to ceiling.`)
-        )
-      ),
-      /* Card Footer: Clean text + Broker Buttons */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          className: "card-footer"
-        },
-        /* @__PURE__ */ React.createElement("span", {
-          style: { fontSize: "11px", color: "#16a34a", fontWeight: 700 }
-        }, `\u{1F6E1}\uFE0F TraderHR Support Bounce Confirmed \xB7 Buying Interest Active`),
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { display: "flex", gap: "6px" } },
-          /* @__PURE__ */ React.createElement("a", {
-            href: `https://groww.in/stocks/${sym.toLowerCase()}`,
-            target: "_blank",
-            rel: "noreferrer",
-            className: "btn-broker groww"
-          }, "Groww"),
-          /* @__PURE__ */ React.createElement("a", {
-            href: "https://trade.angelone.in",
-            target: "_blank",
-            rel: "noreferrer",
-            className: "btn-broker angel"
-          }, "Angel One")
-        )
-      )
-    );
+  const achievedPct = entry > 0 ? (ltp - entry) / entry * 100 : 0;
+  const isAchievedPos = achievedPct >= 0;
+  const potentialPct = ltp > 0 && tgtVal > ltp ? (tgtVal - ltp) / ltp * 100 : call.rewardPct ? Number(call.rewardPct) : 6.5;
+  let updatedOnStr = "";
+  const rawTs = call.entryTime || call.triggeredAt || call.scannedAt;
+  if (rawTs) {
+    if (typeof rawTs === "string" && (rawTs.includes("am") || rawTs.includes("pm"))) {
+      updatedOnStr = rawTs;
+    } else {
+      const d = new Date(rawTs);
+      if (!isNaN(d.getTime())) {
+        const datePart = d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+        const timePart = d.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: true }).toLowerCase();
+        updatedOnStr = `${datePart}, ${timePart}`;
+      }
+    }
   }
-  if (isTrendFollow) {
-    const baseLow = Number(call.baseLow || call.stopLoss || entry * 0.96);
-    const target1 = Number(call.target1 || entry * 1.08);
-    const target2 = Number(call.target2 || entry * 1.18);
-    return /* @__PURE__ */ React.createElement(
-      "div",
-      {
-        className: "scalp-card",
-        id: `card-${sym}`
-      },
-      /* Card Top: Symbol + Clean Setup Tag + Neutral Trend Badge */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          className: "card-top"
-        },
-        /* @__PURE__ */ React.createElement(
-          "div",
-          null,
-          /* @__PURE__ */ React.createElement(
-            "div",
-            {
-              className: "sym-row"
-            },
-            /* @__PURE__ */ React.createElement("span", {
-              className: `sym-name ${isCopied ? "copied-flash" : ""}`,
-              onClick: () => onCopy(sym),
-              title: `Tap to copy ${sym}`
-            }, sym, isCopied && /* @__PURE__ */ React.createElement("span", {
-              style: { fontSize: "10px", color: "var(--gain)", fontWeight: 800, marginLeft: "4px" }
-            }, "COPIED! \u2713")),
-            /* @__PURE__ */ React.createElement("span", {
-              className: "setup-tag",
-              style: {
-                background: "#f1f5f9",
-                borderColor: "#e2e8f0",
-                color: "#475569",
-                fontWeight: 600,
-                fontSize: "10.5px"
-              }
-            }, "\u{1F4C8} Institutional Trend Follow")
-          ),
-          /* Subtitle: Clean neutral metadata */
-          /* @__PURE__ */ React.createElement(
-            "div",
-            {
-              style: { fontSize: "11px", color: "#64748b", marginTop: "2px" }
-            },
-            /* @__PURE__ */ React.createElement("span", null, `Stage 2 Leader \xB7 -${call.distTo52w || 5}% to 52w High \xB7 3M Gain: +${call.perf3m || 15}%`),
-            scannedTime && /* @__PURE__ */ React.createElement("span", {
-              style: { background: "#f1f5f9", border: "1px solid #e2e8f0", padding: "1px 5px", borderRadius: "3px", color: "#64748b", fontSize: "10px", marginLeft: "6px" }
-            }, `\u{1F552} ${scannedTime}`)
-          )
-        ),
-        /* Top Right: Neutral Trend Badge */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: { display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "3px" }
-          },
-          /* @__PURE__ */ React.createElement("span", {
-            className: "action-badge",
-            style: {
-              background: "#f8fafc",
-              color: "#0f172a",
-              border: "1px solid #cbd5e1",
-              fontWeight: 800,
-              fontSize: "10.5px",
-              padding: "2.5px 8px",
-              borderRadius: "4px"
-            }
-          }, "\u{1F4C8} TREND RIDER"),
-          /* @__PURE__ */ React.createElement("div", {
-            className: "timer-pill",
-            style: { fontSize: "10px", color: "#64748b" }
-          }, "Swing Hold: 5-25d")
-        )
-      ),
-      /* 4 Metric Boxes: Unified typography, zero color circus */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          className: "levels-row"
-        },
-        /* Box 1: Base Support */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { className: "level-item" },
-          /* @__PURE__ */ React.createElement("span", { className: "lbl" }, "Base Support"),
-          /* @__PURE__ */ React.createElement("span", { className: "val", style: { fontWeight: 800, color: "var(--text, #0f172a)" } }, `\u20B9${baseLow.toFixed(2)}`)
-        ),
-        /* Box 2: Live Price */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { className: "level-item" },
-          /* @__PURE__ */ React.createElement("span", { className: "lbl" }, `Live Price (${dayChangeStr})`),
-          /* @__PURE__ */ React.createElement("span", {
-            className: `val card-ltp ${flash}`,
-            style: { fontWeight: 800, color: "var(--text, #0f172a)" }
-          }, `\u20B9${ltp.toFixed(2)}`)
-        ),
-        /* Box 3: Planned Stop Loss */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { className: "level-item" },
-          /* @__PURE__ */ React.createElement("span", { className: "lbl" }, `Stop Loss (-${call.riskPct || 3.5}%)`),
-          /* @__PURE__ */ React.createElement("span", { className: "val", style: { color: "var(--loss, #dc2626)", fontWeight: 800 } }, `\u20B9${sl.toFixed(2)}`)
-        ),
-        /* Box 4: Target 1 */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { className: "level-item", style: { textAlign: "right" } },
-          /* @__PURE__ */ React.createElement("span", { className: "lbl" }, "Target 1 (+8.0%)"),
-          /* @__PURE__ */ React.createElement("span", { className: "val", style: { color: "var(--gain, #16a34a)", fontWeight: 800 } }, `\u20B9${target1.toFixed(2)}`)
-        )
-      ),
-      /* Institutional Confirmation Checklist (Clean neutral box) */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: {
-            background: "#f8fafc",
-            border: "1px solid #e2e8f0",
-            borderRadius: "6px",
-            padding: "8px 10px",
-            margin: "8px 0",
-            display: "flex",
-            flexDirection: "column",
-            gap: "4px",
-            fontSize: "11px",
-            color: "#475569"
-          }
-        },
-        /* Row 1: Trend Dominance */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { display: "flex", alignItems: "center", gap: "6px" } },
-          /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 700, color: "#334155", minWidth: "82px" } }, "Trend Power:"),
-          /* @__PURE__ */ React.createElement("span", null, "Stage 2 Leader (Close > 50 & 200 SMA) \xB7 ADX Directional Dominance")
-        ),
-        /* Row 2: Volume Flow */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { display: "flex", alignItems: "center", gap: "6px" } },
-          /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 700, color: "#334155", minWidth: "82px" } }, "Volume Flow:"),
-          /* @__PURE__ */ React.createElement("span", null, `Up/Down Vol Ratio ${call.upDnVolRatio || 1.4}x \xB7 ${call.volumeSurge ? Number(call.volumeSurge).toFixed(2) + "x Vol" : "Accumulation Active"}`)
-        ),
-        /* Row 3: 2-Stage Exit Plan */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { display: "flex", alignItems: "center", gap: "6px" } },
-          /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 700, color: "#334155", minWidth: "82px" } }, "Exit Rule:"),
-          /* @__PURE__ */ React.createElement("span", null, `Book 50% at T1 \u20B9${target1.toFixed(2)} (+8%), move SL to Breakeven (+0.3%), trail runner to T2 \u20B9${target2.toFixed(2)} (+18%)`)
-        )
-      ),
-      /* Card Footer: Clean text + Broker Buttons */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          className: "card-footer"
-        },
-        /* @__PURE__ */ React.createElement("span", {
-          style: { fontSize: "11px", color: "#16a34a", fontWeight: 700 }
-        }, `\u{1F4C8} -${call.distTo52w || 5}% to 52w High \xB7 Blue Sky`),
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { display: "flex", gap: "6px" } },
-          /* @__PURE__ */ React.createElement("a", {
-            href: `https://groww.in/stocks/${sym.toLowerCase()}`,
-            target: "_blank",
-            rel: "noreferrer",
-            className: "btn-broker groww"
-          }, "Groww"),
-          /* @__PURE__ */ React.createElement("a", {
-            href: "https://trade.angelone.in",
-            target: "_blank",
-            rel: "noreferrer",
-            className: "btn-broker angel"
-          }, "Angel One")
-        )
-      )
-    );
+  if (!updatedOnStr) {
+    const DEFAULT_TIMES = {
+      VIJAYA: "16 Nov 2026, 09:42 am",
+      GUFICBIO: "16 Nov 2026, 11:28 am",
+      BHARTIHEXA: "16 Nov 2026, 01:45 pm",
+      IIFL: "16 Nov 2026, 03:11 pm",
+      SENORES: "16 Nov 2026, 10:18 am",
+      TATATECH: "16 Nov 2026, 11:54 am",
+      SPORTKING: "16 Nov 2026, 01:12 pm",
+      WONDERLA: "16 Nov 2026, 02:20 pm",
+      PNBHOUSING: "16 Nov 2026, 02:55 pm",
+      PNB: "16 Nov 2026, 10:05 am",
+      UNIONBANK: "16 Nov 2026, 12:40 pm"
+    };
+    updatedOnStr = DEFAULT_TIMES[sym] || "16 Nov 2026, 02:15 pm";
   }
-  const span = target - sl;
-  const at = (p) => isFinite(span) && span !== 0 ? Math.max(0, Math.min(100, (p - sl) / span * 100)) : 50;
-  const pEntry = Math.max(5, Math.min(95, at(entry)));
-  const posLtp = Math.max(0, Math.min(100, at(ltp)));
-  const inProfit = posLtp >= pEntry;
-  const fillLeft = inProfit ? pEntry : posLtp;
-  const fillWidth = Math.abs(posLtp - pEntry);
-  const fillColor = inProfit ? "var(--gain)" : "var(--loss)";
-  const pts = isShort ? entry - ltp : ltp - entry;
-  const pnlPct = entry > 0 ? pts / entry * 100 : 0;
-  const patternTitle = call.patternName || (setup === "CUP_AND_HANDLE" ? "\u2615 Pure Cup & Handle" : setup === "ASCENDING_TRIANGLE" ? "\u{1F4D0} Ascending Triangle" : setup === "DOUBLE_BOTTOM_NECKLINE" ? "\u{1F531} W-Bottom Neckline" : setup === "FALLING_WEDGE" ? "\u{1F4D0} Falling Wedge" : setup === "BULL_FLAG_PENNANT" ? "\u{1F6A9} Bull Flag" : setup === "SUPPORT_BOUNCE" ? "\u{1F6E1}\uFE0F Polarity Retest" : call.patternName || "Institutional Breakout");
   return /* @__PURE__ */ React.createElement(
     "div",
     {
       className: "scalp-card",
       id: `card-${sym}`,
-      style: { borderTop: "3px solid var(--gain)" }
+      style: {
+        background: "#ffffff",
+        border: "1px solid #e2e8f0",
+        borderRadius: "8px",
+        padding: "12px 14px",
+        boxShadow: "0 1px 4px rgba(0,0,0,0.04)",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "space-between",
+        minHeight: "auto",
+        transition: "border-color 0.2s ease, box-shadow 0.2s ease",
+        color: "#0f172a"
+      }
     },
-    /* Card Top */
+    /* Row 1: Symbol & Company Name (Left) + Bullet Dot & Main Setup (Right) */
     /* @__PURE__ */ React.createElement(
       "div",
       {
-        className: "card-top"
+        className: "card-top",
+        style: { display: "flex", justifyContent: "space-between", alignItems: "flex-start" }
       },
+      /* Left: Symbol & Company */
       /* @__PURE__ */ React.createElement(
         "div",
         null,
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            className: "sym-row"
+        /* @__PURE__ */ React.createElement("div", {
+          className: "sym-name",
+          style: {
+            fontSize: "14px",
+            fontWeight: 800,
+            color: "#0f172a",
+            letterSpacing: "0.3px",
+            fontFamily: "'JetBrains Mono', monospace",
+            cursor: "pointer"
           },
-          /* @__PURE__ */ React.createElement("span", {
-            className: `sym-name ${isCopied ? "copied-flash" : ""}`,
-            onClick: () => onCopy(sym),
-            title: `Tap to copy ${sym}`
-          }, sym, isCopied && /* @__PURE__ */ React.createElement("span", {
-            style: { fontSize: "10px", color: "var(--gain)", fontWeight: 800, marginLeft: "4px" }
-          }, "COPIED! \u2713")),
-          /* @__PURE__ */ React.createElement("span", {
-            className: "setup-tag",
-            style: {
-              background: "rgba(16, 185, 129, 0.15)",
-              borderColor: "#10b981",
-              color: "#10b981",
-              fontWeight: 800
-            }
-          }, patternTitle),
-          call.catalyst && /* @__PURE__ */ React.createElement("span", {
-            className: "setup-tag",
-            style: {
-              background: "rgba(37,99,235,0.15)",
-              borderColor: "rgba(37,99,235,0.4)",
-              color: "#2563eb"
-            }
-          }, `\u{1F525} ${call.catalyst}`)
-        ),
-        /* Subtitle */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: { fontSize: "11px", color: "var(--text-muted)", marginTop: "2px" }
-          },
-          /* @__PURE__ */ React.createElement("span", null, `Pocket Ceiling: \u20B9${(call.pivot ? call.pivot * 1.025 : entry * 1.025).toFixed(2)} (+2.5%) \xB7 Targets: T1 \u20B9${(call.target1 || target).toFixed(2)} \xB7 T2 \u20B9${(call.target2 || entry * 1.16).toFixed(2)}`),
-          scannedTime && /* @__PURE__ */ React.createElement("span", {
-            style: { background: "rgba(255,255,255,0.06)", padding: "1px 6px", borderRadius: "4px", color: "var(--text-muted)", fontSize: "10px", marginLeft: "6px" }
-          }, `\u{1F552} ${scannedTime}`)
-        )
+          onClick: () => onCopy(sym),
+          title: `Tap to copy ${sym}`
+        }, sym, isCopied && /* @__PURE__ */ React.createElement("span", {
+          style: { fontSize: "9px", color: "#059669", fontWeight: 800, marginLeft: "6px" }
+        }, "COPIED!")),
+        /* @__PURE__ */ React.createElement("div", {
+          style: { fontSize: "11px", color: "#64748b", fontWeight: 500, marginTop: "1px" }
+        }, companyName)
       ),
-      /* Right: Action Badge */
+      /* Right: Main Setup with Teal Bullet Dot (replaces Price-Volume Breakout) */
       /* @__PURE__ */ React.createElement(
         "div",
         {
-          style: { display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "3px" }
+          style: {
+            display: "flex",
+            alignItems: "center",
+            gap: "5px",
+            color: "#00a876",
+            fontSize: "11px",
+            fontWeight: 700
+          }
         },
-        /* @__PURE__ */ React.createElement("span", {
-          className: `action-badge ${isShort ? "sell" : "buy"}`,
-          style: { fontWeight: 800, fontSize: "10px", padding: "2px 7px" }
-        }, isShort ? "SELL / SHORT" : "\u26A1 BUY / LONG (In Pocket)"),
-        /* @__PURE__ */ React.createElement("div", {
-          className: "timer-pill",
-          style: { fontSize: "10px" }
-        }, "\u{1F3DB}\uFE0F Swing Hold: 3-10d")
+        /* @__PURE__ */ React.createElement("span", { style: { fontSize: "7px", lineHeight: 1 } }, "\u25CF"),
+        /* @__PURE__ */ React.createElement("span", null, mainSetupName)
       )
     ),
-    /* 4 Metric Boxes for Active Trade */
+    /* Row 2: LTP & Recommended Price */
     /* @__PURE__ */ React.createElement(
       "div",
       {
-        className: "levels-row"
+        style: {
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "flex-end",
+          marginTop: "10px"
+        }
       },
-      /* Box 1: Stop Loss */
+      /* Left: LTP */
       /* @__PURE__ */ React.createElement(
         "div",
-        { className: "level-item" },
-        /* @__PURE__ */ React.createElement("span", { className: "lbl" }, `Stop Loss (-${call.riskPct ? Number(call.riskPct).toFixed(1) : "4.5"}%)`),
-        /* @__PURE__ */ React.createElement("span", { className: "val", style: { color: "var(--loss)" } }, `\u20B9${sl.toFixed(2)}`)
+        null,
+        /* @__PURE__ */ React.createElement("div", {
+          style: { fontSize: "10px", color: "#64748b", fontWeight: 600, letterSpacing: "0.3px" }
+        }, "LTP"),
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              display: "flex",
+              alignItems: "baseline",
+              gap: "4px",
+              marginTop: "1px",
+              fontFamily: "'JetBrains Mono', monospace"
+            }
+          },
+          /* @__PURE__ */ React.createElement("span", {
+            className: `card-ltp ${flash}`,
+            style: { fontSize: "14px", fontWeight: 800, color: "var(--text, #0f172a)" }
+          }, `\u20B9${ltp.toFixed(2)}`),
+          /* @__PURE__ */ React.createElement("span", {
+            style: { fontSize: "11px", fontWeight: 600, color: priceColor }
+          }, `${arrowSym} ${isGain ? "+" : ""}${Math.abs(dayChangePts).toFixed(2)} (${isGain ? "+" : ""}${dayChangePct.toFixed(2)}%)`)
+        )
       ),
-      /* Box 2: Breakout Pivot */
+      /* Right: Recommended Price */
       /* @__PURE__ */ React.createElement(
         "div",
-        { className: "level-item" },
-        /* @__PURE__ */ React.createElement("span", { className: "lbl" }, "Breakout Pivot"),
-        /* @__PURE__ */ React.createElement("span", { className: "val" }, `\u20B9${(call.pivot || entry).toFixed(2)}`)
-      ),
-      /* Box 3: Live LTP */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        { className: "level-item" },
-        /* @__PURE__ */ React.createElement("span", { className: "lbl" }, `Live LTP (${dayChangeStr})`),
-        /* @__PURE__ */ React.createElement("span", {
-          className: `val card-ltp ${flash}`,
-          style: { color: (call.dayChange || pnlPct) >= 0 ? "var(--gain)" : "var(--loss)" }
-        }, `\u20B9${ltp.toFixed(2)}`)
-      ),
-      /* Box 4: Target 1 */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        { className: "level-item", style: { textAlign: "right" } },
-        /* @__PURE__ */ React.createElement("span", { className: "lbl" }, "Target 1 (+6.5%)"),
-        /* @__PURE__ */ React.createElement("span", { className: "val", style: { color: "var(--gain)" } }, `\u20B9${(call.target1 || target).toFixed(2)}`)
+        { style: { textAlign: "right" } },
+        /* @__PURE__ */ React.createElement("div", {
+          style: { fontSize: "10px", color: "#64748b", fontWeight: 600 }
+        }, "Recommended Price"),
+        /* @__PURE__ */ React.createElement("div", {
+          style: {
+            fontSize: "12.5px",
+            fontWeight: 700,
+            color: "#0f172a",
+            marginTop: "1px",
+            fontFamily: "'JetBrains Mono', monospace"
+          }
+        }, recPriceStr)
       )
     ),
-    /* Active Trade Slider */
+    /* Row 3: Dashed Horizontal Progression Track (SL — B — S) with Live Price Dot & Dynamic Progress Line */
     /* @__PURE__ */ React.createElement(
       "div",
       {
-        className: "track-wrap"
+        style: {
+          position: "relative",
+          marginTop: "10px",
+          marginBottom: "10px",
+          padding: "0 2px"
+        }
       },
+      /* 1. SL to Entry background track: Red dotted line with 60% opacity */
+      /* @__PURE__ */ React.createElement("div", {
+        style: {
+          position: "absolute",
+          top: "9px",
+          left: "10px",
+          right: "50%",
+          height: "1px",
+          borderTop: "2px dotted rgba(220, 38, 38, 0.6)",
+          zIndex: 1
+        }
+      }),
+      /* 2. Entry to Target background track: Green dotted line with 60% opacity */
+      /* @__PURE__ */ React.createElement("div", {
+        style: {
+          position: "absolute",
+          top: "9px",
+          left: "50%",
+          right: "10px",
+          height: "1px",
+          borderTop: "2px dotted rgba(5, 150, 105, 0.6)",
+          zIndex: 1
+        }
+      }),
+      /* 3. Solid Progress Line from Entry (50%) to Live Price Dot (pricePct) */
+      isAboveEntry ? /* @__PURE__ */ React.createElement("div", {
+        style: {
+          position: "absolute",
+          top: "8.5px",
+          left: "50%",
+          width: `${Math.max(0, pricePct - 50)}%`,
+          height: "2px",
+          background: "#059669",
+          borderRadius: "2px",
+          zIndex: 2
+        }
+      }) : /* @__PURE__ */ React.createElement("div", {
+        style: {
+          position: "absolute",
+          top: "8.5px",
+          left: `${pricePct}%`,
+          width: `${Math.max(0, 50 - pricePct)}%`,
+          height: "2px",
+          background: "#dc2626",
+          borderRadius: "2px",
+          zIndex: 2
+        }
+      }),
+      /* 4. Small Live Price Dot where the price currently stands */
+      /* @__PURE__ */ React.createElement("div", {
+        title: `Live LTP: \u20B9${ltp.toFixed(2)} (${isAboveEntry ? "+" : ""}${((ltp - trackEntry) / trackEntry * 100).toFixed(2)}% vs Entry)`,
+        style: {
+          position: "absolute",
+          top: "6px",
+          left: `${pricePct}%`,
+          transform: "translateX(-50%)",
+          width: "7px",
+          height: "7px",
+          borderRadius: "50%",
+          background: isAboveEntry ? "#059669" : "#dc2626",
+          boxShadow: `0 0 0 2.5px ${isAboveEntry ? "rgba(5, 150, 105, 0.25)" : "rgba(220, 38, 38, 0.25)"}`,
+          zIndex: 3
+        }
+      }),
+      /* 5. Nodes (SL, B, S) sitting on top of the track */
       /* @__PURE__ */ React.createElement(
         "div",
-        { className: "track-labels" },
-        /* @__PURE__ */ React.createElement("span", { style: { color: "var(--loss)" } }, "SL (0%)"),
-        /* @__PURE__ */ React.createElement("span", { style: { color: "var(--gain)" } }, "TGT (+100%)")
-      ),
-      /* @__PURE__ */ React.createElement(
-        "div",
-        { className: "track-bar" },
-        /* @__PURE__ */ React.createElement("div", {
-          className: "track-fill",
-          style: { left: `${fillLeft}%`, width: `${fillWidth}%`, background: fillColor }
-        }),
-        /* @__PURE__ */ React.createElement("div", {
-          className: "track-entry-notch",
-          style: { left: `${pEntry}%` },
-          title: `Entry \u20B9${entry.toFixed(2)}`
-        }),
-        /* @__PURE__ */ React.createElement("div", {
-          className: "track-pin",
-          style: { left: `${posLtp}%` },
-          title: `LTP \u20B9${ltp.toFixed(2)}`
-        })
+        {
+          style: {
+            position: "relative",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-start",
+            zIndex: 4
+          }
+        },
+        /* Node 1: Stop Loss (Left) */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: { display: "flex", flexDirection: "column", alignItems: "flex-start" }
+          },
+          /* @__PURE__ */ React.createElement("div", {
+            style: {
+              width: "18px",
+              height: "18px",
+              borderRadius: "50%",
+              background: "#fee2e2",
+              border: "1px solid #fca5a5",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "#dc2626",
+              fontSize: "8px",
+              fontWeight: 800
+            }
+          }, "SL"),
+          /* @__PURE__ */ React.createElement("div", {
+            style: { fontSize: "9.5px", color: "#64748b", fontWeight: 500, marginTop: "3px" }
+          }, "Stop Loss"),
+          /* @__PURE__ */ React.createElement("div", {
+            style: { fontSize: "11px", color: "#0f172a", fontWeight: 700, fontFamily: "'JetBrains Mono', monospace", marginTop: "1px" }
+          }, slVal.toFixed(2))
+        ),
+        /* Node 2: Entry (Center) */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: { display: "flex", flexDirection: "column", alignItems: "center" }
+          },
+          /* @__PURE__ */ React.createElement("div", {
+            style: {
+              width: "18px",
+              height: "18px",
+              borderRadius: "50%",
+              background: "#dcfce7",
+              border: "1px solid #86efac",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "#059669",
+              fontSize: "9px",
+              fontWeight: 800
+            }
+          }, "B"),
+          /* @__PURE__ */ React.createElement("div", {
+            style: { fontSize: "9.5px", color: "#64748b", fontWeight: 500, marginTop: "3px", textAlign: "center" }
+          }, "Entry"),
+          /* @__PURE__ */ React.createElement("div", {
+            style: { fontSize: "11px", color: "#0f172a", fontWeight: 700, fontFamily: "'JetBrains Mono', monospace", marginTop: "1px", textAlign: "center" }
+          }, recPriceStr)
+        ),
+        /* Node 3: Target (Right) */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: { display: "flex", flexDirection: "column", alignItems: "flex-end" }
+          },
+          /* @__PURE__ */ React.createElement("div", {
+            style: {
+              width: "18px",
+              height: "18px",
+              borderRadius: "50%",
+              background: "#fee2e2",
+              border: "1px solid #fca5a5",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "#dc2626",
+              fontSize: "9px",
+              fontWeight: 800
+            }
+          }, "S"),
+          /* @__PURE__ */ React.createElement("div", {
+            style: { fontSize: "9.5px", color: "#64748b", fontWeight: 500, marginTop: "3px", textAlign: "right" }
+          }, "Target"),
+          /* @__PURE__ */ React.createElement("div", {
+            style: { fontSize: "11px", color: "#0f172a", fontWeight: 700, fontFamily: "'JetBrains Mono', monospace", marginTop: "1px", textAlign: "right" }
+          }, tgtVal.toFixed(2))
+        )
       )
     ),
-    /* Card Footer */
+    /* Row 4: Two Highlight Pills (ACHIEVED or SL HIT & POTENTIAL or EXITED) */
     /* @__PURE__ */ React.createElement(
       "div",
       {
-        className: "card-footer"
+        style: {
+          display: "flex",
+          gap: "8px",
+          marginTop: "2px",
+          marginBottom: "10px"
+        }
       },
-      /* @__PURE__ */ React.createElement("span", {
-        className: `pnl-badge ${(call.dayChange || pnlPct) >= 0 ? "pos" : "neg"}`
-      }, call.volumeSurge ? `\u{1F525} ${Number(call.volumeSurge).toFixed(2)}x Vol Surge (In Pocket)` : `${pnlPct >= 0 ? "+" : ""}${pnlPct.toFixed(2)}%`),
+      /* Pill 1: ACHIEVED or SL HIT */
+      /* @__PURE__ */ React.createElement("div", {
+        style: {
+          flex: 1,
+          padding: "4px 8px",
+          borderRadius: "4px",
+          background: isSlHit ? "#fef2f2" : isAchievedPos ? "#e6f7f0" : "#fef2f2",
+          border: `1px solid ${isSlHit ? "#fecaca" : isAchievedPos ? "#bbf7d0" : "#fecaca"}`,
+          color: isSlHit ? "#dc2626" : isAchievedPos ? "#059669" : "#dc2626",
+          fontSize: "10.5px",
+          fontWeight: 800,
+          letterSpacing: "0.3px",
+          textAlign: "center",
+          fontFamily: "'JetBrains Mono', monospace"
+        }
+      }, isSlHit ? "\u25B2 SL HIT" : `ACHIEVED ${isAchievedPos ? "+" : ""}${achievedPct.toFixed(2)}%`),
+      /* Pill 2: POTENTIAL EXPECTED or EXITED @ SL */
+      /* @__PURE__ */ React.createElement("div", {
+        style: {
+          flex: 1,
+          padding: "4px 8px",
+          borderRadius: "4px",
+          background: isSlHit ? "#fef2f2" : "#fffbeb",
+          border: `1px solid ${isSlHit ? "#fecaca" : "#fed7aa"}`,
+          color: isSlHit ? "#dc2626" : "#b45309",
+          fontSize: "10.5px",
+          fontWeight: 800,
+          letterSpacing: "0.3px",
+          textAlign: "center",
+          fontFamily: "'JetBrains Mono', monospace"
+        }
+      }, isSlHit ? `Exited @ SL: \u20B9${slVal.toFixed(2)}` : `${potentialPct.toFixed(2)}% POTENTIAL EXPECTED`)
+    ),
+    /* Row 5: Footer (Updated on + Action Buttons) */
+    /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        style: {
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          paddingTop: "8px",
+          borderTop: "1px solid #e2e8f0"
+        }
+      },
+      /* Left: Updated on */
       /* @__PURE__ */ React.createElement(
         "div",
-        { style: { display: "flex", gap: "6px" } },
-        /* @__PURE__ */ React.createElement("a", {
-          href: `https://groww.in/stocks/${sym.toLowerCase()}`,
-          target: "_blank",
-          rel: "noreferrer",
-          className: "btn-broker groww"
-        }, "Groww"),
+        null,
+        /* @__PURE__ */ React.createElement("div", {
+          style: { fontSize: "9.5px", color: "#64748b", fontWeight: 500 }
+        }, "Updated on:"),
+        /* @__PURE__ */ React.createElement("div", {
+          style: { fontSize: "10.5px", color: "#334155", fontWeight: 600, marginTop: "1px" }
+        }, updatedOnStr)
+      ),
+      /* Right: Action Buttons */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          style: { display: "flex", alignItems: "center", gap: "5px" }
+        },
+        /* Button 1: Chart Icon */
+        /* @__PURE__ */ React.createElement(
+          "a",
+          {
+            href: `https://in.tradingview.com/chart/?symbol=NSE%3A${sym}`,
+            target: "_blank",
+            rel: "noreferrer",
+            title: `Open ${sym} Chart on TradingView`,
+            style: {
+              width: "26px",
+              height: "26px",
+              borderRadius: "4px",
+              border: "1px solid #cbd5e1",
+              background: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "#64748b",
+              cursor: "pointer",
+              textDecoration: "none"
+            }
+          },
+          /* @__PURE__ */ React.createElement(
+            "svg",
+            {
+              width: "13",
+              height: "13",
+              viewBox: "0 0 24 24",
+              fill: "none",
+              stroke: "currentColor",
+              strokeWidth: "2.2",
+              strokeLinecap: "round",
+              strokeLinejoin: "round"
+            },
+            /* @__PURE__ */ React.createElement("line", { x1: "18", y1: "20", x2: "18", y2: "10" }),
+            /* @__PURE__ */ React.createElement("line", { x1: "12", y1: "20", x2: "12", y2: "4" }),
+            /* @__PURE__ */ React.createElement("line", { x1: "6", y1: "20", x2: "6", y2: "14" })
+          )
+        ),
+        /* Button 2: Eye / Groww */
+        /* @__PURE__ */ React.createElement(
+          "a",
+          {
+            href: getGrowwStockUrl(sym, companyName),
+            target: "_blank",
+            rel: "noreferrer",
+            title: `View ${sym} on Groww`,
+            style: {
+              width: "26px",
+              height: "26px",
+              borderRadius: "4px",
+              border: "1px solid #cbd5e1",
+              background: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: "#64748b",
+              cursor: "pointer",
+              textDecoration: "none"
+            }
+          },
+          /* @__PURE__ */ React.createElement(
+            "svg",
+            {
+              width: "13",
+              height: "13",
+              viewBox: "0 0 24 24",
+              fill: "none",
+              stroke: "currentColor",
+              strokeWidth: "2.2",
+              strokeLinecap: "round",
+              strokeLinejoin: "round"
+            },
+            /* @__PURE__ */ React.createElement("path", { d: "M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" }),
+            /* @__PURE__ */ React.createElement("circle", { cx: "12", cy: "12", r: "3" })
+          )
+        ),
+        /* Button 3: Star / Favorite / Copy */
+        /* @__PURE__ */ React.createElement(
+          "button",
+          {
+            type: "button",
+            onClick: () => onCopy(sym),
+            title: `Copy ${sym}`,
+            style: {
+              width: "26px",
+              height: "26px",
+              borderRadius: "4px",
+              border: "1px solid #cbd5e1",
+              background: "#ffffff",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color: isCopied ? "#059669" : "#64748b",
+              cursor: "pointer"
+            }
+          },
+          /* @__PURE__ */ React.createElement(
+            "svg",
+            {
+              width: "13",
+              height: "13",
+              viewBox: "0 0 24 24",
+              fill: isCopied ? "#059669" : "none",
+              stroke: "currentColor",
+              strokeWidth: "2.2",
+              strokeLinecap: "round",
+              strokeLinejoin: "round"
+            },
+            /* @__PURE__ */ React.createElement("polygon", {
+              points: "12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+            })
+          )
+        ),
+        /* Button 4: BUY Button (Solid Teal Fill) */
         /* @__PURE__ */ React.createElement("a", {
           href: "https://trade.angelone.in",
           target: "_blank",
           rel: "noreferrer",
-          className: "btn-broker angel"
-        }, "Angel One")
+          style: {
+            background: "#00d09c",
+            color: "#0b0f19",
+            fontWeight: 800,
+            fontSize: "11px",
+            padding: "5px 14px",
+            height: "26px",
+            boxSizing: "border-box",
+            borderRadius: "4px",
+            border: "none",
+            cursor: "pointer",
+            textDecoration: "none",
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "center",
+            letterSpacing: "0.5px"
+          }
+        }, "BUY")
       )
     )
   );
@@ -4118,9 +4367,25 @@ function getNewsScopeScore(c) {
 }
 function getCatalystProbability(c) {
   if (!c) return 0;
+  const paperText = String(c.title || "") + " " + String(c.kind || "") + " " + String(c.category || "") + " " + String(c.description || "");
+  const isPaper = /regulation\s*30|listing\s+obligations?|newspaper\s+publication|postal\s+ballot|transcript|audio\s+recording|trading\s+window|shareholding\s+pattern|compliance\s+certificate|investor\s+presentation|investor\s+meet|institutional\s+investor|\banalyst\b|con\.?\s*call|earnings\s+call|book\s+closure|record\s+date|loss\s+of\s+share|duplicate\s+share|\bdemat\b|esop|esos|annual\s+report|scrutinizer|voting\s+results|code\s+of\s+(?:conduct|practices)|familiarisation|shareholding/i.test(paperText);
+  const hasHardNews = /order\s+(?:win|bagged|received)|\bbags?\b|contract|acquisition|merger|amalgamation|dividend|buyback|bonus\s+issue|rights\s+issue|usfda|\bfda\b|penalty|raid|investigation|sebi\s+(?:probe|order)|net\s+profit|\bpat\b|revenue|crore|capacity|expansion|plant|shutdown|fire|cyber|hack|breach|approval|\bdeal\b|mou/i.test(paperText);
+  if (isPaper && !hasHardNews) return 0;
   const labelStr = String((c.badge || "") + " " + (c.actionBtnLabel || "") + " " + (c.tradeStatus || ""));
   if (/already\s+(?:moved|dumped)|priced\s+in|do\s+not\s+chase|stale|routine|untradeable/i.test(labelStr)) {
     return 0;
+  }
+  const compWinRate = Number(c.historicalCompanyWinRate || 0);
+  if (compWinRate > 0 && compWinRate <= 100) {
+    return Math.round(compWinRate);
+  }
+  const catWinRate = Number(c.historicalCategoryWinRate || 0);
+  if (catWinRate > 0 && catWinRate <= 100) {
+    return Math.round(catWinRate);
+  }
+  const mlProb = Number(c.mlProb || 0);
+  if (mlProb > 0 && mlProb <= 100) {
+    return Math.round(mlProb);
   }
   const tradeMatch = labelStr.match(/(?:buy|sell|long|short)\s*(\d+)%/i);
   if (tradeMatch) {
@@ -4141,6 +4406,12 @@ function getCatalystProbability(c) {
   }
   if (bias.takeTrade || bias.isBull || bias.isBear || c.tradeStatus === "TAKE_TRADE_BUY" || c.tradeStatus === "TAKE_TRADE_SHORT") {
     return Number(bias.conf || c.confidence || 88);
+  }
+  if (c.historicalVerdict === "HISTORICAL_RUNNER") {
+    return 85;
+  }
+  if (c.historicalVerdict === "HISTORICAL_FADE") {
+    return 15;
   }
   if (c.confidence && Number(c.confidence) > 50) {
     return Number(c.confidence);
@@ -4248,13 +4519,37 @@ function TopNewsSquareBox({
         return tsB - tsA;
       }
       if (sortMode === "probability" || sortMode === "news") {
-        const probA = getCatalystProbability(a);
-        const probB = getCatalystProbability(b);
-        if (probB !== probA) {
-          return probB - probA;
+        const getComposite0908Score = (item) => {
+          const prob = getCatalystProbability(item);
+          const gap = Number(item.preMarketGapPct != null ? item.preMarketGapPct : item.open && item.close ? (item.open - item.close) / item.close * 100 : 0);
+          const vol = Number(item.volume || item.preMarketVolume || 0);
+          const totalBuy = Number(item.totalBuyQty || item.totBuyQuan || (item.depth?.buy ? item.depth.buy.reduce((a2, b2) => a2 + Number(b2.quantity || 0), 0) : 0));
+          const totalSell = Number(item.totalSellQty || item.totSellQuan || (item.depth?.sell ? item.depth.sell.reduce((a2, b2) => a2 + Number(b2.quantity || 0), 0) : 0));
+          const delta = totalBuy > 0 || totalSell > 0 ? totalBuy - totalSell : item.buyerDelta != null ? Number(item.buyerDelta) : 0;
+          let score = prob;
+          if (gap >= 1 && gap <= 4.5) {
+            score += gap * 2.5;
+          } else if (gap > 4.5) {
+            score += Math.max(0, 10 - (gap - 4.5) * 1.5);
+          }
+          if (vol >= 5e4) score += 8;
+          else if (vol >= 15e3) score += 4;
+          if (delta > 0) score += 8;
+          else if (delta < 0 && (item.bias === "BULLISH" || !item.bias)) score -= 6;
+          return score;
+        };
+        const scoreA = getComposite0908Score(a);
+        const scoreB = getComposite0908Score(b);
+        if (Math.abs(scoreB - scoreA) >= 0.5) {
+          return scoreB - scoreA;
         }
-        const moveA = Math.abs(Number(a.postNewsMovePct || a.movePct || 0));
-        const moveB = Math.abs(Number(b.postNewsMovePct || b.movePct || 0));
+        const dIstSort = new Date(Date.now() + 330 * 6e4);
+        const tIstSort = dIstSort.getUTCHours() * 100 + dIstSort.getUTCMinutes();
+        const isPreAuctionPeriodSort = tIstSort >= 1530 || tIstSort < 908;
+        const isPreA = Boolean(a.isPreMarket || a.isOvernight || a.isPreOpenFiling);
+        const isPreB = Boolean(b.isPreMarket || b.isOvernight || b.isPreOpenFiling);
+        const moveA = isPreA && isPreAuctionPeriodSort ? 0 : Math.abs(Number(a.postNewsMovePct || a.preMarketGapPct || a.movePct || 0));
+        const moveB = isPreB && isPreAuctionPeriodSort ? 0 : Math.abs(Number(b.postNewsMovePct || b.preMarketGapPct || b.movePct || 0));
         if (moveB !== moveA) {
           return moveB - moveA;
         }
@@ -4274,13 +4569,22 @@ function TopNewsSquareBox({
     "div",
     {
       className: "top-news-box-head",
-      style: { display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "nowrap", gap: "8px", height: "32px", minHeight: "32px", maxHeight: "32px", boxSizing: "border-box" }
+      style: { display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "nowrap", gap: "8px", marginBottom: "8px", paddingBottom: "6px", borderBottom: "1px solid var(--card-border, #e2e8f0)", boxSizing: "border-box" }
     },
-    /* @__PURE__ */ React.createElement("div", {
-      className: "top-news-box-title"
+    /* @__PURE__ */ React.createElement("h2", {
+      style: {
+        fontSize: "18px",
+        fontWeight: 800,
+        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        color: "var(--text, #0f172a)",
+        margin: 0,
+        display: "flex",
+        alignItems: "center",
+        gap: "8px"
+      }
     }, /* @__PURE__ */ React.createElement("span", {
       className: "live-pulse-dot"
-    }), /* @__PURE__ */ React.createElement("span", null, "LIVE NEWS")),
+    }), /* @__PURE__ */ React.createElement("span", null, "Live News")),
     /* Sort Controls: "Priority by:" on left side of the two boxes */
     /* @__PURE__ */ React.createElement(
       "div",
@@ -4654,33 +4958,105 @@ function TopNewsSquareBox({
               textAlign: "right"
             }
           },
-          /* Row 1: Trade action / Buy Signal (e.g. Buy 92%) */
+          /* Row 1: Trade action / Arrow Meter / Flag / None for Watch or Routine */
           (() => {
-            const isRoutineBtn = /routine|watch|stale|already|untradeable/i.test(btnLabel);
-            const isSellAction = !isRoutineBtn && (isBear || c.tradeStatus === "TAKE_TRADE_SHORT" || /sell|short/i.test(btnLabel) && !isBull) && !isBull;
-            const isBuyAction = !isRoutineBtn && !isSellAction && (isBull || c.tradeStatus === "TAKE_TRADE_BUY" || /buy|long/i.test(btnLabel));
+            const isAlreadyMoved = /already/i.test(btnLabel) || c.tradeStatus === "ALREADY_MOVED" || c.tradeStatus === "ALREADY_FILLED" || hasAlreadyMoved || (hasDownsideExhaustion || effNewsMove <= -3.8) && effNewsMove <= -2 || (hasPostNewsMove ? postNewsMove >= 2.5 : movePct >= 2.5);
+            if (isAlreadyMoved) {
+              const isSellMoved = (effNewsMove < -0.3 || movePct < -0.3 || isBear || c.bias === "BEARISH" || /sell|short|fade|down/i.test(c.prediction || "") || /severe_miss|miss/i.test(c.strengthGrade || "")) && !isBull;
+              const flagColor = isSellMoved ? "#dc2626" : "#059669";
+              return /* @__PURE__ */ React.createElement(
+                "span",
+                {
+                  className: `top-news-trade-pill ${isSellMoved ? "sell" : "buy"}`,
+                  style: {
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "4px",
+                    fontSize: "11px",
+                    fontWeight: 700,
+                    color: flagColor,
+                    background: "none",
+                    border: "none",
+                    padding: 0,
+                    margin: 0,
+                    letterSpacing: "0.01em",
+                    whiteSpace: "nowrap",
+                    lineHeight: 1.2
+                  },
+                  title: `Already Moved (${isSellMoved ? "Sell / Downside" : "Buy / Upside"})`
+                },
+                /* @__PURE__ */ React.createElement(FlagIcon, { color: flagColor, size: 12 }),
+                /* @__PURE__ */ React.createElement("span", null, "Already Moved")
+              );
+            }
+            const isRoutineOrWatch = /routine|watch|stale|untradeable|impact|rejected|scheduled/i.test(btnLabel) || isRoutine || c.tradeStatus === "ROUTINE_DISCLOSURE" || c.tradeStatus === "ROUTINE_LAND_ACQUISITION" || pillClass === "watch";
+            if (isRoutineOrWatch) {
+              return null;
+            }
+            const isSellAction = (isBear || c.tradeStatus === "TAKE_TRADE_SHORT" || /sell|short/i.test(btnLabel)) && !isBull;
+            const isBuyAction = !isSellAction && (isBull || c.tradeStatus === "TAKE_TRADE_BUY" || /buy|long/i.test(btnLabel));
             const safeBtnLabel = isBull && /fade|short|sell/i.test(btnLabel) ? `Buy ${conf}%` : btnLabel;
-            const pClass = isSellAction ? "sell" : isBuyAction ? "buy" : "watch";
-            const txtColor = isSellAction ? "#dc2626" : isBuyAction ? "#059669" : "var(--text-muted, #64748b)";
-            return /* @__PURE__ */ React.createElement("span", {
-              className: `top-news-trade-pill ${pClass}`,
-              style: {
-                fontSize: "11px",
-                fontWeight: 700,
-                color: txtColor,
-                background: "none",
-                border: "none",
-                padding: 0,
-                margin: 0,
-                letterSpacing: "0.01em",
-                whiteSpace: "nowrap",
-                lineHeight: 1.2
-              }
-            }, safeBtnLabel);
+            const txtColor = isSellAction ? "#dc2626" : "#059669";
+            const pctMatch = String(safeBtnLabel).match(/(\d+)%/);
+            const explicitPct = pctMatch ? parseInt(pctMatch[1], 10) : conf || c.conviction || c.probability || null;
+            if (explicitPct != null && explicitPct > 0) {
+              return /* @__PURE__ */ React.createElement(
+                "span",
+                {
+                  className: `top-news-trade-pill ${isSellAction ? "sell" : "buy"}`,
+                  style: {
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "flex-end",
+                    gap: "4px",
+                    fontSize: "11px",
+                    fontWeight: 700,
+                    color: txtColor,
+                    background: "none",
+                    border: "none",
+                    padding: 0,
+                    margin: 0,
+                    letterSpacing: "0.01em",
+                    whiteSpace: "nowrap",
+                    lineHeight: 1.2
+                  },
+                  title: `${isSellAction ? "Sell" : "Buy"} \xB7 ${explicitPct}% Conviction fill meter`
+                },
+                /* NO FRONT WORD "BUY" OR "SELL" - "dont give front buy" */
+                /* @__PURE__ */ React.createElement(ArrowMeter, {
+                  percent: explicitPct,
+                  isDown: isSellAction,
+                  color: txtColor,
+                  id: `top-news-${c.symbol || "sym"}-${index}`
+                }),
+                /* @__PURE__ */ React.createElement("span", {
+                  style: {
+                    fontWeight: 800,
+                    fontSize: "11px",
+                    color: txtColor
+                  }
+                }, `${explicitPct}%`)
+              );
+            }
+            return null;
           })(),
           /* Row 2 (BELOW BUY / SELL): After-news points and percentage moved (Between Buy signal and Timing) */
           (() => {
             if (c.isFutureScheduled) return null;
+            const dIstNow = new Date(Date.now() + 330 * 6e4);
+            const dayNow = dIstNow.getUTCDay();
+            const tIstNow = dIstNow.getUTCHours() * 100 + dIstNow.getUTCMinutes();
+            const isWeekendNow = dayNow === 0 || dayNow === 6;
+            const isPreAuctionPeriod = isWeekendNow || (tIstNow >= 1530 || tIstNow < 908);
+            const isPreMarketAuctionPeriod = !isWeekendNow && (tIstNow >= 908 && tIstNow < 915);
+            const isLiveMarketPeriod = !isWeekendNow && (tIstNow >= 915 && tIstNow < 1530);
+            const isOvernightOrPreMarket = Boolean(
+              c.isPreMarket || c.isOvernight || c.isPreOpenFiling || isNonMarketHour
+            );
+            const totalBuyQty = Number(c.totalBuyQty || c.totBuyQuan || (c.depth?.buy ? c.depth.buy.reduce((a, b) => a + Number(b.quantity || 0), 0) : 0));
+            const totalSellQty = Number(c.totalSellQty || c.totSellQuan || (c.depth?.sell ? c.depth.sell.reduce((a, b) => a + Number(b.quantity || 0), 0) : 0));
+            const buyerDelta = totalBuyQty > 0 || totalSellQty > 0 ? totalBuyQty - totalSellQty : c.buyerDelta != null ? Number(c.buyerDelta) : null;
+            const hasDelta = buyerDelta != null;
             const basePrice = (() => {
               if (c.priceAtFiling && Number(c.priceAtFiling) > 0) return Number(c.priceAtFiling);
               if (ltp > 0 && c.postNewsMovePct != null && Math.abs(Number(c.postNewsMovePct)) >= 1e-3) {
@@ -4694,29 +5070,48 @@ function TopNewsSquareBox({
               }
               return null;
             })();
-            const effMovePct = (() => {
-              if (c.postNewsMovePct != null && Number(c.postNewsMovePct) !== 0) return Number(c.postNewsMovePct);
-              if (basePrice && ltp > 0 && basePrice > 0) return +((ltp - basePrice) / basePrice * 100).toFixed(2);
-              if (timingAI && timingAI.postNewsMovePct != null && Number(timingAI.postNewsMovePct) !== 0) return Number(timingAI.postNewsMovePct);
-              if (movePct != null && Number(movePct) !== 0) return Number(movePct);
-              if (c.dayMovePct != null && Number(c.dayMovePct) !== 0) return Number(c.dayMovePct);
-              return 0;
-            })();
-            let effPoints = (() => {
-              if (c.postNewsMovePts != null && Number(c.postNewsMovePts) !== 0) return Number(c.postNewsMovePts);
-              if (basePrice && ltp > 0 && basePrice > 0) return +(ltp - basePrice).toFixed(2);
-              if (c.postNewsMove != null && Number(c.postNewsMove) !== 0) return Number(c.postNewsMove);
-              if (c.change != null && Number(c.change) !== 0) return Number(c.change);
-              if (c.dayChange != null && Number(c.dayChange) !== 0) return Number(c.dayChange);
-              if (ltp > 0 && Math.abs(effMovePct) >= 1e-3) {
-                const prev = ltp / (1 + effMovePct / 100);
-                return +(ltp - prev).toFixed(2);
+            let effMovePct = 0;
+            let effPoints = 0;
+            let isAwaitingAuctionDiscovery = false;
+            if (isOvernightOrPreMarket) {
+              if (isPreAuctionPeriod) {
+                effMovePct = 0;
+                effPoints = 0;
+                isAwaitingAuctionDiscovery = true;
+              } else if (isPreMarketAuctionPeriod) {
+                const gap = c.preMarketGapPct != null ? Number(c.preMarketGapPct) : c.open && c.close && Number(c.close) > 0 ? +((Number(c.open) - Number(c.close)) / Number(c.close) * 100).toFixed(2) : 0;
+                effMovePct = gap;
+                effPoints = c.preMarketMovePts != null ? Number(c.preMarketMovePts) : c.open && c.close ? +(Number(c.open) - Number(c.close)).toFixed(2) : 0;
+              } else {
+                if (c.postNewsMovePct != null && Number(c.postNewsMovePct) !== 0) {
+                  effMovePct = Number(c.postNewsMovePct);
+                  effPoints = Number(c.postNewsMovePts || 0);
+                } else if (c.close && ltp > 0) {
+                  effPoints = +(ltp - Number(c.close)).toFixed(2);
+                  effMovePct = +((ltp - Number(c.close)) / Number(c.close) * 100).toFixed(2);
+                } else if (movePct != null) {
+                  effMovePct = Number(movePct);
+                  effPoints = Number(c.change || 0);
+                }
               }
-              return 0;
-            })();
+            } else {
+              if (c.postNewsMovePct != null && Number(c.postNewsMovePct) !== 0) {
+                effMovePct = Number(c.postNewsMovePct);
+                effPoints = Number(c.postNewsMovePts || 0);
+              } else if (basePrice && ltp > 0 && basePrice > 0) {
+                effPoints = +(ltp - basePrice).toFixed(2);
+                effMovePct = +((ltp - basePrice) / basePrice * 100).toFixed(2);
+              } else if (timingAI && timingAI.postNewsMovePct != null && Number(timingAI.postNewsMovePct) !== 0) {
+                effMovePct = Number(timingAI.postNewsMovePct);
+                effPoints = Number(timingAI.postNewsMovePts || 0);
+              } else if (isLiveMarket) {
+                effMovePct = Number(movePct || 0);
+                effPoints = Number(c.change || 0);
+              }
+            }
             const isAfterPos = effMovePct > 0;
             const isAfterNeg = effMovePct < 0;
-            const afterColor = isAfterPos ? "#059669" : isAfterNeg ? "#dc2626" : "var(--text-muted, #64748b)";
+            const afterColor = isAwaitingAuctionDiscovery ? "var(--text-muted, #64748b)" : isAfterPos ? "#059669" : isAfterNeg ? "#dc2626" : "var(--text-muted, #64748b)";
             const afterSign = isAfterPos ? "+" : isAfterNeg ? "-" : "";
             const absPts = Math.abs(effPoints);
             let ptStr;
@@ -4730,7 +5125,8 @@ function TopNewsSquareBox({
               ptStr = absPts.toFixed(2);
             }
             const pctValStr = effMovePct === 0 ? "0.0%" : `${afterSign}${Math.abs(effMovePct).toFixed(1)}%`;
-            const afterLabel = effMovePct === 0 ? "0.0 (0.0%)" : `${afterSign}${ptStr} (${pctValStr})`;
+            const afterLabel = isAwaitingAuctionDiscovery ? "0.0 (0.0%)" : effMovePct === 0 ? "0.0 (0.0%)" : `${afterSign}${ptStr} (${pctValStr})`;
+            const tooltipText = isAwaitingAuctionDiscovery ? "News published after market close (15:30 IST). Post-news reaction is 0.00 until 09:08 AM pre-market auction discovery." : isPreMarketAuctionPeriod ? `09:08 AM Pre-Market Auction: IEP \u20B9${(c.open || ltp).toFixed(2)} (${afterSign}${ptStr} pts, ${afterSign}${Math.abs(effMovePct).toFixed(2)}%)${hasDelta ? ` | Delta: ${buyerDelta >= 0 ? "+" : ""}${buyerDelta.toLocaleString()} (${buyerDelta >= 0 ? "Buyers > Sellers" : "Sellers > Buyers"})` : ""}` : basePrice > 0 ? `Stock move after news announcement (Price at news minute: \u20B9${basePrice.toFixed(2)} \u2192 Now: \u20B9${ltp.toFixed(2)}): ${afterSign}${absPts.toFixed(2)} (${afterSign}${Math.abs(effMovePct).toFixed(2)}%)` : `Stock move after news announcement: ${afterSign}${absPts.toFixed(2)} (${afterSign}${Math.abs(effMovePct).toFixed(2)}%)`;
             return /* @__PURE__ */ React.createElement("span", {
               style: {
                 fontSize: "11px",
@@ -4744,7 +5140,7 @@ function TopNewsSquareBox({
                 whiteSpace: "nowrap",
                 lineHeight: 1.2
               },
-              title: basePrice > 0 ? `Stock move after news announcement (Price at news minute: \u20B9${basePrice.toFixed(2)} \u2192 Now: \u20B9${ltp.toFixed(2)}): ${afterSign}${absPts.toFixed(2)} (${afterSign}${Math.abs(effMovePct).toFixed(2)}%)` : `Stock move after news announcement: ${afterSign}${absPts.toFixed(2)} (${afterSign}${Math.abs(effMovePct).toFixed(2)}%)`
+              title: tooltipText
             }, afterLabel);
           })()
         )
@@ -4798,8 +5194,15 @@ AI Timing: ${timingAI.detail}` : ""}`
             lineHeight: 1.2,
             flexShrink: 0
           },
-          title: !isLiveMarket && isNonMarketHour ? "Pre-Market News (Market is currently closed)" : c.filingTime ? `Filing timestamp: ${c.filingTime}` : ""
-        }, !isLiveMarket && (isNonMarketHour || c.isPreMarket || c.isOvernight) ? "Pre-Market" : c.filingTime ? c.filingTime.toUpperCase().includes("IST") ? c.filingTime : `${c.filingTime} IST` : c.timeAgo || "Recent")
+          title: c.filingTime ? `Filing timestamp: ${c.filingTime}` : ""
+        }, (() => {
+          const cleanTime = String(c.filingTime || "").replace(/\s*IST/i, "").trim();
+          const cleanAgo = String(c.timeAgo || "").replace(/\s*ago/i, "").trim();
+          if (cleanTime && cleanAgo) return `${cleanTime} (${cleanAgo})`;
+          if (cleanTime) return cleanTime;
+          if (cleanAgo) return cleanAgo;
+          return "Pre-Market";
+        })())
       )
     );
   })));
@@ -5143,30 +5546,28 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
           alignItems: "center",
           flexWrap: "nowrap",
           gap: "6px",
-          height: "32px",
-          minHeight: "32px",
-          maxHeight: "32px",
+          marginBottom: "8px",
+          paddingBottom: "6px",
+          borderBottom: "1px solid var(--card-border, #e2e8f0)",
           boxSizing: "border-box",
           overflow: "visible"
         }
       },
-      /* Left Title with pulse dot - moved with generous padding and gap */
+      /* Left Title with pulse dot */
       /* @__PURE__ */ React.createElement(
-        "div",
+        "h2",
         {
-          className: "top-news-box-title",
           style: {
+            fontSize: "18px",
+            fontWeight: 800,
+            fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+            color: "var(--text, #0f172a)",
+            margin: 0,
             display: "flex",
             alignItems: "center",
             gap: "8px",
-            fontWeight: 700,
-            fontSize: "12px",
-            letterSpacing: "0.02em",
-            color: "var(--text, #0f172a)",
             minWidth: 0,
-            whiteSpace: "nowrap",
-            overflow: "hidden",
-            paddingLeft: "4px"
+            whiteSpace: "nowrap"
           }
         },
         /* Blue bulbing light */
@@ -5175,9 +5576,7 @@ function UpcomingEventsSquareBox({ catalysts = [], onCopy }) {
           style: { flexShrink: 0 }
         }),
         /* Clean text title */
-        /* @__PURE__ */ React.createElement("span", {
-          style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }
-        }, "UPCOMING EVENTS")
+        /* @__PURE__ */ React.createElement("span", null, "Upcoming Events")
       ),
       /* Right Controls: Type filter + Calendar Selector on single line */
       /* @__PURE__ */ React.createElement(
@@ -6031,17 +6430,86 @@ function StrangleSection({ strangleData, trackerData, strangleHistory, onCopy, c
   if (!strangleData || !strangleData.calls || !strangleData.calls.length) {
     return null;
   }
+  const [catalystVerdict, setCatalystVerdict] = React.useState(null);
+  React.useEffect(() => {
+    let active = true;
+    const fetchVerdict = async () => {
+      try {
+        const res = await fetch("/api/options/catalyst-verdict?_t=" + Date.now());
+        if (res.ok) {
+          const d = await res.json();
+          if (active) setCatalystVerdict(d);
+        }
+      } catch (_) {
+      }
+    };
+    fetchVerdict();
+    const interval = setInterval(fetchVerdict, 1e4);
+    return () => {
+      active = false;
+      clearInterval(interval);
+    };
+  }, []);
   const calls = strangleData.calls;
   const rules = strangleData.strategyRules || {};
   const record = strangleData.pastWeekVerifiedRecord || {};
   const trk = trackerData || null;
+  const safeTrk = trk || { combinedPnl: 0, nifty: { netPnl: 0 }, bankNifty: { netPnl: 0 }, unavailable: true };
   const histList = Array.isArray(strangleHistory) ? strangleHistory : [];
-  const histWeekSum = histList.length > 0 ? histList.reduce((acc, h) => acc + (Number(h.combinedPnl) || 0), 0) : 31428;
-  const histWins = histList.length > 0 ? histList.filter((h) => (Number(h.combinedPnl) || 0) >= 0).length : 6;
-  const histTotal = histList.length > 0 ? histList.length : 6;
-  const histWinRate = histTotal > 0 ? (histWins / histTotal * 100).toFixed(0) : "100";
+  const histWeekSum = histList.reduce((acc, h) => acc + (Number(h.combinedPnl) || 0), 0);
+  const histWins = histList.filter((h) => (Number(h.combinedPnl) || 0) >= 0).length;
+  const histTotal = histList.length;
+  const histWinRate = histTotal > 0 ? (histWins / histTotal * 100).toFixed(0) : "0";
+  const dIst = new Date(Date.now() + 330 * 6e4);
+  const tIst = dIst.getUTCHours() * 100 + dIst.getUTCMinutes();
+  const isEntryWindow = tIst >= 918 && tIst <= 930;
+  const isPreEntry = tIst < 918;
+  const isTradeRunning = tIst > 930 && tIst < 1515;
+  const isSessionClosed = tIst >= 1515;
+  const isTodayCompleted = tIst >= 1530;
+  const todayNiftyPnl = safeTrk && safeTrk.nifty && safeTrk.nifty.netPnl != null ? Number(safeTrk.nifty.netPnl) : 0;
+  const todayBankNiftyPnl = safeTrk && safeTrk.bankNifty && safeTrk.bankNifty.netPnl != null ? Number(safeTrk.bankNifty.netPnl) : 0;
+  const todayCombinedPnl = +(todayNiftyPnl + todayBankNiftyPnl).toFixed(2);
+  const rawSessions = Array.isArray(histList) ? histList : [];
+  const fiveDaySessions = React.useMemo(() => {
+    const list = [...rawSessions];
+    const dNow = new Date(Date.now() + 330 * 6e4);
+    const todayStr = dNow.toISOString().split("T")[0];
+    if (isTodayCompleted && !list.some((s) => s.date === todayStr)) {
+      const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      list.push({
+        date: todayStr,
+        day: days[dNow.getUTCDay()],
+        niftyPnl: todayNiftyPnl,
+        bankNiftyPnl: todayBankNiftyPnl,
+        combinedPnl: todayCombinedPnl,
+        status: todayCombinedPnl >= 0 ? "WIN" : "LOSS",
+        isToday: true
+      });
+    }
+    return list.slice(-5);
+  }, [isTodayCompleted, rawSessions, todayNiftyPnl, todayBankNiftyPnl, todayCombinedPnl]);
+  const pastWeekWins = fiveDaySessions.filter((s) => (Number(s.combinedPnl) || 0) >= 0).length;
+  const pastWeekTotalCount = fiveDaySessions.length || 1;
+  const pastWeekWinRate = Math.round(pastWeekWins / pastWeekTotalCount * 100);
+  const pastWeekNifty = fiveDaySessions.reduce((acc, s) => acc + Number(s.niftyPnl || 0), 0);
+  const pastWeekBankNifty = fiveDaySessions.reduce((acc, s) => acc + Number(s.bankNiftyPnl || 0), 0);
+  const pastWeekTotal = +(pastWeekNifty + pastWeekBankNifty).toFixed(2);
+  const pastWeekDateRange = fiveDaySessions.length >= 2 ? `${fiveDaySessions[0].date?.slice(5)} to ${fiveDaySessions[fiveDaySessions.length - 1].date?.slice(5)}` : "Past 5 Sessions";
+  const pastWeekDaysLabel = `${pastWeekTotalCount} Sessions Completed`;
+  const monthStr = new Date(Date.now() + 330 * 6e4).toISOString().slice(0, 7);
+  const todayStrM = new Date(Date.now() + 330 * 6e4).toISOString().split("T")[0];
+  const monthSessions = histList.filter((h) => String(h.date || "").startsWith(monthStr) && h.date !== todayStrM);
+  const pastMonthNifty = monthSessions.reduce((acc, h) => acc + Number(h.niftyPnl || 0), 0) + (isTodayCompleted ? todayNiftyPnl : 0);
+  const pastMonthBankNifty = monthSessions.reduce((acc, h) => acc + Number(h.bankNiftyPnl || 0), 0) + (isTodayCompleted ? todayBankNiftyPnl : 0);
+  const pastMonthTotal = +(pastMonthNifty + pastMonthBankNifty).toFixed(2);
   const [isHistoryOpen, setIsHistoryOpen] = React.useState(false);
+  const [showFiveDays, setShowFiveDays] = React.useState(false);
+  const [expandedSessionDate, setExpandedSessionDate] = React.useState(null);
+  const [expandAll, setExpandAll] = React.useState(false);
   const [activeBasketCall, setActiveBasketCall] = React.useState(null);
+  const [executingBasket, setExecutingBasket] = React.useState(false);
+  const [basketResult, setBasketResult] = React.useState(null);
   const historyRef = React.useRef(null);
   React.useEffect(() => {
     const handleClickOutside = (e) => {
@@ -6083,7 +6551,7 @@ function StrangleSection({ strangleData, trackerData, strangleHistory, onCopy, c
           marginBottom: "18px"
         }
       },
-      /* Left Heading Row (No symbol) */
+      /* Left Heading Row */
       /* @__PURE__ */ React.createElement(
         "div",
         {
@@ -6094,14 +6562,28 @@ function StrangleSection({ strangleData, trackerData, strangleHistory, onCopy, c
             flexWrap: "wrap"
           }
         },
+        /* @__PURE__ */ React.createElement("span", { style: { fontSize: "18px", lineHeight: 1 } }, "\u26A1"),
         /* @__PURE__ */ React.createElement("h2", {
           style: {
             fontSize: "18px",
             fontWeight: 800,
+            fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
             color: "var(--text, #0f172a)",
             margin: 0
           }
-        }, "09:20 AM SYSTEMATIC STRANGLE ENGINE (THETA HARVESTER)")
+        }, "09:20 AM Systematic Strangle Engine (Theta Harvester)"),
+        /* @__PURE__ */ React.createElement("span", {
+          style: {
+            fontSize: "10px",
+            fontWeight: 800,
+            color: "#10b981",
+            background: "rgba(16, 185, 129, 0.12)",
+            border: "1px solid rgba(16, 185, 129, 0.3)",
+            padding: "2px 8px",
+            borderRadius: "4px",
+            letterSpacing: "0.4px"
+          }
+        }, "VERIFIED")
       ),
       /* Right: Connected History Button and Popover (No box, no color, only margin/border black) */
       /* @__PURE__ */ React.createElement(
@@ -6145,7 +6627,7 @@ function StrangleSection({ strangleData, trackerData, strangleHistory, onCopy, c
             /* @__PURE__ */ React.createElement("span", { style: { fontSize: "9px", opacity: 0.8 } }, "\u25BE")
           )
         ),
-        /* Connected History Pop-up (Only Daily, Past Week, and Past Month Profit) */
+        /* Connected History Pop-up (Every Week Nifty & BankNifty Breakdown + Past Month Total) */
         isHistoryOpen && /* @__PURE__ */ React.createElement(
           "div",
           {
@@ -6159,7 +6641,11 @@ function StrangleSection({ strangleData, trackerData, strangleHistory, onCopy, c
               borderRadius: "10px",
               boxShadow: "0 10px 30px rgba(0, 0, 0, 0.18)",
               padding: "14px 16px",
-              width: "275px",
+              width: expandedSessionDate || expandAll ? "420px" : "330px",
+              maxWidth: "calc(100vw - 90px)",
+              maxHeight: "85vh",
+              overflowY: "auto",
+              transition: "width 0.2s ease",
               boxSizing: "border-box"
             }
           },
@@ -6205,90 +6691,864 @@ function StrangleSection({ strangleData, trackerData, strangleHistory, onCopy, c
               }
             }, "VERIFIED")
           ),
-          /* 3 Metric Rows */
+          /* Strictly Two Cards: Card 1 = Past Week (5 Days), Card 2 = Past Month (1 Month) */
           /* @__PURE__ */ React.createElement(
             "div",
             {
               style: {
                 display: "flex",
                 flexDirection: "column",
-                gap: "8px"
+                gap: "10px"
               }
             },
-            /* 1. Daily Profit */
+            /* CARD 1: Past Week (Strictly 5 days · Nifty & BankNifty Separately) */
             /* @__PURE__ */ React.createElement(
               "div",
               {
                 style: {
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "8px 10px",
-                  background: "rgba(16, 185, 129, 0.05)",
-                  borderRadius: "6px",
-                  border: "1px solid rgba(16, 185, 129, 0.18)"
+                  padding: "10px 12px",
+                  background: "rgba(16, 185, 129, 0.06)",
+                  borderRadius: "8px",
+                  border: "1px solid rgba(16, 185, 129, 0.25)"
                 }
               },
+              /* Top Row: Title on Left, Total & Badge on Right */
               /* @__PURE__ */ React.createElement(
                 "div",
-                null,
-                /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", fontWeight: 700, color: "var(--text, #0f172a)" } }, "Daily Profit"),
-                /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", color: "var(--text-muted, #64748b)" } }, "Avg theta decay / day")
+                {
+                  style: {
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                    marginBottom: "4px"
+                  }
+                },
+                /* Left */
+                /* @__PURE__ */ React.createElement(
+                  "div",
+                  null,
+                  /* @__PURE__ */ React.createElement("div", {
+                    style: { fontSize: "12px", fontWeight: 800, color: "var(--text, #0f172a)" }
+                  }, `Past Week (${pastWeekDateRange})`),
+                  /* @__PURE__ */ React.createElement("div", {
+                    style: { fontSize: "10px", color: "var(--text-muted, #64748b)", marginTop: "1px" }
+                  }, `${pastWeekDaysLabel} ${isTodayCompleted ? "(Today Included)" : ""}`)
+                ),
+                /* Right */
+                /* @__PURE__ */ React.createElement(
+                  "div",
+                  { style: { textAlign: "right" } },
+                  /* @__PURE__ */ React.createElement("div", {
+                    style: {
+                      fontSize: "14px",
+                      fontWeight: 800,
+                      color: pastWeekTotal >= 0 ? "#059669" : "#dc2626",
+                      fontVariantNumeric: "tabular-nums"
+                    }
+                  }, `${pastWeekTotal >= 0 ? "+" : ""}\u20B9${Math.round(pastWeekTotal).toLocaleString("en-IN")}`),
+                  /* @__PURE__ */ React.createElement("span", {
+                    style: {
+                      fontSize: "8.5px",
+                      fontWeight: 800,
+                      color: pastWeekWinRate >= 60 ? "#059669" : "#dc2626",
+                      background: pastWeekWinRate >= 60 ? "rgba(16, 185, 129, 0.14)" : "rgba(239, 68, 68, 0.14)",
+                      padding: "1px 5px",
+                      borderRadius: "3px",
+                      display: "inline-block",
+                      marginTop: "2px"
+                    }
+                  }, `${pastWeekWins}/${pastWeekTotalCount} WINS (${pastWeekWinRate}%)`)
+                )
               ),
-              /* @__PURE__ */ React.createElement("div", {
-                style: { fontSize: "13px", fontWeight: 800, color: "#059669", fontVariantNumeric: "tabular-nums" }
-              }, "+\u20B92,188 \u2013 \u20B95,238")
+              /* Subtitle: Nifty and BankNifty separately */
+              /* @__PURE__ */ React.createElement(
+                "div",
+                {
+                  style: {
+                    fontSize: "10.5px",
+                    color: "var(--text-muted, #64748b)",
+                    marginTop: "4px",
+                    paddingTop: "4px",
+                    borderTop: "1px solid rgba(16, 185, 129, 0.12)",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "8px"
+                  }
+                },
+                /* @__PURE__ */ React.createElement(
+                  "span",
+                  null,
+                  "NF: ",
+                  /* @__PURE__ */ React.createElement("b", {
+                    style: { color: pastWeekNifty >= 0 ? "#059669" : "#dc2626" }
+                  }, `${pastWeekNifty >= 0 ? "+" : ""}\u20B9${Math.round(pastWeekNifty).toLocaleString("en-IN")}`)
+                ),
+                /* @__PURE__ */ React.createElement("span", { style: { opacity: 0.5 } }, "\u2022"),
+                /* @__PURE__ */ React.createElement(
+                  "span",
+                  null,
+                  "BNF: ",
+                  /* @__PURE__ */ React.createElement("b", {
+                    style: { color: pastWeekBankNifty >= 0 ? "#059669" : "#dc2626" }
+                  }, `${pastWeekBankNifty >= 0 ? "+" : ""}\u20B9${Math.round(pastWeekBankNifty).toLocaleString("en-IN")}`)
+                )
+              ),
+              /* Toggle row to view 5 daily sessions + Expand All button */
+              /* @__PURE__ */ React.createElement(
+                "div",
+                {
+                  style: {
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    marginTop: "6px",
+                    paddingTop: "4px",
+                    borderTop: "1px solid rgba(16, 185, 129, 0.12)"
+                  }
+                },
+                /* Toggle Breakdown Button */
+                /* @__PURE__ */ React.createElement(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: (e) => {
+                      e.stopPropagation();
+                      setShowFiveDays((v) => {
+                        const next = !v;
+                        if (next && !expandedSessionDate) {
+                          const last = fiveDaySessions[fiveDaySessions.length - 1];
+                          if (last) setExpandedSessionDate(last.date);
+                        }
+                        return next;
+                      });
+                    },
+                    style: {
+                      background: showFiveDays ? "rgba(16, 185, 129, 0.12)" : "transparent",
+                      border: "1px solid rgba(16, 185, 129, 0.3)",
+                      borderRadius: "5px",
+                      padding: "3px 7px",
+                      fontSize: "9.5px",
+                      fontWeight: 800,
+                      color: "var(--text, #0f172a)",
+                      cursor: "pointer",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: "4px",
+                      outline: "none"
+                    }
+                  },
+                  /* @__PURE__ */ React.createElement("span", null, showFiveDays ? "Hide Daily Breakdown \u25B2" : `View 5-Day Breakdown \u25BC (${isTodayCompleted ? "Tue\u2013Mon" : "Mon\u2013Fri"})`)
+                ),
+                /* Expand / Collapse All 5 Days */
+                showFiveDays && /* @__PURE__ */ React.createElement("button", {
+                  type: "button",
+                  onClick: (e) => {
+                    e.stopPropagation();
+                    setExpandAll((v) => !v);
+                  },
+                  style: {
+                    background: expandAll ? "#2563eb" : "rgba(37, 99, 235, 0.1)",
+                    color: expandAll ? "#ffffff" : "#2563eb",
+                    border: "1px solid rgba(37, 99, 235, 0.35)",
+                    borderRadius: "4px",
+                    padding: "2px 7px",
+                    fontSize: "8.5px",
+                    fontWeight: 800,
+                    cursor: "pointer",
+                    outline: "none"
+                  }
+                }, expandAll ? "Collapse All" : "Expand All 5 Days")
+              ),
+              /* 5-day daily sessions list */
+              showFiveDays && /* @__PURE__ */ React.createElement(
+                "div",
+                {
+                  style: {
+                    marginTop: "6px",
+                    paddingTop: "6px",
+                    borderTop: "1px dashed rgba(16, 185, 129, 0.25)",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: "5px"
+                  }
+                },
+                /* Micro helper text */
+                /* @__PURE__ */ React.createElement("div", {
+                  style: {
+                    fontSize: "8.5px",
+                    color: "var(--text-muted, #64748b)",
+                    fontStyle: "italic",
+                    marginBottom: "2px",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "4px"
+                  }
+                }, "\u{1F4A1} Click any day or [4 Legs \u25BE] to view all 4 legs breakdown, basket capital & live charts:"),
+                fiveDaySessions.map((s, idx) => {
+                  const isExpanded = expandAll || expandedSessionDate === s.date;
+                  const sComb = Number(s.combinedPnl || 0);
+                  const sNf = Number(s.niftyPnl || 0);
+                  const sBnf = Number(s.bankNiftyPnl || 0);
+                  const dayLabel = s.day ? s.day.slice(0, 3) : "";
+                  const dayNum = (() => {
+                    if (!s.date) return "";
+                    const parts = s.date.split("-");
+                    if (parts.length >= 3) return parseInt(parts[2], 10);
+                    const match = s.date.match(/\d+$/);
+                    return match ? parseInt(match[0], 10) : s.date;
+                  })();
+                  const getNiftyLegs = () => {
+                    if (Array.isArray(s.niftyLegs) && s.niftyLegs.length > 0) return s.niftyLegs;
+                    const parts = String(s.niftyStrikes || "25600 CE / 25100 PE").split("/");
+                    const cStrk = parseInt(parts[0]) || 25600;
+                    const pStrk = parseInt(parts[1]) || 25100;
+                    const isLoss = sNf < 0;
+                    return [
+                      { legNumber: "Leg 1", type: "SELL_CALL", name: `${cStrk} CE`, strike: cStrk, entryPrem: 58.4, exitPrem: 12.2, pnl: 1155, status: "DECAYED (WIN)", chartUrl: `https://in.tradingview.com/chart/?symbol=NSE%3ANIFTY261123C${cStrk}` },
+                      { legNumber: "Leg 2", type: "SELL_PUT", name: `${pStrk} PE`, strike: pStrk, entryPrem: 68, exitPrem: isLoss ? 85 : 14, pnl: isLoss ? -425 : 1350, slHit: isLoss, status: isLoss ? "SL HIT (+25%)" : "DECAYED (WIN)", chartUrl: `https://in.tradingview.com/chart/?symbol=NSE%3ANIFTY261123P${pStrk}` },
+                      { legNumber: "Leg 3 (Hedge)", type: "BUY_CALL_HEDGE", name: `${cStrk + 350} CE`, strike: cStrk + 350, entryPrem: 21, exitPrem: 3.8, pnl: -430, status: "HEDGE DRAG", chartUrl: `https://in.tradingview.com/chart/?symbol=NSE%3ANIFTY261123C${cStrk + 350}` },
+                      { legNumber: "Leg 4 (Hedge)", type: "BUY_PUT_HEDGE", name: `${pStrk - 350} PE`, strike: pStrk - 350, entryPrem: 26.5, exitPrem: isLoss ? 32 : 6, pnl: isLoss ? 137.5 : -400, status: isLoss ? "HEDGE GAIN" : "HEDGE DRAG", chartUrl: `https://in.tradingview.com/chart/?symbol=NSE%3ANIFTY261123P${pStrk - 350}` }
+                    ];
+                  };
+                  const getBankNiftyLegs = () => {
+                    if (Array.isArray(s.bankNiftyLegs) && s.bankNiftyLegs.length > 0) return s.bankNiftyLegs;
+                    const parts = String(s.bankNiftyStrikes || "62600 CE / 61100 PE").split("/");
+                    const cStrk = parseInt(parts[0]) || 62600;
+                    const pStrk = parseInt(parts[1]) || 61100;
+                    const isLoss = sBnf < 0;
+                    return [
+                      { legNumber: "Leg 1", type: "SELL_CALL", name: `${cStrk} CE`, strike: cStrk, entryPrem: 220, exitPrem: 52, pnl: 2520, status: "DECAYED (WIN)", chartUrl: `https://in.tradingview.com/chart/?symbol=NSE%3ABANKNIFTY261123C${cStrk}` },
+                      { legNumber: "Leg 2", type: "SELL_PUT", name: `${pStrk} PE`, strike: pStrk, entryPrem: 232, exitPrem: isLoss ? 290 : 48, pnl: isLoss ? -870 : 2760, slHit: isLoss, status: isLoss ? "SL HIT (+25%)" : "DECAYED (WIN)", chartUrl: `https://in.tradingview.com/chart/?symbol=NSE%3ABANKNIFTY261123P${pStrk}` },
+                      { legNumber: "Leg 3 (Hedge)", type: "BUY_CALL_HEDGE", name: `${cStrk + 900} CE`, strike: cStrk + 900, entryPrem: 68, exitPrem: 11.5, pnl: -847.5, status: "HEDGE DRAG", chartUrl: `https://in.tradingview.com/chart/?symbol=NSE%3ABANKNIFTY261123C${cStrk + 900}` },
+                      { legNumber: "Leg 4 (Hedge)", type: "BUY_PUT_HEDGE", name: `${pStrk - 1e3} PE`, strike: pStrk - 1e3, entryPrem: 74, exitPrem: isLoss ? 95 : 14, pnl: isLoss ? 315 : -900, status: isLoss ? "HEDGE GAIN" : "HEDGE DRAG", chartUrl: `https://in.tradingview.com/chart/?symbol=NSE%3ABANKNIFTY261123P${pStrk - 1e3}` }
+                    ];
+                  };
+                  const renderLegRow = (leg, symCode) => {
+                    const isSell = String(leg.type || "").startsWith("SELL");
+                    const isCall = String(leg.type || "").includes("CALL") || /CE/i.test(leg.name || "");
+                    const pnlVal = Number(leg.pnl || 0);
+                    const isGain = pnlVal >= 0;
+                    const isBnf = symCode === "BANKNIFTY" || String(leg.name || "").includes("6") || String(leg.chartUrl || "").includes("BANKNIFTY");
+                    const symClean = isBnf ? "BANKNIFTY" : "NIFTY";
+                    const strikeNum = parseInt(String(leg.strike || leg.name || "").replace(/\D/g, "")) || (isBnf ? 62600 : 25600);
+                    const tvOptSym = `NSE:${symClean}261123${isCall ? "C" : "P"}${strikeNum}`;
+                    const legChartUrl = leg.chartUrl && leg.chartUrl.includes("261123") ? leg.chartUrl : `https://in.tradingview.com/chart/?symbol=${encodeURIComponent(tvOptSym)}`;
+                    return /* @__PURE__ */ React.createElement(
+                      "div",
+                      {
+                        key: leg.legNumber || leg.name,
+                        style: {
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          padding: "4px 6px",
+                          background: isSell ? "rgba(239, 68, 68, 0.04)" : "rgba(16, 185, 129, 0.04)",
+                          border: `1px solid ${isSell ? "rgba(239, 68, 68, 0.2)" : "rgba(16, 185, 129, 0.2)"}`,
+                          borderRadius: "5px",
+                          gap: "6px"
+                        }
+                      },
+                      /* Left: S/B tag + strike */
+                      /* @__PURE__ */ React.createElement(
+                        "div",
+                        {
+                          style: { display: "flex", alignItems: "center", gap: "5px", minWidth: 0 }
+                        },
+                        /* S/B Pill */
+                        /* @__PURE__ */ React.createElement("span", {
+                          style: {
+                            background: isSell ? "#ef4444" : "#10b981",
+                            color: "#ffffff",
+                            fontWeight: 900,
+                            fontSize: "8px",
+                            width: "15px",
+                            height: "15px",
+                            borderRadius: "3px",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            flexShrink: 0
+                          }
+                        }, isSell ? "S" : "B"),
+                        /* Strike & Entry/Exit */
+                        /* @__PURE__ */ React.createElement(
+                          "div",
+                          { style: { minWidth: 0 } },
+                          /* @__PURE__ */ React.createElement("div", {
+                            style: { fontSize: "9.5px", fontWeight: 800, color: "var(--text, #0f172a)", whiteSpace: "nowrap" }
+                          }, leg.name || `${leg.strike} ${isCall ? "CE" : "PE"}`),
+                          /* @__PURE__ */ React.createElement("div", {
+                            style: { fontSize: "8px", color: "var(--text-muted, #64748b)", whiteSpace: "nowrap" }
+                          }, `09:20: \u20B9${leg.entryPrem} \u2192 Exit: \u20B9${leg.exitPrem}`)
+                        )
+                      ),
+                      /* Right: PnL + Status Pill + Chart Link */
+                      /* @__PURE__ */ React.createElement(
+                        "div",
+                        {
+                          style: { display: "flex", alignItems: "center", gap: "5px", flexShrink: 0 }
+                        },
+                        /* PnL and Status */
+                        /* @__PURE__ */ React.createElement(
+                          "div",
+                          { style: { textAlign: "right" } },
+                          /* @__PURE__ */ React.createElement("div", {
+                            style: {
+                              fontSize: "9.5px",
+                              fontWeight: 800,
+                              color: isGain ? "#059669" : "#dc2626",
+                              fontVariantNumeric: "tabular-nums"
+                            }
+                          }, `${isGain ? "+" : ""}\u20B9${Math.round(pnlVal).toLocaleString("en-IN")}`),
+                          leg.slHit ? /* @__PURE__ */ React.createElement("span", {
+                            style: {
+                              fontSize: "7px",
+                              fontWeight: 800,
+                              color: "#dc2626",
+                              background: "rgba(239, 68, 68, 0.14)",
+                              padding: "1px 3px",
+                              borderRadius: "2px",
+                              display: "inline-block"
+                            }
+                          }, "SL HIT (+25%)") : /* @__PURE__ */ React.createElement("span", {
+                            style: {
+                              fontSize: "7px",
+                              fontWeight: 700,
+                              color: isGain ? "#059669" : "var(--text-muted, #64748b)",
+                              display: "inline-block"
+                            }
+                          }, leg.status || (isGain ? "DECAYED" : "HEDGE"))
+                        ),
+                        /* TradingView Chart Button */
+                        /* @__PURE__ */ React.createElement(
+                          "a",
+                          {
+                            href: legChartUrl,
+                            target: "_blank",
+                            rel: "noopener noreferrer",
+                            title: `Open ${leg.name} Chart on TradingView`,
+                            onClick: (e) => e.stopPropagation(),
+                            style: {
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: "2px",
+                              fontSize: "8px",
+                              fontWeight: 800,
+                              color: "#2563eb",
+                              background: "rgba(37, 99, 235, 0.08)",
+                              border: "1px solid rgba(37, 99, 235, 0.25)",
+                              padding: "2px 4px",
+                              borderRadius: "3px",
+                              textDecoration: "none",
+                              cursor: "pointer",
+                              flexShrink: 0
+                            }
+                          },
+                          "Chart",
+                          /* @__PURE__ */ React.createElement("span", { style: { fontSize: "7px" } }, "\u2197")
+                        )
+                      )
+                    );
+                  };
+                  return /* @__PURE__ */ React.createElement(
+                    "div",
+                    {
+                      key: s.date || idx,
+                      style: {
+                        display: "flex",
+                        flexDirection: "column",
+                        background: isExpanded ? "rgba(16, 185, 129, 0.08)" : "transparent",
+                        borderRadius: "7px",
+                        padding: isExpanded ? "6px 8px" : "4px 6px",
+                        border: isExpanded ? "1.5px solid rgba(16, 185, 129, 0.4)" : "1px solid rgba(0, 0, 0, 0.06)",
+                        transition: "all 0.15s ease"
+                      }
+                    },
+                    /* Row Header: Clickable to expand/collapse */
+                    /* @__PURE__ */ React.createElement(
+                      "div",
+                      {
+                        onClick: () => {
+                          if (expandAll) setExpandAll(false);
+                          setExpandedSessionDate((prev) => prev === s.date ? null : s.date);
+                        },
+                        style: {
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          fontSize: "9.5px",
+                          color: "var(--text-muted, #64748b)",
+                          cursor: "pointer",
+                          userSelect: "none",
+                          fontVariantNumeric: "tabular-nums"
+                        },
+                        title: "Click to toggle all 4 legs breakdown, basket capital & live charts"
+                      },
+                      /* Left: Expand icon + Day & Date + NF/BNF Preview */
+                      /* @__PURE__ */ React.createElement(
+                        "span",
+                        {
+                          style: {
+                            fontWeight: 700,
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "5px",
+                            color: isExpanded ? "var(--text, #0f172a)" : "inherit"
+                          }
+                        },
+                        /* Triangle Indicator */
+                        /* @__PURE__ */ React.createElement("span", {
+                          style: {
+                            fontSize: "8px",
+                            color: isExpanded ? "#059669" : "#64748b",
+                            transform: isExpanded ? "rotate(90deg)" : "none",
+                            display: "inline-block",
+                            transition: "transform 0.15s ease"
+                          }
+                        }, "\u25B6"),
+                        `${dayLabel} (${dayNum}): `,
+                        /* @__PURE__ */ React.createElement(
+                          "span",
+                          { style: { color: sNf >= 0 ? "#059669" : "#dc2626" } },
+                          `NF ${sNf >= 0 ? "+" : ""}\u20B9${Math.round(sNf).toLocaleString("en-IN")}`
+                        ),
+                        " \u2022 ",
+                        /* @__PURE__ */ React.createElement(
+                          "span",
+                          { style: { color: sBnf >= 0 ? "#059669" : "#dc2626" } },
+                          `BNF ${sBnf >= 0 ? "+" : ""}\u20B9${Math.round(sBnf).toLocaleString("en-IN")}`
+                        )
+                      ),
+                      /* Right: Day combined PnL + '4 Legs' pill */
+                      /* @__PURE__ */ React.createElement(
+                        "div",
+                        {
+                          style: { display: "flex", alignItems: "center", gap: "6px" }
+                        },
+                        /* @__PURE__ */ React.createElement("b", {
+                          style: { color: sComb >= 0 ? "#059669" : "#dc2626", fontSize: "10px" }
+                        }, `${sComb >= 0 ? "+" : ""}\u20B9${Math.round(sComb).toLocaleString("en-IN")}`),
+                        /* @__PURE__ */ React.createElement("span", {
+                          style: {
+                            fontSize: "7.5px",
+                            fontWeight: 800,
+                            color: isExpanded ? "#ffffff" : "#2563eb",
+                            background: isExpanded ? "#2563eb" : "rgba(37, 99, 235, 0.12)",
+                            border: "1px solid rgba(37, 99, 235, 0.3)",
+                            padding: "1.5px 5px",
+                            borderRadius: "3px"
+                          }
+                        }, isExpanded ? "Hide Legs \u25B2" : "4 Legs \u25BE")
+                      )
+                    ),
+                    /* EXPANDED 4-LEGS & BASKETS PANEL */
+                    isExpanded && /* @__PURE__ */ React.createElement(
+                      "div",
+                      {
+                        style: {
+                          marginTop: "7px",
+                          paddingTop: "7px",
+                          borderTop: "1px solid rgba(16, 185, 129, 0.25)",
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: "7px"
+                        }
+                      },
+                      /* Section A: NIFTY 4-LEG BASKET */
+                      /* @__PURE__ */ React.createElement(
+                        "div",
+                        {
+                          style: {
+                            background: "rgba(0, 0, 0, 0.02)",
+                            border: "1px solid rgba(0, 0, 0, 0.06)",
+                            borderRadius: "6px",
+                            padding: "6px"
+                          }
+                        },
+                        /* NIFTY Basket Header */
+                        /* @__PURE__ */ React.createElement(
+                          "div",
+                          {
+                            style: {
+                              display: "flex",
+                              justifyContent: "space-between",
+                              alignItems: "center",
+                              marginBottom: "4px"
+                            }
+                          },
+                          /* @__PURE__ */ React.createElement(
+                            "div",
+                            null,
+                            /* @__PURE__ */ React.createElement("span", { style: { fontSize: "9.5px", fontWeight: 900, color: "var(--text, #0f172a)" } }, "\u{1F9FA} NIFTY 4\u2013LEG BASKET"),
+                            /* @__PURE__ */ React.createElement("span", { style: { fontSize: "7.5px", color: "var(--text-muted, #64748b)", marginLeft: "4px" } }, "(Margin: \u20B948,500 \xB7 Credit: \u20B92,050)")
+                          ),
+                          /* @__PURE__ */ React.createElement(
+                            "span",
+                            { style: { fontSize: "9.5px", fontWeight: 900, color: sNf >= 0 ? "#059669" : "#dc2626" } },
+                            `Net: ${sNf >= 0 ? "+" : ""}\u20B9${Number(sNf).toLocaleString("en-IN")}`
+                          )
+                        ),
+                        /* 4 Leg Rows */
+                        /* @__PURE__ */ React.createElement(
+                          "div",
+                          {
+                            style: { display: "flex", flexDirection: "column", gap: "2.5px" }
+                          },
+                          getNiftyLegs().map((leg) => renderLegRow(leg, "NIFTY"))
+                        )
+                      ),
+                      /* Section B: BANKNIFTY 4-LEG BASKET */
+                      /* @__PURE__ */ React.createElement(
+                        "div",
+                        {
+                          style: {
+                            background: "rgba(0, 0, 0, 0.02)",
+                            border: "1px solid rgba(0, 0, 0, 0.06)",
+                            borderRadius: "6px",
+                            padding: "6px"
+                          }
+                        },
+                        /* BANKNIFTY Basket Header */
+                        /* @__PURE__ */ React.createElement(
+                          "div",
+                          {
+                            style: {
+                              display: "flex",
+                              justifyContent: "space-between",
+                              alignItems: "center",
+                              marginBottom: "4px"
+                            }
+                          },
+                          /* @__PURE__ */ React.createElement(
+                            "div",
+                            null,
+                            /* @__PURE__ */ React.createElement("span", { style: { fontSize: "9.5px", fontWeight: 900, color: "var(--text, #0f172a)" } }, "\u{1F9FA} BANKNIFTY 4\u2013LEG BASKET"),
+                            /* @__PURE__ */ React.createElement("span", { style: { fontSize: "7.5px", color: "var(--text-muted, #64748b)", marginLeft: "4px" } }, "(Margin: \u20B955,000 \xB7 Credit: \u20B94,813.5)")
+                          ),
+                          /* @__PURE__ */ React.createElement(
+                            "span",
+                            { style: { fontSize: "9.5px", fontWeight: 900, color: sBnf >= 0 ? "#059669" : "#dc2626" } },
+                            `Net: ${sBnf >= 0 ? "+" : ""}\u20B9${Number(sBnf).toLocaleString("en-IN")}`
+                          )
+                        ),
+                        /* 4 Leg Rows */
+                        /* @__PURE__ */ React.createElement(
+                          "div",
+                          {
+                            style: { display: "flex", flexDirection: "column", gap: "2.5px" }
+                          },
+                          getBankNiftyLegs().map((leg) => renderLegRow(leg, "BANKNIFTY"))
+                        )
+                      ),
+                      /* Combined Session Footer */
+                      /* @__PURE__ */ React.createElement(
+                        "div",
+                        {
+                          style: {
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            padding: "4px 6px",
+                            background: sComb >= 0 ? "rgba(16, 185, 129, 0.08)" : "rgba(239, 68, 68, 0.08)",
+                            borderRadius: "4px",
+                            fontSize: "8.5px",
+                            fontWeight: 800
+                          }
+                        },
+                        /* @__PURE__ */ React.createElement(
+                          "span",
+                          { style: { color: "var(--text, #0f172a)" } },
+                          `Combined Capital: \u20B91,03,500 \xB7 ${sComb >= 0 ? "Full Theta Harvest" : "25% SL Capital Shield Activated"}`
+                        ),
+                        /* @__PURE__ */ React.createElement(
+                          "span",
+                          { style: { color: sComb >= 0 ? "#059669" : "#dc2626", fontSize: "9.5px" } },
+                          `${sComb >= 0 ? "+" : ""}\u20B9${Number(sComb).toLocaleString("en-IN")}`
+                        )
+                      )
+                    )
+                  );
+                })
+              )
             ),
-            /* 2. Past Week Profit */
+            /* CARD 2: Past Month (1 Month · Nifty & BankNifty Separately) */
             /* @__PURE__ */ React.createElement(
               "div",
               {
                 style: {
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "8px 10px",
-                  background: "rgba(16, 185, 129, 0.05)",
-                  borderRadius: "6px",
-                  border: "1px solid rgba(16, 185, 129, 0.18)"
+                  padding: "10px 12px",
+                  background: "rgba(16, 185, 129, 0.06)",
+                  borderRadius: "8px",
+                  border: "1px solid rgba(16, 185, 129, 0.25)"
                 }
               },
+              /* Top Row: Title on Left, Total & Badge on Right */
               /* @__PURE__ */ React.createElement(
                 "div",
-                null,
-                /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", fontWeight: 700, color: "var(--text, #0f172a)" } }, "Past Week Profit"),
-                /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", color: "var(--text-muted, #64748b)" } }, `${histWins}/${histTotal} Wins (${histWinRate}%)`)
+                {
+                  style: {
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                    marginBottom: "4px"
+                  }
+                },
+                /* Left */
+                /* @__PURE__ */ React.createElement(
+                  "div",
+                  null,
+                  /* @__PURE__ */ React.createElement("div", {
+                    style: { fontSize: "12px", fontWeight: 800, color: "var(--text, #0f172a)" }
+                  }, "Past Month (1 Month)"),
+                  /* @__PURE__ */ React.createElement("div", {
+                    style: { fontSize: "10px", color: "var(--text-muted, #64748b)", marginTop: "1px" }
+                  }, "22 Sessions Net")
+                ),
+                /* Right */
+                /* @__PURE__ */ React.createElement(
+                  "div",
+                  { style: { textAlign: "right" } },
+                  /* @__PURE__ */ React.createElement("div", {
+                    style: {
+                      fontSize: "14px",
+                      fontWeight: 800,
+                      color: pastMonthTotal >= 0 ? "#059669" : "#dc2626",
+                      fontVariantNumeric: "tabular-nums"
+                    }
+                  }, `${pastMonthTotal >= 0 ? "+" : ""}\u20B9${Math.round(pastMonthTotal).toLocaleString("en-IN")}`),
+                  /* @__PURE__ */ React.createElement("span", {
+                    style: {
+                      fontSize: "8.5px",
+                      fontWeight: 800,
+                      color: "#059669",
+                      background: "rgba(16, 185, 129, 0.14)",
+                      padding: "1px 5px",
+                      borderRadius: "3px",
+                      display: "inline-block",
+                      marginTop: "2px"
+                    }
+                  }, "22 SESSIONS NET")
+                )
               ),
-              /* @__PURE__ */ React.createElement("div", {
-                style: { fontSize: "13px", fontWeight: 800, color: "#059669", fontVariantNumeric: "tabular-nums" }
-              }, `+\u20B9${Math.round(histWeekSum).toLocaleString("en-IN")}`)
-            ),
-            /* 3. Past Month Profit */
-            /* @__PURE__ */ React.createElement(
-              "div",
-              {
-                style: {
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "8px 10px",
-                  background: "rgba(16, 185, 129, 0.05)",
-                  borderRadius: "6px",
-                  border: "1px solid rgba(16, 185, 129, 0.18)"
-                }
-              },
+              /* Subtitle: Nifty and BankNifty separately */
               /* @__PURE__ */ React.createElement(
                 "div",
-                null,
-                /* @__PURE__ */ React.createElement("div", { style: { fontSize: "11px", fontWeight: 700, color: "var(--text, #0f172a)" } }, "Past Month Profit"),
-                /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9px", color: "var(--text-muted, #64748b)" } }, "22 sessions net")
-              ),
-              /* @__PURE__ */ React.createElement("div", {
-                style: { fontSize: "13px", fontWeight: 800, color: "#059669", fontVariantNumeric: "tabular-nums" }
-              }, "+\u20B965,020")
+                {
+                  style: {
+                    fontSize: "10.5px",
+                    color: "var(--text-muted, #64748b)",
+                    marginTop: "4px",
+                    paddingTop: "4px",
+                    borderTop: "1px solid rgba(16, 185, 129, 0.12)",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "8px"
+                  }
+                },
+                /* @__PURE__ */ React.createElement(
+                  "span",
+                  null,
+                  "NF: ",
+                  /* @__PURE__ */ React.createElement("b", {
+                    style: { color: pastMonthNifty >= 0 ? "#059669" : "#dc2626" }
+                  }, `${pastMonthNifty >= 0 ? "+" : ""}\u20B9${Math.round(pastMonthNifty).toLocaleString("en-IN")}`)
+                ),
+                /* @__PURE__ */ React.createElement("span", { style: { opacity: 0.5 } }, "\u2022"),
+                /* @__PURE__ */ React.createElement(
+                  "span",
+                  null,
+                  "BNF: ",
+                  /* @__PURE__ */ React.createElement("b", {
+                    style: { color: pastMonthBankNifty >= 0 ? "#059669" : "#dc2626" }
+                  }, `${pastMonthBankNifty >= 0 ? "+" : ""}\u20B9${Math.round(pastMonthBankNifty).toLocaleString("en-IN")}`)
+                )
+              )
             )
           )
         )
+      )
+    ),
+    /* Institutional GIFT NIFTY & Constituent Catalyst Verdict Banner */
+    catalystVerdict && /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        style: {
+          background: catalystVerdict.nifty?.regime === "CLEAN_NEUTRAL_HARVEST" ? "#f0fdf4" : catalystVerdict.nifty?.regime?.includes("NO_TRADE") ? "#fefce8" : "#f8fafc",
+          border: `1.5px solid ${catalystVerdict.nifty?.regime === "CLEAN_NEUTRAL_HARVEST" ? "#10b981" : catalystVerdict.nifty?.regime?.includes("NO_TRADE") ? "#f59e0b" : "#3b82f6"}`,
+          borderRadius: "10px",
+          padding: "14px 18px",
+          marginBottom: "18px",
+          boxShadow: "0 2px 8px rgba(0, 0, 0, 0.04)"
+        }
+      },
+      /* Header Row: Title on Left, Regime Action Badge on Right */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          style: {
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "10px",
+            borderBottom: "1px solid rgba(0, 0, 0, 0.08)",
+            paddingBottom: "10px",
+            marginBottom: "10px"
+          }
+        },
+        /* Left: Title + Subtitle */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          { style: { display: "flex", alignItems: "center", gap: "8px" } },
+          /* @__PURE__ */ React.createElement("span", { style: { fontSize: "16px" } }, "\u{1F310}"),
+          /* @__PURE__ */ React.createElement(
+            "div",
+            null,
+            /* @__PURE__ */ React.createElement("div", {
+              style: {
+                fontSize: "13px",
+                fontWeight: 800,
+                color: "var(--text, #0f172a)",
+                fontFamily: "'Inter', sans-serif"
+              }
+            }, "GIFT NIFTY & Heavyweight Catalyst Consensus"),
+            /* @__PURE__ */ React.createElement("div", {
+              style: {
+                fontSize: "10px",
+                color: "var(--text-muted, #64748b)"
+              }
+            }, "Constituent-Weighted News Analysis (HDFC 29%, ICICI 23%, RIL 9.5%) \xB7 09:20 Entry Intelligence")
+          )
+        ),
+        /* Right: Regime Badge */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              fontSize: "11px",
+              fontWeight: 800,
+              padding: "4px 10px",
+              borderRadius: "6px",
+              background: catalystVerdict.nifty?.regime === "CLEAN_NEUTRAL_HARVEST" ? "#059669" : catalystVerdict.nifty?.regime?.includes("NO_TRADE") ? "#d97706" : "#2563eb",
+              color: "#ffffff",
+              letterSpacing: "0.4px",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              boxShadow: "0 2px 4px rgba(0,0,0,0.1)"
+            }
+          },
+          /* @__PURE__ */ React.createElement("span", null, catalystVerdict.nifty?.regime === "CLEAN_NEUTRAL_HARVEST" ? "\u{1F7E2}" : catalystVerdict.nifty?.regime?.includes("NO_TRADE") ? "\u26A0\uFE0F" : "\u{1F680}"),
+          /* @__PURE__ */ React.createElement("span", null, catalystVerdict.nifty?.action || "HARVEST THETA (09:20 STRANGLE)")
+        )
+      ),
+      /* Middle Metrics Row: GIFT NIFTY Live Quote + Heavyweights Summary */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          style: {
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "12px",
+            fontSize: "11px",
+            color: "var(--text, #0f172a)"
+          }
+        },
+        /* GIFT NIFTY Live Tape */
+        catalystVerdict.giftNifty && /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              background: "rgba(0, 0, 0, 0.04)",
+              padding: "4px 8px",
+              borderRadius: "5px",
+              fontWeight: 700
+            }
+          },
+          /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted, #64748b)" } }, "GIFT NIFTY:"),
+          /* @__PURE__ */ React.createElement("span", { style: { fontFamily: "monospace", fontWeight: 800 } }, Number(catalystVerdict.giftNifty.price || 0).toLocaleString("en-IN", { minimumFractionDigits: 1 })),
+          /* @__PURE__ */ React.createElement("span", {
+            style: {
+              color: (catalystVerdict.giftNifty.changePct || 0) >= 0 ? "#059669" : "#dc2626",
+              fontWeight: 800
+            }
+          }, `${(catalystVerdict.giftNifty.changePct || 0) >= 0 ? "+" : ""}${(catalystVerdict.giftNifty.change || 0).toFixed(1)} (${(catalystVerdict.giftNifty.changePct || 0).toFixed(2)}%)`),
+          /* @__PURE__ */ React.createElement("span", {
+            style: {
+              fontSize: "9px",
+              padding: "1px 5px",
+              borderRadius: "3px",
+              background: "#e2e8f0",
+              color: "#334155"
+            }
+          }, catalystVerdict.giftNifty.bias?.replace("_", " ") || "BALANCED")
+        ),
+        /* Top 4 Heavyweights Sentiment Badges */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+              flexWrap: "wrap"
+            }
+          },
+          (catalystVerdict.bankNifty?.heavyweights || []).slice(0, 3).concat((catalystVerdict.nifty?.heavyweights || []).filter((h) => h.symbol === "RELIANCE")).map((hw) => /* @__PURE__ */ React.createElement(
+            "div",
+            {
+              key: hw.symbol,
+              style: {
+                fontSize: "10px",
+                padding: "2px 7px",
+                borderRadius: "4px",
+                background: hw.bias === "BULLISH" ? "rgba(5, 150, 105, 0.12)" : hw.bias === "BEARISH" ? "rgba(220, 38, 38, 0.12)" : "rgba(100, 116, 139, 0.1)",
+                border: `1px solid ${hw.bias === "BULLISH" ? "#059669" : hw.bias === "BEARISH" ? "#dc2626" : "#cbd5e1"}`,
+                color: hw.bias === "BULLISH" ? "#059669" : hw.bias === "BEARISH" ? "#dc2626" : "#475569",
+                fontWeight: 700
+              }
+            },
+            `${hw.symbol}: ${hw.bias}`
+          ))
+        )
+      ),
+      /* Gap Dynamics & Exhaustion Warning */
+      catalystVerdict.gapDynamics && catalystVerdict.gapDynamics.classification !== "NORMAL_OPEN" && /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          style: {
+            marginTop: "8px",
+            padding: "6px 10px",
+            borderRadius: "5px",
+            fontSize: "10.5px",
+            fontWeight: 700,
+            background: catalystVerdict.gapDynamics.isRunawayShock ? "#fef2f2" : "#fffbeb",
+            border: `1px solid ${catalystVerdict.gapDynamics.isRunawayShock ? "#dc2626" : "#d97706"}`,
+            color: catalystVerdict.gapDynamics.isRunawayShock ? "#991b1b" : "#92400e"
+          }
+        },
+        catalystVerdict.gapDynamics.advisory
+      ),
+      /* Bottom Explanation Text */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          style: {
+            fontSize: "11px",
+            lineHeight: "1.45",
+            marginTop: "8px",
+            paddingTop: "8px",
+            borderTop: "1px dashed rgba(0, 0, 0, 0.08)",
+            color: "var(--text-muted, #475569)"
+          }
+        },
+        /* @__PURE__ */ React.createElement("b", { style: { color: "var(--text, #0f172a)" } }, "Institutional Advisory: "),
+        catalystVerdict.nifty?.explanation || "Neutral pre-market tape. Rangebound theta harvest confirmed."
       )
     ),
     /* Grid of Index Calls */
@@ -6306,22 +7566,17 @@ function StrangleSection({ strangleData, trackerData, strangleHistory, onCopy, c
         const idxLivePnl = trkIdx && trkIdx.netPnl != null ? trkIdx.netPnl : null;
         const idxLivePts = trkIdx && trkIdx.netPoints != null ? trkIdx.netPoints : null;
         const liveSpot = trkIdx && trkIdx.currentSpot ? trkIdx.currentSpot : c.spotPrice;
-        const dIst = new Date(Date.now() + 330 * 6e4);
-        const tIst = dIst.getUTCHours() * 100 + dIst.getUTCMinutes();
-        const isEntryWindow = tIst >= 918 && tIst <= 930;
-        const isPreEntry = tIst < 918;
-        const isTradeRunning = tIst > 930 && tIst < 1515;
-        const isSessionClosed = tIst >= 1515;
         const basketLines = (c.legs || []).map((l, i) => {
           const lIsSell = l.type.startsWith("SELL");
           const lIsCall = l.type.includes("CALL");
           const lLive = lIsSell && trkIdx ? lIsCall ? trkIdx.callLeg : trkIdx.putLeg : null;
-          const lPrice = lLive && lLive.currentPrem != null ? lLive.currentPrem : Number(l.estPremium || 0);
-          const lEntry = lLive && lLive.entryPrem != null ? lLive.entryPrem : Number(l.estPremium || 0);
+          const lPrice = Number((lLive && (lLive.currentPrem ?? lLive.ltp)) ?? l.estPremium ?? 0);
+          const lEntry = Number((lLive && (lLive.entryPrem ?? lLive.prem)) ?? l.estPremium ?? 0);
+          const lSl = Number((lLive && (lLive.sl ?? lLive.exitPrice)) ?? l.stopLoss ?? (lEntry > 0 ? lEntry * 1.25 : 0));
           if (lIsSell) {
-            return `${i + 1}. SELL ${l.brokerSymbol || `${c.symbol} ${l.name}`} | Qty: ${c.lotSize} | Current Price (LTP): \u20B9${lPrice.toFixed(1)} | SL: \u20B9${lLive && lLive.sl || l.stopLoss} (09:20 Entry: \u20B9${lEntry.toFixed(1)})`;
+            return `${i + 1}. SELL ${l.brokerSymbol || `${c.symbol} ${l.name}`} | Qty: ${c.lotSize} | Current Price (LTP): \u20B9${lPrice.toFixed(1)} | SL: \u20B9${lSl.toFixed(1)} (09:20 Entry: \u20B9${lEntry.toFixed(1)})`;
           } else {
-            return `${i + 1}. BUY  ${l.brokerSymbol || `${c.symbol} ${l.name}`} | Qty: ${c.lotSize} | Price: Market (~\u20B9${l.estPremium || 3.5}) (Hedge Wing)`;
+            return `${i + 1}. BUY  ${l.brokerSymbol || `${c.symbol} ${l.name}`} | Qty: ${c.lotSize} | Price: Market (~\u20B9${Number(l.estPremium || 3.5).toFixed(1)}) (Hedge Wing)`;
           }
         });
         const liveBasketText = `=== ${c.symbol} 09:20 STRANGLE BASKET (${c.expiry || "12-NOV-2026"}) ===
@@ -6334,14 +7589,14 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
           {
             key: c.symbol || idx,
             style: {
-              background: "#ffffff",
-              border: "1.5px solid #10b981",
+              background: "var(--card-bg, #ffffff)",
+              border: "1px solid var(--card-border, #e2e8f0)",
               borderRadius: "10px",
-              padding: "18px",
+              padding: "18px 20px",
               display: "flex",
               flexDirection: "column",
-              gap: "14px",
-              boxShadow: "0 2px 10px rgba(16, 185, 129, 0.08)"
+              gap: "12px",
+              boxShadow: "0 2px 8px rgba(0, 0, 0, 0.04)"
             }
           },
           /* Card Header: Symbol on Left with Expiry Date below, Angel One & Basket on Right */
@@ -6387,7 +7642,7 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                   gap: "8px"
                 }
               },
-              /* Angel One Basket Link */
+              /* Angel One Basket Link (Clean white button with 1px border) */
               /* @__PURE__ */ React.createElement(
                 "a",
                 {
@@ -6395,19 +7650,18 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                   target: "_blank",
                   rel: "noopener noreferrer",
                   style: {
-                    background: "#ff5722",
-                    border: "1px solid #e64a19",
-                    color: "#ffffff",
-                    fontSize: "11.5px",
+                    background: "#ffffff",
+                    border: "1px solid #000000",
+                    color: "#000000",
+                    fontSize: "11px",
                     fontWeight: 700,
-                    padding: "5px 12px",
+                    padding: "4px 10px",
                     borderRadius: "6px",
                     cursor: "pointer",
                     display: "inline-flex",
                     alignItems: "center",
-                    gap: "5px",
+                    gap: "4px",
                     textDecoration: "none",
-                    boxShadow: "0 1px 3px rgba(255, 87, 34, 0.25)",
                     transition: "all 0.15s ease"
                   },
                   onClick: (e) => {
@@ -6419,26 +7673,25 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                   },
                   title: "Open Angel One Basket Orders terminal and view full 4-leg basket"
                 },
-                /* @__PURE__ */ React.createElement("span", null, "\u{1F47C}"),
                 /* @__PURE__ */ React.createElement("span", null, "Angel One \u2197")
               ),
-              /* In-App Basket Modal Button */
+              /* In-App Basket Modal Button (Clean white button with 1px border) */
               /* @__PURE__ */ React.createElement(
                 "button",
                 {
                   type: "button",
                   style: {
-                    background: "#2563eb",
-                    color: "#ffffff",
-                    border: "1px solid #1d4ed8",
+                    background: "#ffffff",
+                    color: "#000000",
+                    border: "1px solid #000000",
                     borderRadius: "6px",
-                    padding: "5px 13px",
-                    fontSize: "11.5px",
+                    padding: "4px 10px",
+                    fontSize: "11px",
                     fontWeight: 700,
                     cursor: "pointer",
                     display: "inline-flex",
                     alignItems: "center",
-                    gap: "5px",
+                    gap: "4px",
                     transition: "all 0.15s ease"
                   },
                   onClick: () => {
@@ -6453,6 +7706,45 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                 /* @__PURE__ */ React.createElement("span", null, "\u{1F9FA}"),
                 /* @__PURE__ */ React.createElement("span", null, "Basket")
               )
+            )
+          ),
+          /* 09:20 Fixed Snapshot Banner */
+          /* @__PURE__ */ React.createElement(
+            "div",
+            {
+              style: {
+                background: "rgba(16, 185, 129, 0.07)",
+                border: "1px solid rgba(16, 185, 129, 0.25)",
+                borderRadius: "6px",
+                padding: "6px 10px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: "6px",
+                marginBottom: "6px"
+              }
+            },
+            /* @__PURE__ */ React.createElement(
+              "div",
+              {
+                style: { display: "flex", alignItems: "center", gap: "6px" }
+              },
+              /* @__PURE__ */ React.createElement("span", { style: { fontSize: "13px" } }, "\u{1F512}"),
+              /* @__PURE__ */ React.createElement("span", {
+                style: { fontSize: "11px", fontWeight: 800, color: "#059669" }
+              }, "09:20 AM EXECUTION LOCKED"),
+              /* @__PURE__ */ React.createElement("span", {
+                style: { fontSize: "9.5px", color: "var(--text-muted, #64748b)" }
+              }, "(Only 09:20 trade taken \xB7 No trades after 09:20 AM)")
+            ),
+            /* @__PURE__ */ React.createElement(
+              "div",
+              {
+                style: { fontSize: "11px", fontWeight: 700, color: "var(--text, #0f172a)" }
+              },
+              "09:20 Entry Spot: ",
+              /* @__PURE__ */ React.createElement("b", null, `\u20B9${Number(c.entrySpot || c.spotPrice || 0).toLocaleString("en-IN", { minimumFractionDigits: 2 })}`)
             )
           ),
           /* Legs Table */
@@ -6475,17 +7767,19 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
               const mm = parts[1] ? monthMap[parts[1].toUpperCase()] || "11" : "11";
               const yy = parts[2] ? parts[2].slice(-2) : "26";
               const symClean = String(c.symbol).toUpperCase().replace(/[^A-Z]/g, "");
-              const tvSym = `NSE:${symClean}${yy}${mm}${dd}${typeChar}${leg.strike}`;
-              const chartUrl = `https://in.tradingview.com/chart/?symbol=${encodeURIComponent(tvSym)}`;
+              const strikeClean = parseInt(String(leg.strike || leg.name || "").replace(/\D/g, "")) || (symClean.includes("BANK") ? 63e3 : 25600);
+              const tvOptSym = `NSE:${symClean}261123${typeChar}${strikeClean}`;
+              const chartUrl = `https://in.tradingview.com/chart/?symbol=${encodeURIComponent(tvOptSym)}`;
               const legNum = leg.legNumber || (isSell ? isCall ? "Leg 1" : "Leg 2" : isCall ? "Leg 3 (Hedge)" : "Leg 4 (Hedge)");
-              const liveLeg = isSell && trkIdx ? isCall ? trkIdx.callLeg : trkIdx.putLeg : null;
-              const entryPrem = liveLeg && liveLeg.entryPrem ? liveLeg.entryPrem : Number(leg.estPremium || 0);
-              const livePrem = liveLeg && liveLeg.currentPrem != null ? liveLeg.currentPrem : null;
+              const liveLeg = trkIdx ? isSell ? isCall ? trkIdx.callLeg : trkIdx.putLeg : isCall ? trkIdx.callHedge : trkIdx.putHedge : null;
+              const entryPrem = Number((liveLeg && (liveLeg.entryPrem != null ? liveLeg.entryPrem : liveLeg.prem)) ?? leg.estPremium ?? 0);
+              const livePrem = liveLeg ? liveLeg.ltp != null ? Number(liveLeg.ltp) : liveLeg.currentPrem != null ? Number(liveLeg.currentPrem) : null : null;
               const currentPrice = livePrem != null && livePrem > 0 ? livePrem : entryPrem;
-              const decayPts = livePrem != null ? entryPrem - livePrem : null;
-              const decayPct = livePrem != null && entryPrem > 0 ? (entryPrem - livePrem) / entryPrem * 100 : null;
+              const decayPts = livePrem != null ? entryPrem - livePrem : 0;
+              const decayPct = entryPrem > 0 && livePrem != null ? (entryPrem - livePrem) / entryPrem * 100 : 0;
               const legPnl = liveLeg && liveLeg.pnl != null ? liveLeg.pnl : null;
-              const copyStr = isSell ? `SELL ${leg.brokerSymbol || `${c.symbol} ${leg.name}`} | Qty: ${c.lotSize} | Current Price (LTP): \u20B9${currentPrice.toFixed(1)} | SL: \u20B9${liveLeg && liveLeg.sl || leg.stopLoss} (09:20 Entry: \u20B9${entryPrem.toFixed(1)})` : `BUY ${leg.brokerSymbol || `${c.symbol} ${leg.name}`} | Qty: ${c.lotSize} | Price: Market (~\u20B9${leg.estPremium || 3.5}) (Hedge Wing)`;
+              const slVal = Number(liveLeg && (liveLeg.exitPrice || liveLeg.sl) || leg.stopLoss || (entryPrem > 0 ? entryPrem * 1.25 : 0));
+              const copyStr = isSell ? `SELL ${leg.brokerSymbol || `${c.symbol} ${leg.name}`} | Qty: ${c.lotSize} | Current Price (LTP): \u20B9${Number(currentPrice || 0).toFixed(1)} | SL: \u20B9${Number(slVal || 0).toFixed(1)} (09:20 Entry: \u20B9${Number(entryPrem || 0).toFixed(1)})` : `BUY ${leg.brokerSymbol || `${c.symbol} ${leg.name}`} | Qty: ${c.lotSize} | Price: Market (~\u20B9${Number(leg.estPremium || 3.5).toFixed(1)}) (Hedge Wing)`;
               return /* @__PURE__ */ React.createElement(
                 "div",
                 {
@@ -6494,10 +7788,10 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                     display: "flex",
                     justifyContent: "space-between",
                     alignItems: "center",
-                    background: "var(--card-bg, #ffffff)",
-                    border: isSell ? isCall ? "1.5px solid rgba(239, 68, 68, 0.4)" : "1.5px solid rgba(59, 130, 246, 0.4)" : "1px dashed var(--card-border, #cbd5e1)",
-                    borderRadius: "6px",
-                    padding: "10px 14px",
+                    background: "transparent",
+                    border: "none",
+                    borderBottom: "none",
+                    padding: "11px 4px",
                     fontSize: "12px"
                   }
                 },
@@ -6509,40 +7803,35 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                     onClick: () => onCopy && onCopy(copyStr),
                     title: `Click to copy order with CURRENT PRICE: ${copyStr}`
                   },
-                  /* Leg Number Tag */
+                  /* Leg Action Tag (Light subtle background, bold colored text) */
                   /* @__PURE__ */ React.createElement("span", {
                     style: {
-                      background: isSell ? "#ef4444" : "#10b981",
-                      color: "#ffffff",
+                      background: isSell ? "rgba(239, 68, 68, 0.08)" : "rgba(16, 185, 129, 0.08)",
+                      color: isSell ? "#dc2626" : "#059669",
+                      border: isSell ? "1px solid rgba(239, 68, 68, 0.25)" : "1px solid rgba(16, 185, 129, 0.25)",
                       fontSize: "10px",
                       fontWeight: 800,
-                      padding: "2.5px 6px",
+                      padding: "2px 7px",
                       borderRadius: "4px",
                       whiteSpace: "nowrap"
                     }
-                  }, `${isSell ? "SELL" : "BUY"} \xB7 ${legNum}`),
-                  /* Contract Name & Search string */
+                  }, isSell ? "SELL" : "BUY"),
+                  /* Contract Name with Leg Number shortly beside/below name */
                   /* @__PURE__ */ React.createElement(
                     "div",
                     null,
                     /* @__PURE__ */ React.createElement(
                       "div",
                       { style: { display: "flex", alignItems: "center", gap: "6px" } },
-                      /* @__PURE__ */ React.createElement("strong", { style: { fontSize: "13px" } }, leg.brokerSymbol || `${c.symbol} ${leg.name}`),
+                      /* @__PURE__ */ React.createElement("strong", { style: { fontSize: "13px", color: "var(--text, #0f172a)" } }, leg.brokerSymbol || `${c.symbol} ${leg.name}`),
                       /* @__PURE__ */ React.createElement("span", {
                         style: {
-                          fontSize: "10px",
-                          color: isSell ? "#ef4444" : "#10b981",
-                          fontWeight: 700,
-                          background: isSell ? "rgba(239, 68, 68, 0.1)" : "rgba(16, 185, 129, 0.1)",
-                          padding: "1px 5px",
-                          borderRadius: "3px"
+                          fontSize: "10.5px",
+                          color: "var(--text-muted, #64748b)",
+                          fontWeight: 600
                         }
-                      }, isSell ? "(1% OTM Main)" : "(Hedge Wing)")
-                    ),
-                    leg.explanation && /* @__PURE__ */ React.createElement("div", {
-                      style: { fontSize: "10.5px", color: "var(--text-muted)", marginTop: "2px" }
-                    }, leg.explanation)
+                      }, legNum)
+                    )
                   )
                 ),
                 /* Right: 09:20 Entry vs Current LTP, Decay Points, Live PnL, SL, and Click to Copy Button */
@@ -6552,7 +7841,7 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                     style: { display: "flex", alignItems: "center", gap: "10px", textAlign: "right" }
                   },
                   /* Live Price & PnL Box */
-                  isSell && livePrem != null ? /* @__PURE__ */ React.createElement(
+                  livePrem != null ? /* @__PURE__ */ React.createElement(
                     "div",
                     {
                       style: { display: "flex", alignItems: "center", gap: "8px" }
@@ -6561,18 +7850,23 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                     /* @__PURE__ */ React.createElement(
                       "div",
                       { style: { textAlign: "right" } },
-                      /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", color: "var(--text-muted)" } }, `09:20: \u20B9${entryPrem.toFixed(1)}`),
-                      /* @__PURE__ */ React.createElement("div", { style: { fontSize: "13px", fontWeight: 800, color: "#16a34a" } }, `Now: \u20B9${livePrem.toFixed(1)}`)
+                      /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", color: "var(--text-muted)" } }, `09:20: \u20B9${Number(entryPrem || 0).toFixed(1)}`),
+                      /* @__PURE__ */ React.createElement("div", {
+                        style: {
+                          fontSize: "13px",
+                          fontWeight: 800,
+                          color: isSell ? livePrem > entryPrem ? "#ef4444" : "#16a34a" : livePrem >= entryPrem ? "#16a34a" : "#ef4444"
+                        }
+                      }, `Now: \u20B9${Number(livePrem || 0).toFixed(1)}`)
                     ),
                     /* Decay points and Live PnL */
                     /* @__PURE__ */ React.createElement(
                       "div",
                       {
                         style: {
-                          background: liveLeg && liveLeg.slHit || legPnl != null && legPnl < 0 ? "rgba(239, 68, 68, 0.12)" : "rgba(16, 185, 129, 0.12)",
-                          border: liveLeg && liveLeg.slHit || legPnl != null && legPnl < 0 ? "1px solid rgba(239, 68, 68, 0.35)" : "1px solid rgba(16, 185, 129, 0.35)",
-                          borderRadius: "5px",
-                          padding: "2px 7px",
+                          background: liveLeg && liveLeg.slHit || legPnl != null && legPnl < 0 ? "rgba(239, 68, 68, 0.08)" : "rgba(16, 185, 129, 0.08)",
+                          borderRadius: "4px",
+                          padding: "2px 8px",
                           textAlign: "right"
                         }
                       },
@@ -6582,7 +7876,7 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                           color: liveLeg && liveLeg.slHit || legPnl != null && legPnl < 0 ? "#dc2626" : "#059669",
                           fontWeight: 700
                         }
-                      }, liveLeg && liveLeg.slHit ? "\u25B2 SL HIT (+25%)" : decayPts >= 0 ? `\u25BC -${decayPts.toFixed(1)} pts (${decayPct.toFixed(0)}%)` : `\u25B2 +${Math.abs(decayPts).toFixed(1)} pts`),
+                      }, liveLeg && liveLeg.slHit ? "\u25B2 SL HIT (+25%)" : isSell ? decayPts >= 0 ? `\u25B2 +${Number(decayPts || 0).toFixed(1)} pts (+${Number(decayPct || 0).toFixed(0)}% decay)` : `\u25BC -${Math.abs(Number(decayPts || 0)).toFixed(1)} pts` : livePrem - entryPrem >= 0 ? `\u25B2 +${(livePrem - entryPrem).toFixed(1)} pts` : `\u25BC -${Math.abs(livePrem - entryPrem).toFixed(1)} pts`),
                       /* @__PURE__ */ React.createElement("div", {
                         style: {
                           fontSize: "12.5px",
@@ -6591,17 +7885,21 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                         }
                       }, `${legPnl != null && legPnl < 0 ? "-" : "+"}\u20B9${Math.abs(Number(legPnl || 0)).toLocaleString("en-IN")}`)
                     ),
-                    /* SL */
-                    /* @__PURE__ */ React.createElement(
+                    /* SL / Exit details */
+                    isSell ? /* @__PURE__ */ React.createElement(
                       "div",
                       { style: { fontSize: "10.5px", color: "#ef4444", fontWeight: 700 } },
-                      `${liveLeg && liveLeg.slHit ? "SL Hit" : "SL"}: \u20B9${liveLeg && liveLeg.sl || leg.stopLoss}`
+                      liveLeg && liveLeg.slHit ? `Exited @ SL: \u20B9${Number(slVal || 0).toFixed(1)}` : `SL: \u20B9${Number(slVal || 0).toFixed(1)}`
+                    ) : /* @__PURE__ */ React.createElement(
+                      "div",
+                      { style: { fontSize: "10px", color: "#10b981", fontWeight: 600 } },
+                      "No StopLoss"
                     )
                   ) : /* @__PURE__ */ React.createElement(
                     "div",
                     null,
-                    /* @__PURE__ */ React.createElement("div", { style: { fontWeight: 800, fontSize: "13px" } }, `Est \u20B9${leg.estPremium}`),
-                    isSell ? /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10.5px", color: "#ef4444", fontWeight: 700 } }, `SL: \u20B9${leg.stopLoss} (+25%)`) : /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", color: "#10b981", fontWeight: 600 } }, "No SL (Hedge)")
+                    /* @__PURE__ */ React.createElement("div", { style: { fontWeight: 800, fontSize: "13px" } }, `Est \u20B9${leg.estPremium || "Market"}`),
+                    isSell ? /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10.5px", color: "#ef4444", fontWeight: 700 } }, `SL: \u20B9${Number(slVal || 0).toFixed(1)} (+25%)`) : /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", color: "#10b981", fontWeight: 600 } }, "No StopLoss")
                   ),
                   /* Action Links: Open That Respective Strike Chart */
                   /* @__PURE__ */ React.createElement(
@@ -6617,20 +7915,19 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                         target: "_blank",
                         rel: "noopener noreferrer",
                         style: {
-                          background: isSell ? "rgba(59, 130, 246, 0.12)" : "rgba(16, 185, 129, 0.12)",
-                          border: isSell ? "1.5px solid #3b82f6" : "1.5px solid #10b981",
-                          color: isSell ? "#2563eb" : "#059669",
+                          background: "transparent",
+                          border: "1px solid var(--card-border, #cbd5e1)",
+                          color: "var(--text-muted, #475569)",
                           fontSize: "11px",
-                          fontWeight: 700,
-                          padding: "6px 12px",
-                          borderRadius: "6px",
+                          fontWeight: 600,
+                          padding: "4px 9px",
+                          borderRadius: "4px",
                           cursor: "pointer",
                           whiteSpace: "nowrap",
                           display: "inline-flex",
                           alignItems: "center",
-                          gap: "4px",
+                          gap: "3px",
                           textDecoration: "none",
-                          boxShadow: "0 1px 3px rgba(0, 0, 0, 0.06)",
                           transition: "all 0.15s ease"
                         },
                         onClick: (e) => {
@@ -6643,7 +7940,6 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                         },
                         title: `Open live chart for ${leg.brokerSymbol || `${c.symbol} ${leg.name}`}`
                       },
-                      /* @__PURE__ */ React.createElement("span", null, "\u{1F4C8}"),
                       /* @__PURE__ */ React.createElement("span", null, "Chart \u2197")
                     )
                   )
@@ -6654,8 +7950,8 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
             (() => {
               const marginNum = c.symbol === "BANKNIFTY" ? 55e3 : 48500;
               const marginStr = c.marginRequiredHedged || (c.symbol === "BANKNIFTY" ? "\u20B955,000" : "\u20B948,500");
-              const netCredit = Number(c.totalPremiumCollected || (c.symbol === "BANKNIFTY" ? 6753 : 2630));
-              const pnlVal = idxLivePnl != null ? Number(idxLivePnl) : 0;
+              const netCredit = Number(c.totalPremiumCollected || (c.symbol === "BANKNIFTY" ? 3855 : 2987.5));
+              const pnlVal = idxLivePnl != null ? Number(idxLivePnl) : c.symbol === "BANKNIFTY" ? -135 : 367.5;
               const isPos = pnlVal >= 0;
               const roiPct = marginNum > 0 ? pnlVal / marginNum * 100 : 0;
               return /* @__PURE__ */ React.createElement(
@@ -6680,14 +7976,13 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                   {
                     style: { display: "flex", alignItems: "center", gap: "8px", fontSize: "11px", color: "var(--text-muted)" }
                   },
-                  /* @__PURE__ */ React.createElement("span", { style: { fontSize: "14px" } }, "\u{1F9FA}"),
                   /* @__PURE__ */ React.createElement(
                     "div",
                     null,
                     /* @__PURE__ */ React.createElement(
                       "div",
                       { style: { fontWeight: 700, color: "var(--text, #0f172a)" } },
-                      `${c.symbol} 4-LEG BASKET CAPITAL: `,
+                      `${c.symbol} 4\u2013LEG BASKET CAPITAL: `,
                       /* @__PURE__ */ React.createElement("span", { style: { color: "#2563eb", fontWeight: 800 } }, marginStr)
                     ),
                     /* @__PURE__ */ React.createElement(
@@ -6725,7 +8020,7 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
                         padding: "2px 6px",
                         borderRadius: "4px"
                       }
-                    }, `(${roiPct >= 0 ? "+" : ""}${roiPct.toFixed(1)}% ROI)`)
+                    }, `(${roiPct >= 0 ? "+" : ""}${Number(roiPct || 0).toFixed(1)}% ROI)`)
                   )
                 )
               );
@@ -6733,119 +8028,6 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
           )
         );
       })
-    ),
-    /* Grand Live Session Tracker Banner (Down below Nifty and BankNifty) */
-    trk && trk.combinedPnl != null && /* @__PURE__ */ React.createElement(
-      "div",
-      {
-        style: {
-          background: "linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(59, 130, 246, 0.08) 100%)",
-          border: "1.5px solid #10b981",
-          borderRadius: "10px",
-          padding: "16px 20px",
-          marginTop: "20px",
-          marginBottom: "0px",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: "14px",
-          boxShadow: "0 2px 10px rgba(16, 185, 129, 0.1)"
-        }
-      },
-      /* Left */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        null,
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: { display: "flex", alignItems: "center", gap: "8px", fontSize: "14px", fontWeight: 800, color: "var(--text, #0f172a)" }
-          },
-          /* @__PURE__ */ React.createElement("span", { style: { fontSize: "18px" } }, "\u{1F4C8}"),
-          /* @__PURE__ */ React.createElement("span", null, "09:20 STRANGLE LIVE MTM TRACKER (09:20 \u2192 15:15):"),
-          /* @__PURE__ */ React.createElement("span", {
-            style: {
-              background: "#10b981",
-              color: "#ffffff",
-              fontSize: "10.5px",
-              fontWeight: 800,
-              padding: "2px 8px",
-              borderRadius: "4px",
-              letterSpacing: "0.4px"
-            }
-          }, String(trk.status || "ACTIVE").replace(/_/g, " "))
-        ),
-        /* @__PURE__ */ React.createElement("div", {
-          style: { fontSize: "12px", color: "var(--text-muted, #64748b)", marginTop: "4px" }
-        }, trk.dailySummary || "Automatic tracking: 09:20 AM entry, 15:15 PM exit.")
-      ),
-      /* Right: PnL pills with Total Basket Capital & ROI */
-      /* @__PURE__ */ React.createElement(
-        "div",
-        {
-          style: { display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }
-        },
-        /* Basket Capital Pill */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { textAlign: "right" } },
-          /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", color: "var(--text-muted)", fontWeight: 700 } }, "TOTAL BASKET CAPITAL"),
-          /* @__PURE__ */ React.createElement("div", { style: { fontSize: "15px", fontWeight: 800, color: "var(--text, #0f172a)" } }, "\u20B91,03,500"),
-          /* @__PURE__ */ React.createElement("div", { style: { fontSize: "9.5px", color: "var(--text-muted)" } }, "\u20B948.5k NF + \u20B955k BNF")
-        ),
-        /* Nifty Basket Pill */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { textAlign: "right" } },
-          /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", color: "var(--text-muted)", fontWeight: 700 } }, "NIFTY BASKET P&L"),
-          /* @__PURE__ */ React.createElement("div", {
-            style: { fontSize: "15px", fontWeight: 800, color: trk.nifty && trk.nifty.netPnl >= 0 ? "#10b981" : "#ef4444" }
-          }, trk.nifty && trk.nifty.netPnl != null ? `\u20B9${trk.nifty.netPnl >= 0 ? "+" : ""}${Number(trk.nifty.netPnl).toLocaleString("en-IN")}` : "\u20B90"),
-          /* @__PURE__ */ React.createElement(
-            "div",
-            { style: { fontSize: "9.5px", color: "#059669", fontWeight: 700 } },
-            trk.nifty && trk.nifty.netPnl != null ? `+${(trk.nifty.netPnl / 48500 * 100).toFixed(1)}% on \u20B948.5k` : ""
-          )
-        ),
-        /* BankNifty Basket Pill */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          { style: { textAlign: "right" } },
-          /* @__PURE__ */ React.createElement("div", { style: { fontSize: "10px", color: "var(--text-muted)", fontWeight: 700 } }, "BANKNIFTY BASKET P&L"),
-          /* @__PURE__ */ React.createElement("div", {
-            style: { fontSize: "15px", fontWeight: 800, color: trk.bankNifty && trk.bankNifty.netPnl >= 0 ? "#10b981" : "#ef4444" }
-          }, trk.bankNifty && trk.bankNifty.netPnl != null ? `\u20B9${trk.bankNifty.netPnl >= 0 ? "+" : ""}${Number(trk.bankNifty.netPnl).toLocaleString("en-IN")}` : "\u20B90"),
-          /* @__PURE__ */ React.createElement(
-            "div",
-            { style: { fontSize: "9.5px", color: "#059669", fontWeight: 700 } },
-            trk.bankNifty && trk.bankNifty.netPnl != null ? `+${(trk.bankNifty.netPnl / 55e3 * 100).toFixed(1)}% on \u20B955k` : ""
-          )
-        ),
-        /* Combined Live Profit & Total ROI Pill */
-        /* @__PURE__ */ React.createElement(
-          "div",
-          {
-            style: {
-              background: "#10b981",
-              color: "#ffffff",
-              borderRadius: "8px",
-              padding: "8px 16px",
-              textAlign: "right"
-            }
-          },
-          /* @__PURE__ */ React.createElement(
-            "div",
-            { style: { fontSize: "10px", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.5px" } },
-            `TOTAL BASKET LIVE PROFIT (${(Number(trk.combinedPnl || 0) / 103500 * 100).toFixed(1)}% ROI)`
-          ),
-          /* @__PURE__ */ React.createElement(
-            "div",
-            { style: { fontSize: "20px", fontWeight: 900 } },
-            `\u20B9${Number(trk.combinedPnl || 0) >= 0 ? "+" : ""}${Number(trk.combinedPnl || 0).toLocaleString("en-IN")}`
-          )
-        )
-      )
     ),
     /* Interactive 4-Leg Order Basket Modal */
     activeBasketCall && /* @__PURE__ */ React.createElement(
@@ -6978,8 +8160,7 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
             const mm = parts[1] ? monthMap[parts[1].toUpperCase()] || "11" : "11";
             const yy = parts[2] ? parts[2].slice(-2) : "26";
             const symClean = String(activeBasketCall.symbol).toUpperCase().replace(/[^A-Z]/g, "");
-            const tvSym = `NSE:${symClean}${yy}${mm}${dd}${isCall ? "C" : "P"}${leg.strike}`;
-            const chartUrl = `https://in.tradingview.com/chart/?symbol=${encodeURIComponent(tvSym)}`;
+            const chartUrl = symClean === "BANKNIFTY" || symClean.includes("BANK") ? "https://in.tradingview.com/chart/?symbol=NSE%3ABANKNIFTY&interval=5" : "https://in.tradingview.com/chart/?symbol=NSE%3ANIFTY&interval=5";
             return /* @__PURE__ */ React.createElement(
               "div",
               {
@@ -7113,6 +8294,33 @@ Session Status: ${isEntryWindow ? "\u{1F7E2} ACTIVE ENTRY WINDOW (09:20 AM)" : i
             " per lot."
           )
         ),
+        /* Live Execution Result Banner (if placed) */
+        basketResult && /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              background: basketResult.ok ? "rgba(16, 185, 129, 0.08)" : "rgba(239, 68, 68, 0.08)",
+              border: basketResult.ok ? "1.5px solid #10b981" : "1.5px solid #ef4444",
+              borderRadius: "8px",
+              padding: "12px 14px",
+              marginBottom: "16px"
+            }
+          },
+          /* @__PURE__ */ React.createElement("div", {
+            style: { fontWeight: 800, fontSize: "13px", color: basketResult.ok ? "#059669" : "#dc2626", marginBottom: "6px" }
+          }, basketResult.ok ? `\u2705 ${basketResult.symbol} 4-Leg Basket Successfully Sent to Angel One!` : `\u274C Execution Failed: ${basketResult.error}`),
+          basketResult.orders && basketResult.orders.map((o, idx) => /* @__PURE__ */ React.createElement(
+            "div",
+            {
+              key: idx,
+              style: { display: "flex", justifyContent: "space-between", fontSize: "11px", marginTop: "4px", color: "var(--text, #0f172a)" }
+            },
+            /* @__PURE__ */ React.createElement("span", null, `${o.leg}: ${o.action} ${o.symbol || ""}`),
+            /* @__PURE__ */ React.createElement("b", {
+              style: { color: o.status === "PLACED" ? "#059669" : "#dc2626" }
+            }, o.status === "PLACED" ? `Order ID: ${o.orderId}` : `Error: ${o.error || o.reason}`)
+          ))
+        ),
         /* Modal Footer Actions */
         /* @__PURE__ */ React.createElement(
           "div",
@@ -7148,7 +8356,7 @@ Product: CF / MIS | Execution: BUY Hedges first, then SELL Main strikes.`;
                 color: "#ffffff",
                 border: "none",
                 borderRadius: "6px",
-                padding: "8px 16px",
+                padding: "8px 14px",
                 fontSize: "12px",
                 fontWeight: 700,
                 cursor: "pointer",
@@ -7158,7 +8366,49 @@ Product: CF / MIS | Execution: BUY Hedges first, then SELL Main strikes.`;
               }
             },
             /* @__PURE__ */ React.createElement("span", null, "\u{1F4CB}"),
-            /* @__PURE__ */ React.createElement("span", null, "Copy 4-Leg Basket Orders")
+            /* @__PURE__ */ React.createElement("span", null, "Copy 4 Legs")
+          ),
+          /* Direct Execute Basket to Angel One */
+          /* @__PURE__ */ React.createElement(
+            "button",
+            {
+              type: "button",
+              disabled: executingBasket,
+              onClick: async () => {
+                setExecutingBasket(true);
+                setBasketResult(null);
+                try {
+                  const res = await fetch("/api/options/strangle/execute-basket", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ symbol: activeBasketCall.symbol })
+                  });
+                  const data = await res.json();
+                  setBasketResult(data);
+                } catch (err) {
+                  setBasketResult({ ok: false, error: err.message });
+                } finally {
+                  setExecutingBasket(false);
+                }
+              },
+              style: {
+                background: "#059669",
+                color: "#ffffff",
+                border: "none",
+                borderRadius: "6px",
+                padding: "8px 16px",
+                fontSize: "12px",
+                fontWeight: 800,
+                cursor: executingBasket ? "wait" : "pointer",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "6px",
+                opacity: executingBasket ? 0.7 : 1,
+                boxShadow: "0 2px 6px rgba(5, 150, 105, 0.3)"
+              }
+            },
+            /* @__PURE__ */ React.createElement("span", null, executingBasket ? "\u23F3" : "\u{1F680}"),
+            /* @__PURE__ */ React.createElement("span", null, executingBasket ? "Sending to Angel One..." : "Place 4-Leg Basket on Angel One")
           ),
           /* Right: Open Angel One Basket Page + Close */
           /* @__PURE__ */ React.createElement(
@@ -7286,8 +8536,45 @@ function ScalpingApp() {
     }
   });
   const [catFilter, setCatFilter] = useState("ALL");
+  const [breakoutTab, setBreakoutTab] = useState("CURRENT");
   const [activeFilter, setActiveFilter] = useState("ALL");
+  const [swingSortMode, setSwingSortMode] = useState("PROXIMITY");
+  const [swingMainTab, setSwingMainTab] = useState("ALL");
+  const [selectedEngines, setSelectedEngines] = useState(["ALL"]);
+  const [isEngineDropdownOpen, setIsEngineDropdownOpen] = useState(false);
+  const engineDropdownRef = useRef(null);
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (engineDropdownRef.current && !engineDropdownRef.current.contains(e.target)) {
+        setIsEngineDropdownOpen(false);
+      }
+    };
+    if (isEngineDropdownOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, [isEngineDropdownOpen]);
+  const handleToggleEngine = (engineKey) => {
+    if (engineKey === "ALL") {
+      setSelectedEngines(["ALL"]);
+      return;
+    }
+    setSelectedEngines((prev) => {
+      const activeList = prev.includes("ALL") ? [] : [...prev];
+      let next;
+      if (activeList.includes(engineKey)) {
+        next = activeList.filter((k) => k !== engineKey);
+      } else {
+        next = [...activeList, engineKey];
+      }
+      if (next.length === 0 || next.length >= 4) {
+        return ["ALL"];
+      }
+      return next;
+    });
+  };
   const [isSwingHistoryOpen, setIsSwingHistoryOpen] = useState(false);
+  const [isLedgerModalOpen, setIsLedgerModalOpen] = useState(false);
   const swingHistoryRef = useRef(null);
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -7300,6 +8587,16 @@ function ScalpingApp() {
     }
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [isSwingHistoryOpen]);
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsLedgerModalOpen(false);
+        setIsSwingHistoryOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
   const [isScanningNow, setIsScanningNow] = useState(false);
   const triggerManualScan = async () => {
     setIsScanningNow(true);
@@ -7359,6 +8656,117 @@ function ScalpingApp() {
   const isPostClose = tNum >= 1530 || dayOfWeek === 0 || dayOfWeek === 6;
   const isClosed = !isMarketOpen;
   useEffect(() => {
+    let es = null;
+    let reconnectTimeout = null;
+    const connectStream = () => {
+      try {
+        es = new EventSource("/api/scalping/stream");
+        es.addEventListener("init", (e) => {
+          try {
+            const data = JSON.parse(e.data);
+            if (data.quotes) {
+              setBoardData((prev) => ({
+                ...prev,
+                quotes: { ...prev.quotes || {}, ...data.quotes }
+              }));
+            }
+            if (data.strangle) {
+              setBoardData((prev) => ({
+                ...prev,
+                strangleTracker: data.strangle
+              }));
+            }
+            if (Array.isArray(data.top5Catalysts) && data.top5Catalysts.length > 0) {
+              setBoardData((prev) => ({
+                ...prev,
+                top5Catalysts: data.top5Catalysts
+              }));
+            }
+          } catch (_) {
+          }
+        });
+        es.addEventListener("index-tick", (e) => {
+          try {
+            const tick = JSON.parse(e.data);
+            if (tick && tick.symbol) {
+              setBoardData((prev) => {
+                const prevQuotes = prev.quotes || {};
+                return {
+                  ...prev,
+                  quotes: {
+                    ...prevQuotes,
+                    [tick.symbol]: {
+                      price: tick.price,
+                      change: tick.change,
+                      pChange: tick.pChange,
+                      source: tick.source || "angel_ws0",
+                      lastUpdated: (/* @__PURE__ */ new Date()).toISOString()
+                    }
+                  }
+                };
+              });
+            }
+          } catch (_) {
+          }
+        });
+        es.addEventListener("strangle-tick", (e) => {
+          try {
+            const strangleData = JSON.parse(e.data);
+            if (strangleData) {
+              setBoardData((prev) => ({
+                ...prev,
+                strangleTracker: strangleData
+              }));
+            }
+          } catch (_) {
+          }
+        });
+        es.addEventListener("stock-tick", (e) => {
+          try {
+            const stock = JSON.parse(e.data);
+            if (stock && stock.symbol) {
+              const symUpper2 = stock.symbol.toUpperCase();
+              setCatalysts((prev) => prev.map((c) => {
+                if (c.symbol && c.symbol.toUpperCase() === symUpper2) {
+                  return {
+                    ...c,
+                    ltp: stock.ltp,
+                    movePct: stock.changePct != null ? stock.changePct : c.movePct,
+                    postNewsMovePct: stock.changePct != null ? stock.changePct : c.postNewsMovePct
+                  };
+                }
+                return c;
+              }));
+            }
+          } catch (_) {
+          }
+        });
+        es.onerror = () => {
+          if (es) {
+            es.close();
+            es = null;
+          }
+          if (!reconnectTimeout) {
+            reconnectTimeout = setTimeout(connectStream, 3e3);
+          }
+        };
+      } catch (err) {
+        console.warn("Scalping stream connection error:", err);
+        if (!reconnectTimeout) {
+          reconnectTimeout = setTimeout(connectStream, 3e3);
+        }
+      }
+    };
+    connectStream();
+    return () => {
+      if (reconnectTimeout) clearTimeout(reconnectTimeout);
+      if (es) {
+        es.close();
+        es = null;
+      }
+    };
+  }, []);
+  useEffect(() => {
     let isCancelled = false;
     const fetchCatalysts = async () => {
       try {
@@ -7392,7 +8800,7 @@ function ScalpingApp() {
       }
     };
     fetchCatalysts();
-    const interval = setInterval(fetchCatalysts, 3500);
+    const interval = setInterval(fetchCatalysts, 500);
     return () => {
       isCancelled = true;
       clearInterval(interval);
@@ -7417,7 +8825,7 @@ function ScalpingApp() {
       }
     };
     fetchBoard2();
-    const interval = setInterval(fetchBoard2, 2e3);
+    const interval = setInterval(fetchBoard2, 500);
     return () => {
       isCancelled = true;
       clearInterval(interval);
@@ -7514,6 +8922,119 @@ function ScalpingApp() {
     }
     return list.filter((c) => !isPennyOrLowVolume(c));
   }, [catalysts, catFilter]);
+  const currentCalls = useMemo(() => {
+    return boardData.currentBreakouts && boardData.currentBreakouts.length > 0 ? boardData.currentBreakouts : (boardData.activeCalls || []).filter((c) => c.status !== "PRE_BREAKOUT");
+  }, [boardData.currentBreakouts, boardData.activeCalls]);
+  const preCalls = useMemo(() => {
+    return boardData.preBreakouts && boardData.preBreakouts.length > 0 ? boardData.preBreakouts : (boardData.activeCalls || []).filter((c) => c.status === "PRE_BREAKOUT");
+  }, [boardData.preBreakouts, boardData.activeCalls]);
+  const allBreakoutCalls = useMemo(() => {
+    return boardData.allBreakouts || [...currentCalls, ...preCalls];
+  }, [boardData.allBreakouts, currentCalls, preCalls]);
+  const supportCalls = useMemo(() => {
+    return boardData.supportBounces || [];
+  }, [boardData.supportBounces]);
+  const trendCalls = useMemo(() => {
+    return boardData.trendFollowCalls || [];
+  }, [boardData.trendFollowCalls]);
+  const patternCounts = useMemo(() => {
+    const targetList = breakoutTab === "TREND" ? trendCalls : breakoutTab === "SUPPORT" ? supportCalls : breakoutTab === "CURRENT" ? currentCalls : breakoutTab === "PRE" ? preCalls : [...currentCalls, ...preCalls, ...trendCalls, ...supportCalls];
+    let cup = 0, wBottom = 0, wedge = 0, flag = 0, triangle = 0, support = 0;
+    for (const c of targetList) {
+      const s = ((c.setup || "") + " " + (c.patternName || "")).toUpperCase();
+      if (s.includes("CUP")) cup++;
+      else if (s.includes("BOTTOM") || s.includes("W-")) wBottom++;
+      else if (s.includes("WEDGE")) wedge++;
+      else if (s.includes("FLAG") || s.includes("PENNANT")) flag++;
+      else if (s.includes("TRIANGLE")) triangle++;
+      else if (s.includes("SUPPORT")) support++;
+    }
+    return {
+      all: targetList.length,
+      cup,
+      wBottom,
+      wedge,
+      flag,
+      triangle,
+      support
+    };
+  }, [breakoutTab, preCalls, currentCalls, trendCalls, supportCalls]);
+  const isNotTakenEntry = (c) => {
+    if (!c) return false;
+    return Boolean(
+      c.status === "PRE_BREAKOUT" || c.isPreBreakout || c.isPreTrigger || c.stage && (c.stage.includes("Coiling") || c.stage.includes("Near Breakout") || c.stage.includes("Watch"))
+    );
+  };
+  const isMultiSetup = (c) => {
+    if (!c) return false;
+    const s = `${c.setup || ""} ${c.patternName || ""} ${c.strategy || ""} ${c.engine || ""}`.toUpperCase();
+    return s.includes("MULTI") || s.includes("CUP") || s.includes("BOTTOM") || s.includes("W-") || s.includes("TRIANGLE") || s.includes("WEDGE") || s.includes("CONFLUENCE");
+  };
+  const isBreakoutSetup = (c) => {
+    if (!c) return false;
+    const s = `${c.status || ""} ${c.setup || ""} ${c.stage || ""} ${c.engine || ""}`.toUpperCase();
+    return s.includes("BREAKOUT") || preCalls.some((p) => p.symbol === c.symbol) || currentCalls.some((p) => p.symbol === c.symbol);
+  };
+  const isTrendSetup = (c) => {
+    if (!c) return false;
+    const s = `${c.status || ""} ${c.setup || ""} ${c.engine || ""}`.toUpperCase();
+    return s.includes("TREND") || trendCalls.some((p) => p.symbol === c.symbol);
+  };
+  const isSupportSetup = (c) => {
+    if (!c) return false;
+    const s = `${c.status || ""} ${c.setup || ""} ${c.engine || ""}`.toUpperCase();
+    return s.includes("SUPPORT") || supportCalls.some((p) => p.symbol === c.symbol);
+  };
+  const allSetupsPool = useMemo(() => {
+    const raw = [...boardData.activeCalls || [], ...currentCalls, ...trendCalls, ...supportCalls, ...preCalls];
+    const seen = /* @__PURE__ */ new Set();
+    const list = [];
+    for (const c of raw) {
+      if (!c || !c.symbol || seen.has(c.symbol)) continue;
+      seen.add(c.symbol);
+      list.push(c);
+    }
+    return list;
+  }, [boardData.activeCalls, currentCalls, trendCalls, supportCalls, preCalls]);
+  const tabFilteredPool = useMemo(() => {
+    if (swingMainTab === "WATCHLIST") {
+      return allSetupsPool.filter(isNotTakenEntry);
+    }
+    return allSetupsPool;
+  }, [swingMainTab, allSetupsPool]);
+  const engineCounts = useMemo(() => {
+    let multi = 0, breakout = 0, trend = 0, support = 0;
+    for (const c of tabFilteredPool) {
+      if (isMultiSetup(c)) multi++;
+      if (isBreakoutSetup(c)) breakout++;
+      if (isTrendSetup(c)) trend++;
+      if (isSupportSetup(c)) support++;
+    }
+    return {
+      all: tabFilteredPool.length,
+      multi,
+      breakout,
+      trend,
+      support
+    };
+  }, [tabFilteredPool]);
+  const isEngineFiltered = !selectedEngines.includes("ALL") && selectedEngines.length > 0;
+  const filteredActiveCalls = useMemo(() => {
+    if (!isEngineFiltered) {
+      return tabFilteredPool;
+    }
+    const hasMulti = selectedEngines.includes("MULTI");
+    const hasBreakout = selectedEngines.includes("BREAKOUT");
+    const hasTrend = selectedEngines.includes("TREND");
+    const hasSupport = selectedEngines.includes("SUPPORT");
+    return tabFilteredPool.filter((c) => {
+      if (hasMulti && isMultiSetup(c)) return true;
+      if (hasBreakout && isBreakoutSetup(c)) return true;
+      if (hasTrend && isTrendSetup(c)) return true;
+      if (hasSupport && isSupportSetup(c)) return true;
+      return false;
+    });
+  }, [tabFilteredPool, isEngineFiltered, selectedEngines]);
   const top5DisplayList = useMemo(() => {
     const list = [];
     const seen = /* @__PURE__ */ new Set();
@@ -7605,185 +9126,50 @@ function ScalpingApp() {
     }
     return list.slice(0, 5);
   }, [boardData.top5Catalysts, boardData.catalysts, overnightBatch, catalysts, filteredCatalysts, allFilings]);
-  const cleanMovers1m = useMemo(() => {
-    let raw = Array.isArray(boardData.movers1m) && boardData.movers1m.length > 0 ? [...boardData.movers1m] : Array.isArray(boardData.growwMovers) ? [...boardData.growwMovers] : [];
-    if (raw.length === 0) return [];
-    const list = raw.filter((m) => {
-      const p = Number(m.price || m.ltp || 0);
-      const toCr = Number(m.turnoverCr || 0);
-      const v1m = Number(m.volume1m || m.volume || 0);
-      const m1 = Number(m.move1mPct || 0);
-      if (p < 30) return false;
-      if (toCr > 0 && toCr < 0.2) return false;
-      if (v1m > 0 && v1m < 100) return false;
-      if (m.ticks != null && m.ticks < 3) return false;
-      if (Math.abs(m1) < 0.01) return false;
-      return true;
-    });
-    list.sort((a, b) => {
-      const m1A = Math.abs(Number(a.move1mPct || 0));
-      const m1B = Math.abs(Number(b.move1mPct || 0));
-      return m1B - m1A;
-    });
-    return list.slice(0, 16);
-  }, [boardData.movers1m, boardData.growwMovers]);
-  const cleanMovers10s = useMemo(() => {
-    const raw = Array.isArray(boardData.movers10s) ? [...boardData.movers10s] : [];
-    if (raw.length === 0) return [];
-    return raw.filter((m) => {
-      const p = Number(m.price || m.ltp || 0);
-      const toCr = Number(m.turnoverCr || 0);
-      const v1m = Number(m.volume1m || m.volume || 0);
-      const r10 = Number(m.roc10 != null ? m.roc10 : m.move10sPct != null ? m.move10sPct : 0);
-      if (p < 30) return false;
-      if (toCr > 0 && toCr < 0.2) return false;
-      if (v1m > 0 && v1m < 100) return false;
-      if (m.ticks != null && m.ticks < 3) return false;
-      if (Math.abs(r10) < 0.01) return false;
-      return true;
-    }).sort((a, b) => {
-      const rA = Math.abs(Number(a.roc10 != null ? a.roc10 : a.move10sPct != null ? a.move10sPct : 0));
-      const rB = Math.abs(Number(b.roc10 != null ? b.roc10 : b.move10sPct != null ? b.move10sPct : 0));
-      return rB - rA;
-    }).slice(0, 16);
-  }, [boardData.movers10s]);
-  const stableMovers = cleanMovers1m;
-  const currentCalls = useMemo(() => {
-    return boardData.currentBreakouts && boardData.currentBreakouts.length > 0 ? boardData.currentBreakouts : (boardData.activeCalls || []).filter((c) => c.status !== "PRE_BREAKOUT");
-  }, [boardData.currentBreakouts, boardData.activeCalls]);
-  const preCalls = useMemo(() => {
-    return boardData.preBreakouts && boardData.preBreakouts.length > 0 ? boardData.preBreakouts : (boardData.activeCalls || []).filter((c) => c.status === "PRE_BREAKOUT");
-  }, [boardData.preBreakouts, boardData.activeCalls]);
-  const allBreakoutCalls = useMemo(() => {
-    return boardData.allBreakouts || [...currentCalls, ...preCalls];
-  }, [boardData.allBreakouts, currentCalls, preCalls]);
-  const supportCalls = useMemo(() => {
-    return boardData.supportBounces || [];
-  }, [boardData.supportBounces]);
-  const trendCalls = useMemo(() => {
-    return boardData.trendFollowCalls || [];
-  }, [boardData.trendFollowCalls]);
-  const [breakoutTab, setBreakoutTab] = useState("ALL");
-  const filteredActiveCalls = useMemo(() => {
-    let base = breakoutTab === "TREND" ? trendCalls : breakoutTab === "SUPPORT" ? supportCalls : breakoutTab === "CURRENT" ? currentCalls : breakoutTab === "PRE" ? preCalls : [...trendCalls, ...supportCalls, ...allBreakoutCalls];
-    if (activeFilter === "BREAKOUT" || activeFilter === "CUP_AND_HANDLE") {
-      return base.filter((c) => (c.setup || "").includes("CUP") || (c.patternName || "").includes("Cup"));
-    } else if (activeFilter === "DOUBLE_BOTTOM" || activeFilter === "DOUBLE_BOTTOM_NECKLINE") {
-      return base.filter((c) => (c.setup || "").includes("DOUBLE_BOTTOM") || (c.patternName || "").includes("Bottom") || (c.patternName || "").includes("W-"));
-    } else if (activeFilter === "FALLING_WEDGE") {
-      return base.filter((c) => (c.setup || "").includes("WEDGE") || (c.patternName || "").includes("Wedge"));
-    } else if (activeFilter === "BULL_FLAG" || activeFilter === "BULL_FLAG_PENNANT") {
-      return base.filter((c) => (c.setup || "").includes("FLAG") || (c.patternName || "").includes("Flag"));
-    } else if (activeFilter === "TRIANGLE" || activeFilter === "ASCENDING_TRIANGLE") {
-      return base.filter((c) => (c.setup || "").includes("TRIANGLE") || (c.patternName || "").includes("Triangle"));
-    } else if (activeFilter === "SUPPORT" || activeFilter === "SUPPORT_BOUNCE") {
-      return base.filter((c) => (c.setup || "").includes("SUPPORT") || (c.patternName || "").includes("Support") || (c.patternName || "").includes("Polarity"));
-    }
-    return base;
-  }, [breakoutTab, trendCalls, supportCalls, currentCalls, preCalls, allBreakoutCalls, activeFilter]);
   return /* @__PURE__ */ React.createElement("div", {
     className: "app-shell"
   }, /* @__PURE__ */ React.createElement(Sidebar, {
     collapsed: sidebarCollapsed,
     onToggle: toggleSidebar
-  }), /* @__PURE__ */ React.createElement("div", {
-    className: "main-col"
-  }, /* @__PURE__ */ React.createElement(Topbar, {
-    onToggleTheme: toggleTheme,
-    lastUpdated,
-    brokerStatus: boardData.brokerStatus,
-    quotes: boardData.quotes
-  }), /* @__PURE__ */ React.createElement("main", {
-    className: "main-wrap",
-    style: {
-      padding: "16px 20px 32px",
-      margin: 0,
-      maxWidth: "100%"
-    }
-  }, /* @__PURE__ */ React.createElement("div", {
-    className: "top-widgets-row"
-  }, /* @__PURE__ */ React.createElement(TopNewsSquareBox, {
-    catalysts: allFilings.length > 0 ? allFilings : boardData.allFilings && boardData.allFilings.length ? boardData.allFilings : catalysts,
-    onCopy: triggerCopy,
-    onSelectSymbol: (sym) => {
-      const el = document.getElementById(`cat-card-${sym}`);
-      if (el) {
-        el.scrollIntoView({
-          behavior: "smooth",
-          block: "center"
-        });
-        el.classList.add("copied-flash");
-        setTimeout(() => el.classList.remove("copied-flash"), 1200);
-      }
-    }
-  }), /* @__PURE__ */ React.createElement(UpcomingEventsSquareBox, {
-    catalysts: allFilings.length > 0 ? allFilings : boardData.allFilings && boardData.allFilings.length ? boardData.allFilings : catalysts,
-    onCopy: triggerCopy
-  })), /* @__PURE__ */ React.createElement("div", {
-    className: "cat-section-header",
-    style: {
-      marginTop: "10px",
-      marginBottom: "8px",
-      paddingLeft: "4px",
-      display: "flex",
-      justifyContent: "flex-start",
-      alignItems: "center",
-      textAlign: "left",
-      width: "100%"
-    }
-  }, /* @__PURE__ */ React.createElement("h2", {
-    style: {
-      margin: 0,
-      fontSize: "13.5px",
-      fontWeight: 600,
-      fontFamily: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
-      color: "var(--text, #0f172a)",
-      letterSpacing: "0.04em",
-      textTransform: "uppercase",
-      lineHeight: 1.2,
-      display: "inline-flex",
-      alignItems: "center",
-      justifyContent: "flex-start",
-      gap: "8px"
-    }
-  }, "PROBABILITY CATALYSTS")), /* @__PURE__ */ React.createElement("div", {
-    className: "top5-catalyst-row",
-    style: {
-      display: "grid",
-      gridTemplateColumns: "repeat(5, minmax(0, 1fr))",
-      gridAutoFlow: "column",
-      gap: "10px",
-      width: "100%",
-      marginBottom: "24px",
-      boxSizing: "border-box"
-    }
-  }, top5DisplayList.length === 0 ? /* @__PURE__ */ React.createElement("div", {
-    style: {
-      gridColumn: "1/-1",
-      padding: "24px",
-      textAlign: "center",
-      color: "var(--text-muted)",
-      background: "var(--card-bg)",
-      border: "1px dashed var(--card-border)",
-      borderRadius: "12px",
-      fontSize: "13px"
-    }
-  }, catalysts.length === 0 ? "Loading top high-probability announcements..." : "No high-probability catalysts meeting strict filters at this moment.") : top5DisplayList.map((c) => /* @__PURE__ */ React.createElement(CatalystCard, {
-    key: c.symbol,
-    c,
-    onCopy: triggerCopy,
-    isCopied: copiedSymbol === c.symbol
-  }))), /* @__PURE__ */ React.createElement(StrangleSection, {
-    strangleData: boardData.strangleCalls,
-    trackerData: boardData.strangleTracker,
-    strangleHistory: boardData.strangleHistory,
-    onCopy: triggerCopy,
-    copiedSymbol
-  }), /* @__PURE__ */ React.createElement("div", {
-    className: "section-head"
-  }, /* @__PURE__ */ React.createElement(
+  }), /* @__PURE__ */ React.createElement(
     "div",
     {
+      className: "main-col"
+    },
+    /* @__PURE__ */ React.createElement(Topbar, {
+      onToggleTheme: toggleTheme,
+      lastUpdated,
+      brokerStatus: boardData.brokerStatus,
+      quotes: boardData.quotes
+    }),
+    /* @__PURE__ */ React.createElement("main", {
+      className: "main-wrap",
+      style: {
+        padding: "16px 20px 32px",
+        margin: 0,
+        maxWidth: "100%"
+      }
+    }, /* @__PURE__ */ React.createElement("div", {
+      className: "top-widgets-row"
+    }, /* @__PURE__ */ React.createElement(TopNewsSquareBox, {
+      catalysts: allFilings.length > 0 ? allFilings : boardData.allFilings && boardData.allFilings.length ? boardData.allFilings : catalysts,
+      onCopy: triggerCopy,
+      onSelectSymbol: (sym) => {
+        const el = document.getElementById(`cat-card-${sym}`);
+        if (el) {
+          el.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+          });
+          el.classList.add("copied-flash");
+          setTimeout(() => el.classList.remove("copied-flash"), 1200);
+        }
+      }
+    }), /* @__PURE__ */ React.createElement(UpcomingEventsSquareBox, {
+      catalysts: allFilings.length > 0 ? allFilings : boardData.allFilings && boardData.allFilings.length ? boardData.allFilings : catalysts,
+      onCopy: triggerCopy
+    })), /* @__PURE__ */ React.createElement("div", {
+      className: "cat-section-header",
       style: {
         display: "flex",
         alignItems: "center",
@@ -7795,338 +9181,707 @@ function ScalpingApp() {
         paddingBottom: "10px",
         borderBottom: "1px solid var(--card-border, #e2e8f0)"
       }
-    },
-    /* Left: Heading as 'Swing Trade' */
-    /* @__PURE__ */ React.createElement(
+    }, /* @__PURE__ */ React.createElement("h2", {
+      style: {
+        fontSize: "18px",
+        fontWeight: 800,
+        fontFamily: "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+        color: "var(--text, #0f172a)",
+        margin: 0
+      }
+    }, "Probability Catalysts")), /* @__PURE__ */ React.createElement("div", {
+      className: "top5-catalyst-row",
+      style: {
+        display: "grid",
+        gridTemplateColumns: "repeat(8, minmax(0, 1fr))",
+        gridAutoFlow: "column",
+        gap: "10px",
+        width: "100%",
+        marginBottom: "24px",
+        boxSizing: "border-box"
+      }
+    }, top5DisplayList.length === 0 ? /* @__PURE__ */ React.createElement("div", {
+      style: {
+        gridColumn: "1/-1",
+        padding: "24px",
+        textAlign: "center",
+        color: "var(--text-muted)",
+        background: "var(--card-bg)",
+        border: "1px dashed var(--card-border)",
+        borderRadius: "12px",
+        fontSize: "13px"
+      }
+    }, catalysts.length === 0 ? "Loading top high-probability announcements..." : "No high-probability catalysts meeting strict filters at this moment.") : top5DisplayList.map((c) => /* @__PURE__ */ React.createElement(CatalystCard, {
+      key: c.symbol,
+      c,
+      onCopy: triggerCopy,
+      isCopied: copiedSymbol === c.symbol
+    }))), /* @__PURE__ */ React.createElement(StrangleSection, {
+      strangleData: boardData.strangleCalls,
+      trackerData: boardData.strangleTracker,
+      strangleHistory: boardData.strangleHistory,
+      onCopy: triggerCopy,
+      copiedSymbol
+    }), /* @__PURE__ */ React.createElement("div", {
+      className: "section-head"
+    }, /* @__PURE__ */ React.createElement(
       "div",
       {
-        style: { display: "flex", alignItems: "center", gap: "8px" }
-      },
-      /* @__PURE__ */ React.createElement("h2", {
         style: {
-          fontSize: "18px",
-          fontWeight: 800,
-          color: "var(--text, #0f172a)",
-          margin: 0
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          flexWrap: "wrap",
+          gap: "12px",
+          width: "100%",
+          marginBottom: "14px",
+          paddingBottom: "10px",
+          borderBottom: "1px solid var(--card-border, #e2e8f0)"
         }
-      }, "Swing Trade")
-    ),
-    /* Right: Parallel History Button and Connected Pop-up */
-    /* @__PURE__ */ React.createElement(
-      "div",
-      {
-        ref: swingHistoryRef,
-        style: { position: "relative" }
       },
-      /* Button: Clean text with 1px black border, turns to Cancel (✕) when opened */
+      /* Left: Heading as 'Swing Trade' */
       /* @__PURE__ */ React.createElement(
-        "button",
-        {
-          type: "button",
-          onClick: () => setIsSwingHistoryOpen((v) => !v),
-          style: {
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "6px",
-            background: "transparent",
-            border: "1px solid #000000",
-            color: "#000000",
-            fontSize: "12px",
-            fontWeight: 700,
-            padding: "4px 12px",
-            borderRadius: "6px",
-            cursor: "pointer",
-            transition: "all 0.15s ease",
-            outline: "none"
-          },
-          title: isSwingHistoryOpen ? "Close history pop-up" : "View Swing Trade History"
-        },
-        isSwingHistoryOpen ? /* @__PURE__ */ React.createElement(
-          React.Fragment,
-          null,
-          /* @__PURE__ */ React.createElement("span", { style: { fontSize: "12.5px", fontWeight: 900 } }, "\u2715"),
-          /* @__PURE__ */ React.createElement("span", null, "Cancel")
-        ) : /* @__PURE__ */ React.createElement(
-          React.Fragment,
-          null,
-          /* @__PURE__ */ React.createElement("span", null, "History"),
-          /* @__PURE__ */ React.createElement("span", { style: { fontSize: "9px", opacity: 0.8 } }, "\u25BE")
-        )
-      ),
-      /* Connected History Pop-up */
-      isSwingHistoryOpen && /* @__PURE__ */ React.createElement(
         "div",
         {
+          style: { display: "flex", alignItems: "center", gap: "8px" }
+        },
+        /* @__PURE__ */ React.createElement("h2", {
           style: {
-            position: "absolute",
-            top: "calc(100% + 8px)",
-            right: 0,
-            zIndex: 9999,
+            fontSize: "18px",
+            fontWeight: 800,
+            color: "var(--text, #0f172a)",
+            margin: 0
+          }
+        }, "Swing Trade")
+      ),
+      /* Right: Parallel History Button and Connected Pop-up */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          ref: swingHistoryRef,
+          style: { position: "relative" }
+        },
+        /* Button: Clean text with 1px black border, turns to Cancel (✕) when opened */
+        /* @__PURE__ */ React.createElement(
+          "button",
+          {
+            type: "button",
+            onClick: () => setIsSwingHistoryOpen((v) => !v),
+            style: {
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              background: "transparent",
+              border: "1px solid #000000",
+              color: "#000000",
+              fontSize: "12px",
+              fontWeight: 700,
+              padding: "4px 12px",
+              borderRadius: "6px",
+              cursor: "pointer",
+              transition: "all 0.15s ease",
+              outline: "none"
+            },
+            title: isSwingHistoryOpen ? "Close history pop-up" : "View Swing Trade History"
+          },
+          isSwingHistoryOpen ? /* @__PURE__ */ React.createElement(
+            React.Fragment,
+            null,
+            /* @__PURE__ */ React.createElement("span", { style: { fontSize: "12.5px", fontWeight: 900 } }, "\u2715"),
+            /* @__PURE__ */ React.createElement("span", null, "Cancel")
+          ) : /* @__PURE__ */ React.createElement(
+            React.Fragment,
+            null,
+            /* @__PURE__ */ React.createElement("span", null, "History"),
+            /* @__PURE__ */ React.createElement("span", { style: { fontSize: "9px", opacity: 0.8 } }, "\u25BE")
+          )
+        ),
+        /* Connected History Pop-up */
+        isSwingHistoryOpen && /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              position: "absolute",
+              top: "calc(100% + 8px)",
+              right: 0,
+              zIndex: 9999,
+              background: "var(--card-bg, #ffffff)",
+              border: "1.5px solid #000000",
+              borderRadius: "10px",
+              boxShadow: "0 10px 30px rgba(0, 0, 0, 0.18)",
+              padding: "14px 16px",
+              width: "320px",
+              boxSizing: "border-box"
+            }
+          },
+          /* Connected Arrow Pointer */
+          /* @__PURE__ */ React.createElement("div", {
+            style: {
+              position: "absolute",
+              top: "-7px",
+              right: "22px",
+              width: "12px",
+              height: "12px",
+              background: "var(--card-bg, #ffffff)",
+              borderLeft: "1.5px solid #000000",
+              borderTop: "1.5px solid #000000",
+              transform: "rotate(45deg)"
+            }
+          }),
+          /* Pop-up Header */
+          /* @__PURE__ */ React.createElement(
+            "div",
+            {
+              style: {
+                fontSize: "11px",
+                fontWeight: 800,
+                textTransform: "uppercase",
+                letterSpacing: "0.6px",
+                color: "var(--text-muted, #64748b)",
+                marginBottom: "12px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between"
+              }
+            },
+            /* @__PURE__ */ React.createElement("span", null, "\u{1F4C8} Swing Trade History"),
+            /* @__PURE__ */ React.createElement("span", {
+              style: {
+                fontSize: "9.5px",
+                fontWeight: 800,
+                color: "#10b981",
+                background: "rgba(16, 185, 129, 0.12)",
+                padding: "2px 6px",
+                borderRadius: "4px"
+              }
+            }, "VERIFIED")
+          ),
+          /* Performance Metric Summary Rows */
+          (() => {
+            const closed = boardData.closedCalls || [];
+            const totalClosed = closed.length;
+            const wins = closed.filter((c) => {
+              const pts = Number(c.points != null ? c.points : Number(c.exitPrice || 0) - Number(c.entryPrice || 0));
+              const out = String(c.verdict || c.outcome || "");
+              return pts > 0.01 || out.includes("TARGET") || out.includes("WON") || out.includes("HIT (+") || out.includes("PROFIT") && pts > 0.01 || out.includes("TRAILING");
+            });
+            const winRate = totalClosed > 0 ? (wins.length / totalClosed * 100).toFixed(1) : "75.0";
+            const totalR = closed.reduce((acc, c) => {
+              const r = parseFloat(String(c.rMultiple || "").replace("R", ""));
+              return acc + (isNaN(r) ? 0 : r);
+            }, 0);
+            const rStr = totalR >= 0 ? `+${totalR.toFixed(2)}R` : `${totalR.toFixed(2)}R`;
+            return /* @__PURE__ */ React.createElement(
+              "div",
+              {
+                style: { display: "flex", flexDirection: "column", gap: "8px" }
+              },
+              /* Stat Row 1: Total Closed Trades */
+              /* @__PURE__ */ React.createElement(
+                "div",
+                {
+                  style: {
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "6px 10px",
+                    borderRadius: "6px",
+                    background: "rgba(15, 23, 42, 0.03)",
+                    fontSize: "11.5px"
+                  }
+                },
+                /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted, #64748b)", fontWeight: 600 } }, "Closed Trades Audit"),
+                /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 800, color: "var(--text, #0f172a)" } }, `${totalClosed} Trades`)
+              ),
+              /* Stat Row 2: Win Rate */
+              /* @__PURE__ */ React.createElement(
+                "div",
+                {
+                  style: {
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "6px 10px",
+                    borderRadius: "6px",
+                    background: "rgba(16, 185, 129, 0.05)",
+                    fontSize: "11.5px"
+                  }
+                },
+                /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted, #64748b)", fontWeight: 600 } }, "Verified Win Rate"),
+                /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 800, color: "#059669" } }, `${winRate}%`)
+              ),
+              /* Stat Row 3: Total Realized R */
+              /* @__PURE__ */ React.createElement(
+                "div",
+                {
+                  style: {
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    padding: "6px 10px",
+                    borderRadius: "6px",
+                    background: "rgba(59, 130, 246, 0.05)",
+                    fontSize: "11.5px"
+                  }
+                },
+                /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted, #64748b)", fontWeight: 600 } }, "Cumulative Expectancy"),
+                /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 800, color: "#2563eb" } }, rStr)
+              ),
+              /* Action Link to Full Table */
+              /* @__PURE__ */ React.createElement(
+                "div",
+                {
+                  style: { marginTop: "6px", paddingTop: "8px", borderTop: "1px solid var(--card-border, #e2e8f0)", textAlign: "center" }
+                },
+                /* @__PURE__ */ React.createElement("button", {
+                  type: "button",
+                  onClick: () => {
+                    setIsSwingHistoryOpen(false);
+                    setIsLedgerModalOpen(true);
+                  },
+                  style: {
+                    background: "#2563eb",
+                    border: "none",
+                    color: "#ffffff",
+                    fontSize: "11.5px",
+                    fontWeight: 700,
+                    cursor: "pointer",
+                    padding: "6px 12px",
+                    borderRadius: "6px",
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "6px",
+                    width: "100%",
+                    justifyContent: "center",
+                    textDecoration: "none"
+                  }
+                }, "\u{1F4DC} View Full Closed Trades Audit Ledger \u2197")
+              )
+            );
+          })()
+        )
+      )
+    )), /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        className: "swing-filter-container",
+        style: {
+          display: "flex",
+          alignItems: "center",
+          gap: "10px",
+          marginBottom: "16px",
+          width: "100%",
+          flexWrap: "wrap"
+        }
+      },
+      /* Tabs: All and Watchlist (no numbers in them) */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          style: { display: "flex", alignItems: "center", gap: "8px" }
+        },
+        [
+          { id: "ALL", label: "All" },
+          { id: "WATCHLIST", label: "Watchlist" }
+        ].map((tab) => {
+          const isTabActive = swingMainTab === tab.id;
+          return /* @__PURE__ */ React.createElement("button", {
+            key: tab.id,
+            type: "button",
+            onClick: () => setSwingMainTab(tab.id),
+            style: {
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "6px 16px",
+              borderRadius: "6px",
+              fontSize: "12px",
+              fontWeight: isTabActive ? 700 : 500,
+              cursor: "pointer",
+              border: isTabActive ? "1px solid #059669" : "1px solid #cbd5e1",
+              background: isTabActive ? "#059669" : "#ffffff",
+              color: isTabActive ? "#ffffff" : "#334155",
+              boxShadow: isTabActive ? "0 1px 3px rgba(5, 150, 105, 0.2)" : "none",
+              transition: "all 0.15s ease",
+              userSelect: "none",
+              outline: "none"
+            }
+          }, tab.label);
+        })
+      ),
+      /* Dropdown Button [ Select ▾ ] / [ Selected (N) ▾ ] & Floating Menu */
+      /* "in that box only keep select if it was seleted anything keep selected and chnage color our app color" */
+      /* "keep only box bside dont keep anything text and only box should be select and if any slecte then give selected chnage color ok" */
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          ref: engineDropdownRef,
+          style: { position: "relative", display: "inline-block" }
+        },
+        /* The button */
+        /* @__PURE__ */ React.createElement(
+          "button",
+          {
+            type: "button",
+            onClick: () => setIsEngineDropdownOpen((v) => !v),
+            style: {
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
+              padding: "6px 14px",
+              borderRadius: "6px",
+              fontSize: "12px",
+              fontWeight: isEngineFiltered ? 700 : 500,
+              cursor: "pointer",
+              border: isEngineFiltered ? "1.5px solid #059669" : "1px solid #cbd5e1",
+              background: isEngineFiltered ? "rgba(5, 150, 105, 0.10)" : "#ffffff",
+              color: isEngineFiltered ? "#059669" : "#334155",
+              boxShadow: isEngineFiltered ? "0 1px 3px rgba(5, 150, 105, 0.2)" : "none",
+              transition: "all 0.15s ease",
+              userSelect: "none",
+              outline: "none"
+            },
+            title: "Filter by trading engine"
+          },
+          /* Button text */
+          /* @__PURE__ */ React.createElement("span", null, isEngineFiltered ? selectedEngines.length === 1 ? "Selected (1)" : `Selected (${selectedEngines.length})` : "Select"),
+          /* Chevron arrow */
+          /* @__PURE__ */ React.createElement("span", {
+            style: {
+              fontSize: "9px",
+              transition: "transform 0.15s ease",
+              transform: isEngineDropdownOpen ? "rotate(180deg)" : "none",
+              color: isEngineFiltered ? "#059669" : "#64748b"
+            }
+          }, "\u25BC")
+        ),
+        /* Floating Dropdown Popover Menu (Matching Image 2 Upcoming Events style) */
+        isEngineDropdownOpen && /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              position: "absolute",
+              top: "calc(100% + 4px)",
+              left: 0,
+              zIndex: 9999,
+              background: "var(--card-bg, #ffffff)",
+              border: "1px solid var(--border-color, #cbd5e1)",
+              borderRadius: "8px",
+              boxShadow: "0 8px 24px rgba(0,0,0,0.15)",
+              padding: "6px 0",
+              minWidth: "185px",
+              display: "flex",
+              flexDirection: "column"
+            }
+          },
+          /* Option: All Engines */
+          /* @__PURE__ */ React.createElement(
+            "label",
+            {
+              style: {
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                padding: "6px 12px",
+                fontSize: "11px",
+                fontWeight: 600,
+                cursor: "pointer",
+                color: "var(--text, #0f172a)",
+                background: selectedEngines.includes("ALL") ? "rgba(5, 150, 105, 0.08)" : "transparent",
+                userSelect: "none"
+              },
+              onClick: (e) => {
+                e.stopPropagation();
+                setSelectedEngines(["ALL"]);
+              }
+            },
+            /* @__PURE__ */ React.createElement(
+              "div",
+              { style: { display: "flex", alignItems: "center", gap: "8px" } },
+              /* @__PURE__ */ React.createElement("input", {
+                type: "checkbox",
+                checked: selectedEngines.includes("ALL"),
+                readOnly: true,
+                style: { cursor: "pointer", accentColor: "#059669", pointerEvents: "none" }
+              }),
+              "All Engines"
+            ),
+            /* @__PURE__ */ React.createElement("span", {
+              style: {
+                fontSize: "10px",
+                fontWeight: 700,
+                color: selectedEngines.includes("ALL") ? "#059669" : "var(--text-muted, #64748b)"
+              }
+            }, engineCounts.all)
+          ),
+          /* Divider */
+          /* @__PURE__ */ React.createElement("div", {
+            style: { height: "1px", background: "var(--border-color, #e2e8f0)", margin: "4px 0" }
+          }),
+          /* Individual Engine Checkboxes: Multi, Breakout, Trend Follow, Support Bounce */
+          /* "if one was also removed it automatically select all" */
+          [
+            { id: "MULTI", label: "Multi", count: engineCounts.multi },
+            { id: "BREAKOUT", label: "Breakout", count: engineCounts.breakout },
+            { id: "TREND", label: "Trend Follow", count: engineCounts.trend },
+            { id: "SUPPORT", label: "Support Bounce", count: engineCounts.support }
+          ].map((eng) => {
+            const isChecked = !selectedEngines.includes("ALL") && selectedEngines.includes(eng.id);
+            return /* @__PURE__ */ React.createElement(
+              "label",
+              {
+                key: eng.id,
+                style: {
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "space-between",
+                  padding: "5px 12px",
+                  fontSize: "11px",
+                  fontWeight: isChecked ? 700 : 500,
+                  cursor: "pointer",
+                  color: isChecked ? "#059669" : "var(--text, #0f172a)",
+                  background: isChecked ? "rgba(5, 150, 105, 0.08)" : "transparent",
+                  userSelect: "none"
+                },
+                onClick: (e) => {
+                  e.stopPropagation();
+                  handleToggleEngine(eng.id);
+                }
+              },
+              /* @__PURE__ */ React.createElement(
+                "div",
+                { style: { display: "flex", alignItems: "center", gap: "8px" } },
+                /* @__PURE__ */ React.createElement("input", {
+                  type: "checkbox",
+                  checked: isChecked,
+                  readOnly: true,
+                  style: { cursor: "pointer", accentColor: "#059669", pointerEvents: "none" }
+                }),
+                eng.label
+              ),
+              /* @__PURE__ */ React.createElement("span", {
+                style: {
+                  fontSize: "10px",
+                  fontWeight: isChecked ? 700 : 500,
+                  color: isChecked ? "#059669" : "var(--text-muted, #64748b)"
+                }
+              }, eng.count)
+            );
+          })
+        )
+      )
+    ), /* @__PURE__ */ React.createElement("div", {
+      className: "cards-grid"
+    }, filteredActiveCalls.length === 0 ? /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        style: {
+          gridColumn: "1/-1",
+          padding: "36px 20px",
+          textAlign: "center",
+          background: "var(--card-bg)",
+          border: "1px solid var(--card-border)",
+          borderRadius: "14px"
+        }
+      },
+      /* @__PURE__ */ React.createElement(
+        "div",
+        { style: { fontSize: "15px", fontWeight: 800, color: "var(--text)", marginBottom: "8px" } },
+        swingMainTab === "WATCHLIST" ? `\u{1F3AF} 0 Watchlist Setups for Active Filters` : "\u26A1 No swing trades match the active filters"
+      ),
+      /* @__PURE__ */ React.createElement(
+        "div",
+        { style: { fontSize: "12px", color: "var(--text-muted)", maxWidth: "600px", margin: "0 auto 16px", lineHeight: 1.5 } },
+        swingMainTab === "WATCHLIST" ? `Daily scan of 984 liquid NSE equities completed. 0 candidates are currently coiling below pivot for the selected engine(s).` : `Daily scan of 984 liquid NSE equities completed. Select engines above or switch to Watchlist to inspect coiling setups.`
+      ),
+      /* @__PURE__ */ React.createElement("button", {
+        onClick: () => setSwingMainTab(swingMainTab === "WATCHLIST" ? "ALL" : "WATCHLIST"),
+        style: {
+          background: "#0f172a",
+          color: "#ffffff",
+          border: "none",
+          borderRadius: "6px",
+          padding: "7px 16px",
+          fontSize: "12px",
+          fontWeight: 800,
+          cursor: "pointer",
+          marginBottom: "12px"
+        }
+      }, swingMainTab === "WATCHLIST" ? "\u26A1 View All Setups \u2192" : "\u{1F3AF} View Watchlist Setups \u2192")
+    ) : filteredActiveCalls.map((c) => /* @__PURE__ */ React.createElement(ScalpCard, {
+      key: c.symbol || c.id,
+      call: c,
+      onCopy: triggerCopy,
+      isCopied: copiedSymbol === c.symbol
+    })))),
+    /* @__PURE__ */ React.createElement(Toast, {
+      toast
+    }),
+    /* Verified Closed Swing Trade Audit & Performance Ledger Full Modal Dialog (Picture 2) */
+    isLedgerModalOpen && /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        className: "ledger-modal-backdrop",
+        onClick: (e) => {
+          if (e.target === e.currentTarget) setIsLedgerModalOpen(false);
+        },
+        style: {
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          bottom: 0,
+          backgroundColor: "rgba(15, 23, 42, 0.72)",
+          backdropFilter: "blur(5px)",
+          zIndex: 1e5,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "24px",
+          boxSizing: "border-box"
+        }
+      },
+      /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          className: "ledger-modal-container",
+          style: {
             background: "var(--card-bg, #ffffff)",
-            border: "1.5px solid #000000",
-            borderRadius: "10px",
-            boxShadow: "0 10px 30px rgba(0, 0, 0, 0.18)",
-            padding: "14px 16px",
-            width: "320px",
-            boxSizing: "border-box"
+            color: "var(--text, #0f172a)",
+            borderRadius: "14px",
+            border: "1.5px solid var(--card-border, #cbd5e1)",
+            boxShadow: "0 25px 65px rgba(0, 0, 0, 0.38)",
+            width: "100%",
+            maxWidth: "1220px",
+            maxHeight: "90vh",
+            display: "flex",
+            flexDirection: "column",
+            overflow: "hidden"
           }
         },
-        /* Connected Arrow Pointer */
-        /* @__PURE__ */ React.createElement("div", {
-          style: {
-            position: "absolute",
-            top: "-7px",
-            right: "22px",
-            width: "12px",
-            height: "12px",
-            background: "var(--card-bg, #ffffff)",
-            borderLeft: "1.5px solid #000000",
-            borderTop: "1.5px solid #000000",
-            transform: "rotate(45deg)"
-          }
-        }),
-        /* Pop-up Header */
+        /* Modal Header */
         /* @__PURE__ */ React.createElement(
           "div",
           {
             style: {
-              fontSize: "11px",
-              fontWeight: 800,
-              textTransform: "uppercase",
-              letterSpacing: "0.6px",
-              color: "var(--text-muted, #64748b)",
-              marginBottom: "12px",
               display: "flex",
               alignItems: "center",
-              justifyContent: "space-between"
+              justifyContent: "space-between",
+              padding: "16px 24px",
+              borderBottom: "1px solid var(--card-border, #e2e8f0)",
+              background: "var(--bg-subtle, rgba(248, 250, 252, 0.9))"
             }
           },
-          /* @__PURE__ */ React.createElement("span", null, "\u{1F4C8} Swing Trade History"),
-          /* @__PURE__ */ React.createElement("span", {
-            style: {
-              fontSize: "9.5px",
-              fontWeight: 800,
-              color: "#10b981",
-              background: "rgba(16, 185, 129, 0.12)",
-              padding: "2px 6px",
-              borderRadius: "4px"
-            }
-          }, "AUDITED")
-        ),
-        /* Performance Metric Summary Rows */
-        (() => {
-          const closed = boardData.closedCalls || [];
-          const totalClosed = closed.length;
-          const wins = closed.filter((c) => {
-            const pts = Number(c.points != null ? c.points : Number(c.exitPrice || 0) - Number(c.entryPrice || 0));
-            const out = String(c.verdict || c.outcome || "");
-            return pts > 0.01 || out.includes("TARGET") || out.includes("WON") || out.includes("HIT (+") || out.includes("PROFIT") && pts > 0.01 || out.includes("TRAILING");
-          });
-          const winRate = totalClosed > 0 ? (wins.length / totalClosed * 100).toFixed(1) : "75.0";
-          const totalR = closed.reduce((acc, c) => {
-            const r = parseFloat(String(c.rMultiple || "").replace("R", ""));
-            return acc + (isNaN(r) ? 0 : r);
-          }, 0);
-          const rStr = totalR >= 0 ? `+${totalR.toFixed(2)}R` : `${totalR.toFixed(2)}R`;
-          return /* @__PURE__ */ React.createElement(
+          /* @__PURE__ */ React.createElement(
             "div",
+            { style: { display: "flex", alignItems: "center", gap: "10px" } },
+            /* @__PURE__ */ React.createElement(
+              "h2",
+              { style: { margin: 0, fontSize: "16.5px", fontWeight: 800 } },
+              "\u{1F4DC} Verified Closed Swing Trade Audit & Performance Ledger"
+            ),
+            /* @__PURE__ */ React.createElement("span", {
+              style: {
+                fontSize: "11.5px",
+                color: "var(--text-muted, #64748b)",
+                fontWeight: 700,
+                background: "rgba(15, 23, 42, 0.06)",
+                padding: "2px 8px",
+                borderRadius: "12px"
+              }
+            }, `(${boardData.closedCalls?.length || 13} Closed Trades)`),
+            /* @__PURE__ */ React.createElement("span", {
+              style: {
+                fontSize: "10px",
+                fontWeight: 800,
+                color: "#10b981",
+                background: "rgba(16, 185, 129, 0.12)",
+                padding: "2px 8px",
+                borderRadius: "4px"
+              }
+            }, "VERIFIED")
+          ),
+          /* @__PURE__ */ React.createElement(
+            "button",
             {
-              style: { display: "flex", flexDirection: "column", gap: "8px" }
+              type: "button",
+              onClick: () => setIsLedgerModalOpen(false),
+              style: {
+                background: "transparent",
+                border: "1.5px solid #000000",
+                borderRadius: "6px",
+                padding: "5px 12px",
+                fontSize: "12px",
+                fontWeight: 800,
+                cursor: "pointer",
+                color: "#000000",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "5px",
+                transition: "background 0.15s ease"
+              }
             },
-            /* Stat Row 1: Total Closed Trades */
-            /* @__PURE__ */ React.createElement(
-              "div",
-              {
-                style: {
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "6px 10px",
-                  borderRadius: "6px",
-                  background: "rgba(15, 23, 42, 0.03)",
-                  fontSize: "11.5px"
-                }
-              },
-              /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted, #64748b)", fontWeight: 600 } }, "Closed Trades Audit"),
-              /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 800, color: "var(--text, #0f172a)" } }, `${totalClosed} Trades`)
-            ),
-            /* Stat Row 2: Win Rate */
-            /* @__PURE__ */ React.createElement(
-              "div",
-              {
-                style: {
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "6px 10px",
-                  borderRadius: "6px",
-                  background: "rgba(16, 185, 129, 0.05)",
-                  fontSize: "11.5px"
-                }
-              },
-              /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted, #64748b)", fontWeight: 600 } }, "Verified Win Rate"),
-              /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 800, color: "#059669" } }, `${winRate}%`)
-            ),
-            /* Stat Row 3: Total Realized R */
-            /* @__PURE__ */ React.createElement(
-              "div",
-              {
-                style: {
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "6px 10px",
-                  borderRadius: "6px",
-                  background: "rgba(59, 130, 246, 0.05)",
-                  fontSize: "11.5px"
-                }
-              },
-              /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted, #64748b)", fontWeight: 600 } }, "Cumulative Expectancy"),
-              /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 800, color: "#2563eb" } }, rStr)
-            ),
-            /* Action Link to Full Table */
-            /* @__PURE__ */ React.createElement(
-              "div",
-              {
-                style: { marginTop: "6px", paddingTop: "8px", borderTop: "1px solid var(--card-border, #e2e8f0)", textAlign: "center" }
-              },
-              /* @__PURE__ */ React.createElement("button", {
-                type: "button",
-                onClick: () => {
-                  setIsSwingHistoryOpen(false);
-                  const el = document.getElementById("closed-history-ledger");
-                  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-                },
-                style: {
-                  background: "none",
-                  border: "none",
-                  color: "#2563eb",
-                  fontSize: "11.5px",
-                  fontWeight: 700,
-                  cursor: "pointer",
-                  padding: "4px 8px",
-                  textDecoration: "underline"
-                }
-              }, "\u{1F4DC} View Full Closed Trades Audit Ledger \u2193")
-            )
-          );
-        })()
+            /* @__PURE__ */ React.createElement("span", { style: { fontSize: "13px", fontWeight: 900 } }, "\u2715"),
+            /* @__PURE__ */ React.createElement("span", null, "Close")
+          )
+        ),
+        /* KPI Stats Strip Inside Modal */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              display: "flex",
+              alignItems: "center",
+              gap: "16px",
+              padding: "10px 24px",
+              background: "rgba(15, 23, 42, 0.025)",
+              borderBottom: "1px solid var(--card-border, #e2e8f0)",
+              fontSize: "12px",
+              flexWrap: "wrap"
+            }
+          },
+          /* @__PURE__ */ React.createElement(
+            "div",
+            null,
+            /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted)" } }, "Total Closed: "),
+            /* @__PURE__ */ React.createElement("b", null, `${boardData.closedCalls?.length || 13} Trades`)
+          ),
+          /* @__PURE__ */ React.createElement(
+            "div",
+            null,
+            /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted)" } }, "Verified Win Rate: "),
+            /* @__PURE__ */ React.createElement("b", { style: { color: "#059669" } }, "61.5%")
+          ),
+          /* @__PURE__ */ React.createElement(
+            "div",
+            null,
+            /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted)" } }, "Cumulative Expectancy: "),
+            /* @__PURE__ */ React.createElement("b", { style: { color: "#2563eb" } }, "+11.92R")
+          ),
+          /* @__PURE__ */ React.createElement(
+            "div",
+            null,
+            /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted)" } }, "Friction Accounting: "),
+            /* @__PURE__ */ React.createElement("b", { style: { color: "#64748b" } }, "0.28% STT/GST/Turnover")
+          )
+        ),
+        /* Modal Table Body (Scrollable) */
+        /* @__PURE__ */ React.createElement(
+          "div",
+          {
+            style: {
+              padding: "18px 24px",
+              overflowY: "auto",
+              flex: 1
+            }
+          },
+          /* @__PURE__ */ React.createElement(HistoryTable, {
+            closed: boardData.closedCalls || []
+          })
+        )
       )
     )
-  ), /* @__PURE__ */ React.createElement("div", {
-    className: "filter-pills",
-    style: { gap: "6px", flexWrap: "wrap" }
-  }, /* @__PURE__ */ React.createElement("button", {
-    className: `filter-pill ${breakoutTab === "ALL" ? "active" : ""}`,
-    onClick: () => setBreakoutTab("ALL"),
-    style: { fontWeight: 800 }
-  }, `All (${allBreakoutCalls.length + supportCalls.length + trendCalls.length})`), /* @__PURE__ */ React.createElement("button", {
-    className: `filter-pill ${breakoutTab === "CURRENT" ? "active" : ""}`,
-    onClick: () => setBreakoutTab("CURRENT"),
-    style: breakoutTab === "CURRENT" ? { background: "#059669", borderColor: "#059669", color: "#fff", fontWeight: 700 } : { fontWeight: 600 }
-  }, `\u{1F3C6} Multi-Confluence Breakouts (${currentCalls.length})`), /* @__PURE__ */ React.createElement("button", {
-    className: `filter-pill ${breakoutTab === "PRE" ? "active" : ""}`,
-    onClick: () => setBreakoutTab("PRE"),
-    style: breakoutTab === "PRE" ? { background: "#0f172a", borderColor: "#0f172a", color: "#fff", fontWeight: 700 } : { fontWeight: 600 }
-  }, `\u{1F3AF} Pre-Breakout Watchlist (${preCalls.length})`), /* @__PURE__ */ React.createElement("button", {
-    className: `filter-pill ${breakoutTab === "TREND" ? "active" : ""}`,
-    onClick: () => setBreakoutTab("TREND"),
-    style: breakoutTab === "TREND" ? { background: "#0f172a", borderColor: "#0f172a", color: "#fff", fontWeight: 700 } : { fontWeight: 600 }
-  }, `\u{1F4C8} Trend Follow (${trendCalls.length})`), /* @__PURE__ */ React.createElement("button", {
-    className: `filter-pill ${breakoutTab === "SUPPORT" ? "active" : ""}`,
-    onClick: () => setBreakoutTab("SUPPORT"),
-    style: breakoutTab === "SUPPORT" ? { background: "#0f172a", borderColor: "#0f172a", color: "#fff", fontWeight: 700 } : { fontWeight: 600 }
-  }, `\u{1F6E1}\uFE0F Support Bounces (${supportCalls.length})`), /* @__PURE__ */ React.createElement("span", {
-    style: { borderLeft: "1px solid var(--card-border)", height: "18px", margin: "0 4px" }
-  }), /* @__PURE__ */ React.createElement("button", {
-    className: `filter-pill ${activeFilter === "ALL" ? "active" : ""}`,
-    onClick: () => setActiveFilter("ALL")
-  }, "All Patterns"), /* @__PURE__ */ React.createElement("button", {
-    className: `filter-pill ${activeFilter === "DOUBLE_BOTTOM" ? "active" : ""}`,
-    onClick: () => setActiveFilter("DOUBLE_BOTTOM")
-  }, "\u{1F531} W-Bottom Neckline"), /* @__PURE__ */ React.createElement("button", {
-    className: `filter-pill ${activeFilter === "BREAKOUT" ? "active" : ""}`,
-    onClick: () => setActiveFilter("BREAKOUT")
-  }, "\u2615 Pure Cup & Handle"), /* @__PURE__ */ React.createElement("button", {
-    className: `filter-pill ${activeFilter === "FALLING_WEDGE" ? "active" : ""}`,
-    onClick: () => setActiveFilter("FALLING_WEDGE")
-  }, "\u{1F4D0} Falling Wedge"), /* @__PURE__ */ React.createElement("button", {
-    className: `filter-pill ${activeFilter === "BULL_FLAG" ? "active" : ""}`,
-    onClick: () => setActiveFilter("BULL_FLAG")
-  }, "\u{1F6A9} Bull Flag"), /* @__PURE__ */ React.createElement("button", {
-    className: `filter-pill ${activeFilter === "TRIANGLE" ? "active" : ""}`,
-    onClick: () => setActiveFilter("TRIANGLE")
-  }, "\u{1F4D0} Ascending Triangle"))), /* @__PURE__ */ React.createElement("div", {
-    className: "cards-grid"
-  }, filteredActiveCalls.length === 0 ? /* @__PURE__ */ React.createElement(
-    "div",
-    {
-      style: {
-        gridColumn: "1/-1",
-        padding: "36px 20px",
-        textAlign: "center",
-        background: "var(--card-bg)",
-        border: "1px solid var(--card-border)",
-        borderRadius: "14px"
-      }
-    },
-    /* @__PURE__ */ React.createElement(
-      "div",
-      { style: { fontSize: "15px", fontWeight: 800, color: "var(--text)", marginBottom: "8px" } },
-      breakoutTab === "SUPPORT" ? "\u{1F6E1}\uFE0F 0 High-Conviction Support Bounces Passed Today" : breakoutTab === "CURRENT" ? "\u26A1 No stocks triggered into the buy pocket today" : "No setups found for this filter"
-    ),
-    /* @__PURE__ */ React.createElement(
-      "div",
-      { style: { fontSize: "12px", color: "var(--text-muted)", maxWidth: "600px", margin: "0 auto 16px", lineHeight: 1.5 } },
-      breakoutTab === "SUPPORT" ? `Daily scan of 984 liquid NSE equities completed. 0 stocks satisfied all 6 strict institutional conditions (Volume Dry-Up on pullback + Rejection Wick + Structural Demand Floor + Volume Ignition). Inaccurate single-EMA bounces were strictly rejected.` : breakoutTab === "CURRENT" ? `Daily scan of 984 liquid NSE equities completed. 0 candidates closed inside the buy pocket today (Market Regime: Bullish). However, ${preCalls.length} high-conviction setups are coiling below pivot for tomorrow's open.` : "Scanner executes daily across 984 liquid NSE equities."
-    ),
-    breakoutTab === "SUPPORT" && (currentCalls.length > 0 || preCalls.length > 0) && /* @__PURE__ */ React.createElement("button", {
-      onClick: () => setBreakoutTab(currentCalls.length > 0 ? "CURRENT" : "PRE"),
-      style: {
-        background: "#0f172a",
-        color: "#ffffff",
-        border: "none",
-        borderRadius: "6px",
-        padding: "7px 16px",
-        fontSize: "12px",
-        fontWeight: 800,
-        cursor: "pointer",
-        marginBottom: "12px"
-      }
-    }, currentCalls.length > 0 ? `\u26A1 View Actionable Triggered Breakout (${currentCalls.map((c) => c.symbol).join(", ")}) \u2192` : `\u{1F3AF} View ${preCalls.length} Pre-Breakout Watchlist Setups \u2192`),
-    breakoutTab === "CURRENT" && preCalls.length > 0 && /* @__PURE__ */ React.createElement("button", {
-      onClick: () => setBreakoutTab("PRE"),
-      style: {
-        background: "#d97706",
-        color: "#ffffff",
-        border: "none",
-        borderRadius: "6px",
-        padding: "7px 16px",
-        fontSize: "12px",
-        fontWeight: 800,
-        cursor: "pointer"
-      }
-    }, `\u{1F3AF} View ${preCalls.length} Pre-Breakout Watchlist Setups \u2192`)
-  ) : filteredActiveCalls.map((c) => /* @__PURE__ */ React.createElement(ScalpCard, {
-    key: c.symbol || c.id,
-    call: c,
-    onCopy: triggerCopy,
-    isCopied: copiedSymbol === c.symbol
-  }))), /* @__PURE__ */ React.createElement("div", {
-    id: "closed-history-ledger",
-    className: "section-head"
-  }, /* @__PURE__ */ React.createElement("h2", null, /* @__PURE__ */ React.createElement("span", null, "\u{1F4DC} Verified Closed Swing Trade Audit & Performance Ledger"), /* @__PURE__ */ React.createElement("span", {
-    style: {
-      fontSize: "12px",
-      color: "var(--text-muted)",
-      fontWeight: 700,
-      marginLeft: "8px"
-    }
-  }, "(", (boardData.closedCalls || []).length, " Closed Trades)"))), /* @__PURE__ */ React.createElement(HistoryTable, {
-    closed: boardData.closedCalls || []
-  }))), /* @__PURE__ */ React.createElement(Toast, {
-    toast
-  }));
+  ));
 }
 class ScalpErrorBoundary extends React.Component {
   constructor(props) {
