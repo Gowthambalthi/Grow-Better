@@ -18,7 +18,7 @@ Every headline in the store that names a stock was matched to the first session 
 date, and the **market-adjusted event-day return** (stock close-to-close minus the equal-weighted
 corpus return — the standard abnormal return, the same one `scripts/newsEventStudy.js` computes)
 is the ground truth. A direction tag is "right" when the stock beat the market (UP tag) or lagged
-it (DOWN tag) that day. Learning window ≤ 2026-05-29 only. Harness: `scratch/news_tag_audit.js`,
+it (DOWN tag) that day. Learning window ≤ 2026-05-29 only. Harness: `docs/measurements/scratch/news_tag_audit.js`,
 runs off the cached daily bars in seconds.
 
 | tag | BEFORE hit% / mean AR | AFTER hit% / mean AR |
@@ -88,7 +88,7 @@ learning window ends 2026-05-29 — nothing here was tuned on the most recent mo
 ## 6. Reproducing
 
 ```bash
-node scratch/news_tag_audit.js                       # the audit (before/after tables)
+node docs/measurements/scratch/news_tag_audit.js                       # the audit (before/after tables)
 node scripts/newsHarvest.js --recategorize           # re-derive tags from stored headlines
 node --max-old-space-size=6144 scripts/newsEventStudy.js --window=learning
 node --test test/newsClassify.test.js

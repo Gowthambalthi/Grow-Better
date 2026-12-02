@@ -1,0 +1,99 @@
+{
+  "mean_target_bp": 2.624806138632378,
+  "median_target_bp": 2.0896458050353335,
+  "mean_stop_bp": 16.15510048580606,
+  "median_stop_bp": 14.579030494471288,
+  "gross_win_rate": 0.7037037037037037,
+  "mechanism": "AR1 aggressive move -> absorption -> release (renamed from S2)",
+  "status": "DIAGNOSTIC / INSUFFICIENT SESSION HISTORY",
+  "validation_decision": null,
+  "execution": "ESTIMATED: last traded price + modelled half-spread; no quote prices exist",
+  "cost_primary_bp": 7.0,
+  "clarification": "burst scale uses trailing median of |net signed volume| (signed median ~0 is degenerate)",
+  "symbol_set": "top 200 by avgTurnoverCr (snapshot; diagnostic only)",
+  "daily_funnel": {
+    "2026-09-28": {
+      "bursts": 5352,
+      "absorbed": 186,
+      "triggers": 10,
+      "symbols": 191
+    },
+    "2026-09-29": {
+      "bursts": 6966,
+      "absorbed": 188,
+      "triggers": 10,
+      "symbols": 192
+    },
+    "2026-09-30": {
+      "bursts": 6953,
+      "absorbed": 149,
+      "triggers": 6,
+      "symbols": 199
+    },
+    "2026-10-01": {
+      "bursts": 5539,
+      "absorbed": 70,
+      "triggers": 1,
+      "symbols": 195
+    }
+  },
+  "overall": {
+    "trades": 27,
+    "win_rate": 0.037037037037037035,
+    "net_exp_bp": -8.521585039322277,
+    "net_pf": 0.010378969823763464,
+    "sum_net_bp": -230.0827960617015,
+    "gross_exp_bp": -1.5215850393222772,
+    "gross_pf": 0.5455877642070485,
+    "net_exp_bp_at_3bp": -4.521585039322277,
+    "net_pf_at_3bp": 0.10884665937209968,
+    "net_exp_bp_at_10bp": -11.521585039322279,
+    "net_pf_at_10bp": 0.0
+  },
+  "daily": {
+    "2026-09-28": {
+      "trades": 10,
+      "win_rate": 0.0,
+      "net_exp_bp": -11.662640512559802,
+      "net_pf": 0.0,
+      "sum_net_bp": -116.62640512559803,
+      "gross_exp_bp": -4.662640512559802,
+      "gross_pf": 0.1630805744675313
+    },
+    "2026-09-29": {
+      "trades": 10,
+      "win_rate": 0.0,
+      "net_exp_bp": -8.999390247174514,
+      "net_pf": 0.0,
+      "sum_net_bp": -89.99390247174513,
+      "gross_exp_bp": -1.9993902471745124,
+      "gross_pf": 0.4237521772263554
+    },
+    "2026-09-30": {
+      "trades": 6,
+      "win_rate": 0.16666666666666666,
+      "net_exp_bp": -3.126801781522244,
+      "net_pf": 0.11396436330904437,
+      "sum_net_bp": -18.760810689133464,
+      "gross_exp_bp": 3.873198218477756,
+      "gross_pf": Infinity
+    },
+    "2026-10-01": {
+      "trades": 1,
+      "win_rate": 0.0,
+      "net_exp_bp": -4.70167777522487,
+      "net_pf": 0.0,
+      "sum_net_bp": -4.70167777522487,
+      "gross_exp_bp": 2.29832222477513,
+      "gross_pf": Infinity
+    }
+  },
+  "distinct_symbols": 20,
+  "max_symbol_share": 0.17349123128626157,
+  "exit_reasons": {
+    "target": 19,
+    "stop": 5,
+    "time": 3
+  },
+  "mean_hold_bins": 7.666666666666667
+}

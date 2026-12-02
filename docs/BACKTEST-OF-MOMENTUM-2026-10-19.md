@@ -62,7 +62,7 @@ two sessions.
 
 ## 3. The same gate, on 13 recorded sessions of tape
 
-Method — `scratch/of_momentum_tick_replay.js`: real recorded ticks (bid/ask/depth included, ~95% of
+Method — `docs/measurements/scratch/of_momentum_tick_replay.js`: real recorded ticks (bid/ask/depth included, ~95% of
 rows), fed through the engine's own `ingestTick()` and `scanMinuteTape()`, one scan per tape minute,
 clock pinned to the tape, `GB_ENABLE_OF_MOMENTUM=1`, its own journal, Telegram dispatch stubbed.
 Outcome classified by `callBookHistory.classify` — the same function the board's win rate goes
@@ -104,7 +104,7 @@ live book; on 2026-10-16, **0 of 9**. That is not a bug in the harness, and it i
 the gate:
 
 - The arming conjunction for this setup is unchanged from the 2026-10-14 engine snapshot
-  (`handoff/zc/…`), and `pickStopGeometry()` — the function that turns a pass into a call — is
+  (`docs/measurements/handoff/zc/…`), and `pickStopGeometry()` — the function that turns a pass into a call — is
   **byte-identical** (40 lines, zero diff). The changes since then are the enable flag, the funnel
   counters and the telemetry rows; `minDelta`, `requiredConfluence`, the vwap band, the day-change
   threshold and the price cap are all unmoved.
@@ -165,12 +165,12 @@ A 20-decision snapshot of a six-slot race is not a win rate. It is one hand of c
 
 | path | what |
 |---|---|
-| `scratch/of_momentum_tick_replay.js` | the replay harness (used for every session) |
-| `scratch/ofm-replay/run_all.sh` | driver, 4 sessions in parallel |
-| `scratch/ofm-replay/aggregate.js` | pools the dumps; all pooled/ per-session numbers above |
-| `scratch/ofm-replay/compare.js` | live vs replay symbol overlap per session |
-| `scratch/ofm-replay/calls-<day>.json` | raw call book per session (13 files) |
-| `scratch/ofm-replay/log-<day>.txt` | per-session engine log |
-| `scratch/ofm-replay/tel1016/` | 10-16 gate-funnel telemetry (through 14:17 IST) |
+| `docs/measurements/scratch/of_momentum_tick_replay.js` | the replay harness (used for every session) |
+| `docs/measurements/scratch/ofm-replay/run_all.sh` | driver, 4 sessions in parallel |
+| `docs/measurements/scratch/ofm-replay/aggregate.js` | pools the dumps; all pooled/ per-session numbers above |
+| `docs/measurements/scratch/ofm-replay/compare.js` | live vs replay symbol overlap per session |
+| `docs/measurements/scratch/ofm-replay/calls-<day>.json` | raw call book per session (13 files) |
+| `docs/measurements/scratch/ofm-replay/log-<day>.txt` | per-session engine log |
+| `docs/measurements/scratch/ofm-replay/tel1016/` | 10-16 gate-funnel telemetry (through 14:17 IST) |
 
 No strategy, harness or test code was modified.

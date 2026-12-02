@@ -59,7 +59,7 @@ change: v2's per-trade rate is 2.7× v1's while v1 banked more total R off 4.6×
 entries.
 
 **Which of the six changes did that?** A 60-session ablation
-(`scratch/of03_gate_update_60sessions_ablation.js`, day-clustered 95% CIs, 1031
+(`docs/measurements/scratch/of03_gate_update_60sessions_ablation.js`, day-clustered 95% CIs, 1031
 symbols) could not separate them: every arm's Δ-expectancy interval spans zero, the
 12:30 cutoff refused nothing — a finding later shown to be vacuous, because that
 gate was dead code at the time (see v2.1 below) — and the planner retightening

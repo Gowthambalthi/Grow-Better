@@ -4,9 +4,9 @@
 
 **No rule changed. No entry rule changed. No threshold tuned. No V4. No production change. Nothing moved to live.**
 
-Tool: [research/s2Robustness.js](research/s2Robustness.js) · raw: [data/terminal/s2-robustness.json](data/terminal/s2-robustness.json)
+Tool: [docs/measurements/research/s2Robustness.js](measurements/research/s2Robustness.js) · raw: [data/terminal/s2-robustness.json](data/terminal/s2-robustness.json)
 
-This tool re-uses the frozen harness ([research/s2Validation.js](research/s2Validation.js)) for the event set, so there is **one** implementation and it cannot drift from the pre-registered definition. It applies the already pre-registered rule only:
+This tool re-uses the frozen harness ([docs/measurements/research/s2Validation.js](measurements/research/s2Validation.js)) for the event set, so there is **one** implementation and it cannot drift from the pre-registered definition. It applies the already pre-registered rule only:
 
 | item | value (unchanged) |
 |---|---|

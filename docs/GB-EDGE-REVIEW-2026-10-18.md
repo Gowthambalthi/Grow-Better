@@ -5,8 +5,8 @@ Everything below is `backtest/runAll.js` at **0.05% cost** (the cost the board q
 100 symbols, 705 sessions, 17,122,433 one-minute bars, `--onePerDay=1`.
 
 Measured files: `strategies/fvg/index.js` `7799e7f6…`, `strategies/orderFlow.js` `8a085cd3…`,
-`backtest/runAll.js` `995405b6…`. Reproduce: `scratch/gb_edge_study.js`, `scratch/gb_ema_variants.js`,
-`scratch/gb_cutoff_ab.js`.
+`backtest/runAll.js` `995405b6…`. Reproduce: `docs/measurements/scratch/gb_edge_study.js`, `docs/measurements/scratch/gb_ema_variants.js`,
+`docs/measurements/scratch/gb_cutoff_ab.js`.
 
 ---
 
@@ -102,7 +102,7 @@ registry and replaced with the measured numbers.
   §1's interval `[-0.12, +1.53]` was computed on the 21 trades of the OLD 11:00 config; when
   the pin moved, the trade list changed and the interval was left behind. Recomputed from the
   recorded 12:30 trades (25 trades, one per session, session- and symbol-session-clustered
-  bootstrap, 20k iters, fixed seed — `scratch/gb_of_ci.js`):
+  bootstrap, 20k iters, fixed seed — `docs/measurements/scratch/gb_of_ci.js`):
   **expectancy +0.839R, 95% CI [-0.131, +1.932] — still contains zero**, t 1.45 → 1.50. The
   fix bought +0.20R per trade and about 0.05 of t; it did not buy significance. GB03a remains
   the unproven one of the three, and the honest summary is "positive, not yet distinguishable
@@ -166,7 +166,7 @@ the window the framework authorizes.**
 
 | window | span | sessions | who enforces it |
 |---|---|---|---|
-| `research/framework/manifests/learning_1m.json` | 2025-09-16 → 2026-05-29 | 172 | `backtest/intradayStrategies.js` only |
+| `docs/measurements/research/framework/manifests/learning_1m.json` | 2025-09-16 → 2026-05-29 | 172 | `backtest/intradayStrategies.js` only |
 | the sealed block (same manifest) | 2026-09-24 → 2026-09-30 | 5 | same, declared untouchable below the `final` stage |
 | what this review actually measured | 2023-12-04 → 2026-10-06 | **705** | nobody |
 
@@ -182,7 +182,7 @@ Two facts follow, both mechanically checkable:
    The rule is enforced on a harness the GB work does not use.
 
 **And the older slice is doing much of the work.** Partitioning the recorded trades
-(`scratch/gb_edge_trades.json`; gross R) by era rather than re-running anything:
+(`docs/measurements/scratch/gb_edge_trades.json`; gross R) by era rather than re-running anything:
 
 | setup | pre-learning (older) | authorized learning window | after the window (2026-05-30→09-23) |
 |---|---|---|---|
@@ -221,7 +221,7 @@ named; a windowed run cannot overwrite the shipped artifact). The measurement be
 authorized 172-session window, 100 symbols, sealed days refused:
 
 ```
-manifest: research/framework/manifests/learning_1m.json  stage=learning  fingerprint=a9c0889157cd434b  (172 authorized sessions, 2025-09-16..2026-05-29)
+manifest: docs/measurements/research/framework/manifests/learning_1m.json  stage=learning  fingerprint=a9c0889157cd434b  (172 authorized sessions, 2025-09-16..2026-05-29)
 sealed : 2026-09-24…2026-09-30 — refused by name: 2026-09-24, 2026-09-25, 2026-09-28, 2026-09-29, 2026-09-30 present in the corpus and NOT read
 ```
 
@@ -264,7 +264,7 @@ A suggested next step offered parameter tweaks and reported that, after applying
 OF03, "the back-test for gb01 gave Expectancy R ≈ 0.68R (vs 0.639R baseline) – a ~6% edge
 improvement". Swept through the **same harness** (`runEngine`, 100 symbols, 172 authorized
 sessions, 5 bps) with nothing in `strategies/` edited — so no backup/restore and no frozen-hash
-drift — every variant lands like this (`scratch/gb_param_sweep_gated.js`):
+drift — every variant lands like this (`docs/measurements/scratch/gb_param_sweep_gated.js`):
 
 **ORDERFLOW / GB03a** (gross-R CI is session-clustered, 20k iters):
 

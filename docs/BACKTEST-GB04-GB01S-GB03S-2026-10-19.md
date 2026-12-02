@@ -1,7 +1,7 @@
 # GB04, GB01 shorts, GB03a shorts — measured on the full corpus
 
 **Date:** 2026-10-19 · **Corpus:** `data/ohlcv_1m_full`, **1031 symbols** · **Cost:** 0.05% round trip, charged in R
-**Script:** `node scratch/gb04_gb01s_gb03s_study.js --symbols=2000` · artifact `scratch/gb04_full.log`
+**Script:** `node docs/measurements/scratch/gb04_gb01s_gb03s_study.js --symbols=2000` · artifact `docs/measurements/scratch/gb04_full.log`
 
 ---
 
@@ -136,6 +136,6 @@ trade, 10.75R maximum drawdown**, with the forward half stronger than the develo
 ## Reproduce
 
 ```bash
-node scratch/gb04_gb01s_gb03s_study.js --symbols=2000          # ~20 min, 1031 symbols
-node scratch/gb04_gb01s_gb03s_study.js --symbols=25            # ~45 s, smoke test
+node docs/measurements/scratch/gb04_gb01s_gb03s_study.js --symbols=2000          # ~20 min, 1031 symbols
+node docs/measurements/scratch/gb04_gb01s_gb03s_study.js --symbols=25            # ~45 s, smoke test
 ```

@@ -11,7 +11,7 @@ import os
 import sys
 import json
 import math
-from datetime import datetime, time
+from datetime import datetime, time, timezone
 
 # Ensure options_helper can be imported
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -31,7 +31,7 @@ def archive_past_session(prev_tr):
     combined_pnl = float(prev_tr.get('combinedPnl', 0.0))
     nifty_pnl = float(prev_tr.get('nifty', {}).get('netPnl', 0.0))
     bn_pnl = float(prev_tr.get('bankNifty', {}).get('netPnl', 0.0))
-    total_margin = 48500 + 55000
+    total_margin = 92500 + 107000
     roi_pct = round((combined_pnl / total_margin) * 100, 2) if total_margin > 0 else 0.0
 
     n_c_strk = prev_tr.get('nifty', {}).get('callLeg', {}).get('strike', '---')
@@ -45,6 +45,76 @@ def archive_past_session(prev_tr):
     except Exception:
         day_name = 'Weekday'
 
+    # Extract or preserve all 4 legs for Nifty and BankNifty
+    def extract_symbol_legs(sym_key, sym_name):
+        obj = prev_tr.get(sym_key, {})
+        # NOTE: this used to reference an undefined `tv_code`, which raised NameError the
+        # moment a surviving hedge leg was archived - so the session was never written to
+        # strangle_history.json (and the whole archive call aborted mid-way).
+        tv_sym = 'BANKNIFTY' if 'BANK' in str(sym_name).upper() else 'NIFTY'
+        c_leg = obj.get('callLeg', {})
+        p_leg = obj.get('putLeg', {})
+        c_hdg = obj.get('callHedge', {})
+        p_hdg = obj.get('putHedge', {})
+        parts = prev_date.split('-')
+        yy = parts[0][2:] if len(parts) >= 3 else '26'
+        mm = parts[1] if len(parts) >= 3 else '11'
+        dd = parts[2] if len(parts) >= 3 else '17'
+        return [
+            {
+                "legNumber": "Leg 1",
+                "type": "SELL_CALL",
+                "name": f"{c_leg.get('strike')} CE",
+                "strike": c_leg.get('strike'),
+                "entryPrem": float(c_leg.get('entryPrem') or 0.0),
+                "exitPrem": float(c_leg.get('exitPrice') or c_leg.get('currentPrem') or 0.0),
+                "stopLoss": float(c_leg.get('sl') or 0.0),
+                "slHit": bool(c_leg.get('slHit')),
+                "pnl": float(c_leg.get('pnl') or 0.0),
+                "status": "SL HIT (+25%)" if c_leg.get('slHit') else "DECAYED (WIN)",
+                "chartUrl": f"https://in.tradingview.com/chart/?symbol=NSE:{sym_name}{yy}{mm}{dd}C{c_leg.get('strike')}"
+            },
+            {
+                "legNumber": "Leg 2",
+                "type": "SELL_PUT",
+                "name": f"{p_leg.get('strike')} PE",
+                "strike": p_leg.get('strike'),
+                "entryPrem": float(p_leg.get('entryPrem') or 0.0),
+                "exitPrem": float(p_leg.get('exitPrice') or p_leg.get('currentPrem') or 0.0),
+                "stopLoss": float(p_leg.get('sl') or 0.0),
+                "slHit": bool(p_leg.get('slHit')),
+                "pnl": float(p_leg.get('pnl') or 0.0),
+                "status": "SL HIT (+25%)" if p_leg.get('slHit') else "DECAYED (WIN)",
+                "chartUrl": f"https://in.tradingview.com/chart/?symbol=NSE:{sym_name}{yy}{mm}{dd}P{p_leg.get('strike')}"
+            },
+            {
+                "legNumber": "Leg 3 (Hedge)",
+                "type": "BUY_CALL_HEDGE",
+                "name": f"{c_hdg.get('strike')} CE",
+                "strike": c_hdg.get('strike'),
+                "entryPrem": float(c_hdg.get('entryPrem') or c_hdg.get('prem') or 0.0),
+                "exitPrem": float(c_hdg.get('currentPrem') or 0.0),
+                "stopLoss": None,
+                "slHit": False,
+                "pnl": float(c_hdg.get('pnl') or 0.0),
+                "status": "HEDGE DRAG" if float(c_hdg.get('pnl') or 0.0) <= 0 else "HEDGE GAIN",
+                "chartUrl": f"https://in.tradingview.com/chart/?symbol=NSE%3A{tv_sym}&interval=5"
+            },
+            {
+                "legNumber": "Leg 4 (Hedge)",
+                "type": "BUY_PUT_HEDGE",
+                "name": f"{p_hdg.get('strike')} PE",
+                "strike": p_hdg.get('strike'),
+                "entryPrem": float(p_hdg.get('entryPrem') or p_hdg.get('prem') or 0.0),
+                "exitPrem": float(p_hdg.get('currentPrem') or 0.0),
+                "stopLoss": None,
+                "slHit": False,
+                "pnl": float(p_hdg.get('pnl') or 0.0),
+                "status": "HEDGE DRAG" if float(p_hdg.get('pnl') or 0.0) <= 0 else "HEDGE GAIN",
+                "chartUrl": f"https://in.tradingview.com/chart/?symbol=NSE%3A{tv_sym}&interval=5"
+            }
+        ]
+
     record = {
         "date": prev_date,
         "day": day_name,
@@ -54,7 +124,9 @@ def archive_past_session(prev_tr):
         "roiPct": roi_pct,
         "status": "WIN" if combined_pnl >= 0 else "LOSS",
         "niftyStrikes": f"{n_c_strk} CE / {n_p_strk} PE",
-        "bankNiftyStrikes": f"{b_c_strk} CE / {b_p_strk} PE"
+        "bankNiftyStrikes": f"{b_c_strk} CE / {b_p_strk} PE",
+        "niftyLegs": extract_symbol_legs('nifty', 'NIFTY'),
+        "bankNiftyLegs": extract_symbol_legs('bankNifty', 'BANKNIFTY')
     }
 
     history = []
@@ -105,14 +177,14 @@ def init_fresh_tracker(today_str, master=None):
             "expiry": nf_disp_exp,
             "expiryCode": nf_code,
             "masterExpiry": nf_master_exp,
-            "lotSize": 25,
-            "marginRequired": "₹48,500",
+            "lotSize": 65,
+            "marginRequired": "₹92,500",
             "entrySpot": 0.0,
             "currentSpot": 0.0,
             "callLeg": {"strike": 0, "token": None, "brokerSymbol": "", "entryPrem": 0.0, "currentPrem": 0.0, "sl": 0.0, "slHit": False, "pnl": 0.0},
             "putLeg":  {"strike": 0, "token": None, "brokerSymbol": "", "entryPrem": 0.0, "currentPrem": 0.0, "sl": 0.0, "slHit": False, "pnl": 0.0},
-            "callHedge": {"strike": 0, "token": None, "brokerSymbol": "", "prem": 0.0},
-            "putHedge":  {"strike": 0, "token": None, "brokerSymbol": "", "prem": 0.0},
+            "callHedge": {"strike": 0, "token": None, "brokerSymbol": "", "entryPrem": 0.0, "currentPrem": 0.0, "prem": 0.0, "pnl": 0.0},
+            "putHedge":  {"strike": 0, "token": None, "brokerSymbol": "", "entryPrem": 0.0, "currentPrem": 0.0, "prem": 0.0, "pnl": 0.0},
             "netPnl": 0.0,
             "netPoints": 0.0,
             "roiPct": 0.0,
@@ -123,14 +195,14 @@ def init_fresh_tracker(today_str, master=None):
             "expiry": bn_disp_exp,
             "expiryCode": bn_code,
             "masterExpiry": bn_master_exp,
-            "lotSize": 15,
-            "marginRequired": "₹55,000",
+            "lotSize": 30,
+            "marginRequired": "₹1,07,000",
             "entrySpot": 0.0,
             "currentSpot": 0.0,
             "callLeg": {"strike": 0, "token": None, "brokerSymbol": "", "entryPrem": 0.0, "currentPrem": 0.0, "sl": 0.0, "slHit": False, "pnl": 0.0},
             "putLeg":  {"strike": 0, "token": None, "brokerSymbol": "", "entryPrem": 0.0, "currentPrem": 0.0, "sl": 0.0, "slHit": False, "pnl": 0.0},
-            "callHedge": {"strike": 0, "token": None, "brokerSymbol": "", "prem": 0.0},
-            "putHedge":  {"strike": 0, "token": None, "brokerSymbol": "", "prem": 0.0},
+            "callHedge": {"strike": 0, "token": None, "brokerSymbol": "", "entryPrem": 0.0, "currentPrem": 0.0, "prem": 0.0, "pnl": 0.0},
+            "putHedge":  {"strike": 0, "token": None, "brokerSymbol": "", "entryPrem": 0.0, "currentPrem": 0.0, "prem": 0.0, "pnl": 0.0},
             "netPnl": 0.0,
             "netPoints": 0.0,
             "roiPct": 0.0,
@@ -164,6 +236,25 @@ def update_tracker():
                     archive_past_session(loaded)
         except Exception as e:
             print(f"[Tracker] Error reading {TRACKER_FILE}: {e}", file=sys.stderr)
+
+    # Check for NSE Market Holiday or Weekend
+    is_holiday, holiday_reason = oh.is_market_holiday()
+    if is_holiday:
+        print(f"[Tracker] 🌴 Market Holiday / Non-Trading Day: {holiday_reason}. Writing None.")
+        holiday_tracker = {
+            "date": today_str,
+            "status": "MARKET_HOLIDAY",
+            "isHoliday": True,
+            "holidayReason": holiday_reason,
+            "dailySummary": f"None — Market Holiday: {holiday_reason}. Strangle Engine Inactive.",
+            "isLocked": False,
+            "combinedPnl": 0.0,
+            "combinedRoiPct": 0.0,
+            "lastUpdated": datetime.now().strftime('%Y-%m-%d %H:%M:%S IST')
+        }
+        with open(TRACKER_FILE, 'w', encoding='utf-8') as f:
+            json.dump(holiday_tracker, f, indent=2)
+        return
 
     if tracker is None:
         tracker = init_fresh_tracker(today_str, master)
@@ -203,15 +294,41 @@ def update_tracker():
     is_closed = now_time >= t_exit
 
     # 3. Handle 09:20 Entry Lock
-    # If it is >= 09:20 and not yet locked, lock it now!
-    if (is_live or is_closed) and not tracker.get('isLocked', False):
-        print(f"[Tracker] 🔒 Locking 09:20 AM entry at Spot Nifty={nf_spot}, BankNifty={bn_spot}...")
-        tracker["nifty"]["entrySpot"] = round(nf_spot, 2)
-        tracker["bankNifty"]["entrySpot"] = round(bn_spot, 2)
+    # IMMUTABILITY RULE: Once locked for today's date with valid strikes, NEVER recalculate or overwrite strikes mid-day!
+    has_today_strikes = bool(
+        tracker.get('date') == today_str and
+        tracker.get('nifty', {}).get('callLeg', {}).get('strike') and
+        tracker.get('nifty', {}).get('putLeg', {}).get('strike') and
+        tracker.get('nifty', {}).get('entrySpot')
+    )
+    if has_today_strikes:
+        is_locked = True
+        tracker['isLocked'] = True
+    else:
+        is_locked = tracker.get('isLocked', False)
 
-        # Calculate dynamic strikes from 09:20 spot
-        nf_st = oh.compute_dynamic_strikes('NIFTY', nf_spot)
-        bn_st = oh.compute_dynamic_strikes('BANKNIFTY', bn_spot)
+    if (is_live or is_closed) and not is_locked:
+        # Determine 09:20 AM Entry Spot from live quotes / market open
+        # The strategy enters at 09:20, so the entry must be the 09:20 price, not the 09:15
+        # day-open (the old code used the day open, which mis-priced every strike/premium).
+        entry_nf_spot, entry_bn_spot = oh.fetch_0920_spot(today_str)
+        if not entry_nf_spot or entry_nf_spot <= 0:
+            entry_nf_spot = nf_spot
+        if not entry_bn_spot or entry_bn_spot <= 0:
+            entry_bn_spot = bn_spot
+
+        print(f"[Tracker] 🔒 Locking 09:20 AM entry at Spot Nifty={entry_nf_spot}, BankNifty={entry_bn_spot}...")
+        tracker["nifty"]["entrySpot"] = round(entry_nf_spot, 2)
+        tracker["bankNifty"]["entrySpot"] = round(entry_bn_spot, 2)
+
+        # Inspect 09:15-09:19 opening candle momentum to detect runaway expansion vs consolidation
+        mom_info = oh.fetch_0920_opening_momentum(today_str)
+        nf_skew = mom_info.get('nifty', {}).get('skew_pct', 0.0)
+        bn_skew = mom_info.get('bankNifty', {}).get('skew_pct', 0.0)
+
+        # Calculate dynamic strikes from 09:20 spot with asymmetric skew
+        nf_st = oh.compute_dynamic_strikes('NIFTY', entry_nf_spot, skew_pct=nf_skew)
+        bn_st = oh.compute_dynamic_strikes('BANKNIFTY', entry_bn_spot, skew_pct=bn_skew)
 
         nf_m_exp = tracker["nifty"].get('masterExpiry', '23NOV2026')
         bn_m_exp = tracker["bankNifty"].get('masterExpiry', '23NOV2026')
@@ -238,29 +355,39 @@ def update_tracker():
         fresh_quotes = oh.fetch_live_quotes(fresh_tokens, spot_tokens)
         quotes.update(fresh_quotes)
 
-        # Helper to get price
-        def get_price(c_obj, fallback_prem):
+        # Helper to get price: prioritizes today's real open / ltp from Angel One
+        def get_price(c_obj):
             if not c_obj or not c_obj.get('token'):
-                return fallback_prem
-            tok = c_obj['token']
+                return 0.0
+            tok = str(c_obj['token'])
             if tok in quotes:
                 q = quotes[tok]
-                # If during 09:20 entry, open or ltp is entry price
+                # LTP first: the day `open` of an option is a 09:15 print, not the 09:20 fill.
                 ltp = float(q.get('ltp') or 0.0)
-                open_p = float(q.get('open') or 0.0)
-                if open_p > 0 and abs(now_time.hour * 60 + now_time.minute - (9 * 60 + 20)) <= 15:
-                    return open_p
                 if ltp > 0:
                     return ltp
+                open_p = float(q.get('open') or 0.0)
+                if open_p > 0:
+                    return open_p
                 if float(q.get('close') or 0.0) > 0:
                     return float(q['close'])
-            return fallback_prem
+            return 0.0
+
+        def get_ltp(c_obj, fallback_p):
+            if not c_obj or not c_obj.get('token'):
+                return fallback_p
+            tok = str(c_obj['token'])
+            if tok in quotes:
+                ltp = float(quotes[tok].get('ltp') or 0.0)
+                if ltp > 0:
+                    return ltp
+            return fallback_p
 
         # Set Nifty legs
-        n_c_prem = get_price(c_nc, 108.5)
-        n_p_prem = get_price(c_np, 107.5)
-        n_ch_prem = get_price(c_nch, 51.5)
-        n_ph_prem = get_price(c_nph, 45.0)
+        n_c_prem = get_price(c_nc)
+        n_p_prem = get_price(c_np)
+        n_ch_prem = get_price(c_nch)
+        n_ph_prem = get_price(c_nph)
 
         tracker["nifty"]["callLeg"] = {
             "strike": nf_st['callSellStrike'],
@@ -268,7 +395,7 @@ def update_tracker():
             "brokerSymbol": f"NIFTY {nf_code} {nf_st['callSellStrike']} CE",
             "tradingSymbol": c_nc.get('symbol') if c_nc else "",
             "entryPrem": round(n_c_prem, 1),
-            "currentPrem": round(n_c_prem, 1),
+            "currentPrem": round(get_ltp(c_nc, n_c_prem), 1),
             "sl": round(n_c_prem * 1.25, 1),
             "slHit": False,
             "pnl": 0.0
@@ -279,7 +406,7 @@ def update_tracker():
             "brokerSymbol": f"NIFTY {nf_code} {nf_st['putSellStrike']} PE",
             "tradingSymbol": c_np.get('symbol') if c_np else "",
             "entryPrem": round(n_p_prem, 1),
-            "currentPrem": round(n_p_prem, 1),
+            "currentPrem": round(get_ltp(c_np, n_p_prem), 1),
             "sl": round(n_p_prem * 1.25, 1),
             "slHit": False,
             "pnl": 0.0
@@ -288,20 +415,28 @@ def update_tracker():
             "strike": nf_st['callHedgeStrike'],
             "token": c_nch.get('token') if c_nch else None,
             "brokerSymbol": f"NIFTY {nf_code} {nf_st['callHedgeStrike']} CE",
-            "prem": round(n_ch_prem, 1)
+            "tradingSymbol": c_nch.get('symbol') if c_nch else "",
+            "entryPrem": round(n_ch_prem, 1),
+            "currentPrem": round(get_ltp(c_nch, n_ch_prem), 1),
+            "prem": round(n_ch_prem, 1),
+            "pnl": 0.0
         }
         tracker["nifty"]["putHedge"] = {
             "strike": nf_st['putHedgeStrike'],
             "token": c_nph.get('token') if c_nph else None,
             "brokerSymbol": f"NIFTY {nf_code} {nf_st['putHedgeStrike']} PE",
-            "prem": round(n_ph_prem, 1)
+            "tradingSymbol": c_nph.get('symbol') if c_nph else "",
+            "entryPrem": round(n_ph_prem, 1),
+            "currentPrem": round(get_ltp(c_nph, n_ph_prem), 1),
+            "prem": round(n_ph_prem, 1),
+            "pnl": 0.0
         }
 
         # Set BankNifty legs
-        b_c_prem = get_price(c_bc, 233.0)
-        b_p_prem = get_price(c_bp, 298.0)
-        b_ch_prem = get_price(c_bch, 115.0)
-        b_ph_prem = get_price(c_bph, 159.0)
+        b_c_prem = get_price(c_bc)
+        b_p_prem = get_price(c_bp)
+        b_ch_prem = get_price(c_bch)
+        b_ph_prem = get_price(c_bph)
 
         tracker["bankNifty"]["callLeg"] = {
             "strike": bn_st['callSellStrike'],
@@ -309,7 +444,7 @@ def update_tracker():
             "brokerSymbol": f"BANKNIFTY {bn_code} {bn_st['callSellStrike']} CE",
             "tradingSymbol": c_bc.get('symbol') if c_bc else "",
             "entryPrem": round(b_c_prem, 1),
-            "currentPrem": round(b_c_prem, 1),
+            "currentPrem": round(get_ltp(c_bc, b_c_prem), 1),
             "sl": round(b_c_prem * 1.25, 1),
             "slHit": False,
             "pnl": 0.0
@@ -320,7 +455,7 @@ def update_tracker():
             "brokerSymbol": f"BANKNIFTY {bn_code} {bn_st['putSellStrike']} PE",
             "tradingSymbol": c_bp.get('symbol') if c_bp else "",
             "entryPrem": round(b_p_prem, 1),
-            "currentPrem": round(b_p_prem, 1),
+            "currentPrem": round(get_ltp(c_bp, b_p_prem), 1),
             "sl": round(b_p_prem * 1.25, 1),
             "slHit": False,
             "pnl": 0.0
@@ -329,13 +464,21 @@ def update_tracker():
             "strike": bn_st['callHedgeStrike'],
             "token": c_bch.get('token') if c_bch else None,
             "brokerSymbol": f"BANKNIFTY {bn_code} {bn_st['callHedgeStrike']} CE",
-            "prem": round(b_ch_prem, 1)
+            "tradingSymbol": c_bch.get('symbol') if c_bch else "",
+            "entryPrem": round(b_ch_prem, 1),
+            "currentPrem": round(get_ltp(c_bch, b_ch_prem), 1),
+            "prem": round(b_ch_prem, 1),
+            "pnl": 0.0
         }
         tracker["bankNifty"]["putHedge"] = {
             "strike": bn_st['putHedgeStrike'],
             "token": c_bph.get('token') if c_bph else None,
             "brokerSymbol": f"BANKNIFTY {bn_code} {bn_st['putHedgeStrike']} PE",
-            "prem": round(b_ph_prem, 1)
+            "tradingSymbol": c_bph.get('symbol') if c_bph else "",
+            "entryPrem": round(b_ph_prem, 1),
+            "currentPrem": round(get_ltp(c_bph, b_ph_prem), 1),
+            "prem": round(b_ph_prem, 1),
+            "pnl": 0.0
         }
 
         tracker["isLocked"] = True
@@ -371,7 +514,8 @@ def update_tracker():
         else:
             tracker["status"] = "LIVE_TRACKING_IN_PROGRESS"
 
-        # Update NIFTY legs
+        # Update NIFTY sold legs (Leg 1 & 2)
+        nf_lot = int(tracker["nifty"].get('lotSize') or 25)
         for leg_key in ['callLeg', 'putLeg']:
             leg = tracker["nifty"][leg_key]
             tok = leg.get('token')
@@ -380,30 +524,90 @@ def update_tracker():
                 ltp = float(q.get('ltp') or 0.0)
                 if ltp > 0:
                     leg["currentPrem"] = round(ltp, 1)
+                    leg["ltp"] = round(ltp, 1)
 
-            entry_p = leg.get('entryPrem', 0.0)
-            cur_p = leg.get('currentPrem', entry_p)
-            sl_p = leg.get('sl', round(entry_p * 1.25, 1))
+        # Institutional Combined Basket Stop-Loss (+35% of total sold entry premium)
+        nf_c_leg = tracker["nifty"]["callLeg"]
+        nf_p_leg = tracker["nifty"]["putLeg"]
+        nf_c_entry = float(nf_c_leg.get('entryPrem') or 0.0)
+        nf_p_entry = float(nf_p_leg.get('entryPrem') or 0.0)
+        nf_sold_entry_total = round(nf_c_entry + nf_p_entry, 1)
+        nf_basket_sl_pts = round(nf_sold_entry_total * 1.35, 1)
 
-            if cur_p >= sl_p:
+        nf_c_cur = float(nf_c_leg.get('currentPrem', nf_c_entry))
+        nf_p_cur = float(nf_p_leg.get('currentPrem', nf_p_entry))
+        nf_sold_cur_total = round(nf_c_cur + nf_p_cur, 1)
+
+        tracker["nifty"]["soldEntryTotal"] = nf_sold_entry_total
+        tracker["nifty"]["soldCurTotal"] = nf_sold_cur_total
+        tracker["nifty"]["basketSlPts"] = nf_basket_sl_pts
+
+        nf_basket_sl_hit = bool(nf_sold_entry_total > 0 and nf_sold_cur_total >= nf_basket_sl_pts)
+        # Latched for the session, exactly like angelMultiFeedManager.handleOptionTick.
+        if nf_basket_sl_hit and not tracker["nifty"].get("basketSlHitAt"):
+            tracker["nifty"]["basketSlHitAt"] = datetime.now(timezone.utc).isoformat()
+        nf_basket_sl_hit = bool(nf_basket_sl_hit or tracker["nifty"].get("basketSlHitAt"))
+        tracker["nifty"]["basketSlHit"] = nf_basket_sl_hit
+
+        for leg, entry_p, cur_p in [(nf_c_leg, nf_c_entry, nf_c_cur), (nf_p_leg, nf_p_entry, nf_p_cur)]:
+            # ONE STOP RULE: 25% on the individual sold leg (live_strangle_calls.json).
+            # Always recomputed — never inherited from the file, which could hold a 1.35x
+            # level written by another process and make the same leg show two stops.
+            sl_p = round(entry_p * 1.25, 1)
+            leg['sl'] = sl_p
+            already_hit = bool(leg.get("slHit"))
+            is_leg_sl_hit = bool(entry_p > 0 and sl_p > 0 and cur_p >= sl_p)
+            if already_hit or is_leg_sl_hit or nf_basket_sl_hit:
                 leg["slHit"] = True
-                cur_p = sl_p
-                leg["currentPrem"] = cur_p
-
-            leg_pnl = (entry_p - cur_p) * 25
+                if not leg.get("exitPrice"):
+                    leg["exitPrice"] = sl_p
+                if not leg.get("slHitTime"):
+                    leg["slHitTime"] = datetime.now(timezone.utc).isoformat()
+                exit_p = float(leg.get("exitPrice") or sl_p)
+                leg_pnl = (entry_p - exit_p) * nf_lot
+            else:
+                leg["slHit"] = False
+                leg["exitPrice"] = None
+                leg_pnl = (entry_p - cur_p) * nf_lot
             leg["pnl"] = round(leg_pnl, 2)
+
+        # Update NIFTY bought hedge legs (Leg 3 & 4)
+        for hdg_key in ['callHedge', 'putHedge']:
+            h_leg = tracker["nifty"][hdg_key]
+            tok = h_leg.get('token')
+            if tok and str(tok) in quotes:
+                q = quotes[str(tok)]
+                ltp = float(q.get('ltp') or 0.0)
+                if ltp > 0:
+                    h_leg["currentPrem"] = round(ltp, 1)
+
+            h_entry = h_leg.get('entryPrem', h_leg.get('prem', 0.0))
+            if h_leg.get('entryPrem') is None or h_leg.get('entryPrem') == 0:
+                h_leg['entryPrem'] = h_entry
+            h_cur = h_leg.get('currentPrem', h_entry)
+            # Bought Option P&L = (Current LTP - Entry Premium) * Lot Size
+            h_pnl = (h_cur - h_entry) * nf_lot
+            h_leg["pnl"] = round(h_pnl, 2)
 
         nf_c_pnl = tracker["nifty"]["callLeg"]["pnl"]
         nf_p_pnl = tracker["nifty"]["putLeg"]["pnl"]
-        nf_net_pnl = round(nf_c_pnl + nf_p_pnl, 2)
-        nf_net_pts = round((tracker["nifty"]["callLeg"]["entryPrem"] - tracker["nifty"]["callLeg"]["currentPrem"]) +
-                           (tracker["nifty"]["putLeg"]["entryPrem"] - tracker["nifty"]["putLeg"]["currentPrem"]), 1)
+        nf_ch_pnl = tracker["nifty"]["callHedge"]["pnl"]
+        nf_ph_pnl = tracker["nifty"]["putHedge"]["pnl"]
+        nf_net_pnl = round(nf_c_pnl + nf_p_pnl + nf_ch_pnl + nf_ph_pnl, 2)
+        nf_net_pts = round(
+            (tracker["nifty"]["callLeg"]["entryPrem"] - tracker["nifty"]["callLeg"]["currentPrem"]) +
+            (tracker["nifty"]["putLeg"]["entryPrem"] - tracker["nifty"]["putLeg"]["currentPrem"]) +
+            (tracker["nifty"]["callHedge"]["currentPrem"] - tracker["nifty"]["callHedge"]["entryPrem"]) +
+            (tracker["nifty"]["putHedge"]["currentPrem"] - tracker["nifty"]["putHedge"]["entryPrem"]),
+            1
+        )
         tracker["nifty"]["netPnl"] = nf_net_pnl
         tracker["nifty"]["netPoints"] = nf_net_pts
         tracker["nifty"]["roiPct"] = round((nf_net_pnl / 48500) * 100, 2)
         tracker["nifty"]["status"] = "CLOSED" if is_closed else "ACTIVE"
 
-        # Update BANKNIFTY legs
+        # Update BANKNIFTY sold legs (Leg 1 & 2)
+        bn_lot = int(tracker["bankNifty"].get('lotSize') or 15)
         for leg_key in ['callLeg', 'putLeg']:
             leg = tracker["bankNifty"][leg_key]
             tok = leg.get('token')
@@ -412,24 +616,79 @@ def update_tracker():
                 ltp = float(q.get('ltp') or 0.0)
                 if ltp > 0:
                     leg["currentPrem"] = round(ltp, 1)
+                    leg["ltp"] = round(ltp, 1)
 
-            entry_p = leg.get('entryPrem', 0.0)
-            cur_p = leg.get('currentPrem', entry_p)
-            sl_p = leg.get('sl', round(entry_p * 1.25, 1))
+        # Institutional Combined Basket Stop-Loss (+35% of total sold entry premium)
+        bn_c_leg = tracker["bankNifty"]["callLeg"]
+        bn_p_leg = tracker["bankNifty"]["putLeg"]
+        bn_c_entry = float(bn_c_leg.get('entryPrem') or 0.0)
+        bn_p_entry = float(bn_p_leg.get('entryPrem') or 0.0)
+        bn_sold_entry_total = round(bn_c_entry + bn_p_entry, 1)
+        bn_basket_sl_pts = round(bn_sold_entry_total * 1.35, 1)
 
-            if cur_p >= sl_p:
+        bn_c_cur = float(bn_c_leg.get('currentPrem', bn_c_entry))
+        bn_p_cur = float(bn_p_leg.get('currentPrem', bn_p_entry))
+        bn_sold_cur_total = round(bn_c_cur + bn_p_cur, 1)
+
+        tracker["bankNifty"]["soldEntryTotal"] = bn_sold_entry_total
+        tracker["bankNifty"]["soldCurTotal"] = bn_sold_cur_total
+        tracker["bankNifty"]["basketSlPts"] = bn_basket_sl_pts
+
+        bn_basket_sl_hit = bool(bn_sold_entry_total > 0 and bn_sold_cur_total >= bn_basket_sl_pts)
+        if bn_basket_sl_hit and not tracker["bankNifty"].get("basketSlHitAt"):
+            tracker["bankNifty"]["basketSlHitAt"] = datetime.now(timezone.utc).isoformat()
+        bn_basket_sl_hit = bool(bn_basket_sl_hit or tracker["bankNifty"].get("basketSlHitAt"))
+        tracker["bankNifty"]["basketSlHit"] = bn_basket_sl_hit
+
+        for leg, entry_p, cur_p in [(bn_c_leg, bn_c_entry, bn_c_cur), (bn_p_leg, bn_p_entry, bn_p_cur)]:
+            sl_p = round(entry_p * 1.25, 1)
+            leg['sl'] = sl_p
+            already_hit = bool(leg.get("slHit"))
+            is_leg_sl_hit = bool(entry_p > 0 and sl_p > 0 and cur_p >= sl_p)
+            if already_hit or is_leg_sl_hit or bn_basket_sl_hit:
                 leg["slHit"] = True
-                cur_p = sl_p
-                leg["currentPrem"] = cur_p
-
-            leg_pnl = (entry_p - cur_p) * 15
+                if not leg.get("exitPrice"):
+                    leg["exitPrice"] = sl_p
+                if not leg.get("slHitTime"):
+                    leg["slHitTime"] = datetime.now(timezone.utc).isoformat()
+                exit_p = float(leg.get("exitPrice") or sl_p)
+                leg_pnl = (entry_p - exit_p) * bn_lot
+            else:
+                leg["slHit"] = False
+                leg["exitPrice"] = None
+                leg_pnl = (entry_p - cur_p) * bn_lot
             leg["pnl"] = round(leg_pnl, 2)
+
+        # Update BANKNIFTY bought hedge legs (Leg 3 & 4)
+        for hdg_key in ['callHedge', 'putHedge']:
+            h_leg = tracker["bankNifty"][hdg_key]
+            tok = h_leg.get('token')
+            if tok and str(tok) in quotes:
+                q = quotes[str(tok)]
+                ltp = float(q.get('ltp') or 0.0)
+                if ltp > 0:
+                    h_leg["currentPrem"] = round(ltp, 1)
+
+            h_entry = h_leg.get('entryPrem', h_leg.get('prem', 0.0))
+            if h_leg.get('entryPrem') is None or h_leg.get('entryPrem') == 0:
+                h_leg['entryPrem'] = h_entry
+            h_cur = h_leg.get('currentPrem', h_entry)
+            # Bought Option P&L = (Current LTP - Entry Premium) * Lot Size
+            h_pnl = (h_cur - h_entry) * bn_lot
+            h_leg["pnl"] = round(h_pnl, 2)
 
         bn_c_pnl = tracker["bankNifty"]["callLeg"]["pnl"]
         bn_p_pnl = tracker["bankNifty"]["putLeg"]["pnl"]
-        bn_net_pnl = round(bn_c_pnl + bn_p_pnl, 2)
-        bn_net_pts = round((tracker["bankNifty"]["callLeg"]["entryPrem"] - tracker["bankNifty"]["callLeg"]["currentPrem"]) +
-                           (tracker["bankNifty"]["putLeg"]["entryPrem"] - tracker["bankNifty"]["putLeg"]["currentPrem"]), 1)
+        bn_ch_pnl = tracker["bankNifty"]["callHedge"]["pnl"]
+        bn_ph_pnl = tracker["bankNifty"]["putHedge"]["pnl"]
+        bn_net_pnl = round(bn_c_pnl + bn_p_pnl + bn_ch_pnl + bn_ph_pnl, 2)
+        bn_net_pts = round(
+            (tracker["bankNifty"]["callLeg"]["entryPrem"] - tracker["bankNifty"]["callLeg"]["currentPrem"]) +
+            (tracker["bankNifty"]["putLeg"]["entryPrem"] - tracker["bankNifty"]["putLeg"]["currentPrem"]) +
+            (tracker["bankNifty"]["callHedge"]["currentPrem"] - tracker["bankNifty"]["callHedge"]["entryPrem"]) +
+            (tracker["bankNifty"]["putHedge"]["currentPrem"] - tracker["bankNifty"]["putHedge"]["entryPrem"]),
+            1
+        )
         tracker["bankNifty"]["netPnl"] = bn_net_pnl
         tracker["bankNifty"]["netPoints"] = bn_net_pts
         tracker["bankNifty"]["roiPct"] = round((bn_net_pnl / 55000) * 100, 2)
@@ -438,15 +697,14 @@ def update_tracker():
         # Combined totals
         combined_pnl = round(nf_net_pnl + bn_net_pnl, 2)
         tracker["combinedPnl"] = combined_pnl
-        total_margin = 48500 + 55000
+        total_margin = 92500 + 107000
         tracker["combinedRoiPct"] = round((combined_pnl / total_margin) * 100, 2)
 
         if is_closed:
-            tracker["dailySummary"] = f"Session Finalized at 15:15 PM! Combined Net Profit: ₹{combined_pnl:+,.2f} (BankNifty: ₹{bn_net_pnl:+,.2f}, Nifty: ₹{nf_net_pnl:+,.2f})"
-            # Archive on session close
+            tracker["dailySummary"] = f"Session Finalized at 15:15 PM! Combined 4-Leg Basket Net Profit: ₹{combined_pnl:+,.2f} (BankNifty: ₹{bn_net_pnl:+,.2f}, Nifty: ₹{nf_net_pnl:+,.2f})"
             archive_past_session(tracker)
         else:
-            tracker["dailySummary"] = f"Live Session Tracking: Combined Running MTM = ₹{combined_pnl:+,.2f} (BankNifty: ₹{bn_net_pnl:+,.2f}, Nifty: ₹{nf_net_pnl:+,.2f})"
+            tracker["dailySummary"] = f"Live Session Tracking: Combined Running 4-Leg Basket MTM = ₹{combined_pnl:+,.2f} (BankNifty: ₹{bn_net_pnl:+,.2f}, Nifty: ₹{nf_net_pnl:+,.2f})"
 
     def clean_nans(obj):
         if isinstance(obj, float):
@@ -458,8 +716,10 @@ def update_tracker():
         return obj
 
     sanitized = clean_nans(tracker)
-    with open(TRACKER_FILE, 'w', encoding='utf-8') as f:
+    tmp_file = TRACKER_FILE + '.tmp'
+    with open(tmp_file, 'w', encoding='utf-8') as f:
         json.dump(sanitized, f, indent=2, allow_nan=False)
+    os.replace(tmp_file, TRACKER_FILE)
 
     print(f"[{datetime.now().strftime('%H:%M:%S')}] Live Strangle Tracker: Status={tracker['status']}, "
           f"NIFTY={tracker['nifty']['netPnl']:+,.2f} ({tracker['nifty']['roiPct']}%), "

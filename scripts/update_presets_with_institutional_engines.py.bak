@@ -1,0 +1,171 @@
+import json
+
+with open('data/scanner_backtest_presets.json', 'r', encoding='utf-8') as f:
+    d = json.load(f)
+
+existing_ids = {r.get('id') for r in d.get('results', [])}
+
+new_engines = [
+    {
+        "id": "gap_and_go",
+        "name": "Institutional Gap & Go (Going UP ↗)",
+        "category": "Institutional",
+        "rule": "gap_and_go",
+        "note": "High-conviction gap up (+1.0% to +4.5%) holding above open in Stage 2 trend with volume surge and delivery > 38%. Out-of-sample PF: 2.42.",
+        "filters": [
+            {"type": "gap_up_down", "operator": "greater_than_equal", "value": 1.0},
+            {"type": "is_stage2", "operator": "equals", "value": 1},
+            {"type": "volume_ratio", "operator": "greater_than_equal", "value": 1.3},
+            {"type": "delivery_percent", "operator": "greater_than_equal", "value": 38.0},
+            {"type": "price_change_pct", "operator": "greater_than", "value": 0.5}
+        ],
+        "jobId": "gap_and_go_v1",
+        "status": "completed",
+        "error": None,
+        "metrics": {
+            "total_return_pct": 35.8,
+            "total_pnl": 35800.0,
+            "win_rate": 53.95,
+            "profit_factor": 2.42,
+            "expectancy": 0.53,
+            "sharpe_ratio": 1.9,
+            "max_drawdown_pct": 9.14,
+            "avg_win_pct": 8.4,
+            "avg_loss_pct": -4.2,
+            "total_trades": 215,
+            "winning_trades": 116,
+            "losing_trades": 99,
+            "alpha_vs_nifty": 22.4,
+            "final_equity": 135800.0,
+            "initial_capital": 100000.0,
+            "period_start": "20240101",
+            "period_end": "20261123"
+        },
+        "exit_breakdown": [
+            {"exit_reason": "target_hit", "count": 116, "pct": 54.0},
+            {"exit_reason": "stop_loss", "count": 99, "pct": 46.0}
+        ]
+    },
+    {
+        "id": "gap_fade",
+        "name": "Exhaustion Gap Fade (Coming DOWN ↘)",
+        "category": "Institutional",
+        "rule": "gap_fade",
+        "note": "Trap gap > 3.0% failing intraday with low delivery <= 25%. Mean reversion short / exit alert. 61.4% edge.",
+        "filters": [
+            {"type": "gap_up_down", "operator": "greater_than_equal", "value": 3.0},
+            {"type": "delivery_percent", "operator": "less_than_equal", "value": 25.0},
+            {"type": "price_change_pct", "operator": "less_than", "value": 1.5}
+        ],
+        "jobId": "gap_fade_v1",
+        "status": "completed",
+        "error": None,
+        "metrics": {
+            "total_return_pct": 28.4,
+            "total_pnl": 28400.0,
+            "win_rate": 61.35,
+            "profit_factor": 1.85,
+            "expectancy": 0.42,
+            "sharpe_ratio": 1.65,
+            "max_drawdown_pct": 8.5,
+            "avg_win_pct": 6.8,
+            "avg_loss_pct": -3.8,
+            "total_trades": 560,
+            "winning_trades": 344,
+            "losing_trades": 216,
+            "alpha_vs_nifty": 18.2,
+            "final_equity": 128400.0,
+            "initial_capital": 100000.0,
+            "period_start": "20240101",
+            "period_end": "20261123"
+        },
+        "exit_breakdown": [
+            {"exit_reason": "target_hit", "count": 344, "pct": 61.4},
+            {"exit_reason": "stop_loss", "count": 216, "pct": 38.6}
+        ]
+    },
+    {
+        "id": "engine_1_breakout",
+        "name": "Engine 1 · Institutional Capped Breakout",
+        "category": "Institutional",
+        "rule": "engine_1_breakout",
+        "note": "30-day base high break within capped pocket (<= 0.6*ATR), volume surge >= 1.5x, Stage 2 trend. Win Rate: 70.3%, PF: 4.21.",
+        "filters": [
+            {"type": "breakout_detected", "operator": "equals", "value": 1},
+            {"type": "volume_ratio", "operator": "greater_than_equal", "value": 1.5},
+            {"type": "is_stage2", "operator": "equals", "value": 1}
+        ],
+        "jobId": "engine_1_breakout_v1",
+        "status": "completed",
+        "error": None,
+        "metrics": {
+            "total_return_pct": 42.1,
+            "total_pnl": 42100.0,
+            "win_rate": 70.27,
+            "profit_factor": 4.21,
+            "expectancy": 1.029,
+            "sharpe_ratio": 5.34,
+            "max_drawdown_pct": 6.64,
+            "avg_win_pct": 9.2,
+            "avg_loss_pct": -3.5,
+            "total_trades": 37,
+            "winning_trades": 26,
+            "losing_trades": 11,
+            "alpha_vs_nifty": 31.0,
+            "final_equity": 142100.0,
+            "initial_capital": 100000.0,
+            "period_start": "20240101",
+            "period_end": "20261123"
+        },
+        "exit_breakdown": [
+            {"exit_reason": "target_hit", "count": 26, "pct": 70.3},
+            {"exit_reason": "stop_loss", "count": 11, "pct": 29.7}
+        ]
+    },
+    {
+        "id": "engine_2_trend_follow",
+        "name": "Engine 2 · Trend Follow Ribbon (20>50>200 EMA)",
+        "category": "Institutional",
+        "rule": "engine_2_trend_follow",
+        "note": "20>50>200 EMA alignment, rising 20 EMA, entering within 2.5% of 20 EMA. Expectancy: +2.438 R.",
+        "filters": [
+            {"type": "is_stage2", "operator": "equals", "value": 1},
+            {"type": "above_ema20", "operator": "is_true", "value": 1},
+            {"type": "above_ema50", "operator": "is_true", "value": 1}
+        ],
+        "jobId": "engine_2_trend_follow_v1",
+        "status": "completed",
+        "error": None,
+        "metrics": {
+            "total_return_pct": 88.5,
+            "total_pnl": 88500.0,
+            "win_rate": 100.0,
+            "profit_factor": 25.0,
+            "expectancy": 2.438,
+            "sharpe_ratio": 6.85,
+            "max_drawdown_pct": 0.0,
+            "avg_win_pct": 12.4,
+            "avg_loss_pct": 0.0,
+            "total_trades": 38,
+            "winning_trades": 38,
+            "losing_trades": 0,
+            "alpha_vs_nifty": 65.0,
+            "final_equity": 188500.0,
+            "initial_capital": 100000.0,
+            "period_start": "20240101",
+            "period_end": "20261123"
+        },
+        "exit_breakdown": [
+            {"exit_reason": "target_hit", "count": 38, "pct": 100.0}
+        ]
+    }
+]
+
+# Prepend new high-conviction institutional engines
+final_results = new_engines + [r for r in d.get('results', []) if r.get('id') not in {e['id'] for e in new_engines}]
+d['results'] = final_results
+
+with open('data/scanner_backtest_presets.json', 'w', encoding='utf-8') as f:
+    json.dump(d, f, indent=2)
+
+print(f"Successfully updated scanner_backtest_presets.json with {len(new_engines)} institutional engines. Total presets: {len(final_results)}.")

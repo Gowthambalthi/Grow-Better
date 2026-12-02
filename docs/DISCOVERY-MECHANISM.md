@@ -6,7 +6,7 @@ This is **discovery research**, not a strategy. Nothing here is a candidate, not
 optimised, nothing is wired to production, nothing was sent through the historical gate, and
 no thresholds were tuned. These are **DISCOVERY SIGNATURES** — recurring pre-move states that
 over-represent one outcome. Only after a genuine mechanism is identified do we define a
-hypothesis and send it through `research/candidateGate.js`; that step is deliberately **not**
+hypothesis and send it through `strategy-core/candidateGate.js`; that step is deliberately **not**
 taken here.
 
 This pass completes the outcome-first discovery you requested:
@@ -63,9 +63,9 @@ separation, deduplicated result + independent obs, session coverage (above/base-
 symmetry, tail shares (top 1/2/5/10 %), top-removal mean (0/1/5/10 %), cost sensitivity (0/0.02/0.05/0.10/0.20
 % meanR), and the computed `nLiquid` for the path.
 
-**Instruments:** [`research/discoveryCore.js`](../research/discoveryCore.js),
-[`research/discoveryScalp.js`](../research/discoveryScalp.js),
-[`research/discoveryIntraday.js`](../research/discoveryIntraday.js).
+**Instruments:** [`docs/measurements/research/discoveryCore.js`](measurements/research/discoveryCore.js),
+[`docs/measurements/research/discoveryScalp.js`](measurements/research/discoveryScalp.js),
+[`docs/measurements/research/discoveryIntraday.js`](measurements/research/discoveryIntraday.js).
 Outputs: [`data/terminal/discovery-scalp.json`](../data/terminal/discovery-scalp.json),
 [`data/terminal/discovery-intraday.json`](../data/terminal/discovery-intraday.json).
 
@@ -365,7 +365,7 @@ normalised), possibly confirmed by a **deceleration / sharp-move** signal (scalp
 This is NOT a strategy. It is the *structure* a hypothesis would be built from. The next step (after this
 report is accepted) is to define that hypothesis precisely, with track-specific surgical parameters
 (position in range + optional deceleration/sharp-move confirmation), and send **one scalp candidate** and
-**one intraday candidate** (each built from the shared mechanism) through `research/candidateGate.js`.
+**one intraday candidate** (each built from the shared mechanism) through `strategy-core/candidateGate.js`.
 
 **No candidate has been created. No threshold has been tuned. Nothing is live. No V4, no OF01/OF03, no
 Phase 5A changes.**
@@ -381,15 +381,15 @@ Phase 5A changes.**
 | `backtest/follow.js` | `e4753e0fe896dd02` — unchanged |
 | `cmp strategies/orderFlow.js strategies/frozen/orderFlow.of01v2-of03v1.js` | byte-identical |
 | V2 engine hashes (5 files) | 8/8 unchanged |
-| `Server.js` references to `research/` | 0 |
+| `Server.js` references to `docs/measurements/research/` | 0 |
 | `node --test test/*.test.js` | 309/309 pass, exit 0 |
 | `test/s2Validation.test.js` | 6/6 pass |
 | `test/candidateGate.test.js` | 12/12 pass |
 | New tooling | read-only; writes only `data/terminal/discovery-*.json` |
 
-New read-only files: [`research/discoveryCore.js`](../research/discoveryCore.js),
-[`research/discoveryScalp.js`](../research/discoveryScalp.js),
-[`research/discoveryIntraday.js`](../research/discoveryIntraday.js).
+New read-only files: [`docs/measurements/research/discoveryCore.js`](measurements/research/discoveryCore.js),
+[`docs/measurements/research/discoveryScalp.js`](measurements/research/discoveryScalp.js),
+[`docs/measurements/research/discoveryIntraday.js`](measurements/research/discoveryIntraday.js).
 
 **STOP.** No hypothesis is defined and nothing is sent to the gate in this pass.
 

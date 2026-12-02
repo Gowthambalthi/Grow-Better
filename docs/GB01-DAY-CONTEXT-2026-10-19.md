@@ -32,7 +32,7 @@ points the other way.
 | Trades | one per symbol per day, `backtest/follow.js` rules (next-open fill, stop-first tie, intraday hold) |
 | Costs | 0.05% round trip |
 | Split | dev ≤ 2026-05-13, holdout > 2026-05-13 |
-| Reproduce | `node scratch/gb01_down_after_up_study.js` · `node scratch/gb01_gate_buckets.js` · `node scratch/gb01_gate_stability.js` |
+| Reproduce | `node docs/measurements/scratch/gb01_down_after_up_study.js` · `node docs/measurements/scratch/gb01_gate_buckets.js` · `node docs/measurements/scratch/gb01_gate_stability.js` |
 
 Features: `dayChangePct` = entry vs **today's first open**; `prevDayPct` = yesterday's
 close vs the close before it.
@@ -192,7 +192,7 @@ here as a hypothesis for the live data, **not shipped**.
 Files: `strategies/fvg/index.js`, `strategies/fvg/liveAdapter.js`,
 `strategy-core/session.js`, `test/fvgDayContext.test.js` (7 tests).
 
-**Verified on real data** (`node scratch/gb01_live_ctx_proof.js --symbols=150`): the
+**Verified on real data** (`node docs/measurements/scratch/gb01_live_ctx_proof.js --symbols=150`): the
 live adapter's carried closes equal each file's own session closes for **150/150
 symbols, 0 mismatches**, both during the third session and after a rollover. No real
 GB01 signal fired in those 150 symbol-triples — consistent with the rarity measured

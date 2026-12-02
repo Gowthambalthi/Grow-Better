@@ -6,11 +6,11 @@
 Scope of this turn: **research infrastructure and cost analysis only.**
 
 **New / changed read-only tooling:**
-[research/discoveryCore.js](research/discoveryCore.js) (added `dumpEvents`) ·
-[research/discoveryScalp.js](research/discoveryScalp.js) (added `--events=`) ·
-[research/discoveryIntraday.js](research/discoveryIntraday.js) (added `--events=`) ·
-[research/eventOutcomes.js](research/eventOutcomes.js) (new analyser) ·
-[research/of04CostLadder.js](research/of04CostLadder.js) (new ladder)
+[docs/measurements/research/discoveryCore.js](measurements/research/discoveryCore.js) (added `dumpEvents`) ·
+[docs/measurements/research/discoveryScalp.js](measurements/research/discoveryScalp.js) (added `--events=`) ·
+[docs/measurements/research/discoveryIntraday.js](measurements/research/discoveryIntraday.js) (added `--events=`) ·
+[docs/measurements/research/eventOutcomes.js](measurements/research/eventOutcomes.js) (new analyser) ·
+[docs/measurements/research/of04CostLadder.js](measurements/research/of04CostLadder.js) (new ladder)
 
 **Artifacts:**
 [data/terminal/of04-events-scalp.jsonl](data/terminal/of04-events-scalp.jsonl) (473 MB) ·
@@ -60,7 +60,7 @@ persisted aggregates exactly: scalp `distLo60<0.02` n = 646,761, win 56.2 %, gro
 net −0.044 R @0.05 %; `distHi60<0.02` n = 658,847, win 56.8 %, net −0.136 R — and the intraday
 branches likewise. The storage change is additive and conclusion-neutral.
 
-`research/eventOutcomes.js` turns an event file into: true win rate, gross/net expectancy, net PF,
+`docs/measurements/research/eventOutcomes.js` turns an event file into: true win rate, gross/net expectancy, net PF,
 whole-sample max drawdown, per-session net R + positive-session coverage, top-1/5/10 % tail shares,
 symbol concentration (top-symbol share and HHI), exact de-duplicated outcomes, and the full cost
 ladder. It accepts an optional **pre-declared** universe (`--symbols=<list|json>`) or a pre-declared
@@ -71,7 +71,7 @@ feature flag (`--liquid=<feature:minBucket>`) — one frozen rule, never a searc
 ## 2. Cost ladder — SCALP
 
 `netR(cost) = (gross% − cost)/0.20` — exact and linear; 0.15 % is interpolated on that identity,
-not fitted. Source: [research/of04CostLadder.js](research/of04CostLadder.js).
+not fitted. Source: [docs/measurements/research/of04CostLadder.js](measurements/research/of04CostLadder.js).
 
 | branch | gross R | **break-even cost** | 0 % | 0.02 % | **0.05 %** | 0.10 % | 0.15 % |
 |---|---|---|---|---|---|---|---|

@@ -70,7 +70,7 @@ Written by `freebuff/consolidate-strategy-info.js`. This is the backtest half of
 
 - file: `backtest/f1/largeprint_detector_2026-10-10.md`
 - in place — named by `.freebuff/check_docs.py` (read there, not written)
-- Status: NOT YET RUN. Every threshold below must be frozen in `research/SPEC.md` before the first
+- Status: NOT YET RUN. Every threshold below must be frozen in `docs/measurements/research/SPEC.md` before the first
 
 ## [F1 live handoff — run the same calculations the day Angel One is reachable again](../../../backtest/f1/LIVE_HANDOFF.md)
 

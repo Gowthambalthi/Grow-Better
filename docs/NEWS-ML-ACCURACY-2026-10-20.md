@@ -16,7 +16,7 @@ repo's own 30-trade floor; this is promising, not validated.
 
 ---
 
-## 1. The dataset ([scratch/news_ml_study.js](../scratch/news_ml_study.js))
+## 1. The dataset ([docs/measurements/scratch/news_ml_study.js](measurements/scratch/news_ml_study.js))
 
 3,319 tagged events in the learning window (≤ 2026-05-29); **train = first 1,334 events by
 date (≤ 2026-01-10)**, **test = the remaining 1,985** — the same chronological discipline the
@@ -53,7 +53,7 @@ directly with the shipped book.
 | logistic regression | 54.4% | 0.517 | n=22, PF 0.97 — useless |
 | gradient boosting | 55.9% | 0.553 | **n=69, hit 58.0%, +0.35%/trade, PF 1.58** |
 | shipped skip rule alone | — | — | n=995, hit 41.3%, PF 1.08 |
-| **GBM ∩ shipped rule** | — | — | **n=35, hit 71.4%, +0.62%/trade, PF 1.95** |
+| **GBM ∩ shipped rule** | — | — | **n=35, hit 71.4%, +0.37%/trade, PF 1.95** |
 
 Reading it honestly:
 
@@ -90,5 +90,5 @@ Reading it honestly:
 ## 6. Reproducing
 
 ```bash
-node scratch/news_ml_study.js       # ~2 min: rebuilds features, retrains, rewrites both artifacts
+node docs/measurements/scratch/news_ml_study.js       # ~2 min: rebuilds features, retrains, rewrites both artifacts
 ```

@@ -1,0 +1,23 @@
+# research/costs/costs.yaml
+# Institutional Cost Model & Statutory Fees for NSE India Equities
+
+brokerage:
+  type: "percent_capped"
+  percent: 0.0005        # 0.05% per trade
+  cap_inr: 20.0          # Max ₹20 per order (Groww / Zerodha style)
+
+stt:
+  delivery_buy: 0.00100   # 0.10% on buy side (delivery)
+  delivery_sell: 0.00100  # 0.10% on sell side (delivery)
+  intraday_sell: 0.00025 # 0.025% on sell side (intraday)
+
+exchange_txn_charge: 0.0000345 # 0.00345% NSE exchange charge
+sebi_fee: 0.000001           # ₹10 per crore (0.0001%)
+stamp_duty_buy: 0.00015           # 0.015% buy side, DELIVERY only
+stamp_duty_buy_intraday: 0.00003  # 0.003% buy side, INTRADAY (MIS) - a different statutory rate
+gst_rate: 0.18               # 18% GST on (Brokerage + Exchange Txn + SEBI)
+dp_charges_sell_inr: 15.93   # ₹15.93 per scrip per day on delivery sell
+
+slippage_model:
+  base_bps: 15.0             # 15 bps base slippage for liquid stocks (> ₹5-10 Cr turnover)
+  market_impact_k: 0.5       # Impact = base_bps + k * (order_value / adv_value) * 10000

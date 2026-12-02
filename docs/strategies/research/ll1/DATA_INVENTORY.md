@@ -15,10 +15,10 @@ Generated: 2026-10-05 (IST evening). All numbers below are measured, not assumed
 | `strategies/orderFlow.js` sha256[:16] | `90471e9ae616cd62` | `90471e9ae616cd62` | OK |
 | `strategy-core/tradePlanner.js` | `7a311fe0bc97b1d7` | `7a311fe0bc97b1d7` | OK |
 | `backtest/follow.js` | `e4753e0fe896dd02` | `e4753e0fe896dd02` | OK |
-| `research/candidateGate.js` | `c4037412deff0b14` | `c4037412deff0b14` | OK |
-| `research/shadow/or1_frozen.py` sha256[:16] | `d3941c1798407a35…` | `d3941c1798407a35` | OK |
-| `research/shadow/fam5_frozen.py` sha256[:16] | `6cd362d361d40da1…` | `6cd362d361d40da1` | OK |
-| `research/shadow/OF1_SHADOW_SPEC.md` | untouched (mtime 2026-10-05 17:02) | mtime unchanged | OK |
+| `strategy-core/candidateGate.js` | `c4037412deff0b14` | `c4037412deff0b14` | OK |
+| `docs/measurements/research/shadow/or1_frozen.py` sha256[:16] | `d3941c1798407a35…` | `d3941c1798407a35` | OK |
+| `docs/measurements/research/shadow/fam5_frozen.py` sha256[:16] | `6cd362d361d40da1…` | `6cd362d361d40da1` | OK |
+| `docs/measurements/research/shadow/OF1_SHADOW_SPEC.md` | untouched (mtime 2026-10-05 17:02) | mtime unchanged | OK |
 
 `git diff --cached` = 0 staged. OF-1 calibration/report/signals untouched.
 
@@ -133,7 +133,7 @@ Store totals: **1,028 symbols · 704 sessions · 2023-12-04 → 2026-10-05 · 57
 
 ## 4. Timestamp / aggregation / alignment verification (§28.4–5)
 
-Tool: `python research/ll1/verify_bars.py` → `research/ll1/verification.json`.
+Tool: `python docs/measurements/research/ll1/verify_bars.py` → `docs/measurements/research/ll1/verification.json`.
 
 Checks performed on the live corpus:
 - timestamp format `YYYY-MM-DD HH:MM`, minutes inside the canonical grid 09:15–15:29;
@@ -164,20 +164,20 @@ Final run (exit 0): **704 sessions, 1,028 files, 74 symbols flagged, 60 off-grid
 
 | file | purpose |
 |---|---|
-| `research/ll1/coverage.py` | §28.1/§28.3 coverage + PIT-eligibility inventory → `coverage.json` |
-| `research/ll1/verify_bars.py` | §28.4/§28.5 timestamp/aggregation/alignment checks → `verification.json` |
-| `research/ll1/engine.py` | LL-1 signal engine (5m leader/lag context + 1m confirmation + next-1m-open entry, multi-horizon 1/3/5/10/15/30/60m, MFE/MAE) |
-| `research/ll1/universe.py` | PIT broad universe screen (trailing turnover floors) |
-| `research/ll1/experiments.py` | learning experiment driver: base/strict/very-strict × original/inverse, matched-random control, market-residual, subperiod stability, registry integration |
-| `research/ll1/selftest.py` | synthetic no-look-ahead / timing / invert tests |
+| `docs/measurements/research/ll1/coverage.py` | §28.1/§28.3 coverage + PIT-eligibility inventory → `coverage.json` |
+| `docs/measurements/research/ll1/verify_bars.py` | §28.4/§28.5 timestamp/aggregation/alignment checks → `verification.json` |
+| `docs/measurements/research/ll1/engine.py` | LL-1 signal engine (5m leader/lag context + 1m confirmation + next-1m-open entry, multi-horizon 1/3/5/10/15/30/60m, MFE/MAE) |
+| `docs/measurements/research/ll1/universe.py` | PIT broad universe screen (trailing turnover floors) |
+| `docs/measurements/research/ll1/experiments.py` | learning experiment driver: base/strict/very-strict × original/inverse, matched-random control, market-residual, subperiod stability, registry integration |
+| `docs/measurements/research/ll1/selftest.py` | synthetic no-look-ahead / timing / invert tests |
 
 Engine timing contract (enforced, 13/13 self-tests pass): context = completed 5m bin
 ending minute E; confirmation = 1m bar at E+1; **entry = open of E+2** (never the
 confirmation bar); horizon h exits at close of `entry_min+h-1`. Changing bars *after*
 entry provably does not alter the signal.
 
-`python research/ll1/selftest.py` → **13 passed, 0 failed**.
-`python research/ll1/experiments.py --dry-run` → non-zero signals, summaries, controls,
+`python docs/measurements/research/ll1/selftest.py` → **13 passed, 0 failed**.
+`python docs/measurements/research/ll1/experiments.py --dry-run` → non-zero signals, summaries, controls,
 stability and concentration all populated (plumbing verified; no registry writes in dry-run).
 
 ---

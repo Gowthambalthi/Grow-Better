@@ -1,0 +1,126 @@
+===============================================================================
+  KEYIDEA_V1 — frozen specification, Java implementation
+  spec ID KEYIDEA_V1 | config checksum 071c3f9c
+  triad 15m context -> 5m sweep -> 3m micro trigger, entry at C4.open
+  3m/5m/15m anchored at the 09:15 session open
+===============================================================================
+sector map : C:\Users\goutham\openalgo\config\sector_map_v1.json
+sha256     : 259369d3b250baafacf94bd110780852fde844ed790f4a62fab023004c856e31
+expected   : 259369d3b250baafacf94bd110780852fde844ed790f4a62fab023004c856e31  -> MATCH
+loading filings: C:\Users\goutham\openalgo\data\news\flash_history.jsonl
+  loaded
+symbols    : 100
+
+    25/100 symbols, 6,132 candidate trades, 60s
+    50/100 symbols, 11,946 candidate trades, 113s
+    75/100 symbols, 17,488 candidate trades, 167s
+   100/100 symbols, 20,846 candidate trades, 198s
+
+processed 100 symbols in 197.8s
+funnel     : decisions=21578 entered=20846 | reject: blackout=477225 window=1087107 pattern=4233829 newsStock=1 geo=0 gov=0 size=0 zeroRisk=109 adverse=622 noNextBar=0 dailyCap=76709
+partition  : IS=15375  HO=5415  (other=56)
+
+---------------------------------------------------------------------------
+  IN-SAMPLE
+---------------------------------------------------------------------------
+  trades                    4,169   (after 1-position cap: 4,169 of 15,375 candidates)
+  sessions traded           459
+  win rate                  30.3%
+  net expectancy (R)        -1.1407   median -1.6239
+  frictionless expectancy   -0.0522 R   (fills at model price, zero charges)
+  median net P&L per trade  -1,613.84 INR
+  total net / gross         -4,742,800 / -2,672,997 INR
+  charges                   2,069,803 INR  (77.4% of gross)
+  profit factor             0.249
+  max drawdown              4755.50 R
+  loss streak p95 / worst   9 / 19
+  median risk ratio 3m/15m  0.459
+  mean stop-out loss        -2.27 R   mean non-stop exit +1.03 R
+  block bootstrap (5-sess, 92 clusters, seed 42)
+    95% CI on mean R        [-1.1998, -1.0768]  median -1.1401
+    trade-level reference   [-1.1950, -1.0856]
+
+  criterion                          value    verdict
+  trades >= 100                      4169     PASS
+  sessions >= 30                     459      PASS
+  median net P&L > 0                 -1613.84 FAIL
+  profit factor >= 1.15              0.249    FAIL
+  max drawdown <= 3.0R               4755.50  FAIL
+  loss streak p95 <= 4               9        FAIL
+  cost share <= 30%                  77.4%    FAIL
+  95% CI lower bound > 0             -1.1998  FAIL
+
+---------------------------------------------------------------------------
+  HOLDOUT
+---------------------------------------------------------------------------
+  trades                    1,240   (after 1-position cap: 1,240 of 5,415 candidates)
+  sessions traded           120
+  win rate                  28.5%
+  net expectancy (R)        -1.3008   median -1.6987
+  frictionless expectancy   -0.1197 R   (fills at model price, zero charges)
+  median net P&L per trade  -1,698.49 INR
+  total net / gross         -1,613,014 / -951,743 INR
+  charges                   661,271 INR  (69.5% of gross)
+  profit factor             0.206
+  max drawdown              1614.30 R
+  loss streak p95 / worst   10 / 16
+  median risk ratio 3m/15m  0.444
+  mean stop-out loss        -2.37 R   mean non-stop exit +0.96 R
+  block bootstrap (5-sess, 24 clusters, seed 42)
+    95% CI on mean R        [-1.3831, -1.2110]  median -1.3005
+    trade-level reference   [-1.4047, -1.1971]
+
+  criterion                          value    verdict
+  trades >= 100                      1240     PASS
+  sessions >= 30                     120      PASS
+  median net P&L > 0                 -1698.49 FAIL
+  profit factor >= 1.15              0.206    FAIL
+  max drawdown <= 3.0R               1614.30  FAIL
+  loss streak p95 <= 4               10       FAIL
+  cost share <= 30%                  69.5%    FAIL
+  95% CI lower bound > 0             -1.3831  FAIL
+
+  BROKERAGE SENSITIVITY (HOLDOUT)
+                           ?20 floor (7.6) min(20,.03%) (6)
+    charges INR                    661271         278192
+    net expectancy R              -1.3008        -0.9916
+    total net INR                -1613014       -1229936
+    profit factor                    0.21           0.29
+
+  Long vs short
+    bucket                          n     win%   mean R     net Rs
+    LONG                          711    27.6%   -1.311    -933320
+    SHORT                         529    29.9%   -1.287    -679694
+
+  Exit reason
+    bucket                          n     win%   mean R     net Rs
+    TARGET                        356    94.4%    1.078     382403
+    STOP                          824     0.0%   -2.361   -1944059
+    SESSION_END                    39    41.0%   -0.006       -178
+    STOP_GAP                       18     0.0%   -2.802     -50348
+    SESSION_END_LAST_BAR            3    66.7%   -0.278       -833
+
+  Target type
+    bucket                          n     win%   mean R     net Rs
+    STRUCTURAL:PDH                236    30.5%   -1.187    -279737
+    STRUCTURAL:OR30_High          469    26.4%   -1.353    -636027
+    STRUCTURAL:OR30_Low           331    31.1%   -1.206    -398549
+    STRUCTURAL:PDL                185    28.6%   -1.390    -256630
+    STRUCTURAL:PIVOT_H              6     0.0%   -2.928     -17557
+    STRUCTURAL:PIVOT_L             13    15.4%   -1.890     -24515
+
+  M1 bucket
+    bucket                          n     win%   mean R     net Rs
+    NEUTRAL                      1236    28.6%   -1.298   -1601988
+    ALIGNED                         4     0.0%   -2.207     -11026
+
+  Time of day
+    bucket                          n     win%   mean R     net Rs
+    09:45-11:30                   550    30.4%   -1.032    -567762
+    11:30-13:30                   396    26.8%   -1.521    -602660
+    13:30-15:00                   294    27.6%   -1.506    -442593
+
+
+COST MODEL NOTE: brokerage uses the ?20 FLOOR (7.6), not the
+min(?20, 0.03%) CAP that section 6's table shows. The two clauses
+contradict each other; the floor is the conservative reading.

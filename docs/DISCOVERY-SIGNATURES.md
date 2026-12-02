@@ -6,7 +6,7 @@ This is **discovery research**, not a strategy. Nothing here is a candidate, not
 optimised, nothing is wired to production, and nothing was sent through the historical gate.
 These are **DISCOVERY SIGNATURES** — recurring pre-move states that over-represent one kind of
 outcome. Only after a genuine signature is identified do we define a hypothesis and send it
-through `research/candidateGate.js`; that step is deliberately **not** taken here.
+through `strategy-core/candidateGate.js`; that step is deliberately **not** taken here.
 
 ---
 
@@ -44,9 +44,9 @@ or DOWN? This is the symmetric, outcome-first question that actually resolves di
 **Method.** One tape read per track, accumulating PROFITABLE/UNPROFITABLE (and UP/DOWN) counts
 over single axes and declared axis pairs, then an exact re-evaluation of the selected signatures
 from a compact row store — including **one-per-bucket de-duplication** and **top-1/5/10 % net-R
-tail concentration**. Instruments: [`research/discoveryCore.js`](../research/discoveryCore.js),
-[`research/discoveryScalp.js`](../research/discoveryScalp.js),
-[`research/discoveryIntraday.js`](../research/discoveryIntraday.js). Outputs:
+tail concentration**. Instruments: [`docs/measurements/research/discoveryCore.js`](measurements/research/discoveryCore.js),
+[`docs/measurements/research/discoveryScalp.js`](measurements/research/discoveryScalp.js),
+[`docs/measurements/research/discoveryIntraday.js`](measurements/research/discoveryIntraday.js). Outputs:
 [`data/terminal/discovery-scalp.json`](../data/terminal/discovery-scalp.json),
 [`data/terminal/discovery-intraday.json`](../data/terminal/discovery-intraday.json). No threshold
 sweep was run; the P/U rule and every bucket edge are fixed in code.
@@ -264,12 +264,12 @@ submission**. The gate is used only after a signature becomes a defined hypothes
 | `backtest/follow.js` | `e4753e0fe896dd02` — unchanged |
 | `cmp strategies/orderFlow.js strategies/frozen/orderFlow.of01v2-of03v1.js` | byte-identical |
 | V2 engine hashes (`rocEngineV2`, `rocEngine`, `outcomeTracker`, `signalJournal`, `scalpV2Service`) | 8/8 unchanged |
-| `Server.js` references to `research/` | 0 |
+| `Server.js` references to `docs/measurements/research/` | 0 |
 | `node --test test/*.test.js` | 309/309 pass, exit 0 |
 | new tooling | read-only; writes only `data/terminal/discovery-*.json` |
 
-New read-only files: [`research/discoveryCore.js`](../research/discoveryCore.js),
-[`research/discoveryScalp.js`](../research/discoveryScalp.js),
-[`research/discoveryIntraday.js`](../research/discoveryIntraday.js).
+New read-only files: [`docs/measurements/research/discoveryCore.js`](measurements/research/discoveryCore.js),
+[`docs/measurements/research/discoveryScalp.js`](measurements/research/discoveryScalp.js),
+[`docs/measurements/research/discoveryIntraday.js`](measurements/research/discoveryIntraday.js).
 
 **STOP.** No hypothesis is defined and nothing is sent to the gate in this pass.

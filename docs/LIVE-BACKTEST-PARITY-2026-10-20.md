@@ -9,7 +9,7 @@
 
 ## 1. How the test works
 
-`scratch/live_backtest_parity.js` runs both implementations over **the same real bars**:
+`docs/measurements/scratch/live_backtest_parity.js` runs both implementations over **the same real bars**:
 
 | | Backtest side | Live side |
 |---|---|---|
@@ -117,19 +117,19 @@ Verified on the real case: 2026-09-23, both live calls stamped `MATCH`, agreeing
 
 ```bash
 # 10 richest days, 80 symbols each (≈45 min)
-node scratch/live_backtest_parity.js --symbols=80 --topdays=10
+node docs/measurements/scratch/live_backtest_parity.js --symbols=80 --topdays=10
 
 # one day, whole universe
-node scratch/live_backtest_parity.js --days=2026-09-23 --symbols=0
+node docs/measurements/scratch/live_backtest_parity.js --days=2026-09-23 --symbols=0
 
 # why did a scan abort?
-GB_SCAN_STACK=1 node scratch/live_backtest_parity.js --days=2026-07-08
+GB_SCAN_STACK=1 node docs/measurements/scratch/live_backtest_parity.js --days=2026-07-08
 
 # what did the engine do at one minute?
-node scratch/live_backtest_parity.js --days=2026-07-08 --trace=GODREJPROP@10:47
+node docs/measurements/scratch/live_backtest_parity.js --days=2026-07-08 --trace=GODREJPROP@10:47
 ```
 
-Output: `scratch/live_backtest_parity_result.json` — counts plus every mismatch, by kind. The file is rewritten by each run, so the table in §2 is preserved verbatim, with its full log, in `scratch/parity_10day_2026-10-20.log`.
+Output: `docs/measurements/scratch/live_backtest_parity_result.json` — counts plus every mismatch, by kind. The file is rewritten by each run, so the table in §2 is preserved verbatim, with its full log, in `docs/measurements/scratch/parity_10day_2026-10-20.log`.
 
 The run must be pointed at a scratch call-book directory (`GB_ORDERFLOW_DIR`), which the harness sets itself — it never writes today's real book.
 

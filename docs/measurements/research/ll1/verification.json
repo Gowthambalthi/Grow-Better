@@ -1,0 +1,5872 @@
+{
+ "generated_at": "2026-10-05T22:51:43+0530",
+ "files_scanned": 1028,
+ "symbols_with_problems": 74,
+ "problem_samples": {
+  "360ONE": [
+   "outside grid: 2024-11-01 18:00",
+   "outside grid: 2024-11-01 18:01",
+   "outside grid: 2024-11-01 18:02",
+   "outside grid: 2024-11-01 18:03",
+   "outside grid: 2024-11-01 18:04",
+   "outside grid: 2024-11-01 18:05",
+   "outside grid: 2024-11-01 18:06",
+   "outside grid: 2024-11-01 18:07"
+  ],
+  "3MINDIA": [
+   "outside grid: 2024-11-01 18:00",
+   "outside grid: 2024-11-01 18:01",
+   "outside grid: 2024-11-01 18:02",
+   "outside grid: 2024-11-01 18:03",
+   "outside grid: 2024-11-01 18:04",
+   "outside grid: 2024-11-01 18:05",
+   "outside grid: 2024-11-01 18:06",
+   "outside grid: 2024-11-01 18:07"
+  ],
+  "63MOONS": [
+   "outside grid: 2024-11-01 18:00",
+   "outside grid: 2024-11-01 18:01",
+   "outside grid: 2024-11-01 18:02",
+   "outside grid: 2024-11-01 18:03",
+   "outside grid: 2024-11-01 18:04",
+   "outside grid: 2024-11-01 18:05",
+   "outside grid: 2024-11-01 18:06",
+   "outside grid: 2024-11-01 18:07"
+  ],
+  "AADHARHFC": [
+   "outside grid: 2024-11-01 18:00",
+   "outside grid: 2024-11-01 18:01",
+   "outside grid: 2024-11-01 18:02",
+   "outside grid: 2024-11-01 18:03",
+   "outside grid: 2024-11-01 18:04",
+   "outside grid: 2024-11-01 18:05",
+   "outside grid: 2024-11-01 18:06",
+   "outside grid: 2024-11-01 18:07"
+  ],
+  "AARTIDRUGS": [
+   "outside grid: 2024-11-01 18:00",
+   "outside grid: 2024-11-01 18:01",
+   "outside grid: 2024-11-01 18:02",
+   "outside grid: 2024-11-01 18:03",
+   "outside grid: 2024-11-01 18:04",
+   "outside grid: 2024-11-01 18:05",
+   "outside grid: 2024-11-01 18:06",
+   "outside grid: 2024-11-01 18:07"
+  ],
+  "AARTIIND": [
+   "outside grid: 2024-11-01 18:00",
+   "outside grid: 2024-11-01 18:01",
+   "outside grid: 2024-11-01 18:02",
+   "outside grid: 2024-11-01 18:03",
+   "outside grid: 2024-11-01 18:04",
+   "outside grid: 2024-11-01 18:05",
+   "outside grid: 2024-11-01 18:06",
+   "outside grid: 2024-11-01 18:07"
+  ],
+  "AARTIPHARM": [
+   "outside grid: 2024-11-01 18:00",
+   "outside grid: 2024-11-01 18:01",
+   "outside grid: 2024-11-01 18:02",
+   "outside grid: 2024-11-01 18:03",
+   "outside grid: 2024-11-01 18:04",
+   "outside grid: 2024-11-01 18:05",
+   "outside grid: 2024-11-01 18:06",
+   "outside grid: 2024-11-01 18:07"
+  ],
+  "AAVAS": [
+   "outside grid: 2024-11-01 18:00",
+   "outside grid: 2024-11-01 18:01",
+   "outside grid: 2024-11-01 18:02",
+   "outside grid: 2024-11-01 18:03",
+   "outside grid: 2024-11-01 18:04",
+   "outside grid: 2024-11-01 18:05",
+   "outside grid: 2024-11-01 18:06",
+   "outside grid: 2024-11-01 18:07"
+  ],
+  "ABB": [
+   "outside grid: 2024-11-01 18:00",
+   "outside grid: 2024-11-01 18:01",
+   "outside grid: 2024-11-01 18:02",
+   "outside grid: 2024-11-01 18:03",
+   "outside grid: 2024-11-01 18:04",
+   "outside grid: 2024-11-01 18:05",
+   "outside grid: 2024-11-01 18:06",
+   "outside grid: 2024-11-01 18:07"
+  ],
+  "ABBOTINDIA": [
+   "outside grid: 2024-11-01 18:00",
+   "outside grid: 2024-11-01 18:01",
+   "outside grid: 2024-11-01 18:02",
+   "outside grid: 2024-11-01 18:03",
+   "outside grid: 2024-11-01 18:04",
+   "outside grid: 2024-11-01 18:05",
+   "outside grid: 2024-11-01 18:06",
+   "outside grid: 2024-11-01 18:07"
+  ],
+  "ABCAPITAL": [
+   "outside grid: 2024-11-01 18:00",
+   "outside grid: 2024-11-01 18:01",
+   "outside grid: 2024-11-01 18:02",
+   "outside grid: 2024-11-01 18:03",
+   "outside grid: 2024-11-01 18:04",
+   "outside grid: 2024-11-01 18:05",
+   "outside grid: 2024-11-01 18:06",
+   "outside grid: 2024-11-01 18:07"
+  ],
+  "ABDL": [
+   "outside grid: 2024-11-01 18:00",
+   "outside grid: 2024-11-01 18:01",
+   "outside grid: 2024-11-01 18:02",
+   "outside grid: 2024-11-01 18:03",
+   "outside grid: 2024-11-01 18:04",
+   "outside grid: 2024-11-01 18:05",
+   "outside grid: 2024-11-01 18:06",
+   "outside grid: 2024-11-01 18:07"
+  ]
+ },
+ "canonical_grid": {
+  "open": "09:15",
+  "close": "15:29",
+  "bars": 375
+ },
+ "minutes_outside_canonical_grid": 60,
+ "session_span_first_day": "2023-12-04",
+ "session_span_last_day": "2026-10-05",
+ "sessions_seen": 704,
+ "session_quality": {
+  "2023-12-04": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2023-12-05": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2023-12-06": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2023-12-07": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2023-12-08": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2023-12-11": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 0,
+   "median_minute_coverage": 1
+  },
+  "2023-12-12": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2023-12-13": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2023-12-14": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 0,
+   "median_minute_coverage": 1
+  },
+  "2023-12-15": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2023-12-18": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2023-12-19": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2023-12-20": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2023-12-21": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 0,
+   "median_minute_coverage": 2
+  },
+  "2023-12-22": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2023-12-26": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2023-12-27": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2023-12-28": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2023-12-29": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-01-01": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-01-02": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-01-03": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-01-04": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2024-01-05": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-01-08": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-01-09": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-01-10": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-01-11": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-01-12": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-01-15": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2024-01-16": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-01-17": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-01-18": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-01-19": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-01-20": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-01-23": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-01-24": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-01-25": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-01-29": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-01-30": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2024-01-31": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-02-01": {
+   "symbols_seen": 2,
+   "symbols_full_session": 1,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-02-02": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-02-05": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-02-06": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2024-02-07": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-02-08": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-02-09": {
+   "symbols_seen": 2,
+   "symbols_full_session": 1,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2024-02-12": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-02-13": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2024-02-14": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2024-02-15": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2024-02-16": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-02-19": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-02-20": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-02-21": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 0,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-02-22": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-02-23": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-02-26": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-02-27": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-02-28": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 0,
+   "median_minute_coverage": 1
+  },
+  "2024-02-29": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-03-01": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-03-02": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 0,
+   "median_minute_coverage": 1
+  },
+  "2024-03-04": {
+   "symbols_seen": 2,
+   "symbols_full_session": 1,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-03-05": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-03-06": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-03-07": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-03-11": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-03-12": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 0,
+   "median_minute_coverage": 2
+  },
+  "2024-03-13": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-03-14": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-03-15": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-03-18": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-03-19": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-03-20": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-03-21": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-03-22": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 0,
+   "median_minute_coverage": 1
+  },
+  "2024-03-26": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 0,
+   "median_minute_coverage": 1
+  },
+  "2024-03-27": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-03-28": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-04-01": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-04-02": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-04-03": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2024-04-04": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 0,
+   "median_minute_coverage": 1
+  },
+  "2024-04-05": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-04-08": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2024-04-09": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-04-10": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-04-12": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-04-15": {
+   "symbols_seen": 2,
+   "symbols_full_session": 1,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-04-16": {
+   "symbols_seen": 2,
+   "symbols_full_session": 1,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2024-04-18": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-04-19": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2024-04-22": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-04-23": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-04-24": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-04-25": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-04-26": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-04-29": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-04-30": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-05-02": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-05-03": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-05-06": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-05-07": {
+   "symbols_seen": 2,
+   "symbols_full_session": 1,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-05-08": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-05-09": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-05-10": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-05-13": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2
+  },
+  "2024-05-14": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-05-15": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-05-16": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-05-17": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-05-18": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 0,
+   "median_minute_coverage": 1
+  },
+  "2024-05-21": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-05-22": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-05-23": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-05-24": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2
+  },
+  "2024-05-27": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-05-28": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1
+  },
+  "2024-05-29": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-05-30": {
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1
+  },
+  "2024-05-31": {
+   "symbols_seen": 3,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 3,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 3,
+   "median_minute_coverage": 2
+  },
+  "2024-06-03": {
+   "symbols_seen": 3,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 3,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 3,
+   "median_minute_coverage": 2
+  },
+  "2024-06-04": {
+   "symbols_seen": 3,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 3,
+   "symbols_at_midday": 3,
+   "symbols_at_1500": 3,
+   "median_minute_coverage": 3
+  },
+  "2024-06-05": {
+   "symbols_seen": 70,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 69,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 65
+  },
+  "2024-06-06": {
+   "symbols_seen": 70,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 69,
+   "symbols_at_midday": 62,
+   "symbols_at_1500": 66,
+   "median_minute_coverage": 64
+  },
+  "2024-06-07": {
+   "symbols_seen": 70,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 68,
+   "symbols_at_midday": 60,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 65
+  },
+  "2024-06-10": {
+   "symbols_seen": 70,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 68,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 65
+  },
+  "2024-06-11": {
+   "symbols_seen": 70,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 67,
+   "symbols_at_midday": 59,
+   "symbols_at_1500": 67,
+   "median_minute_coverage": 65
+  },
+  "2024-06-12": {
+   "symbols_seen": 70,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 67,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 64
+  },
+  "2024-06-13": {
+   "symbols_seen": 70,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 69,
+   "symbols_at_midday": 62,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 64
+  },
+  "2024-06-14": {
+   "symbols_seen": 70,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 68,
+   "symbols_at_midday": 59,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 65
+  },
+  "2024-06-18": {
+   "symbols_seen": 70,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 66
+  },
+  "2024-06-19": {
+   "symbols_seen": 70,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 65
+  },
+  "2024-06-20": {
+   "symbols_seen": 70,
+   "symbols_full_session": 26,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 65
+  },
+  "2024-06-21": {
+   "symbols_seen": 70,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 65
+  },
+  "2024-06-24": {
+   "symbols_seen": 70,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 66,
+   "median_minute_coverage": 65
+  },
+  "2024-06-25": {
+   "symbols_seen": 70,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 68,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 65
+  },
+  "2024-06-26": {
+   "symbols_seen": 70,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 65
+  },
+  "2024-06-27": {
+   "symbols_seen": 70,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 68,
+   "symbols_at_midday": 62,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 66
+  },
+  "2024-06-28": {
+   "symbols_seen": 70,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 64
+  },
+  "2024-07-01": {
+   "symbols_seen": 70,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 69,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 65
+  },
+  "2024-07-02": {
+   "symbols_seen": 71,
+   "symbols_full_session": 37,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 66
+  },
+  "2024-07-03": {
+   "symbols_seen": 71,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 69,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 66
+  },
+  "2024-07-04": {
+   "symbols_seen": 71,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 68,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 66
+  },
+  "2024-07-05": {
+   "symbols_seen": 71,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 65
+  },
+  "2024-07-08": {
+   "symbols_seen": 71,
+   "symbols_full_session": 36,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 66
+  },
+  "2024-07-09": {
+   "symbols_seen": 71,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 67
+  },
+  "2024-07-10": {
+   "symbols_seen": 71,
+   "symbols_full_session": 36,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 67
+  },
+  "2024-07-11": {
+   "symbols_seen": 71,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 69,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 65
+  },
+  "2024-07-12": {
+   "symbols_seen": 71,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 68,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 67,
+   "median_minute_coverage": 65
+  },
+  "2024-07-15": {
+   "symbols_seen": 72,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 66
+  },
+  "2024-07-16": {
+   "symbols_seen": 72,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 69,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 67
+  },
+  "2024-07-18": {
+   "symbols_seen": 72,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 66
+  },
+  "2024-07-19": {
+   "symbols_seen": 72,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 67
+  },
+  "2024-07-22": {
+   "symbols_seen": 72,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 61,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 65
+  },
+  "2024-07-23": {
+   "symbols_seen": 72,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 69,
+   "symbols_at_midday": 70,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 67
+  },
+  "2024-07-24": {
+   "symbols_seen": 72,
+   "symbols_full_session": 27,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 67,
+   "median_minute_coverage": 65
+  },
+  "2024-07-25": {
+   "symbols_seen": 72,
+   "symbols_full_session": 25,
+   "symbols_at_0930": 69,
+   "symbols_at_midday": 62,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 65
+  },
+  "2024-07-26": {
+   "symbols_seen": 72,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 68,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 66
+  },
+  "2024-07-29": {
+   "symbols_seen": 72,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 69,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 68
+  },
+  "2024-07-30": {
+   "symbols_seen": 72,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 67
+  },
+  "2024-07-31": {
+   "symbols_seen": 72,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 67
+  },
+  "2024-08-01": {
+   "symbols_seen": 72,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 69,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 67
+  },
+  "2024-08-02": {
+   "symbols_seen": 72,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 61,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 66
+  },
+  "2024-08-05": {
+   "symbols_seen": 72,
+   "symbols_full_session": 42,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 69
+  },
+  "2024-08-06": {
+   "symbols_seen": 73,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 69
+  },
+  "2024-08-07": {
+   "symbols_seen": 73,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 69,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 67
+  },
+  "2024-08-08": {
+   "symbols_seen": 73,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 61,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 66
+  },
+  "2024-08-09": {
+   "symbols_seen": 73,
+   "symbols_full_session": 28,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 62,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 67
+  },
+  "2024-08-12": {
+   "symbols_seen": 73,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 67
+  },
+  "2024-08-13": {
+   "symbols_seen": 73,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 68
+  },
+  "2024-08-14": {
+   "symbols_seen": 73,
+   "symbols_full_session": 28,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 67
+  },
+  "2024-08-16": {
+   "symbols_seen": 73,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 68
+  },
+  "2024-08-19": {
+   "symbols_seen": 73,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 67
+  },
+  "2024-08-20": {
+   "symbols_seen": 73,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 60,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 67
+  },
+  "2024-08-21": {
+   "symbols_seen": 73,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 67
+  },
+  "2024-08-22": {
+   "symbols_seen": 73,
+   "symbols_full_session": 37,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 68
+  },
+  "2024-08-23": {
+   "symbols_seen": 73,
+   "symbols_full_session": 28,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 67
+  },
+  "2024-08-26": {
+   "symbols_seen": 73,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 68
+  },
+  "2024-08-27": {
+   "symbols_seen": 73,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 69
+  },
+  "2024-08-28": {
+   "symbols_seen": 73,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 68
+  },
+  "2024-08-29": {
+   "symbols_seen": 73,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 68
+  },
+  "2024-08-30": {
+   "symbols_seen": 73,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 66
+  },
+  "2024-09-02": {
+   "symbols_seen": 73,
+   "symbols_full_session": 37,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 67
+  },
+  "2024-09-03": {
+   "symbols_seen": 73,
+   "symbols_full_session": 36,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 67
+  },
+  "2024-09-04": {
+   "symbols_seen": 73,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 68
+  },
+  "2024-09-05": {
+   "symbols_seen": 73,
+   "symbols_full_session": 36,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 68
+  },
+  "2024-09-06": {
+   "symbols_seen": 73,
+   "symbols_full_session": 38,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 69,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 68
+  },
+  "2024-09-09": {
+   "symbols_seen": 73,
+   "symbols_full_session": 37,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 68
+  },
+  "2024-09-10": {
+   "symbols_seen": 73,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 67
+  },
+  "2024-09-11": {
+   "symbols_seen": 73,
+   "symbols_full_session": 37,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 67
+  },
+  "2024-09-12": {
+   "symbols_seen": 73,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 69,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 66
+  },
+  "2024-09-13": {
+   "symbols_seen": 73,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 66
+  },
+  "2024-09-16": {
+   "symbols_seen": 73,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 67
+  },
+  "2024-09-17": {
+   "symbols_seen": 73,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 66
+  },
+  "2024-09-18": {
+   "symbols_seen": 73,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 68,
+   "symbols_at_midday": 61,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 66
+  },
+  "2024-09-19": {
+   "symbols_seen": 73,
+   "symbols_full_session": 36,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 70,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 70
+  },
+  "2024-09-20": {
+   "symbols_seen": 73,
+   "symbols_full_session": 36,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 69
+  },
+  "2024-09-23": {
+   "symbols_seen": 73,
+   "symbols_full_session": 37,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 67
+  },
+  "2024-09-24": {
+   "symbols_seen": 73,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 67
+  },
+  "2024-09-25": {
+   "symbols_seen": 73,
+   "symbols_full_session": 28,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 66
+  },
+  "2024-09-26": {
+   "symbols_seen": 73,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 73,
+   "median_minute_coverage": 66
+  },
+  "2024-09-27": {
+   "symbols_seen": 73,
+   "symbols_full_session": 27,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 66
+  },
+  "2024-09-30": {
+   "symbols_seen": 73,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 60,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 67
+  },
+  "2024-10-01": {
+   "symbols_seen": 73,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 66,
+   "median_minute_coverage": 67
+  },
+  "2024-10-03": {
+   "symbols_seen": 73,
+   "symbols_full_session": 40,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 69
+  },
+  "2024-10-04": {
+   "symbols_seen": 73,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 67
+  },
+  "2024-10-07": {
+   "symbols_seen": 73,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 69,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 69
+  },
+  "2024-10-08": {
+   "symbols_seen": 73,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 67
+  },
+  "2024-10-09": {
+   "symbols_seen": 73,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 69,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 65
+  },
+  "2024-10-10": {
+   "symbols_seen": 73,
+   "symbols_full_session": 26,
+   "symbols_at_0930": 68,
+   "symbols_at_midday": 62,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 65
+  },
+  "2024-10-11": {
+   "symbols_seen": 73,
+   "symbols_full_session": 27,
+   "symbols_at_0930": 68,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 64
+  },
+  "2024-10-14": {
+   "symbols_seen": 73,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 66
+  },
+  "2024-10-15": {
+   "symbols_seen": 73,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 66
+  },
+  "2024-10-16": {
+   "symbols_seen": 73,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 67
+  },
+  "2024-10-17": {
+   "symbols_seen": 73,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 59,
+   "symbols_at_1500": 66,
+   "median_minute_coverage": 66
+  },
+  "2024-10-18": {
+   "symbols_seen": 73,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 61,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 65
+  },
+  "2024-10-21": {
+   "symbols_seen": 73,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 67,
+   "symbols_at_midday": 62,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 66
+  },
+  "2024-10-22": {
+   "symbols_seen": 73,
+   "symbols_full_session": 38,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 70,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 68
+  },
+  "2024-10-23": {
+   "symbols_seen": 73,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 67,
+   "median_minute_coverage": 66
+  },
+  "2024-10-24": {
+   "symbols_seen": 73,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 59,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 65
+  },
+  "2024-10-25": {
+   "symbols_seen": 73,
+   "symbols_full_session": 39,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 69
+  },
+  "2024-10-28": {
+   "symbols_seen": 73,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 67
+  },
+  "2024-10-29": {
+   "symbols_seen": 73,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 69,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 66
+  },
+  "2024-10-30": {
+   "symbols_seen": 73,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 67
+  },
+  "2024-10-31": {
+   "symbols_seen": 73,
+   "symbols_full_session": 27,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 67
+  },
+  "2024-11-01": {
+   "symbols_seen": 73,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 0,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 0,
+   "median_minute_coverage": 73
+  },
+  "2024-11-04": {
+   "symbols_seen": 74,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 68
+  },
+  "2024-11-05": {
+   "symbols_seen": 74,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 68
+  },
+  "2024-11-06": {
+   "symbols_seen": 74,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 68
+  },
+  "2024-11-07": {
+   "symbols_seen": 74,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 67
+  },
+  "2024-11-08": {
+   "symbols_seen": 74,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 67
+  },
+  "2024-11-11": {
+   "symbols_seen": 74,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 70,
+   "symbols_at_1500": 73,
+   "median_minute_coverage": 67
+  },
+  "2024-11-12": {
+   "symbols_seen": 74,
+   "symbols_full_session": 27,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 62,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 67
+  },
+  "2024-11-13": {
+   "symbols_seen": 75,
+   "symbols_full_session": 28,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 70
+  },
+  "2024-11-14": {
+   "symbols_seen": 75,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 75,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 73,
+   "median_minute_coverage": 68
+  },
+  "2024-11-18": {
+   "symbols_seen": 75,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 74,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 69
+  },
+  "2024-11-19": {
+   "symbols_seen": 75,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 69
+  },
+  "2024-11-21": {
+   "symbols_seen": 75,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 74,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 69
+  },
+  "2024-11-22": {
+   "symbols_seen": 75,
+   "symbols_full_session": 28,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 67
+  },
+  "2024-11-25": {
+   "symbols_seen": 75,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 74,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 69
+  },
+  "2024-11-26": {
+   "symbols_seen": 75,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 73,
+   "median_minute_coverage": 68
+  },
+  "2024-11-27": {
+   "symbols_seen": 75,
+   "symbols_full_session": 27,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 69,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 68
+  },
+  "2024-11-28": {
+   "symbols_seen": 75,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 69
+  },
+  "2024-11-29": {
+   "symbols_seen": 75,
+   "symbols_full_session": 26,
+   "symbols_at_0930": 74,
+   "symbols_at_midday": 61,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 68
+  },
+  "2024-12-02": {
+   "symbols_seen": 75,
+   "symbols_full_session": 38,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 70
+  },
+  "2024-12-03": {
+   "symbols_seen": 75,
+   "symbols_full_session": 38,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 70
+  },
+  "2024-12-04": {
+   "symbols_seen": 75,
+   "symbols_full_session": 44,
+   "symbols_at_0930": 74,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 74,
+   "median_minute_coverage": 71
+  },
+  "2024-12-05": {
+   "symbols_seen": 75,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 73,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 70
+  },
+  "2024-12-06": {
+   "symbols_seen": 75,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 75,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 70
+  },
+  "2024-12-09": {
+   "symbols_seen": 75,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 68
+  },
+  "2024-12-10": {
+   "symbols_seen": 75,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 75,
+   "symbols_at_midday": 69,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 70
+  },
+  "2024-12-11": {
+   "symbols_seen": 75,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 74,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 74,
+   "median_minute_coverage": 69
+  },
+  "2024-12-12": {
+   "symbols_seen": 75,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 74,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 69
+  },
+  "2024-12-13": {
+   "symbols_seen": 75,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 72,
+   "symbols_at_1500": 73,
+   "median_minute_coverage": 69
+  },
+  "2024-12-16": {
+   "symbols_seen": 75,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 75,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 67
+  },
+  "2024-12-17": {
+   "symbols_seen": 75,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 73,
+   "median_minute_coverage": 69
+  },
+  "2024-12-18": {
+   "symbols_seen": 75,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 68
+  },
+  "2024-12-19": {
+   "symbols_seen": 75,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 74,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 68
+  },
+  "2024-12-20": {
+   "symbols_seen": 75,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 71,
+   "symbols_at_midday": 73,
+   "symbols_at_1500": 74,
+   "median_minute_coverage": 69
+  },
+  "2024-12-23": {
+   "symbols_seen": 75,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 75,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 68
+  },
+  "2024-12-24": {
+   "symbols_seen": 75,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 75,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 66
+  },
+  "2024-12-26": {
+   "symbols_seen": 75,
+   "symbols_full_session": 28,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 66
+  },
+  "2024-12-27": {
+   "symbols_seen": 75,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 55,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 65
+  },
+  "2024-12-30": {
+   "symbols_seen": 75,
+   "symbols_full_session": 36,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 73,
+   "median_minute_coverage": 68
+  },
+  "2024-12-31": {
+   "symbols_seen": 75,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 66
+  },
+  "2025-01-01": {
+   "symbols_seen": 75,
+   "symbols_full_session": 28,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 68,
+   "median_minute_coverage": 64
+  },
+  "2025-01-02": {
+   "symbols_seen": 75,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 74,
+   "median_minute_coverage": 67
+  },
+  "2025-01-03": {
+   "symbols_seen": 75,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 70,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 73,
+   "median_minute_coverage": 68
+  },
+  "2025-01-06": {
+   "symbols_seen": 75,
+   "symbols_full_session": 37,
+   "symbols_at_0930": 75,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 73,
+   "median_minute_coverage": 71
+  },
+  "2025-01-07": {
+   "symbols_seen": 75,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 67
+  },
+  "2025-01-08": {
+   "symbols_seen": 75,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 69,
+   "median_minute_coverage": 67
+  },
+  "2025-01-09": {
+   "symbols_seen": 75,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 74,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 73,
+   "median_minute_coverage": 67
+  },
+  "2025-01-10": {
+   "symbols_seen": 75,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 69,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 69
+  },
+  "2025-01-13": {
+   "symbols_seen": 75,
+   "symbols_full_session": 39,
+   "symbols_at_0930": 73,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 73,
+   "median_minute_coverage": 70
+  },
+  "2025-01-14": {
+   "symbols_seen": 75,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 70,
+   "median_minute_coverage": 68
+  },
+  "2025-01-15": {
+   "symbols_seen": 81,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 78,
+   "symbols_at_midday": 70,
+   "symbols_at_1500": 76,
+   "median_minute_coverage": 71
+  },
+  "2025-01-16": {
+   "symbols_seen": 81,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 76,
+   "symbols_at_midday": 72,
+   "symbols_at_1500": 73,
+   "median_minute_coverage": 70
+  },
+  "2025-01-17": {
+   "symbols_seen": 81,
+   "symbols_full_session": 27,
+   "symbols_at_0930": 75,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 68
+  },
+  "2025-01-20": {
+   "symbols_seen": 81,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 77,
+   "symbols_at_midday": 70,
+   "symbols_at_1500": 71,
+   "median_minute_coverage": 70
+  },
+  "2025-01-21": {
+   "symbols_seen": 81,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 78,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 72
+  },
+  "2025-01-22": {
+   "symbols_seen": 81,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 76,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 73
+  },
+  "2025-01-23": {
+   "symbols_seen": 81,
+   "symbols_full_session": 27,
+   "symbols_at_0930": 77,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 74,
+   "median_minute_coverage": 70
+  },
+  "2025-01-24": {
+   "symbols_seen": 81,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 75,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 73,
+   "median_minute_coverage": 70
+  },
+  "2025-01-27": {
+   "symbols_seen": 81,
+   "symbols_full_session": 40,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 74,
+   "median_minute_coverage": 73
+  },
+  "2025-01-28": {
+   "symbols_seen": 81,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 74
+  },
+  "2025-01-29": {
+   "symbols_seen": 81,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 77,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 73,
+   "median_minute_coverage": 72
+  },
+  "2025-01-30": {
+   "symbols_seen": 81,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 75,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 76,
+   "median_minute_coverage": 70
+  },
+  "2025-01-31": {
+   "symbols_seen": 81,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 78,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 70
+  },
+  "2025-02-01": {
+   "symbols_seen": 81,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 74,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 72,
+   "median_minute_coverage": 68
+  },
+  "2025-02-03": {
+   "symbols_seen": 81,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 78,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 74,
+   "median_minute_coverage": 70
+  },
+  "2025-02-04": {
+   "symbols_seen": 82,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 72,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 74,
+   "median_minute_coverage": 70
+  },
+  "2025-02-05": {
+   "symbols_seen": 82,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 70,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 73
+  },
+  "2025-02-06": {
+   "symbols_seen": 82,
+   "symbols_full_session": 39,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 71
+  },
+  "2025-02-07": {
+   "symbols_seen": 82,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 78,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 71
+  },
+  "2025-02-10": {
+   "symbols_seen": 82,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 79,
+   "median_minute_coverage": 74
+  },
+  "2025-02-11": {
+   "symbols_seen": 82,
+   "symbols_full_session": 38,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 70,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 74
+  },
+  "2025-02-12": {
+   "symbols_seen": 82,
+   "symbols_full_session": 42,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 73,
+   "symbols_at_1500": 76,
+   "median_minute_coverage": 76
+  },
+  "2025-02-13": {
+   "symbols_seen": 82,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 77,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 72
+  },
+  "2025-02-14": {
+   "symbols_seen": 82,
+   "symbols_full_session": 42,
+   "symbols_at_0930": 78,
+   "symbols_at_midday": 78,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 75
+  },
+  "2025-02-17": {
+   "symbols_seen": 83,
+   "symbols_full_session": 36,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 75
+  },
+  "2025-02-18": {
+   "symbols_seen": 83,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 72,
+   "symbols_at_1500": 76,
+   "median_minute_coverage": 75
+  },
+  "2025-02-19": {
+   "symbols_seen": 83,
+   "symbols_full_session": 36,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 72
+  },
+  "2025-02-20": {
+   "symbols_seen": 83,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 62,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 71
+  },
+  "2025-02-21": {
+   "symbols_seen": 83,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 69,
+   "symbols_at_1500": 79,
+   "median_minute_coverage": 74
+  },
+  "2025-02-24": {
+   "symbols_seen": 83,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 73,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 73
+  },
+  "2025-02-25": {
+   "symbols_seen": 83,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 76,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 71
+  },
+  "2025-02-27": {
+   "symbols_seen": 83,
+   "symbols_full_session": 38,
+   "symbols_at_0930": 78,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 72
+  },
+  "2025-02-28": {
+   "symbols_seen": 83,
+   "symbols_full_session": 40,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 79,
+   "median_minute_coverage": 76
+  },
+  "2025-03-03": {
+   "symbols_seen": 83,
+   "symbols_full_session": 47,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 72,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 76
+  },
+  "2025-03-04": {
+   "symbols_seen": 83,
+   "symbols_full_session": 38,
+   "symbols_at_0930": 78,
+   "symbols_at_midday": 69,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 73
+  },
+  "2025-03-05": {
+   "symbols_seen": 83,
+   "symbols_full_session": 39,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 73
+  },
+  "2025-03-06": {
+   "symbols_seen": 83,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 72
+  },
+  "2025-03-07": {
+   "symbols_seen": 83,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 72,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 74
+  },
+  "2025-03-10": {
+   "symbols_seen": 83,
+   "symbols_full_session": 38,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 72,
+   "symbols_at_1500": 76,
+   "median_minute_coverage": 71
+  },
+  "2025-03-11": {
+   "symbols_seen": 83,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 70,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 71
+  },
+  "2025-03-12": {
+   "symbols_seen": 83,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 71
+  },
+  "2025-03-13": {
+   "symbols_seen": 83,
+   "symbols_full_session": 28,
+   "symbols_at_0930": 74,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 71
+  },
+  "2025-03-17": {
+   "symbols_seen": 83,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 77,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 73
+  },
+  "2025-03-18": {
+   "symbols_seen": 83,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 72
+  },
+  "2025-03-19": {
+   "symbols_seen": 83,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 78,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 76,
+   "median_minute_coverage": 72
+  },
+  "2025-03-20": {
+   "symbols_seen": 83,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 73
+  },
+  "2025-03-21": {
+   "symbols_seen": 83,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 74
+  },
+  "2025-03-24": {
+   "symbols_seen": 83,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 79,
+   "median_minute_coverage": 76
+  },
+  "2025-03-25": {
+   "symbols_seen": 83,
+   "symbols_full_session": 36,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 69,
+   "symbols_at_1500": 79,
+   "median_minute_coverage": 75
+  },
+  "2025-03-26": {
+   "symbols_seen": 83,
+   "symbols_full_session": 26,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 76,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 73
+  },
+  "2025-03-27": {
+   "symbols_seen": 83,
+   "symbols_full_session": 36,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 75
+  },
+  "2025-03-28": {
+   "symbols_seen": 83,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 72,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 75
+  },
+  "2025-04-01": {
+   "symbols_seen": 83,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 76,
+   "median_minute_coverage": 72
+  },
+  "2025-04-02": {
+   "symbols_seen": 84,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 78,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 72
+  },
+  "2025-04-03": {
+   "symbols_seen": 84,
+   "symbols_full_session": 26,
+   "symbols_at_0930": 83,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 76,
+   "median_minute_coverage": 72
+  },
+  "2025-04-04": {
+   "symbols_seen": 84,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 76,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 75
+  },
+  "2025-04-07": {
+   "symbols_seen": 84,
+   "symbols_full_session": 42,
+   "symbols_at_0930": 83,
+   "symbols_at_midday": 72,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 77
+  },
+  "2025-04-08": {
+   "symbols_seen": 84,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 84,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 74
+  },
+  "2025-04-09": {
+   "symbols_seen": 84,
+   "symbols_full_session": 25,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 74,
+   "median_minute_coverage": 70
+  },
+  "2025-04-11": {
+   "symbols_seen": 84,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 72
+  },
+  "2025-04-15": {
+   "symbols_seen": 84,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 69,
+   "symbols_at_1500": 79,
+   "median_minute_coverage": 73
+  },
+  "2025-04-16": {
+   "symbols_seen": 84,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 75,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 72
+  },
+  "2025-04-17": {
+   "symbols_seen": 84,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 78,
+   "symbols_at_midday": 65,
+   "symbols_at_1500": 82,
+   "median_minute_coverage": 74
+  },
+  "2025-04-21": {
+   "symbols_seen": 84,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 78,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 74
+  },
+  "2025-04-22": {
+   "symbols_seen": 84,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 69,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 73
+  },
+  "2025-04-23": {
+   "symbols_seen": 84,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 73
+  },
+  "2025-04-24": {
+   "symbols_seen": 84,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 62,
+   "symbols_at_1500": 81,
+   "median_minute_coverage": 71
+  },
+  "2025-04-25": {
+   "symbols_seen": 84,
+   "symbols_full_session": 36,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 70,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 75
+  },
+  "2025-04-28": {
+   "symbols_seen": 84,
+   "symbols_full_session": 28,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 62,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 72
+  },
+  "2025-04-29": {
+   "symbols_seen": 84,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 66,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 71
+  },
+  "2025-04-30": {
+   "symbols_seen": 84,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 79,
+   "median_minute_coverage": 72
+  },
+  "2025-05-02": {
+   "symbols_seen": 84,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 82,
+   "median_minute_coverage": 72
+  },
+  "2025-05-05": {
+   "symbols_seen": 84,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 70
+  },
+  "2025-05-06": {
+   "symbols_seen": 84,
+   "symbols_full_session": 28,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 63,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 71
+  },
+  "2025-05-07": {
+   "symbols_seen": 84,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 64,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 72
+  },
+  "2025-05-08": {
+   "symbols_seen": 84,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 78,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 79,
+   "median_minute_coverage": 70
+  },
+  "2025-05-09": {
+   "symbols_seen": 84,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 71
+  },
+  "2025-05-12": {
+   "symbols_seen": 84,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 73
+  },
+  "2025-05-13": {
+   "symbols_seen": 84,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 72,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 73
+  },
+  "2025-05-14": {
+   "symbols_seen": 84,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 74
+  },
+  "2025-05-15": {
+   "symbols_seen": 84,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 74
+  },
+  "2025-05-16": {
+   "symbols_seen": 84,
+   "symbols_full_session": 39,
+   "symbols_at_0930": 77,
+   "symbols_at_midday": 70,
+   "symbols_at_1500": 79,
+   "median_minute_coverage": 74
+  },
+  "2025-05-19": {
+   "symbols_seen": 84,
+   "symbols_full_session": 38,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 68,
+   "symbols_at_1500": 82,
+   "median_minute_coverage": 75
+  },
+  "2025-05-20": {
+   "symbols_seen": 84,
+   "symbols_full_session": 37,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 70,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 74
+  },
+  "2025-05-21": {
+   "symbols_seen": 84,
+   "symbols_full_session": 28,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 73,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 73
+  },
+  "2025-05-22": {
+   "symbols_seen": 84,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 69,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 73
+  },
+  "2025-05-23": {
+   "symbols_seen": 84,
+   "symbols_full_session": 25,
+   "symbols_at_0930": 80,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 73
+  },
+  "2025-05-26": {
+   "symbols_seen": 84,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 70,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 73
+  },
+  "2025-05-27": {
+   "symbols_seen": 84,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 84,
+   "symbols_at_midday": 73,
+   "symbols_at_1500": 77,
+   "median_minute_coverage": 73
+  },
+  "2025-05-28": {
+   "symbols_seen": 85,
+   "symbols_full_session": 27,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 72,
+   "symbols_at_1500": 75,
+   "median_minute_coverage": 76
+  },
+  "2025-05-29": {
+   "symbols_seen": 85,
+   "symbols_full_session": 27,
+   "symbols_at_0930": 77,
+   "symbols_at_midday": 75,
+   "symbols_at_1500": 82,
+   "median_minute_coverage": 75
+  },
+  "2025-05-30": {
+   "symbols_seen": 85,
+   "symbols_full_session": 37,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 70,
+   "symbols_at_1500": 79,
+   "median_minute_coverage": 75
+  },
+  "2025-06-02": {
+   "symbols_seen": 86,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 76,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 77
+  },
+  "2025-06-03": {
+   "symbols_seen": 86,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 84,
+   "symbols_at_midday": 78,
+   "symbols_at_1500": 82,
+   "median_minute_coverage": 77
+  },
+  "2025-06-04": {
+   "symbols_seen": 86,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 85,
+   "symbols_at_midday": 72,
+   "symbols_at_1500": 78,
+   "median_minute_coverage": 76
+  },
+  "2025-06-05": {
+   "symbols_seen": 86,
+   "symbols_full_session": 37,
+   "symbols_at_0930": 79,
+   "symbols_at_midday": 73,
+   "symbols_at_1500": 79,
+   "median_minute_coverage": 75
+  },
+  "2025-06-06": {
+   "symbols_seen": 86,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 73,
+   "symbols_at_1500": 82,
+   "median_minute_coverage": 76
+  },
+  "2025-06-09": {
+   "symbols_seen": 86,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 84,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 77
+  },
+  "2025-06-10": {
+   "symbols_seen": 86,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 83,
+   "symbols_at_midday": 73,
+   "symbols_at_1500": 81,
+   "median_minute_coverage": 77
+  },
+  "2025-06-11": {
+   "symbols_seen": 86,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 73,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 78
+  },
+  "2025-06-12": {
+   "symbols_seen": 86,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 85,
+   "symbols_at_midday": 77,
+   "symbols_at_1500": 81,
+   "median_minute_coverage": 79
+  },
+  "2025-06-13": {
+   "symbols_seen": 86,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 84,
+   "symbols_at_midday": 73,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 76
+  },
+  "2025-06-16": {
+   "symbols_seen": 86,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 84,
+   "symbols_at_midday": 72,
+   "symbols_at_1500": 83,
+   "median_minute_coverage": 74
+  },
+  "2025-06-17": {
+   "symbols_seen": 86,
+   "symbols_full_session": 30,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 74
+  },
+  "2025-06-18": {
+   "symbols_seen": 87,
+   "symbols_full_session": 26,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 67,
+   "symbols_at_1500": 81,
+   "median_minute_coverage": 75
+  },
+  "2025-06-19": {
+   "symbols_seen": 87,
+   "symbols_full_session": 37,
+   "symbols_at_0930": 83,
+   "symbols_at_midday": 77,
+   "symbols_at_1500": 84,
+   "median_minute_coverage": 78
+  },
+  "2025-06-20": {
+   "symbols_seen": 87,
+   "symbols_full_session": 28,
+   "symbols_at_0930": 82,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 82,
+   "median_minute_coverage": 76
+  },
+  "2025-06-23": {
+   "symbols_seen": 87,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 81,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 81,
+   "median_minute_coverage": 76
+  },
+  "2025-06-24": {
+   "symbols_seen": 87,
+   "symbols_full_session": 42,
+   "symbols_at_0930": 84,
+   "symbols_at_midday": 76,
+   "symbols_at_1500": 82,
+   "median_minute_coverage": 76
+  },
+  "2025-06-25": {
+   "symbols_seen": 88,
+   "symbols_full_session": 37,
+   "symbols_at_0930": 86,
+   "symbols_at_midday": 75,
+   "symbols_at_1500": 86,
+   "median_minute_coverage": 77
+  },
+  "2025-06-26": {
+   "symbols_seen": 88,
+   "symbols_full_session": 38,
+   "symbols_at_0930": 85,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 84,
+   "median_minute_coverage": 77
+  },
+  "2025-06-27": {
+   "symbols_seen": 88,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 84,
+   "symbols_at_midday": 75,
+   "symbols_at_1500": 84,
+   "median_minute_coverage": 77
+  },
+  "2025-06-30": {
+   "symbols_seen": 88,
+   "symbols_full_session": 42,
+   "symbols_at_0930": 85,
+   "symbols_at_midday": 80,
+   "symbols_at_1500": 85,
+   "median_minute_coverage": 79
+  },
+  "2025-07-01": {
+   "symbols_seen": 88,
+   "symbols_full_session": 38,
+   "symbols_at_0930": 87,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 83,
+   "median_minute_coverage": 78
+  },
+  "2025-07-02": {
+   "symbols_seen": 88,
+   "symbols_full_session": 36,
+   "symbols_at_0930": 83,
+   "symbols_at_midday": 75,
+   "symbols_at_1500": 83,
+   "median_minute_coverage": 77
+  },
+  "2025-07-03": {
+   "symbols_seen": 88,
+   "symbols_full_session": 32,
+   "symbols_at_0930": 84,
+   "symbols_at_midday": 75,
+   "symbols_at_1500": 79,
+   "median_minute_coverage": 78
+  },
+  "2025-07-04": {
+   "symbols_seen": 88,
+   "symbols_full_session": 35,
+   "symbols_at_0930": 85,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 82,
+   "median_minute_coverage": 77
+  },
+  "2025-07-07": {
+   "symbols_seen": 88,
+   "symbols_full_session": 31,
+   "symbols_at_0930": 86,
+   "symbols_at_midday": 71,
+   "symbols_at_1500": 79,
+   "median_minute_coverage": 76
+  },
+  "2025-07-08": {
+   "symbols_seen": 88,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 84,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 81,
+   "median_minute_coverage": 77
+  },
+  "2025-07-09": {
+   "symbols_seen": 88,
+   "symbols_full_session": 34,
+   "symbols_at_0930": 83,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 79,
+   "median_minute_coverage": 77
+  },
+  "2025-07-10": {
+   "symbols_seen": 88,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 85,
+   "symbols_at_midday": 74,
+   "symbols_at_1500": 80,
+   "median_minute_coverage": 76
+  },
+  "2025-07-11": {
+   "symbols_seen": 88,
+   "symbols_full_session": 33,
+   "symbols_at_0930": 84,
+   "symbols_at_midday": 72,
+   "symbols_at_1500": 83,
+   "median_minute_coverage": 76
+  },
+  "2025-07-14": {
+   "symbols_seen": 91,
+   "symbols_full_session": 29,
+   "symbols_at_0930": 87,
+   "symbols_at_midday": 72,
+   "symbols_at_1500": 89,
+   "median_minute_coverage": 79
+  },
+  "2025-07-15": {
+   "symbols_seen": 91,
+   "symbols_full_session": 37,
+   "symbols_at_0930": 86,
+   "symbols_at_midday": 77,
+   "symbols_at_1500": 84,
+   "median_minute_coverage": 80
+  },
+  "2025-07-16": {
+   "symbols_seen": 201,
+   "symbols_full_session": 50,
+   "symbols_at_0930": 177,
+   "symbols_at_midday": 155,
+   "symbols_at_1500": 176,
+   "median_minute_coverage": 157
+  },
+  "2025-07-17": {
+   "symbols_seen": 201,
+   "symbols_full_session": 50,
+   "symbols_at_0930": 182,
+   "symbols_at_midday": 140,
+   "symbols_at_1500": 173,
+   "median_minute_coverage": 157
+  },
+  "2025-07-18": {
+   "symbols_seen": 767,
+   "symbols_full_session": 263,
+   "symbols_at_0930": 724,
+   "symbols_at_midday": 629,
+   "symbols_at_1500": 706,
+   "median_minute_coverage": 657
+  },
+  "2025-07-21": {
+   "symbols_seen": 768,
+   "symbols_full_session": 264,
+   "symbols_at_0930": 741,
+   "symbols_at_midday": 617,
+   "symbols_at_1500": 716,
+   "median_minute_coverage": 659
+  },
+  "2025-07-22": {
+   "symbols_seen": 767,
+   "symbols_full_session": 268,
+   "symbols_at_0930": 730,
+   "symbols_at_midday": 624,
+   "symbols_at_1500": 722,
+   "median_minute_coverage": 656
+  },
+  "2025-07-23": {
+   "symbols_seen": 768,
+   "symbols_full_session": 294,
+   "symbols_at_0930": 723,
+   "symbols_at_midday": 628,
+   "symbols_at_1500": 709,
+   "median_minute_coverage": 654
+  },
+  "2025-07-24": {
+   "symbols_seen": 768,
+   "symbols_full_session": 288,
+   "symbols_at_0930": 725,
+   "symbols_at_midday": 664,
+   "symbols_at_1500": 718,
+   "median_minute_coverage": 664
+  },
+  "2025-07-25": {
+   "symbols_seen": 768,
+   "symbols_full_session": 287,
+   "symbols_at_0930": 727,
+   "symbols_at_midday": 653,
+   "symbols_at_1500": 729,
+   "median_minute_coverage": 674
+  },
+  "2025-07-28": {
+   "symbols_seen": 768,
+   "symbols_full_session": 290,
+   "symbols_at_0930": 738,
+   "symbols_at_midday": 672,
+   "symbols_at_1500": 725,
+   "median_minute_coverage": 677
+  },
+  "2025-07-29": {
+   "symbols_seen": 768,
+   "symbols_full_session": 276,
+   "symbols_at_0930": 722,
+   "symbols_at_midday": 637,
+   "symbols_at_1500": 732,
+   "median_minute_coverage": 657
+  },
+  "2025-07-30": {
+   "symbols_seen": 768,
+   "symbols_full_session": 237,
+   "symbols_at_0930": 713,
+   "symbols_at_midday": 635,
+   "symbols_at_1500": 719,
+   "median_minute_coverage": 641
+  },
+  "2025-07-31": {
+   "symbols_seen": 768,
+   "symbols_full_session": 276,
+   "symbols_at_0930": 741,
+   "symbols_at_midday": 635,
+   "symbols_at_1500": 724,
+   "median_minute_coverage": 654
+  },
+  "2025-08-01": {
+   "symbols_seen": 769,
+   "symbols_full_session": 274,
+   "symbols_at_0930": 731,
+   "symbols_at_midday": 636,
+   "symbols_at_1500": 726,
+   "median_minute_coverage": 661
+  },
+  "2025-08-04": {
+   "symbols_seen": 769,
+   "symbols_full_session": 261,
+   "symbols_at_0930": 736,
+   "symbols_at_midday": 632,
+   "symbols_at_1500": 738,
+   "median_minute_coverage": 654
+  },
+  "2025-08-05": {
+   "symbols_seen": 771,
+   "symbols_full_session": 252,
+   "symbols_at_0930": 723,
+   "symbols_at_midday": 636,
+   "symbols_at_1500": 720,
+   "median_minute_coverage": 653
+  },
+  "2025-08-06": {
+   "symbols_seen": 772,
+   "symbols_full_session": 270,
+   "symbols_at_0930": 724,
+   "symbols_at_midday": 642,
+   "symbols_at_1500": 725,
+   "median_minute_coverage": 665
+  },
+  "2025-08-07": {
+   "symbols_seen": 772,
+   "symbols_full_session": 283,
+   "symbols_at_0930": 730,
+   "symbols_at_midday": 653,
+   "symbols_at_1500": 727,
+   "median_minute_coverage": 673
+  },
+  "2025-08-08": {
+   "symbols_seen": 772,
+   "symbols_full_session": 253,
+   "symbols_at_0930": 712,
+   "symbols_at_midday": 627,
+   "symbols_at_1500": 730,
+   "median_minute_coverage": 649
+  },
+  "2025-08-11": {
+   "symbols_seen": 772,
+   "symbols_full_session": 272,
+   "symbols_at_0930": 732,
+   "symbols_at_midday": 623,
+   "symbols_at_1500": 725,
+   "median_minute_coverage": 659
+  },
+  "2025-08-12": {
+   "symbols_seen": 772,
+   "symbols_full_session": 238,
+   "symbols_at_0930": 734,
+   "symbols_at_midday": 625,
+   "symbols_at_1500": 726,
+   "median_minute_coverage": 649
+  },
+  "2025-08-13": {
+   "symbols_seen": 772,
+   "symbols_full_session": 236,
+   "symbols_at_0930": 729,
+   "symbols_at_midday": 642,
+   "symbols_at_1500": 735,
+   "median_minute_coverage": 654
+  },
+  "2025-08-14": {
+   "symbols_seen": 773,
+   "symbols_full_session": 223,
+   "symbols_at_0930": 730,
+   "symbols_at_midday": 620,
+   "symbols_at_1500": 717,
+   "median_minute_coverage": 648
+  },
+  "2025-08-18": {
+   "symbols_seen": 773,
+   "symbols_full_session": 271,
+   "symbols_at_0930": 744,
+   "symbols_at_midday": 633,
+   "symbols_at_1500": 738,
+   "median_minute_coverage": 671
+  },
+  "2025-08-19": {
+   "symbols_seen": 774,
+   "symbols_full_session": 280,
+   "symbols_at_0930": 739,
+   "symbols_at_midday": 665,
+   "symbols_at_1500": 728,
+   "median_minute_coverage": 672
+  },
+  "2025-08-20": {
+   "symbols_seen": 774,
+   "symbols_full_session": 281,
+   "symbols_at_0930": 727,
+   "symbols_at_midday": 657,
+   "symbols_at_1500": 721,
+   "median_minute_coverage": 669
+  },
+  "2025-08-21": {
+   "symbols_seen": 774,
+   "symbols_full_session": 279,
+   "symbols_at_0930": 724,
+   "symbols_at_midday": 662,
+   "symbols_at_1500": 733,
+   "median_minute_coverage": 663
+  },
+  "2025-08-22": {
+   "symbols_seen": 774,
+   "symbols_full_session": 230,
+   "symbols_at_0930": 734,
+   "symbols_at_midday": 648,
+   "symbols_at_1500": 737,
+   "median_minute_coverage": 657
+  },
+  "2025-08-25": {
+   "symbols_seen": 775,
+   "symbols_full_session": 263,
+   "symbols_at_0930": 745,
+   "symbols_at_midday": 651,
+   "symbols_at_1500": 724,
+   "median_minute_coverage": 661
+  },
+  "2025-08-26": {
+   "symbols_seen": 776,
+   "symbols_full_session": 288,
+   "symbols_at_0930": 743,
+   "symbols_at_midday": 659,
+   "symbols_at_1500": 732,
+   "median_minute_coverage": 676
+  },
+  "2025-08-28": {
+   "symbols_seen": 776,
+   "symbols_full_session": 270,
+   "symbols_at_0930": 743,
+   "symbols_at_midday": 636,
+   "symbols_at_1500": 746,
+   "median_minute_coverage": 660
+  },
+  "2025-08-29": {
+   "symbols_seen": 776,
+   "symbols_full_session": 263,
+   "symbols_at_0930": 737,
+   "symbols_at_midday": 640,
+   "symbols_at_1500": 739,
+   "median_minute_coverage": 661
+  },
+  "2025-09-01": {
+   "symbols_seen": 777,
+   "symbols_full_session": 254,
+   "symbols_at_0930": 733,
+   "symbols_at_midday": 648,
+   "symbols_at_1500": 726,
+   "median_minute_coverage": 657
+  },
+  "2025-09-02": {
+   "symbols_seen": 777,
+   "symbols_full_session": 270,
+   "symbols_at_0930": 730,
+   "symbols_at_midday": 649,
+   "symbols_at_1500": 726,
+   "median_minute_coverage": 670
+  },
+  "2025-09-03": {
+   "symbols_seen": 777,
+   "symbols_full_session": 271,
+   "symbols_at_0930": 732,
+   "symbols_at_midday": 641,
+   "symbols_at_1500": 719,
+   "median_minute_coverage": 662
+  },
+  "2025-09-04": {
+   "symbols_seen": 777,
+   "symbols_full_session": 252,
+   "symbols_at_0930": 733,
+   "symbols_at_midday": 657,
+   "symbols_at_1500": 721,
+   "median_minute_coverage": 661
+  },
+  "2025-09-05": {
+   "symbols_seen": 777,
+   "symbols_full_session": 234,
+   "symbols_at_0930": 716,
+   "symbols_at_midday": 624,
+   "symbols_at_1500": 724,
+   "median_minute_coverage": 652
+  },
+  "2025-09-08": {
+   "symbols_seen": 778,
+   "symbols_full_session": 240,
+   "symbols_at_0930": 743,
+   "symbols_at_midday": 651,
+   "symbols_at_1500": 722,
+   "median_minute_coverage": 664
+  },
+  "2025-09-09": {
+   "symbols_seen": 777,
+   "symbols_full_session": 249,
+   "symbols_at_0930": 729,
+   "symbols_at_midday": 620,
+   "symbols_at_1500": 725,
+   "median_minute_coverage": 644
+  },
+  "2025-09-10": {
+   "symbols_seen": 777,
+   "symbols_full_session": 281,
+   "symbols_at_0930": 746,
+   "symbols_at_midday": 644,
+   "symbols_at_1500": 727,
+   "median_minute_coverage": 669
+  },
+  "2025-09-11": {
+   "symbols_seen": 777,
+   "symbols_full_session": 257,
+   "symbols_at_0930": 748,
+   "symbols_at_midday": 641,
+   "symbols_at_1500": 727,
+   "median_minute_coverage": 658
+  },
+  "2025-09-12": {
+   "symbols_seen": 778,
+   "symbols_full_session": 248,
+   "symbols_at_0930": 720,
+   "symbols_at_midday": 642,
+   "symbols_at_1500": 720,
+   "median_minute_coverage": 660
+  },
+  "2025-09-15": {
+   "symbols_seen": 779,
+   "symbols_full_session": 272,
+   "symbols_at_0930": 751,
+   "symbols_at_midday": 645,
+   "symbols_at_1500": 727,
+   "median_minute_coverage": 664
+  },
+  "2025-09-16": {
+   "symbols_seen": 778,
+   "symbols_full_session": 282,
+   "symbols_at_0930": 738,
+   "symbols_at_midday": 642,
+   "symbols_at_1500": 734,
+   "median_minute_coverage": 666
+  },
+  "2025-09-17": {
+   "symbols_seen": 780,
+   "symbols_full_session": 259,
+   "symbols_at_0930": 729,
+   "symbols_at_midday": 658,
+   "symbols_at_1500": 732,
+   "median_minute_coverage": 675
+  },
+  "2025-09-18": {
+   "symbols_seen": 780,
+   "symbols_full_session": 263,
+   "symbols_at_0930": 747,
+   "symbols_at_midday": 651,
+   "symbols_at_1500": 709,
+   "median_minute_coverage": 669
+  },
+  "2025-09-19": {
+   "symbols_seen": 780,
+   "symbols_full_session": 250,
+   "symbols_at_0930": 739,
+   "symbols_at_midday": 640,
+   "symbols_at_1500": 740,
+   "median_minute_coverage": 664
+  },
+  "2025-09-22": {
+   "symbols_seen": 781,
+   "symbols_full_session": 262,
+   "symbols_at_0930": 747,
+   "symbols_at_midday": 644,
+   "symbols_at_1500": 737,
+   "median_minute_coverage": 679
+  },
+  "2025-09-23": {
+   "symbols_seen": 780,
+   "symbols_full_session": 273,
+   "symbols_at_0930": 736,
+   "symbols_at_midday": 631,
+   "symbols_at_1500": 726,
+   "median_minute_coverage": 670
+  },
+  "2025-09-24": {
+   "symbols_seen": 780,
+   "symbols_full_session": 261,
+   "symbols_at_0930": 737,
+   "symbols_at_midday": 622,
+   "symbols_at_1500": 733,
+   "median_minute_coverage": 665
+  },
+  "2025-09-25": {
+   "symbols_seen": 780,
+   "symbols_full_session": 246,
+   "symbols_at_0930": 749,
+   "symbols_at_midday": 662,
+   "symbols_at_1500": 725,
+   "median_minute_coverage": 665
+  },
+  "2025-09-26": {
+   "symbols_seen": 781,
+   "symbols_full_session": 293,
+   "symbols_at_0930": 762,
+   "symbols_at_midday": 648,
+   "symbols_at_1500": 752,
+   "median_minute_coverage": 695
+  },
+  "2025-09-29": {
+   "symbols_seen": 783,
+   "symbols_full_session": 289,
+   "symbols_at_0930": 753,
+   "symbols_at_midday": 658,
+   "symbols_at_1500": 759,
+   "median_minute_coverage": 682
+  },
+  "2025-09-30": {
+   "symbols_seen": 784,
+   "symbols_full_session": 278,
+   "symbols_at_0930": 736,
+   "symbols_at_midday": 655,
+   "symbols_at_1500": 753,
+   "median_minute_coverage": 678
+  },
+  "2025-10-01": {
+   "symbols_seen": 785,
+   "symbols_full_session": 256,
+   "symbols_at_0930": 745,
+   "symbols_at_midday": 649,
+   "symbols_at_1500": 742,
+   "median_minute_coverage": 665
+  },
+  "2025-10-03": {
+   "symbols_seen": 786,
+   "symbols_full_session": 288,
+   "symbols_at_0930": 751,
+   "symbols_at_midday": 681,
+   "symbols_at_1500": 749,
+   "median_minute_coverage": 681
+  },
+  "2025-10-06": {
+   "symbols_seen": 787,
+   "symbols_full_session": 282,
+   "symbols_at_0930": 761,
+   "symbols_at_midday": 652,
+   "symbols_at_1500": 743,
+   "median_minute_coverage": 680
+  },
+  "2025-10-07": {
+   "symbols_seen": 786,
+   "symbols_full_session": 272,
+   "symbols_at_0930": 753,
+   "symbols_at_midday": 693,
+   "symbols_at_1500": 737,
+   "median_minute_coverage": 677
+  },
+  "2025-10-08": {
+   "symbols_seen": 786,
+   "symbols_full_session": 263,
+   "symbols_at_0930": 740,
+   "symbols_at_midday": 635,
+   "symbols_at_1500": 734,
+   "median_minute_coverage": 672
+  },
+  "2025-10-09": {
+   "symbols_seen": 786,
+   "symbols_full_session": 266,
+   "symbols_at_0930": 745,
+   "symbols_at_midday": 646,
+   "symbols_at_1500": 739,
+   "median_minute_coverage": 669
+  },
+  "2025-10-10": {
+   "symbols_seen": 787,
+   "symbols_full_session": 251,
+   "symbols_at_0930": 739,
+   "symbols_at_midday": 655,
+   "symbols_at_1500": 734,
+   "median_minute_coverage": 661
+  },
+  "2025-10-13": {
+   "symbols_seen": 789,
+   "symbols_full_session": 271,
+   "symbols_at_0930": 764,
+   "symbols_at_midday": 626,
+   "symbols_at_1500": 743,
+   "median_minute_coverage": 672
+  },
+  "2025-10-14": {
+   "symbols_seen": 789,
+   "symbols_full_session": 271,
+   "symbols_at_0930": 742,
+   "symbols_at_midday": 675,
+   "symbols_at_1500": 736,
+   "median_minute_coverage": 687
+  },
+  "2025-10-15": {
+   "symbols_seen": 789,
+   "symbols_full_session": 266,
+   "symbols_at_0930": 734,
+   "symbols_at_midday": 650,
+   "symbols_at_1500": 752,
+   "median_minute_coverage": 670
+  },
+  "2025-10-16": {
+   "symbols_seen": 791,
+   "symbols_full_session": 268,
+   "symbols_at_0930": 734,
+   "symbols_at_midday": 661,
+   "symbols_at_1500": 738,
+   "median_minute_coverage": 670
+  },
+  "2025-10-17": {
+   "symbols_seen": 792,
+   "symbols_full_session": 279,
+   "symbols_at_0930": 743,
+   "symbols_at_midday": 668,
+   "symbols_at_1500": 739,
+   "median_minute_coverage": 680
+  },
+  "2025-10-20": {
+   "symbols_seen": 793,
+   "symbols_full_session": 269,
+   "symbols_at_0930": 755,
+   "symbols_at_midday": 641,
+   "symbols_at_1500": 736,
+   "median_minute_coverage": 679
+  },
+  "2025-10-21": {
+   "symbols_seen": 792,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 0,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 0,
+   "median_minute_coverage": 774
+  },
+  "2025-10-23": {
+   "symbols_seen": 792,
+   "symbols_full_session": 279,
+   "symbols_at_0930": 764,
+   "symbols_at_midday": 673,
+   "symbols_at_1500": 739,
+   "median_minute_coverage": 687
+  },
+  "2025-10-24": {
+   "symbols_seen": 792,
+   "symbols_full_session": 266,
+   "symbols_at_0930": 752,
+   "symbols_at_midday": 658,
+   "symbols_at_1500": 731,
+   "median_minute_coverage": 680
+  },
+  "2025-10-27": {
+   "symbols_seen": 793,
+   "symbols_full_session": 267,
+   "symbols_at_0930": 756,
+   "symbols_at_midday": 656,
+   "symbols_at_1500": 745,
+   "median_minute_coverage": 686
+  },
+  "2025-10-28": {
+   "symbols_seen": 792,
+   "symbols_full_session": 274,
+   "symbols_at_0930": 743,
+   "symbols_at_midday": 633,
+   "symbols_at_1500": 740,
+   "median_minute_coverage": 679
+  },
+  "2025-10-29": {
+   "symbols_seen": 790,
+   "symbols_full_session": 259,
+   "symbols_at_0930": 745,
+   "symbols_at_midday": 653,
+   "symbols_at_1500": 724,
+   "median_minute_coverage": 676
+  },
+  "2025-10-30": {
+   "symbols_seen": 791,
+   "symbols_full_session": 247,
+   "symbols_at_0930": 740,
+   "symbols_at_midday": 639,
+   "symbols_at_1500": 733,
+   "median_minute_coverage": 662
+  },
+  "2025-10-31": {
+   "symbols_seen": 792,
+   "symbols_full_session": 271,
+   "symbols_at_0930": 718,
+   "symbols_at_midday": 651,
+   "symbols_at_1500": 735,
+   "median_minute_coverage": 673
+  },
+  "2025-11-03": {
+   "symbols_seen": 793,
+   "symbols_full_session": 283,
+   "symbols_at_0930": 761,
+   "symbols_at_midday": 673,
+   "symbols_at_1500": 741,
+   "median_minute_coverage": 685
+  },
+  "2025-11-04": {
+   "symbols_seen": 793,
+   "symbols_full_session": 283,
+   "symbols_at_0930": 749,
+   "symbols_at_midday": 651,
+   "symbols_at_1500": 744,
+   "median_minute_coverage": 685
+  },
+  "2025-11-06": {
+   "symbols_seen": 793,
+   "symbols_full_session": 300,
+   "symbols_at_0930": 764,
+   "symbols_at_midday": 689,
+   "symbols_at_1500": 757,
+   "median_minute_coverage": 695
+  },
+  "2025-11-07": {
+   "symbols_seen": 793,
+   "symbols_full_session": 303,
+   "symbols_at_0930": 761,
+   "symbols_at_midday": 663,
+   "symbols_at_1500": 746,
+   "median_minute_coverage": 692
+  },
+  "2025-11-10": {
+   "symbols_seen": 794,
+   "symbols_full_session": 301,
+   "symbols_at_0930": 766,
+   "symbols_at_midday": 672,
+   "symbols_at_1500": 740,
+   "median_minute_coverage": 688
+  },
+  "2025-11-11": {
+   "symbols_seen": 794,
+   "symbols_full_session": 288,
+   "symbols_at_0930": 751,
+   "symbols_at_midday": 663,
+   "symbols_at_1500": 734,
+   "median_minute_coverage": 685
+  },
+  "2025-11-12": {
+   "symbols_seen": 795,
+   "symbols_full_session": 296,
+   "symbols_at_0930": 758,
+   "symbols_at_midday": 675,
+   "symbols_at_1500": 724,
+   "median_minute_coverage": 690
+  },
+  "2025-11-13": {
+   "symbols_seen": 795,
+   "symbols_full_session": 283,
+   "symbols_at_0930": 756,
+   "symbols_at_midday": 668,
+   "symbols_at_1500": 741,
+   "median_minute_coverage": 687
+  },
+  "2025-11-14": {
+   "symbols_seen": 795,
+   "symbols_full_session": 265,
+   "symbols_at_0930": 734,
+   "symbols_at_midday": 670,
+   "symbols_at_1500": 743,
+   "median_minute_coverage": 676
+  },
+  "2025-11-17": {
+   "symbols_seen": 796,
+   "symbols_full_session": 290,
+   "symbols_at_0930": 769,
+   "symbols_at_midday": 666,
+   "symbols_at_1500": 761,
+   "median_minute_coverage": 691
+  },
+  "2025-11-18": {
+   "symbols_seen": 796,
+   "symbols_full_session": 307,
+   "symbols_at_0930": 748,
+   "symbols_at_midday": 679,
+   "symbols_at_1500": 752,
+   "median_minute_coverage": 690
+  },
+  "2025-11-19": {
+   "symbols_seen": 796,
+   "symbols_full_session": 285,
+   "symbols_at_0930": 755,
+   "symbols_at_midday": 671,
+   "symbols_at_1500": 744,
+   "median_minute_coverage": 685
+  },
+  "2025-11-20": {
+   "symbols_seen": 797,
+   "symbols_full_session": 272,
+   "symbols_at_0930": 751,
+   "symbols_at_midday": 685,
+   "symbols_at_1500": 746,
+   "median_minute_coverage": 678
+  },
+  "2025-11-21": {
+   "symbols_seen": 798,
+   "symbols_full_session": 253,
+   "symbols_at_0930": 758,
+   "symbols_at_midday": 646,
+   "symbols_at_1500": 749,
+   "median_minute_coverage": 673
+  },
+  "2025-11-24": {
+   "symbols_seen": 802,
+   "symbols_full_session": 272,
+   "symbols_at_0930": 769,
+   "symbols_at_midday": 670,
+   "symbols_at_1500": 757,
+   "median_minute_coverage": 691
+  },
+  "2025-11-25": {
+   "symbols_seen": 801,
+   "symbols_full_session": 258,
+   "symbols_at_0930": 755,
+   "symbols_at_midday": 645,
+   "symbols_at_1500": 739,
+   "median_minute_coverage": 668
+  },
+  "2025-11-26": {
+   "symbols_seen": 801,
+   "symbols_full_session": 236,
+   "symbols_at_0930": 751,
+   "symbols_at_midday": 644,
+   "symbols_at_1500": 739,
+   "median_minute_coverage": 672
+  },
+  "2025-11-27": {
+   "symbols_seen": 801,
+   "symbols_full_session": 259,
+   "symbols_at_0930": 753,
+   "symbols_at_midday": 641,
+   "symbols_at_1500": 722,
+   "median_minute_coverage": 666
+  },
+  "2025-11-28": {
+   "symbols_seen": 802,
+   "symbols_full_session": 251,
+   "symbols_at_0930": 751,
+   "symbols_at_midday": 640,
+   "symbols_at_1500": 735,
+   "median_minute_coverage": 666
+  },
+  "2025-12-01": {
+   "symbols_seen": 803,
+   "symbols_full_session": 281,
+   "symbols_at_0930": 773,
+   "symbols_at_midday": 675,
+   "symbols_at_1500": 751,
+   "median_minute_coverage": 675
+  },
+  "2025-12-02": {
+   "symbols_seen": 802,
+   "symbols_full_session": 276,
+   "symbols_at_0930": 759,
+   "symbols_at_midday": 643,
+   "symbols_at_1500": 747,
+   "median_minute_coverage": 670
+  },
+  "2025-12-03": {
+   "symbols_seen": 803,
+   "symbols_full_session": 298,
+   "symbols_at_0930": 745,
+   "symbols_at_midday": 671,
+   "symbols_at_1500": 753,
+   "median_minute_coverage": 673
+  },
+  "2025-12-04": {
+   "symbols_seen": 803,
+   "symbols_full_session": 269,
+   "symbols_at_0930": 743,
+   "symbols_at_midday": 644,
+   "symbols_at_1500": 737,
+   "median_minute_coverage": 664
+  },
+  "2025-12-05": {
+   "symbols_seen": 804,
+   "symbols_full_session": 253,
+   "symbols_at_0930": 754,
+   "symbols_at_midday": 663,
+   "symbols_at_1500": 765,
+   "median_minute_coverage": 671
+  },
+  "2025-12-08": {
+   "symbols_seen": 805,
+   "symbols_full_session": 330,
+   "symbols_at_0930": 773,
+   "symbols_at_midday": 705,
+   "symbols_at_1500": 762,
+   "median_minute_coverage": 721
+  },
+  "2025-12-09": {
+   "symbols_seen": 804,
+   "symbols_full_session": 306,
+   "symbols_at_0930": 784,
+   "symbols_at_midday": 667,
+   "symbols_at_1500": 751,
+   "median_minute_coverage": 698
+  },
+  "2025-12-10": {
+   "symbols_seen": 805,
+   "symbols_full_session": 261,
+   "symbols_at_0930": 763,
+   "symbols_at_midday": 608,
+   "symbols_at_1500": 757,
+   "median_minute_coverage": 670
+  },
+  "2025-12-11": {
+   "symbols_seen": 805,
+   "symbols_full_session": 230,
+   "symbols_at_0930": 734,
+   "symbols_at_midday": 635,
+   "symbols_at_1500": 746,
+   "median_minute_coverage": 655
+  },
+  "2025-12-12": {
+   "symbols_seen": 805,
+   "symbols_full_session": 224,
+   "symbols_at_0930": 746,
+   "symbols_at_midday": 641,
+   "symbols_at_1500": 753,
+   "median_minute_coverage": 663
+  },
+  "2025-12-15": {
+   "symbols_seen": 806,
+   "symbols_full_session": 258,
+   "symbols_at_0930": 776,
+   "symbols_at_midday": 620,
+   "symbols_at_1500": 744,
+   "median_minute_coverage": 665
+  },
+  "2025-12-16": {
+   "symbols_seen": 805,
+   "symbols_full_session": 243,
+   "symbols_at_0930": 752,
+   "symbols_at_midday": 641,
+   "symbols_at_1500": 733,
+   "median_minute_coverage": 662
+  },
+  "2025-12-17": {
+   "symbols_seen": 805,
+   "symbols_full_session": 243,
+   "symbols_at_0930": 759,
+   "symbols_at_midday": 622,
+   "symbols_at_1500": 745,
+   "median_minute_coverage": 659
+  },
+  "2025-12-18": {
+   "symbols_seen": 805,
+   "symbols_full_session": 248,
+   "symbols_at_0930": 753,
+   "symbols_at_midday": 616,
+   "symbols_at_1500": 741,
+   "median_minute_coverage": 666
+  },
+  "2025-12-19": {
+   "symbols_seen": 806,
+   "symbols_full_session": 263,
+   "symbols_at_0930": 752,
+   "symbols_at_midday": 652,
+   "symbols_at_1500": 755,
+   "median_minute_coverage": 662
+  },
+  "2025-12-22": {
+   "symbols_seen": 807,
+   "symbols_full_session": 302,
+   "symbols_at_0930": 765,
+   "symbols_at_midday": 680,
+   "symbols_at_1500": 750,
+   "median_minute_coverage": 691
+  },
+  "2025-12-23": {
+   "symbols_seen": 806,
+   "symbols_full_session": 294,
+   "symbols_at_0930": 771,
+   "symbols_at_midday": 665,
+   "symbols_at_1500": 759,
+   "median_minute_coverage": 680
+  },
+  "2025-12-24": {
+   "symbols_seen": 806,
+   "symbols_full_session": 290,
+   "symbols_at_0930": 749,
+   "symbols_at_midday": 646,
+   "symbols_at_1500": 732,
+   "median_minute_coverage": 673
+  },
+  "2025-12-26": {
+   "symbols_seen": 806,
+   "symbols_full_session": 264,
+   "symbols_at_0930": 749,
+   "symbols_at_midday": 634,
+   "symbols_at_1500": 762,
+   "median_minute_coverage": 675
+  },
+  "2025-12-29": {
+   "symbols_seen": 807,
+   "symbols_full_session": 257,
+   "symbols_at_0930": 779,
+   "symbols_at_midday": 671,
+   "symbols_at_1500": 750,
+   "median_minute_coverage": 688
+  },
+  "2025-12-30": {
+   "symbols_seen": 806,
+   "symbols_full_session": 296,
+   "symbols_at_0930": 744,
+   "symbols_at_midday": 657,
+   "symbols_at_1500": 763,
+   "median_minute_coverage": 674
+  },
+  "2025-12-31": {
+   "symbols_seen": 806,
+   "symbols_full_session": 243,
+   "symbols_at_0930": 748,
+   "symbols_at_midday": 652,
+   "symbols_at_1500": 741,
+   "median_minute_coverage": 673
+  },
+  "2026-01-01": {
+   "symbols_seen": 807,
+   "symbols_full_session": 229,
+   "symbols_at_0930": 754,
+   "symbols_at_midday": 634,
+   "symbols_at_1500": 712,
+   "median_minute_coverage": 638
+  },
+  "2026-01-02": {
+   "symbols_seen": 807,
+   "symbols_full_session": 277,
+   "symbols_at_0930": 754,
+   "symbols_at_midday": 681,
+   "symbols_at_1500": 745,
+   "median_minute_coverage": 692
+  },
+  "2026-01-05": {
+   "symbols_seen": 807,
+   "symbols_full_session": 281,
+   "symbols_at_0930": 772,
+   "symbols_at_midday": 657,
+   "symbols_at_1500": 761,
+   "median_minute_coverage": 693
+  },
+  "2026-01-06": {
+   "symbols_seen": 807,
+   "symbols_full_session": 273,
+   "symbols_at_0930": 767,
+   "symbols_at_midday": 654,
+   "symbols_at_1500": 755,
+   "median_minute_coverage": 689
+  },
+  "2026-01-07": {
+   "symbols_seen": 807,
+   "symbols_full_session": 266,
+   "symbols_at_0930": 747,
+   "symbols_at_midday": 651,
+   "symbols_at_1500": 751,
+   "median_minute_coverage": 678
+  },
+  "2026-01-08": {
+   "symbols_seen": 807,
+   "symbols_full_session": 292,
+   "symbols_at_0930": 750,
+   "symbols_at_midday": 695,
+   "symbols_at_1500": 765,
+   "median_minute_coverage": 700
+  },
+  "2026-01-09": {
+   "symbols_seen": 806,
+   "symbols_full_session": 292,
+   "symbols_at_0930": 769,
+   "symbols_at_midday": 663,
+   "symbols_at_1500": 773,
+   "median_minute_coverage": 706
+  },
+  "2026-01-12": {
+   "symbols_seen": 808,
+   "symbols_full_session": 328,
+   "symbols_at_0930": 798,
+   "symbols_at_midday": 722,
+   "symbols_at_1500": 778,
+   "median_minute_coverage": 725
+  },
+  "2026-01-13": {
+   "symbols_seen": 807,
+   "symbols_full_session": 244,
+   "symbols_at_0930": 765,
+   "symbols_at_midday": 654,
+   "symbols_at_1500": 758,
+   "median_minute_coverage": 680
+  },
+  "2026-01-14": {
+   "symbols_seen": 808,
+   "symbols_full_session": 254,
+   "symbols_at_0930": 747,
+   "symbols_at_midday": 674,
+   "symbols_at_1500": 742,
+   "median_minute_coverage": 687
+  },
+  "2026-01-16": {
+   "symbols_seen": 808,
+   "symbols_full_session": 295,
+   "symbols_at_0930": 761,
+   "symbols_at_midday": 667,
+   "symbols_at_1500": 765,
+   "median_minute_coverage": 696
+  },
+  "2026-01-19": {
+   "symbols_seen": 809,
+   "symbols_full_session": 248,
+   "symbols_at_0930": 773,
+   "symbols_at_midday": 642,
+   "symbols_at_1500": 748,
+   "median_minute_coverage": 682
+  },
+  "2026-01-20": {
+   "symbols_seen": 808,
+   "symbols_full_session": 307,
+   "symbols_at_0930": 771,
+   "symbols_at_midday": 691,
+   "symbols_at_1500": 775,
+   "median_minute_coverage": 719
+  },
+  "2026-01-21": {
+   "symbols_seen": 808,
+   "symbols_full_session": 341,
+   "symbols_at_0930": 788,
+   "symbols_at_midday": 726,
+   "symbols_at_1500": 767,
+   "median_minute_coverage": 734
+  },
+  "2026-01-22": {
+   "symbols_seen": 808,
+   "symbols_full_session": 254,
+   "symbols_at_0930": 776,
+   "symbols_at_midday": 634,
+   "symbols_at_1500": 751,
+   "median_minute_coverage": 679
+  },
+  "2026-01-23": {
+   "symbols_seen": 808,
+   "symbols_full_session": 282,
+   "symbols_at_0930": 763,
+   "symbols_at_midday": 674,
+   "symbols_at_1500": 769,
+   "median_minute_coverage": 690
+  },
+  "2026-01-27": {
+   "symbols_seen": 809,
+   "symbols_full_session": 302,
+   "symbols_at_0930": 788,
+   "symbols_at_midday": 666,
+   "symbols_at_1500": 776,
+   "median_minute_coverage": 708
+  },
+  "2026-01-28": {
+   "symbols_seen": 808,
+   "symbols_full_session": 274,
+   "symbols_at_0930": 768,
+   "symbols_at_midday": 683,
+   "symbols_at_1500": 755,
+   "median_minute_coverage": 694
+  },
+  "2026-01-29": {
+   "symbols_seen": 808,
+   "symbols_full_session": 295,
+   "symbols_at_0930": 775,
+   "symbols_at_midday": 691,
+   "symbols_at_1500": 756,
+   "median_minute_coverage": 696
+  },
+  "2026-01-30": {
+   "symbols_seen": 808,
+   "symbols_full_session": 306,
+   "symbols_at_0930": 766,
+   "symbols_at_midday": 674,
+   "symbols_at_1500": 765,
+   "median_minute_coverage": 701
+  },
+  "2026-02-01": {
+   "symbols_seen": 808,
+   "symbols_full_session": 233,
+   "symbols_at_0930": 733,
+   "symbols_at_midday": 729,
+   "symbols_at_1500": 697,
+   "median_minute_coverage": 672
+  },
+  "2026-02-02": {
+   "symbols_seen": 809,
+   "symbols_full_session": 347,
+   "symbols_at_0930": 772,
+   "symbols_at_midday": 668,
+   "symbols_at_1500": 768,
+   "median_minute_coverage": 703
+  },
+  "2026-02-03": {
+   "symbols_seen": 808,
+   "symbols_full_session": 317,
+   "symbols_at_0930": 791,
+   "symbols_at_midday": 700,
+   "symbols_at_1500": 763,
+   "median_minute_coverage": 715
+  },
+  "2026-02-04": {
+   "symbols_seen": 808,
+   "symbols_full_session": 277,
+   "symbols_at_0930": 770,
+   "symbols_at_midday": 671,
+   "symbols_at_1500": 761,
+   "median_minute_coverage": 694
+  },
+  "2026-02-05": {
+   "symbols_seen": 808,
+   "symbols_full_session": 269,
+   "symbols_at_0930": 774,
+   "symbols_at_midday": 656,
+   "symbols_at_1500": 746,
+   "median_minute_coverage": 682
+  },
+  "2026-02-06": {
+   "symbols_seen": 808,
+   "symbols_full_session": 243,
+   "symbols_at_0930": 775,
+   "symbols_at_midday": 642,
+   "symbols_at_1500": 752,
+   "median_minute_coverage": 677
+  },
+  "2026-02-09": {
+   "symbols_seen": 809,
+   "symbols_full_session": 305,
+   "symbols_at_0930": 791,
+   "symbols_at_midday": 700,
+   "symbols_at_1500": 768,
+   "median_minute_coverage": 718
+  },
+  "2026-02-10": {
+   "symbols_seen": 808,
+   "symbols_full_session": 285,
+   "symbols_at_0930": 777,
+   "symbols_at_midday": 673,
+   "symbols_at_1500": 763,
+   "median_minute_coverage": 703
+  },
+  "2026-02-11": {
+   "symbols_seen": 808,
+   "symbols_full_session": 275,
+   "symbols_at_0930": 780,
+   "symbols_at_midday": 675,
+   "symbols_at_1500": 765,
+   "median_minute_coverage": 692
+  },
+  "2026-02-12": {
+   "symbols_seen": 808,
+   "symbols_full_session": 271,
+   "symbols_at_0930": 778,
+   "symbols_at_midday": 659,
+   "symbols_at_1500": 751,
+   "median_minute_coverage": 685
+  },
+  "2026-02-13": {
+   "symbols_seen": 808,
+   "symbols_full_session": 286,
+   "symbols_at_0930": 784,
+   "symbols_at_midday": 671,
+   "symbols_at_1500": 769,
+   "median_minute_coverage": 689
+  },
+  "2026-02-16": {
+   "symbols_seen": 809,
+   "symbols_full_session": 252,
+   "symbols_at_0930": 769,
+   "symbols_at_midday": 659,
+   "symbols_at_1500": 752,
+   "median_minute_coverage": 683
+  },
+  "2026-02-17": {
+   "symbols_seen": 808,
+   "symbols_full_session": 260,
+   "symbols_at_0930": 767,
+   "symbols_at_midday": 672,
+   "symbols_at_1500": 739,
+   "median_minute_coverage": 679
+  },
+  "2026-02-18": {
+   "symbols_seen": 808,
+   "symbols_full_session": 241,
+   "symbols_at_0930": 772,
+   "symbols_at_midday": 651,
+   "symbols_at_1500": 759,
+   "median_minute_coverage": 669
+  },
+  "2026-02-19": {
+   "symbols_seen": 808,
+   "symbols_full_session": 248,
+   "symbols_at_0930": 762,
+   "symbols_at_midday": 682,
+   "symbols_at_1500": 755,
+   "median_minute_coverage": 676
+  },
+  "2026-02-20": {
+   "symbols_seen": 808,
+   "symbols_full_session": 266,
+   "symbols_at_0930": 760,
+   "symbols_at_midday": 650,
+   "symbols_at_1500": 747,
+   "median_minute_coverage": 674
+  },
+  "2026-02-23": {
+   "symbols_seen": 809,
+   "symbols_full_session": 274,
+   "symbols_at_0930": 775,
+   "symbols_at_midday": 677,
+   "symbols_at_1500": 764,
+   "median_minute_coverage": 688
+  },
+  "2026-02-24": {
+   "symbols_seen": 808,
+   "symbols_full_session": 273,
+   "symbols_at_0930": 782,
+   "symbols_at_midday": 670,
+   "symbols_at_1500": 746,
+   "median_minute_coverage": 688
+  },
+  "2026-02-25": {
+   "symbols_seen": 808,
+   "symbols_full_session": 264,
+   "symbols_at_0930": 767,
+   "symbols_at_midday": 647,
+   "symbols_at_1500": 775,
+   "median_minute_coverage": 683
+  },
+  "2026-02-26": {
+   "symbols_seen": 808,
+   "symbols_full_session": 242,
+   "symbols_at_0930": 745,
+   "symbols_at_midday": 687,
+   "symbols_at_1500": 754,
+   "median_minute_coverage": 670
+  },
+  "2026-02-27": {
+   "symbols_seen": 816,
+   "symbols_full_session": 274,
+   "symbols_at_0930": 764,
+   "symbols_at_midday": 678,
+   "symbols_at_1500": 775,
+   "median_minute_coverage": 684
+  },
+  "2026-03-02": {
+   "symbols_seen": 817,
+   "symbols_full_session": 346,
+   "symbols_at_0930": 801,
+   "symbols_at_midday": 711,
+   "symbols_at_1500": 767,
+   "median_minute_coverage": 728
+  },
+  "2026-03-04": {
+   "symbols_seen": 817,
+   "symbols_full_session": 333,
+   "symbols_at_0930": 810,
+   "symbols_at_midday": 703,
+   "symbols_at_1500": 789,
+   "median_minute_coverage": 728
+  },
+  "2026-03-05": {
+   "symbols_seen": 817,
+   "symbols_full_session": 312,
+   "symbols_at_0930": 768,
+   "symbols_at_midday": 678,
+   "symbols_at_1500": 769,
+   "median_minute_coverage": 703
+  },
+  "2026-03-06": {
+   "symbols_seen": 818,
+   "symbols_full_session": 265,
+   "symbols_at_0930": 764,
+   "symbols_at_midday": 661,
+   "symbols_at_1500": 753,
+   "median_minute_coverage": 675
+  },
+  "2026-03-09": {
+   "symbols_seen": 818,
+   "symbols_full_session": 317,
+   "symbols_at_0930": 802,
+   "symbols_at_midday": 689,
+   "symbols_at_1500": 766,
+   "median_minute_coverage": 722
+  },
+  "2026-03-10": {
+   "symbols_seen": 818,
+   "symbols_full_session": 286,
+   "symbols_at_0930": 788,
+   "symbols_at_midday": 710,
+   "symbols_at_1500": 780,
+   "median_minute_coverage": 700
+  },
+  "2026-03-11": {
+   "symbols_seen": 818,
+   "symbols_full_session": 293,
+   "symbols_at_0930": 791,
+   "symbols_at_midday": 662,
+   "symbols_at_1500": 774,
+   "median_minute_coverage": 696
+  },
+  "2026-03-12": {
+   "symbols_seen": 818,
+   "symbols_full_session": 291,
+   "symbols_at_0930": 794,
+   "symbols_at_midday": 698,
+   "symbols_at_1500": 746,
+   "median_minute_coverage": 705
+  },
+  "2026-03-13": {
+   "symbols_seen": 818,
+   "symbols_full_session": 335,
+   "symbols_at_0930": 777,
+   "symbols_at_midday": 716,
+   "symbols_at_1500": 764,
+   "median_minute_coverage": 732
+  },
+  "2026-03-16": {
+   "symbols_seen": 818,
+   "symbols_full_session": 315,
+   "symbols_at_0930": 793,
+   "symbols_at_midday": 674,
+   "symbols_at_1500": 790,
+   "median_minute_coverage": 741
+  },
+  "2026-03-17": {
+   "symbols_seen": 818,
+   "symbols_full_session": 305,
+   "symbols_at_0930": 763,
+   "symbols_at_midday": 649,
+   "symbols_at_1500": 781,
+   "median_minute_coverage": 705
+  },
+  "2026-03-18": {
+   "symbols_seen": 818,
+   "symbols_full_session": 317,
+   "symbols_at_0930": 775,
+   "symbols_at_midday": 687,
+   "symbols_at_1500": 779,
+   "median_minute_coverage": 711
+  },
+  "2026-03-19": {
+   "symbols_seen": 818,
+   "symbols_full_session": 267,
+   "symbols_at_0930": 781,
+   "symbols_at_midday": 674,
+   "symbols_at_1500": 769,
+   "median_minute_coverage": 695
+  },
+  "2026-03-20": {
+   "symbols_seen": 818,
+   "symbols_full_session": 263,
+   "symbols_at_0930": 768,
+   "symbols_at_midday": 690,
+   "symbols_at_1500": 772,
+   "median_minute_coverage": 696
+  },
+  "2026-03-23": {
+   "symbols_seen": 818,
+   "symbols_full_session": 347,
+   "symbols_at_0930": 800,
+   "symbols_at_midday": 723,
+   "symbols_at_1500": 780,
+   "median_minute_coverage": 742
+  },
+  "2026-03-24": {
+   "symbols_seen": 818,
+   "symbols_full_session": 324,
+   "symbols_at_0930": 792,
+   "symbols_at_midday": 771,
+   "symbols_at_1500": 786,
+   "median_minute_coverage": 728
+  },
+  "2026-03-25": {
+   "symbols_seen": 818,
+   "symbols_full_session": 318,
+   "symbols_at_0930": 793,
+   "symbols_at_midday": 697,
+   "symbols_at_1500": 777,
+   "median_minute_coverage": 723
+  },
+  "2026-03-27": {
+   "symbols_seen": 818,
+   "symbols_full_session": 347,
+   "symbols_at_0930": 793,
+   "symbols_at_midday": 714,
+   "symbols_at_1500": 793,
+   "median_minute_coverage": 740
+  },
+  "2026-03-30": {
+   "symbols_seen": 818,
+   "symbols_full_session": 343,
+   "symbols_at_0930": 809,
+   "symbols_at_midday": 722,
+   "symbols_at_1500": 796,
+   "median_minute_coverage": 752
+  },
+  "2026-04-01": {
+   "symbols_seen": 818,
+   "symbols_full_session": 299,
+   "symbols_at_0930": 801,
+   "symbols_at_midday": 698,
+   "symbols_at_1500": 760,
+   "median_minute_coverage": 708
+  },
+  "2026-04-02": {
+   "symbols_seen": 818,
+   "symbols_full_session": 301,
+   "symbols_at_0930": 771,
+   "symbols_at_midday": 701,
+   "symbols_at_1500": 769,
+   "median_minute_coverage": 714
+  },
+  "2026-04-06": {
+   "symbols_seen": 818,
+   "symbols_full_session": 272,
+   "symbols_at_0930": 797,
+   "symbols_at_midday": 662,
+   "symbols_at_1500": 762,
+   "median_minute_coverage": 715
+  },
+  "2026-04-07": {
+   "symbols_seen": 818,
+   "symbols_full_session": 262,
+   "symbols_at_0930": 777,
+   "symbols_at_midday": 640,
+   "symbols_at_1500": 759,
+   "median_minute_coverage": 692
+  },
+  "2026-04-08": {
+   "symbols_seen": 818,
+   "symbols_full_session": 333,
+   "symbols_at_0930": 793,
+   "symbols_at_midday": 702,
+   "symbols_at_1500": 770,
+   "median_minute_coverage": 724
+  },
+  "2026-04-09": {
+   "symbols_seen": 818,
+   "symbols_full_session": 313,
+   "symbols_at_0930": 792,
+   "symbols_at_midday": 685,
+   "symbols_at_1500": 773,
+   "median_minute_coverage": 719
+  },
+  "2026-04-10": {
+   "symbols_seen": 818,
+   "symbols_full_session": 311,
+   "symbols_at_0930": 784,
+   "symbols_at_midday": 671,
+   "symbols_at_1500": 768,
+   "median_minute_coverage": 713
+  },
+  "2026-04-13": {
+   "symbols_seen": 818,
+   "symbols_full_session": 280,
+   "symbols_at_0930": 791,
+   "symbols_at_midday": 693,
+   "symbols_at_1500": 795,
+   "median_minute_coverage": 711
+  },
+  "2026-04-15": {
+   "symbols_seen": 818,
+   "symbols_full_session": 342,
+   "symbols_at_0930": 793,
+   "symbols_at_midday": 712,
+   "symbols_at_1500": 769,
+   "median_minute_coverage": 726
+  },
+  "2026-04-16": {
+   "symbols_seen": 818,
+   "symbols_full_session": 314,
+   "symbols_at_0930": 798,
+   "symbols_at_midday": 676,
+   "symbols_at_1500": 787,
+   "median_minute_coverage": 720
+  },
+  "2026-04-17": {
+   "symbols_seen": 818,
+   "symbols_full_session": 294,
+   "symbols_at_0930": 782,
+   "symbols_at_midday": 686,
+   "symbols_at_1500": 787,
+   "median_minute_coverage": 719
+  },
+  "2026-04-20": {
+   "symbols_seen": 818,
+   "symbols_full_session": 290,
+   "symbols_at_0930": 795,
+   "symbols_at_midday": 700,
+   "symbols_at_1500": 766,
+   "median_minute_coverage": 710
+  },
+  "2026-04-21": {
+   "symbols_seen": 818,
+   "symbols_full_session": 279,
+   "symbols_at_0930": 771,
+   "symbols_at_midday": 679,
+   "symbols_at_1500": 772,
+   "median_minute_coverage": 705
+  },
+  "2026-04-22": {
+   "symbols_seen": 818,
+   "symbols_full_session": 305,
+   "symbols_at_0930": 778,
+   "symbols_at_midday": 683,
+   "symbols_at_1500": 758,
+   "median_minute_coverage": 703
+  },
+  "2026-04-23": {
+   "symbols_seen": 818,
+   "symbols_full_session": 290,
+   "symbols_at_0930": 777,
+   "symbols_at_midday": 670,
+   "symbols_at_1500": 758,
+   "median_minute_coverage": 707
+  },
+  "2026-04-24": {
+   "symbols_seen": 818,
+   "symbols_full_session": 307,
+   "symbols_at_0930": 789,
+   "symbols_at_midday": 685,
+   "symbols_at_1500": 779,
+   "median_minute_coverage": 715
+  },
+  "2026-04-27": {
+   "symbols_seen": 818,
+   "symbols_full_session": 273,
+   "symbols_at_0930": 797,
+   "symbols_at_midday": 671,
+   "symbols_at_1500": 762,
+   "median_minute_coverage": 708
+  },
+  "2026-04-28": {
+   "symbols_seen": 818,
+   "symbols_full_session": 295,
+   "symbols_at_0930": 788,
+   "symbols_at_midday": 710,
+   "symbols_at_1500": 752,
+   "median_minute_coverage": 702
+  },
+  "2026-04-29": {
+   "symbols_seen": 818,
+   "symbols_full_session": 295,
+   "symbols_at_0930": 767,
+   "symbols_at_midday": 677,
+   "symbols_at_1500": 764,
+   "median_minute_coverage": 703
+  },
+  "2026-04-30": {
+   "symbols_seen": 818,
+   "symbols_full_session": 317,
+   "symbols_at_0930": 787,
+   "symbols_at_midday": 680,
+   "symbols_at_1500": 764,
+   "median_minute_coverage": 712
+  },
+  "2026-05-04": {
+   "symbols_seen": 818,
+   "symbols_full_session": 321,
+   "symbols_at_0930": 790,
+   "symbols_at_midday": 699,
+   "symbols_at_1500": 766,
+   "median_minute_coverage": 721
+  },
+  "2026-05-05": {
+   "symbols_seen": 818,
+   "symbols_full_session": 302,
+   "symbols_at_0930": 783,
+   "symbols_at_midday": 687,
+   "symbols_at_1500": 756,
+   "median_minute_coverage": 708
+  },
+  "2026-05-06": {
+   "symbols_seen": 818,
+   "symbols_full_session": 307,
+   "symbols_at_0930": 785,
+   "symbols_at_midday": 712,
+   "symbols_at_1500": 779,
+   "median_minute_coverage": 715
+  },
+  "2026-05-07": {
+   "symbols_seen": 818,
+   "symbols_full_session": 323,
+   "symbols_at_0930": 789,
+   "symbols_at_midday": 712,
+   "symbols_at_1500": 771,
+   "median_minute_coverage": 723
+  },
+  "2026-05-08": {
+   "symbols_seen": 818,
+   "symbols_full_session": 329,
+   "symbols_at_0930": 795,
+   "symbols_at_midday": 689,
+   "symbols_at_1500": 769,
+   "median_minute_coverage": 727
+  },
+  "2026-05-11": {
+   "symbols_seen": 818,
+   "symbols_full_session": 324,
+   "symbols_at_0930": 796,
+   "symbols_at_midday": 692,
+   "symbols_at_1500": 789,
+   "median_minute_coverage": 718
+  },
+  "2026-05-12": {
+   "symbols_seen": 818,
+   "symbols_full_session": 338,
+   "symbols_at_0930": 801,
+   "symbols_at_midday": 674,
+   "symbols_at_1500": 783,
+   "median_minute_coverage": 728
+  },
+  "2026-05-13": {
+   "symbols_seen": 818,
+   "symbols_full_session": 301,
+   "symbols_at_0930": 780,
+   "symbols_at_midday": 673,
+   "symbols_at_1500": 783,
+   "median_minute_coverage": 710
+  },
+  "2026-05-14": {
+   "symbols_seen": 818,
+   "symbols_full_session": 304,
+   "symbols_at_0930": 780,
+   "symbols_at_midday": 710,
+   "symbols_at_1500": 758,
+   "median_minute_coverage": 713
+  },
+  "2026-05-15": {
+   "symbols_seen": 818,
+   "symbols_full_session": 302,
+   "symbols_at_0930": 787,
+   "symbols_at_midday": 693,
+   "symbols_at_1500": 767,
+   "median_minute_coverage": 700
+  },
+  "2026-05-18": {
+   "symbols_seen": 818,
+   "symbols_full_session": 314,
+   "symbols_at_0930": 796,
+   "symbols_at_midday": 689,
+   "symbols_at_1500": 785,
+   "median_minute_coverage": 715
+  },
+  "2026-05-19": {
+   "symbols_seen": 818,
+   "symbols_full_session": 279,
+   "symbols_at_0930": 790,
+   "symbols_at_midday": 670,
+   "symbols_at_1500": 773,
+   "median_minute_coverage": 700
+  },
+  "2026-05-20": {
+   "symbols_seen": 818,
+   "symbols_full_session": 290,
+   "symbols_at_0930": 776,
+   "symbols_at_midday": 656,
+   "symbols_at_1500": 776,
+   "median_minute_coverage": 692
+  },
+  "2026-05-21": {
+   "symbols_seen": 818,
+   "symbols_full_session": 271,
+   "symbols_at_0930": 788,
+   "symbols_at_midday": 669,
+   "symbols_at_1500": 763,
+   "median_minute_coverage": 705
+  },
+  "2026-05-22": {
+   "symbols_seen": 819,
+   "symbols_full_session": 252,
+   "symbols_at_0930": 783,
+   "symbols_at_midday": 686,
+   "symbols_at_1500": 779,
+   "median_minute_coverage": 699
+  },
+  "2026-05-25": {
+   "symbols_seen": 819,
+   "symbols_full_session": 298,
+   "symbols_at_0930": 788,
+   "symbols_at_midday": 690,
+   "symbols_at_1500": 766,
+   "median_minute_coverage": 715
+  },
+  "2026-05-26": {
+   "symbols_seen": 819,
+   "symbols_full_session": 298,
+   "symbols_at_0930": 788,
+   "symbols_at_midday": 692,
+   "symbols_at_1500": 767,
+   "median_minute_coverage": 720
+  },
+  "2026-05-27": {
+   "symbols_seen": 819,
+   "symbols_full_session": 294,
+   "symbols_at_0930": 782,
+   "symbols_at_midday": 687,
+   "symbols_at_1500": 777,
+   "median_minute_coverage": 715
+  },
+  "2026-05-29": {
+   "symbols_seen": 819,
+   "symbols_full_session": 341,
+   "symbols_at_0930": 801,
+   "symbols_at_midday": 718,
+   "symbols_at_1500": 801,
+   "median_minute_coverage": 733
+  },
+  "2026-06-01": {
+   "symbols_seen": 819,
+   "symbols_full_session": 347,
+   "symbols_at_0930": 800,
+   "symbols_at_midday": 707,
+   "symbols_at_1500": 783,
+   "median_minute_coverage": 733
+  },
+  "2026-06-02": {
+   "symbols_seen": 819,
+   "symbols_full_session": 303,
+   "symbols_at_0930": 793,
+   "symbols_at_midday": 672,
+   "symbols_at_1500": 771,
+   "median_minute_coverage": 719
+  },
+  "2026-06-03": {
+   "symbols_seen": 819,
+   "symbols_full_session": 290,
+   "symbols_at_0930": 784,
+   "symbols_at_midday": 706,
+   "symbols_at_1500": 774,
+   "median_minute_coverage": 716
+  },
+  "2026-06-04": {
+   "symbols_seen": 819,
+   "symbols_full_session": 298,
+   "symbols_at_0930": 779,
+   "symbols_at_midday": 681,
+   "symbols_at_1500": 774,
+   "median_minute_coverage": 713
+  },
+  "2026-06-05": {
+   "symbols_seen": 819,
+   "symbols_full_session": 283,
+   "symbols_at_0930": 779,
+   "symbols_at_midday": 677,
+   "symbols_at_1500": 786,
+   "median_minute_coverage": 715
+  },
+  "2026-06-08": {
+   "symbols_seen": 819,
+   "symbols_full_session": 296,
+   "symbols_at_0930": 799,
+   "symbols_at_midday": 687,
+   "symbols_at_1500": 778,
+   "median_minute_coverage": 712
+  },
+  "2026-06-09": {
+   "symbols_seen": 819,
+   "symbols_full_session": 271,
+   "symbols_at_0930": 775,
+   "symbols_at_midday": 678,
+   "symbols_at_1500": 775,
+   "median_minute_coverage": 700
+  },
+  "2026-06-10": {
+   "symbols_seen": 819,
+   "symbols_full_session": 281,
+   "symbols_at_0930": 775,
+   "symbols_at_midday": 695,
+   "symbols_at_1500": 771,
+   "median_minute_coverage": 705
+  },
+  "2026-06-11": {
+   "symbols_seen": 819,
+   "symbols_full_session": 293,
+   "symbols_at_0930": 772,
+   "symbols_at_midday": 671,
+   "symbols_at_1500": 770,
+   "median_minute_coverage": 700
+  },
+  "2026-06-12": {
+   "symbols_seen": 819,
+   "symbols_full_session": 292,
+   "symbols_at_0930": 786,
+   "symbols_at_midday": 663,
+   "symbols_at_1500": 777,
+   "median_minute_coverage": 706
+  },
+  "2026-06-15": {
+   "symbols_seen": 819,
+   "symbols_full_session": 323,
+   "symbols_at_0930": 806,
+   "symbols_at_midday": 707,
+   "symbols_at_1500": 782,
+   "median_minute_coverage": 726
+  },
+  "2026-06-16": {
+   "symbols_seen": 819,
+   "symbols_full_session": 298,
+   "symbols_at_0930": 784,
+   "symbols_at_midday": 698,
+   "symbols_at_1500": 763,
+   "median_minute_coverage": 716
+  },
+  "2026-06-17": {
+   "symbols_seen": 819,
+   "symbols_full_session": 297,
+   "symbols_at_0930": 786,
+   "symbols_at_midday": 684,
+   "symbols_at_1500": 779,
+   "median_minute_coverage": 711
+  },
+  "2026-06-18": {
+   "symbols_seen": 819,
+   "symbols_full_session": 295,
+   "symbols_at_0930": 782,
+   "symbols_at_midday": 701,
+   "symbols_at_1500": 773,
+   "median_minute_coverage": 718
+  },
+  "2026-06-19": {
+   "symbols_seen": 819,
+   "symbols_full_session": 299,
+   "symbols_at_0930": 780,
+   "symbols_at_midday": 703,
+   "symbols_at_1500": 785,
+   "median_minute_coverage": 712
+  },
+  "2026-06-22": {
+   "symbols_seen": 819,
+   "symbols_full_session": 296,
+   "symbols_at_0930": 797,
+   "symbols_at_midday": 716,
+   "symbols_at_1500": 780,
+   "median_minute_coverage": 723
+  },
+  "2026-06-23": {
+   "symbols_seen": 819,
+   "symbols_full_session": 331,
+   "symbols_at_0930": 789,
+   "symbols_at_midday": 749,
+   "symbols_at_1500": 789,
+   "median_minute_coverage": 737
+  },
+  "2026-06-24": {
+   "symbols_seen": 819,
+   "symbols_full_session": 284,
+   "symbols_at_0930": 777,
+   "symbols_at_midday": 689,
+   "symbols_at_1500": 778,
+   "median_minute_coverage": 706
+  },
+  "2026-06-25": {
+   "symbols_seen": 819,
+   "symbols_full_session": 302,
+   "symbols_at_0930": 785,
+   "symbols_at_midday": 717,
+   "symbols_at_1500": 775,
+   "median_minute_coverage": 715
+  },
+  "2026-06-29": {
+   "symbols_seen": 819,
+   "symbols_full_session": 328,
+   "symbols_at_0930": 798,
+   "symbols_at_midday": 697,
+   "symbols_at_1500": 778,
+   "median_minute_coverage": 717
+  },
+  "2026-06-30": {
+   "symbols_seen": 819,
+   "symbols_full_session": 296,
+   "symbols_at_0930": 779,
+   "symbols_at_midday": 683,
+   "symbols_at_1500": 783,
+   "median_minute_coverage": 708
+  },
+  "2026-07-01": {
+   "symbols_seen": 819,
+   "symbols_full_session": 303,
+   "symbols_at_0930": 801,
+   "symbols_at_midday": 699,
+   "symbols_at_1500": 772,
+   "median_minute_coverage": 712
+  },
+  "2026-07-02": {
+   "symbols_seen": 819,
+   "symbols_full_session": 301,
+   "symbols_at_0930": 778,
+   "symbols_at_midday": 696,
+   "symbols_at_1500": 780,
+   "median_minute_coverage": 716
+  },
+  "2026-07-03": {
+   "symbols_seen": 819,
+   "symbols_full_session": 312,
+   "symbols_at_0930": 788,
+   "symbols_at_midday": 698,
+   "symbols_at_1500": 774,
+   "median_minute_coverage": 719
+  },
+  "2026-07-06": {
+   "symbols_seen": 819,
+   "symbols_full_session": 303,
+   "symbols_at_0930": 785,
+   "symbols_at_midday": 711,
+   "symbols_at_1500": 781,
+   "median_minute_coverage": 715
+  },
+  "2026-07-07": {
+   "symbols_seen": 819,
+   "symbols_full_session": 313,
+   "symbols_at_0930": 789,
+   "symbols_at_midday": 690,
+   "symbols_at_1500": 772,
+   "median_minute_coverage": 714
+  },
+  "2026-07-08": {
+   "symbols_seen": 819,
+   "symbols_full_session": 277,
+   "symbols_at_0930": 781,
+   "symbols_at_midday": 686,
+   "symbols_at_1500": 803,
+   "median_minute_coverage": 708
+  },
+  "2026-07-09": {
+   "symbols_seen": 819,
+   "symbols_full_session": 306,
+   "symbols_at_0930": 796,
+   "symbols_at_midday": 683,
+   "symbols_at_1500": 781,
+   "median_minute_coverage": 711
+  },
+  "2026-07-10": {
+   "symbols_seen": 819,
+   "symbols_full_session": 278,
+   "symbols_at_0930": 786,
+   "symbols_at_midday": 705,
+   "symbols_at_1500": 792,
+   "median_minute_coverage": 715
+  },
+  "2026-07-13": {
+   "symbols_seen": 821,
+   "symbols_full_session": 309,
+   "symbols_at_0930": 793,
+   "symbols_at_midday": 709,
+   "symbols_at_1500": 789,
+   "median_minute_coverage": 729
+  },
+  "2026-07-14": {
+   "symbols_seen": 821,
+   "symbols_full_session": 281,
+   "symbols_at_0930": 784,
+   "symbols_at_midday": 690,
+   "symbols_at_1500": 780,
+   "median_minute_coverage": 715
+  },
+  "2026-07-15": {
+   "symbols_seen": 821,
+   "symbols_full_session": 280,
+   "symbols_at_0930": 792,
+   "symbols_at_midday": 653,
+   "symbols_at_1500": 777,
+   "median_minute_coverage": 713
+  },
+  "2026-07-16": {
+   "symbols_seen": 821,
+   "symbols_full_session": 265,
+   "symbols_at_0930": 801,
+   "symbols_at_midday": 669,
+   "symbols_at_1500": 779,
+   "median_minute_coverage": 704
+  },
+  "2026-07-17": {
+   "symbols_seen": 821,
+   "symbols_full_session": 276,
+   "symbols_at_0930": 784,
+   "symbols_at_midday": 696,
+   "symbols_at_1500": 777,
+   "median_minute_coverage": 715
+  },
+  "2026-07-20": {
+   "symbols_seen": 821,
+   "symbols_full_session": 267,
+   "symbols_at_0930": 785,
+   "symbols_at_midday": 681,
+   "symbols_at_1500": 782,
+   "median_minute_coverage": 708
+  },
+  "2026-07-21": {
+   "symbols_seen": 821,
+   "symbols_full_session": 270,
+   "symbols_at_0930": 782,
+   "symbols_at_midday": 664,
+   "symbols_at_1500": 783,
+   "median_minute_coverage": 703
+  },
+  "2026-07-22": {
+   "symbols_seen": 821,
+   "symbols_full_session": 263,
+   "symbols_at_0930": 804,
+   "symbols_at_midday": 686,
+   "symbols_at_1500": 780,
+   "median_minute_coverage": 711
+  },
+  "2026-07-23": {
+   "symbols_seen": 821,
+   "symbols_full_session": 259,
+   "symbols_at_0930": 785,
+   "symbols_at_midday": 648,
+   "symbols_at_1500": 791,
+   "median_minute_coverage": 708
+  },
+  "2026-07-24": {
+   "symbols_seen": 821,
+   "symbols_full_session": 273,
+   "symbols_at_0930": 799,
+   "symbols_at_midday": 696,
+   "symbols_at_1500": 776,
+   "median_minute_coverage": 719
+  },
+  "2026-07-27": {
+   "symbols_seen": 821,
+   "symbols_full_session": 262,
+   "symbols_at_0930": 797,
+   "symbols_at_midday": 670,
+   "symbols_at_1500": 772,
+   "median_minute_coverage": 706
+  },
+  "2026-07-28": {
+   "symbols_seen": 821,
+   "symbols_full_session": 287,
+   "symbols_at_0930": 790,
+   "symbols_at_midday": 664,
+   "symbols_at_1500": 781,
+   "median_minute_coverage": 704
+  },
+  "2026-07-29": {
+   "symbols_seen": 821,
+   "symbols_full_session": 267,
+   "symbols_at_0930": 764,
+   "symbols_at_midday": 677,
+   "symbols_at_1500": 770,
+   "median_minute_coverage": 701
+  },
+  "2026-07-30": {
+   "symbols_seen": 821,
+   "symbols_full_session": 265,
+   "symbols_at_0930": 784,
+   "symbols_at_midday": 647,
+   "symbols_at_1500": 773,
+   "median_minute_coverage": 702
+  },
+  "2026-07-31": {
+   "symbols_seen": 821,
+   "symbols_full_session": 292,
+   "symbols_at_0930": 780,
+   "symbols_at_midday": 695,
+   "symbols_at_1500": 780,
+   "median_minute_coverage": 712
+  },
+  "2026-08-03": {
+   "symbols_seen": 821,
+   "symbols_full_session": 177,
+   "symbols_at_0930": 806,
+   "symbols_at_midday": 740,
+   "symbols_at_1500": 789,
+   "median_minute_coverage": 734
+  },
+  "2026-08-04": {
+   "symbols_seen": 821,
+   "symbols_full_session": 175,
+   "symbols_at_0930": 795,
+   "symbols_at_midday": 681,
+   "symbols_at_1500": 771,
+   "median_minute_coverage": 724
+  },
+  "2026-08-05": {
+   "symbols_seen": 822,
+   "symbols_full_session": 180,
+   "symbols_at_0930": 806,
+   "symbols_at_midday": 694,
+   "symbols_at_1500": 776,
+   "median_minute_coverage": 728
+  },
+  "2026-08-06": {
+   "symbols_seen": 823,
+   "symbols_full_session": 173,
+   "symbols_at_0930": 793,
+   "symbols_at_midday": 715,
+   "symbols_at_1500": 782,
+   "median_minute_coverage": 731
+  },
+  "2026-08-07": {
+   "symbols_seen": 823,
+   "symbols_full_session": 155,
+   "symbols_at_0930": 797,
+   "symbols_at_midday": 706,
+   "symbols_at_1500": 784,
+   "median_minute_coverage": 728
+  },
+  "2026-08-10": {
+   "symbols_seen": 823,
+   "symbols_full_session": 165,
+   "symbols_at_0930": 808,
+   "symbols_at_midday": 706,
+   "symbols_at_1500": 786,
+   "median_minute_coverage": 738
+  },
+  "2026-08-11": {
+   "symbols_seen": 823,
+   "symbols_full_session": 171,
+   "symbols_at_0930": 810,
+   "symbols_at_midday": 704,
+   "symbols_at_1500": 791,
+   "median_minute_coverage": 732
+  },
+  "2026-08-12": {
+   "symbols_seen": 823,
+   "symbols_full_session": 163,
+   "symbols_at_0930": 801,
+   "symbols_at_midday": 723,
+   "symbols_at_1500": 787,
+   "median_minute_coverage": 738
+  },
+  "2026-08-13": {
+   "symbols_seen": 823,
+   "symbols_full_session": 161,
+   "symbols_at_0930": 803,
+   "symbols_at_midday": 712,
+   "symbols_at_1500": 784,
+   "median_minute_coverage": 728
+  },
+  "2026-08-14": {
+   "symbols_seen": 823,
+   "symbols_full_session": 161,
+   "symbols_at_0930": 803,
+   "symbols_at_midday": 710,
+   "symbols_at_1500": 791,
+   "median_minute_coverage": 724
+  },
+  "2026-08-17": {
+   "symbols_seen": 823,
+   "symbols_full_session": 163,
+   "symbols_at_0930": 806,
+   "symbols_at_midday": 726,
+   "symbols_at_1500": 800,
+   "median_minute_coverage": 736
+  },
+  "2026-08-18": {
+   "symbols_seen": 823,
+   "symbols_full_session": 164,
+   "symbols_at_0930": 794,
+   "symbols_at_midday": 716,
+   "symbols_at_1500": 786,
+   "median_minute_coverage": 732
+  },
+  "2026-08-19": {
+   "symbols_seen": 823,
+   "symbols_full_session": 151,
+   "symbols_at_0930": 796,
+   "symbols_at_midday": 705,
+   "symbols_at_1500": 783,
+   "median_minute_coverage": 722
+  },
+  "2026-08-20": {
+   "symbols_seen": 823,
+   "symbols_full_session": 155,
+   "symbols_at_0930": 784,
+   "symbols_at_midday": 705,
+   "symbols_at_1500": 792,
+   "median_minute_coverage": 729
+  },
+  "2026-08-21": {
+   "symbols_seen": 823,
+   "symbols_full_session": 157,
+   "symbols_at_0930": 800,
+   "symbols_at_midday": 691,
+   "symbols_at_1500": 792,
+   "median_minute_coverage": 728
+  },
+  "2026-08-24": {
+   "symbols_seen": 823,
+   "symbols_full_session": 168,
+   "symbols_at_0930": 809,
+   "symbols_at_midday": 718,
+   "symbols_at_1500": 793,
+   "median_minute_coverage": 739
+  },
+  "2026-08-25": {
+   "symbols_seen": 823,
+   "symbols_full_session": 161,
+   "symbols_at_0930": 804,
+   "symbols_at_midday": 701,
+   "symbols_at_1500": 796,
+   "median_minute_coverage": 722
+  },
+  "2026-08-26": {
+   "symbols_seen": 823,
+   "symbols_full_session": 150,
+   "symbols_at_0930": 795,
+   "symbols_at_midday": 725,
+   "symbols_at_1500": 802,
+   "median_minute_coverage": 728
+  },
+  "2026-08-27": {
+   "symbols_seen": 823,
+   "symbols_full_session": 167,
+   "symbols_at_0930": 798,
+   "symbols_at_midday": 696,
+   "symbols_at_1500": 804,
+   "median_minute_coverage": 729
+  },
+  "2026-08-28": {
+   "symbols_seen": 823,
+   "symbols_full_session": 145,
+   "symbols_at_0930": 795,
+   "symbols_at_midday": 696,
+   "symbols_at_1500": 806,
+   "median_minute_coverage": 728
+  },
+  "2026-08-31": {
+   "symbols_seen": 856,
+   "symbols_full_session": 185,
+   "symbols_at_0930": 843,
+   "symbols_at_midday": 765,
+   "symbols_at_1500": 835,
+   "median_minute_coverage": 771
+  },
+  "2026-09-01": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 224,
+   "symbols_at_0930": 1002,
+   "symbols_at_midday": 903,
+   "symbols_at_1500": 989,
+   "median_minute_coverage": 930
+  },
+  "2026-09-02": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 219,
+   "symbols_at_0930": 1016,
+   "symbols_at_midday": 889,
+   "symbols_at_1500": 996,
+   "median_minute_coverage": 924
+  },
+  "2026-09-03": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 185,
+   "symbols_at_0930": 1004,
+   "symbols_at_midday": 880,
+   "symbols_at_1500": 996,
+   "median_minute_coverage": 918
+  },
+  "2026-09-04": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 221,
+   "symbols_at_0930": 1002,
+   "symbols_at_midday": 905,
+   "symbols_at_1500": 1003,
+   "median_minute_coverage": 926
+  },
+  "2026-09-07": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 220,
+   "symbols_at_0930": 1017,
+   "symbols_at_midday": 927,
+   "symbols_at_1500": 1001,
+   "median_minute_coverage": 937
+  },
+  "2026-09-08": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 221,
+   "symbols_at_0930": 1005,
+   "symbols_at_midday": 894,
+   "symbols_at_1500": 1001,
+   "median_minute_coverage": 929
+  },
+  "2026-09-09": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 200,
+   "symbols_at_0930": 1006,
+   "symbols_at_midday": 920,
+   "symbols_at_1500": 996,
+   "median_minute_coverage": 928
+  },
+  "2026-09-10": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 179,
+   "symbols_at_0930": 1013,
+   "symbols_at_midday": 887,
+   "symbols_at_1500": 1002,
+   "median_minute_coverage": 922
+  },
+  "2026-09-11": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 209,
+   "symbols_at_0930": 1010,
+   "symbols_at_midday": 892,
+   "symbols_at_1500": 1004,
+   "median_minute_coverage": 930
+  },
+  "2026-09-15": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 232,
+   "symbols_at_0930": 1014,
+   "symbols_at_midday": 896,
+   "symbols_at_1500": 1011,
+   "median_minute_coverage": 948
+  },
+  "2026-09-16": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 227,
+   "symbols_at_0930": 1022,
+   "symbols_at_midday": 881,
+   "symbols_at_1500": 1006,
+   "median_minute_coverage": 935
+  },
+  "2026-09-17": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 176,
+   "symbols_at_0930": 1003,
+   "symbols_at_midday": 864,
+   "symbols_at_1500": 997,
+   "median_minute_coverage": 906
+  },
+  "2026-09-18": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 198,
+   "symbols_at_0930": 1005,
+   "symbols_at_midday": 851,
+   "symbols_at_1500": 1010,
+   "median_minute_coverage": 911
+  },
+  "2026-09-21": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 190,
+   "symbols_at_0930": 1007,
+   "symbols_at_midday": 897,
+   "symbols_at_1500": 1000,
+   "median_minute_coverage": 913
+  },
+  "2026-09-22": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 200,
+   "symbols_at_0930": 1000,
+   "symbols_at_midday": 898,
+   "symbols_at_1500": 1004,
+   "median_minute_coverage": 925
+  },
+  "2026-09-23": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 196,
+   "symbols_at_0930": 983,
+   "symbols_at_midday": 888,
+   "symbols_at_1500": 994,
+   "median_minute_coverage": 924
+  },
+  "2026-09-24": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 214,
+   "symbols_at_0930": 1001,
+   "symbols_at_midday": 879,
+   "symbols_at_1500": 1002,
+   "median_minute_coverage": 926
+  },
+  "2026-09-25": {
+   "symbols_seen": 1028,
+   "symbols_full_session": 168,
+   "symbols_at_0930": 1000,
+   "symbols_at_midday": 870,
+   "symbols_at_1500": 992,
+   "median_minute_coverage": 915
+  },
+  "2026-09-28": {
+   "symbols_seen": 1007,
+   "symbols_full_session": 221,
+   "symbols_at_0930": 992,
+   "symbols_at_midday": 863,
+   "symbols_at_1500": 979,
+   "median_minute_coverage": 912
+  },
+  "2026-09-29": {
+   "symbols_seen": 1007,
+   "symbols_full_session": 253,
+   "symbols_at_0930": 999,
+   "symbols_at_midday": 917,
+   "symbols_at_1500": 988,
+   "median_minute_coverage": 933
+  },
+  "2026-09-30": {
+   "symbols_seen": 854,
+   "symbols_full_session": 221,
+   "symbols_at_0930": 850,
+   "symbols_at_midday": 791,
+   "symbols_at_1500": 841,
+   "median_minute_coverage": 800
+  },
+  "2026-10-01": {
+   "symbols_seen": 693,
+   "symbols_full_session": 212,
+   "symbols_at_0930": 690,
+   "symbols_at_midday": 669,
+   "symbols_at_1500": 685,
+   "median_minute_coverage": 672
+  },
+  "2026-10-05": {
+   "symbols_seen": 566,
+   "symbols_full_session": 179,
+   "symbols_at_0930": 565,
+   "symbols_at_midday": 549,
+   "symbols_at_1500": 564,
+   "median_minute_coverage": 552
+  }
+ },
+ "worst_10_sessions_by_full_symbol_fraction": [
+  {
+   "day": "2023-12-04",
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2,
+   "full_fraction": 0.0
+  },
+  {
+   "day": "2023-12-05",
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 2,
+   "full_fraction": 0.0
+  },
+  {
+   "day": "2023-12-06",
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1,
+   "full_fraction": 0.0
+  },
+  {
+   "day": "2023-12-07",
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1,
+   "full_fraction": 0.0
+  },
+  {
+   "day": "2023-12-08",
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 2,
+   "full_fraction": 0.0
+  },
+  {
+   "day": "2023-12-11",
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 0,
+   "median_minute_coverage": 1,
+   "full_fraction": 0.0
+  },
+  {
+   "day": "2023-12-12",
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 2,
+   "median_minute_coverage": 1,
+   "full_fraction": 0.0
+  },
+  {
+   "day": "2023-12-13",
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 2,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1,
+   "full_fraction": 0.0
+  },
+  {
+   "day": "2023-12-14",
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 1,
+   "symbols_at_midday": 1,
+   "symbols_at_1500": 0,
+   "median_minute_coverage": 1,
+   "full_fraction": 0.0
+  },
+  {
+   "day": "2023-12-15",
+   "symbols_seen": 2,
+   "symbols_full_session": 0,
+   "symbols_at_0930": 2,
+   "symbols_at_midday": 0,
+   "symbols_at_1500": 1,
+   "median_minute_coverage": 1,
+   "full_fraction": 0.0
+  }
+ ]
+}

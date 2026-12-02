@@ -48,7 +48,7 @@ That choice is expected to make the result **weaker** than the discovery aggrega
 
 | Artifact | Path |
 |---|---|
-| Simulator / analyser | [research/of04TradeBacktest.js](research/of04TradeBacktest.js) |
+| Simulator / analyser | [docs/measurements/research/of04TradeBacktest.js](measurements/research/of04TradeBacktest.js) |
 | Scalp trades (10,322,492 lines, 3.57 GB) | `data/terminal/of04-trades-scalp.jsonl` |
 | Intraday trades (1,348,207 lines, 483 MB) | `data/terminal/of04-trades-intraday.jsonl` |
 | Scalp stats JSON | `data/terminal/of04-trade-backtest-stats-scalp.json` |
@@ -292,5 +292,5 @@ These limitations make the result **more** likely to be optimistic, not less. Th
 
 ---
 
-*Generated from [research/of04TradeBacktest.js](research/of04TradeBacktest.js); raw trades and
+*Generated from [docs/measurements/research/of04TradeBacktest.js](measurements/research/of04TradeBacktest.js); raw trades and
 stats JSON listed in §2. Thresholds unchanged; production and OF01/OF03 untouched.*

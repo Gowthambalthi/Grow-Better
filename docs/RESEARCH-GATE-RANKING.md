@@ -3,8 +3,8 @@
 > **FROZEN RESEARCH HYPOTHESIS — NOT VALIDATED — NOT DEPLOYED.**
 > No strategy implemented. No V4. OF01/OF03 and Phase 5A untouched. No production wiring. No automatic orders. Nothing moved to live. No threshold tuned after seeing any result.
 
-**Machine gate:** [research/candidateGate.js](research/candidateGate.js) · tests [test/candidateGate.test.js](test/candidateGate.test.js)
-**Ranking harness:** [research/gateRanking.js](research/gateRanking.js) · raw [data/terminal/gate-ranking.json](data/terminal/gate-ranking.json)
+**Machine gate:** [strategy-core/candidateGate.js](../strategy-core/candidateGate.js) · tests [test/candidateGate.test.js](test/candidateGate.test.js)
+**Ranking harness:** [docs/measurements/research/gateRanking.js](measurements/research/gateRanking.js) · raw [data/terminal/gate-ranking.json](data/terminal/gate-ranking.json)
 **Evidence base:** [data/terminal/s2-robustness.json](data/terminal/s2-robustness.json) · [data/terminal/s2-stage-diagnosis.json](data/terminal/s2-stage-diagnosis.json) · [data/terminal/i1-stage-diagnosis.json](data/terminal/i1-stage-diagnosis.json) · [data/terminal/setup-study-scalping.json](data/terminal/setup-study-scalping.json) · [data/terminal/setup-study-intraday.json](data/terminal/setup-study-intraday.json) · [data/phaseD_mtf_backtest.json](data/phaseD_mtf_backtest.json)
 
 All of the above is **in-sample / development-corpus evidence.** The only tick tapes that exist are the four discovery sessions (2026-09-28…10-01); there is **no unseen tape**, so nothing here is out-of-sample validation.
@@ -187,7 +187,7 @@ Note how the ranking behaves: **the highest net expectancy in the entire program
 
 **What is genuinely required before either track can advance:**
 
-- **Genuinely unseen tick tape** — the frozen harness, unchanged, on data whose content does not match a discovery tape (the duplicate/replay guard already exists in [research/s2Validation.js](research/s2Validation.js)). Target a few hundred **independent** 60s events per session, not 10k overlapping entries.
+- **Genuinely unseen tick tape** — the frozen harness, unchanged, on data whose content does not match a discovery tape (the duplicate/replay guard already exists in [docs/measurements/research/s2Validation.js](measurements/research/s2Validation.js)). Target a few hundred **independent** 60s events per session, not 10k overlapping entries.
 - **Actual sub-minute history** for the intraday trigger. Until then the 10s/20s layer is a design intention, never a claim.
 - **No tuning between sessions.** Every threshold, cooldown, entry rule and cost stays exactly as pre-registered.
 
@@ -204,7 +204,7 @@ Note how the ranking behaves: **the highest net expectancy in the entire program
 | `backtest/follow.js` | `e4753e0fe896dd02` ✅ |
 | `cmp strategies/orderFlow.js strategies/frozen/orderFlow.of01v2-of03v1.js` | byte-identical ✅ |
 | V2 engine hashes vs `.freebuff/v2-hashes-before.json` | 8/8 unchanged ✅ |
-| `grep -c "research/" Server.js` | `0` ✅ |
+| `grep -c "docs/measurements/research/" Server.js` | `0` ✅ |
 | full test suite `node --test test/*.test.js` | **309/309 pass, exit 0** ✅ |
 | OF01/OF03 modified | **no** ✅ |
 | V4 created | **no** ✅ |

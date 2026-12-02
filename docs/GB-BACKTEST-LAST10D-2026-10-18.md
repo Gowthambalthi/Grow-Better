@@ -1,11 +1,11 @@
 # GB01 / GB02 / GB03a backtested on the last 10 sessions, all available stocks — 2026-10-18
 
-Harness: `scratch/gb_live_backtest.js` → `backtest/runAll.js` (`runEngine`): no look-ahead,
+Harness: `docs/measurements/scratch/gb_live_backtest.js` → `backtest/runAll.js` (`runEngine`): no look-ahead,
 next-open fill, plan re-derived against the fill, stop-first ties, session-close exit, entry
 window and blocked windows enforced, **cost 5 bps charged in R** (netPF / net R / expectancy
 are net; grossPF is not). One call per symbol per day (`--onePerDay=1`), as the live scan does.
 
-Artifacts: `scratch/gb_last10d_360.json` + `.log`, `scratch/gb_breadth_1030.json` + `.log`.
+Artifacts: `docs/measurements/scratch/gb_last10d_360.json` + `.log`, `docs/measurements/scratch/gb_breadth_1030.json` + `.log`.
 
 ---
 
@@ -74,7 +74,7 @@ story — 9 shorts, +16.7R, against 6 longs, +1.5R.
 ## 3. All-stock breadth check — 1,017 names × the 6 sessions the tree holds for them
 
 Sessions 2026-09-28 … 2026-10-06. **Warning: 2026-09-24…09-30 are SEALED days** in
-`research/framework/manifests/learning_1m.json`; three of these six sessions (09-28, 09-29,
+`docs/measurements/research/framework/manifests/learning_1m.json`; three of these six sessions (09-28, 09-29,
 09-30) are inside that seal, so this run is a **scale check, not authorized evidence**.
 
 | system | trades | win% | grossPF | netPF | net R | exp R/trade |
@@ -152,16 +152,16 @@ the live window, and as the live funnel's own 1 per ~1,000. GB01's three calls w
 
 ```bash
 # the last 10 sessions, 360 broker-fetched names, GB + the other two engines
-node --max-old-space-size=8192 scratch/gb_live_backtest.js \
+node --max-old-space-size=8192 docs/measurements/scratch/gb_live_backtest.js \
   --dirs=data/ohlcv_1m_live,data/ohlcv_1m_live_b \
   --engines=FVG,ORDERFLOW,CODEX,SWING --livefrom=2026-10-05 \
-  --out=scratch/gb_last10d_360.json
+  --out=docs/measurements/scratch/gb_last10d_360.json
 
 # all-stock breadth (recorded corpus; 3 sessions fall inside the seal)
-node --max-old-space-size=8192 scratch/gb_live_backtest.js \
+node --max-old-space-size=8192 docs/measurements/scratch/gb_live_backtest.js \
   --dir=data/ohlcv_1m_last10d --symbols=1200 \
   --engines=FVG,ORDERFLOW,CODEX,SWING --livefrom=2026-09-28 \
-  --out=scratch/gb_breadth_1030.json
+  --out=docs/measurements/scratch/gb_breadth_1030.json
 ```
 
 ---

@@ -66,7 +66,7 @@ lean because its news-day edge is measured, but the trade rule does not rescue i
 
 ## 3. What shipped
 
-* **`data/news/lean_policy.json`** — written by `scratch/news_lean_backtest.js`: filter, SL,
+* **`data/news/lean_policy.json`** — written by `docs/measurements/scratch/news_lean_backtest.js`: filter, SL,
   horizon, per-class μ, holdout stats, and the caveat that the variant was selected on the
   holdout from a declared grid.
 * **`common/news/newsSignals.js`** — the ONE lean computation (reliability rule + aggregation +
@@ -92,7 +92,7 @@ lean because its news-day edge is measured, but the trade rule does not rescue i
 ## 5. Reproducing
 
 ```bash
-node scratch/news_lean_backtest.js                 # the grid; rewrites lean_policy.json
+node docs/measurements/scratch/news_lean_backtest.js                 # the grid; rewrites lean_policy.json
 node --test test/newsLean.test.js
 curl "localhost:4000/api/news/signals?days=1"      # policy rides along
 node -e "require('./common/scheduler/cronJobs').sendLeanDigest({notify:console.log})"

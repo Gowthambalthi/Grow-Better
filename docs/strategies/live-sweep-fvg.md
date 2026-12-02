@@ -17,7 +17,7 @@ Exits are tick-by-tick: targets and stops are evaluated on the live tick, not on
 | Sweep + FVG (5m cadence) | 35.0% | **0.70** |
 | Order Flow Institutional Momentum (same book) | 44.2% | 0.79 |
 
-Same measurement source as its sibling: `node scratch/pf_board.js`, pooled over 14 call books, classified by the shipped `common/market/callBookHistory.js`.
+Same measurement source as its sibling: `node docs/measurements/scratch/pf_board.js`, pooled over 14 call books, classified by the shipped `common/market/callBookHistory.js`.
 
 ## Friction is itemised, not assumed
 

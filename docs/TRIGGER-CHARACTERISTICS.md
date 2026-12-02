@@ -2,7 +2,7 @@
 
 **No trigger implemented. No V4. No production change. No automatic trading. No threshold optimized.**
 
-Tool: [research/triggerCharacteristics.js](research/triggerCharacteristics.js) · raw: [data/terminal/trigger-characteristics.json](data/terminal/trigger-characteristics.json)
+Tool: [docs/measurements/research/triggerCharacteristics.js](measurements/research/triggerCharacteristics.js) · raw: [data/terminal/trigger-characteristics.json](data/terminal/trigger-characteristics.json)
 
 ## Evidence label (important)
 

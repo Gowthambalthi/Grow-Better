@@ -96,8 +96,8 @@ A folder move is a rename of every path below, and these are **asserted by tests
 
 So a move must update, **in the same change**: the frozen map, the Phase-2 doc hash line, 6 guard
 tests, every `require`/`import` in `Server.js` / `common/` / `test/` / `scripts/` / `backtest/` /
-`experiments/` / `research/` / `python_app/`, and the ~100 study scripts in `scratch/` that read
-these paths. `data/` (9,209 files, the recorded tapes) and `scratch/` (1,803 files, mostly
+`docs/measurements/experiments/` / `docs/measurements/research/` / `docs/measurements/python_app/`, and the ~100 study scripts in `docs/measurements/scratch/` that read
+these paths. `data/` (9,209 files, the recorded tapes) and `docs/measurements/scratch/` (1,803 files, mostly
 `study_journals/*/sweep-fvg-signals-*.jsonl` replay output) are the directories that make the tree
 look enormous — the strategy code above is only ~50 files.
 
@@ -161,7 +161,7 @@ estimates, not of established edges. Gross (before cost) is a different picture 
 there — which is the arithmetic way of saying the spread between those two columns is the cost.
 
 The two live engines are not in this table (they are not backtest rows), so they are measured
-separately from the call books: `node scratch/pf_board.js`. Every number in the table above is
-checked against the artifact by `node scratch/verify_strategies_table.js`, which fails if a row
+separately from the call books: `node docs/measurements/scratch/pf_board.js`. Every number in the table above is
+checked against the artifact by `node docs/measurements/scratch/verify_strategies_table.js`, which fails if a row
 matters or a winner is left out. The full report, with the columns deliberately dropped here, is
 `node freebuff/strategy-rank-report.js --in=data/strategy_rank_100.json`.

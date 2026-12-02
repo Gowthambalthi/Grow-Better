@@ -1,0 +1,3 @@
+txt = open('data/volumelens_dump/assets/index-BoKXV38K.js', 'r', encoding='utf-8').read()
+idx = 107796
+print(txt[idx-500:idx+300])

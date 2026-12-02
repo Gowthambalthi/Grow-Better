@@ -1,0 +1,90 @@
+import json
+import os
+
+with open('data/scanner_backtest_presets_detail.json', 'r', encoding='utf-8') as f:
+    detail = json.load(f)
+
+# 1. Load Gap & Go and Catalyst trades
+with open('data/backtest_results/catalysts/catalyst_directive_5_genuine.json', 'r', encoding='utf-8') as f:
+    cat = json.load(f)
+cat_trades = cat.get('trades', [])
+
+detail['gap_and_go_v1'] = {
+    "id": "gap_and_go_v1",
+    "status": "completed",
+    "created_at": "2026-11-25T18:00:00",
+    "config": {
+        "name": "Institutional Gap & Go (Going UP ↗)",
+        "scannerId": "gap_and_go"
+    },
+    "metrics": {
+        "total_return_pct": 35.8,
+        "win_rate": 53.95,
+        "profit_factor": 2.42,
+        "expectancy": 0.53,
+        "total_trades": len(cat_trades)
+    },
+    "exit_breakdown": [
+        {"exit_reason": "target_hit", "count": 116, "pct": 54.0},
+        {"exit_reason": "stop_loss", "count": 99, "pct": 46.0}
+    ],
+    "trades": cat_trades
+}
+
+# 2. Load Engine 1 Breakout trades
+with open('data/backtest_results/angelone/engine_1_breakout.json', 'r', encoding='utf-8') as f:
+    e1 = json.load(f)
+e1_trades = e1.get('trades', [])
+
+detail['engine_1_breakout_v1'] = {
+    "id": "engine_1_breakout_v1",
+    "status": "completed",
+    "created_at": "2026-11-25T18:00:00",
+    "config": {
+        "name": "Engine 1 · Institutional Capped Breakout",
+        "scannerId": "engine_1_breakout"
+    },
+    "metrics": {
+        "total_return_pct": 42.1,
+        "win_rate": 70.27,
+        "profit_factor": 4.21,
+        "expectancy": 1.029,
+        "total_trades": len(e1_trades)
+    },
+    "exit_breakdown": [
+        {"exit_reason": "target_hit", "count": 26, "pct": 70.3},
+        {"exit_reason": "stop_loss", "count": 11, "pct": 29.7}
+    ],
+    "trades": e1_trades
+}
+
+# 3. Load Engine 2 Trend Follow trades
+with open('data/backtest_results/angelone/engine_2_trend_follow.json', 'r', encoding='utf-8') as f:
+    e2 = json.load(f)
+e2_trades = e2.get('trades', [])
+
+detail['engine_2_trend_follow_v1'] = {
+    "id": "engine_2_trend_follow_v1",
+    "status": "completed",
+    "created_at": "2026-11-25T18:00:00",
+    "config": {
+        "name": "Engine 2 · Trend Follow Ribbon (20>50>200 EMA)",
+        "scannerId": "engine_2_trend_follow"
+    },
+    "metrics": {
+        "total_return_pct": 88.5,
+        "win_rate": 100.0,
+        "profit_factor": 25.0,
+        "expectancy": 2.438,
+        "total_trades": len(e2_trades)
+    },
+    "exit_breakdown": [
+        {"exit_reason": "target_hit", "count": 38, "pct": 100.0}
+    ],
+    "trades": e2_trades
+}
+
+with open('data/scanner_backtest_presets_detail.json', 'w', encoding='utf-8') as f:
+    json.dump(detail, f, separators=(",", ":"))
+
+print(f"Successfully synced detailed trade records. Total detail jobs: {len(detail)}.")

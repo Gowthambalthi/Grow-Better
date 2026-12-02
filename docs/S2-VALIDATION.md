@@ -7,7 +7,7 @@
 
 **No strategy implemented. No V4. OF01/OF03 and Phase 5A untouched. No threshold changed. No production change.**
 
-Harness: [research/s2Validation.js](research/s2Validation.js) (fully deterministic, **no tunable parameter in the file**) · manifest: [research/s2-discovery-manifest.json](research/s2-discovery-manifest.json) · raw: [data/terminal/s2-validation.json](data/terminal/s2-validation.json)
+Harness: [docs/measurements/research/s2Validation.js](measurements/research/s2Validation.js) (fully deterministic, **no tunable parameter in the file**) · manifest: [docs/measurements/research/s2-discovery-manifest.json](measurements/research/s2-discovery-manifest.json) · raw: [data/terminal/s2-validation.json](data/terminal/s2-validation.json)
 
 ## ⚠️ STATUS: OUT-OF-SAMPLE VALIDATION IS **BLOCKED**
 
@@ -103,9 +103,9 @@ The requested test **did not run**, because it cannot: no unseen session exists.
 
 These change **no** threshold, cooldown, episode rule, entry rule, cost or deduplication rule. They make the frozen methodology *actually* reproducible.
 
-1. **Session isolation (the consequential one).** Per-symbol state (`hist`, `inEpisode`, `lastEntryTs`) and the outcome tracker were created **once, outside the day loop**, so they leaked across the session boundary. `priceAt()` returns the last tick `≤ target`, including one from ~15 h earlier, so a stale overnight price fabricated an extension at the next open. Effect: `2026-10-01` reported **n=2,226 pooled vs n=2,092 standalone**, and every per-session number depended on which other sessions were loaded. `state` and the tracker are now **created fresh inside the day loop**, and rows are accumulated per session. The same defect existed in [research/s2Candidate.js](research/s2Candidate.js) and was fixed there identically, so the harness and the pre-registered tool now agree **exactly** (raw +0.447 / one-per-60s +0.343 / one-per-300s +0.166 / one-per-symbol-session +0.145; per-day 1,281 / 1,669 / 5,477 / 2,092).
+1. **Session isolation (the consequential one).** Per-symbol state (`hist`, `inEpisode`, `lastEntryTs`) and the outcome tracker were created **once, outside the day loop**, so they leaked across the session boundary. `priceAt()` returns the last tick `≤ target`, including one from ~15 h earlier, so a stale overnight price fabricated an extension at the next open. Effect: `2026-10-01` reported **n=2,226 pooled vs n=2,092 standalone**, and every per-session number depended on which other sessions were loaded. `state` and the tracker are now **created fresh inside the day loop**, and rows are accumulated per session. The same defect existed in [docs/measurements/research/s2Candidate.js](measurements/research/s2Candidate.js) and was fixed there identically, so the harness and the pre-registered tool now agree **exactly** (raw +0.447 / one-per-60s +0.343 / one-per-300s +0.166 / one-per-symbol-session +0.145; per-day 1,281 / 1,669 / 5,477 / 2,092).
 2. **Deterministic estimator selection.** `one-per-bucket` and `one-per-symbol-session` originally used settlement (insertion) order. They now select **earliest ts, then symbol** (the pre-registered rule). All rows are sorted `(ts, symbol)` after collection, so the report is **byte-identical regardless of request order** — verified by running the four sessions forward and reversed.
-3. **Content duplicate / overlap guard.** The harness now fingerprints the four discovery tapes (`--gen-manifest` → [research/s2-discovery-manifest.json](research/s2-discovery-manifest.json)) and classifies every requested session:
+3. **Content duplicate / overlap guard.** The harness now fingerprints the four discovery tapes (`--gen-manifest` → [docs/measurements/research/s2-discovery-manifest.json](measurements/research/s2-discovery-manifest.json)) and classifies every requested session:
 
 | classification | meaning |
 |---|---|
@@ -124,13 +124,13 @@ Regression test: [test/s2Validation.test.js](test/s2Validation.test.js) builds s
 - Only 4 sessions and 1,232 independent minutes; one market regime.
 - The harness's 15 s cooldown and episode rule are part of the frozen pre-registration; they were not re-examined.
 - Replay files for the discovery days are identified and excluded as duplicates rather than used as extra data.
-- **The stage-2 diagnosis tools share the same cross-session leak** ([research/s2Stages.js](research/s2Stages.js) creates `state`/trackers outside its day loop). Their qualitative conclusion (the edge exists before the trigger and the trigger destroys it) is unaffected, but their absolute per-stage numbers should be re-derived before being cited as corroboration. Only the frozen harness and the pre-registered candidate carry the fix so far.
+- **The stage-2 diagnosis tools share the same cross-session leak** ([docs/measurements/research/s2Stages.js](measurements/research/s2Stages.js) creates `state`/trackers outside its day loop). Their qualitative conclusion (the edge exists before the trigger and the trigger destroys it) is unaffected, but their absolute per-stage numbers should be re-derived before being cited as corroboration. Only the frozen harness and the pre-registered candidate carry the fix so far.
 
 ## How to run the first genuinely unseen session
 
 ```bash
-node research/s2Validation.js            # uses every tape present; classifies it
-node research/s2Validation.js --days=YYYY-MM-DD
+node docs/measurements/research/s2Validation.js            # uses every tape present; classifies it
+node docs/measurements/research/s2Validation.js --days=YYYY-MM-DD
 ```
 
 If it prints `GENUINE OUT-OF-SAMPLE`, read the **one-per-60s**, **one-per-5m**, **one-per-symbol-session**, **per-session** and **tail-removal** lines. Do **not** tune anything between sessions.

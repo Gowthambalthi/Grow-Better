@@ -77,10 +77,10 @@ If an EMA system is wanted, the honest next step is not another ratio on this on
 
 ```bash
 # full corpus, 60 sessions
-node backtest/runAll.js --engine=GB06 --days=60 --out=scratch/gb06_full60.json
+node backtest/runAll.js --engine=GB06 --days=60 --out=docs/measurements/scratch/gb06_full60.json
 
 # the ratio grid and the side split
-node scratch/gb06_grid.js --days=60
+node docs/measurements/scratch/gb06_grid.js --days=60
 
 # regression tests
 node --test test/gb06.test.js

@@ -5,9 +5,9 @@
 The question was: which **market structures / setups** actually carry edge — determined from the *sequence of events on the price path*, not from a count of green indicators. This study classifies every moment by the shape of its preceding path and measures what price did next, using the **same outcome tracker** and the **same cost model** (risk 0.20%, cost 0.05%) as everything else.
 
 Tools (read-only, not wired into the server):
-- [research/scalpStructures.js](research/scalpStructures.js) — tick tapes
-- [research/intradayStructures.js](research/intradayStructures.js) — 1m corpus
-- [research/structureMetrics.js](research/structureMetrics.js) — PF/DD/long-short/chase/cost metrics
+- [docs/measurements/research/scalpStructures.js](measurements/research/scalpStructures.js) — tick tapes
+- [docs/measurements/research/intradayStructures.js](measurements/research/intradayStructures.js) — 1m corpus
+- [docs/measurements/research/structureMetrics.js](measurements/research/structureMetrics.js) — PF/DD/long-short/chase/cost metrics
 - Data: [data/terminal/setup-study-scalping.json](data/terminal/setup-study-scalping.json) · [data/terminal/setup-study-intraday.json](data/terminal/setup-study-intraday.json)
 
 ## Data examined

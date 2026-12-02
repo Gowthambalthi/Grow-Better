@@ -23,7 +23,7 @@ node backtest/runAll.js --symbols=100 --costs=0,0.02,0.05,0.10
 ```
 
 An unregistered module is wrapped in the same shape a registry entry has, measured
-under every rule below, and written to `scratch/module_backtest_<KEY>.json`. It is
+under every rule below, and written to `docs/measurements/scratch/module_backtest_<KEY>.json`. It is
 **not** added to `strategy-core/engines.js` by the run, and it can never overwrite
 `data/terminal/backtest_results.json`, the artifact the board and these docs quote.
 
@@ -54,7 +54,7 @@ today's), because that is a legitimate candidate and a different rule set.
 
 1. **No lookahead.** Each engine is driven by its incremental `createEngine()` and
    asked only about the bar it has just closed. Nothing may read a later bar — which
-   is exactly what `scratch/test_older_gates.js` does when it computes the day's
+   is exactly what `docs/measurements/scratch/test_older_gates.js` does when it computes the day's
    high/low over all 375 bars and then evaluates a 10:00 entry against it.
 2. **The fill is the NEXT OPEN.** The signal freezes at the close of bar *i*; the
    entry is the open of bar *i+1*. Entry at the signal bar's own close is a price
@@ -105,7 +105,7 @@ by `/api/terminal/strategies`.
 ## 5. Recording a result
 
 1. Keep the artifact (`data/terminal/backtest_results.json` for a registered run,
-   `scratch/module_backtest_<KEY>.json` for a candidate).
+   `docs/measurements/scratch/module_backtest_<KEY>.json` for a candidate).
 2. Quote the corpus with it: symbols, bars, sessions, cost, and the window.
 3. If the engine file changed, it is a new version: bump the frozen copy
    (`strategies/frozen/`), the hash in `docs/ORDERFLOW-PHASE2.md`, and the
@@ -118,11 +118,11 @@ by `/api/terminal/strategies`.
 
 ## 6. Known traps in this repo
 
-- `scratch/test_older_gates.js` — **has a lookahead** (full-day `hi`/`lo` used for the
+- `docs/measurements/scratch/test_older_gates.js` — **has a lookahead** (full-day `hi`/`lo` used for the
   Fib gate). It still prints "64.1% win / +16.4 bps". The causal companion
-  `scratch/test_older_gates_causal.js` prints 42.6% / −8.2 bps on the same sessions.
-- Any harness whose win test is `net > 0`: `scratch/backtest_codex_strategy.js`,
-  `scratch/backtest_codex_timeframes.js`, `scratch/fast_timeframe_backtest.js`.
+  `docs/measurements/scratch/test_older_gates_causal.js` prints 42.6% / −8.2 bps on the same sessions.
+- Any harness whose win test is `net > 0`: `docs/measurements/scratch/backtest_codex_strategy.js`,
+  `docs/measurements/scratch/backtest_codex_timeframes.js`, `docs/measurements/scratch/fast_timeframe_backtest.js`.
   Their own output is proof: 56.5% "win" rate with PF **0.71** and −4.4 bps/trade.
 - A geometry searched over the same 10 sessions it is reported on (the `PROFILES`
   block in `strategies/fvg/sweepFvgLive.js`): 65.0% / 69.2% / 71.1% win rates where
@@ -133,6 +133,6 @@ by `/api/terminal/strategies`.
   there. `test/strategyIdentity.test.js` now fails if such a file reappears in
   `strategies/`, if two registered engines are copies of each other, or if the
   similarity check itself stops discriminating. Their old harnesses
-  (`scratch/backtest_codex_*.js`, `scratch/fast_timeframe_backtest.js`) were repointed
+  (`docs/measurements/scratch/backtest_codex_*.js`, `docs/measurements/scratch/fast_timeframe_backtest.js`) were repointed
   at the quarantined path and carry a banner: their `net > 0` win rule is not a win
   rate, and their numbers must not be quoted.

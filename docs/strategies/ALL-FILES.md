@@ -8,7 +8,7 @@ Written by `freebuff/consolidate-strategy-info.js`. One page that says where eve
 |---|---|
 | one page per measured strategy (35) | [`docs/strategies/<id>.md`](README.md) — index in the README |
 | the live engines | [live-of-momentum.md](live-of-momentum.md) · [live-sweep-fvg.md](live-sweep-fvg.md) · [live-tier-nine.md](live-tier-nine.md) |
-| deep research, every document | [research/README.md](research/README.md) (34 documents) |
+| deep research, every document | [docs/measurements/research/README.md](measurements/research/README.md) (34 documents) |
 | backtest, every document | [backtest/README.md](backtest/README.md) (15 documents) |
 | strategy pages from docs/ | [pages/README.md](pages/README.md) (20 documents) |
 
@@ -22,7 +22,7 @@ Written by `freebuff/consolidate-strategy-info.js`. One page that says where eve
 | the ROC experimental family | `strategies/roc/` | [strategies/roc/README.md](../../strategies/roc/README.md) |
 | frozen snapshot (byte-compared) | `strategies/frozen/` | [strategies/frozen/README.md](../../strategies/frozen/README.md) |
 | shared machinery + engine registry | `strategy-core/` | [strategy-core/README.md](../../strategy-core/README.md) |
-| python mirrors | `python_app/strategy_core/` | [python_app/strategy_core/README.md](../../python_app/strategy_core/README.md) |
+| python mirrors | `docs/measurements/python_app/strategy_core/` | [docs/measurements/python_app/strategy_core/README.md](../../docs/measurements/python_app/strategy_core/README.md) |
 
 ## The measurement artifacts (read by the docs, never edited)
 
@@ -41,16 +41,16 @@ Written by `freebuff/consolidate-strategy-info.js`. One page that says where eve
 | script | what it answers |
 |---|---|
 | `freebuff/strategy-docs.js` | rebuilds this folder from the artifacts |
-| `freebuff/consolidate-strategy-info.js` | rebuilds the research/backtest/pages indexes |
-| `scratch/verify_strategy_docs.js` | re-checks every number and path in this folder against the artifacts |
-| `scratch/pf_board.js` | the two live engines, from their own call books |
+| `freebuff/consolidate-strategy-info.js` | rebuilds the docs/measurements/research/backtest/pages indexes |
+| `docs/measurements/scratch/verify_strategy_docs.js` | re-checks every number and path in this folder against the artifacts |
+| `docs/measurements/scratch/pf_board.js` | the two live engines, from their own call books |
 | `freebuff/strategy-rank-report.js` | the full ranking report, with the interval columns the index drops |
 | `freebuff/strategy-accounting.js` | one accounting over the registry artifacts (needs the harness tree from git) |
-| `scratch/verify_strategies_table.js` | re-checks the win-rate/PF table in docs/STRATEGIES.md |
+| `docs/measurements/scratch/verify_strategies_table.js` | re-checks the win-rate/PF table in docs/STRATEGIES.md |
 
 ## Reports that live outside this folder, and are listed here on purpose
 
-- `reports/strategy_verdicts.md` — the verdict table over the strategy set
-- `reports/backtest_three_tier_portfolio_raw.txt` — the raw three-tier portfolio backtest output
+- `docs/measurements/reports/strategy_verdicts.md` — the verdict table over the strategy set
+- `docs/measurements/reports/backtest_three_tier_portfolio_raw.txt` — the raw three-tier portfolio backtest output
 - `.freebuff/STRATEGY-TUNING-REPORT.md` — the strategy tuning report
-- `reports/live_calls_2026-10-07.{md,csv,html,json}` — one day of the live call book, exported
+- `docs/measurements/reports/live_calls_2026-10-07.{md,csv,html,json}` — one day of the live call book, exported

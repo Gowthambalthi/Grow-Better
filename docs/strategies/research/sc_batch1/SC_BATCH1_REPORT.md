@@ -19,7 +19,7 @@ Locked segment (2026-09-24 … 2026-09-30) was **never read**. No plan was modif
 | Holm correction | applied across the 20 plans |
 
 Frozen production hashes re-verified True at report time:
-`strategies/orderFlow.js` `90471e9ae616cd62` · `strategy-core/tradePlanner.js` `7a311fe0bc97b1d7` · `backtest/follow.js` `e4753e0fe896dd02` · `research/candidateGate.js` `c4037412deff0b14`.
+`strategies/orderFlow.js` `90471e9ae616cd62` · `strategy-core/tradePlanner.js` `7a311fe0bc97b1d7` · `backtest/follow.js` `e4753e0fe896dd02` · `strategy-core/candidateGate.js` `c4037412deff0b14`.
 
 ## 2. Ranked summary (development segment, ordered by net expectancy @7 bp)
 

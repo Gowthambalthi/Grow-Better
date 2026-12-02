@@ -12,7 +12,7 @@ Its setups are the engine 3 family (`strategies/orderFlow.js`, OF03 exhaustion �
 
 ## How much it gives
 
-Measured from the calls it actually wrote, not from a backtest: `node scratch/pf_board.js` pools `data/orderflow/daily_calls_*.json` through the shipped, tested classifier in `common/market/callBookHistory.js`, so an expired or cancelled call is bucketed exactly as the dashboard buckets it.
+Measured from the calls it actually wrote, not from a backtest: `node docs/measurements/scratch/pf_board.js` pools `data/orderflow/daily_calls_*.json` through the shipped, tested classifier in `common/market/callBookHistory.js`, so an expired or cancelled call is bucketed exactly as the dashboard buckets it.
 
 | engine | win rate | PF |
 |---|---|---|
@@ -23,7 +23,7 @@ Books read: 14. Attribution mismatches against the shipped reader: 0 (must stay 
 
 ## What this number is not
 
-It is not the tier strategies: those run in `common/market/liveStrategyEngine.js` and are all deactivated ([live-tier-nine.md](live-tier-nine.md)). It is also not a fixed sample — a new call book moves the pooled number, and `scratch/verify_strategy_docs.js` fails when this file's stated book count no longer matches the disk.
+It is not the tier strategies: those run in `common/market/liveStrategyEngine.js` and are all deactivated ([live-tier-nine.md](live-tier-nine.md)). It is also not a fixed sample — a new call book moves the pooled number, and `docs/measurements/scratch/verify_strategy_docs.js` fails when this file's stated book count no longer matches the disk.
 
 ## Where it lives
 
@@ -31,4 +31,4 @@ It is not the tier strategies: those run in `common/market/liveStrategyEngine.js
 - setup rules: `strategies/orderFlow.js` (hash-pinned)
 - tick capture: `strategies/orderflow/tickCapture.js`
 - call book: `data/orderflow/daily_calls_<date>.json` (written by this engine and by Sweep + FVG)
-- measurement: `node scratch/pf_board.js`
+- measurement: `node docs/measurements/scratch/pf_board.js`

@@ -2,7 +2,7 @@
 
 **No strategy implemented. No V4. OF01/OF03 and Phase 5A untouched. No threshold changed after the result. No live deployment.**
 
-Tool: [research/s2Candidate.js](research/s2Candidate.js) · raw: [data/terminal/s2-candidate-preregistered.json](data/terminal/s2-candidate-preregistered.json)
+Tool: [docs/measurements/research/s2Candidate.js](measurements/research/s2Candidate.js) · raw: [data/terminal/s2-candidate-preregistered.json](data/terminal/s2-candidate-preregistered.json)
 
 > Numbers below are the post-fix run. The tool now creates its per-symbol state **fresh
 > per session** (see "Correction" below); the bill of materials — 0.5% threshold, fade
@@ -106,6 +106,6 @@ Every hour is positive (09h +0.324, 10h +0.367, 11h +0.310, 12h +0.478, 13h +0.4
 
 ## Correction (session isolation) — found while hardening the harness
 
-Per-symbol state (`hist`, `inEpisode`, `lastEntryTs`) and the outcome tracker were created **once, outside the day loop**, so they crossed the session boundary. Because `priceAt()` returns the last tick `≤ target`, a surviving overnight price fabricated an extension at the next open; `2026-10-01` reported **n=2,226 (pooled) vs n=2,092 (standalone)**. The state and tracker are now created **inside the day loop**. This is a data-integrity fix, not a methodology change: no threshold, cooldown, entry rule, cost or dedup rule moved. The frozen harness [research/s2Validation.js](research/s2Validation.js) carries the identical fix, and the two tools now agree **exactly** on every estimator and per-day number. Regression test: [test/s2Validation.test.js](test/s2Validation.test.js).
+Per-symbol state (`hist`, `inEpisode`, `lastEntryTs`) and the outcome tracker were created **once, outside the day loop**, so they crossed the session boundary. Because `priceAt()` returns the last tick `≤ target`, a surviving overnight price fabricated an extension at the next open; `2026-10-01` reported **n=2,226 (pooled) vs n=2,092 (standalone)**. The state and tracker are now created **inside the day loop**. This is a data-integrity fix, not a methodology change: no threshold, cooldown, entry rule, cost or dedup rule moved. The frozen harness [docs/measurements/research/s2Validation.js](measurements/research/s2Validation.js) carries the identical fix, and the two tools now agree **exactly** on every estimator and per-day number. Regression test: [test/s2Validation.test.js](test/s2Validation.test.js).
 
 **STOP.** Do not deploy live. Do not tune the 0.5% threshold.

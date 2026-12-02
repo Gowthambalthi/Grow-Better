@@ -5,8 +5,8 @@
 
 **S2 is untouched and stays frozen** — no threshold, cooldown, dedup, entry rule or harness change; the discovery tapes are not presented as out-of-sample; the frozen harness will consume the next unseen session unchanged.
 
-**Gate (mandatory first filter):** [research/candidateGate.js](research/candidateGate.js) · [test/candidateGate.test.js](test/candidateGate.test.js) (12/12 pass)
-**New tools (read-only):** [research/scalpSeq.js](research/scalpSeq.js) · [research/intradaySeq.js](research/intradaySeq.js) · [research/gateInputs.js](research/gateInputs.js)
+**Gate (mandatory first filter):** [strategy-core/candidateGate.js](../strategy-core/candidateGate.js) · [test/candidateGate.test.js](test/candidateGate.test.js) (12/12 pass)
+**New tools (read-only):** [docs/measurements/research/scalpSeq.js](measurements/research/scalpSeq.js) · [docs/measurements/research/intradaySeq.js](measurements/research/intradaySeq.js) · [docs/measurements/research/gateInputs.js](measurements/research/gateInputs.js)
 **Raw results:** [data/terminal/scalp-new-candidates.json](data/terminal/scalp-new-candidates.json) · [data/terminal/intraday-new-candidates.json](data/terminal/intraday-new-candidates.json)
 
 Every candidate: **HYPOTHESIS → full historical test → after-cost gate → KEEP/REJECT.** One hypothesis, one logical change. No filter stacking, no parameter sweep, no rescue.
@@ -117,11 +117,11 @@ Five new sequences following **HTF context → impulse → pullback/reset → ti
 
 | check | result |
 |---|---|
-| S2 harness (`research/s2Validation.js`, `s2Candidate.js`, `s2Robustness.js`, `s2Stages.js`) modified | **no** ✅ |
+| S2 harness (`docs/measurements/research/s2Validation.js`, `s2Candidate.js`, `s2Robustness.js`, `s2Stages.js`) modified | **no** ✅ |
 | `strategies/orderFlow.js` `90471e9ae616cd62` · `tradePlanner` `7a311fe0bc97b1d7` · `follow` `e4753e0fe896dd02` | unchanged ✅ |
 | `cmp strategies/orderFlow.js strategies/frozen/orderFlow.of01v2-of03v1.js` | byte-identical ✅ |
 | V2 engine hashes vs `.freebuff/v2-hashes-before.json` | 8/8 unchanged ✅ |
-| `grep -c "research/" Server.js` | 0 ✅ |
+| `grep -c "docs/measurements/research/" Server.js` | 0 ✅ |
 | gate tests / full suite | 12/12 and 309/309 pass ✅ |
 | OF01/OF03 modified · V4 created · anything live | **no / no / no** ✅ |
 

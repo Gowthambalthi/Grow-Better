@@ -2,7 +2,7 @@
 
 **No strategy implemented. No V4. Frozen OF01/OF03 untouched. Phase 5A untouched. No going live. No threshold optimization.**
 
-Tools: [research/s2Stages.js](research/s2Stages.js) · [research/i1Stages.js](research/i1Stages.js)
+Tools: [docs/measurements/research/s2Stages.js](measurements/research/s2Stages.js) · [docs/measurements/research/i1Stages.js](measurements/research/i1Stages.js)
 Data: [data/terminal/s2-stage-diagnosis.json](data/terminal/s2-stage-diagnosis.json) · [data/terminal/i1-stage-diagnosis.json](data/terminal/i1-stage-diagnosis.json)
 
 Both tools follow **one setup episode** through its stages and measure forward expectancy at *each* stage, then conditionally on the structural features. Constants are pre-declared; the full conditional curves are reported so no cut point is hidden. **No search over thresholds was performed.**

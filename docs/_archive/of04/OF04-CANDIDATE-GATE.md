@@ -4,9 +4,9 @@
 > Discovery was **not** restarted. No new feature, no threshold change, no V4. OF01/OF03 and
 > Phase 5A untouched. No production wiring. No orders. Nothing sent live. No tuning after the result.
 
-**Builder / runner:** [research/of04Candidate.js](research/of04Candidate.js) ·
+**Builder / runner:** [docs/measurements/research/of04Candidate.js](measurements/research/of04Candidate.js) ·
 **raw:** [data/terminal/of04-candidates.json](data/terminal/of04-candidates.json) ·
-**gate (unchanged):** [research/candidateGate.js](research/candidateGate.js) ·
+**gate (unchanged):** [strategy-core/candidateGate.js](../strategy-core/candidateGate.js) ·
 **gate tests:** [test/candidateGate.test.js](test/candidateGate.test.js)
 **Source of the candidates:** [data/terminal/discovery-scalp.json](data/terminal/discovery-scalp.json) ·
 [data/terminal/discovery-intraday.json](data/terminal/discovery-intraday.json)
@@ -324,13 +324,13 @@ result — already justify. **No threshold was tuned, no filter was added, nothi
 | OF01/OF03 / Phase 5A touched | **no** ✅ |
 | production code / live signal logic changed | **no** ✅ |
 | post-hoc liquidity filter applied | **no** — full population used ✅ |
-| gate modified | **no** — `research/candidateGate.js` sha256(16) `c4037412deff0b14`, unchanged ✅ |
+| gate modified | **no** — `strategy-core/candidateGate.js` sha256(16) `c4037412deff0b14`, unchanged ✅ |
 | live order / anything sent live | **no** ✅ |
 | `strategies/orderFlow.js` sha256(16) | `90471e9ae616cd62` — unchanged ✅ |
 | `strategy-core/tradePlanner.js` sha256(16) | `7a311fe0bc97b1d7` — unchanged ✅ |
 | `backtest/follow.js` sha256(16) | `e4753e0fe896dd02` — unchanged ✅ |
 | `cmp strategies/orderFlow.js strategies/frozen/orderFlow.of01v2-of03v1.js` | byte-identical ✅ |
-| `grep -c "research/" Server.js` | `0` ✅ |
+| `grep -c "docs/measurements/research/" Server.js` | `0` ✅ |
 | full test suite `node --test test/*.test.js` | **309/309 pass, exit 0** ✅ |
 | `node --test test/candidateGate.test.js` | 12/12 on a clean run; **known pre-existing flake** — the test builds its candidate with `Math.random()`, so its first assertion fails ~1 run in 5 *independently of any change here* |
 | new tooling | read-only; writes only `data/terminal/of04-candidates.json` ✅ |
