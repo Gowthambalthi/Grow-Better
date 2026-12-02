@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { Gate } = require('../research/candidateGate');
+const { Gate } = require('../strategy-core/candidateGate');
 
 const makeTrade = (netR, win, day, hour) => ({ netR, win, day, hour });
 

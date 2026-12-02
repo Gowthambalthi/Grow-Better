@@ -100,7 +100,7 @@ const { cleanSubject, cleanRationale } = require('./cleanSubject');
 
 const DIR = path.join(__dirname, fs.existsSync(path.join(__dirname, '..', 'data')) ? '..' : '../..', 'data', 'news');
 
-const CACHE_TTL_MS = 3000; // 3000ms cache: keeps board snappy with sub-millisecond responses without locking event loop
+const CACHE_TTL_MS = 500; // 500ms cache: real-time news delivery (was 3000ms)
 
 
 
@@ -3727,9 +3727,33 @@ function enrichCatalystTradeGeometry(res, catalyst, opts = {}) {
 
   res.fiveCandleRangePct = effRange;
 
+    // REAL-TIME TAPE SUPREMACY & VELOCITY CALIBRATION
+  const isTapeDown = priorMove < -0.15 || c5Net < -0.30;
+  if (isTapeDown) {
+    if (res.bias === 'BULLISH') {
+      // Stock fell despite bullish news -> Failed Bull Trap / Dump on Retail
+      res.takeTrade = false;
+      res.confidence = 15;
+      res.probability = 15;
+      res.prediction = 'BULL TRAP / FAILED ON TAPE';
+      res.tradeStatus = 'FAILED_ON_TAPE';
+      res.recommendation = 'AVOID / BULL TRAP';
+      res.actionBtnLabel = 'Tape Red (Trap)';
+      res.badge = 'Dumped On Tape';
+      res.actionBtnClass = 'btn-trade-avoid';
+    }
+  } else if (res.bias === 'BULLISH' && priorMove >= 0 && priorMove < 0.8) {
+    // Stock is dead flat (0.0% to 0.7%) -> Has not broken out yet!
+    // Cannot claim 85% or 90% conviction on 0.2% - 0.3% noise!
+    res.confidence = Math.min(res.confidence || 50, Math.round(35 + priorMove * 15));
+    res.probability = res.confidence;
+    res.prediction = 'AWAITING BREAKOUT / FLAT TAPE';
+    res.tradeStatus = 'AWAITING_BREAKOUT';
+    res.recommendation = 'AWAIT BREAKOUT';
+    res.actionBtnLabel = 'Flat (+' + priorMove.toFixed(1) + '%)';
+  }
+
   res.probability = res.confidence || 50;
-
-
 
   if (res.bias === 'BULLISH' && res.takeTrade) {
 

@@ -14,7 +14,7 @@
  *   * "record loss" used to match the bare word "record".
  *
  * The empirical side (tags vs realized market-adjusted returns) lives in
- * scratch/news_tag_audit.js; this file pins the SEMANTIC rules.
+ * docs/measurements/scratch/news_tag_audit.js; this file pins the SEMANTIC rules.
  */
 
 const test = require('node:test');

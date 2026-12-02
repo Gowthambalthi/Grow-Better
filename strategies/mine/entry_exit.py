@@ -98,7 +98,7 @@ class TradeExecutionEngine:
             # 2. Target 1
             if not t1_hit and h >= t1_price:
                 t1_hit = True
-                cur_stop = max(cur_stop, entry_p_fric * (1.0 + self.cfg['FRICTION_ROUND_TRIP']))
+                cur_stop = max(cur_stop, entry_p_fric * 1.03) # Lock in +3.0% profit on runner
 
             # 3. Stop loss hit
             if l <= cur_stop:

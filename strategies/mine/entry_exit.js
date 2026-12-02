@@ -119,8 +119,8 @@ class TradeExecutionEngine {
             // 2. Target 1 Check (+6.5%)
             if (!t1Hit && h >= t1Price) {
                 t1Hit = true;
-                // Move stop to Breakeven (+ friction covered)
-                curStop = Math.max(curStop, entryPriceWithFriction * (1.0 + this.cfg.FRICTION_ROUND_TRIP));
+                // Move stop to Lock in +3.0% profit on runner
+                curStop = Math.max(curStop, entryPriceWithFriction * 1.03);
             }
 
             // 3. Normal Intraday Stop Hit

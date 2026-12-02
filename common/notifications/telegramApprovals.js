@@ -190,7 +190,8 @@ function startPolling({ token, chatId, onDecision, onText = null, log = console.
           await new Promise((r) => setTimeout(r, 12000));
         } else {
           const msg = (e && e.message) || String(e);
-          if (!msg.toLowerCase().includes('timeout')) {
+          const isTransient = /timeout|econnreset|etimedout|eai_again|socket hang up/i.test(msg);
+          if (!isTransient) {
             log('[telegramApprovals] poll error: ' + msg);
           }
           await new Promise((r) => setTimeout(r, 4000));

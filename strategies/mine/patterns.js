@@ -235,14 +235,15 @@ function detectCupAndHandle(sessions, config = {}) {
             }
 
             // CRUCIAL PRE-BREAKOUT HANDLE GATES:
-            // 1. No bar inside handle can exceed Right Rim before breakout candle
+            // 1. Strict Handle Ceiling: Every candle in the handle must stay strictly BELOW the Right Rim
+            // (Rejects fake handles that poke back up to rim level or extend the right rim)
             let handlePreBreakoutHigh = -Infinity;
             for (let i = rIdx + 1; i < n - 1; i++) {
                 if (highs[i] > handlePreBreakoutHigh) handlePreBreakoutHigh = highs[i];
             }
-            if (handlePreBreakoutHigh > rr * 1.008) continue;
+            if (handlePreBreakoutHigh >= rr * 0.998) continue;
 
-            // 2. Genuine handle pullback (at least 1.5% below Right Rim)
+            // 2. Genuine handle downward drift / pullback (between 2.5% and 12% below Right Rim)
             let hBot = Infinity;
             let cupVolSum = 0, hVolSum = 0;
             for (let i = cs; i < rIdx; i++) cupVolSum += vols[i];
@@ -255,11 +256,11 @@ function detectCupAndHandle(sessions, config = {}) {
             const avgHVol = hVolSum / (n - 1 - (rIdx + 1));
 
             const handlePullback = (rr - hBot) / rr;
-            if (handlePullback < 0.015) continue;
+            if (handlePullback < 0.025) continue;
 
-            // 3. Handle ratio <= 0.38 of cup depth
+            // 3. Handle ratio <= 0.35 of cup depth
             const handleRatio = handlePullback / cupDepth;
-            if (handleRatio > 0.38) continue;
+            if (handleRatio > 0.35) continue;
 
             // 4. Handle must remain in upper half of cup
             const cupMidpoint = cupBot + (rim - cupBot) * 0.50;
@@ -369,15 +370,15 @@ function detectMultiMonthBase(sessions, config = {}) {
                     continue; // Handle broke down too deeply
                 }
 
-                // Structural stop anchored to recent 20-day base floor
-                let swingLow = Infinity;
-                for (let i = Math.max(start, n - 22); i < n - 1; i++) {
-                    if (lows[i] < swingLow) swingLow = lows[i];
+                // Institutional Anchor Stop: Placed just below 4-bar pre-breakout consolidation low
+                let recentBaseLow = Infinity;
+                for (let i = Math.max(start, n - 4); i < n; i++) {
+                    if (lows[i] < recentBaseLow) recentBaseLow = lows[i];
                 }
                 return {
                     pattern: 'MULTI_MONTH_BASE',
                     level: bh,
-                    stopLevel: swingLow * 0.995,
+                    stopLevel: recentBaseLow * 0.995,
                     baseLength: blen,
                     depthPct: +(depth * 100).toFixed(1),
                     distinctPeaks: distinctPeaks.length,
@@ -427,11 +428,25 @@ function detectSymmetricalTriangle(sessions, coilLen = 45) {
     }
 
     if (hPts.length >= 2 && lPts.length >= 2) {
-        // Highs must descend, lows must ascend
-        const firstH = hPts[0].price, lastH = hPts[hPts.length - 1].price;
-        const firstL = lPts[0].price, lastL = lPts[lPts.length - 1].price;
+        // Strict Monotonic Shape Validation:
+        // Every subsequent swing high must be lower (descending upper boundary)
+        // Every subsequent swing low must be higher (ascending lower boundary)
+        let validDescendingHighs = true;
+        for (let k = 1; k < hPts.length; k++) {
+            if (hPts[k].price > hPts[k - 1].price * 0.998) {
+                validDescendingHighs = false;
+                break;
+            }
+        }
+        let validAscendingLows = true;
+        for (let k = 1; k < lPts.length; k++) {
+            if (lPts[k].price < lPts[k - 1].price * 1.002) {
+                validAscendingLows = false;
+                break;
+            }
+        }
 
-        if (lastH < firstH * 0.990 && lastL > firstL * 1.010) {
+        if (validDescendingHighs && validAscendingLows) {
             const rawSlopeH = calculateLinearSlope(hPts.map(p => p.idx), hPts.map(p => p.price));
             const rawSlopeL = calculateLinearSlope(lPts.map(p => p.idx), lPts.map(p => p.price));
             const curAtr = atr14[n - 2] || 1.0;

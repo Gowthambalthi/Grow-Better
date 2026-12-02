@@ -3,7 +3,7 @@
 /**
  * test/tradeSimulator.test.js
  *
- * Constructed-data unit tests for the canonical trade simulator module (scratch/trade_simulator.js).
+ * Constructed-data unit tests for the canonical trade simulator module (backtest/tradeSimulator.js).
  *
  * Validates:
  * 1. Target fill with fill-anchored fixed R:R (zero target-entry mismatch).
@@ -22,7 +22,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { simulateTrade, twoWayClusterBootstrap } = require('../scratch/trade_simulator.js');
+const { simulateTrade, twoWayClusterBootstrap } = require('../backtest/tradeSimulator');
 
 function makeBar(time, o, h, l, c, v = 1000) {
   return { time, t: `2026-08-04 ${time}`, o, h, l, c, v };

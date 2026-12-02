@@ -17,6 +17,13 @@ const EventEmitter = require('events');
 const ROOT_URI = 'wss://smartapisocket.angelone.in/smart-stream';
 const HEARTBEAT_INTERVAL_MS = 10000;
 
+// ANGEL'S TWO SUBSCRIPTION LIMITS, from their own docs/forum:
+//   - a maximum of 50 tokens in one subscribe request;
+//   - a quota of 1,000 token subscriptions per WebSocket session (each mode counts).
+// 3 connections are allowed per client code, so >1,000 names means a second connection.
+const SUBSCRIBE_CHUNK_TOKENS = 50;
+const SESSION_TOKEN_QUOTA = 1000;
+
 const MODE = Object.freeze({ LTP: 1, QUOTE: 2, SNAP_QUOTE: 3, DEPTH: 4 });
 const EXCHANGE_TYPE = Object.freeze({
   NSE_CM: 1, NSE_FO: 2, BSE_CM: 3, BSE_FO: 4, MCX_FO: 5, NCX_FO: 7, CDE_FO: 13,
@@ -25,15 +32,17 @@ const EXCHANGE_TYPE = Object.freeze({
 class AngelMarketFeed extends EventEmitter {
   /**
    * @param {object} session { jwtToken, apiKey, clientCode, feedToken }
+   * @param {object} [options] { socketName }
    * jwtToken/feedToken come from angel/auth.js login().
    */
-  constructor(session) {
+  constructor(session, options = {}) {
     super();
     const { jwtToken, apiKey, clientCode, feedToken } = session || {};
     if (!jwtToken || !apiKey || !clientCode || !feedToken) {
       throw new Error('AngelMarketFeed requires session { jwtToken, apiKey, clientCode, feedToken }');
     }
     this.session = { jwtToken, apiKey, clientCode, feedToken };
+    this.socketName = (options && options.socketName) || 'socket';
     this.ws = null;
     this.heartbeatTimer = null;
     this.pendingSubscriptions = []; // replayed on reconnect
@@ -61,8 +70,7 @@ class AngelMarketFeed extends EventEmitter {
       for (const sub of this.pendingSubscriptions) this._send(sub);
       this._opens = (this._opens || 0) + 1;
       this._openedAt = Date.now();
-      console.log('[AngelMarketFeed] socket open (#' + this._opens + ') — ' +
-        this.pendingSubscriptions.length + ' subscription(s) replayed');
+      console.log(`[AngelMarketFeed:${this.socketName}] socket open (#${this._opens}) — ${this.pendingSubscriptions.length} subscription(s) replayed`);
     });
 
     this.ws.on('message', (data) => {
@@ -105,8 +113,8 @@ class AngelMarketFeed extends EventEmitter {
     // 429 at handshake = IP/account throttled by Angel. Retrying on the normal
     // backoff keeps the throttle hot; wait a hard 10 min instead.
     const hardThrottle = this._lastErr && /429/.test(this._lastErr);
-    const delay = hardThrottle ? 600000 : Math.min(30000 * Math.pow(2, this._reconnectAttempt - 1), 300000);
-    console.log(`[AngelMarketFeed] Connection dropped${hardThrottle ? ' (429 throttle)' : ''}. Auto-reconnecting in ${Math.round(delay / 1000)}s (attempt ${this._reconnectAttempt})...`);
+    const delay = hardThrottle ? 600000 : Math.min(2000 * Math.pow(2, this._reconnectAttempt - 1), 60000);
+    console.log(`[AngelMarketFeed:${this.socketName}] Connection dropped${hardThrottle ? ' (429 throttle)' : ''}. Auto-reconnecting in ${Math.round(delay / 1000)}s (attempt ${this._reconnectAttempt})...`);
     setTimeout(() => {
       this.isReconnecting = false;
       try {
@@ -126,9 +134,42 @@ class AngelMarketFeed extends EventEmitter {
    * @param {Array<{exchangeType: number, tokens: string[]}>} tokenList
    */
   subscribe(correlationId, mode, tokenList) {
-    const payload = { correlationID: correlationId, action: 1, params: { mode, tokenList } };
-    this.pendingSubscriptions.push(payload);
-    this._send(payload);
+    // 50 TOKENS PER FRAME, 1,000 PER SESSION — BOTH ARE ANGEL'S LIMITS, NOT PREFERENCES.
+    //
+    // This sent the WHOLE list in one payload. At 500 tokens a single frame happened to be
+    // accepted, but the documented ceiling is 1,000 token subscriptions per WebSocket
+    // session and a maximum of 50 tokens per subscribe request (Angel SmartAPI forum:
+    // "total limit/quota of token subscriptions is 1000 per WebSocket session"; every
+    // official SDK chunks at 50). Subscribing a 1,000-name universe in one frame would
+    // therefore be truncated by the server with no error the client could see — the
+    // failure mode this repo has already been burned by once (a socket that looks open and
+    // is simply quiet).
+    const groups = Array.isArray(tokenList) ? tokenList : [];
+    const frames = [];
+    for (const g of groups) {
+      const ex = Number(g && g.exchangeType);
+      const toks = (g && Array.isArray(g.tokens)) ? g.tokens : [];
+      for (let i = 0; i < toks.length; i += SUBSCRIBE_CHUNK_TOKENS) {
+        frames.push({ exchangeType: ex, tokens: toks.slice(i, i + SUBSCRIBE_CHUNK_TOKENS) });
+      }
+    }
+    for (const frame of frames) {
+      const payload = { correlationID: correlationId, action: 1, params: { mode, tokenList: [frame] } };
+      this.pendingSubscriptions.push(payload);   // replayed on reconnect, frame for frame
+      this._send(payload);
+    }
+
+    // THE SESSION QUOTA IS SHARED. Indices, filings and this capture all draw on the same
+    // 1,000 tokens, so the count is kept and reported instead of being discovered later as
+    // "some symbols never tick".
+    if (!this._sessionTokens) this._sessionTokens = new Set();
+    for (const frame of frames) for (const t of frame.tokens) this._sessionTokens.add(String(t));
+    if (this._sessionTokens.size > SESSION_TOKEN_QUOTA && !this._quotaWarned) {
+      this._quotaWarned = true;
+      console.warn('[AngelMarketFeed] ⚠️ ' + this._sessionTokens.size + ' distinct tokens subscribed in this ' +
+        'session — Angel\'s quota is ' + SESSION_TOKEN_QUOTA + ' per connection. Ticks beyond it will not arrive; ' +
+        'open another connection for the overflow (3 are allowed per client code).');
+    }
   }
 
   unsubscribe(correlationId, mode, tokenList) {
@@ -171,6 +212,9 @@ class AngelMarketFeed extends EventEmitter {
         correlationId: s.correlationID, mode: s.params.mode,
         tokens: (s.params.tokenList || []).reduce((n, g) => n + ((g.tokens || []).length), 0),
       })),
+      // Distinct tokens this session holds against Angel's 1,000-token connection quota.
+      subscribedTokens: this._sessionTokens ? this._sessionTokens.size : 0,
+      tokenQuota: SESSION_TOKEN_QUOTA,
       lastError: this._lastErr || null,
     };
   }
@@ -186,7 +230,7 @@ class AngelMarketFeed extends EventEmitter {
    * subscription, which is the only thing that recovers that state.
    */
   recycle(reason) {
-    console.log('[AngelMarketFeed] recycling the feed socket: ' + (reason || 'requested'));
+    console.log(`[AngelMarketFeed:${this.socketName}] recycling the feed socket: ${reason || 'requested'}`);
     if (this._recycles == null) this._recycles = 0;
     this._recycles += 1;
     try { clearInterval(this.heartbeatTimer); } catch (_) {}

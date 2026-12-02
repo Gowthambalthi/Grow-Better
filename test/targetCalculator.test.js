@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { calculateTarget } = require('../scratch/targetCalculator');
+const { calculateTarget } = require('../strategy-core/targetCalculator');
 
 test('targetCalculator: empty or missing params returns safe error object without throwing', () => {
   const res1 = calculateTarget();

@@ -245,7 +245,7 @@ function evaluateHistoricalMove({ symbol, category, direction = 'UP', materialit
 
   // --- Company-level Scoring ---
   let compSummary = null;
-  if (compMove && compMove.n >= 10) {
+  if (compMove && compMove.n >= 3) {
     const n = compMove.n;
     const winRate = +(compMove.up * 100).toFixed(1);
     const meanMove = compMove.mean;
@@ -261,23 +261,23 @@ function evaluateHistoricalMove({ symbol, category, direction = 'UP', materialit
 
     if (dir === 'UP') {
       if (winRate >= 58.0 && meanMove >= 0.50) {
-        confidenceDelta += 12;
+        confidenceDelta += (n >= 6 ? 12 : 8);
         isRunner = true;
         rationaleParts.push(`${sym} historically expanded on news (win rate ${winRate}%, mean +${meanMove.toFixed(2)}%, abnormal +${abnormal.toFixed(2)}%, n=${n})`);
       } else if (winRate >= 52.0 && meanMove > 0) {
-        confidenceDelta += 6;
+        confidenceDelta += (n >= 6 ? 6 : 4);
         rationaleParts.push(`${sym} historically positive on news (win rate ${winRate}%, mean +${meanMove.toFixed(2)}%, n=${n})`);
       } else if (winRate <= 42.0 || meanMove <= -0.50) {
-        confidenceDelta -= 16;
+        confidenceDelta -= (n >= 6 ? 16 : 10);
         isFade = true;
         rationaleParts.push(`${sym} historically faded on news (win rate ${winRate}%, mean ${meanMove.toFixed(2)}%, abnormal ${abnormal.toFixed(2)}%, n=${n})`);
       } else if (meanMove < 0) {
-        confidenceDelta -= 6;
+        confidenceDelta -= (n >= 6 ? 6 : 4);
         rationaleParts.push(`${sym} historical post-news return negative (${meanMove.toFixed(2)}%, n=${n})`);
       }
     } else if (dir === 'DOWN') {
       if (meanMove <= -0.50) {
-        confidenceDelta += 10;
+        confidenceDelta += (n >= 6 ? 10 : 6);
         rationaleParts.push(`${sym} historically dropped on news (mean ${meanMove.toFixed(2)}%, n=${n})`);
       }
     }

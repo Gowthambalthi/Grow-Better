@@ -240,8 +240,6 @@ async function sendCatalystAlertSequence(item, { ltp = null, movePct = 0, move1m
     `⚡ <b>[BREAKING NEWS CATALYST 1/2]</b> 🚨`,
     `<b>${sym}</b> · ${biasIcon} <b>${actionWord} (${probVal}% Probability)</b>`,
     ``,
-    pred.fiveCandleVerdict ? `📊 <b>5-Candle Context:</b> ${pred.fiveCandleVerdict}` : '',
-    pred.targetPrice ? `🎯 <b>Target:</b> ₹${pred.targetPrice} (${pred.targetPct > 0 ? '+' : ''}${pred.targetPct}%) | <b>SL:</b> ₹${pred.stopLossPrice} (${pred.stopLossPct}%) | R:R ${pred.rrRatio || '1:3.0'}` : '',
     (pred.financialComparison && pred.financialComparison.metricsList && pred.financialComparison.metricsList.length > 0)
       ? `📈 <b>Comprehensive Financials (Old vs New):</b>\n${pred.financialComparison.metricsList.map(m => `  • <b>${m.name}:</b> ${m.current} vs ${m.prior} (<b>${m.change}</b>)`).join('\n')}`
       : (pred.comparisonSummary ? `📈 <b>Financials (Old vs New):</b> ${pred.comparisonSummary}` : ''),
@@ -264,34 +262,12 @@ async function sendCatalystAlertSequence(item, { ltp = null, movePct = 0, move1m
     try {
       const msg2 = [
         `⚡ <b>[CATALYST ALERT 2/2]</b> 🔔 <b>ACTION NOW:</b> <b>${sym}</b>`,
-        `${biasIcon} <b>${actionWord} (${probVal}%)</b> @ <b>${ltpText}</b>`,
-        pred.targetPrice ? `🎯 Target: ₹${pred.targetPrice} | SL: ₹${pred.stopLossPrice}` : '',
-        `<i>⚡ 5-Candle Structure: ${pred.fiveCandleState || 'CONFIRMED'}</i>`
+        `${biasIcon} <b>${actionWord} (${probVal}%)</b> @ <b>${ltpText}</b>`
       ].filter(Boolean).join('\n');
       await telegramConfig.sendPhoneNotificationNow(msg2);
       console.log(`[catalystAlerter] Sent Alert 2/2 follow-up for ${sym} to Telegram`);
     } catch (_) {}
   }, 2500);
-
-  // --- BURST 3 (5.0s later for high conviction or earnings results): Scalp Targets ---
-  if (pred.confidence >= 75 || item.materiality === 'RESULTS') {
-    setTimeout(async () => {
-      try {
-        const tgtPct = pred.targetPct != null ? pred.targetPct : (pred.bias === 'BULLISH' ? 1.8 : -1.5);
-        const slPct = pred.stopLossPct != null ? pred.stopLossPct : (pred.bias === 'BULLISH' ? -0.6 : 0.5);
-        const tgtPrice = pred.targetPrice ? `₹${pred.targetPrice}` : `${tgtPct > 0 ? '+' : ''}${tgtPct}%`;
-        const slPrice = pred.stopLossPrice ? `₹${pred.stopLossPrice}` : `${slPct}%`;
-        const msg3 = [
-          `⚡ <b>[HIGH CONVICTION 3/3]</b> 🎯 <b>${sym} TRADE GEOMETRY</b>`,
-          `Target: <b>${tgtPrice} (${tgtPct > 0 ? '+' : ''}${tgtPct}%)</b> | Stop Loss: <b>${slPrice} (${slPct}%)</b>`,
-          `Win Probability: <b>${probVal}%</b> | Risk/Reward: <b>${pred.rrRatio || '1:3.0'}</b>`,
-          `<i>Evaluated across past 5 candles · Zero lookahead institutional engine.</i>`
-        ].join('\n');
-        await telegramConfig.sendPhoneNotificationNow(msg3);
-        console.log(`[catalystAlerter] Sent Alert 3/3 target specification for ${sym} to Telegram`);
-      } catch (_) {}
-    }, 5000);
-  }
 
   return true;
 }

@@ -26,4 +26,4 @@
 ## Related
 
 - the strategies themselves: [strategies/README.md](../strategies/README.md)
-- python port of this registry: `python_app/strategy_core/engines.py` — kept identical on purpose
+- python port of this registry: `docs/measurements/python_app/strategy_core/engines.py` — kept identical on purpose

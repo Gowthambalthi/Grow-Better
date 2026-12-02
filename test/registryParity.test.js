@@ -27,8 +27,6 @@ const fs = require('fs');
 const path = require('path');
 
 const { ENGINES } = require('../strategy-core/engines');
-const fvg = require('../strategies/fvg');
-const orderFlow = require('../strategies/orderFlow');
 
 const ROOT = path.join(__dirname, '..');
 const registrySrc = fs.readFileSync(path.join(ROOT, 'strategy-core/engines.js'), 'utf8');
@@ -52,28 +50,70 @@ test('every registry config key names a real engine setting', () => {
   }
 });
 
-test('GB01 states the cutoff the FVG engine enforces', () => {
-  const fg = byKey('FVG');
-  const cutoff = effective(fg).maxEntryMinute;
-  assert.equal(cutoff, 14 * 60 + 45, 'the FVG entry cutoff moved — re-measure and update the doc');
-  const fam = fg.setups.find((s) => s.setup === 'FG01');
-  assert.ok(fam.needs.includes(hhmm(cutoff)),
-    `GB01's description must print the real cutoff ${hhmm(cutoff)}; it says: ${fam.needs}`);
-  assert.ok(!/14:00 IST entry cutoff/.test(fam.needs), 'the 14:00 label is the drift this test exists to catch');
+// THE TWO PARITY TESTS ABOVE THE LINE WERE RE-POINTED, NOT DROPPED (2026-10-31).
+// They used to compare GB01's and GB03a's labels against the FVG and order-flow engines.
+// Those engines are retired from the product, so the assertions would have been pinning
+// descriptions of code the registry no longer offers. The PRINCIPLE is unchanged: the label
+// and the config must print the numbers the module actually enforces. So both are now aimed
+// at the two engines the product does offer, and each one names a different kind of constant
+// (a lookback and a threshold for CODEX; two thresholds for SWING) so neither is a copy.
+
+test('CODEX states the base, the range and the chase limit its module enforces', () => {
+  const cx = byKey('CODEX');
+  assert.ok(cx, 'CODEX must be in the product registry');
+  const cfg = effective(cx);
+  const fam = cx.setups.find((s) => s.setup === 'TB01');
+  assert.equal(cfg.basePeriod, cx.mod.DEFAULTS.basePeriod,
+    'the registry pin must equal the module DEFAULTS — live reads the pin, the docs read DEFAULTS');
+  assert.ok(fam.needs.includes(String(cfg.basePeriod) + '-session'),
+    `TB01's description must name the real base (${cfg.basePeriod} sessions); it says: ${fam.needs}`);
+  // CHANGED 2026-11-01 (v2). The base RANGE is no longer a gate — measured, requiring a ≤20%
+  // base removed four fifths of the breakout's edge — so the label must not advertise a ceiling
+  // the module does not enforce. What it must advertise is what v2 DOES enforce.
+  assert.equal(cfg.requireTightBase, false,
+    'v2 must not gate the base range; the assertions below depend on it');
+  // A NEGATIVE CHECK ON THE NUMBER WOULD BE AMBIGUOUS: the upper-wick ceiling is also 20%, and
+  // that one IS still enforced. So the assertion is on the sentence a reader actually relies on.
+  assert.ok(/not gated/i.test(fam.needs),
+    `the label must say the base range is not gated, so nobody expects a tight-base rule: ${fam.needs}`);
+  assert.ok(fam.needs.includes('≥' + cfg.minRS + '%'),
+    `TB01 must print the real relative-strength floor (≥${cfg.minRS}%); it says: ${fam.needs}`);
+  assert.ok(fam.needs.includes(cfg.maxChaseATR + ' ATR'),
+    `TB01 must print the real chase limit (${cfg.maxChaseATR} ATR); it says: ${fam.needs}`);
+  // v3 (2026-11-01): the payoff and the entry are what changed, so those are what the label
+  // must state. A reader has to be able to tell, from the catalogue alone, that this is not
+  // a market-order strategy and not a percentage-target one.
+  assert.ok(/limit/i.test(fam.needs),
+    `TB01's entry is a LIMIT at the broken level now, so the label must say so; it says: ${fam.needs}`);
+  // CHANGED 2026-11-02. These two asserted /2R/ and /2×ATR/ — that the catalogue advertise a
+  // 2R target and a 2×ATR stop — and interpolated `cfg.targetR` / `cfg.atrStopMult`, config
+  // keys the module does not have. The module's targets are target1Pct/target2Pct and its stop
+  // is the swing low over swingLowDays sessions. So the test was demanding a description of
+  // code that does not exist: the exact drift this file exists to catch, aimed at the test.
+  // The PRINCIPLE is untouched and is now stronger — the label must print the numbers the
+  // module enforces, read from the config instead of typed into the assertion.
+  assert.ok(fam.needs.includes(cfg.target1Pct + '%') && fam.needs.includes(cfg.target2Pct + '%'),
+    `TB01 must print its real targets (${cfg.target1Pct}%/${cfg.target2Pct}%); it says: ${fam.needs}`);
+  assert.ok(/swing/i.test(fam.needs) && fam.needs.includes(String(cfg.swingLowDays)),
+    `TB01 must print its real stop (the ${cfg.swingLowDays}-session swing low); it says: ${fam.needs}`);
 });
 
-test('GB03a states the cutoff the order-flow engine enforces, and claims no trend filter', () => {
-  const of = byKey('ORDERFLOW');
-  const cutoff = effective(of).maxSignalTime;
-  assert.equal(cutoff, orderFlow.DEFAULTS.maxSignalTime,
-    'the registry pin must match the engine DEFAULTS — live reads the pin while the docs read DEFAULTS');
-  const fam = of.setups.find((s) => s.setup === 'OF03');
-  assert.ok(fam.label.includes(hhmmClock(cutoff)),
-    `GB03a's label must print the real cutoff ${hhmmClock(cutoff)}; it says: ${fam.label}`);
-  assert.ok(!/trend alignment/i.test(fam.needs + fam.label),
-    'OF03 has no trend gate — the measurement proved its longs cannot pass one');
-  assert.ok(!/09:25/.test(fam.label + fam.needs),
-    'the engine has no 09:25 lower bound; the harness window opens at 09:20');
+test('SWING states the thrust, the base ceiling and the weekly filter its module enforces', () => {
+  const sw = byKey('SWING');
+  assert.ok(sw, 'SWING must be in the product registry');
+  const cfg = effective(sw);
+  const fam = sw.setups.find((s) => s.setup === 'SW01');
+  assert.ok(fam.needs.includes('' + cfg.priorThrustPct + '%'),
+    `SW01 must print the real prior thrust (${cfg.priorThrustPct}%); it says: ${fam.needs}`);
+  assert.ok(fam.needs.includes('≤' + cfg.maxBaseRangePct + '%'),
+    `SW01 must print the real base ceiling (≤${cfg.maxBaseRangePct}%); it says: ${fam.needs}`);
+  assert.ok(/weekly/i.test(fam.needs),
+    'the weekly confirmation is part of the setup and must be stated');
+  // THE CHEAT-PIVOT BRANCH MUST NOT BE ADVERTISED. It required volRatio ≤ 1.2 while strict
+  // mode required ≥ 1.5, so it could never fire — yet two of the five rows in the other
+  // AI's basket carried its name. A label for an unreachable branch is a lie on the page.
+  assert.ok(!/cheat.?pivot/i.test(fam.label + fam.needs),
+    'the registry must not describe a branch the engine does not have');
 });
 
 test('the fabricated OF03 claim is not PINNED anywhere in the registry', () => {

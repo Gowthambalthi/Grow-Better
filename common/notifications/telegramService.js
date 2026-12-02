@@ -255,7 +255,7 @@ async function sendPhoneNotificationNow(message, options = {}) {
         text: message,
         parse_mode: 'HTML',
         disable_web_page_preview: true
-      }, { timeout: 8000 });
+      }, { timeout: 15000 });
 
       if (res.data && res.data.ok) {
         sentStatus.push('Telegram (@GBTerminalAlertsBot)');

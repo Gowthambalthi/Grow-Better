@@ -21,7 +21,6 @@ const SYMBOL_TOKENS = {
   // own OpenAPIScripMaster.json: {'token':'99926017','symbol':'India VIX','exch_seg':'NSE'}.
   '99926017': { key: 'INDIAVIX', name: 'INDIA VIX' },
   '99919000': { key: 'SENSEX', name: 'SENSEX' },
-  '58072':    { key: 'GIFTNIFTY', name: 'GIFT NIFTY' },
   '483079':   { key: 'GOLD', name: 'MCX GOLD' },
   '471725':   { key: 'SILVER', name: 'MCX SILVER' }
 };
@@ -106,10 +105,9 @@ async function fetchWatchlistQuotes(symbolKeys = ['NIFTY', 'BANKNIFTY', 'SENSEX'
         exchangeTokens: {
           NSE: ['99926000', '99926009', '99926037', '99926074', '99926017'],
           BSE: ['99919000'],
-          NFO: ['58072'],
           MCX: ['483079', '471725']
         }
-      }, { headers: aHeaders, timeout: 8000 });
+      }, { headers: aHeaders, timeout: 2000 });
 
       const fetched = batchRes.data?.data?.fetched || [];
       for (const item of fetched) {
@@ -181,34 +179,64 @@ async function fetchWatchlistQuotes(symbolKeys = ['NIFTY', 'BANKNIFTY', 'SENSEX'
     } catch (_) {}
   }
 
-  // 2. Fetch Live GIFT NIFTY directly from Groww Live Feed Endpoint
+  // 2. GIFT NIFTY from giftnifty.org (server-rendered quote).
+  // Groww's __NEXT_DATA__ blob above stopped carrying a price, and when it did the
+  // header kept showing NIFTY under the GIFT NIFTY label - i.e. it looked "not live".
   try {
-    const uHeaders = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36' };
-    const gRes = await axios.get('https://groww.in/indices/global-indices/sgx-nifty', { headers: uHeaders, timeout: 8000 });
-    const html = gRes.data;
-
-    const ltpMatch = html.match(/"value":\s*([0-9.]+)/) || html.match(/"lastPrice":\s*([0-9.]+)/);
-    const chgMatch = html.match(/"dayChange":\s*([+-]?[0-9.]+)/) || html.match(/"change":\s*([+-]?[0-9.]+)/);
-    const chgPctMatch = html.match(/"dayChangePerc":\s*([+-]?[0-9.]+)/) || html.match(/"changePercent":\s*([+-]?[0-9.]+)/);
-    const prevCloseMatch = html.match(/"close":\s*([0-9.]+)/) || html.match(/"previousClose":\s*([0-9.]+)/);
-
-    if (ltpMatch && result['GIFTNIFTY']) {
-      const price = Number(ltpMatch[1]);
-      const change = chgMatch ? Number(chgMatch[1]) : 0;
-      const changePct = chgPctMatch ? Number(chgPctMatch[1]) : 0;
-      const close = prevCloseMatch ? Number(prevCloseMatch[1]) : Number((price - change).toFixed(2));
-
-      result['GIFTNIFTY'].ltp = price;
-      result['GIFTNIFTY'].price = price;
-      result['GIFTNIFTY'].close = close;
-      result['GIFTNIFTY'].change = change;
-      result['GIFTNIFTY'].changePct = changePct;
-      result['GIFTNIFTY'].quote = { price, close, change, changePct };
-      result['GIFTNIFTY'].source = 'Groww Live GIFT NIFTY';
+    const gn = await require('./giftNiftyFeed').fetchQuote();
+    if (gn && gn.price > 10000 && result['GIFTNIFTY']) {
+      result['GIFTNIFTY'].ltp = gn.price;
+      result['GIFTNIFTY'].price = gn.price;
+      result['GIFTNIFTY'].close = gn.close;
+      result['GIFTNIFTY'].change = gn.change;
+      result['GIFTNIFTY'].changePct = gn.changePct;
+      result['GIFTNIFTY'].pChange = gn.changePct;
+      result['GIFTNIFTY'].open = gn.open;
+      result['GIFTNIFTY'].high = gn.high;
+      result['GIFTNIFTY'].low = gn.low;
+      result['GIFTNIFTY'].asOf = gn.asOf;
+      result['GIFTNIFTY'].quote = { price: gn.price, close: gn.close, change: gn.change, changePct: gn.changePct };
+      result['GIFTNIFTY'].source = 'giftnifty.org';
       result['GIFTNIFTY'].lastUpdated = new Date().toISOString();
     }
+  } catch (gnErr) {
+    if (!global._lastGnErrTime || Date.now() - global._lastGnErrTime > 300000) {
+      global._lastGnErrTime = Date.now();
+      console.error('[liveQuoteEngine] giftnifty.org feed note (throttled):', gnErr.message);
+    }
+  }
+
+  // 3. Fallback only: Groww's SGX-Nifty page, used when the site feed gave nothing.
+  const _needGift = () => !(result['GIFTNIFTY'] && Number(result['GIFTNIFTY'].price) > 10000);
+  try {
+    if (!_needGift()) throw Object.assign(new Error('skipped: giftnifty.org already supplied the quote'), { _skip: true });
+    const uHeaders = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36' };
+    const gRes = await axios.get('https://groww.in/indices/global-indices/sgx-nifty', { headers: uHeaders, timeout: 1000 });
+    const html = gRes.data;
+
+    const scriptMatches = html.match(/<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/);
+    if (scriptMatches && result['GIFTNIFTY']) {
+      const data = JSON.parse(scriptMatches[1]);
+      const pd = data.props?.pageProps?.globalIndicesData?.priceData;
+      if (pd && pd.value > 10000) {
+        const price = Number(pd.value);
+        const change = pd.dayChange != null ? Number(pd.dayChange) : 0;
+        const changePct = pd.dayChangePerc != null ? Number(pd.dayChangePerc) : 0;
+        const close = pd.close != null ? Number(pd.close) : Number((price - change).toFixed(2));
+
+        result['GIFTNIFTY'].ltp = price;
+        result['GIFTNIFTY'].price = price;
+        result['GIFTNIFTY'].close = close;
+        result['GIFTNIFTY'].change = change;
+        result['GIFTNIFTY'].changePct = changePct;
+        result['GIFTNIFTY'].quote = { price, close, change, changePct };
+        result['GIFTNIFTY'].source = 'Groww Live GIFT NIFTY';
+        result['GIFTNIFTY'].lastUpdated = new Date().toISOString();
+      }
+    }
   } catch (gErr) {
-    if (!global._lastGrowwErrTime || Date.now() - global._lastGrowwErrTime > 300000) {
+    if (gErr && gErr._skip) { /* giftnifty.org already answered */ }
+    else if (!global._lastGrowwErrTime || Date.now() - global._lastGrowwErrTime > 300000) {
       global._lastGrowwErrTime = Date.now();
       console.error('[liveQuoteEngine] Groww GIFT NIFTY live fetch note (throttled):', gErr.message);
     }
@@ -338,9 +366,13 @@ async function fetchStockQuotes(symbolList = []) {
                 const dayLow = item.low != null && isFinite(item.low) ? Number(item.low) : null;
                 const dayVolume = item.tradeVolume != null && isFinite(item.tradeVolume) ? Number(item.tradeVolume) : (item.volume != null && isFinite(item.volume) ? Number(item.volume) : null);
                 const dayTurnover = item.totTradedVal != null && isFinite(item.totTradedVal) ? Number(item.totTradedVal) : null;
+                const totBuy = Number(item.totalBuyQuantity || item.totBuyQuan || (item.depth?.buy ? item.depth.buy.reduce((a, b) => a + Number(b.quantity || 0), 0) : 0));
+                const totSell = Number(item.totalSellQuantity || item.totSellQuan || (item.depth?.sell ? item.depth.sell.reduce((a, b) => a + Number(b.quantity || 0), 0) : 0));
+                const bDelta = (totBuy > 0 || totSell > 0) ? (totBuy - totSell) : 0;
                 quotesMap[sym] = {
                   ltp, close, open: dayOpen, high: dayHigh, low: dayLow,
                   volume: dayVolume, turnover: dayTurnover,
+                  totalBuyQty: totBuy, totalSellQty: totSell, buyerDelta: bDelta,
                   change: chg, changePct: chgPct, source: 'Angel One SmartAPI',
                 };
               }

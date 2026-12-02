@@ -152,21 +152,20 @@ def detect_cup_and_handle(highs, lows, closes, vols):
                 continue
 
             # CRUCIAL PRE-BREAKOUT HANDLE GATES:
-            # 1. No bar inside handle can exceed Right Rim before breakout candle
-            # (Ensures stock does not make higher highs inside the handle)
-            if np.max(highs[r_idx + 1 : n - 1]) > rr * 1.008:
+            # 1. Strict Handle Ceiling: Every candle in the handle must stay strictly BELOW the Right Rim
+            # (Rejects fake handles that poke back up to rim level or extend the right rim)
+            if np.max(highs[r_idx + 1 : n - 1]) >= rr * 0.998:
                 continue
 
-            # 2. Genuine handle pullback: must pull back at least 1.5% below Right Rim
-            # (Rejects zero-pullback vertical sprints into the rim)
+            # 2. Genuine handle downward drift / pullback (between 2.5% and 12% below Right Rim)
             h_bot = np.min(lows[r_idx + 1 : n - 1])
             handle_pullback = (rr - h_bot) / rr
-            if handle_pullback < 0.015:
+            if handle_pullback < 0.025:
                 continue
 
-            # 3. Handle depth ratio <= 0.38 of cup depth, handle low in upper half
+            # 3. Handle depth ratio <= 0.35 of cup depth, handle low in upper half
             handle_ratio = handle_pullback / cup_depth
-            if handle_ratio > 0.38:
+            if handle_ratio > 0.35:
                 continue
 
             cup_midpoint = cup_bot + (rim - cup_bot) * 0.50
@@ -241,11 +240,12 @@ def detect_multi_month_base(highs, lows, closes, base_lens=[100, 75, 55, 35]):
                 if handle_min_low < bh * 0.88:
                     continue
 
-                swing_low = np.min(lows[max(start, n - 22) : n - 1])
+                # Institutional Anchor Stop: Placed just below the 4-bar pre-breakout consolidation low
+                recent_base_low = np.min(lows[max(start, n - 4) : n])
                 return {
                     'pattern': 'MULTI_MONTH_BASE',
                     'level': float(bh),
-                    'stop_level': float(swing_low * 0.995),
+                    'stop_level': float(recent_base_low * 0.995),
                     'base_len': blen,
                     'depth_pct': round(depth * 100, 1),
                     'distinct_peaks': len(distinct_peaks),
@@ -274,7 +274,13 @@ def detect_symmetrical_triangle(highs, lows, closes, coil_len=45):
                 l_pts.append({'idx': i - start, 'absIdx': i, 'price': float(lows[i])})
 
     if len(h_pts) >= 2 and len(l_pts) >= 2:
-        if h_pts[-1]['price'] < h_pts[0]['price'] * 0.990 and l_pts[-1]['price'] > l_pts[0]['price'] * 1.010:
+        # Strict Monotonic Shape Validation:
+        # Every subsequent swing high must be lower (descending upper boundary)
+        # Every subsequent swing low must be higher (ascending lower boundary)
+        valid_descending_highs = all(h_pts[k]['price'] <= h_pts[k-1]['price'] * 0.998 for k in range(1, len(h_pts)))
+        valid_ascending_lows = all(l_pts[k]['price'] >= l_pts[k-1]['price'] * 1.002 for k in range(1, len(l_pts)))
+
+        if valid_descending_highs and valid_ascending_lows:
             raw_slope_h = calculate_linear_slope([p['idx'] for p in h_pts], [p['price'] for p in h_pts])
             raw_slope_l = calculate_linear_slope([p['idx'] for p in l_pts], [p['price'] for p in l_pts])
             cur_atr = atr14[n - 2] if n >= 2 else 1.0

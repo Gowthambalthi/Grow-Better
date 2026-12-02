@@ -17,7 +17,7 @@ CONFIG = {
     
     # Relative Strength (RS) Gate
     "RS_LOOKBACK_BARS": 60,        # 60 trading days (~3 calendar months)
-    "MIN_RS_OUTPERFORMANCE": 5.0,  # Must outperform NIFTY by >= +5.0%
+    "MIN_RS_OUTPERFORMANCE": 10.0, # Must outperform NIFTY by >= +10.0% (True Institutional Leaders)
     
     # Momentum & RSI (Wilder smoothed)
     "RSI_PERIOD": 14,
@@ -39,17 +39,17 @@ CONFIG = {
     "MAX_UPPER_WICK_RATIO": 0.35,  # Upper wick must be <= 35% of total bar range (reject shooting stars)
     
     # Structural Risk & Stop Loss (NO CLAMPING: Reject trades outside bounds)
-    "MIN_STRUCTURAL_RISK_PCT": 2.5, # In %
-    "MAX_STRUCTURAL_RISK_PCT": 9.5, # Caps risk at 9.5% (rejects unhealthy >10% stops)
+    "MIN_STRUCTURAL_RISK_PCT": 1.8, # In %
+    "MAX_STRUCTURAL_RISK_PCT": 5.5, # Strict 5.5% max risk cap (rejects dangerous >6% stops)
     
     # Anti-Chasing Buy Pocket
     "MAX_GAP_BUY_POCKET_PCT": 3.0,  # If next open is > 3.0% above pivot, do not market buy.
     "LIMIT_RETEST_LEVEL_PCT": 1.8,  # Place limit order at Pivot + 1.8%
     
-    # Targets & Exits
-    "TARGET_1_PCT": 6.5,           # Tranche 1: +6.5% (book 50%, lock Breakeven +0.28%)
-    "TARGET_2_PCT": 15.0,          # Tranche 2: +15.0% Runner target
-    "MAX_HOLD_BARS": 25,           # Time exit if targets or stop not reached in 25 trading sessions
+    # Targets & Exits (Asymmetric Profit Engine)
+    "TARGET_1_PCT": 11.0,          # Tranche 1: +11.0% (book 50%, lock +3.0% on runner)
+    "TARGET_2_PCT": 22.0,          # Tranche 2: +22.0% Runner target
+    "MAX_HOLD_BARS": 30,           # Allow breakouts 30 trading sessions to reach full target
     "TRAIL_RUNNER_EMA": 20,        # Trail runner using 20 EMA or 3-day swing low
     
     # Portfolio Sizing

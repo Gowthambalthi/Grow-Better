@@ -1,24 +1,19 @@
 'use strict';
 
 /**
- * strategy-core/engines.js — THE ENGINE REGISTRY. One list, one place.
- *
- * WHY THIS FILE EXISTS. The same four facts about each engine — its key, its module, how long a
- * hold may run, and which candles its logic reads — were written out by hand in four different
- * files: the backtest harness, the board builder, the server's `/api/terminal/strategies`, and the
- * plan audit. Four copies of one list is four chances for the harness to measure a hold of 120 bars
- * while the board's live record follows the same signal for 90. So the list lives here, the
- * consumers import it, and there is exactly one answer to "what engines are there and how are they
- * configured".
- *
- * TIMEFRAMES. An engine is not "a timeframe" — a SETUP is. Fair Value Gaps are defined by a
- * three-candle imbalance on an aggregated frame, so FG01 only exists on 5-minute candles and FG02
- * only on 15-minute candles. The sweep and the order-flow proxy read 1-minute bars directly.
+ * strategy-core/engines.js � THE ENGINE REGISTRY. One list, one place.
  */
 
-const fvg = require('../strategies/fvg/index');
-const orderFlow = require('../strategies/orderFlow');
-const gb06 = require('../strategies/gb06');
+// Safe loader for legacy/archived engines so missing files do not crash the server
+function safeRequire(p) {
+  try { return require(p); } catch { return { DEFAULTS: {} }; }
+}
+
+const codex = safeRequire('../strategies/mine/archive/institutionalSwingBreakout');
+const swing = safeRequire('../strategies/mine/archive/gbUltraStrictSwing');
+const swingPoint = safeRequire('../strategies/ai/swingPullbackInTrend');
+// GB18 ("Grow18" daily breakout + retest) was REMOVED 2026-11-01 on the operator's instruction
+// to delete every Grow18 artefact. The module is gone; do not re-register it.
 
 /** How a candle size is spoken about, in one place. */
 const FRAME_LABELS = { 1: '1-minute', 3: '3-minute', 5: '5-minute', 15: '15-minute', 60: '1-hour' };
@@ -30,104 +25,140 @@ const hhmm = (minuteOfDay) => String(Math.floor(minuteOfDay / 60)).padStart(2, '
 /** The engines carry clock times as HHMM (e.g. 1230), so labels read that too. */
 const hhmmOfClock = (n) => String(Math.floor(n / 100)).padStart(2, '0') + ':' + String(n % 100).padStart(2, '0');
 
-const ENGINES = [
+/**
+ * SWING-ONLY, AS OF 2026-10-31. The operator's instruction: remove all scalping and intra
+ * trade strategies, only keep swing trade � we only work on swing trade.
+ */
+const ALL_ENGINES = [
   {
-    key: 'FVG',
-    mod: fvg,
-    file: 'strategies/fvg/index.js',
-    maxHoldBars: 180,
+    // CODEX � Institutional Swing Breakout (Engine 1)
+    key: 'CODEX',
+    enabled: false,
+    harness: 'daily',
+    mod: codex,
+    file: 'strategies/mine/archive/institutionalSwingBreakout.js',
+    maxHoldBars: 375,
+    config: codex.DEFAULTS,
     setups: [
       {
-        setup: 'FG01',
-        systemName: 'GB01',
-        label: 'GB01: Fresh 5m fair-value-gap retest (MTF confirmed)',
-        frameMinutes: 5,
-        frames: [5, 15],
-        needs: '5-minute candles confirmed by 15-minute trend & VWAP alignment. Entry cutoff ' + hhmm(fvg.DEFAULTS.maxEntryMinute) + ' IST, and a retest is only traded in the top ATR% regime (see strategies/fvg/index.js) — every larger sample of it is negative.',
+        setup: 'TB01',
+        systemName: 'Institutional Swing Breakout (Engine 1)',
+        label: 'TB01: Institutional Swing Breakout v3 (15-session level + relative strength + index regime, limit entry at the broken level, 10-session swing-low stop, 8%/10% targets)',
+        frameMinutes: 1440,
+        frames: [1440],
+        needs: 'Daily sessions. A 15-session base defines the breakout level (its RANGE is NOT gated: requiring a tight base removed four fifths of the measured edge), a close inside the buy pocket (above the base, no more than 0.8 ATR above it, so a chased breakout is refused), close location ≥0.75 with an upper wick ≤25%, volatility coiling read before the breakout session, 60-session relative strength ≥10% versus the index, the index above its own 50-session EMA, and a close within 5% of the 250-session high. Trend and volume surge are OPTIONAL and off by default, because each measured negative on top of a breakout. ENTRY is a LIMIT at the broken level, good for 10 sessions, so the overnight gap (0.44% on average) is not paid. STOP is the 10-session swing low before the break. EXIT is 8% / 10% targets with a 30-session cap.',
       },
     ],
   },
   {
-    key: 'ORDERFLOW',
-    mod: orderFlow,
-    file: 'strategies/orderFlow.js',
-    maxHoldBars: 90,
-    config: {
-      // 11:30 — AND IT IS A MEASURED CHOICE, NOT A LEFTOVER. Swept on the authorized window
-      // (172 sessions, 100 symbols, 5 bps) with ONLY this key changed
-      // (scratch/of03_cutoff_1130_vs_1230.js, 2026-10-21):
-      //
-      //   10:30   7 trades  win 43%  netPF 0.703  −0.213R/trade
-      //   11:30   8 trades  win 38%  netPF 0.572  −0.331R/trade   ← shipped
-      //   12:00   9 trades  win 33%  netPF 0.482  −0.423R/trade
-      //   12:30   9 trades  win 33%  netPF 0.482  −0.423R/trade   ← previously pinned
-      //   14:30  10 trades  win 30%  netPF 0.408  −0.513R/trade
-      //
-      // 11:30 dominates the previously pinned 12:30 on every column by dropping the last
-      // hour of entries, and later cutoffs are monotonically worse. This also reproduces
-      // docs/GB-EDGE-REVIEW-2026-10-18.md exactly at 12:30 (9 trades, PF 0.482, −0.423R),
-      // which is why that number is trusted and the "25 trades / netPF 1.997" in the old
-      // test comment is not: it does not reproduce on this harness or window.
-      //
-      // THE HONEST LIMIT: every row is negative and the intervals overlap at n=8. This
-      // bounds the damage, it does not create an edge. 10:30 measures better still.
-      maxSignalTime: 1230,
-    },
+    // SWING � GB Ultra Strict Swing v2 (Engine 2)
+    key: 'SWING',
+    enabled: false,
+    harness: 'daily',
+    mod: swing,
+    file: 'strategies/mine/archive/gbUltraStrictSwing.js',
+    maxHoldBars: 375,
+    config: swing.DEFAULTS,
     setups: [
       {
-        setup: 'OF03',
-        systemName: 'GB03a',
-        label: 'GB03a: Institutional OF Exhaustion (entry window ' + hhmm(9 * 60 + 20) + '–' + hhmmOfClock(orderFlow.DEFAULTS.maxSignalTime) + ' IST)',
-        frameMinutes: 1,
-        frames: [1],
-        needs: '1-minute candles — aggression into a marginal new extreme that fails to hold before ' + hhmmOfClock(orderFlow.DEFAULTS.maxSignalTime) + ' IST. OHLCV proxy: the feed carries no executed aggressor side, so this is exhaustion geometry, not order-flow imbalance.',
+        setup: 'SW01',
+        systemName: 'GB Ultra Strict Swing v2 (Engine 2)',
+        label: 'SW01: GB Ultra Strict Swing v2 � Engine 2 Classic Breakout (thrust + tight base, weekly-confirmed)',
+        frameMinutes: 1440,
+        frames: [1440],
+        needs: 'Daily sessions. Prior thrust ≥28% over 61 sessions, a ≤18% base over 30, a first break inside the buy pocket with an upper wick ≤20%, volume ≥1.5× average, ADX(14) ≥20, RSI 55–80, a bullish EMA ribbon, a weekly close above a rising 20-week EMA, and no bull-trap signature. Entry at the next session open, same exits as TB01.',
       },
     ],
   },
   {
-    key: 'GB06',
-    mod: gb06,
-    file: 'strategies/gb06.js',
-    maxHoldBars: 60,
-    config: {},
+    // SWPT � Swing Pullback in Trend (ported from swing_v2.py, lookahead removed)
+    key: 'SWPT',
+    enabled: false,
+    harness: 'daily',
+    mod: swingPoint,
+    file: 'strategies/ai/swingPullbackInTrend.js',
+    maxHoldBars: 375,
+    config: swingPoint.DEFAULTS,
     setups: [
       {
-        setup: 'EMA01',
-        systemName: 'GB06',
-        label: 'GB06: EMA Crossover (9/21) Scalping',
-        frameMinutes: 1,
-        frames: [1],
-        needs: '1-minute candles — EMA(9)/EMA(21) crossover with ATR-based SL/TP, max 2 trades/day, cooldown 10 bars, no trades after 14:00 IST.',
+        setup: 'SP01',
+        systemName: 'Swing-Point Pullback (swing_v2.py)',
+        label: 'SP01: Swing-Point Pullback � swing_v2.py (SMA50 trend � SMA20 pullback � confirmed pivot stop)',
+        frameMinutes: 1440,
+        frames: [1440],
+        needs: 'Daily sessions. Close above the 50-session SMA while within 2% of the 20-session SMA (long; mirrored for short). Stop at the last swing extreme INSIDE the 20-session window that is CONFIRMED before the decision bar � a pivot needs �10 sessions to print, and counting unconfirmed ones is what inflated the source script to PF 1.67. Targets 2R / 3R, hold up to 60 sessions.',
       },
     ],
   },
 ];
 
-/** key -> engine, built once. */
+/** THE PRODUCT LIST � SWING ONLY. */
+const ENGINES = ALL_ENGINES.filter((e) => e.harness === 'daily');
+
+/**
+ * THE SECOND LIVE ENGINE � SWEEP_FVG � AND WHY IT HAS ITS OWN SWITCH. (Off since 2026-10-31:
+ * it is an intraday scanner, and intraday is out of scope for this product.)
+ */
+const SWEEP_FVG_LIVE = false;
+
+/** key -> engine, built once, over ALL_ENGINES. */
 const BY_KEY = {};
-for (const e of ENGINES) BY_KEY[e.key] = e;
+for (const e of ALL_ENGINES) BY_KEY[e.key] = e;
+
+/** The keys the PRODUCT runs. Anything outside this set is retired, not merely disarmed. */
+const PRODUCT_KEYS = new Set(ENGINES.map((e) => e.key));
+
+/**
+ * liveEnabled(key) � may this engine emit live calls?
+ */
+function liveEnabled(key) {
+  if (BY_KEY[key] && !PRODUCT_KEYS.has(key)) return false;
+  const e = BY_KEY[key];
+  return e ? e.enabled !== false : true;
+}
 
 /** The hold cap the harness and the board's live record both obey. */
 const MAX_HOLD = {};
 for (const e of ENGINES) MAX_HOLD[e.key] = e.maxHoldBars;
 
 /**
- * THE MEASURED RECORD — one implementation, four readers.
- *
- * The board builder used to own this arithmetic, and the server served the copy it had frozen into
- * data/terminal/board.json. That snapshot is only as new as the last scan, so after OF03's
- * thresholds were retightened and re-measured on 2026-10-17 the page kept publishing the OLD
- * configuration's numbers (87 trades, netPF 1.383) while the engine on disk measured 19 trades at
- * netPF 2.093 — a page and a backtest disagreeing about which configuration ships, which is exactly
- * the failure `docs/ORDERFLOW-PHASE2.md` pins a hash to prevent.
- *
- * BOTH CONDITIONS TO SPEAK: clear netPF 1.5 AND carry at least 30 resolved trades. A PF measured on
- * 19 trades is not a validated edge.
+ * THE MEASURED RECORD � one implementation, four readers.
  */
 const MIN_NET_PF = 1.5;
 const MIN_TRADES_FOR_SAMPLE = 30;
 
-/** `backtest` is the data/terminal/backtest_results.json (or null). */
+/** THE FRICTION LADDER � THE SAME TRADES REPRICED, NOT A DIFFERENT RUN. */
+const COST_LADDER_PCT = [0, 0.02, 0.05, 0.10, 0.15];
+
+/** costLadderOf(rec) � the ladder carried by a measurement record. */
+function costLadderOf(rec) {
+  if (!rec) return null;
+  let rows = Array.isArray(rec.costLadder) ? rec.costLadder : null;
+  if (!rows && rec.byCost) {
+    rows = Object.keys(rec.byCost).map((k) => Object.assign({ costPct: Number(k) }, rec.byCost[k]));
+  }
+  if (!rows || !rows.length) return null;
+  const ladder = rows
+    .filter((r) => r && Number.isFinite(Number(r.costPct)))
+    .map((r) => ({
+      costPct: Number(r.costPct),
+      trades: r.trades || 0,
+      netPF: r.netPF == null ? null : r.netPF,
+      netR: r.netR == null ? null : r.netR,
+      expectancyR: r.expectancyR == null ? null : r.expectancyR,
+    }))
+    .sort((a, b) => a.costPct - b.costPct);
+  if (!ladder.length) return null;
+  const broke = ladder.find((r) => r.netPF != null && r.netPF < 1);
+  return {
+    levels: ladder,
+    breaksAtPct: broke ? broke.costPct : null,
+    complete: COST_LADDER_PCT.every((c) => ladder.some((r) => Math.abs(r.costPct - c) < 1e-9)),
+    ladderPct: COST_LADDER_PCT,
+  };
+}
+
+/** measuredRules(backtest) � the catalogue /api/terminal/strategies serves. */
 function measuredRules(backtest) {
   return ENGINES.map((e) => {
     const r = backtest && backtest.engines ? backtest.engines[e.key] : null;
@@ -135,6 +166,7 @@ function measuredRules(backtest) {
     const trades = at05 ? at05.trades : 0;
     const netPF = at05 ? at05.netPF : null;
     return {
+      costLadder: costLadderOf(r),
       engine: e.key,
       name: e.mod.name,
       trades,
@@ -154,12 +186,13 @@ function measuredRules(backtest) {
   });
 }
 
-/** The catalogue `/api/terminal/strategies` serves. */
+/** The catalogue /api/terminal/strategies serves. */
 function catalogue() {
   return ENGINES.map((e) => ({
     key: e.key,
     name: e.mod.name,
     file: e.file,
+    enabled: e.enabled !== false,
     maxHoldBars: e.maxHoldBars,
     basis: e.mod.BASIS || null,
     families: e.setups.map((s) => ({
@@ -169,14 +202,13 @@ function catalogue() {
       frameLabel: frameLabel(s.frameMinutes),
       frames: s.frames,
       needs: s.needs,
-      // A setup that has been MEASURED OUT — kept in the catalogue so the page can say so, rather
-      // than disappearing and looking like it was never tried.
-      disabled: !!s.disabled,
+      disabled: !!s.disabled || e.enabled === false,
     })),
   }));
 }
 
 module.exports = {
-  ENGINES, BY_KEY, MAX_HOLD, FRAME_LABELS, frameLabel, hhmm, hhmmOfClock,
-  MIN_NET_PF, MIN_TRADES_FOR_SAMPLE, measuredRules, catalogue,
+  ENGINES, ALL_ENGINES, BY_KEY, PRODUCT_KEYS, MAX_HOLD, FRAME_LABELS, frameLabel, hhmm, hhmmOfClock,
+  MIN_NET_PF, MIN_TRADES_FOR_SAMPLE, COST_LADDER_PCT, costLadderOf, measuredRules, catalogue,
+  liveEnabled, SWEEP_FVG_LIVE,
 };

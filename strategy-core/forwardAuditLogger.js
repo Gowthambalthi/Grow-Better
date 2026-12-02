@@ -23,24 +23,37 @@ function getLogFile() {
   return path.join(getLogDir(), 'forward_audit_2026.jsonl');
 }
 
-// Frozen production parameters for config hashing
+// Frozen production parameters for config hashing.
+// AMENDED 2026-10-23 (config v2, sealed in docs/GB01-FORWARD-TEST-PROTOCOL-2026-10-23.md):
+// wickRatio 0.35→0.20, minAtrPct 0.60→0.50, and confirmFrames [15]→[15,60]. The floor was
+// first set to 0.45 and the cost ladder (docs/measurements/scratch/gb01_cost_ladder.js) then showed it breaking
+// even at 10 bps friction; 0.50 survives the 15 bps stress with HIGHER PF and expectancy in
+// both samples, so 0.50 is what v2 seals. Every value
+// below was swept on 40 in-sample + 40 disjoint holdout symbols at 0.05% cost
+// (docs/measurements/scratch/gb01_mtf_sweep.js) — the trade-count requirement (200 trades inside the
+// 250-session cap) is unreachable at the v1 rate, and v2 stays positive with netPF > 1
+// in BOTH samples. Rows written before this amendment carry the v1 hash and are NOT part
+// of the v2 sample; they are kept in the file untouched (append-only), identified by hash.
 const FROZEN_CONFIG = {
   strategy: 'GB01',
   setup: 'FG01',
   minGapPct: 0.10,
   minZoneAgeBars: 1,
   maxZoneAgeBars: 180,
-  wickRatio: 0.35,
+  wickRatio: 0.20,
   minVolRatio: 1.0,
   powerHourVolRatio: 1.5,
   maxEntryMinute: 14 * 60 + 45,
-  minAtrPct: 0.60,
+  minAtrPct: 0.50,
   maxAtrPct: 8.00,
   maxRangePosPct: 92,
   maxVwapDistPct: 2.50,
   minStopPct: 0.15,
   maxStopPct: 1.50,
   minRR1: 1.20,
+  confirmMtfTrend: true,
+  confirmVwapSide: true,
+  confirmFrames: [15, 60],
   frictionRoundTripPct: 0.05,
 };
 

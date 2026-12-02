@@ -543,30 +543,31 @@ function initScheduler(deps = {}) {
     //
     // The build streams flash_history + items and takes ~15s, so every 10 minutes through
     // the session (and once after the close, when most filings land) is affordable.
-    const NEWS_INDEX_MARKET_CRON = process.env.KEYIDEA_NEWS_INDEX_CRON || '*/10 9-15 * * 1-5';
-    const NEWS_INDEX_CLOSE_CRON = process.env.KEYIDEA_NEWS_INDEX_CLOSE_CRON || '20 16 * * 1-5';
-    const rebuildKeyideaNewsIndex = (why) => {
-      try {
-        const { spawn } = require('child_process');
-        const pathMod = require('path');
-        const root = pathMod.join(__dirname, '..', '..');
-        const child = spawn(process.execPath, [pathMod.join(root, 'strategies', 'keyidea', 'newsIndex.js'), '--build'], {
-          cwd: root, stdio: ['ignore', 'pipe', 'pipe'],
-        });
-        let tail = '';
-        child.stdout.on('data', (d) => { tail = (tail + d.toString()).slice(-1000); });
-        child.stderr.on('data', (d) => { tail = (tail + d.toString()).slice(-1000); });
-        child.on('close', (code) => {
-          const line = tail.split('\n').filter(Boolean)[0] || '';
-          console.log('[Cron Job] KEYIDEA news index rebuilt (' + code + ', ' + why + ')' + (line ? ' — ' + line : ''));
-        });
-      } catch (err) {
-        console.error('[Cron Job] KEYIDEA news index rebuild failed:', err.message);
-      }
-    };
-    scheduler.schedule(NEWS_INDEX_MARKET_CRON, () => rebuildKeyideaNewsIndex('market hours'), { timezone: 'Asia/Kolkata' });
-    scheduler.schedule(NEWS_INDEX_CLOSE_CRON, () => rebuildKeyideaNewsIndex('after close'), { timezone: 'Asia/Kolkata' });
-    console.log('[Cron Scheduler] Scheduled: KEYIDEA news index rebuild every 10 min 09-15 IST weekdays, plus 16:20 IST.');
+    const keyideaScript = pathMod.join(root, 'strategies', 'keyidea', 'newsIndex.js');
+    if (fs.existsSync(keyideaScript)) {
+      const NEWS_INDEX_MARKET_CRON = process.env.KEYIDEA_NEWS_INDEX_CRON || '*/10 9-15 * * 1-5';
+      const NEWS_INDEX_CLOSE_CRON = process.env.KEYIDEA_NEWS_INDEX_CLOSE_CRON || '20 16 * * 1-5';
+      const rebuildKeyideaNewsIndex = (why) => {
+        try {
+          const { spawn } = require('child_process');
+          const child = spawn(process.execPath, [keyideaScript, '--build'], {
+            cwd: root, stdio: ['ignore', 'pipe', 'pipe'],
+          });
+          let tail = '';
+          child.stdout.on('data', (d) => { tail = (tail + d.toString()).slice(-1000); });
+          child.stderr.on('data', (d) => { tail = (tail + d.toString()).slice(-1000); });
+          child.on('close', (code) => {
+            const line = tail.split('\n').filter(Boolean)[0] || '';
+            console.log('[Cron Job] KEYIDEA news index rebuilt (' + code + ', ' + why + ')' + (line ? ' — ' + line : ''));
+          });
+        } catch (err) {
+          console.error('[Cron Job] KEYIDEA news index rebuild failed:', err.message);
+        }
+      };
+      scheduler.schedule(NEWS_INDEX_MARKET_CRON, () => rebuildKeyideaNewsIndex('market hours'), { timezone: 'Asia/Kolkata' });
+      scheduler.schedule(NEWS_INDEX_CLOSE_CRON, () => rebuildKeyideaNewsIndex('after close'), { timezone: 'Asia/Kolkata' });
+      console.log('[Cron Scheduler] Scheduled: KEYIDEA news index rebuild every 10 min 09-15 IST weekdays, plus 16:20 IST.');
+    }
 
     // THE REACTION TABLE (common/news/newsReaction.js) IS A CACHE TOO.
     // It learns what each (category, label) actually did over 15/30/60/120 minutes. It is
@@ -621,23 +622,69 @@ function initScheduler(deps = {}) {
         const root = pathMod.join(__dirname, '..', '..');
         const pyScript = pathMod.join(root, 'scripts', 'connect_live_news_wire.py');
         spawn('python', [pyScript], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
-        const strangleScript = pathMod.join(root, 'scripts', 'generate_live_strangle_calls.py');
-        spawn('python', [strangleScript], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
         const trackerScript = pathMod.join(root, 'scripts', 'track_live_strangle_pnl.py');
-        spawn('python', [trackerScript], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+        const tProc = spawn('python', [trackerScript], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+        tProc.on('close', () => {
+          const strangleScript = pathMod.join(root, 'scripts', 'generate_live_strangle_calls.py');
+          spawn('python', [strangleScript], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+          const ledgerScript = pathMod.join(root, 'scripts', 'multi_index_strangle_ledger.py');
+          spawn('python', [ledgerScript], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+        });
       } catch (_) {}
     }, 2000);
+
+    // 09:20 AM IST Sharp Daily Automation: Locks exact strikes from live spot every single trading morning
+    cron.schedule('20 9 * * 1-5', () => {
+      try {
+        const ist = sessionTiming.getISTTime();
+        const pad2 = (n) => (n < 10 ? '0' : '') + n;
+        const todayStr = ist.getFullYear() + '-' + pad2(ist.getMonth() + 1) + '-' + pad2(ist.getDate());
+        if (sessionTiming.isHoliday(todayStr, 'india')) {
+          const holName = sessionTiming.holidayCalendar('india')[todayStr] || 'Market Holiday';
+          console.log(`[Cron Job] 🌴 09:20:00 IST: NSE Market Holiday (${todayStr} - ${holName}). Systematic Strangle Engine is None (Inactive).`);
+        } else {
+          console.log(`[Cron Job] 🎯 09:20:00 IST Sharp: Executing 09:20 AM Strangle Lock & Dynamic Strike Calculation for ${todayStr}...`);
+        }
+
+        const { spawn } = require('child_process');
+        const pathMod = require('path');
+        const root = pathMod.join(__dirname, '..', '..');
+        const trackerScript = pathMod.join(root, 'scripts', 'track_live_strangle_pnl.py');
+        const p1 = spawn('python', [trackerScript], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+        p1.on('close', () => {
+          const callsScript = pathMod.join(root, 'scripts', 'generate_live_strangle_calls.py');
+          spawn('python', [callsScript], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+        });
+      } catch (err) {
+        console.error('[09:20 Strangle Cron Error]:', err.message);
+      }
+    }, { timezone: 'Asia/Kolkata' });
 
     // Regularly refresh 09:20 AM Strangle Calls and Live Session Tracker (every 2 minutes)
     setInterval(() => {
       try {
+        const ist = sessionTiming.getISTTime();
+        const day = ist.getDay();
+        const pad2 = (n) => (n < 10 ? '0' : '') + n;
+        const todayStr = ist.getFullYear() + '-' + pad2(ist.getMonth() + 1) + '-' + pad2(ist.getDate());
+        const isHoliday = (day === 0 || day === 6) || sessionTiming.isHoliday(todayStr, 'india');
+        const currentTotalMin = ist.getHours() * 60 + ist.getMinutes();
+        const isMarketHours = !isHoliday && (currentTotalMin >= 9 * 60 + 15 && currentTotalMin <= 15 * 60 + 30);
+
+        // On holidays or outside market hours, do not spam live quote fetching
+        if (!isMarketHours) return;
+
         const { spawn } = require('child_process');
         const pathMod = require('path');
         const root = pathMod.join(__dirname, '..', '..');
-        const strangleScript = pathMod.join(root, 'scripts', 'generate_live_strangle_calls.py');
-        spawn('python', [strangleScript], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
         const trackerScript = pathMod.join(root, 'scripts', 'track_live_strangle_pnl.py');
-        spawn('python', [trackerScript], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+        const tProc = spawn('python', [trackerScript], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+        tProc.on('close', () => {
+          const strangleScript = pathMod.join(root, 'scripts', 'generate_live_strangle_calls.py');
+          spawn('python', [strangleScript], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+          const ledgerScript = pathMod.join(root, 'scripts', 'multi_index_strangle_ledger.py');
+          spawn('python', [ledgerScript], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+        });
       } catch (_) {}
     }, 120000);
 

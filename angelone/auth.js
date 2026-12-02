@@ -76,13 +76,31 @@ function isRateLimit(err) {
 
 function cooldownRemainingMs() { return Math.max(0, _cooldownUntil - Date.now()); }
 
+const fs = require('fs');
+const path = require('path');
+const SESSION_FILE = path.join(__dirname, '..', 'data', '.angel_session.json');
+
 /** Cached session, or null when there is none that is still fresh. */
 function cachedSession() {
   if (_session && _session.jwtToken && (Date.now() - _sessionAt) < SESSION_TTL_MS) return _session;
+  try {
+    if (fs.existsSync(SESSION_FILE)) {
+      const saved = JSON.parse(fs.readFileSync(SESSION_FILE, 'utf8'));
+      if (saved && saved.session && saved.session.jwtToken && (Date.now() - saved.sessionAt) < SESSION_TTL_MS) {
+        _session = saved.session;
+        _sessionAt = saved.sessionAt;
+        return _session;
+      }
+    }
+  } catch (e) {}
   return null;
 }
 
-function invalidate() { _session = null; _sessionAt = 0; }
+function invalidate() {
+  _session = null;
+  _sessionAt = 0;
+  try { if (fs.existsSync(SESSION_FILE)) fs.unlinkSync(SESSION_FILE); } catch (e) {}
+}
 
 /** @returns {Promise<{ session: { jwtToken, refreshToken, feedToken, apiKey, clientCode } }>} */
 async function loginOnce() {
@@ -108,6 +126,9 @@ async function loginOnce() {
   _session = { jwtToken, refreshToken, feedToken, apiKey, clientCode };
   _sessionAt = Date.now();
   _rateLimitHits = 0;
+  try {
+    fs.writeFileSync(SESSION_FILE, JSON.stringify({ session: _session, sessionAt: _sessionAt }, null, 2));
+  } catch (e) {}
   return { session: _session };
 }
 

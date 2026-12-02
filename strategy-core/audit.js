@@ -400,7 +400,7 @@ function backtestMethod(results, codebookObj) {
         // printed right below it (the body used to describe only the window).
         (fill.BLOCKED_WINDOWS && fill.BLOCKED_WINDOWS.length
           ? ' INSIDE the window, ' + fill.BLOCKED_WINDOWS_LABEL + ' are additionally BLOCKED: the recorded corpus is net-negative there in both one-per-day modes and both split halves at the 0.05% cost (' +
-            'scratch/time_buckets_2026-10-16.md). Every other minute of the window is open.'
+            'docs/measurements/scratch/time_buckets_2026-10-16.md). Every other minute of the window is open.'
           : ''),
       blockedWindows: fill.BLOCKED_WINDOWS,
       blockedLabel: fill.BLOCKED_WINDOWS_LABEL,

@@ -1,13 +1,3 @@
-/**
- * strategy-core/indicators.js â€” the measurements, and nothing else.
- *
- * Pure functions over CLOSED bars. No state, no I/O, no time source: the same
- * input always gives the same output, which is what lets live and backtest
- * share one implementation and be trusted to agree.
- *
- * Every function takes a bar array shaped [time, open, high, low, close, volume]
- * (the vendor's order, unchanged) and never looks past the last element.
- */
 'use strict';
 
 const T = { TIME: 0, OPEN: 1, HIGH: 2, LOW: 3, CLOSE: 4, VOLUME: 5 };
@@ -20,8 +10,8 @@ function trueRange(bar, prevClose) {
 }
 
 /**
- * ATR over `period` closed bars, ending at the last bar given.
- * Returns null when there is not enough history â€” never a guess, never 0.
+ * ATR over period closed bars, ending at the last bar given.
+ * Returns null when there is not enough history — never a guess, never 0.
  */
 function atr(bars, period = 14) {
   if (!Array.isArray(bars) || bars.length < period + 1) return null;
@@ -33,7 +23,7 @@ function atr(bars, period = 14) {
   return sum / period;
 }
 
-/** Percentage move from `bars[n]` back to the last close. Null if too short. */
+/** Percentage move from ars[n] back to the last close. Null if too short. */
 function roc(bars, n) {
   if (!Array.isArray(bars) || bars.length <= n) return null;
   const then = bars[bars.length - 1 - n][T.CLOSE];
@@ -44,7 +34,7 @@ function roc(bars, n) {
 
 /**
  * Session VWAP from the bars given, using typical price weighted by volume.
- * Returns null when no volume has traded â€” a VWAP of 0 is a lie, not a level.
+ * Returns null when no volume has traded — a VWAP of 0 is a lie, not a level.
  */
 function vwap(bars) {
   if (!Array.isArray(bars) || !bars.length) return null;
@@ -60,20 +50,20 @@ function vwap(bars) {
 
 /**
  * Volume-at-price: the price bucket that traded the most volume this session.
- * `bucketPct` is the bucket width as a percentage of price (0.05% here). This is
- * the approximation the spec asks for â€” an honest bucket histogram, not a
+ * ucketPct is the bucket width as a percentage of price (0.05% here). This is
+ * the approximation the spec asks for — an honest bucket histogram, not a
  * claimed true profile.
  *
  * THE GRID IS ANCHORED TO THE SESSION'S FIRST BAR, AND THAT IS A FIX.
- * The width used to be taken from the LAST bar's close (`last * bucketPct/100`),
+ * The width used to be taken from the LAST bar's close (last * bucketPct/100),
  * which meant the whole price grid MOVED every time the latest tick moved: the
  * same volume landed in different buckets from one bar to the next, so the POC
  * jittered for a reason that had nothing to do with where volume actually
- * traded â€” and no incremental form of it existed, which forced a full-session
+ * traded — and no incremental form of it existed, which forced a full-session
  * histogram to be rebuilt on every single bar. That rebuild was the real cost of
- * the sweep engine (the O(nÂ²) `bars.slice` that was cut first turned out to be
+ * the sweep engine (the O(n²) ars.slice that was cut first turned out to be
  * the smaller half of it). Anchoring the grid to a price that does not move makes
- * POC a stable level AND makes it streamable, so `createProfile()` can serve the
+ * POC a stable level AND makes it streamable, so createProfile() can serve the
  * live loop and this one-shot function can serve a replay, from ONE bucket
  * routine, and be relied on to agree.
  */
@@ -113,8 +103,8 @@ function poc(bars, bucketPct = 0.05, anchorPrice) {
 }
 
 /**
- * A streaming POC over one session. `reset(anchorPrice)` starts a new session's
- * profile; `add(bar)` folds one closed bar in; `value()` is the current POC.
+ * A streaming POC over one session. eset(anchorPrice) starts a new session's
+ * profile; dd(bar) folds one closed bar in; alue() is the current POC.
  * The best bucket is carried, not rescanned, so a bar costs the handful of
  * buckets it touched rather than the whole session.
  */
@@ -138,8 +128,6 @@ function createProfile(bucketPct = 0.05) {
         let e = book.get(key);
         if (!e) { e = { vol: 0, seq: book.size }; book.set(key, e); }
         e.vol += per;
-        // strictly greater wins; an exact tie goes to the bucket created FIRST,
-        // which is the same tie-break the one-shot `poc()` gets from Map order.
         if (e.vol > bestVol || (e.vol === bestVol && e.seq < bestSeq)) {
           bestVol = e.vol; bestKey = key; bestSeq = e.seq;
         }
@@ -150,9 +138,9 @@ function createProfile(bucketPct = 0.05) {
 }
 
 /**
- * A streaming VWAP over one session: running Î£(typical Ã— volume) Ã· Î£(volume).
+ * A streaming VWAP over one session: running S(typical × volume) ÷ S(volume).
  * Arithmetic on two accumulators, so it is exactly the same number the one-shot
- * `vwap()` returns over the same bars, at O(1) a bar instead of O(session).
+ * wap() returns over the same bars, at O(1) a bar instead of O(session).
  */
 function createVwap() {
   let pv = 0, vol = 0;
@@ -167,7 +155,7 @@ function createVwap() {
   };
 }
 
-/** Volume of the last bar against the average of the `lookback` before it. */
+/** Volume of the last bar against the average of the lookback before it. */
 function volumeRatio(bars, lookback = 20) {
   if (!Array.isArray(bars) || bars.length < lookback + 1) return null;
   let sum = 0;
@@ -178,7 +166,7 @@ function volumeRatio(bars, lookback = 20) {
 }
 
 /**
- * Aggregate 1-minute bars into N-minute bars, on the clock (09:15, 09:20, â€¦),
+ * Aggregate 1-minute bars into N-minute bars, on the clock (09:15, 09:20, …),
  * so a 5m bar is never a rolling window that a live feed could not produce.
  * Only COMPLETE buckets are returned, plus a flag for the last partial one.
  */
@@ -188,12 +176,6 @@ function aggregate(bars, minutes) {
   for (const b of bars) {
     const key = bucketOf(b[T.TIME], minutes);
     if (key !== bucketKey) {
-      // FOLD, DON'T LEAK. This used to push `cur` â€” the raw
-      // `{ start, bars: [...] }` bucket â€” for every completed bucket, and only
-      // ever folded the LAST one. So `aggregate()` returned a mixed array of
-      // bucket objects and one real bar, which is why every engine silently
-      // produced nothing when it was fed one (a bar-shaped bucket has no
-      // [high] / [close], so each `onBar` returned null). Nothing had called it.
       if (cur) out.push(fold(cur.bars, cur.start));
       bucketKey = key;
       cur = { start: key, bars: [] };
@@ -208,11 +190,11 @@ function aggregate(bars, minutes) {
 }
 
 function bucketOf(time, minutes) {
-  const m = /(\d+):(\d+)/.exec(String(time));           // "YYYY-MM-DD HH:MM"
+  const m = /(\d+):(\d+)/.exec(String(time));
   if (!m) return time;
   const day = String(time).slice(0, 10);
   const mins = Number(m[1]) * 60 + Number(m[2]);
-  const base = 9 * 60 + 15;                            // NSE opens 09:15 IST
+  const base = 9 * 60 + 15;
   const idx = Math.floor((mins - base) / minutes);
   return day + '#' + idx;
 }
@@ -231,7 +213,9 @@ function fold(bars, start) {
 /** The session (calendar date) a bar belongs to. */
 function dayOf(bar) { return String(bar[T.TIME]).slice(0, 10); }
 
-/** Highest of the field in the LAST `n` bars. Null when there are not `n` bars. */
+/** Highest of the field in the LAST 
+ bars. Null when there are not 
+ bars. */
 function highest(bars, n, key = T.HIGH) {
   if (!Array.isArray(bars) || bars.length < n) return null;
   let best = -Infinity;
@@ -239,7 +223,9 @@ function highest(bars, n, key = T.HIGH) {
   return best === -Infinity ? null : best;
 }
 
-/** Lowest of the field in the LAST `n` bars. Null when there are not `n` bars. */
+/** Lowest of the field in the LAST 
+ bars. Null when there are not 
+ bars. */
 function lowest(bars, n, key = T.LOW) {
   if (!Array.isArray(bars) || bars.length < n) return null;
   let best = Infinity;
@@ -247,7 +233,8 @@ function lowest(bars, n, key = T.LOW) {
   return best === Infinity ? null : best;
 }
 
-/** Mean volume of the last `n` bars. Null when there is not enough history. */
+/** Mean volume of the last 
+ bars. Null when there is not enough history. */
 function avgVolume(bars, n) {
   if (!Array.isArray(bars) || bars.length < n) return null;
   let sum = 0;
@@ -260,7 +247,7 @@ function avgVolume(bars, n) {
  * Where the close sits inside the bar's own range: 0 at the low, 1 at the high.
  * This is the cheapest honest read of who won the bar, and the Order Flow engine
  * leans on it because executed aggressor side is not in the broker packet.
- * Null for a zero-range bar â€” a division by zero is not a location.
+ * Null for a zero-range bar — a division by zero is not a location.
  */
 function closeLocation(bar) {
   const range = bar[T.HIGH] - bar[T.LOW];
@@ -268,8 +255,41 @@ function closeLocation(bar) {
   return (bar[T.CLOSE] - bar[T.LOW]) / range;
 }
 
+/** RSI over period closed bars, ending at the last bar given. */
+function rsi(bars, period = 14) {
+  if (!Array.isArray(bars) || bars.length < period + 1) return null;
+  let gains = 0, losses = 0;
+  const start = bars.length - period;
+  for (let i = start + 1; i <= bars.length - 1; i++) {
+    const change = bars[i][T.CLOSE] - bars[i - 1][T.CLOSE];
+    if (change > 0) gains += change;
+    else losses -= change;
+  }
+  gains /= period;
+  losses /= period;
+  for (let i = bars.length - period + 1; i < bars.length; i++) {
+    const change = bars[i][T.CLOSE] - bars[i - 1][T.CLOSE];
+    const gain = change > 0 ? change : 0;
+    const loss = change < 0 ? -change : 0;
+    gains = (gains * (period - 1) + gain) / period;
+    losses = (losses * (period - 1) + loss) / period;
+  }
+  if (losses === 0) return 100;
+  const rs = gains / losses;
+  return 100 - (100 / (1 + rs));
+}
+
+/** Percentile rank of alue within rr (0-100). */
+function percentileRank(arr, value) {
+  if (!Array.isArray(arr) || !arr.length) return null;
+  let below = 0;
+  for (const v of arr) if (v < value) below++;
+  return (below / arr.length) * 100;
+}
+
 module.exports = {
   T, trueRange, atr, roc, vwap, poc, volumeRatio, aggregate, dayOf,
   highest, lowest, avgVolume, closeLocation,
   profileWidth, profileAdd, profileTop, createProfile, createVwap,
+  rsi, percentileRank,
 };
