@@ -1,0 +1,1 @@
+function r({marketOpen:n,routingEnabled:e}){return e?n?"marketeye":"mentor":"analysis"}function t(n,e){return e!=="marketeye"&&e!=="mentor"?null:`/order-flow?symbol=${encodeURIComponent(n)}&ai=${e}`}function a(n){try{const e=new URLSearchParams(n||"").get("ai");return e==="marketeye"||e==="mentor"?e:null}catch{return null}}export{t as a,a as p,r as s};

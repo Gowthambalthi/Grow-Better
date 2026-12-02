@@ -1,0 +1,682 @@
+/* OrderBlocks-I-RmguUT.css — Institutional Smart Money & Order Blocks Styling */
+
+/* Main Containers & Scroll */
+.obk-scroll {
+  width: 100%;
+  overflow-x: auto;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+}
+
+.obk-flow {
+  position: relative;
+  margin: 0 auto;
+  user-select: none;
+}
+
+.obk-flowhost {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.obk-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.obk-layer.obk-base {
+  z-index: 1;
+}
+
+.obk-layer.obk-over {
+  z-index: 3;
+}
+
+.obk-layer.obk-introcv {
+  z-index: 4;
+}
+
+.obk-cards {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Phone / Responsive Boards */
+.obk-idx-row {
+  position: relative;
+  width: 100%;
+  margin-bottom: 12px;
+  overflow: visible;
+}
+
+.obk-pboard {
+  position: relative;
+  width: 100%;
+  margin: 8px 0;
+  overflow: visible;
+}
+
+.obk-pextra {
+  position: relative;
+  width: 100%;
+  margin: 8px 0;
+  overflow: visible;
+}
+
+.obk-ptop {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 8px 0;
+  align-items: center;
+}
+
+.obk-ptop button {
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.obk-ptop button.on, .obk-ptop button:hover {
+  background: #3b82f6;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+.obk-tabs {
+  display: flex;
+  gap: 12px;
+  margin: 14px 0;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  padding-bottom: 8px;
+}
+
+.obk-tabs button {
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.obk-tabs button.on, .obk-tabs button:hover {
+  background: rgba(59, 130, 246, 0.15);
+  color: #60a5fa;
+}
+
+.obk-rankline {
+  font-size: 13px;
+  color: #94a3b8;
+  margin: 10px 0 6px 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* SMART MONEY TILES (Crucial: position: absolute) */
+.obk-tile {
+  position: absolute !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  padding: 8px 12px !important;
+  border-radius: 8px !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  pointer-events: auto !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease !important;
+  overflow: hidden !important;
+  backdrop-filter: blur(4px) !important;
+}
+
+.obk-tile.bu {
+  background: linear-gradient(135deg, rgba(34, 197, 94, 0.14) 0%, rgba(16, 185, 129, 0.06) 100%) !important;
+  border: 1px solid rgba(34, 197, 94, 0.45) !important;
+  color: #22c55e !important;
+}
+
+.obk-tile.be {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.14) 0%, rgba(244, 63, 94, 0.06) 100%) !important;
+  border: 1px solid rgba(239, 68, 68, 0.45) !important;
+  color: #ef4444 !important;
+}
+
+.obk-tile:hover {
+  transform: translateY(-2px) !important;
+  z-index: 50 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5) !important;
+}
+
+.obk-tile.hot {
+  border-color: #ffffff !important;
+  box-shadow: 0 0 16px rgba(255, 255, 255, 0.35) !important;
+}
+
+.obk-tile.obk-dim {
+  opacity: 0.35 !important;
+}
+
+.obk-tile canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.35;
+  z-index: 0;
+}
+
+/* Tile Headers & Typography */
+.obk-th {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  z-index: 2 !important;
+  position: relative !important;
+}
+
+.obk-logo {
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.obk-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  background: rgba(30, 41, 59, 0.8);
+  color: #f8fafc;
+  font-weight: bold;
+  font-size: 11px;
+}
+
+.obk-sym {
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  font-family: "JetBrains Mono", monospace !important;
+  letter-spacing: 0.5px !important;
+  line-height: 1.2 !important;
+}
+
+.obk-pc {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  font-family: "JetBrains Mono", monospace !important;
+  line-height: 1.2 !important;
+}
+
+.obk-pc.pos {
+  color: #22c55e !important;
+}
+
+.obk-pc.neg {
+  color: #ef4444 !important;
+}
+
+.obk-sc {
+  display: inline-block !important;
+  font-size: 10px !important;
+  padding: 1px 5px !important;
+  border-radius: 3px !important;
+  font-weight: 700 !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #e2e8f0 !important;
+  margin-top: 2px !important;
+  text-transform: uppercase !important;
+}
+
+.obk-dots {
+  display: flex;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.obk-exp-in {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+/* Tooltip & Popovers */
+.obk-tip {
+  position: absolute !important;
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  padding: 8px 12px !important;
+  border-radius: 6px !important;
+  z-index: 100 !important;
+  pointer-events: none !important;
+  color: #f8fafc !important;
+  font-size: 12px !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6) !important;
+  line-height: 1.4 !important;
+}
+
+.obk-secpill {
+  position: absolute !important;
+  z-index: 30 !important;
+  background: #1e293b !important;
+  color: #38bdf8 !important;
+  border: 1px solid #38bdf8 !important;
+  padding: 4px 10px !important;
+  border-radius: 9999px !important;
+  font-size: 11px !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+.obk-secpill-x {
+  color: #94a3b8;
+  margin-left: 4px;
+}
+
+.obk-note {
+  background: rgba(30, 41, 59, 0.7) !important;
+  border: 1px solid rgba(148, 163, 184, 0.2) !important;
+  padding: 8px 16px !important;
+  border-radius: 6px !important;
+  margin: 8px 0 !important;
+  font-size: 13px !important;
+  color: #cbd5e1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+
+.obk-note-btn {
+  background: transparent !important;
+  color: #38bdf8 !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  border: none !important;
+  text-decoration: underline !important;
+}
+
+.obk-help-pop {
+  position: absolute !important;
+  right: 0 !important;
+  top: 32px !important;
+  width: 380px !important;
+  max-width: 90vw !important;
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  padding: 14px !important;
+  border-radius: 8px !important;
+  font-size: 12px !important;
+  line-height: 1.6 !important;
+  color: #cbd5e1 !important;
+  z-index: 100 !important;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6) !important;
+}
+
+/* --- SMART MONEY HIGH-CONTRAST & RESPONSIVE POLISH --- */
+.obk-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 14px 20px !important;
+  background: #0b1329 !important;
+  border-bottom: 1px solid #1e293b !important;
+}
+.obk-bar .obk-title {
+  font-size: 1.35rem !important;
+  font-weight: 800 !important;
+  color: #f8fafc !important;
+  margin: 0 !important;
+}
+.obk-bar .obk-sub {
+  color: #94a3b8 !important;
+  font-size: 0.85rem !important;
+  line-height: 1.4 !important;
+  width: 100% !important;
+  margin-bottom: 4px !important;
+}
+.obk-bar .obk-sp {
+  flex: 1 !important;
+  min-width: 20px !important;
+}
+.obk-past {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+  border-radius: 6px !important;
+  padding: 5px 10px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+.obk-live {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #22c55e !important;
+}
+.obk-alerts-btn, .obk-share-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+  border-radius: 6px !important;
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+.obk-alerts-btn:hover, .obk-share-btn:hover {
+  background: #334155 !important;
+  border-color: #475569 !important;
+  color: #38bdf8 !important;
+}
+.obk-help-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 26px !important;
+  height: 26px !important;
+  border-radius: 50% !important;
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+  border: 1px solid #334155 !important;
+  font-weight: bold !important;
+  cursor: pointer !important;
+}
+
+.obk-secchips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin: 12px 0 !important;
+}
+.obk-secchip {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #1e293b !important;
+  color: #cbd5e1 !important;
+  border: 1px solid #334155 !important;
+  border-radius: 6px !important;
+  padding: 5px 10px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+.obk-secchip:hover, .obk-secchip.on {
+  background: #2563eb !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+}
+.obk-secchip span.up {
+  color: #4ade80 !important;
+  font-weight: 700 !important;
+}
+.obk-secchip span.dn {
+  color: #f87171 !important;
+  font-weight: 700 !important;
+}
+
+/* Card & Tile High-Contrast */
+.obk-tile {
+  background: #0f172a !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+}
+.obk-tile.bu {
+  background: #0a1f18 !important;
+  border: 1px solid #16a34a !important;
+}
+.obk-tile.be {
+  background: #1f0c10 !important;
+  border: 1px solid #dc2626 !important;
+}
+.obk-tile .obk-sym {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8) !important;
+}
+.obk-tile .obk-pc.pos {
+  color: #4ade80 !important;
+  font-weight: 700 !important;
+}
+.obk-tile .obk-pc.neg {
+  color: #f87171 !important;
+  font-weight: 700 !important;
+}
+.obk-smcp {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  margin-top: 4px !important;
+}
+.obk-smcp > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 4px !important;
+  font-size: 11px !important;
+}
+.obk-smcp em {
+  font-style: normal !important;
+  color: #94a3b8 !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+}
+.obk-smcp b {
+  font-weight: 700 !important;
+}
+.obk-smcp b.sw {
+  color: #fbbf24 !important;
+}
+
+.obk-idx-row {
+  display: flex !important;
+  gap: 12px !important;
+  align-items: stretch !important;
+  margin-bottom: 16px !important;
+}
+.obk-idx-row .obk-tile {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+}
+.obk-idx-row .obk-tile.bu {
+  border-color: #22c55e !important;
+}
+.obk-idx-row .obk-tile.be {
+  border-color: #ef4444 !important;
+}
+.obk-idx-row .obk-tile .obk-sym {
+  color: #ffffff !important;
+  font-weight: 800 !important;
+}
+
+/* ZONES Tab High Contrast */
+.obk-picks {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+.obk-pk {
+  background: #0f172a !important;
+  border: 1px solid #334155 !important;
+  border-radius: 8px !important;
+  padding: 12px 16px !important;
+  color: #f8fafc !important;
+  width: 100% !important;
+  text-align: left !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+}
+.obk-pk:hover {
+  background: #1e293b !important;
+  border-color: #64748b !important;
+}
+.obk-pk.bu {
+  border-left: 4px solid #22c55e !important;
+}
+.obk-pk.be {
+  border-left: 4px solid #ef4444 !important;
+}
+.obk-pk b {
+  color: #ffffff !important;
+  font-size: 14px !important;
+}
+.obk-pk .obk-big {
+  font-size: 1.25rem !important;
+  font-weight: 800 !important;
+  color: #f8fafc !important;
+}
+.obk-pk .obk-px {
+  font-size: 12px !important;
+  color: #94a3b8 !important;
+}
+.obk-pk .obk-pbox {
+  background: #1e293b !important;
+  border: 1px solid #475569 !important;
+  padding: 2px 6px !important;
+  border-radius: 4px !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #38bdf8 !important;
+  margin-left: 6px !important;
+}
+.obk-pk .obk-kv {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  margin-top: 8px !important;
+  padding-top: 8px !important;
+  border-top: 1px solid #1e293b !important;
+}
+.obk-pk .obk-kv > span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  font-size: 11px !important;
+}
+.obk-pk .obk-kv em {
+  font-style: normal !important;
+  color: #94a3b8 !important;
+}
+.obk-pk .obk-kv b.gx {
+  color: #4ade80 !important;
+}
+.obk-pk .obk-kv b.rx {
+  color: #f87171 !important;
+}
+.obk-pk .obk-kv b.orx {
+  color: #fbbf24 !important;
+}
+
+/* --- INSTITUTIONAL ALL-WHITE SMART MONEY OVERRIDES --- */
+.obk {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  padding-bottom: 90px !important;
+}
+.obk-bar {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  padding: 14px 20px !important;
+}
+.obk-bar .obk-title {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+.obk-bar .obk-sub {
+  color: #475569 !important;
+}
+.obk-past,
+.obk-alerts-btn,
+.obk-share-btn {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+.obk-past option {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+.obk-alerts-btn:hover,
+.obk-share-btn:hover {
+  background: #e2e8f0 !important;
+  border-color: #94a3b8 !important;
+  color: #0f172a !important;
+}
+.obk-ptop button {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
+}
+.obk-ptop button.on,
+.obk-ptop button:hover {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+}
+.obk-tabs button {
+  color: #64748b !important;
+}
+.obk-tabs button.on,
+.obk-tabs button:hover {
+  background: #eff6ff !important;
+  color: #2563eb !important;
+  border-bottom: 2px solid #2563eb !important;
+}
+.obk-tile {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  color: #0f172a !important;
+}
+.obk-tile .obk-sym {
+  color: #0f172a !important;
+}
+.obk-tile.bu {
+  background: #f0fdf4 !important;
+  border: 1px solid #86efac !important;
+  color: #15803d !important;
+}
+.obk-tile.be {
+  background: #fef2f2 !important;
+  border: 1px solid #fca5a5 !important;
+  color: #b91c1c !important;
+}
+.obk-badge {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+.obk-tip {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
+}

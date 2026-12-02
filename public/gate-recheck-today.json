@@ -1,0 +1,106 @@
+{
+  "day": "2026-10-26",
+  "generatedAt": "2026-10-26T06:50:58.731Z",
+  "floors": {
+    "minAtrPct": 0.5,
+    "minDayRangePct": 1.2,
+    "turnoverInr": 20000000
+  },
+  "tape": "data\\orderflow\\ticks-2026-10-26.jsonl",
+  "symbolsWithBars": 513,
+  "signalsGatesOff": 2,
+  "signalsGatesOn": 2,
+  "killed": [],
+  "kept": [
+    {
+      "symbol": "CPPLUS",
+      "bar": "2026-10-26 09:50",
+      "side": "SHORT",
+      "entry": 3828.4
+    },
+    {
+      "symbol": "EBGNG",
+      "bar": "2026-10-26 10:15",
+      "side": "SHORT",
+      "entry": 712.1
+    }
+  ],
+  "recheck": [
+    {
+      "symbol": "CPPLUS",
+      "decisionBar": "09:51",
+      "realSide": "SHORT",
+      "atrPct": 0.7722982621112402,
+      "orRangePct": 2.2143233280674015,
+      "turnoverInr": 17798417.933333334,
+      "replayFiredWithFloors": false,
+      "replayFiredWithoutFloors": false,
+      "verdict": "WOULD_BLOCK_TURNOVER",
+      "realOutcome": "STOP_LOSS_HIT",
+      "realNetPct": -1.15,
+      "realNetInr": -1056.19,
+      "realVerdict": "NEGATIVE"
+    },
+    {
+      "symbol": "IPCALAB",
+      "decisionBar": "10:16",
+      "realSide": "SHORT",
+      "atrPct": 0.3303327206680462,
+      "orRangePct": 1.571699175753855,
+      "turnoverInr": 15006489.966666669,
+      "replayFiredWithFloors": false,
+      "replayFiredWithoutFloors": false,
+      "verdict": "WOULD_BLOCK_TURNOVER+ATR",
+      "realOutcome": "STILL_OPEN",
+      "realNetPct": null,
+      "realNetInr": null,
+      "realVerdict": "OPEN"
+    },
+    {
+      "symbol": "EBGNG",
+      "decisionBar": "10:16",
+      "realSide": "SHORT",
+      "atrPct": 0.8114831384035168,
+      "orRangePct": 6.117216117216117,
+      "turnoverInr": 30965898.816666666,
+      "replayFiredWithFloors": false,
+      "replayFiredWithoutFloors": false,
+      "verdict": "WOULD_PASS",
+      "realOutcome": "STAGNATION_EXIT",
+      "realNetPct": 0.08,
+      "realNetInr": 67.61,
+      "realVerdict": "POSITIVE"
+    },
+    {
+      "symbol": "AXISBANK",
+      "decisionBar": "10:24",
+      "realSide": "SHORT",
+      "atrPct": 0.27060270602705655,
+      "orRangePct": 0.8131416837782415,
+      "turnoverInr": 133717214.20000002,
+      "replayFiredWithFloors": false,
+      "replayFiredWithoutFloors": false,
+      "verdict": "WOULD_BLOCK_ATR+OR30_RANGE",
+      "realOutcome": "STOP_LOSS_HIT",
+      "realNetPct": -0.46,
+      "realNetInr": -1166.17,
+      "realVerdict": "NEGATIVE"
+    },
+    {
+      "symbol": "AYMSYNTEX",
+      "decisionBar": "10:27",
+      "realSide": "SHORT",
+      "atrPct": 0.3689026354790898,
+      "orRangePct": 2.144293053383955,
+      "turnoverInr": 698616.0000000003,
+      "replayFiredWithFloors": false,
+      "replayFiredWithoutFloors": false,
+      "verdict": "WOULD_BLOCK_TURNOVER+ATR",
+      "realOutcome": "BREAKEVEN_EXIT",
+      "realNetPct": -0.22,
+      "realNetInr": -207.12,
+      "realVerdict": "NEGATIVE"
+    }
+  ],
+  "publicNote": "Re-check only. These calls already happened with the floors OFF; nothing here is a trade and nothing was rewritten in the call book."
+}

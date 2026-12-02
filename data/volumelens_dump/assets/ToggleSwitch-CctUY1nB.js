@@ -1,0 +1,1 @@
+import{j as e}from"./vendor-react-N3r3K0OR.js";function p({on:s,className:l=""}){return e.jsx("span",{className:`inline-block shrink-0 w-[26px] h-[14px] rounded-lg relative ${s?"bg-success/30":"bg-slate-700"} ${l}`,children:e.jsx("i",{className:`absolute top-[2px] w-[10px] h-[10px] rounded-full ${s?"right-[2px] bg-success":"left-[2px] bg-slate-500"}`})})}export{p as T};

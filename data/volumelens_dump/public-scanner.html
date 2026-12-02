@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/logo.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Fonts are SELF-HOSTED (roadmap #9 — LCP): /fonts.css + /fonts/*.woff2,
+         mirrored from Google Fonts (variable fonts). No third-party origins on
+         the critical path. Preload only the two latin files the first paint uses;
+         font preloads need `crossorigin` even same-origin (CORS-mode fetch). -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts.css" />
+
+    <!-- Landing page (/) only. A/B test (pages/LandingExperiment.jsx): a visitor already assigned the new
+         page (b) preloads its headline font (Barlow Condensed 700, the LCP element); everyone else gets
+         today's page (a), which preloads its hero screenshot on desktop exactly as before — the control
+         must load as fast as it always did. Other routes never pay for either. -->
+    <script>
+      if (location.pathname === '/') {
+        var lpB = false;
+        try { var lpA = JSON.parse(localStorage.getItem('vl_lp_ab') || 'null'); lpB = !!lpA && lpA.variant === 'b' && localStorage.getItem('vl_lp_ab_on') === '1'; } catch (e) { lpB = false; }
+        if (/[?&]lp=b\b/.test(location.search)) lpB = true;
+        var lpLink = document.createElement('link');
+        lpLink.rel = 'preload';
+        if (lpB) {
+          lpLink.as = 'font'; lpLink.type = 'font/woff2'; lpLink.crossOrigin = 'anonymous';
+          lpLink.href = '/fonts/barlow-condensed-700-latin.woff2';
+        } else {
+          var lpLight = false;
+          try { lpLight = localStorage.getItem('volumelens_theme') === 'light'; } catch (e) { lpLight = false; }
+          lpLink.as = 'image'; lpLink.media = '(min-width: 769px)';
+          // must equal LandingPageA.jsx IMG.light.hero exactly (incl. ?v=) or the preload is wasted
+          lpLink.href = lpLight ? '/media/landing-a/hero-light.webp?v=20261029' : '/hero_orderflow.webp';
+        }
+        document.head.appendChild(lpLink);
+      }
+    </script>
+
+    <title>Free NSE Stock Scanner — No Login Needed | VolumeLens</title>
+    <meta name="description" content="Scan 2000+ NSE stocks free with live results — momentum, breakouts, volume surges, 52-week highs. No signup needed. Built for Indian retail traders." />
+
+    <link rel="canonical" href="https://volumelens.com/public-scanner" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="googlebot" content="index, follow" />
+
+    <meta property="og:site_name" content="VolumeLens" />
+    <meta property="og:title" content="Free NSE Stock Scanner — No Login Needed | VolumeLens" />
+    <meta property="og:description" content="Scan 2000+ NSE stocks free with live results — momentum, breakouts, volume surges, 52-week highs. No signup needed. Built for Indian retail traders." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://volumelens.com/public-scanner" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://volumelens.com/og-image.png?v=2" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="VolumeLens — AI Trading Buddy for Indian Traders" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Free NSE Stock Scanner — No Login Needed | VolumeLens" />
+    <meta name="twitter:description" content="Scan 2000+ NSE stocks free with live results — momentum, breakouts, volume surges, 52-week highs. No signup needed. Built for Indian retail traders." />
+    <meta name="twitter:image" content="https://volumelens.com/og-image.png?v=2" />
+    <meta name="twitter:image:alt" content="VolumeLens — AI Trading Buddy for Indian Traders" />
+
+    <meta name="theme-color" content="#0f172a" />
+    <!-- Theme bootstrap: apply the stored theme BEFORE the bundle paints, so there is
+         no dark→light flash. Kept inline + tiny on purpose. useTheme.js owns it after boot. -->
+    <script>try{if(localStorage.getItem('volumelens_theme')==='light'){document.documentElement.dataset.theme='light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#eef2f6')}}catch(e){}</script>
+    <!-- Google sign-in hands the login token over in the URL fragment (#token=…). Take it out of the
+         address before anything else runs — analytics records the page address — and keep it for
+         pages/OAuthCallback (window first, sessionStorage so a reload still finds it). -->
+    <script>try{if(location.pathname==='/auth/callback'&&location.hash.indexOf('token=')!==-1){var vt=new URLSearchParams(location.hash.slice(1)).get('token');if(vt){window.__vlOAuthToken=vt;try{sessionStorage.setItem('vl_oauth_token',vt)}catch(e){}}history.replaceState(null,'',location.pathname+location.search)}}catch(e){}</script>
+    <meta name="application-name" content="VolumeLens" />
+    <meta name="apple-mobile-web-app-title" content="VolumeLens" />
+    <meta name="geo.region" content="IN" />
+    <meta name="geo.placename" content="India" />
+
+    <script type="module" crossorigin src="/assets/index-BoKXV38K.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-N3r3K0OR.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-axios-B9ygI19o.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-CDhNHmlj.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-G_0qaS6N.css">
+  </head>
+  <body>
+    <div id="root">
+      <noscript><div style="max-width:760px;margin:40px auto;padding:24px;font-family:system-ui,sans-serif;line-height:1.6"><h1>Free NSE Stock Scanner — No Login Needed</h1><p>Scan 2000+ NSE stocks free with live results — momentum, breakouts, volume surges, 52-week highs. No signup needed. Built for Indian retail traders.</p><p><a href="/">VolumeLens home</a> · <a href="/login?tab=signup">Create a free account</a></p></div></noscript>
+    </div>
+  </body>
+</html>

@@ -18,7 +18,7 @@
   <link rel="prefetch" href="/final.html" as="document">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/logo.png">
-  <link rel="stylesheet" href="/css/style.css?v=20261114_probabilty_catalyst_v32">
+  <link rel="stylesheet" href="/css/style.css?v=20261119_1215_3_dedicated_angel_websockets">
   <style>
     :root, [data-theme="light"] {
       --bg: #F8FAFC;
@@ -215,27 +215,50 @@
       color: var(--accent);
     }
     .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-      gap: 16px;
-      margin-bottom: 32px;
+      display: grid !important;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+      gap: 14px !important;
+      margin-bottom: 24px !important;
+      width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    @media (max-width: 1200px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+    @media (max-width: 768px) {
+      .cards-grid {
+        grid-template-columns: 1fr !important;
+      }
     }
     .scalp-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 18px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 220px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
-      contain: layout style;
+      background: #ffffff !important;
+      border: 1px solid #e2e8f0 !important;
+      border-radius: 8px !important;
+      padding: 12px 14px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      min-height: auto !important;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04) !important;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+      contain: layout style !important;
+      color: #0f172a !important;
     }
     .scalp-card:hover {
-      border-color: var(--accent);
-      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08) !important;
+    }
+    [data-theme="dark"] .scalp-card {
+      background: #11161d !important;
+      border-color: #1e293b !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25) !important;
+    }
+    [data-theme="dark"] .scalp-card:hover {
+      border-color: #334155 !important;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.35) !important;
     }
     .card-top {
       display: flex;
@@ -253,12 +276,9 @@
       font-family: 'JetBrains Mono', monospace;
     }
     .setup-tag {
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
-      background: rgba(217, 119, 6, 0.1);
-      border: 1px solid rgba(217, 119, 6, 0.3);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 0;
       color: var(--accent);
     }
     .action-badge {
@@ -281,9 +301,8 @@
     .levels-row {
       display: flex;
       justify-content: space-between;
-      background: var(--bg);
-      border-radius: 8px;
-      padding: 8px 12px;
+      background: transparent;
+      padding: 8px 0;
       font-size: 12px;
       font-family: 'JetBrains Mono', monospace;
     }
@@ -552,12 +571,14 @@
     /* ============================================================ */
     .top5-catalyst-row {
       display: grid !important;
-      grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-      grid-auto-flow: column !important;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 8px !important;
       margin-bottom: 20px !important;
       width: 100% !important;
       box-sizing: border-box !important;
+    }
+    .top5-catalyst-row.empty {
+      display: block !important;
     }
     .top5-catalyst-row .cat-card {
       min-width: 0 !important;
@@ -570,6 +591,8 @@
     .top5-catalyst-row .cat-headline-compact {
       font-size: 11px !important;
       line-height: 1.25 !important;
+      font-weight: 500 !important;
+      color: #475569 !important;
       height: 26px !important;
       overflow: hidden !important;
       display: -webkit-box !important;
@@ -1682,6 +1705,6 @@
   </script>
 
   <!-- Precompiled React 18 Application (Native JS, 0ms compile overhead, cache-busting timestamp) -->
-  <script src="/js/scalping-app.js?v=20261115_first_image_card_v43"></script>
+  <script src="/js/scalping-app.js?v=20261119_1431_ml_stats"></script>
 </body>
 </html>

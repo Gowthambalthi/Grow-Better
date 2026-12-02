@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Stock Delivery %, Price & Order Flow Data | Grow Better</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080f1c;
+      --card-bg: rgba(15, 23, 42, 0.75);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --cyan: #00c08b;
+      --cyan-glow: rgba(0, 192, 139, 0.25);
+      --green: #10b981;
+      --red: #f43f5e;
+      --text: #f0f4f8;
+      --text-muted: #8899aa;
+      --text-dim: #64748b;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
+
+    .mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+
+    /* Top Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 10, 20, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 24px;
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.5px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+    }
+    .nav-search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 380px;
+    }
+    .nav-search-input {
+      width: 100%;
+      padding: 8px 14px 8px 34px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .nav-search-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan-glow);
+    }
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 13px;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+    .search-results {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      background: #0b1526;
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      display: none;
+      z-index: 200;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+    }
+    .search-item {
+      padding: 9px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+      font-size: 13px;
+    }
+    .search-item:hover { background: rgba(0, 192, 139, 0.08); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid transparent;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border-color: var(--card-border);
+    }
+    .btn-secondary:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #00c08b 0%, #00a57a 100%);
+      color: #080f1c;
+      box-shadow: 0 0 12px var(--cyan-glow);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 0 18px rgba(0, 192, 139, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    /* Breadcrumbs */
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--text-dim);
+      margin-bottom: 16px;
+    }
+    .breadcrumb a { color: var(--text-muted); text-decoration: none; }
+    .breadcrumb a:hover { color: var(--cyan); }
+
+    /* Stock Hero Header */
+    .hero {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.6) 0%, rgba(6, 10, 20, 0) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .hero-title {
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+    .badge-nse {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .hero-price-wrap {
+      text-align: right;
+    }
+    .hero-price {
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .hero-change {
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 14px;
+      max-width: 820px;
+      line-height: 1.5;
+    }
+    .hero-meta {
+      font-size: 12px;
+      color: var(--text-dim);
+      margin-top: 10px;
+    }
+
+    /* Section Headers */
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin: 32px 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.3px;
+    }
+
+    /* Card Grid */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 18px 20px;
+      position: relative;
+    }
+    .card-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-dim);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card-value {
+      font-size: 22px;
+      font-weight: 700;
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      line-height: 1.2;
+    }
+    .card-subtext {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    /* Range Progress Bar */
+    .range-bar-wrap {
+      margin-top: 12px;
+    }
+    .range-track {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+    .range-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #059669, var(--cyan));
+      border-radius: 4px;
+    }
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-dim);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Table */
+    .table-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 28px;
+    }
+    .table-responsive {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: left;
+    }
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      padding: 12px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-dim);
+      border-bottom: 1px solid var(--card-border);
+    }
+    td {
+      padding: 12px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(0, 192, 139, 0.03); }
+
+    .deliv-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .deliv-bar-bg {
+      flex: 1;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 3px;
+      overflow: hidden;
+      min-width: 60px;
+    }
+    .deliv-bar-fill {
+      height: 100%;
+      border-radius: 3px;
+      background: var(--cyan);
+    }
+
+    /* Order Flow Dual Bar */
+    .dual-bar-wrap {
+      display: flex;
+      height: 10px;
+      border-radius: 5px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+    .buy-side-bar { background: var(--green); }
+    .sell-side-bar { background: var(--red); }
+    .dual-bar-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Peers / Related Stocks */
+    .peers-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .peer-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 7px 14px;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .peer-chip:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 192, 139, 0.08);
+      color: var(--cyan);
+      transform: translateY(-1px);
+    }
+
+    /* Status Pills */
+    .pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+    .pill-green { background: rgba(16, 185, 129, 0.15); color: #10b981; }
+    .pill-red { background: rgba(244, 63, 94, 0.15); color: #f43f5e; }
+    .pill-cyan { background: rgba(0, 192, 139, 0.15); color: #00c08b; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/dashboard2.html" class="brand">
+        <span class="brand-dot"></span>
+        Grow Better
+      </a>
+
+      <!-- Stock Search Input with autocomplete -->
+      <div class="nav-search-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="symbol-search" class="nav-search-input" placeholder="Search 1,006 NSE stocks (e.g. INFY, DBL, TCS)..." autocomplete="off" />
+        <div id="search-dropdown" class="search-results"></div>
+      </div>
+
+      <div class="nav-actions">
+        <a href="/public-market-pulse" class="btn btn-secondary">📊 Market Pulse</a>
+        <a href="/dashboard2.html" class="btn btn-secondary">🎯 Terminal</a>
+        <a href="/delivery-scanner" class="btn btn-secondary">📦 Delivery Scanner</a>
+        <a href="/sector-map" class="btn btn-secondary">🗺️ Sector Map</a>
+        <a href="/scalping.html" class="btn btn-secondary">⚡ Scalping Wire</a>
+        <button id="refresh-btn" class="btn btn-primary" onclick="loadStockData()">🔄 Refresh</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container">
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="/dashboard2.html">Home</a>
+      <span>›</span>
+      <a href="/dashboard2.html">Stocks</a>
+      <span>›</span>
+      <span id="bc-symbol" style="color: var(--cyan); font-weight: 600;">INFY</span>
+    </div>
+
+    <!-- Hero Stock Header -->
+    <div class="hero">
+      <div class="hero-top">
+        <div>
+          <span class="hero-eyebrow" id="stock-sector-tier">IT · LARGE-CAP</span>
+          <div class="hero-title-row">
+            <h1 class="hero-title" id="stock-hero-title">INFY Delivery %, Price & Order Flow Data</h1>
+            <span class="badge-nse">NSE</span>
+          </div>
+        </div>
+        <div class="hero-price-wrap">
+          <div class="hero-price mono" id="hero-ltp">₹—</div>
+          <div class="hero-change mono" id="hero-change">—</div>
+        </div>
+      </div>
+      <p class="hero-desc" id="hero-desc">
+        Factual end-of-day and live intraday data: price, volume multiple, delivery percentage, 52-week position, technical indicators and tick-classified order flow.
+      </p>
+      <div class="hero-meta" id="hero-meta">Data as of Today · Source: NSE Bhavcopy + Broker Order Flow</div>
+    </div>
+
+    <!-- 4 Key Snapshot Cards -->
+    <h2 class="section-title">📊 Session Snapshot</h2>
+    <div class="grid-4">
+      <div class="card">
+        <div class="card-label">Last Traded Price</div>
+        <div class="card-value mono" id="snap-ltp">₹—</div>
+        <div class="card-subtext" id="snap-source">NSE Live Quote</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Day Range</div>
+        <div class="card-value mono" id="snap-range" style="font-size: 17px;">—</div>
+        <div class="card-subtext">Session Intraday Low – High</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Traded Volume</div>
+        <div class="card-value mono" id="snap-volume">—</div>
+        <div class="card-subtext">Total shares traded today</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Order Flow Net Delta</div>
+        <div class="card-value mono" id="snap-delta">—</div>
+        <div class="card-subtext" id="snap-delta-sub">Aggressive Buy vs Sell Pressure</div>
+      </div>
+    </div>
+
+    <!-- 52-Week Position -->
+    <h2 class="section-title">📈 52-Week Position</h2>
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="grid-2" style="margin-bottom: 12px;">
+        <div>
+          <div class="card-label">52-Week High</div>
+          <div class="card-value mono" id="pos-52h">₹—</div>
+          <div class="card-subtext" id="pos-52h-dist">— from close</div>
+        </div>
+        <div>
+          <div class="card-label">52-Week Low</div>
+          <div class="card-value mono" id="pos-52l">₹—</div>
+          <div class="card-subtext" id="pos-52l-dist">— from close</div>
+        </div>
+      </div>
+      <div class="range-bar-wrap">
+        <div class="range-labels">
+          <span id="bar-52l-lbl">52W Low</span>
+          <span style="color: var(--cyan); font-weight: 700;">Current Price Position</span>
+          <span id="bar-52h-lbl">52W High</span>
+        </div>
+        <div class="range-track">
+          <div class="range-fill" id="bar-52-fill" style="width: 50%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Delivery Data -->
+    <h2 class="section-title">📦 Delivery Data</h2>
+    <div class="grid-4">
+      <div class="card">
+        <div class="card-label">Delivery Share</div>
+        <div class="card-value mono" id="deliv-share">—%</div>
+        <div class="card-subtext">Share of traded volume marked for delivery</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Delivered Quantity</div>
+        <div class="card-value mono" id="deliv-qty">—</div>
+        <div class="card-subtext">Shares transferred to demat accounts</div>
+      </div>
+      <div class="card">
+        <div class="card-label">20-Day Average Delivery</div>
+        <div class="card-value mono" id="deliv-avg20">—%</div>
+        <div class="card-subtext">Historical baseline delivery level</div>
+      </div>
+      <div class="card">
+        <div class="card-label">Delivery Status</div>
+        <div class="card-value" id="deliv-status" style="font-size: 18px;">—</div>
+        <div class="card-subtext">Compared against 20-day baseline</div>
+      </div>
+    </div>
+
+    <!-- Historical Delivery Table -->
+    <h2 class="section-title" id="history-table-title">📅 Historical Delivery Percentage — Last 20 Sessions</h2>
+    <div class="table-card">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Close Price</th>
+              <th>Change %</th>
+              <th>Traded Volume</th>
+              <th>Delivered Qty</th>
+              <th>Delivery %</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody">
+            <tr><td colspan="6" style="text-align: center; color: var(--text-dim); padding: 30px;">Loading historical delivery records...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Order Flow Analytics Section -->
+    <h2 class="section-title">⚡ Order Flow & Institutional Delta</h2>
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="grid-4" style="margin-bottom: 16px;">
+        <div>
+          <div class="card-label">Net Delta</div>
+          <div class="card-value mono" id="of-net-delta">—</div>
+          <div class="card-subtext">Buyer vs Seller aggressor volume</div>
+        </div>
+        <div>
+          <div class="card-label">Volume on Buy Side</div>
+          <div class="card-value mono pos" id="of-buy-pct">—%</div>
+          <div class="card-subtext" id="of-buy-shares">— shares</div>
+        </div>
+        <div>
+          <div class="card-label">Large Trades Detected</div>
+          <div class="card-value mono" id="of-large-trades">—</div>
+          <div class="card-subtext">Institutional block & sweep orders</div>
+        </div>
+        <div>
+          <div class="card-label">Point of Control (POC)</div>
+          <div class="card-value mono" id="of-poc">₹—</div>
+          <div class="card-subtext">Highest traded volume price level</div>
+        </div>
+      </div>
+      <div class="card-label">Aggressive Flow Split (Buy vs Sell Side)</div>
+      <div class="dual-bar-wrap">
+        <div class="buy-side-bar" id="of-buy-bar" style="width: 50%;"></div>
+        <div class="sell-side-bar" id="of-sell-bar" style="width: 50%;"></div>
+      </div>
+      <div class="dual-bar-labels">
+        <span class="pos" id="of-buy-bar-lbl">50% Buyers</span>
+        <span class="neg" id="of-sell-bar-lbl">50% Sellers</span>
+      </div>
+    </div>
+
+    <!-- Technical Indicators -->
+    <h2 class="section-title">📐 Key Indicator Levels</h2>
+    <div class="table-card">
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Indicator</th>
+              <th>Value</th>
+              <th>Status / Position</th>
+            </tr>
+          </thead>
+          <tbody id="indicators-tbody">
+            <tr><td>RSI (14)</td><td id="ind-rsi" class="mono">—</td><td id="ind-rsi-status">—</td></tr>
+            <tr><td>50-day EMA</td><td id="ind-ema50" class="mono">—</td><td id="ind-ema50-status">—</td></tr>
+            <tr><td>200-day EMA</td><td id="ind-ema200" class="mono">—</td><td id="ind-ema200-status">—</td></tr>
+            <tr><td>SuperTrend (10, 3)</td><td id="ind-st" class="mono">—</td><td id="ind-st-status">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Related Sector Stocks -->
+    <h2 class="section-title">🏢 Related Sector Peers</h2>
+    <div class="card">
+      <div class="card-subtext" style="margin-bottom: 10px;">Compare order flow and delivery percentages with industry peers:</div>
+      <div class="peers-grid" id="peers-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentSymbol = 'INFY';
+
+    // Parse URL param ?symbol=
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramSym = urlParams.get('symbol');
+    if (paramSym) {
+      currentSymbol = paramSym.toUpperCase().trim();
+    } else {
+      // Check pathname /stocks/infy
+      const pathMatch = window.location.pathname.match(/\/stocks\/([a-zA-Z0-9_\-]+)/);
+      if (pathMatch) currentSymbol = pathMatch[1].toUpperCase().trim();
+    }
+
+    async function loadStockData() {
+      try {
+        const res = await fetch(`/api/volumelens/stock/${currentSymbol}?_t=${Date.now()}`);
+        if (!res.ok) throw new Error('Failed to fetch stock detail');
+        const d = await res.json();
+        renderStockDetail(d);
+      } catch (err) {
+        console.error('Error loading stock data:', err);
+      }
+    }
+
+    function renderStockDetail(d) {
+      if (!d || !d.ok) return;
+
+      document.getElementById('page-title').textContent = `${d.symbol} Delivery %, Price & Order Flow Data | Grow Better`;
+      document.getElementById('bc-symbol').textContent = d.symbol;
+      document.getElementById('stock-sector-tier').textContent = `${d.sector.toUpperCase()} · ${d.capTier.toUpperCase()}`;
+      document.getElementById('stock-hero-title').textContent = `${d.symbol} Delivery %, Price & Order Flow Data`;
+
+      const q = d.quote || {};
+      const isPos = q.change >= 0;
+      const ltpFormatted = `₹${Number(q.ltp || 0).toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+      const chgFormatted = `${isPos ? '+' : ''}${q.change.toFixed(2)} (${isPos ? '+' : ''}${q.changePct.toFixed(2)}%)`;
+
+      const heroLtp = document.getElementById('hero-ltp');
+      heroLtp.textContent = ltpFormatted;
+      heroLtp.className = `hero-price mono ${isPos ? 'pos' : 'neg'}`;
+
+      const heroChg = document.getElementById('hero-change');
+      heroChg.textContent = chgFormatted;
+      heroChg.className = `hero-change mono ${isPos ? 'pos' : 'neg'}`;
+
+      document.getElementById('hero-desc').textContent = 
+        `Factual end-of-day and live data for ${d.symbol} (${d.name}): price and volume, delivery percentage, 52-week position, indicator levels and intraday order flow.`;
+
+      // Snapshot
+      document.getElementById('snap-ltp').textContent = ltpFormatted;
+      document.getElementById('snap-source').textContent = q.source || 'NSE Live Quote';
+      document.getElementById('snap-range').textContent = q.dayRange || '—';
+      document.getElementById('snap-volume').textContent = Number(q.volume || 0).toLocaleString('en-IN');
+
+      const netDelta = (d.orderFlow && d.orderFlow.netDelta) || 0;
+      const deltaEl = document.getElementById('snap-delta');
+      deltaEl.textContent = `${netDelta >= 0 ? '+' : ''}${netDelta.toLocaleString('en-IN')} shs`;
+      deltaEl.className = `card-value mono ${netDelta >= 0 ? 'pos' : 'neg'}`;
+
+      // 52-Week Position
+      const p52 = d.position52w || {};
+      document.getElementById('pos-52h').textContent = `₹${Number(p52.high || 0).toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+      document.getElementById('pos-52h-dist').textContent = `${p52.fromHighPct}% from close`;
+      document.getElementById('pos-52l').textContent = `₹${Number(p52.low || 0).toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+      document.getElementById('pos-52l-dist').textContent = `+${p52.fromLowPct}% from close`;
+
+      // 52W range progress
+      const span52 = (p52.high - p52.low) || 1;
+      const pctPos = Math.max(0, Math.min(100, Math.round(((q.ltp - p52.low) / span52) * 100)));
+      document.getElementById('bar-52-fill').style.width = `${pctPos}%`;
+
+      // Delivery
+      const del = d.delivery || {};
+      document.getElementById('deliv-share').textContent = `${del.deliveryPct}%`;
+      document.getElementById('deliv-qty').textContent = Number(del.deliveredQty || 0).toLocaleString('en-IN');
+      document.getElementById('deliv-avg20').textContent = `${del.avgDelivery20}%`;
+
+      const statusEl = document.getElementById('deliv-status');
+      const isAbove = del.deliveryPct >= del.avgDelivery20;
+      statusEl.innerHTML = `<span class="pill ${isAbove ? 'pill-green' : 'pill-cyan'}">${isAbove ? '🟢 Above 20D Baseline' : '🔵 Below 20D Baseline'}</span>`;
+
+      // Historical Table
+      const history = d.history || [];
+      document.getElementById('history-table-title').textContent = `📅 ${d.symbol} Delivery Percentage History — Last ${history.length} Sessions`;
+      const tbody = document.getElementById('history-tbody');
+      if (history.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-dim); padding: 20px;">No historical sessions available</td></tr>';
+      } else {
+        tbody.innerHTML = history.map(row => {
+          const rowPos = row.changePct >= 0;
+          return `
+            <tr>
+              <td>${row.date}</td>
+              <td class="mono">₹${Number(row.close).toLocaleString('en-IN', {minimumFractionDigits: 2})}</td>
+              <td class="mono ${rowPos ? 'pos' : 'neg'}">${rowPos ? '+' : ''}${row.changePct.toFixed(2)}%</td>
+              <td class="mono">${Number(row.volume).toLocaleString('en-IN')}</td>
+              <td class="mono">${Number(row.deliveredQty).toLocaleString('en-IN')}</td>
+              <td>
+                <div class="deliv-progress-wrap">
+                  <span class="mono" style="font-weight: 700; width: 45px;">${row.deliveryPct}%</span>
+                  <div class="deliv-bar-bg">
+                    <div class="deliv-bar-fill" style="width: ${Math.min(100, row.deliveryPct)}%;"></div>
+                  </div>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Order flow
+      const of = d.orderFlow || {};
+      const ofDeltaEl = document.getElementById('of-net-delta');
+      ofDeltaEl.textContent = `${of.netDelta >= 0 ? '+' : ''}${Number(of.netDelta || 0).toLocaleString('en-IN')}`;
+      ofDeltaEl.className = `card-value mono ${of.netDelta >= 0 ? 'pos' : 'neg'}`;
+
+      document.getElementById('of-buy-pct').textContent = `${of.buySidePct}%`;
+      document.getElementById('of-buy-shares').textContent = `${Number(of.buyShares || 0).toLocaleString('en-IN')} shares`;
+      document.getElementById('of-large-trades').textContent = of.largeTradesCount || 0;
+      document.getElementById('of-poc').textContent = `₹${Number(of.pocPrice || 0).toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+
+      document.getElementById('of-buy-bar').style.width = `${of.buySidePct}%`;
+      document.getElementById('of-sell-bar').style.width = `${of.sellSidePct}%`;
+      document.getElementById('of-buy-bar-lbl').textContent = `${of.buySidePct}% Buyers (${Number(of.buyShares || 0).toLocaleString('en-IN')})`;
+      document.getElementById('of-sell-bar-lbl').textContent = `${of.sellSidePct}% Sellers (${Number(of.sellShares || 0).toLocaleString('en-IN')})`;
+
+      // Indicators
+      const ind = d.indicators || {};
+      document.getElementById('ind-rsi').textContent = ind.rsi14;
+      document.getElementById('ind-rsi-status').innerHTML = ind.rsi14 > 70 
+        ? '<span class="pill pill-red">Overbought (&gt; 70)</span>' 
+        : (ind.rsi14 < 30 ? '<span class="pill pill-green">Oversold (&lt; 30)</span>' : '<span class="pill pill-cyan">Neutral Momentum</span>');
+
+      document.getElementById('ind-ema50').textContent = `₹${Number(ind.ema50).toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+      const isAboveEma50 = q.ltp >= ind.ema50;
+      document.getElementById('ind-ema50-status').innerHTML = isAboveEma50 
+        ? '<span class="pos">Close is above 50 EMA ▲</span>' 
+        : '<span class="neg">Close is below 50 EMA ▼</span>';
+
+      document.getElementById('ind-ema200').textContent = `₹${Number(ind.ema200).toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+      const isAboveEma200 = q.ltp >= ind.ema200;
+      document.getElementById('ind-ema200-status').innerHTML = isAboveEma200 
+        ? '<span class="pos">Close is above 200 EMA (Stage 2 Uptrend) ▲</span>' 
+        : '<span class="neg">Close is below 200 EMA ▼</span>';
+
+      document.getElementById('ind-st').textContent = `₹${Number(ind.superTrend).toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+      document.getElementById('ind-st-status').innerHTML = q.ltp >= ind.superTrend
+        ? '<span class="pos">Bullish SuperTrend support line</span>'
+        : '<span class="neg">Bearish SuperTrend resistance line</span>';
+
+      // Related Peers
+      const peers = d.relatedStocks || [];
+      const pContainer = document.getElementById('peers-container');
+      pContainer.innerHTML = peers.map(p => `
+        <a href="?symbol=${p}" class="peer-chip" onclick="switchSymbol('${p}'); return false;">${p} →</a>
+      `).join('');
+    }
+
+    function switchSymbol(sym) {
+      currentSymbol = sym.toUpperCase().trim();
+      const newUrl = `${window.location.pathname}?symbol=${currentSymbol}`;
+      window.history.pushState({ path: newUrl }, '', newUrl);
+      loadStockData();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Search bar functionality
+    const searchInput = document.getElementById('symbol-search');
+    const dropdown = document.getElementById('search-dropdown');
+
+    let allSymbols = [];
+    async function loadSymbols() {
+      try {
+        const res = await fetch('/api/volumelens/data');
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.scanner) {
+            allSymbols = data.scanner.map(s => ({ symbol: s.symbol, sector: s.sector, ltp: s.ltp, changePct: s.changePct }));
+          }
+        }
+      } catch (_) {}
+    }
+    loadSymbols();
+
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.toUpperCase().trim();
+      if (!q) {
+        dropdown.style.display = 'none';
+        return;
+      }
+      const matches = allSymbols.filter(s => s.symbol.includes(q)).slice(0, 8);
+      if (matches.length === 0) {
+        dropdown.innerHTML = `<div class="search-item" onclick="switchSymbol('${q}'); dropdown.style.display='none'; searchInput.value='';">Search "${q}" ↵</div>`;
+      } else {
+        dropdown.innerHTML = matches.map(m => `
+          <div class="search-item" onclick="switchSymbol('${m.symbol}'); dropdown.style.display='none'; searchInput.value='';">
+            <span style="font-weight: 700; color: var(--cyan);">${m.symbol}</span>
+            <span style="color: var(--text-dim); font-size: 11px;">${m.sector}</span>
+            <span class="mono ${m.changePct >= 0 ? 'pos' : 'neg'}">₹${m.ltp} (${m.changePct >= 0 ? '+' : ''}${m.changePct}%)</span>
+          </div>
+        `).join('');
+      }
+      dropdown.style.display = 'block';
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-search-wrap')) {
+        dropdown.style.display = 'none';
+      }
+    });
+
+    // Auto-refresh every 3 seconds for live ticks
+    loadStockData();
+    setInterval(loadStockData, 3000);
+  </script>
+  <script src="/js/volumelens-nav.js"></script>
+  <script src="/gb-shell.js" data-title="Stock Lens"></script>
+</body>
+</html>

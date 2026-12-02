@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panic dip · the one rule that survived</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--up:#16a34a;--dn:#dc2626}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Avenir,Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 22px 56px}
+  h1{font-size:24px;margin:0 0 6px}
+  .sub{color:var(--mut);margin:0 0 14px;max-width:900px}
+  .meta{color:var(--mut);font-size:12px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 12px;margin:0 0 18px}
+  .card h2{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#64748b;font-weight:700;margin:14px 0 4px}
+  .card .note{color:#94a3b8;font-size:12px;margin:0 0 6px}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8;font-weight:600;padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 6px;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums;vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .name{font-weight:650}
+  .goal{font-size:11.5px;color:#94a3b8}
+  .pos{color:var(--up);font-weight:600} .neg{color:var(--dn);font-weight:600}
+  .muted{color:#94a3b8}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 6px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat .k{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8;font-weight:600}
+  .stat .v{font-size:21px;font-weight:700;margin:3px 0 1px;font-variant-numeric:tabular-nums}
+  .stat .d{font-size:11.5px;color:var(--mut)}
+  .verdict{margin:0 0 16px;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:#f8fafc;font-size:13px;color:#334155}
+  .verdict.good{border-color:#bbf7d0;background:#f0fdf4;color:#166534}
+  .verdict.warn{border-color:#fde68a;background:#fffbeb;color:#92400e}
+  .rule{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#475569;background:#f1f5f9;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:8px 0 10px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+  .chip{font-size:11.5px;background:#eef2ff;color:#4338ca;border:1px solid #e0e7ff;border-radius:999px;padding:1px 9px}
+  ul{margin:6px 0 12px;padding-left:18px;color:#334155}
+  li{margin:0 0 5px}
+  .empty{color:var(--mut);padding:18px 6px}
+  @media (max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:720px){th.hide,td.hide{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Panic dip — the one rule that survived</h1>
+  <p class="sub">Every preset in this app was measured on the same bhavcopy panel. This page is the
+    one that came out positive in 2024, 2025 and 2026 on its own: buy a large five-session drop in a
+    stock that is still above its 200-day average, hold five sessions, no stop, and rank the day's
+    signals by how far the stock has fallen. The page also shows what the rule looks like when the
+    threshold or the liquidity floor moves, and how it compares with entering at random.</p>
+  <p class="meta" id="meta">loading…</p>
+
+  <div id="summary"></div>
+  <div id="verdict"></div>
+
+  <div class="card">
+    <h2>The rule</h2>
+    <p class="note">A signal is read from the close; the trade enters at the next session's open.
+      It is the same engine, panel and 0.28 % round-trip friction as every other preset.</p>
+    <div class="rule">perf1w &lt;= -15 %  AND  close &gt; 200-DMA  AND  price &gt;= Rs 50  AND  20-day turnover &gt;= Rs 5 Cr</div>
+    <div class="chips">
+      <span class="chip">entry next open</span>
+      <span class="chip">hold 5 sessions</span>
+      <span class="chip">no stop</span>
+      <span class="chip">no target</span>
+      <span class="chip">rank: deepest drop first</span>
+      <span class="chip">Rs 1 L / Rs 10 k / 20 slots, cash-limited</span>
+    </div>
+    <p class="note">No stop is deliberate: on this family a 5 % stop with an 8 % target took the lab
+      profit factor from 1.38 to 1.03, because the stop fills on the same noise that makes the
+      bounce. Risk is controlled with position size, not with a stop.</p>
+  </div>
+
+  <div class="card">
+    <h2>Same rule, different gates</h2>
+    <p class="note">This is why the shipped preset is -15 % and not the -12 % the daily-corpus lab
+      liked: on this panel the looser threshold has no edge, and the liquidity floor is what makes
+      it appear. The last two rows are a second sweep on the same panel: with a 50-DMA gate the
+      same -15 % drop fires about half as often but earns more per trade — that row is now its own
+      preset, <code>panic_dip_15_50dma</code>.</p>
+    <table>
+      <thead><tr>
+        <th>Variant</th><th class="num">Trades</th><th class="num">Win</th>
+        <th class="num">PF</th><th class="num">Return</th><th class="num hide">Max DD</th>
+      </tr></thead>
+      <tbody id="variants"><tr><td class="empty" colspan="6">loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Year by year — the shipped preset</h2>
+    <p class="note">The same configuration run on each calendar year separately. A single full-window
+      number can hide one bad year; this cannot.</p>
+    <table>
+      <thead><tr>
+        <th>Year</th><th class="num">Trades</th><th class="num">Win</th>
+        <th class="num">PF</th><th class="num">Return</th><th class="num">Max DD</th>
+      </tr></thead>
+      <tbody id="years"><tr><td class="empty" colspan="6">loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Against random entries</h2>
+    <p class="note">30,000 random next-open entries on the liquid universe, same 0.28 % cost. These
+      are the numbers any rule has to beat — not zero.</p>
+    <table>
+      <thead><tr>
+        <th>Entry</th><th class="num">Trades</th><th class="num">Avg net</th>
+        <th class="num">Win</th><th class="num">PF</th>
+      </tr></thead>
+      <tbody id="nulls"><tr><td class="empty" colspan="5">loading…</td></tr></tbody>
+    </table>
+    <p class="note" id="labline"></p>
+  </div>
+
+  <div class="card">
+    <h2>What it finds, day by day</h2>
+    <p class="note">This rule is rare on purpose: a 15 % five-session drop in a stock still above its
+      200-DMA does not happen every day. Measured per session on the same panel, so you can see what
+      "it found nothing" actually means — and what loosening the threshold would cost.</p>
+    <table>
+      <thead><tr>
+        <th>Rule</th><th class="num">Signals</th><th class="num hide">Zero days</th>
+        <th class="num">Median/day</th><th class="num">90th pct/day</th><th class="num">Max/day</th>
+        <th class="num">2026 mean/day</th>
+      </tr></thead>
+      <tbody id="density"><tr><td class="empty" colspan="7">loading…</td></tr></tbody>
+    </table>
+    <p class="note" id="densitynote"></p>
+    <h3 style="margin:18px 0 6px;font-size:15px">Last session in the data</h3>
+    <div id="today"><span class="muted">loading…</span></div>
+  </div>
+
+  <div class="card">
+    <h2>How thin it is</h2>
+    <p class="note">Measured on the daily corpus (data/ohlcv_3y), where the trade list can be
+      dissected. The app panel cannot show this level of detail, so it is labelled as lab data.</p>
+    <ul id="thin"><li class="muted">loading…</li></ul>
+  </div>
+
+  <div class="card">
+    <h2>Where it loses</h2>
+    <p class="note" id="failnote">loading…</p>
+    <table>
+      <thead><tr><th>Worst months</th><th class="num">Return</th></tr></thead>
+      <tbody id="failmonths"><tr><td class="empty" colspan="2">loading…</td></tr></tbody>
+    </table>
+    <p class="note" id="failstreak"></p>
+    <h3 style="margin:18px 0 6px;font-size:15px">By turnover at signal</h3>
+    <table>
+      <thead><tr><th>20-day turnover</th><th class="num">Trades</th><th class="num">Win</th>
+        <th class="num">PF</th><th class="num">Avg net</th></tr></thead>
+      <tbody id="failliq"><tr><td class="empty" colspan="5">loading…</td></tr></tbody>
+    </table>
+    <p class="note" id="faileps"></p>
+  </div>
+
+  <div class="card">
+    <h2>What this page does not say</h2>
+    <ul>
+      <li>The bhavcopy panel is <b>not corporate-action adjusted</b>. A split or bonus inside a
+        five-session hold shows up as a huge loss in the raw prices; the worst trade of this run is
+        listed above for exactly that reason.</li>
+      <li>No queue, impact or partial-fill model. Entries are the next session's open, which on a
+        stock that just fell 15 % is optimistic.</li>
+      <li>The universe is today's listed set: delisted and renamed names are absent, which flatters
+        every long-only rule.</li>
+      <li>Three years and one regime. There is no 2008-style grind in this data.</li>
+      <li>The lab trade-level edge is real but concentrated; the app panel confirms the direction,
+        not the magnitude.</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+const num = v => (v === null || v === undefined || !isFinite(Number(v))) ? null : Number(v);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = (v, dec) => v === null ? "—" : (v >= 0 ? "+" : "") + v.toFixed(dec ?? 1) + "%";
+const signed = (v, dec) => v === null ? "—" : '<span class="' + (v >= 0 ? "pos" : "neg") + '">' + pct(v, dec) + "</span>";
+const pfCell = v => v === null ? "—" : '<span class="' + (v >= 1 ? "pos" : "neg") + '">' + v.toFixed(2) + "</span>";
+const intf = v => v === null ? "—" : Number(v).toLocaleString("en-IN");
+const dd = v => v === null ? "—" : '<span class="' + (v <= 15 ? "pos" : "neg") + '">' + v.toFixed(1) + "%</span>";
+
+function stat(k, v, d, cls){
+  return '<div class="stat"><div class="k">' + esc(k) + '</div><div class="v ' + (cls || "") + '">' + v + '</div><div class="d">' + esc(d || "") + "</div></div>";
+}
+
+async function load(){
+  const meta = document.getElementById("meta");
+  try {
+    const r = await fetch("dip_study.json", {headers: {accept: "application/json"}});
+    const d = await r.json();
+    const h = d.headline || {};
+
+    meta.textContent = (d.corpus && d.corpus.app ? d.corpus.app : "") +
+      (d.corpus && d.corpus.presetsGeneratedAt ? " · presets generated " + d.corpus.presetsGeneratedAt : "");
+
+    document.getElementById("summary").innerHTML = '<div class="stats">' +
+      stat("Return 2024-01 → 2026-11", signed(num(h.total_return_pct), 1), "cash-limited, 20 slots") +
+      stat("Profit factor", pfCell(num(h.profit_factor)), intf(num(h.trades)) + " trades") +
+      stat("Win rate", num(h.win_rate) === null ? "—" : num(h.win_rate).toFixed(1) + "%", "avg win " + pct(num(h.avg_win_pct)) + " · avg loss " + pct(num(h.avg_loss_pct))) +
+      stat("Max drawdown", dd(num(h.max_drawdown_pct)), "exposure " + (num(h.exposure_pct) === null ? "—" : num(h.exposure_pct).toFixed(0) + "% of days")) +
+      "</div>";
+
+    const v = d.verdict ? '<div class="verdict good">' + esc(d.verdict) + "</div>" : "";
+    document.getElementById("verdict").innerHTML = v;
+
+    const vars = d.variants || [];
+    document.getElementById("variants").innerHTML = vars.length ? vars.map(x =>
+      '<tr><td><div class="name">' + esc(x.label) + '</div><div class="goal">' + esc(x.gate) + "</div></td>" +
+      '<td class="num">' + intf(num(x.trades)) + "</td>" +
+      '<td class="num">' + (num(x.win) === null ? "—" : num(x.win).toFixed(1) + "%") + "</td>" +
+      '<td class="num">' + pfCell(num(x.pf)) + "</td>" +
+      '<td class="num">' + signed(num(x.ret), 1) + "</td>" +
+      '<td class="num hide">' + dd(num(x.dd)) + "</td></tr>").join("")
+      : '<tr><td class="empty" colspan="6">no measured variants</td></tr>';
+
+    const yrs = d.years || [];
+    document.getElementById("years").innerHTML = yrs.length ? yrs.map(x =>
+      '<tr><td class="name">' + esc(x.year) + "</td>" +
+      '<td class="num">' + intf(num(x.trades)) + "</td>" +
+      '<td class="num">' + (num(x.win) === null ? "—" : num(x.win).toFixed(1) + "%") + "</td>" +
+      '<td class="num">' + pfCell(num(x.pf)) + "</td>" +
+      '<td class="num">' + signed(num(x.ret), 1) + "</td>" +
+      '<td class="num">' + dd(num(x.dd)) + "</td></tr>").join("")
+      : '<tr><td class="empty" colspan="6">no measured years</td></tr>';
+
+    const nulls = d.nulls || [];
+    document.getElementById("nulls").innerHTML = nulls.length ? nulls.map(x =>
+      '<tr><td class="name">' + esc(x.label) + "</td>" +
+      '<td class="num">' + intf(num(x.n)) + "</td>" +
+      '<td class="num">' + signed(num(x.avg_net_pct), 3) + "</td>" +
+      '<td class="num">' + (num(x.win_rate) === null ? "—" : num(x.win_rate).toFixed(1) + "%") + "</td>" +
+      '<td class="num">' + pfCell(num(x.pf)) + "</td></tr>").join("")
+      : '<tr><td class="empty" colspan="5">no random baseline stored</td></tr>';
+
+    const L = d.labRule || {};
+    if (num(L.trades) !== null) {
+      const ci = L.ci95_pct || [];
+      document.getElementById("labline").innerHTML =
+        "The same idea measured trade-by-trade on the daily corpus (" + intf(num(L.trades)) +
+        " trades, " + intf(num(L.signal_days)) + " signal days): average net " + signed(num(L.avg_net_pct), 2) +
+        " per trade, PF " + pfCell(num(L.pf)) + ", day-clustered 95 % CI " +
+        (ci.length === 2 ? signed(num(ci[0]), 2) + " to " + signed(num(ci[1]), 2) : "—") +
+        ", P(mean <= 0) = " + (num(L.p_mean_le_0) === null ? "—" : (num(L.p_mean_le_0) * 100).toFixed(1) + "%") + ".";
+    }
+
+    const D = d.density || {};
+    const dv = D.variants || [];
+    document.getElementById("density").innerHTML = dv.length ? dv.map(x =>
+      '<tr><td class="name">' + esc(x.label) + "</td>" +
+      '<td class="num">' + intf(num(x.trades)) + "</td>" +
+      '<td class="num hide">' + (num(x.zero_pct) === null ? "—" : num(x.zero_pct).toFixed(0) + "%") + "</td>" +
+      '<td class="num">' + (num(x.median) === null ? "—" : num(x.median).toFixed(0)) + "</td>" +
+      '<td class="num">' + (num(x.p90) === null ? "—" : num(x.p90).toFixed(0)) + "</td>" +
+      '<td class="num">' + (num(x.max) === null ? "—" : num(x.max).toFixed(0)) + "</td>" +
+      '<td class="num">' + (num(x.mean_2026) === null ? "—" : num(x.mean_2026).toFixed(2)) + "</td></tr>").join("")
+      : '<tr><td class="empty" colspan="7">no density measurement stored</td></tr>';
+
+    const ship = dv[0];
+    if (ship && num(ship.zero_pct) !== null) {
+      document.getElementById("densitynote").innerHTML =
+        "On the shipped rule the median session has <b>" + (num(ship.median) || 0) + " signals</b> " +
+        "and <b>" + ship.zero_pct.toFixed(0) + "%</b> of all " + intf(num(ship.sessions)) +
+        " sessions have none. In 2026 that is " + intf(num(ship.zero_2026)) + " of " +
+        intf(num(ship.sessions_2026)) + " sessions empty, averaging " +
+        (num(ship.mean_2026) === null ? "—" : ship.mean_2026.toFixed(2)) +
+        " signals a day. Loosening the threshold fills the calendar (the -10 % row) but the " +
+        "backtest above shows what that does to the profit factor, so an empty day is the rule " +
+        "working, not the finder failing.";
+    }
+
+    const T = D.lastSession || {};
+    if (num(T.date) !== null) {
+      const dt = String(T.date);
+      const iso = dt.slice(0, 4) + "-" + dt.slice(4, 6) + "-" + dt.slice(6, 8);
+      const names = T.names || [];
+      const near = T.near || [];
+      let html = '<p class="note" style="margin-top:0">Session <b>' + iso + "</b> — the last one in the bhavcopy panel.";
+      html += names.length
+        ? " <b>" + names.length + "</b> qualified: " + names.map(n => '<span class="chip">' + esc(n) + "</span>").join(" ")
+        : " <b>No name qualified.</b>";
+      html += "</p>";
+      if (near.length) {
+        html += '<p class="note">Closest misses still above the 200-DMA and liquid — not signals, listed only ' +
+          "so you can see how far the day was from triggering: " +
+          near.map(n => esc(n.symbol) + " (" + pct(num(n.perf1w), 2) + ")").join(", ") + ".</p>";
+      }
+      html += '<p class="note">Data ends on this date, so nothing newer can be shown here; a session after it is ' +
+        "a fresh bhavcopy away, not a fix to the rule.</p>";
+      document.getElementById("today").innerHTML = html;
+    }
+
+    const F = d.failures || {};
+    if (num(F.months_total) !== null) {
+      document.getElementById("failnote").innerHTML =
+        "<b>" + intf(num(F.months_losing)) + " of " + intf(num(F.months_total)) +
+        " months</b> closed negative. That is the shape of this rule: it makes its year in a few " +
+        "good months and gives some back in between, so a losing month is normal and a losing " +
+        "quarter is not yet evidence that the rule broke.";
+      const wm = F.worst_months || [];
+      document.getElementById("failmonths").innerHTML = wm.length ? wm.map(m =>
+        '<tr><td class="name">' + esc(m.month) + '</td>' +
+        '<td class="num">' + signed(num(m.ret), 2) + "</td></tr>").join("")
+        : '<tr><td class="empty" colspan="2">no monthly split stored</td></tr>';
+
+      const parts = [];
+      if (num(F.worst_streak) !== null)
+        parts.push("Longest run of losing trades: <b>" + F.worst_streak + "</b>");
+      const ws = F.worst_symbols || [];
+      if (ws.length)
+        parts.push("Worst symbols: " + ws.map(x => esc(x.symbol) + " (" + intf(num(x.pnl)) + ")").join(", "));
+      if (num(F.top10_share_pct) !== null)
+        parts.push("The ten best symbols carry <b>" + num(F.top10_share_pct).toFixed(1) +
+          "%</b> of the net, and " + intf(num(F.losing_symbols)) + " of " +
+          intf(num(F.unique_symbols)) + " symbols lost money");
+      document.getElementById("failstreak").innerHTML = parts.length ? parts.join(". ") + "." : "";
+
+      const liqRows = F.liquidity || [];
+      document.getElementById("failliq").innerHTML = liqRows.length ? liqRows.map(x =>
+        '<tr><td class="name">' + esc(x.bucket) + "</td>" +
+        '<td class="num">' + intf(num(x.trades)) + "</td>" +
+        '<td class="num">' + (num(x.win_pct) === null ? "—" : num(x.win_pct).toFixed(1) + "%") + "</td>" +
+        '<td class="num">' + pfCell(num(x.pf)) + "</td>" +
+        '<td class="num">' + signed(num(x.avg_pct), 2) + "</td></tr>").join("")
+        : '<tr><td class="empty" colspan="5">no liquidity split stored</td></tr>';
+      if (liqRows.length) {
+        const weak = liqRows[0];
+        const eps = F.episodes || [];
+        const deep = eps.slice().sort((a, b) => a.depth_pct - b.depth_pct)[0];
+        const top = liqRows[liqRows.length - 1] || {};
+        const gone = F.removed_bucket || null;
+        let txt = "Inside what the rule still trades the gradient is mild: PF " +
+          pfCell(num(weak.pf)) + " at " + esc(weak.bucket) + " against PF " + pfCell(num(top.pf)) +
+          " at " + esc(top.bucket) + ".";
+        if (gone) {
+          txt += " The bucket that <b>was</b> the hole is no longer traded: " + intf(num(gone.trades)) +
+            " signals between " + esc(gone.bucket) + " turned over at PF " + pfCell(num(gone.pf)) +
+            " and " + signed(num(gone.avg_pct), 2) + " average on the Rs 5 Cr version — that is why " +
+            "the floor is now Rs 15 Cr.";
+        }
+        if (deep && num(deep.depth_pct) !== null) {
+          txt += " Deepest equity dip: <b>" + Math.abs(deep.depth_pct).toFixed(1) + "%</b> from " +
+            esc(deep.start) + " to " + esc(deep.end) + (deep.days ? " (" + deep.days + " days)" : "") + ".";
+        }
+        document.getElementById("faileps").innerHTML = txt;
+      }
+    }
+
+    const thin = [];
+    const share = num(L.top5_trades_share_pct);
+    if (share !== null) thin.push("The best 5 % of trades carry <b>" + share.toFixed(1) + "%</b> of the net (lab run).");
+    const symShare = num(L.top10_symbols_share_pct);
+    if (symShare !== null) thin.push("Ten symbols carry <b>" + symShare.toFixed(1) + "%</b> of the net.");
+    const streak = num(L.worst_losing_streak);
+    if (streak !== null) thin.push("Worst losing streak: <b>" + streak + " trades</b> in a row.");
+    const losing = num(L.pct_20trade_runs_that_lose);
+    if (losing !== null) thin.push("<b>" + losing.toFixed(1) + "%</b> of all 20-trade windows lose money.");
+    const drag = num((d.cost || {}).annual_drag_pct_5d_hold);
+    if (drag !== null) thin.push("A five-session holding period means about " + (num((d.cost||{}).round_trips_per_year_5d_hold) || 0).toFixed(0) + " round trips a year and <b>" + drag.toFixed(1) + "% a year</b> of friction.");
+    if (num(h.worst_trade_pct) !== null) thin.push("Worst single trade in the app run: <b>" + pct(num(h.worst_trade_pct)) + "</b> — check it for a corporate action before reading it as a trading loss.");
+    document.getElementById("thin").innerHTML = thin.length ? thin.map(t => "<li>" + t + "</li>").join("")
+      : '<li class="muted">no concentration data stored</li>';
+  } catch (err) {
+    meta.textContent = "Could not read dip_study.json: " + err.message;
+    document.getElementById("summary").innerHTML = '<div class="verdict warn">The study file is missing. Run <code>python scratch/build_dip_study.py</code>.</div>';
+  }
+}
+load();
+</script>
+</body>
+</html>

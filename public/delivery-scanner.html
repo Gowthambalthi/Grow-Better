@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSE Delivery Percentage & Swing Scanner | Grow Better</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,300..900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080f1c;
+      --card-bg: #0b1526;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #00c08b;
+      --accent-glow: rgba(0, 192, 139, 0.2);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #0a1322;
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #00c08b 0%, #059669 100%);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #080f1c;
+      font-size: 16px;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .nav-btn.active {
+      color: var(--accent);
+      background: rgba(0, 192, 139, 0.1);
+      border: 1px solid rgba(0, 192, 139, 0.25);
+    }
+    .main-wrap {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hero-banner {
+      background: linear-gradient(180deg, rgba(0, 192, 139, 0.05) 0%, rgba(13, 21, 39, 0.6) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .hero-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      max-width: 750px;
+      line-height: 1.5;
+    }
+    .filter-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .setup-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: var(--text-muted);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .setup-pill:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+    }
+    .setup-pill.active {
+      background: rgba(0, 192, 139, 0.12);
+      border-color: var(--accent);
+      color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+    .table-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+    }
+    .table-toolbar {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .search-input {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: #fff;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 6px;
+      outline: none;
+      width: 280px;
+      font-family: var(--font-sans);
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    thead th {
+      background: #0a1322;
+      padding: 10px 16px;
+      color: var(--text-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 10.5px;
+      letter-spacing: 0.5px;
+      text-align: left;
+      border-bottom: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+    tbody tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    tbody tr:hover {
+      background: rgba(0, 192, 139, 0.04);
+    }
+    tbody td {
+      padding: 12px 16px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .mono { font-family: var(--font-mono); font-weight: 700; }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .deliv-bar-wrap {
+      width: 110px;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .deliv-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #059669, #10b981);
+    }
+    .setup-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-right: 4px;
+    }
+    .tag-breakout {
+      background: rgba(5, 150, 105, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(5, 150, 105, 0.3);
+    }
+    .tag-accum {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .tag-exhaust {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+    .tag-pullback {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <a href="/market-pulse.html" class="brand-wrap">
+        <div class="brand-logo" style="background: none;"><img src="/logo.png" alt="Grow Better" style="width: 28px; height: 28px; object-fit: contain;"></div>
+        <span class="brand-title">Grow Better</span>
+        <span style="font-size: 10px; font-weight: 800; background: rgba(0, 192, 139, 0.12); color: var(--accent); padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">Delivery</span>
+      </a>
+    </div>
+
+    <nav class="nav-links">
+      <a href="/market-pulse.html" class="nav-btn">📊 Market Pulse</a>
+      <a href="/dashboard2.html" class="nav-btn">🛡️ Terminal</a>
+      <a href="/delivery-scanner" class="nav-btn active">📦 Delivery Scanner</a>
+      <a href="/sector-map.html" class="nav-btn">🗺️ Sector Map</a>
+      <a href="/stock-lens.html?symbol=INFY" class="nav-btn">📈 Stock Lens</a>
+      <a href="/scalping.html" class="nav-btn" style="color: #34d399;">⚡ Scalping Hub</a>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <!-- Hero Banner -->
+    <div class="hero-banner">
+      <div>
+        <h1 class="hero-title">📦 Institutional Delivery % & Holding Scanner</h1>
+        <p class="hero-desc">
+          Evaluates official NSE bhavcopy security-wise delivery percentage against 20-day historical benchmarks across 1,006 NSE equities. Filters for genuine institutional accumulation, breakout holding, and seller exhaustion.
+        </p>
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 12px; background: rgba(0,0,0,0.3); padding: 8px 14px; border-radius: 6px; border: 1px solid var(--card-border);">
+        <span style="color: var(--text-muted);">Tracked Universe:</span> <strong style="color: var(--accent);">1,006 NSE Stocks</strong>
+      </div>
+    </div>
+
+    <!-- Setup Filter Buttons -->
+    <div class="filter-pills-row" id="setupPills">
+      <button class="setup-pill active" onclick="setFilter('ALL')">All Setups (<span id="count-all">0</span>)</button>
+      <button class="setup-pill" onclick="setFilter('BREAKOUT_DELIVERY')">🚀 Breakout + High Delivery (<span id="count-breakout">0</span>)</button>
+      <button class="setup-pill" onclick="setFilter('ACCUMULATION_SUPPORT')">🧱 Accumulation Near Support (<span id="count-accum">0</span>)</button>
+      <button class="setup-pill" onclick="setFilter('DOWNTREND_EXHAUSTION')">🛑 Downtrend Exhaustion (<span id="count-exhaust">0</span>)</button>
+      <button class="setup-pill" onclick="setFilter('PULLBACK_UPTREND')">📉 Pullback Entry (<span id="count-pullback">0</span>)</button>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-card">
+      <div class="table-toolbar">
+        <input type="text" id="filterInput" class="search-input" placeholder="Search by stock or sector..." oninput="renderTable()">
+        <span style="font-size: 12px; color: var(--text-muted); font-family: var(--font-mono);" id="resultsCount">Showing 0 stocks</span>
+      </div>
+
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Stock</th>
+              <th>LTP</th>
+              <th>% Chg</th>
+              <th>Volume</th>
+              <th>Vol Mult</th>
+              <th>Delivery %</th>
+              <th>Delivered Qty</th>
+              <th>Deliv Mult</th>
+              <th>Setups Detected</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="scannerBody">
+            <!-- Dynamic -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    let rawData = [];
+    let activeFilter = 'ALL';
+
+    async function loadDeliveryData() {
+      try {
+        const res = await fetch('/market/delivery-scan?limit=500');
+        const json = await res.json();
+        if (json && json.success) {
+          rawData = json.data || [];
+          updateCounts();
+          renderTable();
+        }
+      } catch (err) {
+        console.error('Error loading delivery scanner:', err);
+      }
+    }
+
+    function updateCounts() {
+      document.getElementById('count-all').textContent = rawData.length;
+      document.getElementById('count-breakout').textContent = rawData.filter(s => s.setups.some(x => x.type === 'BREAKOUT_DELIVERY')).length;
+      document.getElementById('count-accum').textContent = rawData.filter(s => s.setups.some(x => x.type === 'ACCUMULATION_SUPPORT')).length;
+      document.getElementById('count-exhaust').textContent = rawData.filter(s => s.setups.some(x => x.type === 'DOWNTREND_EXHAUSTION')).length;
+      document.getElementById('count-pullback').textContent = rawData.filter(s => s.setups.some(x => x.type === 'PULLBACK_UPTREND')).length;
+    }
+
+    function setFilter(filterType) {
+      activeFilter = filterType;
+      document.querySelectorAll('.setup-pill').forEach(btn => btn.classList.remove('active'));
+      event.target.classList.add('active');
+      renderTable();
+    }
+
+    function renderTable() {
+      const q = document.getElementById('filterInput').value.trim().toUpperCase();
+      let list = rawData;
+
+      if (activeFilter !== 'ALL') {
+        list = list.filter(item => item.setups.some(s => s.type === activeFilter));
+      }
+
+      if (q) {
+        list = list.filter(item => item.symbol.includes(q) || (item.sector && item.sector.toUpperCase().includes(q)));
+      }
+
+      document.getElementById('resultsCount').textContent = `Showing ${list.length} stocks`;
+
+      const tbody = document.getElementById('scannerBody');
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" style="text-align: center; padding: 30px; color: #94a3b8;">No matching stocks meeting delivery filter criteria.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(s => {
+        const isPos = s.changePct >= 0;
+        const cls = isPos ? 'pos' : 'neg';
+        const sign = isPos ? '+' : '';
+        const delivAbove = s.deliveryPct >= s.avgDelivery20;
+
+        const setupTags = s.setups.map(x => {
+          let c = 'tag-breakout';
+          if (x.type === 'ACCUMULATION_SUPPORT') c = 'tag-accum';
+          if (x.type === 'DOWNTREND_EXHAUSTION') c = 'tag-exhaust';
+          if (x.type === 'PULLBACK_UPTREND') c = 'tag-pullback';
+          return `<span class="setup-tag ${c}">${x.icon} ${x.label}</span>`;
+        }).join('');
+
+        return `
+          <tr onclick="window.location.href='/stock-lens.html?symbol=${s.symbol}'">
+            <td>
+              <div style="font-weight: 800; font-size: 13px; color: #fff; font-family: var(--font-mono);">${s.symbol}</div>
+              <div style="font-size: 10.5px; color: var(--text-muted);">${s.sector}</div>
+            </td>
+            <td class="mono">₹${Number(s.ltp).toFixed(2)}</td>
+            <td class="mono ${cls}">${sign}${s.changePct.toFixed(2)}%</td>
+            <td class="mono">${(s.volume || 0).toLocaleString('en-IN')}</td>
+            <td class="mono"><span style="background: rgba(0, 192, 139, 0.1); color: var(--accent); padding: 2px 6px; border-radius: 4px;">${s.volMultiple}x</span></td>
+            <td>
+              <div style="display: flex; justify-content: space-between; font-size: 11px;">
+                <span class="mono" style="color: ${delivAbove ? 'var(--green)' : '#fff'}; font-weight: 800;">${s.deliveryPct.toFixed(1)}%</span>
+                <span style="color: var(--text-muted); font-size: 10px;">Avg ${s.avgDelivery20.toFixed(1)}%</span>
+              </div>
+              <div class="deliv-bar-wrap">
+                <div class="deliv-bar-fill" style="width: ${Math.min(100, s.deliveryPct)}%;"></div>
+              </div>
+            </td>
+            <td class="mono">${(s.deliveredQty || 0).toLocaleString('en-IN')}</td>
+            <td class="mono">
+              <span style="font-weight: 800; color: ${s.deliveryMultiplier >= 1.5 ? 'var(--green)' : '#fff'}">${s.deliveryMultiplier}x</span>
+            </td>
+            <td>${setupTags}</td>
+            <td>
+              <a href="/stock-lens.html?symbol=${s.symbol}" class="btn" style="background: rgba(0,192,139,0.1); border: 1px solid rgba(0,192,139,0.3); color: var(--accent); padding: 3px 8px; border-radius: 4px; text-decoration: none; font-size: 11px; font-weight: 700;">
+                Lens ↗
+              </a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    loadDeliveryData();
+  </script>
+  <script src="/js/volumelens-nav.js"></script>
+  <script src="/gb-shell.js" data-title="Delivery Scanner" data-hide="nav.nav-links"></script>
+
+</body>
+</html>

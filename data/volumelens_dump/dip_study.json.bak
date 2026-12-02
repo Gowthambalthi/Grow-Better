@@ -1,0 +1,207 @@
+{
+ "generatedAt": "2026-11-29T16:13:28",
+ "presetId": "panic_dip_15_200dma",
+ "corpus": {
+  "app": "bhavcopy EQ panel, 2024-01-01 -> 2026-11-23 (app engine, 0.28 % round trip)",
+  "lab": "969 symbols, daily NSE",
+  "presetsGeneratedAt": "2026-11-29T16:12:38"
+ },
+ "headline": {
+  "trades": 551,
+  "win_rate": 50.09,
+  "profit_factor": 1.4,
+  "total_return_pct": 54.9,
+  "max_drawdown_pct": 19.94,
+  "avg_holding_days": 5.0,
+  "exposure_pct": 23.6,
+  "avg_win_pct": 7.5,
+  "avg_loss_pct": -5.49,
+  "best_trade_pct": 47.16,
+  "worst_trade_pct": -25.34
+ },
+ "variants": [
+  {
+   "label": "-12 %, daily-corpus lab",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 919,
+   "win": 53.86,
+   "pf": 1.403,
+   "ret": 19.06,
+   "dd": 26.33
+  },
+  {
+   "label": "-12 %, no liquidity gate",
+   "gate": "turnover >= Rs 0.5 Cr",
+   "trades": 978,
+   "win": 47.44,
+   "pf": 0.98,
+   "ret": -5.51,
+   "dd": 39.72
+  },
+  {
+   "label": "-12 %, price >= Rs 50",
+   "gate": "turnover >= Rs 0.5 Cr",
+   "trades": 978,
+   "win": 47.44,
+   "pf": 0.98,
+   "ret": -5.51,
+   "dd": 39.72
+  },
+  {
+   "label": "-12 %, turnover >= Rs 5 Cr",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 944,
+   "win": 47.56,
+   "pf": 1.0,
+   "ret": 0.7,
+   "dd": 37.39
+  },
+  {
+   "label": "-12 %, price + turnover gate",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 944,
+   "win": 47.56,
+   "pf": 1.0,
+   "ret": 0.7,
+   "dd": 37.39
+  },
+  {
+   "label": "-15 %, 5-session hold  (shipped)",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 551,
+   "win": 50.09,
+   "pf": 1.4,
+   "ret": 54.9,
+   "dd": 19.94
+  },
+  {
+   "label": "-10 %, 5-session hold",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 1260,
+   "win": 48.65,
+   "pf": 0.98,
+   "ret": -4.68,
+   "dd": 42.31
+  },
+  {
+   "label": "-15 %, above 50-DMA, 3-session hold",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 568,
+   "win": 54.23,
+   "pf": 1.28,
+   "ret": 31.83,
+   "dd": 14.74
+  },
+  {
+   "label": "-15 %, above 50-DMA, 5-session hold",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 509,
+   "win": 49.31,
+   "pf": 1.31,
+   "ret": 38.83,
+   "dd": 14.81
+  }
+ ],
+ "years": [
+  {
+   "year": "2024",
+   "ret": 13.92,
+   "win": 52.8,
+   "pf": 1.46,
+   "dd": 7.22,
+   "trades": 125
+  },
+  {
+   "year": "2025",
+   "ret": 11.55,
+   "win": 42.94,
+   "pf": 1.26,
+   "dd": 19.97,
+   "trades": 163
+  },
+  {
+   "year": "2026",
+   "ret": 26.94,
+   "win": 54.1,
+   "pf": 1.46,
+   "dd": 14.76,
+   "trades": 244
+  }
+ ],
+ "nulls": [
+  {
+   "label": "random entry, hold 5",
+   "n": 30000,
+   "avg_net_pct": -0.287,
+   "win_rate": 44.04,
+   "pf": 0.869
+  },
+  {
+   "label": "random entry above 200-DMA, hold 5",
+   "n": 30000,
+   "avg_net_pct": -0.353,
+   "win_rate": 43.7,
+   "pf": 0.843
+  },
+  {
+   "label": "random entry, hold 10",
+   "n": 30000,
+   "avg_net_pct": -0.102,
+   "win_rate": 44.88,
+   "pf": 0.965
+  }
+ ],
+ "labRule": {
+  "trades": 919,
+  "avg_net_pct": 0.91,
+  "win_rate": 53.86,
+  "pf": 1.403,
+  "gross_avg_pct": 1.19,
+  "gross_pf": 1.558,
+  "ci95_pct": [
+   0.073,
+   1.719
+  ],
+  "p_mean_le_0": 0.014,
+  "signal_days": 281,
+  "top5_trades_share_pct": 93.6,
+  "top10_symbols_share_pct": 35.1,
+  "worst_losing_streak": 12,
+  "pct_20trade_runs_that_lose": 39.4
+ },
+ "cost": {
+  "round_trip_pct": 0.27999999999999997,
+  "round_trips_per_year_5d_hold": 50.4,
+  "annual_drag_pct_5d_hold": 14.1,
+  "annual_drag_pct_10d_hold": 7.1,
+  "annual_drag_pct_20d_hold": 3.5,
+  "dip_gross_minus_net_avg_pct": 0.28,
+  "dip_gross_pf": 1.558,
+  "dip_net_pf": 1.403
+ },
+ "universe": {
+  "symbols": 969,
+  "median_total_return_pct": 39.262,
+  "mean_total_return_pct": 102.89,
+  "share_positive_pct": 72.1,
+  "share_beating_50pct": 45.6,
+  "p90_pct": 208.183,
+  "p10_pct": -30.766,
+  "top1pct_share_of_total_pct": 32.4,
+  "top5pct_share_of_total_pct": 50.3,
+  "top10pct_share_of_total_pct": 62.6,
+  "mean_ex_top20_pct": 64.2,
+  "mean_ex_top50_pct": 53.22,
+  "yearly_median_pct": {
+   "2024": 22.544,
+   "2025": -6.791,
+   "2026": 3.786
+  },
+  "yearly_share_positive": {
+   "2024": 72.0,
+   "2025": 40.4,
+   "2026": 55.2
+  }
+ },
+ "verdict": "One rule in this app measured positive on its own bhavcopy panel in every calendar year: buy a >= 15 % five-session drop in a stock still above its 200-DMA, hold five sessions, no stop. It is thin and concentrated \u2014 the lab run shows the best 5 % of trades carrying most of the net \u2014 so size small. The same rule at -12 % does not work on this panel, which is why the shipped threshold is -15 % with a Rs 5 Cr turnover floor."
+}

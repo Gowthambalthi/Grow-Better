@@ -1,0 +1,562 @@
+{
+ "generatedAt": "2026-11-30T11:05:23",
+ "presetId": "panic_dip_15_200dma",
+ "corpus": {
+  "app": "bhavcopy EQ panel, 2024-01-01 -> 2026-11-23 (app engine, 0.28 % round trip)",
+  "lab": "969 symbols, daily NSE",
+  "presetsGeneratedAt": "2026-11-30T11:01:41"
+ },
+ "headline": {
+  "trades": 551,
+  "win_rate": 50.09,
+  "profit_factor": 1.4,
+  "total_return_pct": 54.9,
+  "max_drawdown_pct": 19.94,
+  "avg_holding_days": 5.0,
+  "exposure_pct": 23.6,
+  "avg_win_pct": 7.5,
+  "avg_loss_pct": -5.49,
+  "best_trade_pct": 47.16,
+  "worst_trade_pct": -25.34
+ },
+ "variants": [
+  {
+   "label": "-12 %, daily-corpus lab",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 919,
+   "win": 53.86,
+   "pf": 1.403,
+   "ret": 19.06,
+   "dd": 26.33
+  },
+  {
+   "label": "-12 %, no liquidity gate",
+   "gate": "turnover >= Rs 0.5 Cr",
+   "trades": 978,
+   "win": 47.44,
+   "pf": 0.98,
+   "ret": -5.51,
+   "dd": 39.72
+  },
+  {
+   "label": "-12 %, price >= Rs 50",
+   "gate": "turnover >= Rs 0.5 Cr",
+   "trades": 978,
+   "win": 47.44,
+   "pf": 0.98,
+   "ret": -5.51,
+   "dd": 39.72
+  },
+  {
+   "label": "-12 %, turnover >= Rs 5 Cr",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 944,
+   "win": 47.56,
+   "pf": 1.0,
+   "ret": 0.7,
+   "dd": 37.39
+  },
+  {
+   "label": "-12 %, price + turnover gate",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 944,
+   "win": 47.56,
+   "pf": 1.0,
+   "ret": 0.7,
+   "dd": 37.39
+  },
+  {
+   "label": "-15 %, 5-session hold  (shipped)",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 551,
+   "win": 50.09,
+   "pf": 1.4,
+   "ret": 54.9,
+   "dd": 19.94
+  },
+  {
+   "label": "-10 %, 5-session hold",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 1260,
+   "win": 48.65,
+   "pf": 0.98,
+   "ret": -4.68,
+   "dd": 42.31
+  },
+  {
+   "label": "-12 %, above 200- and 50-DMA, 3-session hold",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 568,
+   "win": 54.23,
+   "pf": 1.28,
+   "ret": 31.83,
+   "dd": 14.74
+  },
+  {
+   "label": "-12 %, above 200- and 50-DMA, 5-session hold",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 509,
+   "win": 49.31,
+   "pf": 1.31,
+   "ret": 38.83,
+   "dd": 14.81
+  },
+  {
+   "label": "-15 %, above 50-DMA, turnover >= Rs 5 Cr",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 266,
+   "win": 58.65,
+   "pf": 2.04,
+   "ret": 61.57,
+   "dd": 14.1
+  },
+  {
+   "label": "-15 %, above 50-DMA, hold 10, Rs 5 Cr",
+   "gate": "turnover >= Rs 5 Cr",
+   "trades": 253,
+   "win": 52.96,
+   "pf": 1.72,
+   "ret": 61.82,
+   "dd": 14.93
+  },
+  {
+   "label": "-15 %, above 50-DMA, turnover >= Rs 15 Cr (shipped)",
+   "gate": "turnover >= Rs 15 Cr",
+   "trades": 215,
+   "win": 60.93,
+   "pf": 2.53,
+   "ret": 65.3,
+   "dd": 13.96
+  },
+  {
+   "label": "-15 %, above 50-DMA, turnover >= Rs 25 Cr",
+   "gate": "turnover >= Rs 25 Cr",
+   "trades": 177,
+   "win": 61.58,
+   "pf": 2.65,
+   "ret": 54.72,
+   "dd": 14.18
+  }
+ ],
+ "years": [
+  {
+   "year": "2024",
+   "ret": 13.92,
+   "win": 52.8,
+   "pf": 1.46,
+   "dd": 7.22,
+   "trades": 125
+  },
+  {
+   "year": "2025",
+   "ret": 11.55,
+   "win": 42.94,
+   "pf": 1.26,
+   "dd": 19.97,
+   "trades": 163
+  },
+  {
+   "year": "2026",
+   "ret": 26.94,
+   "win": 54.1,
+   "pf": 1.46,
+   "dd": 14.76,
+   "trades": 244
+  }
+ ],
+ "nulls": [
+  {
+   "label": "random entry, hold 5",
+   "n": 30000,
+   "avg_net_pct": -0.287,
+   "win_rate": 44.04,
+   "pf": 0.869
+  },
+  {
+   "label": "random entry above 200-DMA, hold 5",
+   "n": 30000,
+   "avg_net_pct": -0.353,
+   "win_rate": 43.7,
+   "pf": 0.843
+  },
+  {
+   "label": "random entry, hold 10",
+   "n": 30000,
+   "avg_net_pct": -0.102,
+   "win_rate": 44.88,
+   "pf": 0.965
+  }
+ ],
+ "labRule": {
+  "trades": 919,
+  "avg_net_pct": 0.91,
+  "win_rate": 53.86,
+  "pf": 1.403,
+  "gross_avg_pct": 1.19,
+  "gross_pf": 1.558,
+  "ci95_pct": [
+   0.073,
+   1.719
+  ],
+  "p_mean_le_0": 0.014,
+  "signal_days": 281,
+  "top5_trades_share_pct": 93.6,
+  "top10_symbols_share_pct": 35.1,
+  "worst_losing_streak": 12,
+  "pct_20trade_runs_that_lose": 39.4
+ },
+ "cost": {
+  "round_trip_pct": 0.27999999999999997,
+  "round_trips_per_year_5d_hold": 50.4,
+  "annual_drag_pct_5d_hold": 14.1,
+  "annual_drag_pct_10d_hold": 7.1,
+  "annual_drag_pct_20d_hold": 3.5,
+  "dip_gross_minus_net_avg_pct": 0.28,
+  "dip_gross_pf": 1.558,
+  "dip_net_pf": 1.403
+ },
+ "universe": {
+  "symbols": 969,
+  "median_total_return_pct": 39.262,
+  "mean_total_return_pct": 102.89,
+  "share_positive_pct": 72.1,
+  "share_beating_50pct": 45.6,
+  "p90_pct": 208.183,
+  "p10_pct": -30.766,
+  "top1pct_share_of_total_pct": 32.4,
+  "top5pct_share_of_total_pct": 50.3,
+  "top10pct_share_of_total_pct": 62.6,
+  "mean_ex_top20_pct": 64.2,
+  "mean_ex_top50_pct": 53.22,
+  "yearly_median_pct": {
+   "2024": 22.544,
+   "2025": -6.791,
+   "2026": 3.786
+  },
+  "yearly_share_positive": {
+   "2024": 72.0,
+   "2025": 40.4,
+   "2026": 55.2
+  }
+ },
+ "failures": {
+  "months_total": 35,
+  "months_losing": 8,
+  "worst_months": [
+   {
+    "month": "2026-10",
+    "ret": -3.0
+   },
+   {
+    "month": "2025-02",
+    "ret": -2.77
+   },
+   {
+    "month": "2026-05",
+    "ret": -1.0
+   },
+   {
+    "month": "2025-08",
+    "ret": -0.85
+   },
+   {
+    "month": "2024-12",
+    "ret": -0.74
+   },
+   {
+    "month": "2024-03",
+    "ret": -0.46
+   }
+  ],
+  "worst_streak": 9,
+  "streaks": [
+   {
+    "length": 9,
+    "start_exit": 20260210
+   },
+   {
+    "length": 5,
+    "start_exit": 20240313
+   },
+   {
+    "length": 5,
+    "start_exit": 20250212
+   }
+  ],
+  "worst_symbols": [
+   {
+    "symbol": "SHANTIGOLD",
+    "trades": 4,
+    "pnl": -5067.0
+   },
+   {
+    "symbol": "DYCL",
+    "trades": 5,
+    "pnl": -3562.0
+   },
+   {
+    "symbol": "BFUTILITIE",
+    "trades": 3,
+    "pnl": -1844.0
+   },
+   {
+    "symbol": "GENESYS",
+    "trades": 1,
+    "pnl": -1745.0
+   },
+   {
+    "symbol": "ORIENTTECH",
+    "trades": 1,
+    "pnl": -1622.0
+   }
+  ],
+  "top10_share_pct": 58.1,
+  "losing_symbols": 46,
+  "unique_symbols": 133,
+  "liquidity": [
+   {
+    "bucket": "15-50 Cr",
+    "trades": 89,
+    "win_pct": 57.3,
+    "pf": 2.3,
+    "avg_pct": 2.84
+   },
+   {
+    "bucket": "50 Cr +",
+    "trades": 126,
+    "win_pct": 63.5,
+    "pf": 2.71,
+    "avg_pct": 3.37
+   }
+  ],
+  "removed_bucket": {
+   "bucket": "5-15 Cr",
+   "trades": 55,
+   "win_pct": 49.1,
+   "pf": 1.06,
+   "avg_pct": 0.15,
+   "source": "Rs 5 Cr version, 266 trades"
+  },
+  "episodes": [
+   {
+    "start": "2024-03-13",
+    "trough": "2024-03-13",
+    "end": "2024-03-14",
+    "depth_pct": -6.14,
+    "days": 1
+   },
+   {
+    "start": "2024-03-19",
+    "trough": "2024-06-04",
+    "end": "2024-06-06",
+    "depth_pct": -2.63,
+    "days": 79
+   },
+   {
+    "start": "2025-02-17",
+    "trough": "2025-04-09",
+    "end": "2025-04-15",
+    "depth_pct": -3.5,
+    "days": 57
+   },
+   {
+    "start": "2025-10-24",
+    "trough": "2025-10-28",
+    "end": "2025-12-11",
+    "depth_pct": -4.0,
+    "days": 48
+   },
+   {
+    "start": "2026-02-05",
+    "trough": "2026-02-06",
+    "end": "2026-06-30",
+    "depth_pct": -13.96,
+    "days": 145
+   },
+   {
+    "start": "2026-10-30",
+    "trough": "2026-10-30",
+    "end": "not recovered",
+    "depth_pct": -3.47,
+    "days": null
+   }
+  ],
+  "drop_buckets": [
+   {
+    "bucket": "-100 to -25 %",
+    "trades": 3,
+    "win_pct": 100.0,
+    "pf": null,
+    "avg_pct": 9.99
+   },
+   {
+    "bucket": "-25 to -20 %",
+    "trades": 31,
+    "win_pct": 45.2,
+    "pf": 2.09,
+    "avg_pct": 2.45
+   },
+   {
+    "bucket": "-20 to -15 %",
+    "trades": 181,
+    "win_pct": 63.0,
+    "pf": 2.53,
+    "avg_pct": 3.16
+   }
+  ],
+  "preset": "panic_dip_15_50dma"
+ },
+ "density": {
+  "variants": [
+   {
+    "label": "shipped: -15 %, 200-DMA, liq >= 5 Cr",
+    "dip": -15,
+    "trades": 651,
+    "sessions": 727,
+    "zero_pct": 65.5,
+    "median": 0.0,
+    "p90": 3.0,
+    "max": 18,
+    "zero_2026": 90,
+    "sessions_2026": 219,
+    "mean_2026": 1.42
+   },
+   {
+    "label": "-12 %, 200-DMA, liq >= 5 Cr",
+    "dip": -12,
+    "trades": 1781,
+    "sessions": 727,
+    "zero_pct": 46.6,
+    "median": 1.0,
+    "p90": 6.0,
+    "max": 49,
+    "zero_2026": 37,
+    "sessions_2026": 219,
+    "mean_2026": 3.8
+   },
+   {
+    "label": "-15 %, 50-DMA, liq >= 5 Cr",
+    "dip": -15,
+    "trades": 305,
+    "sessions": 727,
+    "zero_pct": 76.1,
+    "median": 0.0,
+    "p90": 1.0,
+    "max": 8,
+    "zero_2026": 147,
+    "sessions_2026": 219,
+    "mean_2026": 0.65
+   },
+   {
+    "label": "-10 %, 200-DMA, liq >= 5 Cr",
+    "dip": -10,
+    "trades": 3672,
+    "sessions": 727,
+    "zero_pct": 38.0,
+    "median": 2.0,
+    "p90": 12.0,
+    "max": 85,
+    "zero_2026": 19,
+    "sessions_2026": 219,
+    "mean_2026": 7.75
+   },
+   {
+    "label": "-15 %, 200-DMA, liq >= 1 Cr",
+    "dip": -15,
+    "trades": 679,
+    "sessions": 727,
+    "zero_pct": 64.5,
+    "median": 0.0,
+    "p90": 3.0,
+    "max": 20,
+    "zero_2026": 84,
+    "sessions_2026": 219,
+    "mean_2026": 1.5
+   },
+   {
+    "label": "-8 %, 200-DMA, liq >= 5 Cr",
+    "dip": -8,
+    "trades": 7280,
+    "sessions": 727,
+    "zero_pct": 31.6,
+    "median": 4.0,
+    "p90": 26.0,
+    "max": 141,
+    "zero_2026": 11,
+    "sessions_2026": 219,
+    "mean_2026": 15.46
+   }
+  ],
+  "lastSession": {
+   "date": 20261123,
+   "names": [
+    "SHRINGARMS",
+    "SKYGOLD"
+   ],
+   "near": [
+    {
+     "symbol": "SSWL",
+     "perf1w": -14.05
+    },
+    {
+     "symbol": "MSTCLTD",
+     "perf1w": -13.39
+    },
+    {
+     "symbol": "MACPOWER",
+     "perf1w": -12.01
+    },
+    {
+     "symbol": "SOTL",
+     "perf1w": -11.77
+    },
+    {
+     "symbol": "RGL",
+     "perf1w": -11.04
+    },
+    {
+     "symbol": "AVALON",
+     "perf1w": -10.94
+    },
+    {
+     "symbol": "JGCHEM",
+     "perf1w": -10.85
+    },
+    {
+     "symbol": "MARKSANS",
+     "perf1w": -10.17
+    },
+    {
+     "symbol": "CYIENTDLM",
+     "perf1w": -10.14
+    },
+    {
+     "symbol": "INDSWFTLAB",
+     "perf1w": -9.84
+    }
+   ],
+   "last5": {
+    "20261117": [],
+    "20261118": [
+     "SHRINGARMS"
+    ],
+    "20261119": [
+     "AVALON",
+     "SHRINGARMS"
+    ],
+    "20261120": [
+     "AVALON",
+     "INNOVACAP",
+     "JAYKAY",
+     "MSTCLTD",
+     "SHRINGARMS"
+    ],
+    "20261123": [
+     "SHRINGARMS",
+     "SKYGOLD"
+    ]
+   }
+  }
+ },
+ "verdict": "One rule in this app measured positive on its own bhavcopy panel in every calendar year: buy a >= 15 % five-session drop in a stock still above its 200-DMA, hold five sessions, no stop. It is thin and concentrated \u2014 the lab run shows the best 5 % of trades carrying most of the net \u2014 so size small. The same rule at -12 % does not work on this panel, which is why the shipped threshold is -15 % with a Rs 5 Cr turnover floor."
+}

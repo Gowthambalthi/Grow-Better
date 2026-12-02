@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built strategies · backtest win rate</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--up:#16a34a;--dn:#dc2626}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Avenir,Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 22px 48px}
+  h1{font-size:24px;margin:0 0 6px}
+  .sub{color:var(--mut);margin:0 0 16px;max-width:880px}
+  .meta{color:var(--mut);font-size:12px;margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 10px}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8;font-weight:600;padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 6px;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums;vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  td.num{text-align:right;white-space:nowrap}
+  .name{font-weight:650}
+  .wr{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;
+      font-size:11px;font-weight:700;letter-spacing:.02em;border:1px solid var(--line);background:#f8fafc;color:var(--mut)}
+  .wr.good{color:#15803d;border-color:#bbf7d0;background:#f0fdf4}
+  .wr.bad{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
+  .cat{display:inline-block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8;margin-left:8px;font-weight:600}
+  .pos{color:var(--up);font-weight:600} .neg{color:var(--dn);font-weight:600}
+  .empty{color:var(--mut);padding:18px 6px}
+  tbody tr.head{cursor:pointer}
+  tbody tr.head:hover{background:#f8fafc}
+  tr.head .chev{display:inline-block;width:12px;color:#cbd5e1;font-size:10px;margin-right:4px;transition:transform .12s}
+  tbody tr.head.open .chev{color:#94a3b8}
+  tr.detail>td{background:#fbfcfe;border-bottom:1px solid var(--line);padding:0}
+  .det{padding:14px 14px 16px;display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+  .det h4{margin:0 0 6px;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8;font-weight:700}
+  .det p{margin:0 0 10px;color:#334155}
+  .det .rule{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#475569;background:#f1f5f9;border:1px solid var(--line);border-radius:8px;padding:7px 9px;display:inline-block}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+  .chip{font-size:11px;background:#eef2ff;color:#4338ca;border:1px solid #e0e7ff;border-radius:999px;padding:1px 8px}
+  .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 14px}
+  .kv .k{font-size:10.5px;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em}
+  .kv .v{font-weight:600;font-variant-numeric:tabular-nums}
+  .exits{margin-top:2px}
+  .ex{display:flex;align-items:center;gap:8px;margin:0 0 5px;font-size:12px}
+  .ex .lbl{width:92px;color:#475569;text-transform:capitalize}
+  .ex .bar{flex:1;height:6px;background:#eef2f7;border-radius:3px;overflow:hidden}
+  .ex .bar i{display:block;height:100%;background:#94a3b8}
+  .ex .val{width:64px;text-align:right;color:#475569;font-variant-numeric:tabular-nums}
+  .none{color:#94a3b8}
+  @media (max-width:840px){.det{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:720px){th.hide,td.hide{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Built strategies</h1>
+  <p class="sub">Every strategy this app ships, in one list, with the backtest win rate kept
+    on the strategy name. Win rate = share of closed trades that ended in profit; a name with no
+    measured run shows no percentage rather than a guess. Click a row for that run's full detail.</p>
+  <p class="meta" id="meta">loading…</p>
+
+  <div class="card">
+    <table>
+      <thead><tr>
+        <th>Strategy</th>
+        <th class="num">PF</th>
+        <th class="num">Return</th>
+        <th class="num hide">Max DD</th>
+        <th class="num hide">Trades</th>
+        <th class="num hide">Hold</th>
+      </tr></thead>
+      <tbody id="rows"><tr><td class="empty" colspan="6">loading…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const num = v => (v === null || v === undefined || !isFinite(Number(v))) ? null : Number(v);
+const pct = (v, dec) => v === null ? "—" : (v >= 0 ? "+" : "") + v.toFixed(dec ?? 1) + "%";
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money = v => v === null ? "—" : (v < 0 ? "-" : "") + "₹" + Math.abs(v).toLocaleString("en-IN", {maximumFractionDigits: 0});
+const signed = (v, dec, suffix) => v === null ? "—" : '<span class="' + (v >= 0 ? "pos" : "neg") + '">' + (v >= 0 ? "+" : "") + v.toFixed(dec ?? 1) + (suffix || "") + "</span>";
+
+function winBadge(w){
+  if (w === null) return "";
+  const cls = w >= 45 ? "good" : (w < 40 ? "bad" : "");
+  return '<span class="wr ' + cls + '">' + w.toFixed(1) + "% win</span>";
+}
+
+function kv(label, value){
+  return '<div class="kv"><div class="k">' + label + '</div><div class="v">' + value + "</div></div>";
+}
+
+function detail(s, m, ex){
+  const note = s.note ? '<h4>Rule</h4><p>' + esc(s.note) + "</p>" : "";
+  const rule = s.rule && s.rule !== s.id ? '<div class="rule">' + esc(s.rule) + "</div>" : "";
+  const filters = (s.filters || []).length
+    ? '<h4>Entry filters</h4><div class="chips">' + s.filters.map(f =>
+        '<span class="chip">' + esc(f.type) + ' ' + esc(String(f.operator || "").replace(/_/g, " ")) + " " + esc(f.value) + "</span>").join("") + "</div>"
+    : "";
+
+  const win = num(m.winning_trades), loss = num(m.losing_trades);
+  const trades = num(m.total_trades);
+  const winLine = (win !== null && loss !== null && trades) ? win + "W / " + loss + "L of " + trades
+    : (trades !== null ? trades + " trades" : "—");
+
+  const stats = [
+    kv("Expectancy / trade", money(num(m.expectancy))),
+    kv("Avg win", signed(num(m.avg_win_pct), 1, "%")),
+    kv("Avg loss", signed(num(m.avg_loss_pct), 1, "%")),
+    kv("Win / loss", winLine),
+    kv("Sharpe", num(m.sharpe_ratio) === null ? "—" : num(m.sharpe_ratio).toFixed(2)),
+    kv("Sortino", num(m.sortino_ratio) === null ? "—" : num(m.sortino_ratio).toFixed(2)),
+    kv("Calmar", num(m.calmar_ratio) === null ? "—" : num(m.calmar_ratio).toFixed(2)),
+    kv("Alpha vs Nifty", signed(num(m.alpha_vs_nifty), 1, "%")),
+    kv("Exposure", num(m.exposure_pct) === null ? "—" : num(m.exposure_pct).toFixed(1) + "%"),
+    kv("Net P&amp;L", money(num(m.total_pnl))),
+    kv("Best trade", m.best_trade_symbol ? esc(m.best_trade_symbol) + " " + pct(num(m.best_trade_pct)) : "—"),
+    kv("Worst trade", m.worst_trade_symbol ? esc(m.worst_trade_symbol) + " " + pct(num(m.worst_trade_pct)) : "—")
+  ].join("");
+
+  const eb = (s.exit_breakdown || []).filter(e => e && num(e.count) !== null);
+  const exits = eb.length
+    ? '<h4>How trades ended</h4><div class="exits">' + eb.map(e => {
+        const p = num(e.pct) ?? 0;
+        return '<div class="ex"><span class="lbl">' + esc(String(e.exit_reason || "").replace(/_/g, " ")) + "</span>" +
+          '<span class="bar"><i style="width:' + Math.max(1, Math.min(100, p)).toFixed(1) + '%"></i></span>' +
+          '<span class="val">' + num(e.count) + " · " + p.toFixed(1) + "%</span></div>";
+      }).join("") + "</div>"
+    : '<h4>How trades ended</h4><p class="none">no exit breakdown stored for this run</p>';
+
+  const exitset = ex && (ex.hold_days != null || ex.stop_loss_pct != null || ex.target_pct != null)
+    ? '<h4>Exits used</h4><p class="none">hold ' + (ex.hold_days ?? "—") + "d · stop " + (ex.stop_loss_pct ?? "—") + "% · target " + (ex.target_pct ?? "—") + "%</p>"
+    : "";
+
+  return '<tr class="detail"><td colspan="6"><div class="det">' +
+      '<div>' + note + rule + filters + exitset +
+        (num(m.period_start) !== null && m.period_start ? "" : "") +
+      "</div>" +
+      '<div><h4>Measured</h4><div class="grid">' + stats + "</div></div>" +
+      '<div style="grid-column:1/-1">' + exits + "</div>" +
+    "</div></td></tr>";
+}
+
+function row(s, dfltEx){
+  const m = s.metrics || {};
+  const win = num(m.win_rate);
+  const pf = num(m.profit_factor);
+  const ret = num(m.total_return_pct);
+  const dd = num(m.max_drawdown_pct);
+  const n = num(m.total_trades);
+  const ex = s.exit_strategy || s.exitStrategy || dfltEx || {};
+  const hold = num(ex.hold_days);
+  const cat = s.category ? '<span class="cat">' + esc(s.category) + "</span>" : "";
+  const retCell = ret === null ? "—"
+    : '<span class="' + (ret >= 0 ? "pos" : "neg") + '">' + pct(ret) + "</span>";
+  const pfCell = pf === null ? "—"
+    : '<span class="' + (pf >= 1 ? "pos" : "neg") + '">' + pf.toFixed(2) + "</span>";
+  return '<tr class="head">' +
+    '<td><span class="chev">▶</span><span class="name">' + esc(s.name || s.id || "unnamed") + "</span>" + winBadge(win) + cat + "</td>" +
+    '<td class="num">' + pfCell + "</td>" +
+    '<td class="num">' + retCell + "</td>" +
+    '<td class="num hide">' + (dd === null ? "—" : dd.toFixed(1) + "%") + "</td>" +
+    '<td class="num hide">' + (n === null ? "—" : n) + "</td>" +
+    '<td class="num hide">' + (hold === null ? "—" : hold + "d") + "</td>" +
+    "</tr>" + detail(s, m, ex);
+}
+
+function wire(){
+  document.querySelectorAll("tr.head").forEach(tr => {
+    tr.addEventListener("click", () => {
+      const d = tr.nextElementSibling;
+      if (!d || !d.classList.contains("detail")) return;
+      const open = d.style.display !== "none" && d.style.display !== "";
+      // start collapsed
+      d.style.display = open ? "none" : "";
+      tr.classList.toggle("open", !open);
+    });
+  });
+}
+
+async function load(){
+  const meta = document.getElementById("meta");
+  const body = document.getElementById("rows");
+  try {
+    const r = await fetch("/api/backtest/presets", {headers: {accept: "application/json"}});
+    const d = await r.json();
+    const list = (d.results || []).filter(s => s && (s.name || s.id));
+    if (!list.length){
+      meta.textContent = "No backtest results on this server yet — run a preset backtest and the list fills in.";
+      body.innerHTML = '<tr><td class="empty" colspan="6">nothing measured yet</td></tr>';
+      return;
+    }
+    const withWin = list.map(s => ({s, w: num((s.metrics || {}).win_rate)}));
+    withWin.sort((a, b) => (b.w ?? -1) - (a.w ?? -1));
+    body.innerHTML = withWin.map(x => row(x.s, d.exitStrategy)).join("");
+    // collapsed by default
+    body.querySelectorAll("tr.detail").forEach(d => { d.style.display = "none"; });
+    wire();
+
+    const ex = d.exitStrategy || {};
+    const range = d.range || {};
+    const stamp = d.generatedAt ? new Date(d.generatedAt).toLocaleString() : "unknown time";
+    let measured = withWin.filter(x => x.w !== null).length;
+    meta.textContent = list.length + " strategies · " + measured + " with a measured win rate · " +
+      "baseline exits hold " + (ex.hold_days ?? "—") + " / stop " + (ex.stop_loss_pct ?? "—") +
+      "% / target " + (ex.target_pct ?? "—") + "% · " +
+      (range.start || "?") + " → " + (range.end || "?") + " · generated " + stamp;
+  } catch (err) {
+    meta.textContent = "Could not read /api/backtest/presets: " + err.message;
+    body.innerHTML = '<tr><td class="empty" colspan="6">no data</td></tr>';
+  }
+}
+load();
+</script>
+</body>
+</html>

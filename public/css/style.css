@@ -361,6 +361,12 @@ a.nav-item:visited,
   max-width: 100% !important;
   z-index: 200 !important;
 }
+
+[data-theme="dark"] .topbar {
+  background: #0B0F19 !important;
+  border-bottom: 1px solid #1E293B !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
+}
 .topbar-left { display: flex; align-items: center; gap: 10px; padding-left: 0 !important; margin-left: 0 !important; }
 .topbar-left .topbar-brand-simple { padding-left: 0 !important; margin-left: 0 !important; }
 .topbar-left .topbar-brand-title { padding-left: 0 !important; margin-left: 0 !important; }
@@ -622,78 +628,81 @@ a.nav-item:visited,
   margin: 0 1px !important;
 }
 
-/* Price & Triangle Color: Angel One Soft Lighter Red on Negative */
+/* Price (Main Value): Only Main Value is colored (Green on positive, Red on negative) */
 .negative .index-price,
-.negative .topbar-index-triangle,
-.negative .index-arrow-triangle,
-.negative .index-arrow,
 .topbar-index-data.negative .index-price,
-.topbar-index-data.negative .topbar-index-triangle,
 .index-val-row.negative .index-price,
-.index-val-row.negative .index-arrow,
 #mainHeaderValRow.negative #niftyCardValue,
-#mainHeaderValRow.negative #mainHeaderTriangle,
-#bankHeaderValRow.negative #bankCardValue,
-#bankHeaderValRow.negative #bankHeaderTriangle {
+#bankHeaderValRow.negative #bankCardValue {
   color: #D64D4D !important;
 }
 
-/* Price & Triangle Color: Angel One Soft Green on Positive */
+[data-theme="dark"] .negative .index-price,
+[data-theme="dark"] .topbar-index-data.negative .index-price,
+[data-theme="dark"] .index-val-row.negative .index-price,
+[data-theme="dark"] #mainHeaderValRow.negative #niftyCardValue,
+[data-theme="dark"] #bankHeaderValRow.negative #bankCardValue {
+  color: #EF4444 !important;
+}
+
 .positive .index-price,
-.positive .topbar-index-triangle,
-.positive .index-arrow-triangle,
-.positive .index-arrow,
 .topbar-index-data.positive .index-price,
-.topbar-index-data.positive .topbar-index-triangle,
 .index-val-row.positive .index-price,
-.index-val-row.positive .index-arrow,
 #mainHeaderValRow.positive #niftyCardValue,
-#mainHeaderValRow.positive #mainHeaderTriangle,
-#bankHeaderValRow.positive #bankCardValue,
-#bankHeaderValRow.positive #bankHeaderTriangle {
+#bankHeaderValRow.positive #bankCardValue {
   color: #10B981 !important;
 }
 
-/* Change & Percentage: Angel One Light Black / Charcoal Grey (#475569) */
+[data-theme="dark"] .positive .index-price,
+[data-theme="dark"] .topbar-index-data.positive .index-price,
+[data-theme="dark"] .index-val-row.positive .index-price,
+[data-theme="dark"] #mainHeaderValRow.positive #niftyCardValue,
+[data-theme="dark"] #bankHeaderValRow.positive #bankCardValue {
+  color: #10B981 !important;
+}
+
+/* Triangle & Change/Percent (Remaining Two): Pure White in Dark Mode, Charcoal/Muted in Light Mode */
+.topbar-index-triangle,
+.topbar-index-triangle svg,
+.topbar-index-triangle polygon,
+.index-arrow-triangle,
+.index-arrow,
 .index-change,
 #niftyCardSub,
 #bankCardSub,
 .topbar-index-data .index-change,
 .index-val-row .index-change,
 #mainHeaderValRow #niftyCardSub,
-#bankHeaderValRow #bankCardSub,
-.negative .index-change,
-.positive .index-change,
-.topbar-index-data.negative .index-change,
-.topbar-index-data.positive .index-change,
-.index-val-row.negative .index-change,
-.index-val-row.positive .index-change,
-#mainHeaderValRow.negative #niftyCardSub,
-#mainHeaderValRow.positive #niftyCardSub,
-#bankHeaderValRow.negative #bankCardSub,
-#bankHeaderValRow.positive #bankCardSub {
+#bankHeaderValRow #bankCardSub {
   font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif) !important;
   font-size: 11.5px !important;
-  font-weight: 500 !important;
-  color: #475569 !important; /* Angel One light black / charcoal */
+  font-weight: 600 !important;
+  color: #475569 !important; /* Charcoal Grey in Light Mode */
+  fill: #475569 !important;
   font-variant-numeric: tabular-nums !important;
   line-height: 1.2 !important;
 }
 
+[data-theme="dark"] .topbar-index-triangle,
+[data-theme="dark"] .topbar-index-triangle svg,
+[data-theme="dark"] .topbar-index-triangle polygon,
+[data-theme="dark"] .index-arrow-triangle,
+[data-theme="dark"] .index-arrow,
 [data-theme="dark"] .index-change,
 [data-theme="dark"] #niftyCardSub,
 [data-theme="dark"] #bankCardSub,
 [data-theme="dark"] .topbar-index-data .index-change,
+[data-theme="dark"] .topbar-index-data.positive .index-change,
+[data-theme="dark"] .topbar-index-data.negative .index-change,
 [data-theme="dark"] .index-val-row .index-change,
 [data-theme="dark"] #mainHeaderValRow #niftyCardSub,
-[data-theme="dark"] #bankHeaderValRow #bankCardSub,
-[data-theme="dark"] .topbar-index-data.negative .index-change,
-[data-theme="dark"] .topbar-index-data.positive .index-change,
-[data-theme="dark"] #mainHeaderValRow.negative #niftyCardSub,
 [data-theme="dark"] #mainHeaderValRow.positive #niftyCardSub,
-[data-theme="dark"] #bankHeaderValRow.negative #bankCardSub,
-[data-theme="dark"] #bankHeaderValRow.positive #bankCardSub {
-  color: #94A3B8 !important;
+[data-theme="dark"] #mainHeaderValRow.negative #niftyCardSub,
+[data-theme="dark"] #bankHeaderValRow #bankCardSub,
+[data-theme="dark"] #bankHeaderValRow.positive #bankCardSub,
+[data-theme="dark"] #bankHeaderValRow.negative #bankCardSub {
+  color: #FFFFFF !important; /* Pure White in Dark Mode */
+  fill: #FFFFFF !important;
 }
 
 .topbar-index-divider {
@@ -1002,12 +1011,12 @@ a.nav-item:visited,
   font-weight: 700;
 }
 
-.index-val-row.positive {
-  color: #2DD4BF; /* High-contrast Cyan/Teal as in screenshot 1! */
+.index-val-row.positive .index-price {
+  color: #10B981 !important;
 }
 
-.index-val-row.negative {
-  color: #F87171; /* High-contrast Red as in screenshot 1! */
+.index-val-row.negative .index-price {
+  color: #EF4444 !important;
 }
 
 .index-arrow {

@@ -1,0 +1,1 @@
+import{u as e,a as r}from"./index-BoKXV38K.js";function t(){const a=e("fno_brain_enabled"),{user:u,isAdmin:n}=r()||{};return u?!!(a||typeof n=="function"&&n()):!1}function i(){return e("fno_brain_enabled")===!0}export{i as a,t as u};

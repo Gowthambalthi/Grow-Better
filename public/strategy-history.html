@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Strategy Calls & 10-Day History | Grow Better</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.10);
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.10);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.10);
+      --amber: #d97706;
+      --amber-bg: rgba(217, 119, 6, 0.10);
+      --blue: #0284c7;
+      --blue-bg: rgba(2, 132, 199, 0.10);
+      --text: #0f172a;
+      --muted: #64748b;
+      --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+    }
+    .wrap {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 20px 24px 48px;
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 4px;
+    }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #03130e;
+      border-color: var(--accent);
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .kpi-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .tabs, .pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tab, .pill {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(0, 192, 139, 0.4);
+    }
+    .pill.active {
+      background: var(--blue-bg);
+      color: var(--blue);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+    .search {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      min-width: 210px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    th {
+      text-align: left;
+      padding: 10px 10px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #f1f5f9;
+      vertical-align: middle;
+      white-space: nowrap;
+      font-size: 12.5px;
+    }
+    tr:hover td { background: #f8fafc; }
+    .strat-name {
+      white-space: normal;
+      max-width: 280px;
+      min-width: 180px;
+      line-height: 1.3;
+    }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    .mono { font-family: var(--mono); }
+    .sym-link {
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .sym-link:hover { color: var(--accent); text-decoration: underline; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--mono);
+    }
+    .b-short { background: var(--red-bg); color: var(--red); }
+    .b-long { background: var(--green-bg); color: var(--green); }
+    .b-open { background: var(--blue-bg); color: var(--blue); }
+    .b-target { background: var(--green-bg); color: var(--green); }
+    .b-sl { background: var(--red-bg); color: var(--red); }
+    .b-eod { background: var(--amber-bg); color: var(--amber); }
+    .b-good { background: var(--green-bg); color: var(--green); }
+    .b-bad { background: var(--red-bg); color: var(--red); }
+    .b-track { background: var(--amber-bg); color: var(--amber); }
+    .empty {
+      padding: 36px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .reason-cell {
+      max-width: 300px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--muted);
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h1>Live Strategy Calls &amp; 10-Day History Lab</h1>
+        <p id="subtitle">Loading live strategy tracker (09:15–15:15 IST | 09:30 Morning Report)...</p>
+      </div>
+      <div class="actions">
+        <span id="tgStatus" class="badge b-track">Telegram: Checking...</span>
+        <span id="scanMeta" style="font-size:12px;color:var(--muted);"></span>
+        <button class="btn" id="btnTg" onclick="sendTelegramReport()">Send 3:30 PM Report</button>
+        <button class="btn btn-primary" id="btnScan" onclick="runLiveScan()">Run Live Scan Now</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">Today's Live Calls</div>
+        <div class="kpi-val" id="kToday">-</div>
+        <div class="kpi-sub" id="kTodayDate">-</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total History Calls</div>
+        <div class="kpi-val" id="kTotal">-</div>
+        <div class="kpi-sub" id="kOpenClosed">-</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Win Rate</div>
+        <div class="kpi-val" id="kWR">-</div>
+        <div class="kpi-sub">Net of brokerage &amp; STT</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Profit Factor</div>
+        <div class="kpi-val" id="kPF">-</div>
+        <div class="kpi-sub">Target &ge; 1.15</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Total Net PnL (₹1L/trade)</div>
+        <div class="kpi-val" id="kPnl">-</div>
+        <div class="kpi-sub">All tracked calls</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">10-Day Evaluation</div>
+        <div class="kpi-val" id="kWindow">Day 1 / 10</div>
+        <div class="kpi-sub" id="kStartDate">-</div>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div class="tabs">
+        <button class="tab active" data-tab="leaderboard" onclick="setTab('leaderboard')">All 24 Strategies Leaderboard</button>
+        <button class="tab" data-tab="today" onclick="setTab('today')">Today's Calls</button>
+        <button class="tab" data-tab="history" onclick="setTab('history')">All Calls History</button>
+      </div>
+      <div class="pills">
+        <button class="pill active" data-filter="ALL" onclick="setFilter('ALL')">All Strategies</button>
+        <button class="pill" data-filter="intraday_15m_pdh_sweep_short" onclick="setFilter('intraday_15m_pdh_sweep_short')">Liquidity Sweep V1</button>
+        <button class="pill" data-filter="intraday_1h_big_trades_delta" onclick="setFilter('intraday_1h_big_trades_delta')">1 Hour Breakout V2</button>
+        <input class="search" id="searchBox" placeholder="Search symbol or strategy..." oninput="render()" />
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="table-wrap" id="tableContainer">
+        <div class="empty">Loading live strategy data...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let STATE = null;
+    let ACTIVE_TAB = 'leaderboard';
+    let ACTIVE_FILTER = 'ALL';
+
+    function fmtInr(v) {
+      const n = Number(v || 0);
+      const sign = n > 0 ? '+' : (n < 0 ? '-' : '');
+      return sign + '₹' + Math.abs(n).toLocaleString('en-IN', { maximumFractionDigits: 0 });
+    }
+
+    function setTab(tab) {
+      ACTIVE_TAB = tab;
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      render();
+    }
+
+    function setFilter(f) {
+      ACTIVE_FILTER = f;
+      document.querySelectorAll('.pill').forEach(b => b.classList.toggle('active', b.dataset.filter === f));
+      render();
+    }
+
+    function filterCalls(list) {
+      const q = (document.getElementById('searchBox').value || '').trim().toUpperCase();
+      return (list || []).filter(c => {
+        if (ACTIVE_FILTER === 'intraday_15m_pdh_sweep_short' && c.strategy_id !== 'intraday_15m_pdh_sweep_short') return false;
+        if (ACTIVE_FILTER === 'intraday_1h_big_trades_delta' && c.strategy_id !== 'intraday_1h_big_trades_delta') return false;
+        if (ACTIVE_FILTER.startsWith('CAT:') && c.category !== ACTIVE_FILTER.slice(4)) return false;
+        if (ACTIVE_FILTER.startsWith('SID:') && c.strategy_id !== ACTIVE_FILTER.slice(4)) return false;
+        if (q) {
+          const hay = (c.symbol + ' ' + c.strategy_name + ' ' + (c.reason || '')).toUpperCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function statusBadge(st) {
+      if (st === 'TARGET') return '<span class="badge b-target">TARGET</span>';
+      if (st === 'SL') return '<span class="badge b-sl">SL HIT</span>';
+      if (st === 'EOD_1515') return '<span class="badge b-eod">EOD 15:15</span>';
+      return '<span class="badge b-open">OPEN</span>';
+    }
+
+    function renderCallsTable(rows, emptyMsg) {
+      if (!rows.length) return `<div class="empty">${emptyMsg}</div>`;
+      const trs = rows.map(c => {
+        const pnl = Number(c.net_pnl || 0);
+        const cls = pnl > 0 ? 'pos' : (pnl < 0 ? 'neg' : '');
+        const sideCls = c.side === 'SHORT' ? 'b-short' : 'b-long';
+        const isLsv = c.strategy_id === 'intraday_15m_pdh_sweep_short';
+        const dVal = c.delta_pct !== undefined && c.delta_pct !== null ? `${c.delta_pct > 0 ? '+' : ''}${c.delta_pct}%` : '-';
+        const p1Val = c.prev_delta_pct !== undefined && c.prev_delta_pct !== null ? `${c.prev_delta_pct > 0 ? '+' : ''}${c.prev_delta_pct}%` : '-';
+        const seqArr = Array.isArray(c.prev_deltas) && c.prev_deltas.length
+          ? `[${c.prev_deltas.slice(-3).map(x => (x > 0 ? '+' : '') + x + '%').join(', ')}] → ${dVal}`
+          : (c.reason || '');
+        return `<tr>
+          <td class="mono">${c.date} ${c.time || ''}</td>
+          <td><a class="sym-link" href="https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(c.symbol)}" target="_blank" rel="noopener noreferrer">${c.symbol} ↗</a></td>
+          <td class="strat-name" style="font-weight:${isLsv ? '700' : '500'};color:${isLsv ? 'var(--accent)' : 'var(--text)'}">${c.strategy_name}</td>
+          <td>${c.category}</td>
+          <td><span class="badge ${sideCls}">${c.side}</span></td>
+          <td class="mono">${c.entry_price}</td>
+          <td class="mono">${c.stop_loss}</td>
+          <td class="mono">${c.target_price}</td>
+          <td class="mono">${c.exit_price || c.ltp || '-'}</td>
+          <td class="mono">${dVal} / ${p1Val}</td>
+          <td>${statusBadge(c.status)}</td>
+          <td class="mono ${cls}" style="font-weight:700">${fmtInr(pnl)} (${Number(c.return_pct || 0) >= 0 ? '+' : ''}${c.return_pct || 0}%)</td>
+          <td class="reason-cell" title="${(c.reason || '').replace(/"/g, '&quot;')}">${seqArr}</td>
+        </tr>`;
+      }).join('');
+      return `<table>
+        <thead><tr>
+          <th>Date / Time</th><th>Symbol</th><th>Strategy</th><th>Category</th><th>Side</th>
+          <th>Entry</th><th>SL</th><th>Target</th><th>Live / Exit</th><th>Delta (S/P1)</th><th>Status</th><th>Net PnL</th><th>Order Flow (Prev3 → Sweep)</th>
+        </tr></thead>
+        <tbody>${trs}</tbody>
+      </table>`;
+    }
+
+    function renderLeaderboard(rows) {
+      if (!rows || !rows.length) return '<div class="empty">No strategy leaderboard data yet.</div>';
+      const trs = rows.map(r => {
+        const pnl = Number(r.total_net_pnl || 0);
+        const cls = pnl > 0 ? 'pos' : (pnl < 0 ? 'neg' : '');
+        const vCls = r.verdict === 'ACTING GOOD' ? 'b-good' : (r.verdict === 'UNDERPERFORMING' ? 'b-bad' : 'b-track');
+        const isLsv = r.strategy_id === 'intraday_15m_pdh_sweep_short';
+        const btStr = r.bt_return_pct != null
+          ? `<span class="${Number(r.bt_return_pct) >= 0 ? 'pos' : 'neg'}">${Number(r.bt_return_pct) >= 0 ? '+' : ''}${Number(r.bt_return_pct).toFixed(1)}%</span> · PF ${r.bt_profit_factor ?? '—'} (${r.bt_trades ?? 0})`
+          : '—';
+        return `<tr style="cursor:pointer" onclick="ACTIVE_FILTER='SID:${r.strategy_id}';setTab('history');">
+          <td class="strat-name" style="font-weight:${isLsv ? '700' : '600'};color:${isLsv ? 'var(--accent)' : 'var(--text)'}">${r.strategy_name}</td>
+          <td>${r.category}</td>
+          <td><span class="badge ${r.side === 'SHORT' ? 'b-short' : 'b-long'}">${r.side}</span></td>
+          <td class="mono">${r.today_calls}</td>
+          <td class="mono">${r.total_calls}</td>
+          <td class="mono">${r.wins}W / ${r.losses}L</td>
+          <td class="mono">${r.win_rate_pct}%</td>
+          <td class="mono">${r.profit_factor}</td>
+          <td class="mono ${cls}" style="font-weight:700">${fmtInr(pnl)}</td>
+          <td class="mono">${r.avg_return_pct >= 0 ? '+' : ''}${r.avg_return_pct}%</td>
+          <td class="mono" style="font-size:11px;">${btStr}</td>
+          <td><span class="badge ${vCls}">${r.verdict}</span></td>
+        </tr>`;
+      }).join('');
+      return `<table>
+        <thead><tr>
+          <th>Strategy (Click to Filter Calls)</th><th>Category</th><th>Side</th><th>Today</th>
+          <th>Total Calls</th><th>W / L</th><th>Win Rate</th><th>Profit Factor</th><th>Net PnL</th><th>Avg Ret</th><th>Backtest (2024-26)</th><th>10-Day Verdict</th>
+        </tr></thead>
+        <tbody>${trs}</tbody>
+      </table>`;
+    }
+
+    function computeSummary(list, todayList) {
+      const total = list.length;
+      const openC = list.filter(c => c.status === 'OPEN').length;
+      const closedList = list.filter(c => c.status !== 'OPEN');
+      const evalPool = list;
+      const wins = evalPool.filter(c => Number(c.net_pnl || 0) > 0);
+      const losses = evalPool.filter(c => Number(c.net_pnl || 0) < 0);
+      const gw = wins.reduce((a, c) => a + Number(c.net_pnl || 0), 0);
+      const gl = Math.abs(losses.reduce((a, c) => a + Number(c.net_pnl || 0), 0));
+      const netPnl = list.reduce((a, c) => a + Number(c.net_pnl || 0), 0);
+      return {
+        today_calls: todayList.length,
+        total_calls: total,
+        open_calls: openC,
+        closed_calls: closedList.length,
+        win_rate_pct: evalPool.length ? (wins.length / evalPool.length * 100).toFixed(1) : '0.0',
+        profit_factor: gl > 0 ? (gw / gl).toFixed(2) : (gw > 0 ? '99.0' : '0.0'),
+        total_net_pnl: netPnl,
+      };
+    }
+
+    function render() {
+      if (!STATE) return;
+      const filteredToday = filterCalls(STATE.today_calls);
+      const filteredHist = filterCalls(STATE.history_calls);
+      const s = (ACTIVE_FILTER === 'ALL' && !(document.getElementById('searchBox').value || '').trim())
+        ? (STATE.summary || {})
+        : computeSummary(filteredHist, filteredToday);
+
+      document.getElementById('subtitle').textContent =
+        `Live 09:15–15:15 IST | 09:30 & 15:30 Telegram Reports | Tracking Liquidity Sweep V1 + ${(STATE.leaderboard || []).length} Strategies`;
+      const tgEl = document.getElementById('tgStatus');
+      if (tgEl) {
+        tgEl.textContent = STATE.telegram_connected ? 'Telegram: Connected' : 'Telegram: Not Set';
+        tgEl.className = 'badge ' + (STATE.telegram_connected ? 'b-good' : 'b-bad');
+      }
+      document.getElementById('scanMeta').textContent = STATE.last_scan_at ? `Last scan: ${STATE.last_scan_at}` : '';
+
+      document.getElementById('kToday').textContent = s.today_calls ?? 0;
+      document.getElementById('kTodayDate').textContent = `Session: ${STATE.today_date}`;
+      document.getElementById('kTotal').textContent = s.total_calls ?? 0;
+      document.getElementById('kOpenClosed').textContent = `${s.open_calls ?? 0} Open · ${s.closed_calls ?? 0} Closed`;
+      document.getElementById('kWR').textContent = `${s.win_rate_pct ?? 0}%`;
+      document.getElementById('kPF').textContent = s.profit_factor ?? 0;
+      const pnlEl = document.getElementById('kPnl');
+      pnlEl.textContent = fmtInr(s.total_net_pnl);
+      pnlEl.className = 'kpi-val ' + (Number(s.total_net_pnl || 0) >= 0 ? 'pos' : 'neg');
+      document.getElementById('kWindow').textContent = `Day ${STATE.days_elapsed || 1} / ${STATE.evaluation_window_days || 10}`;
+      document.getElementById('kStartDate').textContent = `Started: ${STATE.tracking_start_date}`;
+
+      const box = document.getElementById('tableContainer');
+      if (ACTIVE_TAB === 'today') {
+        box.innerHTML = renderCallsTable(filteredToday, 'No calls triggered today for this filter yet. Click "Run Live Scan Now" to scan live data.');
+      } else if (ACTIVE_TAB === 'history') {
+        box.innerHTML = renderCallsTable(filteredHist, 'No historical calls found for this filter.');
+      } else {
+        box.innerHTML = renderLeaderboard(STATE.leaderboard);
+      }
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch('/api/strategies/live-history');
+        STATE = await res.json();
+        render();
+      } catch (e) {
+        document.getElementById('tableContainer').innerHTML = `<div class="empty">Error loading live history: ${e}</div>`;
+      }
+    }
+
+    async function sendTelegramReport() {
+      const btn = document.getElementById('btnTg');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        const res = await fetch('/api/strategies/telegram-report', { method: 'POST' });
+        const d = await res.json();
+        btn.textContent = d.sent ? 'Report Sent!' : 'Send Failed';
+        setTimeout(() => { btn.textContent = 'Send 3:30 PM Report'; btn.disabled = false; }, 2500);
+      } catch (e) {
+        btn.textContent = 'Send 3:30 PM Report';
+        btn.disabled = false;
+      }
+    }
+
+    async function runLiveScan() {
+      const btn = document.getElementById('btnScan');
+      btn.disabled = true;
+      btn.textContent = 'Scanning Live Data...';
+      try {
+        const res = await fetch('/api/strategies/live-scan', { method: 'POST' });
+        STATE = await res.json();
+        render();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Run Live Scan Now';
+      }
+    }
+
+    loadData();
+    setInterval(loadData, 10000);
+  </script>
+  <script src="/gb-shell.js"></script>
+</body>
+</html>

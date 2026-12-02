@@ -1,0 +1,328 @@
+/* FnoBrain-B5zOuVLK.css — Clean Institutional Light Theme for F&O Brain */
+.fnob, .fnob-page {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 12px 16px 32px;
+  color: #0f172a;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fnob-head, .fnob-bar, .fnob-tbar, .fnob-timebar, .fnob-board-bar, .fnob-cardsbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fnob-head {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 18px;
+}
+
+.fnob-head h1, .fnob-head h2 {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #0f172a;
+  margin: 0;
+}
+
+.fnob-vtabs, .fnob-wchips, .fnob-pins, .fnob-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.fnob-chip, .fnob-pick, .fnob-live-btn, .fnob-livebtn, .fnob-help, .fnob button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.fnob-chip:hover, .fnob-pick:hover, .fnob button:hover {
+  border-color: #00a86b;
+  color: #0f172a;
+}
+
+.fnob-chip.active, .fnob-chip.on, .fnob-chip[aria-pressed="true"], .fnob-pick.active, .fnob-pick.on, .fnob-live-btn.active, .fnob-live-btn.on, .fnob button.on {
+  background: rgba(0, 168, 107, 0.14);
+  border-color: #00a86b;
+  color: #047857;
+}
+
+.fnob-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.fnob-ic, .fnob-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.fnob-ic-text {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #334155;
+}
+
+.fnob-ic-ladder, .fnob-ladder {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fnob-idx, .fnob-ixc {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.fnob-pinc {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fnob-pin {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  width: auto !important;
+  height: auto !important;
+}
+
+.fnob-pin * {
+  width: auto !important;
+  height: auto !important;
+}
+
+.fnob-pin-expired { opacity: 0.6; }
+
+.fnob-board-wrap {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.fnob-board {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+  gap: 14px;
+  width: 100% !important;
+  max-width: 100% !important;
+  overflow: hidden !important;
+}
+
+.fnob-board > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow: hidden !important;
+}
+
+.fnob-ladder {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 8px;
+  width: 100% !important;
+}
+
+.fnob-pins {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 8px;
+}
+
+.fnob-cd, .fnob-phone-cards > button, .fnob-board button {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  height: auto !important;
+  min-height: 0 !important;
+  align-items: flex-start;
+  text-align: left;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fnob-phone-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.fnob-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.fnob-srow, .fnob-legendrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 12px;
+}
+
+.fnob-story {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #1e293b;
+}
+
+.fnob-story-nums {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.fnob-feed, .fnob-feedc {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fnob-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: #475569;
+}
+
+.fnob-cv, .fnob-mcv {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.fnob-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.fnob-modal-body {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  max-width: 960px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.2);
+}
+
+.fnob-mhd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 14px;
+}
+
+.fnob-mbd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.fnob-mchart { flex: 1 1 520px; }
+.fnob-mside { flex: 0 0 260px; display: flex; flex-direction: column; gap: 10px; }
+
+.fnob-note, .fnob-mnote, .fnob-oi-since, .fnob-quiet {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.fnob-toasts {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  z-index: 9600;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fnob-toast2 {
+  background: #0f172a;
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+}

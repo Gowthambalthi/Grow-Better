@@ -1,0 +1,226 @@
+/* ==========================================================================
+   Drawing Toolbar - TradingView Pro Vertical Palette Styles
+   ========================================================================== */
+
+.drawing-toolbar {
+  width: 44px !important;
+  min-width: 44px !important;
+  max-width: 44px !important;
+  height: 100% !important;
+  background: #090d16 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.08) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  padding: 8px 0 !important;
+  box-sizing: border-box !important;
+  z-index: 20 !important;
+  user-select: none !important;
+  flex-shrink: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  scrollbar-width: none !important;
+}
+
+.drawing-toolbar::-webkit-scrollbar {
+  display: none !important;
+}
+
+.toolbar-container {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+  gap: 3px !important;
+  box-sizing: border-box !important;
+}
+
+.toolbar-family {
+  position: relative !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  width: 100% !important;
+}
+
+.toolbar-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  margin: 1px auto !important;
+  border-radius: 6px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #94a3b8 !important;
+  cursor: pointer !important;
+  position: relative !important;
+  transition: all 0.15s ease !important;
+  box-sizing: border-box !important;
+}
+
+.toolbar-btn:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f8fafc !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.toolbar-btn.active {
+  background: rgba(56, 189, 248, 0.15) !important;
+  color: #38bdf8 !important;
+  border-color: rgba(56, 189, 248, 0.4) !important;
+}
+
+.toolbar-btn svg {
+  width: 16px !important;
+  height: 16px !important;
+  max-width: 16px !important;
+  max-height: 16px !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+/* Tool family tiny caret at bottom right corner */
+.family-caret {
+  position: absolute !important;
+  right: 2px !important;
+  bottom: 2px !important;
+  width: 0 !important;
+  height: 0 !important;
+  border-style: solid !important;
+  border-width: 0 0 3.5px 3.5px !important;
+  border-color: transparent transparent rgba(148, 163, 184, 0.7) transparent !important;
+  pointer-events: none !important;
+}
+
+.toolbar-btn.active .family-caret {
+  border-color: transparent transparent #38bdf8 transparent !important;
+}
+
+/* Separator line between tool groups */
+.toolbar-separator {
+  width: 22px !important;
+  height: 1px !important;
+  min-height: 1px !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  margin: 4px auto !important;
+  flex-shrink: 0 !important;
+}
+
+/* Tool icon fallback span (e.g. 'T') */
+.tool-icon {
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  color: inherit !important;
+}
+
+/* Toolbar Flyout Sub-menu (portaled to document.body) */
+.toolbar-flyout {
+  position: fixed !important;
+  z-index: 99999 !important;
+  background: #0f172a !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.5) !important;
+  padding: 5px !important;
+  min-width: 150px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  backdrop-filter: blur(8px) !important;
+  animation: vlFlyoutFadeIn 0.12s ease-out !important;
+}
+
+@keyframes vlFlyoutFadeIn {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.flyout-title {
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.06em !important;
+  color: #64748b !important;
+  padding: 4px 8px 3px 8px !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+  margin-bottom: 3px !important;
+}
+
+.flyout-item {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  padding: 6px 10px !important;
+  border-radius: 5px !important;
+  border: none !important;
+  background: transparent !important;
+  color: #cbd5e1 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  transition: all 0.12s ease !important;
+  box-sizing: border-box !important;
+}
+
+.flyout-item:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #f8fafc !important;
+}
+
+.flyout-item.active {
+  background: rgba(56, 189, 248, 0.15) !important;
+  color: #38bdf8 !important;
+}
+
+.flyout-item svg {
+  width: 15px !important;
+  height: 15px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Floating Tooltip */
+.toolbar-tip {
+  position: fixed !important;
+  z-index: 100000 !important;
+  background: #1e293b !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 5px !important;
+  padding: 4px 8px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #f8fafc !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  transform: translateY(-50%) !important;
+}
+
+/* Chart Container layout integration */
+.chart-section-with-toolbar {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: stretch !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  position: relative !important;
+}
+
+.chart-content {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  overflow: hidden !important;
+  position: relative !important;
+}

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake gap · intraday study</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--up:#16a34a;--dn:#dc2626}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Avenir,Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 22px 56px}
+  h1{font-size:24px;margin:0 0 6px}
+  .sub{color:var(--mut);margin:0 0 14px;max-width:900px}
+  .meta{color:var(--mut);font-size:12px;margin:0 0 18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 12px;margin:0 0 18px}
+  .card h2{font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:#64748b;font-weight:700;margin:14px 0 4px}
+  .card .note{color:#94a3b8;font-size:12px;margin:0 0 6px}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8;font-weight:600;padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:9px 6px;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums;vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  td.num,th.num{text-align:right;white-space:nowrap}
+  .name{font-weight:650}
+  .tag{display:inline-block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8;margin-left:8px;font-weight:600}
+  .fit{margin:1px 0 0 0;font-size:11.5px;color:#94a3b8}
+  .wr{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;
+      font-size:11px;font-weight:700;letter-spacing:.02em;border:1px solid var(--line);background:#f8fafc;color:var(--mut)}
+  .wr.good{color:#15803d;border-color:#bbf7d0;background:#f0fdf4}
+  .wr.bad{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
+  .pos{color:var(--up);font-weight:600} .neg{color:var(--dn);font-weight:600}
+  .muted{color:#94a3b8}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 6px}
+  .stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .stat .k{font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8;font-weight:600}
+  .stat .v{font-size:21px;font-weight:700;margin:3px 0 1px;font-variant-numeric:tabular-nums}
+  .stat .d{font-size:11.5px;color:var(--mut)}
+  .verdict{margin:0 0 16px;padding:12px 14px;border-radius:11px;border:1px solid var(--line);background:#f8fafc;font-size:13px;color:#334155}
+  .verdict.good{border-color:#bbf7d0;background:#f0fdf4;color:#166534}
+  .verdict.bad{border-color:#fecaca;background:#fef2f2;color:#991b1b}
+  .sym{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .sym h3{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8;margin:12px 0 4px;font-weight:700}
+  .empty{color:var(--mut);padding:18px 6px}
+  @media (max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sym{grid-template-columns:1fr}}
+  @media (max-width:720px){th.hide,td.hide{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Fake gap — does it work intraday?</h1>
+  <p class="sub">A "fake gap" is an opening gap that does not hold: price gaps away from the previous
+    close and then trades back through it. This page tests that idea on real 1-minute NSE bars only —
+    fade the gap (short a gap-up, long a gap-down) at the open, and compare entering at <b>09:15</b>
+    against waiting for the gap to fill by <b>09:30</b>, 09:45 or 10:00. Every number is measured from
+    the stored 1-minute corpus; nothing is simulated or filled in.</p>
+  <p class="meta" id="meta">loading…</p>
+
+  <div id="summary"></div>
+
+  <div class="card">
+    <h2>Entry timing</h2>
+    <p class="note">Same gap-days, different entry. "Fade" = trade against the gap; "momentum" = trade with it.
+      Net is after the round-trip cost below. Win rate is the share of trades closed in profit.</p>
+    <table>
+      <thead><tr>
+        <th>Variant</th><th class="num">Trades</th><th class="num">Win</th>
+        <th class="num">Avg net</th><th class="num">PF</th><th class="num hide">Σ net %</th>
+      </tr></thead>
+      <tbody id="runs"><tr><td class="empty" colspan="6">loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Gap size</h2>
+    <p class="note">Bigger gaps fill less often, but pay more when they do fade. Fill rate is the share of
+      gap-days where price traded back to the previous close by that time.</p>
+    <table>
+      <thead><tr>
+        <th>Gap</th><th class="num">Days</th><th class="num">Filled by 09:30</th><th class="num hide">Filled by close</th>
+        <th class="num">09:15 fade PF</th><th class="num hide">09:15 avg</th>
+        <th class="num">09:30 filled PF</th><th class="num hide">09:30 avg</th>
+      </tr></thead>
+      <tbody id="buckets"><tr><td class="empty" colspan="8">loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Year by year</h2>
+    <p class="note">The same two entries, split by calendar year. A study that only works in one year is not an edge.</p>
+    <table>
+      <thead><tr>
+        <th>Year</th>
+        <th class="num">09:15 fade PF</th><th class="num hide">09:15 avg net</th><th class="num hide">09:15 trades</th>
+        <th class="num">09:30 filled PF</th><th class="num hide">09:30 avg net</th><th class="num hide">09:30 trades</th>
+      </tr></thead>
+      <tbody id="years"><tr><td class="empty" colspan="7">loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>2026 by gap size</h2>
+    <p class="note">The most recent year on its own — this is what a live book would have traded.</p>
+    <table>
+      <thead><tr>
+        <th>Gap</th><th class="num">09:15 trades</th><th class="num">09:15 avg net</th><th class="num">09:15 PF</th>
+        <th class="num">09:30 filled trades</th><th class="num">09:30 avg net</th><th class="num">09:30 PF</th>
+      </tr></thead>
+      <tbody id="y2026"><tr><td class="empty" colspan="7">loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Long vs short</h2>
+    <p class="note">A gap-up is faded with a short and a gap-down with a long; the two sides are not equally good.</p>
+    <table>
+      <thead><tr>
+        <th>Variant</th><th>Side</th><th class="num">Trades</th><th class="num">Win</th>
+        <th class="num">Avg net</th><th class="num">PF</th><th class="num hide">Σ net %</th>
+      </tr></thead>
+      <tbody id="sides"><tr><td class="empty" colspan="7">loading…</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Where it worked</h2>
+    <p class="note" id="symnote">Best and worst symbols for the 09:15 fade to close.</p>
+    <div class="sym">
+      <div><h3>Best</h3><table><tbody id="best"></tbody></table></div>
+      <div><h3>Worst</h3><table><tbody id="worst"></tbody></table></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const num = v => (v === null || v === undefined || !isFinite(Number(v))) ? null : Number(v);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = (v, dec) => v === null ? "—" : (v >= 0 ? "+" : "") + v.toFixed(dec ?? 2) + "%";
+const signed = (v, dec) => v === null ? "—" : '<span class="' + (v >= 0 ? "pos" : "neg") + '">' + pct(v, dec) + "</span>";
+const pfCell = v => v === null ? "—" : '<span class="' + (v >= 1 ? "pos" : "neg") + '">' + v.toFixed(2) + "</span>";
+const intf = v => v === null ? "—" : Number(v).toLocaleString("en-IN");
+function winBadge(w){
+  if (w === null) return "—";
+  const cls = w >= 50 ? "good" : (w < 45 ? "bad" : "");
+  return '<span class="wr ' + cls + '">' + w.toFixed(1) + "%</span>";
+}
+
+// Labels are descriptions of a run id, never new numbers.
+const META = {
+  fade_0915_close:    {label:"Fade at 09:15 → close", group:"09:15 entry"},
+  fade_0915_1100:     {label:"Fade at 09:15 → 11:00", group:"09:15 entry"},
+  fade_0915_1300:     {label:"Fade at 09:15 → 13:00", group:"09:15 entry"},
+  fade_0915_1pct:     {label:"Fade at 09:15, +1% target", group:"09:15 entry"},
+  fade_0930_fill_close:{label:"Fade at 09:30, only if gap filled → close", group:"After the gap fills"},
+  fade_0930_fill_1pct:{label:"Fade at 09:30, only if gap filled, +1% target", group:"After the gap fills"},
+  fade_0945_fill_close:{label:"Fade at 09:45, only if gap filled → close", group:"After the gap fills"},
+  fade_0945_fill_1pct:{label:"Fade at 09:45, only if gap filled, +1% target", group:"After the gap fills"},
+  fade_1000_fill_close:{label:"Fade at 10:00, only if gap filled → close", group:"After the gap fills"},
+  fade_1000_fill_1pct:{label:"Fade at 10:00, only if gap filled, +1% target", group:"After the gap fills"},
+  momo_0930_open_close:{label:"Momentum at 09:30 → close", group:"Momentum (trade with the gap)"},
+  momo_0930_open_1pct:{label:"Momentum at 09:30, +1% target", group:"Momentum (trade with the gap)"},
+  momo_1000_open_close:{label:"Momentum at 10:00 → close", group:"Momentum (trade with the gap)"},
+  momo_1000_open_1pct:{label:"Momentum at 10:00, +1% target", group:"Momentum (trade with the gap)"}
+};
+const GROUPS = ["09:15 entry","After the gap fills","Momentum (trade with the gap)"];
+
+function statCard(k, v, d){
+  return '<div class="stat"><div class="k">' + esc(k) + '</div><div class="v">' + v + '</div><div class="d">' + d + "</div></div>";
+}
+
+function runRow(id, r){
+  const m = META[id] || {label:id.replace(/_/g, " ")};
+  return "<tr><td><span class=\"name\">" + esc(m.label) + "</span></td>" +
+    '<td class="num">' + intf(num(r.n)) + "</td>" +
+    '<td class="num">' + winBadge(num(r.win_rate)) + "</td>" +
+    '<td class="num">' + signed(num(r.avg_net_pct), 3) + "</td>" +
+    '<td class="num">' + pfCell(num(r.profit_factor)) + "</td>" +
+    '<td class="num hide">' + signed(num(r.total_net_pct), 0) + "</td></tr>";
+}
+
+function renderRuns(d){
+  const body = document.getElementById("runs");
+  const runs = d.runs || {};
+  let html = "";
+  GROUPS.forEach((g, i) => {
+    const ids = Object.keys(runs).filter(id => (META[id] || {}).group === g);
+    if (!ids.length) return;
+    html += '<tr><td colspan="6" style="padding-top:' + (i ? 14 : 6) + 'px"><span class="tag" style="margin-left:0">' + esc(g) + "</span></td></tr>";
+    ids.forEach(id => { html += runRow(id, runs[id]); });
+  });
+  body.innerHTML = html || '<tr><td class="empty" colspan="6">no runs stored</td></tr>';
+  return runs;
+}
+
+function renderBuckets(d){
+  const body = document.getElementById("buckets");
+  const fill = d.fill_rate_by_size || {}, bs = d.by_gap_size || {};
+  const keys = Object.keys(fill).length ? Object.keys(fill) : Object.keys(bs);
+  if (!keys.length) { body.innerHTML = '<tr><td class="empty" colspan="8">no size breakdown stored</td></tr>'; return; }
+  body.innerHTML = keys.map(k => {
+    const f = fill[k] || {}, a = (bs[k] || {}).fade_0915_close || {}, b = (bs[k] || {}).fade_0930_fill_close || {};
+    return "<tr><td><span class=\"name\">" + esc(k) + "%</span></td>" +
+      '<td class="num">' + intf(num(f.n)) + "</td>" +
+      '<td class="num">' + (num(f.by_0930_pct) === null ? "—" : num(f.by_0930_pct).toFixed(1) + "%") + "</td>" +
+      '<td class="num hide">' + (num(f.by_close_pct) === null ? "—" : num(f.by_close_pct).toFixed(1) + "%") + "</td>" +
+      '<td class="num">' + pfCell(num(a.profit_factor)) + "</td>" +
+      '<td class="num hide">' + signed(num(a.avg_net_pct), 3) + "</td>" +
+      '<td class="num">' + pfCell(num(b.profit_factor)) + "</td>" +
+      '<td class="num hide">' + signed(num(b.avg_net_pct), 3) + "</td></tr>";
+  }).join("");
+}
+
+function renderYears(d){
+  const body = document.getElementById("years");
+  const y = d.yearly || {};
+  const keys = Array.from(new Set([].concat(...Object.values(y).map(o => Object.keys(o || {}))))).sort();
+  if (!keys.length) { body.innerHTML = '<tr><td class="empty" colspan="7">no yearly split stored</td></tr>'; return; }
+  body.innerHTML = keys.map(k => {
+    const a = (y.fade_0915_close || {})[k] || {}, b = (y.fade_0930_fill_close || {})[k] || {};
+    return "<tr><td><span class=\"name\">" + esc(k) + "</span></td>" +
+      '<td class="num">' + pfCell(num(a.profit_factor)) + "</td>" +
+      '<td class="num hide">' + signed(num(a.avg_net_pct), 3) + "</td>" +
+      '<td class="num hide">' + intf(num(a.n)) + "</td>" +
+      '<td class="num">' + pfCell(num(b.profit_factor)) + "</td>" +
+      '<td class="num hide">' + signed(num(b.avg_net_pct), 3) + "</td>" +
+      '<td class="num hide">' + intf(num(b.n)) + "</td></tr>";
+  }).join("");
+}
+
+function render2026(d){
+  const body = document.getElementById("y2026");
+  const by = d.bucket_yearly || {};
+  const buckets = Array.from(new Set(Object.keys(by).map(k => k.split("|")[0])));
+  if (!buckets.length) { body.innerHTML = '<tr><td class="empty" colspan="7">no bucket-year split stored</td></tr>'; return; }
+  body.innerHTML = buckets.map(b => {
+    const a = (by[b + "|fade_0915_close"] || {})["2026"] || {};
+    const c = (by[b + "|fade_0930_fill_close"] || {})["2026"] || {};
+    return "<tr><td><span class=\"name\">" + esc(b) + "%</span></td>" +
+      '<td class="num">' + intf(num(a.n)) + "</td>" +
+      '<td class="num">' + signed(num(a.avg_net_pct), 3) + "</td>" +
+      '<td class="num">' + pfCell(num(a.profit_factor)) + "</td>" +
+      '<td class="num">' + intf(num(c.n)) + "</td>" +
+      '<td class="num">' + signed(num(c.avg_net_pct), 3) + "</td>" +
+      '<td class="num">' + pfCell(num(c.profit_factor)) + "</td></tr>";
+  }).join("");
+}
+
+function renderSides(d){
+  const body = document.getElementById("sides");
+  const s = d.sides || {};
+  const ids = ["fade_0915_close", "fade_0915_1300"].filter(id => s[id]);
+  if (!ids.length) { body.innerHTML = '<tr><td class="empty" colspan="7">no side split stored</td></tr>'; return; }
+  let html = "";
+  ids.forEach((id, i) => {
+    html += '<tr><td colspan="7" style="padding-top:' + (i ? 12 : 4) + 'px"><span class="tag" style="margin-left:0">' + esc((META[id] || {}).label || id) + "</span></td></tr>";
+    ["long", "short"].forEach(side => {
+      const r = s[id][side]; if (!r) return;
+      html += "<tr><td class=\"muted\">" + (side === "long" ? "Long the gap-down" : "Short the gap-up") + "</td><td>" + side + "</td>" +
+        '<td class="num">' + intf(num(r.n)) + "</td>" +
+        '<td class="num">' + winBadge(num(r.win_rate)) + "</td>" +
+        '<td class="num">' + signed(num(r.avg_net_pct), 3) + "</td>" +
+        '<td class="num">' + pfCell(num(r.profit_factor)) + "</td>" +
+        '<td class="num hide">' + signed(num(r.total_net_pct), 0) + "</td></tr>";
+    });
+  });
+  body.innerHTML = html;
+}
+
+function renderSymbols(d){
+  const set = (d.symbols || {}).fade_0915_close || {};
+  const fill = (el, list, good) => {
+    if (!list || !list.length) { el.innerHTML = '<tr><td class="empty">none stored</td></tr>'; return; }
+    el.innerHTML = list.slice(0, 8).map(([sym, arr]) => {
+      const n = num(arr && arr[0]), net = num(arr && arr[1]);
+      return "<tr><td><span class=\"name\">" + esc(sym) + '</span><span class="fit">' + (n === null ? "" : n + " trades") + "</span></td>" +
+        '<td class="num">' + signed(net, 1) + "</td></tr>";
+    }).join("");
+  };
+  fill(document.getElementById("best"), set.best);
+  fill(document.getElementById("worst"), set.worst);
+}
+
+function renderSummary(d){
+  const runs = d.runs || {};
+  const a = runs.fade_0915_close || {}, b = runs.fade_0930_fill_close || {};
+  const el = document.getElementById("summary");
+  const pfA = num(a.profit_factor), pfB = num(b.profit_factor);
+  const cards = '<div class="stats">' +
+    statCard("09:15 fade, PF", pfCell(pfA), signed(num(a.avg_net_pct), 3) + " avg · " + intf(num(a.n)) + " trades") +
+    statCard("09:30 confirmed, PF", pfCell(pfB), signed(num(b.avg_net_pct), 3) + " avg · " + intf(num(b.n)) + " trades") +
+    statCard("Gap-days tested", intf(num(d.gap_days)), (d.corpus || "") ) +
+    statCard("Cost assumed", (num(d.cost_pct_round_trip) === null ? "—" : d.cost_pct_round_trip.toFixed(2) + "%"), "round trip, net of this") +
+  "</div>";
+  let cls = "", text;
+  if (pfA === null) { text = "No measured 09:15 run, so there is nothing to recommend."; }
+  else if (pfA >= 1.1 && (pfB === null || pfB < 1)) {
+    cls = "good";
+    text = "The edge belongs to the 09:15 entry alone: fading the gap immediately is profitable at a " +
+      pfA.toFixed(3) + " profit factor, while waiting for the gap to fill by 09:30 turns it into a loss" +
+      (pfB === null ? "." : " (" + pfB.toFixed(3) + ").") +
+      " Confirmation costs the whole edge — the fill is the move you needed to sell into, not a signal to enter.";
+  } else if (pfA >= 1.1 && pfB >= 1.1) {
+    cls = "good"; text = "Both entries clear break-even here (" + pfA.toFixed(3) + " vs " + pfB.toFixed(3) + "); prefer the stronger one.";
+  } else if (pfA >= 0.95) {
+    text = "The 09:15 fade is only break-even at a " + pfA.toFixed(3) + " profit factor — not enough to trade after real slippage.";
+  } else {
+    cls = "bad"; text = "The 09:15 fade loses at a " + pfA.toFixed(3) + " profit factor on this corpus; the fake-gap idea does not survive costs as tested.";
+  }
+  el.innerHTML = cards + '<div class="verdict ' + cls + '">' + esc(text) + "</div>";
+}
+
+function renderMeta(d){
+  const parts = [];
+  if (d.corpus) parts.push(esc(d.corpus));
+  if (num(d.min_gap_pct) !== null) parts.push("gaps ≥ " + d.min_gap_pct + "% from previous close");
+  if (num(d.min_day_turnover) !== null) parts.push("≥ ₹" + (d.min_day_turnover / 1e7).toFixed(0) + " Cr prior-day turnover");
+  if (num(d.cost_pct_round_trip) !== null) parts.push("cost " + d.cost_pct_round_trip.toFixed(2) + "% round trip");
+  if (d.generatedAt) parts.push("generated " + new Date(d.generatedAt).toLocaleString());
+  document.getElementById("meta").innerHTML = parts.join(" · ");
+}
+
+async function load(){
+  try {
+    const r = await fetch("gap_study.json", {headers: {accept: "application/json"}});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const d = await r.json();
+    renderMeta(d);
+    renderSummary(d);
+    renderRuns(d);
+    renderBuckets(d);
+    renderYears(d);
+    render2026(d);
+    renderSides(d);
+    renderSymbols(d);
+    document.getElementById("symnote").textContent =
+      "Best and worst symbols for the 09:15 fade to close, by summed net % (one unit per trade). " +
+      "ETF names dominate both ends — that is a liquidity artefact of the corpus, not a stock-picking edge.";
+  } catch (err) {
+    document.getElementById("meta").textContent = "Could not read gap_study.json: " + err.message;
+    ["runs","buckets","years","y2026","sides"].forEach(id => {
+      const el = document.getElementById(id); if (el) el.innerHTML = '<tr><td class="empty" colspan="7">no data</td></tr>';
+    });
+  }
+}
+load();
+</script>
+</body>
+</html>

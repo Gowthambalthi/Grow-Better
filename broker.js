@@ -31,7 +31,8 @@ class Broker extends EventEmitter {
     super();
     this.brokerName = brokerName; // 'angelone' | 'groww'
     this.session = null;
-    this._feed = null;
+    this._feeds = [null, null, null]; // 3 simultaneous WebSockets for Angel One (Indices, Options, Universe)
+    this._feed = null; // backward compatibility: points to _feeds[0]
     this._orderFeed = null;
     this._holdings = null;
     this._trading = null;
@@ -106,17 +107,14 @@ class Broker extends EventEmitter {
     return this._gtt || null;
   }
 
-  /** Angel One: subscribeLiveAngel(['2885']) or subscribeLiveAngel([{ exchangeType: 1, tokens: [...] }, ...]) */
-  subscribeLiveAngel(tokenList, { exchangeType = EXCHANGE_TYPE.NSE_CM, mode = MODE.LTP, correlationId = 'sub1' } = {}) {
+  /**
+   * Angel One Multi-WebSocket Live Streaming (supports up to 3 simultaneous connections)
+   * Socket 0 (ws_indices_scalp): Core Indices (NIFTY, BANKNIFTY, SENSEX) and fast scalp tape
+   * Socket 1 (ws_options_strangle): F&O Derivatives (NSE_FO) Strangle legs & options chain
+   * Socket 2 (ws_universe_catalysts): Stock Universe (NSE_CM) & Live News Catalysts
+   */
+  subscribeLiveAngel(tokenList, { exchangeType = EXCHANGE_TYPE.NSE_CM, mode = MODE.LTP, correlationId = 'sub1', socketIndex = undefined } = {}) {
     this._assertLoggedIn();
-    // VALIDATE AT THE SOCKET BOUNDARY — LOUDLY. Angel parses `mode` and `exchange_seg` as
-    // NUMBERS on the wire frame. An HTTP caller sending `"mode": "3"` would otherwise be
-    // forwarded as a string, the frame gets mis-parsed or dropped, the endpoint still answers
-    // 200 — and the observable symptom is once again "Angel One is not connecting for live
-    // data". So: coerce what is numeric ("3" → 3), THROW on what is not. The
-    // /api/:broker/live/subscribe route maps this throw to a 400 carrying the message, and the
-    // boot-time index subscription always passes (it sends literals). The allowed sets ARE the
-    // enums, not copies of them, so a future mode can never be falsely rejected here.
     const md = Number(mode);
     if (!Object.values(MODE).includes(md)) {
       throw new TypeError(`mode must be one of ${Object.values(MODE).join('|')} (LTP/QUOTE/SNAP_QUOTE/DEPTH), got ${JSON.stringify(mode)}`);
@@ -125,14 +123,38 @@ class Broker extends EventEmitter {
     if (!Object.values(EXCHANGE_TYPE).includes(ex)) {
       throw new TypeError(`exchangeType must be one of ${Object.values(EXCHANGE_TYPE).join('|')}, got ${JSON.stringify(exchangeType)}`);
     }
-    if (!this._feed) {
-      this._feed = new AngelMarketFeed(this.session);
-      this._feed.on('tick', (t) => this.emit('tick', t));
-      this._feed.on('error', (e) => {
-        console.error('[broker] Angel One market feed note:', e.message);
-      });
-      this._feed.connect();
+
+    // Determine target socket (0 = Indices, 1 = Options/Derivatives, 2 = Universe/Catalysts)
+    let targetIndex = socketIndex;
+    if (targetIndex === undefined || targetIndex === null) {
+      if (ex === EXCHANGE_TYPE.NSE_FO || (correlationId && correlationId.includes('opt'))) {
+        targetIndex = 1; // Dedicated Socket 2 for Options Engine
+      } else if (correlationId === 'indices' || correlationId === 'idx_cm' || correlationId === 'idx_bse' || (Array.isArray(tokenList) && tokenList.some(t => ['99926000', '99926009', '99919000'].includes(String(t))))) {
+        targetIndex = 0; // Dedicated Socket 1 for Core Indices & Scalp
+      } else {
+        targetIndex = 2; // Dedicated Socket 3 for Equities Universe & News Catalysts
+      }
     }
+    targetIndex = Math.min(Math.max(Number(targetIndex) || 0, 0), 2);
+
+    const SOCKET_NAMES = ['ws_indices_scalp', 'ws_options_strangle', 'ws_universe_catalysts'];
+
+    if (!this._feeds[targetIndex]) {
+      const feed = new AngelMarketFeed(this.session, { socketName: SOCKET_NAMES[targetIndex] });
+      feed.on('tick', (t) => {
+        t.socketIndex = targetIndex;
+        t.feedName = SOCKET_NAMES[targetIndex];
+        this.emit('tick', t);
+      });
+      feed.on('error', (e) => {
+        console.error(`[broker] Angel One market feed [${SOCKET_NAMES[targetIndex]}] note:`, e.message);
+      });
+      feed.connect();
+      this._feeds[targetIndex] = feed;
+      if (targetIndex === 0) this._feed = feed;
+    }
+
+    const feed = this._feeds[targetIndex];
     // Grouped input (the watch/MCX path) carries its OWN exchangeType per group — validate each
     // one against the same enum; flat input takes the validated top-level one.
     const grouped = Array.isArray(tokenList) && tokenList.length && typeof tokenList[0] === 'object';
@@ -145,33 +167,49 @@ class Broker extends EventEmitter {
           return { ...g, exchangeType: gex };
         })
       : [{ exchangeType: ex, tokens: tokenList }];
-    // correlationId lets a second consumer subscribe on its own MODE without
-    // disturbing the first: the feed parses lastTradedQuantity / volume / bq / sq
-    // ONLY in QUOTE or SNAP_QUOTE mode, so an LTP subscriber and a QUOTE
-    // subscriber cannot share one correlation id without fighting over mode.
-    this._feed.subscribe(correlationId, md, formatted);
+
+    feed.subscribe(correlationId, md, formatted);
   }
 
   /**
-   * FEED HEALTH, READABLE FROM OUTSIDE — null when no feed was ever opened.
-   *
-   * The market feed was private state: nothing could ask whether the socket was open, what it
-   * was subscribed to, or when it last delivered a tick. So "Angel One is not connecting for
-   * live data" could not be checked, only asserted. /api/status publishes this now.
+   * FEED HEALTH, READABLE FROM OUTSIDE — reports health of all 3 WebSockets.
    */
   feedStatus() {
-    if (!this._feed || typeof this._feed.status !== 'function') return null;
-    return this._feed.status();
+    if (this.brokerName !== 'angelone') {
+      if (!this._feed || typeof this._feed.status !== 'function') return null;
+      return this._feed.status();
+    }
+    const SOCKET_NAMES = ['ws_indices_scalp', 'ws_options_strangle', 'ws_universe_catalysts'];
+    const active = this._feeds.map((f, i) => f ? { index: i, name: SOCKET_NAMES[i], ...f.status() } : null).filter(Boolean);
+    if (!active.length) return null;
+    const isAnyConnected = this._feeds.some(f => f && f.status() && f.status().connected);
+    const primaryStatus = this._feeds[0] ? this._feeds[0].status() : (active[0] || {});
+    return {
+      ...primaryStatus,
+      connected: isAnyConnected,
+      activeSockets: active.length,
+      sockets: active,
+      totalTicks: this._feeds.reduce((sum, f) => sum + (f && f.status() ? (f.status().ticks || 0) : 0), 0)
+    };
   }
 
   /**
-   * REBUILD THE FEED SOCKET. See AngelMarketFeed.recycle() — a feed that has been displaced
-   * stays open and silent for ever, and nothing else recovers it.
+   * REBUILD THE FEED SOCKETS. Recycles all active sockets so any dead/displaced socket recovers.
    */
   recycleFeed(reason) {
-    if (!this._feed || typeof this._feed.recycle !== 'function') return false;
-    this._feed.recycle(reason);
-    return true;
+    if (this.brokerName !== 'angelone') {
+      if (!this._feed || typeof this._feed.recycle !== 'function') return false;
+      this._feed.recycle(reason);
+      return true;
+    }
+    let recycledAny = false;
+    for (const f of this._feeds) {
+      if (f && typeof f.recycle === 'function') {
+        f.recycle(reason);
+        recycledAny = true;
+      }
+    }
+    return recycledAny;
   }
 
   /** Groww: subscribeLiveGroww(['NSE_RELIANCE']) */
@@ -187,9 +225,16 @@ class Broker extends EventEmitter {
   }
 
   stopLiveFeed() {
-    if (this._feed) {
-      if (this.brokerName === 'angelone') this._feed.close();
-      else this._feed.stop();
+    if (this.brokerName === 'angelone') {
+      for (let i = 0; i < this._feeds.length; i++) {
+        if (this._feeds[i]) {
+          this._feeds[i].close();
+          this._feeds[i] = null;
+        }
+      }
+      this._feed = null;
+    } else if (this._feed) {
+      this._feed.stop();
       this._feed = null;
     }
   }

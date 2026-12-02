@@ -13,7 +13,6 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="prefetch" href="/" as="document">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/logo.png">
   <link rel="stylesheet" href="/css/style.css?v=20261114_card_final_v18">
@@ -58,6 +57,9 @@
     a { text-decoration: none; color: inherit; }
     .sidebar a, .sidebar a:hover, .sidebar a:visited, .sidebar a:focus, .sidebar a:active,
     .nav-item, .nav-item:hover, .nav-item:visited, .nav-item:focus, .nav-item:active,
+    .sidebar, aside.sidebar, .sidebar-nav { scrollbar-width: none !important; -ms-overflow-style: none !important; }
+    .sidebar::-webkit-scrollbar, aside.sidebar::-webkit-scrollbar, .sidebar-nav::-webkit-scrollbar { display: none !important; width: 0 !important; height: 0 !important; }
+    .page { max-width: 100% !important; width: 100% !important; }
     .nav-item span {
       text-decoration: none !important;
     }
@@ -271,6 +273,8 @@
     .tb-chip { font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-bright, var(--card-border)); color: var(--text-muted); background: var(--card-bg); font-family: 'JetBrains Mono', monospace; }
     .tb-chip.ok { color: #10B981; border-color: #10B981; background: rgba(16, 185, 129, 0.12); }
     .tb-chip.warn { color: #f59e0b; border-color: #f59e0b; background: rgba(245, 158, 11, 0.12); }
+    .rail-dot { width: 4px; height: 4px; border-radius: 50%; background: currentColor;
+      opacity: .28; margin: 9px auto; }
     .page { padding: 16px 20px 70px; max-width: 1800px; margin: 0 auto; width: 100%; }
     .late-entry-row {
       opacity: 0.5;
@@ -788,6 +792,13 @@
     [data-theme="dark"] .holdings-table td {
       border-color: var(--card-border) !important;
     }
+    .holdings-table {
+      min-width: 960px !important;
+      white-space: nowrap !important;
+    }
+    .holdings-table th, .holdings-table td {
+      white-space: nowrap !important;
+    }
     #view-portfolio.active, #view-orders.active, #view-positions.active, #view-strategies.active,
     #view-stock-holdings.active, #view-smart-money.active, #view-alerts.active, #view-settings.active {
       display: block !important;
@@ -813,13 +824,66 @@
         </div>
       </div>
       <nav class="sidebar-nav">
-        <a class="nav-item" href="/" data-nav="dashboard" id="navItemDashboard" style="color:#00B386;font-weight:700;">
-          <svg class="nav-icon" viewBox="0 0 24 24" style="color:#00B386;"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
-          <span style="color:#00B386;">Dashboard</span>
+        <a class="nav-item" href="#dashboard" data-nav="dashboard" id="navItemDashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span>Dashboard</span>
         </a>
         <a class="nav-item" href="#portfolio" data-nav="portfolio" id="navItemPortfolio">
           <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2v10l7.07 7.07A10 10 0 1 1 12 2Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 2A10 10 0 0 1 22 12h-10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
           <span>Portfolio</span>
+        </a>
+        <a class="nav-item" href="#market-pulse" data-nav="market-pulse" id="navItemMarketPulse">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Market Pulse</span>
+        </a>
+        <a class="nav-item" href="#custom-scanner" data-nav="custom-scanner" id="navItemCustomScanner">
+          <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Stock Scanner</span>
+        </a>
+        <a class="nav-item" href="#smart-money" data-nav="smart-money" id="navItemSmartMoney">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 17l3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>Smart Money</span>
+        </a>
+        <a class="nav-item" href="#money-flow" data-nav="money-flow" id="navItemMoneyFlow">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Money Flow</span>
+        </a>
+        <a class="nav-item" href="#order-flow" data-nav="order-flow" id="navItemVlOrderFlow">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M7 4v3m0 10v3M4.5 7h5v10h-5zM17 2v4m0 12v4M14.5 6h5v12h-5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+          <span>Charts</span>
+        </a>
+        <a class="nav-item" href="#options-lens" data-nav="options-lens" id="navItemOptionsLens">
+          <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>Option Lens</span>
+        </a>
+              <div style="height:1px;background:currentColor;opacity:.12;margin:10px 12px 8px;"></div>
+        <a class="nav-item" href="#rocket-sniper" data-nav="rocket-sniper" id="navItemRocketSniper">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>Rocket &amp; Sniper</span>
+        </a>
+        <a class="nav-item active" href="#strategies" data-nav="strategies" id="navItemStrategies">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M6 4h12v5a6 6 0 0 1-12 0V4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 5H3v3a3 3 0 0 0 3 3M18 5h3v3a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>3 Core Strategies</span>
+        </a>
+        <a class="nav-item" href="#strategy-history" data-nav="strategy-history" id="navItemStrategyHistory">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M3 3v5h5M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span>Strategy History</span>
+        </a>
+        <a class="nav-item" href="#ai-mentor" data-nav="ai-mentor" id="navItemAiMentor">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M6 12v5a6 3 0 0 0 12 0v-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>AI Mentor</span>
+        </a>
+        <a class="nav-item" href="#deepview" data-nav="deepview" id="navItemDeepView">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M14 2v6h6" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>DeepView</span>
+        </a>
+        <a class="nav-item" href="#strategy-builder" data-nav="strategy-builder" id="navItemStrategyBuilder">
+          <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="13" y="13" width="8" height="8" rx="1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>Strategy Builder</span>
+        </a>
+        <a class="nav-item" href="#fno-brain" data-nav="fno-brain" id="navItemFnoBrain">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 5a3 3 0 0 0-6 0v.5A3.5 3.5 0 0 0 4 9v1a3 3 0 0 0 1 2.2A3 3 0 0 0 6 18a3 3 0 0 0 6 0Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 5a3 3 0 0 1 6 0v.5A3.5 3.5 0 0 1 20 9v1a3 3 0 0 1-1 2.2A3 3 0 0 1 18 18a3 3 0 0 1-6 0Z" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>F&amp;O Brain</span>
         </a>
         <a class="nav-item" href="#orders" data-nav="orders" id="navItemOrders">
           <svg class="nav-icon" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -833,17 +897,9 @@
           <svg class="nav-icon" viewBox="0 0 24 24"><path d="M16 6l4 14M12 6l-4 14M8 10l8 0M4 14l16 0" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Stock Holdings</span>
         </a>
-        <a class="nav-item" href="#smart-money" data-nav="smart-money" id="navItemSmartMoney">
-          <svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 6v6l4 2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 17l3 3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <span>Smart Money</span>
-        </a>
-        <a class="nav-item" href="#individual-family" data-nav="individual-family" id="navItemIndividualFamily">
-          <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17" cy="7" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 21v-2a5 5 0 0110 0v2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 21v-1a4 4 0 014-4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-          <span>Individual / Family</span>
-        </a>
-        <a class="nav-item" href="#foreign-funds" data-nav="foreign-funds" id="navItemForeignFunds">
-          <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10A15.3 15.3 0 0112 2z" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-          <span>Foreign Funds</span>
+        <a class="nav-item" href="#mutual-funds" data-nav="mutual-funds" id="navItemMutualFunds">
+          <svg class="nav-icon" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m3 13 9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+          <span>Mutual Funds</span>
         </a>
         <a class="nav-item" href="#alerts" data-nav="alerts" id="navItemAlerts">
           <svg class="nav-icon" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 21a2.5 2.5 0 0 0 5 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
@@ -864,8 +920,12 @@
   <div class="main-col">
 
         <header class="topbar">
-      <div class="topbar-left">
-        <div class="topbar-brand-simple" data-nav="strategies" onclick="window.__switchView && window.__switchView('strategies');" title="Grow Better — Algo Terminal">
+      <div class="topbar-left" style="display:flex;align-items:center;gap:12px;">
+        <button id="topbarAlertsBtn" type="button" onclick="location.hash='#alerts';if(window.__switchView)window.__switchView('alerts');" title="Open Alerts" style="display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:8px;border:1px solid #e2e8f0;background:#f8fafc;color:#0f172a;font-size:12px;font-weight:700;cursor:pointer;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M9.5 21a2.5 2.5 0 0 0 5 0" stroke-linecap="round"/></svg>
+          <span>Alerts</span>
+        </button>
+        <div class="topbar-brand-simple" data-nav="dashboard" onclick="location.hash='#dashboard';if(window.__switchView)window.__switchView('dashboard');" title="Grow Better — Algo Terminal">
           <img src="/logo.png" alt="Grow Better" class="topbar-logo-simple">
           <span class="topbar-brand-title"><span class="brand-grow">GROW</span><span class="brand-better">BETTER</span></span>
         </div>
@@ -886,9 +946,9 @@
             <div class="topbar-index-col" id="mainHeaderTickerItem">
               <span class="topbar-index-title" id="mainHeaderIndexName" style="font-weight: 500; font-size: 12px; color: #1E293B; text-transform: uppercase;">NIFTY</span>
               <div class="topbar-index-data negative" id="mainHeaderValRow">
-                <span class="index-price" id="niftyCardValue" style="color: #D64D4D; font-weight: 600; font-size: 12.5px;">25,144.30</span>
-                <span class="topbar-index-triangle" id="mainHeaderTriangle" style="color: #D64D4D; font-size: 8px;">▼</span>
-                <span class="index-change" id="niftyCardSub" style="color: #475569; font-weight: 500; font-size: 11.5px; margin-left: 3px;">-155.05 (-0.61%)</span>
+                <span class="index-price" id="niftyCardValue" style="color: var(--text, #1E293B); font-weight: 600; font-size: 12.5px;">—</span>
+                <span class="topbar-index-triangle" id="mainHeaderTriangle" style="font-size: 8px; display: none;"></span>
+                <span class="index-change" id="niftyCardSub" style="color: var(--text-muted, #64748b); font-weight: 500; font-size: 11.5px; margin-left: 3px;">—</span>
               </div>
             </div>
 
@@ -899,9 +959,9 @@
             <div class="topbar-index-col" id="bankHeaderTickerItem">
               <span class="topbar-index-title" id="bankHeaderIndexName" style="font-weight: 500; font-size: 12px; color: #1E293B; text-transform: uppercase;">BANKNIFTY</span>
               <div class="topbar-index-data negative" id="bankHeaderValRow">
-                <span class="index-price" id="bankCardValue" style="color: #D64D4D; font-weight: 600; font-size: 12.5px;">61,034.10</span>
-                <span class="topbar-index-triangle" id="bankHeaderTriangle" style="color: #D64D4D; font-size: 8px;">▼</span>
-                <span class="index-change" id="bankCardSub" style="color: #475569; font-weight: 500; font-size: 11.5px; margin-left: 3px;">-484.40 (-0.79%)</span>
+                <span class="index-price" id="bankCardValue" style="color: var(--text, #1E293B); font-weight: 600; font-size: 12.5px;">—</span>
+                <span class="topbar-index-triangle" id="bankHeaderTriangle" style="font-size: 8px; display: none;"></span>
+                <span class="index-change" id="bankCardSub" style="color: var(--text-muted, #64748b); font-weight: 500; font-size: 11.5px; margin-left: 3px;">—</span>
               </div>
             </div>
 
@@ -994,8 +1054,8 @@
                   <span>GIFT NIFTY</span>
                 </div>
                 <div class="w-right">
-                  <span class="w-price positive" id="popGiftPrice">23,500.00</span>
-                  <span class="w-change positive" id="popGiftChange">▲ +120.00 (+0.50%)</span>
+                  <span class="w-price positive" id="popGiftPrice">25,475.00</span>
+                  <span class="w-change positive" id="popGiftChange">▲ +35.00 (+0.14%)</span>
                 </div>
               </div>
               <div class="watch-row" data-symbol="MCXGOLD" data-region="mcx" id="popoverRowMcxgold">
@@ -1039,7 +1099,6 @@
                 </div>
               </div>
             </div>
-            <div class="inder-viewall" id="inderViewAll">VIEW ALL INDICES</div>
           </div>
         </div>
 
@@ -1085,8 +1144,10 @@
 
     <div class="page">
 
+      
+
       <!-- STRATEGIES VIEW (DEFAULT) -->
-      <div id="view-strategies" class="app-view">
+<section class="view app-view" id="view-strategies" style="display:none;width:100%;">
 
   <!-- WHERE EVERY NUMBER COMES FROM. Angel One's own connection state, the tick
        capture's freshness, and the strategy scan's feed mode — so "is this live?"
@@ -1095,7 +1156,7 @@
 
 
 
-
+  <!-- Live News panel removed per user request -->
 
   <!-- ONE TABLE, BECAUSE THERE IS ONE TIER.
        This page carried three numbered tiers — TIER 1 SWING, TIER 2 INTRADAY, TIER 3 SCALPING —
@@ -1104,14 +1165,14 @@
        bigger than it is. They were removed on 2026-10-18 with GB02/SWING/CODEX. What is left is
        the one tier that actually trades, and its heading no longer claims a number. -->
   <div class="section-title" style="justify-content:space-between;flex-wrap:wrap;margin-top:28px;">
-    <span>📈 LIVE SIGNALS &amp; TRACKER — swing only (daily sessions, entry at the next session's open)</span>
+    <span>📈 LIVE SIGNALS &amp; TRACKER — the one armed tier (intraday, entry window 09:20 – 12:30 IST)</span>
     <span style="display:flex;align-items:center;gap:12px;">
-      <span style="font-size:12px;color:#4a9eff;font-weight:700;">2 swing engines — CODEX (TB01 true breakout) · SWING (SW01 ultra strict)</span>
+      <span style="font-size:12px;color:#4a9eff;font-weight:700;">2 measured engines — GB01 (5m FVG retest) · GB03a (OF03 exhaustion, SHORT side only)</span>
       <div class="view-toggle-wrap">
         <button type="button" class="view-toggle-btn active" id="idToggleCards" onclick="toggleIdView('cards')">📇 Cards View</button>
         <button type="button" class="view-toggle-btn" id="idToggleTable" onclick="toggleIdView('table')">📋 Table View</button>
       </div>
-      <button id="expand_swing" class="tier-expand" type="button" onclick="openTierModal('swing')">⤢ Today's calls</button>
+      <button id="expand_intraday" class="tier-expand" type="button" onclick="openTierModal('intraday')">⤢ Today's calls</button>
     </span>
   </div>
   <div id="intradayBoardCards" class="calls-card-grid" style="margin-top:12px;"></div>
@@ -1402,7 +1463,7 @@
         </tbody>
       </table>
       <!-- STRATEGY SHOWDOWN — CANDIDATE RULE SETS, MEASURED ON OUR OWN SESSIONS.
-           Source: docs/measurements/scratch/strategy_showdown.js -> data/orderflow/strategy_showdown.json ->
+           Source: scratch/strategy_showdown.js -> data/orderflow/strategy_showdown.json ->
            /api/strategy-showdown. It exists so a research claim cannot become a strategy by
            being repeated: every row is a rule set run causally over the same sessions with
            stop-first resolution and cost friction, scored on the past five sessions (primary)
@@ -1493,7 +1554,9 @@
       </table>
     </div>
   </div>
-      </div><!-- /#view-strategies -->
+      </section><!-- /#view-strategies -->
+
+      <!-- PORTFOLIO VIEW -->
 
       <!-- PORTFOLIO VIEW -->
       <section class="view" id="view-portfolio" style="display:none;width:100%;">
@@ -2276,11 +2339,81 @@
           </div>
         </div>
 
-<!-- ================= ALERTS VIEW ================= -->
-<section class="view" id="view-alerts">
-          <h1 class="view-title">Price Alerts</h1>
-          <div class="empty-state" style="margin-top:16px;">Price &amp; indicator alert triggers view.</div>
-        </section>
+<!-- ================= ALERTS VIEW: FLASH NEWS & REACTION DATABASE ================= -->
+<section class="view" id="view-alerts" style="padding: 16px 24px;">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px; flex-wrap:wrap; gap:12px;">
+    <div>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <span style="font-size:22px;">📰</span>
+        <h1 class="view-title" style="margin:0; font-size:20px; font-weight:800;">Flash News &amp; Stock Reaction Database</h1>
+        <span id="alertsDbBadge" style="font-size:11px; font-weight:700; background:#e0f2fe; color:#0284c7; padding:2px 8px; border-radius:12px;">Loading...</span>
+      </div>
+      <p style="margin:4px 0 0; font-size:12.5px; color:var(--text-muted, #64748b);">
+        Historical &amp; live audit database: review how stocks moved after flash news arrived vs that day's full session move.
+      </p>
+    </div>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <button id="alertsDbRefreshBtn" onclick="window.loadAlertsDatabase &amp;&amp; window.loadAlertsDatabase()" style="background:#f1f5f9; border:1px solid #cbd5e1; border-radius:6px; padding:6px 14px; font-size:12px; font-weight:700; cursor:pointer; color:#334155;">
+        ↻ Refresh Feed
+      </button>
+    </div>
+  </div>
+
+  <!-- KPI Strip -->
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:16px;">
+    <div style="background:var(--card-bg, #ffffff); padding:12px 16px; border-radius:8px; border:1px solid var(--card-border, #e2e8f0);">
+      <div style="font-size:11px; color:var(--text-muted, #64748b); font-weight:600;">Total News Tracked</div>
+      <div id="alertsDbKpiTotal" style="font-size:20px; font-weight:800; color:var(--text, #0f172a); margin-top:2px;">—</div>
+    </div>
+    <div style="background:rgba(16, 185, 129, 0.06); padding:12px 16px; border-radius:8px; border:1px solid rgba(16, 185, 129, 0.2);">
+      <div style="font-size:11px; color:#059669; font-weight:600;">Post-News Gainers</div>
+      <div id="alertsDbKpiGainers" style="font-size:20px; font-weight:800; color:#059669; margin-top:2px;">—</div>
+    </div>
+    <div style="background:rgba(239, 68, 68, 0.06); padding:12px 16px; border-radius:8px; border:1px solid rgba(239, 68, 68, 0.2);">
+      <div style="font-size:11px; color:#dc2626; font-weight:600;">Post-News Losers</div>
+      <div id="alertsDbKpiLosers" style="font-size:20px; font-weight:800; color:#dc2626; margin-top:2px;">—</div>
+    </div>
+    <div style="background:var(--card-bg, #ffffff); padding:12px 16px; border-radius:8px; border:1px solid var(--card-border, #e2e8f0);">
+      <div style="font-size:11px; color:var(--text-muted, #64748b); font-weight:600;">Average Day Return</div>
+      <div id="alertsDbKpiAvgDay" style="font-size:20px; font-weight:800; color:var(--text, #0f172a); margin-top:2px;">—</div>
+    </div>
+  </div>
+
+  <!-- Search & Filter Controls -->
+  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:14px; background:var(--card-bg, #ffffff); padding:10px 14px; border-radius:8px; border:1px solid var(--card-border, #e2e8f0);">
+    <div style="position:relative; width:300px;">
+      <input type="text" id="alertsDbSearchInput" placeholder="Search symbol, company, or news..." style="width:100%; padding:7px 12px 7px 32px; border-radius:6px; border:1px solid #cbd5e1; font-size:12.5px; box-sizing:border-box;">
+      <span style="position:absolute; left:10px; top:8px; font-size:13px; color:#94a3b8;">🔍</span>
+    </div>
+    <div style="display:flex; align-items:center; gap:6px;">
+      <button class="alerts-filter-btn active" data-filter="ALL" style="padding:5px 10px; border-radius:6px; font-size:11.5px; font-weight:700; cursor:pointer; border:1px solid #0284c7; background:#0284c7; color:#fff;">All Reactions</button>
+      <button class="alerts-filter-btn" data-filter="GAINERS" style="padding:5px 10px; border-radius:6px; font-size:11.5px; font-weight:700; cursor:pointer; border:1px solid #e2e8f0; background:#fff; color:#475569;">▲ Gainers (>0%)</button>
+      <button class="alerts-filter-btn" data-filter="LOSERS" style="padding:5px 10px; border-radius:6px; font-size:11.5px; font-weight:700; cursor:pointer; border:1px solid #e2e8f0; background:#fff; color:#475569;">▼ Losers (&lt;0%)</button>
+      <button class="alerts-filter-btn" data-filter="UNMOVED" style="padding:5px 10px; border-radius:6px; font-size:11.5px; font-weight:700; cursor:pointer; border:1px solid #e2e8f0; background:#fff; color:#475569;">⚖️ Flat (0%)</button>
+    </div>
+  </div>
+
+  <!-- Table Container -->
+  <div style="background:var(--card-bg, #ffffff); border:1px solid var(--card-border, #e2e8f0); border-radius:8px; overflow:hidden;">
+    <div style="overflow-x:auto; max-height:calc(100vh - 360px);">
+      <table style="width:100%; border-collapse:collapse; text-align:left; font-size:12px;">
+        <thead>
+          <tr style="background:#f1f5f9; border-bottom:1px solid #cbd5e1; color:#475569; font-size:11px; text-transform:uppercase; letter-spacing:0.4px;">
+            <th style="padding:10px 16px; width:180px;">Company Name</th>
+            <th style="padding:10px 12px; width:100px; text-align:center;">Probability</th>
+            <th style="padding:10px 16px;">News Headline &amp; Research Filing</th>
+            <th style="padding:10px 16px; width:170px; text-align:right;">How Moved After News</th>
+            <th style="padding:10px 16px; width:160px; text-align:center;">Day Who Wins</th>
+            <th style="padding:10px 14px; width:120px; text-align:center;">Verdict</th>
+          </tr>
+        </thead>
+        <tbody id="alertsDbTableBody">
+          <tr><td colspan="5" style="padding:40px; text-align:center; color:#64748b;">Loading announcements and price reaction database...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
         <!-- ---- Settings ---- -->
         
@@ -2417,7 +2550,9 @@
           </div>
         </section>
 
-      
+        <section class="view" id="view-embed" style="display:none;padding:0;margin:0;height:calc(100vh - 68px);overflow:hidden;">
+          <iframe id="gbEmbedFrame" style="width:100%;height:100%;border:0;background:#fff;border-radius:10px;"></iframe>
+        </section>
 
     </div><!-- /.page -->
   </div><!-- /.main-col -->
@@ -5361,7 +5496,8 @@
         const sumRes = await fetch('/api/news/summary');
         NEWS_STATE.summary = await sumRes.json();
       } catch (e) {
-        document.getElementById('newsFeed').innerHTML =
+        const feedEl = document.getElementById('newsFeed');
+        if (feedEl) feedEl.innerHTML =
           '<div style="padding:20px;text-align:center;color:var(--loss);font-size:12.5px;">the news API did not answer: ' + newsEsc(e.message) + '</div>';
         return;
       }
@@ -5519,22 +5655,25 @@
     }
 
     function renderNewsStatus() {
+      const el = document.getElementById('newsStatus');
+      if (!el) return;
       const s = NEWS_STATE.summary || {};
       const t = s.totals || {};
-      const el = document.getElementById('newsStatus');
       const st = s.harvest || {};
       el.textContent = Number(t.total || 0).toLocaleString() + ' headlines · newest ' + (t.to || '—') +
         (st.lastRun ? ' · last pull ' + new Date(st.lastRun).toLocaleTimeString() : '');
     }
 
     function renderNewsCats() {
+      const catsEl = document.getElementById('newsCats');
+      if (!catsEl) return;
       const s = NEWS_STATE.summary || {};
       const t = s.totals || { byCategory: {} };
       const list = [{ id: 'all', label: 'All' }]
         .concat([{ id: 'global', label: '🌍 Global → India' }])
         .concat((s.categories || []).map((c) => ({ id: c.id, label: c.label })))
         .concat([{ id: 'other', label: 'Other' }]);
-      document.getElementById('newsCats').innerHTML = list.map((c) => {
+      catsEl.innerHTML = list.map((c) => {
         const n = c.id === 'all' ? (t.total || 0)
           : c.id === 'global' ? (t.globalLeanCount || 0)
           : ((t.byCategory || {})[c.id] || 0);
@@ -5553,6 +5692,7 @@
 
     async function renderNewsFeed() {
       const host = document.getElementById('newsFeed');
+      if (!host) return;
       const params = new URLSearchParams({ limit: '60' });
       if (NEWS_STATE.cat === 'global') {
         // only the headlines whose class cleared the measured bridge gate —
@@ -5629,6 +5769,7 @@
 
     function renderNewsReaction() {
       const host = document.getElementById('newsReact');
+      if (!host) return;
       const s = NEWS_STATE.summary || {};
       const r = s.reaction;
       const mv = s.moves;
@@ -5702,9 +5843,11 @@
     }
 
     function renderNewsFoot() {
+      const footEl = document.getElementById('newsFoot');
+      if (!footEl) return;
       const s = NEWS_STATE.summary || {};
       const r = s.reaction || {};
-      document.getElementById('newsFoot').innerHTML =
+      footEl.innerHTML =
         '<b>Source.</b> ' + newsEsc(s.source || '') + '. Category and direction are keyword reads of the headline; a ticker is tagged only if it is in the 1-minute corpus. ' +
         '<b>Limit.</b> ' + newsEsc(s.limitNote || '') + ' ' +
         (r && r.window ? '<b>Study window:</b> ' + newsEsc(r.window.mode || '') + (r.window.to ? ' (≤ ' + newsEsc(r.window.to) + ')' : '') + '. ' : '') +
@@ -5792,48 +5935,91 @@
       if (e.key === 'Escape') closeTierModal();
     });
 
-    setInterval(loadFinalBoard, 3000);
+    setInterval(function () {
+      var vs = document.getElementById('view-strategies');
+      if (vs && vs.style.display !== 'none') loadFinalBoard();
+    }, 15000);
     loadFinalBoard();
     // The candidates file is rewritten about once a minute, so the tier tables
-    // poll every 10s — often enough to feel live, rarely enough not to matter.
-    setInterval(loadTierFeed, 10000);
+    // poll every 15s only when #view-strategies is visible.
+    setInterval(function () {
+      var vs = document.getElementById('view-strategies');
+      if (vs && vs.style.display !== 'none') loadTierFeed();
+    }, 15000);
     loadTierFeed();
-    setInterval(loadNews, 60000);
-    loadNews();
-    // OPENING THE PAGE ASKS FOR TODAY'S HEADLINES. The store is only as fresh as the last
-    // harvest, so a silent pull is fired on load — the server starts one only if no pull ran
-    // in the last 3 minutes (its cooldown), and the 60-second loadNews loop above shows the
-    // new items once they land. Fire-and-forget: the button below remains the manual path.
-    fetch('/api/news/refresh', { method: 'POST' }).catch(() => {});
+    // Live News panel removed; no background loadNews polling.
+    // News refresh runs on manual button click rather than blocking initial page load.
     // The call books are written once per session, so a slow cadence is the honest one: the card
     // reports sessions, not ticks, and re-reading a file that changes at 15:30 every minute only
     // makes the number look live when it is not.
     setInterval(loadCallBookTotal, 60000);
     loadCallBookTotal();
 
-// THE RAIL BEHAVES THE WAY THE APP'S RAIL BEHAVES: collapsed, expanding under
-    // the pointer, with the click-toggle hidden — this is the app's own rail code.
+// THE RAIL STAYS ICON-ONLY, the way the reference strip looks: a narrow column
+    // of icons that does not jump open when the pointer crosses it. The toggle at
+    // the bottom is the only way to widen it, and that choice is remembered.
     var sb = document.getElementById('sidebar');
     var mainCol = document.querySelector('.main-col');
   if (sb) {
-    sb.classList.add('collapsed');
-    if (mainCol) mainCol.style.marginLeft = 'var(--sidebar-w-collapsed)';
-    sb.addEventListener('mouseenter', function () {
-      sb.classList.remove('collapsed');
-      if (mainCol) mainCol.style.marginLeft = 'var(--sidebar-w)';
-    });
-    sb.addEventListener('mouseleave', function () {
-      sb.classList.add('collapsed');
-      if (mainCol) mainCol.style.marginLeft = 'var(--sidebar-w-collapsed)';
-    });
+    var railOpen = false;
+    try { railOpen = localStorage.getItem('gb.board.rail') === 'open'; } catch (e) {}
+
+    var setRail = function (open) {
+      railOpen = open;
+      sb.classList.toggle('collapsed', !open);
+      if (mainCol) mainCol.style.marginLeft = open ? 'var(--sidebar-w)' : 'var(--sidebar-w-collapsed)';
+    };
+    setRail(railOpen);
+
     var toggleBtn = document.getElementById('collapseToggle');
-    if (toggleBtn) toggleBtn.style.display = 'none';
+    var railHint = function () { if (toggleBtn) toggleBtn.title = railOpen ? 'Icon-only rail' : 'Show labels'; };
+    railHint();
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        setRail(!railOpen);
+        try { localStorage.setItem('gb.board.rail', railOpen ? 'open' : 'closed'); } catch (err) {}
+        railHint();
+      });
+    }
+
+    // Icon-only means the name lives in a tooltip, not on the rail.
+    var labelRail = function () {
+      sb.querySelectorAll('.nav-item').forEach(function (a) {
+        var s = a.querySelector('span');
+        var txt = s ? s.textContent.trim() : '';
+        if (txt) a.title = txt;
+      });
+    };
+    labelRail();
+    if (window.MutationObserver) {
+      new MutationObserver(labelRail).observe(sb, { childList: true, subtree: true });
+    }
   }
 
   // ---- SYNCHRONOUS VIEW SWITCHER & HASH ROUTER ----
-  var VIEWS = ['strategies', 'portfolio', 'orders', 'positions', 'stock-holdings', 'smart-money', 'individual-family', 'foreign-funds', 'alerts', 'settings'];
+  var EMBED_ROUTES = {
+    'dashboard': '/dashboard?embed=1',
+    'strategy-history': '/strategy-history.html?embed=1',
+    'custom-scanner': '/custom-scanner?embed=1',
+    'rocket-sniper': '/scanner?embed=1',
+    'market-pulse': '/market-pulse?embed=1',
+    'smart-money': '/smart-money?embed=1',
+    'money-flow': '/money-flow?embed=1',
+    'vl-smart-money': '/smart-money?embed=1',
+    'order-flow': '/order-flow?embed=1',
+    'options-lens': '/fno-command-center?embed=1',
+    'strategy-builder': '/fno-strategy-builder?embed=1',
+    'fno-brain': '/fno-brain?embed=1',
+    'ai-mentor': '/mentor?embed=1',
+    'deepview': '/research?embed=1',
+    'mutual-funds': '/screener.html?embed=1'
+  };
+  var VIEWS = ['strategies', 'portfolio', 'orders', 'positions', 'stock-holdings', 'smart-money', 'individual-family', 'foreign-funds', 'alerts', 'settings'].concat(Object.keys(EMBED_ROUTES));
   function switchView(viewName) {
     var target = (VIEWS.indexOf(viewName) !== -1) ? viewName : 'strategies';
+    var isEmbed = Boolean(EMBED_ROUTES[target]);
 
     var viewElements = {
       'strategies': document.getElementById('view-strategies'),
@@ -5843,11 +6029,26 @@
       'stock-holdings': document.getElementById('view-stock-holdings'),
       'smart-money': document.getElementById('view-smart-money'),
       'alerts': document.getElementById('view-alerts'),
-      'settings': document.getElementById('view-settings')
+      'settings': document.getElementById('view-settings'),
+      'embed': document.getElementById('view-embed')
     };
 
     var isSmSubTab = (target === 'smart-money' || target === 'individual-family' || target === 'foreign-funds');
-    var activeContainerKey = isSmSubTab ? 'smart-money' : target;
+    var activeContainerKey = isEmbed ? 'embed' : (isSmSubTab ? 'smart-money' : target);
+    var pageWrap = document.querySelector('.page');
+    if (pageWrap) {
+      pageWrap.style.padding = isEmbed ? '0' : '';
+      pageWrap.style.maxWidth = isEmbed ? '100%' : '';
+    }
+
+    if (isEmbed) {
+      var frame = document.getElementById('gbEmbedFrame');
+      var desiredSrc = EMBED_ROUTES[target];
+      if (frame && frame.getAttribute('data-current-src') !== desiredSrc) {
+        frame.setAttribute('data-current-src', desiredSrc);
+        frame.src = desiredSrc;
+      }
+    }
 
     Object.keys(viewElements).forEach(function(k) {
       var el = viewElements[k];
@@ -5881,16 +6082,17 @@
   }
   window.__switchView = switchView;
 
+
   function handleHash() {
     var h = (location.hash || '').replace(/^#\/?/, '').toLowerCase();
-    if (h === 'dashboard' || h === 'strategies' || !h) {
-      window.location.replace('/');
+    if (!h || h === 'board' || h === 'strategies') {
+      switchView('strategies');
       return;
     }
     if (VIEWS.indexOf(h) !== -1) {
       switchView(h);
     } else {
-      window.location.replace('/');
+      switchView('strategies');
     }
   }
   window.addEventListener('hashchange', handleHash);
@@ -5907,12 +6109,13 @@
       var target = m.toLowerCase();
       history.replaceState(null, null, '#' + target);
       switchView(target);
+      return;
     }
+
   });
   </script>
 
-  <!-- Load Smart Money and Stock Holdings Controller -->
-  <script src="/js/modules/smartMoney.js"></script>
+  <!-- Legacy smartMoney.js removed to eliminate startup 404s; Smart Money uses /smart-money -->
 
 <!-- Topbar & Feature Modules: loaded safely with error boundaries -->
 <script type="module">
@@ -5930,6 +6133,10 @@
   try { initPositionsSubtabs(); } catch (e) { console.warn('Positions subtabs warning:', e); }
 
   window.initSettingsView = initSettingsView;
+  window.renderOrdersUI = renderOrdersUI;
+  window.loadPortfolio = loadPortfolio;
+  window.loadMtfPositions = loadMtfPositions;
+  window.loadPosOrdersHistory = loadPosOrdersHistory;
   window.renderGlobalMtfRatiosTable = renderGlobalMtfRatiosTable;
   window.loadFundsTotals = loadFundsTotals;
 
@@ -5957,8 +6164,158 @@
         renderGlobalMtfRatiosTable();
         loadFundsTotals();
       } catch (e) { console.error('Settings error:', e); }
+    } else if (target === 'alerts') {
+      try { if (window.loadAlertsDatabase) window.loadAlertsDatabase(); } catch (e) { console.error('Alerts DB error:', e); }
     }
   };
+
+  let _alertsDbData = null;
+  let _alertsDbFilter = 'ALL';
+  let _alertsDbSearch = '';
+
+  window.loadAlertsDatabase = function() {
+    const badge = document.getElementById('alertsDbBadge');
+    const tbody = document.getElementById('alertsDbTableBody');
+    if (badge) badge.textContent = 'Loading...';
+
+    fetch('/api/news/reaction-database?limit=800')
+      .then(r => r.json())
+      .then(d => {
+        _alertsDbData = d;
+        renderAlertsDatabase();
+      })
+      .catch(err => {
+        console.error('Error fetching alerts database:', err);
+        if (tbody) tbody.innerHTML = '<tr><td colspan="5" style="padding:40px; text-align:center; color:#dc2626;">Error loading database: ' + err.message + '</td></tr>';
+      });
+  };
+
+  function renderAlertsDatabase() {
+    if (!_alertsDbData) return;
+    const summary = _alertsDbData.summary || {};
+    const badge = document.getElementById('alertsDbBadge');
+    const totalEl = document.getElementById('alertsDbKpiTotal');
+    const gainersEl = document.getElementById('alertsDbKpiGainers');
+    const losersEl = document.getElementById('alertsDbKpiLosers');
+    const avgDayEl = document.getElementById('alertsDbKpiAvgDay');
+    const tbody = document.getElementById('alertsDbTableBody');
+
+    if (totalEl) totalEl.textContent = summary.totalCount || 0;
+    if (gainersEl) gainersEl.textContent = summary.gainersCount || 0;
+    if (losersEl) losersEl.textContent = summary.losersCount || 0;
+    if (avgDayEl) {
+      const v = summary.avgDayMovePct || 0;
+      avgDayEl.textContent = (v >= 0 ? '+' : '') + v + '%';
+      avgDayEl.style.color = v >= 0 ? '#059669' : '#dc2626';
+    }
+
+    let items = _alertsDbData.items || [];
+    if (_alertsDbSearch.trim()) {
+      const q = _alertsDbSearch.toLowerCase().trim();
+      items = items.filter(i =>
+        i.symbol.toLowerCase().includes(q) ||
+        (i.companyName && i.companyName.toLowerCase().includes(q)) ||
+        (i.title && i.title.toLowerCase().includes(q))
+      );
+    }
+    if (_alertsDbFilter === 'GAINERS') {
+      items = items.filter(i => i.postNewsMovePct > 0.05);
+    } else if (_alertsDbFilter === 'LOSERS') {
+      items = items.filter(i => i.postNewsMovePct < -0.05);
+    } else if (_alertsDbFilter === 'UNMOVED') {
+      items = items.filter(i => Math.abs(i.postNewsMovePct) <= 0.05);
+    }
+
+    if (badge) badge.textContent = items.length + ' Announcements';
+
+    if (!tbody) return;
+    if (items.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" style="padding:40px; text-align:center; color:#64748b;">No corporate announcements match your criteria.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = items.map((row, idx) => {
+      const postIsPos = row.postNewsMovePct > 0;
+      const postIsNeg = row.postNewsMovePct < 0;
+      const dayIsPos = row.dayMovePct > 0;
+      const dayIsNeg = row.dayMovePct < 0;
+
+      const pdfLink = row.url ? `<span style="color:#94a3b8">•</span> <a href="${row.url}" target="_blank" rel="noopener noreferrer" style="color:#2563eb; font-weight:700; text-decoration:none;">PDF ↗</a>` : '';
+
+      const probNum = Number(row.probability || 75);
+      const probColor = probNum >= 75 ? '#059669' : (probNum < 50 ? '#dc2626' : '#d97706');
+      const validityBadge = `<span style="font-weight:700; font-size:9.5px; color:${row.validityColor || '#059669'}; background:${row.validityColor || '#059669'}14; padding:1px 5px; border-radius:3px;">${row.validityLabel || '✅ Valid Catalyst'}</span>`;
+
+      return `<tr style="border-bottom:1px solid #f1f5f9; background:${idx % 2 === 0 ? '#ffffff' : '#fcfcfd'};">
+        <td style="padding:10px 16px; vertical-align:top;">
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span style="font-weight:800; color:#0f172a; font-family:'JetBrains Mono', monospace;">${row.symbol}</span>
+            <span style="font-size:9px; font-weight:600; color:#64748b; background:#f1f5f9; padding:1px 5px; border-radius:4px;">${row.tier}</span>
+          </div>
+          <div style="font-size:11px; color:#64748b; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:180px;" title="${row.companyName}">${row.companyName}</div>
+        </td>
+        <td style="padding:10px 12px; vertical-align:top; text-align:center;">
+          <span style="display:inline-block; font-size:11px; font-weight:800; color:${probColor}; background:${probNum >= 75 ? 'rgba(16, 185, 129, 0.12)' : (probNum < 50 ? 'rgba(239, 68, 68, 0.12)' : 'rgba(245, 158, 11, 0.12)')}; border:1px solid ${probColor}44; padding:2px 8px; border-radius:4px; font-family:monospace;">${probNum}%</span>
+        </td>
+        <td style="padding:10px 16px; vertical-align:top;">
+          <div style="font-weight:600; color:#1e293b; line-height:1.35;">${row.title}</div>
+          <div style="display:flex; align-items:center; gap:8px; margin-top:4px; font-size:10.5px; flex-wrap:wrap;">
+            <span style="font-weight:700; color:#0284c7; background:rgba(2, 132, 199, 0.08); padding:1px 6px; border-radius:4px;">${row.category}</span>
+            ${validityBadge}
+            <span style="color:#94a3b8">•</span>
+            <span style="color:#64748b;">🕒 ${row.filingTime}</span>
+            ${pdfLink}
+          </div>
+        </td>
+        <td style="padding:10px 16px; vertical-align:top; text-align:right;">
+          <div style="display:inline-flex; align-items:center; gap:3px; background:${postIsPos ? 'rgba(16, 185, 129, 0.12)' : (postIsNeg ? 'rgba(239, 68, 68, 0.12)' : '#f1f5f9')}; color:${postIsPos ? '#059669' : (postIsNeg ? '#dc2626' : '#64748b')}; padding:2px 8px; border-radius:4px; font-weight:800; font-size:11px; font-family:'JetBrains Mono', monospace;">
+            <span>${postIsPos ? '▲' : (postIsNeg ? '▼' : '—')}</span>
+            <span>${postIsPos ? '+' : ''}${row.postNewsMovePts} pts</span>
+            <span>(${postIsPos ? '+' : ''}${row.postNewsMovePct}%)</span>
+          </div>
+          <div style="font-size:10px; color:#64748b; margin-top:3px; font-family:'JetBrains Mono', monospace;">At News: ₹${row.priceAtFiling} → Now: ₹${row.ltp}</div>
+        </td>
+        <td style="padding:10px 16px; vertical-align:top; text-align:center;">
+          <span style="font-size:10.5px; font-weight:800; color:${row.dayWinnerColor || (dayIsPos ? '#059669' : (dayIsNeg ? '#dc2626' : '#64748b'))}; background:rgba(15, 23, 42, 0.04); padding:2px 8px; border-radius:4px; white-space:nowrap;">
+            ${row.dayWinner || (dayIsPos ? `🏆 Bulls (+${row.dayMovePct}%)` : `🐻 Bears (${row.dayMovePct}%)`)}
+          </span>
+          <div style="font-size:10px; color:#64748b; margin-top:3px; font-family:'JetBrains Mono', monospace;">Prev: ₹${row.prevClose} → Close: ₹${row.ltp}</div>
+        </td>
+        <td style="padding:10px 14px; vertical-align:top; text-align:center;">
+          <span style="font-size:10px; font-weight:700; color:${row.verdictColor}; background:rgba(15, 23, 42, 0.04); border:1px solid ${row.verdictColor}33; padding:2px 6px; border-radius:4px; white-space:nowrap;">
+            ${row.verdictLabel}
+          </span>
+        </td>
+      </tr>`;
+    }).join('');
+  }
+
+  // Hook up filter buttons & search input
+  document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('alertsDbSearchInput');
+    if (searchInput) {
+      searchInput.addEventListener('input', function(e) {
+        _alertsDbSearch = e.target.value;
+        renderAlertsDatabase();
+      });
+    }
+    document.querySelectorAll('.alerts-filter-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.alerts-filter-btn').forEach(b => {
+          b.classList.remove('active');
+          b.style.background = '#fff';
+          b.style.color = '#475569';
+          b.style.border = '1px solid #e2e8f0';
+        });
+        this.classList.add('active');
+        this.style.background = '#0284c7';
+        this.style.color = '#fff';
+        this.style.border = '1px solid #0284c7';
+        _alertsDbFilter = this.getAttribute('data-filter') || 'ALL';
+        renderAlertsDatabase();
+      });
+    });
+  });
 
   const DEFAULT_KEY = '0de1184a7c9e9c11a1a6108562aeaf0bb810084fd173be4d';
   function authHeaders() {
@@ -6002,8 +6359,6 @@
   const currentHash = (location.hash || '').replace('#', '').toLowerCase();
   if (currentHash && currentHash !== 'strategies') {
     window.__onViewChange(currentHash);
-  } else {
-    try { loadPortfolio(); } catch (e) {}
   }
 
   // Signals pill
@@ -6017,5 +6372,9 @@
   const signalPill = document.getElementById('signalToggleBtn');
   if (signalPill) signalPill.addEventListener('click', () => { location.href = '/#settings'; });
 </script>
+  <!-- The rail is written out above: the Board's core views (Strategies & Showdown,
+       Portfolio, Orders, Positions, Stock Holdings, Smart Money, Individual / Family,
+       Foreign Funds, Alerts) plus every VolumeLens page. It is kept explicit so the
+       strip stays exactly this list and nothing appends to it. -->
 </body>
 </html>

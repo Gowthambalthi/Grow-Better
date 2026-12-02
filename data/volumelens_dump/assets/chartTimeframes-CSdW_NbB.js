@@ -1,0 +1,1 @@
+const e=[{value:"minute",label:"1m"},{value:"5minute",label:"5m"},{value:"15minute",label:"15m"},{value:"60minute",label:"1H"},{value:"day",label:"D"},{value:"week",label:"W"},{value:"month",label:"M"}];export{e as T};

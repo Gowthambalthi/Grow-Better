@@ -1,0 +1,455 @@
+
+/* SectorMap-BbSh5Z8L.css - Complete Institutional Styling */
+:root, .smap {
+  --sm-acc: #38bdf8 !important;
+  --sm-g: #22c55e !important;
+  --sm-r: #ef4444 !important;
+  --sm-ink3: #64748b !important;
+  color: #f8fafc !important;
+}
+
+.smap-pbar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 10px 16px !important;
+  background: #0f172a !important;
+  border-bottom: 1px solid #1e293b !important;
+}
+.smap-pbar > div {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 2px !important;
+}
+.smap-pbar b {
+  font-size: 1.15rem !important;
+  font-weight: 800 !important;
+  color: #f8fafc !important;
+  display: block !important;
+}
+.smap-pbar span {
+  font-size: 0.85rem !important;
+  color: #94a3b8 !important;
+  display: block !important;
+}
+.smap-back {
+  background: #1e293b !important;
+  border: 1px solid #334155 !important;
+  color: #f8fafc !important;
+  font-size: 20px !important;
+  line-height: 1 !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 6px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+}
+
+.smap-phone,
+.smap-railin,
+.smap-scard {
+  background-color: #0b1329 !important;
+  color: #f8fafc !important;
+  border: 1px solid #1e293b !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+}
+
+.smap-railin table,
+.smap-rsec table {
+  width: 100% !important;
+  border-collapse: separate !important;
+  border-spacing: 0 6px !important;
+  margin: 10px 0 !important;
+}
+.smap-railin th,
+.smap-rsec th {
+  padding: 6px 10px !important;
+  text-align: right !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #64748b !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+}
+.smap-railin th:first-child,
+.smap-rsec th:first-child {
+  text-align: left !important;
+}
+.smap-railin td,
+.smap-rsec td {
+  padding: 8px 10px !important;
+  text-align: right !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  background: rgba(15, 23, 42, 0.6) !important;
+  border-top: 1px solid #1e293b !important;
+  border-bottom: 1px solid #1e293b !important;
+}
+.smap-railin td:first-child,
+.smap-rsec td:first-child {
+  text-align: left !important;
+  border-left: 1px solid #1e293b !important;
+  border-top-left-radius: 6px !important;
+  border-bottom-left-radius: 6px !important;
+  color: #94a3b8 !important;
+}
+.smap-railin td:last-child,
+.smap-rsec td:last-child {
+  border-right: 1px solid #1e293b !important;
+  border-top-right-radius: 6px !important;
+  border-bottom-right-radius: 6px !important;
+}
+
+.smap-breadth,
+.smap-brlist {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px 16px !important;
+  margin: 10px 0 !important;
+}
+.smap-breadth span,
+.smap-brlist span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin-right: 12px !important;
+}
+
+.smap-x,
+.smap-themes {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  gap: 12px !important;
+  overflow-x: auto !important;
+  padding: 8px 0 !important;
+}
+.smap-x > div,
+.smap-themes > div {
+  white-space: nowrap !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.05em !important;
+  padding: 4px 8px !important;
+}
+
+.smap-pe {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 8px 14px !important;
+  background: #1e293b !important;
+  border-radius: 8px !important;
+  margin: 10px 0 !important;
+}
+
+.smap-scard .facts > div,
+.smap-railin .kp > div {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 6px 0 !important;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.5) !important;
+}
+.smap-scard .facts > div small,
+.smap-railin .kp > div small,
+.smap-scard .facts > div em,
+.smap-railin .kp > div em {
+  margin-left: 8px !important;
+}
+
+.smap-rsec {
+  background-color: #0f172a !important;
+  border: 1px solid #1e293b !important;
+  border-radius: 8px !important;
+  padding: 14px !important;
+  margin-top: 14px !important;
+}
+
+.smap-mini svg path {
+  stroke: #38bdf8 !important;
+}
+
+/* Sector Map Stock Detail Cards & Fact Grid (Anti-Smash Grid) */
+.smap-fcard {
+  background: #0f172a !important;
+  border: 1px solid #1e293b !important;
+  border-radius: 10px !important;
+  padding: 14px 16px !important;
+  margin-bottom: 12px !important;
+}
+
+.smap-fcard .fh {
+  display: flex !important;
+  align-items: baseline !important;
+  justify-content: space-between !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #f8fafc !important;
+  margin-bottom: 10px !important;
+}
+
+.smap-fcard .fh small {
+  font-size: 11px !important;
+  color: #94a3b8 !important;
+  font-weight: 500 !important;
+  margin-left: 8px !important;
+}
+
+/* 4-Column Grid for Against its sector comparison table */
+.smap-fcard .fr {
+  display: grid !important;
+  grid-template-columns: 2.2fr 1.8fr 2.2fr 1.8fr !important;
+  align-items: center !important;
+  padding: 7px 4px !important;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.6) !important;
+  font-size: 13px !important;
+}
+
+.smap-fcard .fr.hd {
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  color: #64748b !important;
+  letter-spacing: 0.05em !important;
+  border-bottom: 1px solid #334155 !important;
+  padding-bottom: 6px !important;
+  margin-bottom: 4px !important;
+}
+
+.smap-fcard .fr > *:nth-child(1) {
+  text-align: left !important;
+  color: #94a3b8 !important;
+  font-weight: 500 !important;
+}
+
+.smap-fcard .fr > *:nth-child(2),
+.smap-fcard .fr > *:nth-child(3),
+.smap-fcard .fr > *:nth-child(4) {
+  text-align: right !important;
+  white-space: nowrap !important;
+}
+
+.smap-fcard .fr > *:nth-child(2) {
+  color: #f8fafc !important;
+}
+
+.smap-fcard .fr > *:nth-child(3) {
+  color: #cbd5e1 !important;
+}
+
+.smap-fcard .fnote {
+  font-size: 11px !important;
+  color: #64748b !important;
+  margin-top: 8px !important;
+  padding-top: 6px !important;
+  font-style: italic !important;
+}
+
+/* 2-Column Key-Value Rows (52-week high, 50-day average, etc.) */
+.smap-fcard .fr2 {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 6px 0 !important;
+  font-size: 13px !important;
+  border-bottom: 1px solid rgba(30, 41, 59, 0.4) !important;
+}
+
+.smap-fcard .fr2 > span {
+  color: #94a3b8 !important;
+}
+
+.smap-fcard .fr2 > b {
+  color: #f8fafc !important;
+  font-weight: 600 !important;
+}
+
+.smap-fcard .fbar {
+  height: 6px !important;
+  background: #1e293b !important;
+  border-radius: 3px !important;
+  overflow: hidden !important;
+  margin: 8px 0 10px 0 !important;
+}
+
+.smap-fcard .fbar i.acc {
+  display: block !important;
+  height: 100% !important;
+  background: #38bdf8 !important;
+  border-radius: 3px !important;
+}
+
+.smap-fcard .fbig {
+  font-size: 24px !important;
+  font-weight: 800 !important;
+  color: #f8fafc !important;
+  margin: 4px 0 !important;
+}
+
+.smap-fcard .fsub {
+  font-size: 12px !important;
+  color: #94a3b8 !important;
+  margin-bottom: 6px !important;
+}
+
+.smap-fcard .fl {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin-top: 8px !important;
+  font-size: 12px !important;
+}
+
+.smap-fcard .fl span {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+}
+
+/* --- INSTITUTIONAL ALL-WHITE SECTOR MAP OVERRIDES --- */
+:root, .smap {
+  --sm-acc: #0284c7 !important;
+  --sm-g: #16a34a !important;
+  --sm-r: #dc2626 !important;
+  --sm-ink3: #475569 !important;
+  color: #0f172a !important;
+  background-color: #ffffff !important;
+}
+
+.smap {
+  background: #ffffff !important;
+  color: #0f172a !important;
+  padding-bottom: 90px !important;
+}
+
+.smap-pbar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 10px 16px !important;
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+.smap-pbar b {
+  color: #0f172a !important;
+}
+.smap-pbar span {
+  color: #475569 !important;
+}
+.smap-back {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+.smap-phone,
+.smap-railin,
+.smap-scard {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 16px !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+.smap-railin th,
+.smap-rsec th {
+  color: #475569 !important;
+}
+.smap-railin td,
+.smap-rsec td {
+  padding: 8px 10px !important;
+  text-align: right !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  background: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+.smap-railin td:first-child,
+.smap-rsec td:first-child {
+  text-align: left !important;
+  border-left: 1px solid #e2e8f0 !important;
+  border-top-left-radius: 6px !important;
+  border-bottom-left-radius: 6px !important;
+  color: #334155 !important;
+}
+.smap-railin td:last-child,
+.smap-rsec td:last-child {
+  border-right: 1px solid #e2e8f0 !important;
+  border-top-right-radius: 6px !important;
+  border-bottom-right-radius: 6px !important;
+}
+
+.smap-rsec {
+  background-color: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 8px !important;
+  padding: 14px !important;
+  margin-top: 14px !important;
+}
+
+.smap-stage {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+}
+.smap-stage-canvas {
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+.smap-tape, .smap-tapein {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  padding: 14px 18px !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+  margin-bottom: 60px !important;
+}
+.smap-tapehd {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+}
+
+.smap-pills {
+  display: inline-flex !important;
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  border-radius: 8px !important;
+  padding: 3px !important;
+  gap: 2px !important;
+}
+.smap-pills button {
+  background: transparent !important;
+  color: #475569 !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 6px 14px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+.smap-pills button:hover {
+  color: #0f172a !important;
+  background: #e2e8f0 !important;
+}
+.smap-pills button.on,
+.smap-pills button[aria-pressed="true"] {
+  background: #2563eb !important;
+  color: #ffffff !important;
+  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3) !important;
+}

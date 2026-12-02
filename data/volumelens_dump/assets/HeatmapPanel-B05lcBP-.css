@@ -1,0 +1,320 @@
+/* HeatmapPanel Stylesheet - VolumeLens Institutional Platform */
+.hm {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  background: #0b1016;
+  color: #f8fafc;
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.hm-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: rgba(15, 23, 42, 0.6);
+  border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+  font-size: 13px;
+  z-index: 5;
+}
+
+.hm-views {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hm-views button {
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  background: rgba(30, 41, 59, 0.5);
+  color: #94a3b8;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.hm-views button.on, .hm-views button:hover {
+  background: #10b981;
+  color: #ffffff;
+  border-color: #10b981;
+}
+
+
+
+/* Heatmap Dropdown Selects & Option Menus */
+.hm-sel {
+  color-scheme: light !important;
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border: 1px solid #334155 !important;
+  border-radius: 6px !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  outline: none !important;
+  transition: all 0.15s ease !important;
+}
+
+.hm-sel:hover {
+  background-color: #334155 !important;
+  border-color: #64748b !important;
+}
+
+.hm-sel:focus {
+  border-color: #38bdf8 !important;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25) !important;
+}
+
+.hm-sel optgroup, select optgroup {
+  color-scheme: light !important;
+  background-color: #0b1329 !important;
+  color: #38bdf8 !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  padding: 6px 4px !important;
+  letter-spacing: 0.05em !important;
+}
+
+.hm-sel option, select option {
+  color-scheme: light !important;
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  font-weight: 500 !important;
+  font-size: 13px !important;
+  padding: 8px 12px !important;
+}
+
+.hm-sel option:checked,
+.hm-sel option:hover {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+
+.hm-body {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 420px;
+  overflow: hidden;
+  background: #070a0e;
+}
+
+/* The critical treemap tile positioning rules */
+.hm-tile {
+  position: absolute !important;
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: 1px solid rgba(15, 23, 42, 0.5);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.1s ease;
+  user-select: none;
+}
+
+.hm-tile:hover {
+  filter: brightness(1.2) contrast(1.05);
+  z-index: 20 !important;
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.hm-tile-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 2px 4px;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.hm-sym {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.hm-px {
+  font-size: 11px;
+  font-weight: 500;
+  opacity: 0.95;
+  white-space: nowrap;
+}
+
+.hm-pct {
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hm-open {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.35);
+  border: none;
+  color: #ffffff;
+  font-size: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.hm-tile:hover .hm-open {
+  opacity: 1;
+}
+
+.hm-tip {
+  position: fixed;
+  z-index: 1000;
+  padding: 8px 12px;
+  background: rgba(15, 23, 42, 0.95);
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+  font-size: 12px;
+  line-height: 1.4;
+  backdrop-filter: blur(8px);
+}
+
+.hm-listwrap {
+  width: 100%;
+  height: 100%;
+  overflow-y: auto;
+  padding: 8px;
+}
+
+.hm-list {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.hm-list th {
+  padding: 10px 14px;
+  background: rgba(15, 23, 42, 0.8);
+  color: #94a3b8;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+}
+
+.hm-list td {
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.3);
+}
+
+.hm-list tr:hover {
+  background: rgba(30, 41, 59, 0.4);
+}
+
+.hm-list td.r, .hm-list th.r {
+  text-align: right;
+}
+
+.hm-list td.up {
+  color: #34d399;
+  font-weight: 600;
+}
+
+.hm-list td.down {
+  color: #f87171;
+  font-weight: 600;
+}
+
+/* Universal High-Contrast Dark Mode Select & Option Styling for Chrome/Edge on Windows */
+select, .hm-sel, select optgroup, .hm-sel optgroup, select option, .hm-sel option {
+  color-scheme: light !important;
+  background-color: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+select optgroup, .hm-sel optgroup {
+  background-color: #020617 !important;
+  color: #38bdf8 !important;
+  font-weight: 700 !important;
+}
+
+select option, .hm-sel option {
+  background-color: #1e293b !important;
+  color: #ffffff !important;
+  font-weight: 500 !important;
+  padding: 6px 12px !important;
+}
+
+select option:checked, .hm-sel option:checked {
+  background-color: #2563eb !important;
+  color: #ffffff !important;
+}
+
+/* --- INSTITUTIONAL ALL-WHITE HEATMAP OVERRIDES --- */
+.hm {
+  background: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  border-radius: 12px !important;
+  color: #0f172a !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+.hm-bar {
+  background: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0 !important;
+  color: #0f172a !important;
+}
+.hm-views button {
+  background: #f1f5f9 !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #475569 !important;
+  font-weight: 600 !important;
+}
+.hm-views button.on,
+.hm-views button:hover {
+  background: #2563eb !important;
+  border-color: #2563eb !important;
+  color: #ffffff !important;
+}
+.hm-sel {
+  color-scheme: light !important;
+  background-color: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #cbd5e1 !important;
+}
+.hm-sel option, select option {
+  color-scheme: light !important;
+  background-color: #ffffff !important;
+  color: #0f172a !important;
+}
+.hm-body {
+  background: #f8fafc !important;
+}
+.hm-tile {
+  border: 2px solid #ffffff !important;
+  box-sizing: border-box !important;
+}

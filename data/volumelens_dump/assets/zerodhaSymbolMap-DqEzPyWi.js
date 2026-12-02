@@ -1,0 +1,1 @@
+const n={SENSEX:"BSE:SENSEX"},u={"BSE:SENSEX":"SENSEX"};function E(t,r){return!t||!r?!1:t===r||n[t]===r||u[r]===t||t===r.replace("BSE:","")||`BSE:${t}`===r}function S(t){return u[t]||t}export{E as m,S as t};

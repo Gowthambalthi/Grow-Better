@@ -1,0 +1,3516 @@
+{
+ "generatedAt": "2026-11-28T20:09:36",
+ "corpus": "data/ohlcv_1m_full (1-minute NSE), 1031 symbols",
+ "min_gap_pct": 0.5,
+ "cost_pct_round_trip": 0.1,
+ "min_day_turnover": 50000000.0,
+ "gap_days": 89247,
+ "fill_rate_by_size": {
+  "0.5-1": {
+   "n": 49995,
+   "by_0930_pct": 56.75,
+   "by_close_pct": 76.67
+  },
+  "1-2": {
+   "n": 26398,
+   "by_0930_pct": 36.89,
+   "by_close_pct": 60.93
+  },
+  "2-5": {
+   "n": 11278,
+   "by_0930_pct": 19.84,
+   "by_close_pct": 40.51
+  },
+  "5+": {
+   "n": 1576,
+   "by_0930_pct": 3.43,
+   "by_close_pct": 15.16
+  }
+ },
+ "runs": {
+  "fade_0915_1100": {
+   "n": 89247,
+   "win_rate": 54.17,
+   "avg_net_pct": 0.0816,
+   "avg_gross_pct": 0.1816,
+   "profit_factor": 1.115,
+   "total_net_pct": 7281.18
+  },
+  "fade_0915_1300": {
+   "n": 89247,
+   "win_rate": 54.67,
+   "avg_net_pct": 0.1005,
+   "avg_gross_pct": 0.2005,
+   "profit_factor": 1.126,
+   "total_net_pct": 8972.02
+  },
+  "fade_0915_1pct": {
+   "n": 89247,
+   "win_rate": 57.17,
+   "avg_net_pct": 0.0496,
+   "avg_gross_pct": 0.1496,
+   "profit_factor": 1.11,
+   "total_net_pct": 4429.94
+  },
+  "fade_0915_close": {
+   "n": 89247,
+   "win_rate": 53.89,
+   "avg_net_pct": 0.1033,
+   "avg_gross_pct": 0.2033,
+   "profit_factor": 1.111,
+   "total_net_pct": 9220.2
+  },
+  "fade_0930_fill_1pct": {
+   "n": 40018,
+   "win_rate": 49.6,
+   "avg_net_pct": -0.0909,
+   "avg_gross_pct": 0.0091,
+   "profit_factor": 0.821,
+   "total_net_pct": -3635.95
+  },
+  "fade_0930_fill_close": {
+   "n": 40018,
+   "win_rate": 49.24,
+   "avg_net_pct": -0.0814,
+   "avg_gross_pct": 0.0186,
+   "profit_factor": 0.902,
+   "total_net_pct": -3258.29
+  },
+  "fade_0945_fill_1pct": {
+   "n": 43452,
+   "win_rate": 49.24,
+   "avg_net_pct": -0.0954,
+   "avg_gross_pct": 0.0046,
+   "profit_factor": 0.81,
+   "total_net_pct": -4145.84
+  },
+  "fade_0945_fill_close": {
+   "n": 43452,
+   "win_rate": 48.8,
+   "avg_net_pct": -0.0956,
+   "avg_gross_pct": 0.0044,
+   "profit_factor": 0.88,
+   "total_net_pct": -4153.08
+  },
+  "fade_1000_fill_1pct": {
+   "n": 45339,
+   "win_rate": 49.43,
+   "avg_net_pct": -0.0883,
+   "avg_gross_pct": 0.0117,
+   "profit_factor": 0.821,
+   "total_net_pct": -4001.67
+  },
+  "fade_1000_fill_close": {
+   "n": 45339,
+   "win_rate": 48.66,
+   "avg_net_pct": -0.0881,
+   "avg_gross_pct": 0.0119,
+   "profit_factor": 0.884,
+   "total_net_pct": -3992.85
+  },
+  "momo_0930_open_1pct": {
+   "n": 48495,
+   "win_rate": 49.05,
+   "avg_net_pct": -0.0951,
+   "avg_gross_pct": 0.0049,
+   "profit_factor": 0.814,
+   "total_net_pct": -4610.96
+  },
+  "momo_0930_open_close": {
+   "n": 48495,
+   "win_rate": 46.51,
+   "avg_net_pct": -0.0826,
+   "avg_gross_pct": 0.0174,
+   "profit_factor": 0.903,
+   "total_net_pct": -4004.85
+  },
+  "momo_1000_open_1pct": {
+   "n": 41756,
+   "win_rate": 48.42,
+   "avg_net_pct": -0.0975,
+   "avg_gross_pct": 0.0025,
+   "profit_factor": 0.804,
+   "total_net_pct": -4070.79
+  },
+  "momo_1000_open_close": {
+   "n": 41756,
+   "win_rate": 45.91,
+   "avg_net_pct": -0.1013,
+   "avg_gross_pct": -0.0013,
+   "profit_factor": 0.869,
+   "total_net_pct": -4228.77
+  }
+ },
+ "yearly": {
+  "fade_0915_1100": {
+   "2023": {
+    "n": 2,
+    "win_rate": 50.0,
+    "avg_net_pct": -0.7353,
+    "avg_gross_pct": -0.6353,
+    "profit_factor": 0.621,
+    "total_net_pct": -1.47
+   },
+   "2024": {
+    "n": 3793,
+    "win_rate": 59.61,
+    "avg_net_pct": 0.1983,
+    "avg_gross_pct": 0.2983,
+    "profit_factor": 1.285,
+    "total_net_pct": 752.08
+   },
+   "2025": {
+    "n": 26713,
+    "win_rate": 58.72,
+    "avg_net_pct": 0.2194,
+    "avg_gross_pct": 0.3194,
+    "profit_factor": 1.369,
+    "total_net_pct": 5860.98
+   },
+   "2026": {
+    "n": 58739,
+    "win_rate": 51.74,
+    "avg_net_pct": 0.0114,
+    "avg_gross_pct": 0.1114,
+    "profit_factor": 1.015,
+    "total_net_pct": 669.59
+   }
+  },
+  "fade_0915_1300": {
+   "2023": {
+    "n": 2,
+    "win_rate": 50.0,
+    "avg_net_pct": -0.5473,
+    "avg_gross_pct": -0.4473,
+    "profit_factor": 0.604,
+    "total_net_pct": -1.09
+   },
+   "2024": {
+    "n": 3793,
+    "win_rate": 57.71,
+    "avg_net_pct": 0.2104,
+    "avg_gross_pct": 0.3104,
+    "profit_factor": 1.258,
+    "total_net_pct": 798.19
+   },
+   "2025": {
+    "n": 26713,
+    "win_rate": 58.69,
+    "avg_net_pct": 0.2442,
+    "avg_gross_pct": 0.3442,
+    "profit_factor": 1.358,
+    "total_net_pct": 6522.46
+   },
+   "2026": {
+    "n": 58739,
+    "win_rate": 52.65,
+    "avg_net_pct": 0.0281,
+    "avg_gross_pct": 0.1281,
+    "profit_factor": 1.033,
+    "total_net_pct": 1652.46
+   }
+  },
+  "fade_0915_1pct": {
+   "2023": {
+    "n": 2,
+    "win_rate": 50.0,
+    "avg_net_pct": -0.1,
+    "avg_gross_pct": 0.0,
+    "profit_factor": 0.818,
+    "total_net_pct": -0.2
+   },
+   "2024": {
+    "n": 3793,
+    "win_rate": 59.19,
+    "avg_net_pct": 0.0871,
+    "avg_gross_pct": 0.1871,
+    "profit_factor": 1.199,
+    "total_net_pct": 330.26
+   },
+   "2025": {
+    "n": 26713,
+    "win_rate": 62.39,
+    "avg_net_pct": 0.1546,
+    "avg_gross_pct": 0.2546,
+    "profit_factor": 1.397,
+    "total_net_pct": 4129.88
+   },
+   "2026": {
+    "n": 58739,
+    "win_rate": 54.67,
+    "avg_net_pct": -0.0005,
+    "avg_gross_pct": 0.0995,
+    "profit_factor": 0.999,
+    "total_net_pct": -29.99
+   }
+  },
+  "fade_0915_close": {
+   "2023": {
+    "n": 2,
+    "win_rate": 50.0,
+    "avg_net_pct": -0.0763,
+    "avg_gross_pct": 0.0237,
+    "profit_factor": 0.945,
+    "total_net_pct": -0.15
+   },
+   "2024": {
+    "n": 3793,
+    "win_rate": 58.77,
+    "avg_net_pct": 0.2519,
+    "avg_gross_pct": 0.3519,
+    "profit_factor": 1.268,
+    "total_net_pct": 955.51
+   },
+   "2025": {
+    "n": 26713,
+    "win_rate": 58.27,
+    "avg_net_pct": 0.2878,
+    "avg_gross_pct": 0.3878,
+    "profit_factor": 1.365,
+    "total_net_pct": 7687.35
+   },
+   "2026": {
+    "n": 58739,
+    "win_rate": 51.58,
+    "avg_net_pct": 0.0098,
+    "avg_gross_pct": 0.1098,
+    "profit_factor": 1.01,
+    "total_net_pct": 577.5
+   }
+  },
+  "fade_0930_fill_1pct": {
+   "2023": {
+    "n": 1,
+    "win_rate": 100.0,
+    "avg_net_pct": 0.9,
+    "avg_gross_pct": 1.0,
+    "profit_factor": null,
+    "total_net_pct": 0.9
+   },
+   "2024": {
+    "n": 1724,
+    "win_rate": 54.7,
+    "avg_net_pct": 0.0041,
+    "avg_gross_pct": 0.1041,
+    "profit_factor": 1.009,
+    "total_net_pct": 6.99
+   },
+   "2025": {
+    "n": 13923,
+    "win_rate": 50.03,
+    "avg_net_pct": -0.078,
+    "avg_gross_pct": 0.022,
+    "profit_factor": 0.84,
+    "total_net_pct": -1086.47
+   },
+   "2026": {
+    "n": 24370,
+    "win_rate": 48.98,
+    "avg_net_pct": -0.1049,
+    "avg_gross_pct": -0.0049,
+    "profit_factor": 0.798,
+    "total_net_pct": -2557.37
+   }
+  },
+  "fade_0930_fill_close": {
+   "2023": {
+    "n": 1,
+    "win_rate": 100.0,
+    "avg_net_pct": 0.9564,
+    "avg_gross_pct": 1.0564,
+    "profit_factor": null,
+    "total_net_pct": 0.96
+   },
+   "2024": {
+    "n": 1724,
+    "win_rate": 54.23,
+    "avg_net_pct": 0.0702,
+    "avg_gross_pct": 0.1702,
+    "profit_factor": 1.086,
+    "total_net_pct": 121.08
+   },
+   "2025": {
+    "n": 13923,
+    "win_rate": 50.68,
+    "avg_net_pct": -0.014,
+    "avg_gross_pct": 0.086,
+    "profit_factor": 0.981,
+    "total_net_pct": -194.32
+   },
+   "2026": {
+    "n": 24370,
+    "win_rate": 48.05,
+    "avg_net_pct": -0.1307,
+    "avg_gross_pct": -0.0307,
+    "profit_factor": 0.854,
+    "total_net_pct": -3186.0
+   }
+  },
+  "fade_0945_fill_1pct": {
+   "2023": {
+    "n": 1,
+    "win_rate": 100.0,
+    "avg_net_pct": 0.9,
+    "avg_gross_pct": 1.0,
+    "profit_factor": null,
+    "total_net_pct": 0.9
+   },
+   "2024": {
+    "n": 1965,
+    "win_rate": 52.42,
+    "avg_net_pct": -0.0427,
+    "avg_gross_pct": 0.0573,
+    "profit_factor": 0.912,
+    "total_net_pct": -83.96
+   },
+   "2025": {
+    "n": 14993,
+    "win_rate": 49.58,
+    "avg_net_pct": -0.085,
+    "avg_gross_pct": 0.015,
+    "profit_factor": 0.825,
+    "total_net_pct": -1274.35
+   },
+   "2026": {
+    "n": 26493,
+    "win_rate": 48.81,
+    "avg_net_pct": -0.1053,
+    "avg_gross_pct": -0.0053,
+    "profit_factor": 0.796,
+    "total_net_pct": -2788.44
+   }
+  },
+  "fade_0945_fill_close": {
+   "2023": {
+    "n": 1,
+    "win_rate": 100.0,
+    "avg_net_pct": 0.7955,
+    "avg_gross_pct": 0.8955,
+    "profit_factor": null,
+    "total_net_pct": 0.8
+   },
+   "2024": {
+    "n": 1965,
+    "win_rate": 53.74,
+    "avg_net_pct": 0.0142,
+    "avg_gross_pct": 0.1142,
+    "profit_factor": 1.018,
+    "total_net_pct": 27.98
+   },
+   "2025": {
+    "n": 14993,
+    "win_rate": 50.3,
+    "avg_net_pct": -0.04,
+    "avg_gross_pct": 0.06,
+    "profit_factor": 0.943,
+    "total_net_pct": -600.15
+   },
+   "2026": {
+    "n": 26493,
+    "win_rate": 47.58,
+    "avg_net_pct": -0.1352,
+    "avg_gross_pct": -0.0352,
+    "profit_factor": 0.84,
+    "total_net_pct": -3581.7
+   }
+  },
+  "fade_1000_fill_1pct": {
+   "2023": {
+    "n": 1,
+    "win_rate": 0.0,
+    "avg_net_pct": -1.1,
+    "avg_gross_pct": -1.0,
+    "profit_factor": 0.0,
+    "total_net_pct": -1.1
+   },
+   "2024": {
+    "n": 2092,
+    "win_rate": 51.72,
+    "avg_net_pct": -0.0385,
+    "avg_gross_pct": 0.0615,
+    "profit_factor": 0.919,
+    "total_net_pct": -80.6
+   },
+   "2025": {
+    "n": 15497,
+    "win_rate": 50.93,
+    "avg_net_pct": -0.0549,
+    "avg_gross_pct": 0.0451,
+    "profit_factor": 0.881,
+    "total_net_pct": -851.32
+   },
+   "2026": {
+    "n": 27749,
+    "win_rate": 48.42,
+    "avg_net_pct": -0.1106,
+    "avg_gross_pct": -0.0106,
+    "profit_factor": 0.784,
+    "total_net_pct": -3068.66
+   }
+  },
+  "fade_1000_fill_close": {
+   "2023": {
+    "n": 1,
+    "win_rate": 0.0,
+    "avg_net_pct": -1.4331,
+    "avg_gross_pct": -1.3331,
+    "profit_factor": 0.0,
+    "total_net_pct": -1.43
+   },
+   "2024": {
+    "n": 2092,
+    "win_rate": 51.63,
+    "avg_net_pct": -0.019,
+    "avg_gross_pct": 0.081,
+    "profit_factor": 0.975,
+    "total_net_pct": -39.84
+   },
+   "2025": {
+    "n": 15497,
+    "win_rate": 50.74,
+    "avg_net_pct": -0.0144,
+    "avg_gross_pct": 0.0856,
+    "profit_factor": 0.978,
+    "total_net_pct": -222.67
+   },
+   "2026": {
+    "n": 27749,
+    "win_rate": 47.28,
+    "avg_net_pct": -0.1344,
+    "avg_gross_pct": -0.0344,
+    "profit_factor": 0.834,
+    "total_net_pct": -3728.9
+   }
+  },
+  "momo_0930_open_1pct": {
+   "2023": {
+    "n": 1,
+    "win_rate": 0.0,
+    "avg_net_pct": -1.1,
+    "avg_gross_pct": -1.0,
+    "profit_factor": 0.0,
+    "total_net_pct": -1.1
+   },
+   "2024": {
+    "n": 2049,
+    "win_rate": 43.88,
+    "avg_net_pct": -0.1973,
+    "avg_gross_pct": -0.0973,
+    "profit_factor": 0.659,
+    "total_net_pct": -404.32
+   },
+   "2025": {
+    "n": 12508,
+    "win_rate": 49.77,
+    "avg_net_pct": -0.0753,
+    "avg_gross_pct": 0.0247,
+    "profit_factor": 0.845,
+    "total_net_pct": -942.01
+   },
+   "2026": {
+    "n": 33937,
+    "win_rate": 49.11,
+    "avg_net_pct": -0.0962,
+    "avg_gross_pct": 0.0038,
+    "profit_factor": 0.813,
+    "total_net_pct": -3263.53
+   }
+  },
+  "momo_0930_open_close": {
+   "2023": {
+    "n": 1,
+    "win_rate": 100.0,
+    "avg_net_pct": 1.8504,
+    "avg_gross_pct": 1.9504,
+    "profit_factor": null,
+    "total_net_pct": 1.85
+   },
+   "2024": {
+    "n": 2049,
+    "win_rate": 39.78,
+    "avg_net_pct": -0.2695,
+    "avg_gross_pct": -0.1695,
+    "profit_factor": 0.746,
+    "total_net_pct": -552.11
+   },
+   "2025": {
+    "n": 12508,
+    "win_rate": 45.48,
+    "avg_net_pct": -0.1283,
+    "avg_gross_pct": -0.0283,
+    "profit_factor": 0.847,
+    "total_net_pct": -1604.73
+   },
+   "2026": {
+    "n": 33937,
+    "win_rate": 47.29,
+    "avg_net_pct": -0.0545,
+    "avg_gross_pct": 0.0455,
+    "profit_factor": 0.936,
+    "total_net_pct": -1849.86
+   }
+  },
+  "momo_1000_open_1pct": {
+   "2023": {
+    "n": 1,
+    "win_rate": 100.0,
+    "avg_net_pct": 0.9,
+    "avg_gross_pct": 1.0,
+    "profit_factor": null,
+    "total_net_pct": 0.9
+   },
+   "2024": {
+    "n": 1630,
+    "win_rate": 48.96,
+    "avg_net_pct": -0.098,
+    "avg_gross_pct": 0.002,
+    "profit_factor": 0.808,
+    "total_net_pct": -159.78
+   },
+   "2025": {
+    "n": 10545,
+    "win_rate": 47.77,
+    "avg_net_pct": -0.0989,
+    "avg_gross_pct": 0.0011,
+    "profit_factor": 0.794,
+    "total_net_pct": -1042.89
+   },
+   "2026": {
+    "n": 29580,
+    "win_rate": 48.62,
+    "avg_net_pct": -0.097,
+    "avg_gross_pct": 0.003,
+    "profit_factor": 0.806,
+    "total_net_pct": -2869.02
+   }
+  },
+  "momo_1000_open_close": {
+   "2023": {
+    "n": 1,
+    "win_rate": 100.0,
+    "avg_net_pct": 2.4927,
+    "avg_gross_pct": 2.5927,
+    "profit_factor": null,
+    "total_net_pct": 2.49
+   },
+   "2024": {
+    "n": 1630,
+    "win_rate": 42.58,
+    "avg_net_pct": -0.1289,
+    "avg_gross_pct": -0.0289,
+    "profit_factor": 0.856,
+    "total_net_pct": -210.05
+   },
+   "2025": {
+    "n": 10545,
+    "win_rate": 43.82,
+    "avg_net_pct": -0.1716,
+    "avg_gross_pct": -0.0716,
+    "profit_factor": 0.779,
+    "total_net_pct": -1809.14
+   },
+   "2026": {
+    "n": 29580,
+    "win_rate": 46.83,
+    "avg_net_pct": -0.0748,
+    "avg_gross_pct": 0.0252,
+    "profit_factor": 0.902,
+    "total_net_pct": -2212.07
+   }
+  }
+ },
+ "by_gap_size": {
+  "0.5-1": {
+   "fade_0915_close": {
+    "n": 49995,
+    "win_rate": 53.73,
+    "avg_net_pct": 0.0574,
+    "avg_gross_pct": 0.1574,
+    "profit_factor": 1.068,
+    "total_net_pct": 2870.16
+   },
+   "fade_0930_fill_close": {
+    "n": 28107,
+    "win_rate": 49.56,
+    "avg_net_pct": -0.0697,
+    "avg_gross_pct": 0.0303,
+    "profit_factor": 0.911,
+    "total_net_pct": -1959.96
+   }
+  },
+  "1-2": {
+   "fade_0915_close": {
+    "n": 26398,
+    "win_rate": 52.84,
+    "avg_net_pct": 0.0243,
+    "avg_gross_pct": 0.1243,
+    "profit_factor": 1.024,
+    "total_net_pct": 640.28
+   },
+   "fade_0930_fill_close": {
+    "n": 9630,
+    "win_rate": 48.8,
+    "avg_net_pct": -0.1183,
+    "avg_gross_pct": -0.0183,
+    "profit_factor": 0.876,
+    "total_net_pct": -1139.08
+   }
+  },
+  "2-5": {
+   "fade_0915_close": {
+    "n": 11278,
+    "win_rate": 56.12,
+    "avg_net_pct": 0.3604,
+    "avg_gross_pct": 0.4604,
+    "profit_factor": 1.339,
+    "total_net_pct": 4064.31
+   },
+   "fade_0930_fill_close": {
+    "n": 2227,
+    "win_rate": 47.28,
+    "avg_net_pct": -0.0911,
+    "avg_gross_pct": 0.0089,
+    "profit_factor": 0.9,
+    "total_net_pct": -202.82
+   }
+  },
+  "5+": {
+   "fade_0915_close": {
+    "n": 1576,
+    "win_rate": 60.41,
+    "avg_net_pct": 1.0441,
+    "avg_gross_pct": 1.1441,
+    "profit_factor": 1.756,
+    "total_net_pct": 1645.46
+   },
+   "fade_0930_fill_close": {
+    "n": 54,
+    "win_rate": 37.04,
+    "avg_net_pct": 0.8069,
+    "avg_gross_pct": 0.9069,
+    "profit_factor": 1.56,
+    "total_net_pct": 43.57
+   }
+  }
+ },
+ "sides": {
+  "fade_0915_1100": {
+   "long": {
+    "n": 30692,
+    "win_rate": 49.54,
+    "avg_net_pct": 0.1005,
+    "avg_gross_pct": 0.2005,
+    "profit_factor": 1.141,
+    "total_net_pct": 3083.04
+   },
+   "short": {
+    "n": 58555,
+    "win_rate": 56.59,
+    "avg_net_pct": 0.0717,
+    "avg_gross_pct": 0.1717,
+    "profit_factor": 1.101,
+    "total_net_pct": 4198.13
+   }
+  },
+  "fade_0915_1300": {
+   "long": {
+    "n": 30692,
+    "win_rate": 51.04,
+    "avg_net_pct": 0.1618,
+    "avg_gross_pct": 0.2618,
+    "profit_factor": 1.21,
+    "total_net_pct": 4964.91
+   },
+   "short": {
+    "n": 58555,
+    "win_rate": 56.58,
+    "avg_net_pct": 0.0684,
+    "avg_gross_pct": 0.1684,
+    "profit_factor": 1.084,
+    "total_net_pct": 4007.1
+   }
+  },
+  "fade_0915_1pct": {
+   "long": {
+    "n": 30692,
+    "win_rate": 51.92,
+    "avg_net_pct": -0.0523,
+    "avg_gross_pct": 0.0477,
+    "profit_factor": 0.897,
+    "total_net_pct": -1605.89
+   },
+   "short": {
+    "n": 58555,
+    "win_rate": 59.93,
+    "avg_net_pct": 0.1031,
+    "avg_gross_pct": 0.2031,
+    "profit_factor": 1.244,
+    "total_net_pct": 6035.83
+   }
+  },
+  "fade_0915_close": {
+   "long": {
+    "n": 30692,
+    "win_rate": 50.15,
+    "avg_net_pct": 0.1545,
+    "avg_gross_pct": 0.2545,
+    "profit_factor": 1.169,
+    "total_net_pct": 4741.63
+   },
+   "short": {
+    "n": 58555,
+    "win_rate": 55.84,
+    "avg_net_pct": 0.0765,
+    "avg_gross_pct": 0.1765,
+    "profit_factor": 1.081,
+    "total_net_pct": 4478.57
+   }
+  },
+  "fade_0930_fill_1pct": {
+   "long": {
+    "n": 12586,
+    "win_rate": 47.57,
+    "avg_net_pct": -0.1291,
+    "avg_gross_pct": -0.0291,
+    "profit_factor": 0.758,
+    "total_net_pct": -1624.84
+   },
+   "short": {
+    "n": 27432,
+    "win_rate": 50.52,
+    "avg_net_pct": -0.0733,
+    "avg_gross_pct": 0.0267,
+    "profit_factor": 0.852,
+    "total_net_pct": -2011.11
+   }
+  },
+  "fade_0930_fill_close": {
+   "long": {
+    "n": 12586,
+    "win_rate": 44.21,
+    "avg_net_pct": -0.1043,
+    "avg_gross_pct": -0.0043,
+    "profit_factor": 0.883,
+    "total_net_pct": -1312.69
+   },
+   "short": {
+    "n": 27432,
+    "win_rate": 51.54,
+    "avg_net_pct": -0.0709,
+    "avg_gross_pct": 0.0291,
+    "profit_factor": 0.912,
+    "total_net_pct": -1945.6
+   }
+  },
+  "fade_0945_fill_1pct": {
+   "long": {
+    "n": 13696,
+    "win_rate": 47.29,
+    "avg_net_pct": -0.1286,
+    "avg_gross_pct": -0.0286,
+    "profit_factor": 0.757,
+    "total_net_pct": -1760.62
+   },
+   "short": {
+    "n": 29756,
+    "win_rate": 50.14,
+    "avg_net_pct": -0.0802,
+    "avg_gross_pct": 0.0198,
+    "profit_factor": 0.837,
+    "total_net_pct": -2385.22
+   }
+  },
+  "fade_0945_fill_close": {
+   "long": {
+    "n": 13696,
+    "win_rate": 43.74,
+    "avg_net_pct": -0.1159,
+    "avg_gross_pct": -0.0159,
+    "profit_factor": 0.864,
+    "total_net_pct": -1588.03
+   },
+   "short": {
+    "n": 29756,
+    "win_rate": 51.13,
+    "avg_net_pct": -0.0862,
+    "avg_gross_pct": 0.0138,
+    "profit_factor": 0.888,
+    "total_net_pct": -2565.04
+   }
+  },
+  "fade_1000_fill_1pct": {
+   "long": {
+    "n": 14373,
+    "win_rate": 45.98,
+    "avg_net_pct": -0.1498,
+    "avg_gross_pct": -0.0498,
+    "profit_factor": 0.72,
+    "total_net_pct": -2153.17
+   },
+   "short": {
+    "n": 30966,
+    "win_rate": 51.03,
+    "avg_net_pct": -0.0597,
+    "avg_gross_pct": 0.0403,
+    "profit_factor": 0.874,
+    "total_net_pct": -1848.51
+   }
+  },
+  "fade_1000_fill_close": {
+   "long": {
+    "n": 14373,
+    "win_rate": 43.07,
+    "avg_net_pct": -0.1259,
+    "avg_gross_pct": -0.0259,
+    "profit_factor": 0.847,
+    "total_net_pct": -1809.21
+   },
+   "short": {
+    "n": 30966,
+    "win_rate": 51.26,
+    "avg_net_pct": -0.0705,
+    "avg_gross_pct": 0.0295,
+    "profit_factor": 0.903,
+    "total_net_pct": -2183.64
+   }
+  },
+  "momo_0930_open_1pct": {
+   "long": {
+    "n": 17854,
+    "win_rate": 49.7,
+    "avg_net_pct": -0.0889,
+    "avg_gross_pct": 0.0111,
+    "profit_factor": 0.825,
+    "total_net_pct": -1588.09
+   },
+   "short": {
+    "n": 30641,
+    "win_rate": 48.68,
+    "avg_net_pct": -0.0987,
+    "avg_gross_pct": 0.0013,
+    "profit_factor": 0.807,
+    "total_net_pct": -3022.87
+   }
+  },
+  "momo_0930_open_close": {
+   "long": {
+    "n": 17854,
+    "win_rate": 47.4,
+    "avg_net_pct": -0.2269,
+    "avg_gross_pct": -0.1269,
+    "profit_factor": 0.754,
+    "total_net_pct": -4051.69
+   },
+   "short": {
+    "n": 30641,
+    "win_rate": 45.99,
+    "avg_net_pct": 0.0015,
+    "avg_gross_pct": 0.1015,
+    "profit_factor": 1.002,
+    "total_net_pct": 46.84
+   }
+  },
+  "momo_1000_open_1pct": {
+   "long": {
+    "n": 15618,
+    "win_rate": 50.52,
+    "avg_net_pct": -0.0656,
+    "avg_gross_pct": 0.0344,
+    "profit_factor": 0.864,
+    "total_net_pct": -1024.56
+   },
+   "short": {
+    "n": 26138,
+    "win_rate": 47.17,
+    "avg_net_pct": -0.1165,
+    "avg_gross_pct": -0.0165,
+    "profit_factor": 0.769,
+    "total_net_pct": -3046.23
+   }
+  },
+  "momo_1000_open_close": {
+   "long": {
+    "n": 15618,
+    "win_rate": 47.24,
+    "avg_net_pct": -0.218,
+    "avg_gross_pct": -0.118,
+    "profit_factor": 0.738,
+    "total_net_pct": -3405.31
+   },
+   "short": {
+    "n": 26138,
+    "win_rate": 45.11,
+    "avg_net_pct": -0.0315,
+    "avg_gross_pct": 0.0685,
+    "profit_factor": 0.957,
+    "total_net_pct": -823.46
+   }
+  }
+ },
+ "bucket_yearly": {
+  "0.5-1|fade_0915_1300": {
+   "2023": {
+    "n": 1,
+    "win_rate": 0.0,
+    "avg_net_pct": -2.7673,
+    "avg_gross_pct": -2.6673,
+    "profit_factor": 0.0,
+    "total_net_pct": -2.77
+   },
+   "2024": {
+    "n": 2218,
+    "win_rate": 56.9,
+    "avg_net_pct": 0.1685,
+    "avg_gross_pct": 0.2685,
+    "profit_factor": 1.23,
+    "total_net_pct": 373.64
+   },
+   "2025": {
+    "n": 16940,
+    "win_rate": 57.56,
+    "avg_net_pct": 0.1467,
+    "avg_gross_pct": 0.2467,
+    "profit_factor": 1.236,
+    "total_net_pct": 2485.32
+   },
+   "2026": {
+    "n": 30836,
+    "win_rate": 52.41,
+    "avg_net_pct": 0.0052,
+    "avg_gross_pct": 0.1052,
+    "profit_factor": 1.007,
+    "total_net_pct": 161.14
+   }
+  },
+  "0.5-1|fade_0915_close": {
+   "2023": {
+    "n": 1,
+    "win_rate": 0.0,
+    "avg_net_pct": -2.7673,
+    "avg_gross_pct": -2.6673,
+    "profit_factor": 0.0,
+    "total_net_pct": -2.77
+   },
+   "2024": {
+    "n": 2218,
+    "win_rate": 59.15,
+    "avg_net_pct": 0.2385,
+    "avg_gross_pct": 0.3385,
+    "profit_factor": 1.286,
+    "total_net_pct": 528.91
+   },
+   "2025": {
+    "n": 16940,
+    "win_rate": 57.24,
+    "avg_net_pct": 0.1739,
+    "avg_gross_pct": 0.2739,
+    "profit_factor": 1.238,
+    "total_net_pct": 2945.13
+   },
+   "2026": {
+    "n": 30836,
+    "win_rate": 51.41,
+    "avg_net_pct": -0.0195,
+    "avg_gross_pct": 0.0805,
+    "profit_factor": 0.979,
+    "total_net_pct": -601.11
+   }
+  },
+  "0.5-1|fade_0930_fill_close": {
+   "2024": {
+    "n": 1227,
+    "win_rate": 54.36,
+    "avg_net_pct": 0.1163,
+    "avg_gross_pct": 0.2163,
+    "profit_factor": 1.154,
+    "total_net_pct": 142.71
+   },
+   "2025": {
+    "n": 10259,
+    "win_rate": 50.59,
+    "avg_net_pct": -0.0245,
+    "avg_gross_pct": 0.0755,
+    "profit_factor": 0.965,
+    "total_net_pct": -251.49
+   },
+   "2026": {
+    "n": 16621,
+    "win_rate": 48.58,
+    "avg_net_pct": -0.1114,
+    "avg_gross_pct": -0.0114,
+    "profit_factor": 0.868,
+    "total_net_pct": -1851.18
+   }
+  },
+  "1-2|fade_0915_1300": {
+   "2023": {
+    "n": 1,
+    "win_rate": 100.0,
+    "avg_net_pct": 1.6727,
+    "avg_gross_pct": 1.7727,
+    "profit_factor": null,
+    "total_net_pct": 1.67
+   },
+   "2024": {
+    "n": 1133,
+    "win_rate": 59.31,
+    "avg_net_pct": 0.2545,
+    "avg_gross_pct": 0.3545,
+    "profit_factor": 1.311,
+    "total_net_pct": 288.36
+   },
+   "2025": {
+    "n": 6801,
+    "win_rate": 59.55,
+    "avg_net_pct": 0.3142,
+    "avg_gross_pct": 0.4142,
+    "profit_factor": 1.434,
+    "total_net_pct": 2137.18
+   },
+   "2026": {
+    "n": 18463,
+    "win_rate": 51.98,
+    "avg_net_pct": -0.0492,
+    "avg_gross_pct": 0.0508,
+    "profit_factor": 0.946,
+    "total_net_pct": -908.61
+   }
+  },
+  "1-2|fade_0915_close": {
+   "2023": {
+    "n": 1,
+    "win_rate": 100.0,
+    "avg_net_pct": 2.6147,
+    "avg_gross_pct": 2.7147,
+    "profit_factor": null,
+    "total_net_pct": 2.61
+   },
+   "2024": {
+    "n": 1133,
+    "win_rate": 59.22,
+    "avg_net_pct": 0.2494,
+    "avg_gross_pct": 0.3494,
+    "profit_factor": 1.257,
+    "total_net_pct": 282.52
+   },
+   "2025": {
+    "n": 6801,
+    "win_rate": 58.98,
+    "avg_net_pct": 0.3557,
+    "avg_gross_pct": 0.4557,
+    "profit_factor": 1.424,
+    "total_net_pct": 2419.45
+   },
+   "2026": {
+    "n": 18463,
+    "win_rate": 50.19,
+    "avg_net_pct": -0.1118,
+    "avg_gross_pct": -0.0118,
+    "profit_factor": 0.897,
+    "total_net_pct": -2064.31
+   }
+  },
+  "1-2|fade_0930_fill_close": {
+   "2023": {
+    "n": 1,
+    "win_rate": 100.0,
+    "avg_net_pct": 0.9564,
+    "avg_gross_pct": 1.0564,
+    "profit_factor": null,
+    "total_net_pct": 0.96
+   },
+   "2024": {
+    "n": 426,
+    "win_rate": 53.76,
+    "avg_net_pct": -0.1128,
+    "avg_gross_pct": -0.0128,
+    "profit_factor": 0.884,
+    "total_net_pct": -48.05
+   },
+   "2025": {
+    "n": 2928,
+    "win_rate": 51.88,
+    "avg_net_pct": 0.0312,
+    "avg_gross_pct": 0.1312,
+    "profit_factor": 1.038,
+    "total_net_pct": 91.4
+   },
+   "2026": {
+    "n": 6275,
+    "win_rate": 47.01,
+    "avg_net_pct": -0.1886,
+    "avg_gross_pct": -0.0886,
+    "profit_factor": 0.815,
+    "total_net_pct": -1183.4
+   }
+  },
+  "2-5|fade_0915_1300": {
+   "2024": {
+    "n": 388,
+    "win_rate": 59.02,
+    "avg_net_pct": 0.3832,
+    "avg_gross_pct": 0.4832,
+    "profit_factor": 1.344,
+    "total_net_pct": 148.7
+   },
+   "2025": {
+    "n": 2627,
+    "win_rate": 63.08,
+    "avg_net_pct": 0.553,
+    "avg_gross_pct": 0.653,
+    "profit_factor": 1.63,
+    "total_net_pct": 1452.66
+   },
+   "2026": {
+    "n": 8263,
+    "win_rate": 54.13,
+    "avg_net_pct": 0.1963,
+    "avg_gross_pct": 0.2963,
+    "profit_factor": 1.199,
+    "total_net_pct": 1622.07
+   }
+  },
+  "2-5|fade_0915_close": {
+   "2024": {
+    "n": 388,
+    "win_rate": 56.96,
+    "avg_net_pct": 0.4667,
+    "avg_gross_pct": 0.5667,
+    "profit_factor": 1.393,
+    "total_net_pct": 181.09
+   },
+   "2025": {
+    "n": 2627,
+    "win_rate": 62.24,
+    "avg_net_pct": 0.6407,
+    "avg_gross_pct": 0.7407,
+    "profit_factor": 1.677,
+    "total_net_pct": 1683.1
+   },
+   "2026": {
+    "n": 8263,
+    "win_rate": 54.13,
+    "avg_net_pct": 0.2663,
+    "avg_gross_pct": 0.3663,
+    "profit_factor": 1.244,
+    "total_net_pct": 2200.12
+   }
+  },
+  "2-5|fade_0930_fill_close": {
+   "2024": {
+    "n": 69,
+    "win_rate": 53.62,
+    "avg_net_pct": 0.2468,
+    "avg_gross_pct": 0.3468,
+    "profit_factor": 1.246,
+    "total_net_pct": 17.03
+   },
+   "2025": {
+    "n": 723,
+    "win_rate": 47.16,
+    "avg_net_pct": -0.0488,
+    "avg_gross_pct": 0.0512,
+    "profit_factor": 0.938,
+    "total_net_pct": -35.3
+   },
+   "2026": {
+    "n": 1435,
+    "win_rate": 47.04,
+    "avg_net_pct": -0.1286,
+    "avg_gross_pct": -0.0286,
+    "profit_factor": 0.866,
+    "total_net_pct": -184.55
+   }
+  },
+  "5+|fade_0915_1300": {
+   "2024": {
+    "n": 54,
+    "win_rate": 48.15,
+    "avg_net_pct": -0.2316,
+    "avg_gross_pct": -0.1316,
+    "profit_factor": 0.895,
+    "total_net_pct": -12.51
+   },
+   "2025": {
+    "n": 345,
+    "win_rate": 63.77,
+    "avg_net_pct": 1.2965,
+    "avg_gross_pct": 1.3965,
+    "profit_factor": 1.963,
+    "total_net_pct": 447.3
+   },
+   "2026": {
+    "n": 1177,
+    "win_rate": 59.22,
+    "avg_net_pct": 0.6609,
+    "avg_gross_pct": 0.7609,
+    "profit_factor": 1.53,
+    "total_net_pct": 777.86
+   }
+  },
+  "5+|fade_0915_close": {
+   "2024": {
+    "n": 54,
+    "win_rate": 46.3,
+    "avg_net_pct": -0.6854,
+    "avg_gross_pct": -0.5854,
+    "profit_factor": 0.755,
+    "total_net_pct": -37.01
+   },
+   "2025": {
+    "n": 345,
+    "win_rate": 64.64,
+    "avg_net_pct": 1.8541,
+    "avg_gross_pct": 1.9541,
+    "profit_factor": 2.305,
+    "total_net_pct": 639.66
+   },
+   "2026": {
+    "n": 1177,
+    "win_rate": 59.81,
+    "avg_net_pct": 0.886,
+    "avg_gross_pct": 0.986,
+    "profit_factor": 1.679,
+    "total_net_pct": 1042.81
+   }
+  },
+  "5+|fade_0930_fill_close": {
+   "2024": {
+    "n": 2,
+    "win_rate": 100.0,
+    "avg_net_pct": 4.6947,
+    "avg_gross_pct": 4.7947,
+    "profit_factor": null,
+    "total_net_pct": 9.39
+   },
+   "2025": {
+    "n": 13,
+    "win_rate": 46.15,
+    "avg_net_pct": 0.0813,
+    "avg_gross_pct": 0.1813,
+    "profit_factor": 1.111,
+    "total_net_pct": 1.06
+   },
+   "2026": {
+    "n": 39,
+    "win_rate": 30.77,
+    "avg_net_pct": 0.8494,
+    "avg_gross_pct": 0.9494,
+    "profit_factor": 1.486,
+    "total_net_pct": 33.12
+   }
+  }
+ },
+ "side_yearly": {
+  "fade_0915_1300|long": {
+   "2023": {
+    "n": 1,
+    "win_rate": 100.0,
+    "avg_net_pct": 1.6727,
+    "avg_gross_pct": 1.7727,
+    "profit_factor": null,
+    "total_net_pct": 1.67
+   },
+   "2024": {
+    "n": 967,
+    "win_rate": 55.64,
+    "avg_net_pct": 0.5049,
+    "avg_gross_pct": 0.6049,
+    "profit_factor": 1.703,
+    "total_net_pct": 488.21
+   },
+   "2025": {
+    "n": 7726,
+    "win_rate": 53.97,
+    "avg_net_pct": 0.2914,
+    "avg_gross_pct": 0.3914,
+    "profit_factor": 1.436,
+    "total_net_pct": 2251.3
+   },
+   "2026": {
+    "n": 21998,
+    "win_rate": 49.8,
+    "avg_net_pct": 0.1011,
+    "avg_gross_pct": 0.2011,
+    "profit_factor": 1.125,
+    "total_net_pct": 2223.73
+   }
+  },
+  "fade_0915_1300|short": {
+   "2023": {
+    "n": 1,
+    "win_rate": 0.0,
+    "avg_net_pct": -2.7673,
+    "avg_gross_pct": -2.6673,
+    "profit_factor": 0.0,
+    "total_net_pct": -2.77
+   },
+   "2024": {
+    "n": 2826,
+    "win_rate": 58.42,
+    "avg_net_pct": 0.1097,
+    "avg_gross_pct": 0.2097,
+    "profit_factor": 1.129,
+    "total_net_pct": 309.98
+   },
+   "2025": {
+    "n": 18987,
+    "win_rate": 60.6,
+    "avg_net_pct": 0.225,
+    "avg_gross_pct": 0.325,
+    "profit_factor": 1.327,
+    "total_net_pct": 4271.15
+   },
+   "2026": {
+    "n": 36741,
+    "win_rate": 54.36,
+    "avg_net_pct": -0.0155,
+    "avg_gross_pct": 0.0845,
+    "profit_factor": 0.982,
+    "total_net_pct": -571.27
+   }
+  },
+  "fade_0915_close|long": {
+   "2023": {
+    "n": 1,
+    "win_rate": 100.0,
+    "avg_net_pct": 2.6147,
+    "avg_gross_pct": 2.7147,
+    "profit_factor": null,
+    "total_net_pct": 2.61
+   },
+   "2024": {
+    "n": 967,
+    "win_rate": 54.5,
+    "avg_net_pct": 0.476,
+    "avg_gross_pct": 0.576,
+    "profit_factor": 1.555,
+    "total_net_pct": 460.34
+   },
+   "2025": {
+    "n": 7726,
+    "win_rate": 53.62,
+    "avg_net_pct": 0.3327,
+    "avg_gross_pct": 0.4327,
+    "profit_factor": 1.42,
+    "total_net_pct": 2570.56
+   },
+   "2026": {
+    "n": 21998,
+    "win_rate": 48.74,
+    "avg_net_pct": 0.0776,
+    "avg_gross_pct": 0.1776,
+    "profit_factor": 1.081,
+    "total_net_pct": 1708.11
+   }
+  },
+  "fade_0915_close|short": {
+   "2023": {
+    "n": 1,
+    "win_rate": 0.0,
+    "avg_net_pct": -2.7673,
+    "avg_gross_pct": -2.6673,
+    "profit_factor": 0.0,
+    "total_net_pct": -2.77
+   },
+   "2024": {
+    "n": 2826,
+    "win_rate": 60.23,
+    "avg_net_pct": 0.1752,
+    "avg_gross_pct": 0.2752,
+    "profit_factor": 1.181,
+    "total_net_pct": 495.17
+   },
+   "2025": {
+    "n": 18987,
+    "win_rate": 60.16,
+    "avg_net_pct": 0.2695,
+    "avg_gross_pct": 0.3695,
+    "profit_factor": 1.343,
+    "total_net_pct": 5116.78
+   },
+   "2026": {
+    "n": 36741,
+    "win_rate": 53.28,
+    "avg_net_pct": -0.0308,
+    "avg_gross_pct": 0.0692,
+    "profit_factor": 0.97,
+    "total_net_pct": -1130.62
+   }
+  }
+ },
+ "symbols": {
+  "fade_0915_1100": {
+   "best": [
+    [
+     "SETFGOLD",
+     [
+      209,
+      221.95836351770834
+     ]
+    ],
+    [
+     "MODEFENCE",
+     [
+      163,
+      211.1610857510365
+     ]
+    ],
+    [
+     "JUNIORBEES",
+     [
+      170,
+      183.97395446551124
+     ]
+    ],
+    [
+     "GOLDBETA",
+     [
+      160,
+      178.2316813713549
+     ]
+    ],
+    [
+     "SETFNIF50",
+     [
+      140,
+      174.26484201974515
+     ]
+    ],
+    [
+     "MID150BEES",
+     [
+      201,
+      174.06209507486122
+     ]
+    ],
+    [
+     "GOLDIETF",
+     [
+      210,
+      164.2503123740743
+     ]
+    ],
+    [
+     "HDFCGOLD",
+     [
+      199,
+      158.82013340659202
+     ]
+    ],
+    [
+     "GOLDAXIS",
+     [
+      191,
+      148.93663689016242
+     ]
+    ],
+    [
+     "ABDL",
+     [
+      235,
+      133.7809076584144
+     ]
+    ]
+   ],
+   "worst": [
+    [
+     "HDFCSILVER",
+     [
+      203,
+      -106.67323287218703
+     ]
+    ],
+    [
+     "SILVERBEES",
+     [
+      203,
+      -92.08502905651962
+     ]
+    ],
+    [
+     "RAIN",
+     [
+      129,
+      -91.23314114764827
+     ]
+    ],
+    [
+     "HINDCOPPER",
+     [
+      169,
+      -87.43872152321514
+     ]
+    ],
+    [
+     "BALUFORGE",
+     [
+      143,
+      -80.10907854187299
+     ]
+    ],
+    [
+     "SHRINGARMS",
+     [
+      138,
+      -73.47647986340617
+     ]
+    ],
+    [
+     "RICOAUTO",
+     [
+      129,
+      -67.50750531826955
+     ]
+    ],
+    [
+     "SAIL",
+     [
+      123,
+      -64.4894490090649
+     ]
+    ],
+    [
+     "HINDZINC",
+     [
+      173,
+      -63.12696862162466
+     ]
+    ],
+    [
+     "GMDCLTD",
+     [
+      119,
+      -60.17980153614555
+     ]
+    ]
+   ],
+   "n_symbols": 1027,
+   "top10_share_pct": 24.0
+  },
+  "fade_0915_1300": {
+   "best": [
+    [
+     "MODEFENCE",
+     [
+      163,
+      220.96296081534854
+     ]
+    ],
+    [
+     "SETFGOLD",
+     [
+      209,
+      216.79682920882297
+     ]
+    ],
+    [
+     "JUNIORBEES",
+     [
+      170,
+      184.48325314928164
+     ]
+    ],
+    [
+     "SETFNIF50",
+     [
+      140,
+      180.85882727555767
+     ]
+    ],
+    [
+     "MID150BEES",
+     [
+      201,
+      177.32230974400267
+     ]
+    ],
+    [
+     "GOLDBETA",
+     [
+      160,
+      157.19764837880842
+     ]
+    ],
+    [
+     "GOLDIETF",
+     [
+      210,
+      151.88978581743925
+     ]
+    ],
+    [
+     "HDFCGOLD",
+     [
+      199,
+      148.17911128996835
+     ]
+    ],
+    [
+     "ABDL",
+     [
+      235,
+      145.6685129194212
+     ]
+    ],
+    [
+     "GOLDAXIS",
+     [
+      191,
+      145.4451148174248
+     ]
+    ]
+   ],
+   "worst": [
+    [
+     "HDFCSILVER",
+     [
+      203,
+      -118.70150056405411
+     ]
+    ],
+    [
+     "SILVERBEES",
+     [
+      203,
+      -89.98729043321113
+     ]
+    ],
+    [
+     "HINDCOPPER",
+     [
+      169,
+      -86.25565411351026
+     ]
+    ],
+    [
+     "BANDHANBNK",
+     [
+      113,
+      -81.25161866162082
+     ]
+    ],
+    [
+     "SHRINGARMS",
+     [
+      138,
+      -79.3533678533923
+     ]
+    ],
+    [
+     "INDSWFTLAB",
+     [
+      83,
+      -69.29814211948953
+     ]
+    ],
+    [
+     "AIIL",
+     [
+      275,
+      -69.03315877462434
+     ]
+    ],
+    [
+     "RAIN",
+     [
+      129,
+      -66.66107648893187
+     ]
+    ],
+    [
+     "CUPID",
+     [
+      112,
+      -60.88098425742211
+     ]
+    ],
+    [
+     "CARTRADE",
+     [
+      107,
+      -59.66252050745035
+     ]
+    ]
+   ],
+   "n_symbols": 1027,
+   "top10_share_pct": 19.3
+  },
+  "fade_0915_1pct": {
+   "best": [
+    [
+     "MID150BEES",
+     [
+      201,
+      124.56410596362649
+     ]
+    ],
+    [
+     "JUNIORBEES",
+     [
+      170,
+      106.01000062291152
+     ]
+    ],
+    [
+     "MODEFENCE",
+     [
+      163,
+      100.28860875931585
+     ]
+    ],
+    [
+     "SETFNIF50",
+     [
+      140,
+      87.4031158158853
+     ]
+    ],
+    [
+     "SETFGOLD",
+     [
+      209,
+      83.18663192594786
+     ]
+    ],
+    [
+     "HDFCSML250",
+     [
+      149,
+      82.59143288270059
+     ]
+    ],
+    [
+     "ACUTAAS",
+     [
+      251,
+      64.53085261967833
+     ]
+    ],
+    [
+     "AADHARHFC",
+     [
+      248,
+      63.47967502979396
+     ]
+    ],
+    [
+     "GOLDBETA",
+     [
+      160,
+      63.13811028816394
+     ]
+    ],
+    [
+     "ACMESOLAR",
+     [
+      244,
+      60.539625679210886
+     ]
+    ]
+   ],
+   "worst": [
+    [
+     "SILVERBEES",
+     [
+      203,
+      -72.42013094638828
+     ]
+    ],
+    [
+     "HDFCSILVER",
+     [
+      203,
+      -63.95487682503486
+     ]
+    ],
+    [
+     "HFCL",
+     [
+      146,
+      -46.58651382333119
+     ]
+    ],
+    [
+     "HINDZINC",
+     [
+      173,
+      -44.85791823474515
+     ]
+    ],
+    [
+     "HINDCOPPER",
+     [
+      169,
+      -37.60741805305318
+     ]
+    ],
+    [
+     "TMCV",
+     [
+      114,
+      -36.709531662371724
+     ]
+    ],
+    [
+     "SHRIRAMFIN",
+     [
+      132,
+      -34.77355982349781
+     ]
+    ],
+    [
+     "GODREJPROP",
+     [
+      111,
+      -34.10553625521989
+     ]
+    ],
+    [
+     "LTM",
+     [
+      115,
+      -32.55688195355917
+     ]
+    ],
+    [
+     "SILVERBETA",
+     [
+      201,
+      -32.024743478371725
+     ]
+    ]
+   ],
+   "n_symbols": 1027,
+   "top10_share_pct": 18.9
+  },
+  "fade_0915_close": {
+   "best": [
+    [
+     "MODEFENCE",
+     [
+      163,
+      215.95834957366705
+     ]
+    ],
+    [
+     "SETFGOLD",
+     [
+      209,
+      188.0046848306884
+     ]
+    ],
+    [
+     "SETFNIF50",
+     [
+      140,
+      184.87508857860794
+     ]
+    ],
+    [
+     "JUNIORBEES",
+     [
+      170,
+      173.11194337242188
+     ]
+    ],
+    [
+     "MID150BEES",
+     [
+      201,
+      165.353874753465
+     ]
+    ],
+    [
+     "GOLDBETA",
+     [
+      160,
+      136.49298459965266
+     ]
+    ],
+    [
+     "GOLDIETF",
+     [
+      210,
+      134.22686513380143
+     ]
+    ],
+    [
+     "ABDL",
+     [
+      235,
+      130.6050425974514
+     ]
+    ],
+    [
+     "ACI",
+     [
+      223,
+      129.13563095977318
+     ]
+    ],
+    [
+     "HDFCSML250",
+     [
+      149,
+      125.38397809029975
+     ]
+    ]
+   ],
+   "worst": [
+    [
+     "HDFCSILVER",
+     [
+      203,
+      -146.74346931095576
+     ]
+    ],
+    [
+     "SILVERBEES",
+     [
+      203,
+      -115.78428801702282
+     ]
+    ],
+    [
+     "AIIL",
+     [
+      275,
+      -109.44203464992677
+     ]
+    ],
+    [
+     "BANDHANBNK",
+     [
+      113,
+      -100.55133834171075
+     ]
+    ],
+    [
+     "HINDCOPPER",
+     [
+      169,
+      -91.21992784485501
+     ]
+    ],
+    [
+     "RICOAUTO",
+     [
+      129,
+      -90.4310366868458
+     ]
+    ],
+    [
+     "ANANTRAJ",
+     [
+      230,
+      -85.34878663243242
+     ]
+    ],
+    [
+     "INDSWFTLAB",
+     [
+      83,
+      -83.38818204038986
+     ]
+    ],
+    [
+     "MIDHANI",
+     [
+      124,
+      -77.29786138932111
+     ]
+    ],
+    [
+     "GMDCLTD",
+     [
+      119,
+      -74.66643822114209
+     ]
+    ]
+   ],
+   "n_symbols": 1027,
+   "top10_share_pct": 17.2
+  },
+  "fade_0930_fill_1pct": {
+   "best": [
+    [
+     "HINDOILEXP",
+     [
+      45,
+      18.375231584999682
+     ]
+    ],
+    [
+     "CEMPRO",
+     [
+      64,
+      16.103004405136318
+     ]
+    ],
+    [
+     "MARINE",
+     [
+      70,
+      15.00000000000002
+     ]
+    ],
+    [
+     "SIGMAADV",
+     [
+      41,
+      14.900000000000011
+     ]
+    ],
+    [
+     "WAAREERTL",
+     [
+      51,
+      14.455811009733173
+     ]
+    ],
+    [
+     "ARIS",
+     [
+      70,
+      13.721254355400703
+     ]
+    ],
+    [
+     "SPLPETRO",
+     [
+      34,
+      11.92811242493655
+     ]
+    ],
+    [
+     "CHOLAHLDNG",
+     [
+      69,
+      10.871829560466765
+     ]
+    ],
+    [
+     "SRF",
+     [
+      39,
+      10.316207824320342
+     ]
+    ],
+    [
+     "MODEFENCE",
+     [
+      127,
+      9.449422835396064
+     ]
+    ]
+   ],
+   "worst": [
+    [
+     "AFFLE",
+     [
+      117,
+      -28.818763382654904
+     ]
+    ],
+    [
+     "GODIGIT",
+     [
+      64,
+      -27.922432975320234
+     ]
+    ],
+    [
+     "ALIVUS",
+     [
+      130,
+      -27.795157886853268
+     ]
+    ],
+    [
+     "AJANTPHARM",
+     [
+      137,
+      -27.36267611587163
+     ]
+    ],
+    [
+     "ZOTA",
+     [
+      47,
+      -27.16937211200434
+     ]
+    ],
+    [
+     "AADHARHFC",
+     [
+      130,
+      -26.573012780722863
+     ]
+    ],
+    [
+     "AGIIL",
+     [
+      107,
+      -23.738692721726505
+     ]
+    ],
+    [
+     "PRIVISCL",
+     [
+      67,
+      -23.56861814341769
+     ]
+    ],
+    [
+     "SENORES",
+     [
+      82,
+      -23.46022203271073
+     ]
+    ],
+    [
+     "GMRP&UI",
+     [
+      54,
+      -22.572097800542732
+     ]
+    ]
+   ],
+   "n_symbols": 1012,
+   "top10_share_pct": -3.7
+  },
+  "fade_0930_fill_close": {
+   "best": [
+    [
+     "HEG",
+     [
+      61,
+      64.84452515512878
+     ]
+    ],
+    [
+     "AGIIL",
+     [
+      107,
+      51.765633219142
+     ]
+    ],
+    [
+     "SHARDACROP",
+     [
+      65,
+      50.105261033683504
+     ]
+    ],
+    [
+     "HINDOILEXP",
+     [
+      45,
+      46.85035903250759
+     ]
+    ],
+    [
+     "ADSL",
+     [
+      67,
+      45.68516202928929
+     ]
+    ],
+    [
+     "MOBIKWIK",
+     [
+      65,
+      43.995089974763886
+     ]
+    ],
+    [
+     "ADANIGREEN",
+     [
+      91,
+      41.28838570010376
+     ]
+    ],
+    [
+     "YATHARTH",
+     [
+      63,
+      41.24051224415422
+     ]
+    ],
+    [
+     "SIGMAADV",
+     [
+      41,
+      37.68131444329633
+     ]
+    ],
+    [
+     "SAMBHV",
+     [
+      67,
+      37.65310461677236
+     ]
+    ]
+   ],
+   "worst": [
+    [
+     "AIIL",
+     [
+      138,
+      -75.61233127045854
+     ]
+    ],
+    [
+     "ZOTA",
+     [
+      47,
+      -62.58590721102267
+     ]
+    ],
+    [
+     "AADHARHFC",
+     [
+      130,
+      -61.24402549360146
+     ]
+    ],
+    [
+     "AFFLE",
+     [
+      117,
+      -57.074375937991896
+     ]
+    ],
+    [
+     "SOTL",
+     [
+      30,
+      -55.29059260587555
+     ]
+    ],
+    [
+     "SENORES",
+     [
+      82,
+      -54.37754242629247
+     ]
+    ],
+    [
+     "INDRAMEDCO",
+     [
+      53,
+      -52.62404061429157
+     ]
+    ],
+    [
+     "SGFIN",
+     [
+      63,
+      -47.87291081957151
+     ]
+    ],
+    [
+     "QUESS",
+     [
+      54,
+      -47.827727353358746
+     ]
+    ],
+    [
+     "BLUESTONE",
+     [
+      84,
+      -47.241414644190954
+     ]
+    ]
+   ],
+   "n_symbols": 1012,
+   "top10_share_pct": -14.2
+  },
+  "fade_0945_fill_1pct": {
+   "best": [
+    [
+     "ARVINDFASN",
+     [
+      132,
+      18.564661399877377
+     ]
+    ],
+    [
+     "AZAD",
+     [
+      61,
+      17.671603423312813
+     ]
+    ],
+    [
+     "MARINE",
+     [
+      74,
+      12.600000000000016
+     ]
+    ],
+    [
+     "WAAREEENER",
+     [
+      40,
+      11.388721144246569
+     ]
+    ],
+    [
+     "SWSOLAR",
+     [
+      53,
+      10.034594853917852
+     ]
+    ],
+    [
+     "STAR",
+     [
+      77,
+      9.488621991949156
+     ]
+    ],
+    [
+     "KDDL",
+     [
+      37,
+      9.300000000000004
+     ]
+    ],
+    [
+     "RATNAMANI",
+     [
+      22,
+      9.191589341959645
+     ]
+    ],
+    [
+     "APLLTD",
+     [
+      100,
+      9.069383257266772
+     ]
+    ],
+    [
+     "CREDITACC",
+     [
+      63,
+      9.041640519361955
+     ]
+    ]
+   ],
+   "worst": [
+    [
+     "PRIVISCL",
+     [
+      76,
+      -36.68482400956264
+     ]
+    ],
+    [
+     "AADHARHFC",
+     [
+      140,
+      -33.327757594782895
+     ]
+    ],
+    [
+     "APARINDS",
+     [
+      157,
+      -32.56999727534582
+     ]
+    ],
+    [
+     "ALIVUS",
+     [
+      145,
+      -31.99036616452657
+     ]
+    ],
+    [
+     "63MOONS",
+     [
+      164,
+      -27.557500393837124
+     ]
+    ],
+    [
+     "AXISCADES",
+     [
+      88,
+      -26.800000000000033
+     ]
+    ],
+    [
+     "V2RETAIL",
+     [
+      93,
+      -25.97122326499079
+     ]
+    ],
+    [
+     "SIRCA",
+     [
+      76,
+      -23.144354888849183
+     ]
+    ],
+    [
+     "ASHOKA",
+     [
+      111,
+      -22.726366167440364
+     ]
+    ],
+    [
+     "INDIACEM",
+     [
+      65,
+      -22.383458806102787
+     ]
+    ]
+   ],
+   "n_symbols": 1014,
+   "top10_share_pct": -2.8
+  },
+  "fade_0945_fill_close": {
+   "best": [
+    [
+     "ARVINDFASN",
+     [
+      132,
+      51.49021699025764
+     ]
+    ],
+    [
+     "COSMOFIRST",
+     [
+      69,
+      40.39755717637944
+     ]
+    ],
+    [
+     "MANINFRA",
+     [
+      39,
+      38.251751239078224
+     ]
+    ],
+    [
+     "ARIES",
+     [
+      26,
+      37.448688700350075
+     ]
+    ],
+    [
+     "ZAGGLE",
+     [
+      63,
+      35.630234419451426
+     ]
+    ],
+    [
+     "AGIIL",
+     [
+      112,
+      34.2199626624819
+     ]
+    ],
+    [
+     "MOBIKWIK",
+     [
+      72,
+      33.7956200219752
+     ]
+    ],
+    [
+     "APOLLOPIPE",
+     [
+      64,
+      33.290931844129126
+     ]
+    ],
+    [
+     "GUJALKALI",
+     [
+      33,
+      32.61709649555721
+     ]
+    ],
+    [
+     "VOLTAMP",
+     [
+      48,
+      32.5853444983173
+     ]
+    ]
+   ],
+   "worst": [
+    [
+     "AIIL",
+     [
+      142,
+      -91.15918384899499
+     ]
+    ],
+    [
+     "AADHARHFC",
+     [
+      140,
+      -72.05466012025197
+     ]
+    ],
+    [
+     "IZMO",
+     [
+      57,
+      -61.111559603808885
+     ]
+    ],
+    [
+     "SENORES",
+     [
+      87,
+      -58.10983451445957
+     ]
+    ],
+    [
+     "HONASA",
+     [
+      77,
+      -54.69264212541605
+     ]
+    ],
+    [
+     "ZOTA",
+     [
+      57,
+      -54.495103492376145
+     ]
+    ],
+    [
+     "QUESS",
+     [
+      58,
+      -51.89585776205874
+     ]
+    ],
+    [
+     "SOTL",
+     [
+      33,
+      -47.30181572428923
+     ]
+    ],
+    [
+     "ARVIND",
+     [
+      135,
+      -47.220817927435746
+     ]
+    ],
+    [
+     "MIDHANI",
+     [
+      63,
+      -46.19037533762319
+     ]
+    ]
+   ],
+   "n_symbols": 1014,
+   "top10_share_pct": -8.9
+  },
+  "fade_1000_fill_1pct": {
+   "best": [
+    [
+     "ABDL",
+     [
+      146,
+      14.401090365259574
+     ]
+    ],
+    [
+     "QPOWER",
+     [
+      86,
+      14.18897336847326
+     ]
+    ],
+    [
+     "SUNDARMFIN",
+     [
+      53,
+      13.951083081477403
+     ]
+    ],
+    [
+     "HEXT",
+     [
+      79,
+      12.492162392985517
+     ]
+    ],
+    [
+     "RATNAMANI",
+     [
+      26,
+      12.409811669975424
+     ]
+    ],
+    [
+     "ACUTAAS",
+     [
+      171,
+      12.047878941682487
+     ]
+    ],
+    [
+     "SHARDACROP",
+     [
+      70,
+      11.247714176816327
+     ]
+    ],
+    [
+     "TIPSMUSIC",
+     [
+      67,
+      10.202836687143165
+     ]
+    ],
+    [
+     "IZMO",
+     [
+      59,
+      10.10000000000001
+     ]
+    ],
+    [
+     "SANDHAR",
+     [
+      57,
+      9.813722904475402
+     ]
+    ]
+   ],
+   "worst": [
+    [
+     "AADHARHFC",
+     [
+      147,
+      -35.83207110981693
+     ]
+    ],
+    [
+     "ARVIND",
+     [
+      139,
+      -33.65544636250981
+     ]
+    ],
+    [
+     "AJANTPHARM",
+     [
+      150,
+      -33.12951163227899
+     ]
+    ],
+    [
+     "ALIVUS",
+     [
+      148,
+      -28.89383287263297
+     ]
+    ],
+    [
+     "STALLION",
+     [
+      96,
+      -28.759623316989696
+     ]
+    ],
+    [
+     "APARINDS",
+     [
+      160,
+      -27.067095655220637
+     ]
+    ],
+    [
+     "BAJAJCON",
+     [
+      84,
+      -26.171146057245792
+     ]
+    ],
+    [
+     "AETHER",
+     [
+      100,
+      -25.006901824254093
+     ]
+    ],
+    [
+     "AXISCADES",
+     [
+      89,
+      -24.881325768035474
+     ]
+    ],
+    [
+     "AARTIPHARM",
+     [
+      146,
+      -24.774428931102886
+     ]
+    ]
+   ],
+   "n_symbols": 1016,
+   "top10_share_pct": -3.0
+  },
+  "fade_1000_fill_close": {
+   "best": [
+    [
+     "COSMOFIRST",
+     [
+      69,
+      52.461683402956034
+     ]
+    ],
+    [
+     "SIGMAADV",
+     [
+      49,
+      50.65835987559296
+     ]
+    ],
+    [
+     "APOLLOPIPE",
+     [
+      66,
+      49.39114396199994
+     ]
+    ],
+    [
+     "ZAGGLE",
+     [
+      70,
+      38.33139841293532
+     ]
+    ],
+    [
+     "GUJALKALI",
+     [
+      35,
+      36.003587645495664
+     ]
+    ],
+    [
+     "VOLTAMP",
+     [
+      51,
+      33.55724548889041
+     ]
+    ],
+    [
+     "ARVINDFASN",
+     [
+      134,
+      33.484095218608836
+     ]
+    ],
+    [
+     "HINDOILEXP",
+     [
+      53,
+      33.44509202700354
+     ]
+    ],
+    [
+     "ADANIGREEN",
+     [
+      113,
+      32.838007386518385
+     ]
+    ],
+    [
+     "UTLSOLAR",
+     [
+      67,
+      32.36289655109315
+     ]
+    ]
+   ],
+   "worst": [
+    [
+     "AADHARHFC",
+     [
+      147,
+      -77.37237166086413
+     ]
+    ],
+    [
+     "AIIL",
+     [
+      145,
+      -72.2182362405765
+     ]
+    ],
+    [
+     "MIDHANI",
+     [
+      70,
+      -55.81268898677141
+     ]
+    ],
+    [
+     "KERNEX",
+     [
+      99,
+      -48.94738354191426
+     ]
+    ],
+    [
+     "ARVIND",
+     [
+      139,
+      -48.293513600976674
+     ]
+    ],
+    [
+     "ASKAUTOLTD",
+     [
+      116,
+      -47.239084774723985
+     ]
+    ],
+    [
+     "WHEELS",
+     [
+      63,
+      -46.273245681958265
+     ]
+    ],
+    [
+     "QUESS",
+     [
+      60,
+      -46.088157691073334
+     ]
+    ],
+    [
+     "SOTL",
+     [
+      35,
+      -45.838908520952856
+     ]
+    ],
+    [
+     "AJANTPHARM",
+     [
+      150,
+      -45.359857339251704
+     ]
+    ]
+   ],
+   "n_symbols": 1016,
+   "top10_share_pct": -9.8
+  },
+  "momo_0930_open_1pct": {
+   "best": [
+    [
+     "HDFCSILVER",
+     [
+      163,
+      20.521075431241165
+     ]
+    ],
+    [
+     "SILVERAG",
+     [
+      112,
+      16.15431139708508
+     ]
+    ],
+    [
+     "MARINE",
+     [
+      66,
+      15.400000000000004
+     ]
+    ],
+    [
+     "LUXIND",
+     [
+      31,
+      14.79854054475924
+     ]
+    ],
+    [
+     "SILVERAXIS",
+     [
+      136,
+      14.469774694321334
+     ]
+    ],
+    [
+     "JAINREC",
+     [
+      58,
+      13.983378746594019
+     ]
+    ],
+    [
+     "CEATLTD",
+     [
+      83,
+      12.072654749227803
+     ]
+    ],
+    [
+     "INOXGREEN",
+     [
+      77,
+      11.562986172365013
+     ]
+    ],
+    [
+     "AMBER",
+     [
+      127,
+      11.202347375879876
+     ]
+    ],
+    [
+     "SAREGAMA",
+     [
+      47,
+      11.157633970700797
+     ]
+    ]
+   ],
+   "worst": [
+    [
+     "ADANIPOWER",
+     [
+      138,
+      -43.70627912202538
+     ]
+    ],
+    [
+     "HINDCOPPER",
+     [
+      132,
+      -32.952335701105596
+     ]
+    ],
+    [
+     "ACUTAAS",
+     [
+      101,
+      -31.92815296907731
+     ]
+    ],
+    [
+     "ABDL",
+     [
+      119,
+      -31.6335884091508
+     ]
+    ],
+    [
+     "SCHNEIDER",
+     [
+      76,
+      -31.600000000000055
+     ]
+    ],
+    [
+     "3MINDIA",
+     [
+      124,
+      -30.88368539392043
+     ]
+    ],
+    [
+     "ACE",
+     [
+      135,
+      -29.390707674086546
+     ]
+    ],
+    [
+     "ACI",
+     [
+      111,
+      -29.041042081214645
+     ]
+    ],
+    [
+     "ANGELONE",
+     [
+      147,
+      -28.305710939587254
+     ]
+    ],
+    [
+     "ASIANPAINT",
+     [
+      121,
+      -26.58108498649813
+     ]
+    ]
+   ],
+   "n_symbols": 1021,
+   "top10_share_pct": -3.1
+  },
+  "momo_0930_open_close": {
+   "best": [
+    [
+     "AMBER",
+     [
+      127,
+      83.89045247615174
+     ]
+    ],
+    [
+     "AIIL",
+     [
+      137,
+      54.810748942670244
+     ]
+    ],
+    [
+     "HDFCSILVER",
+     [
+      163,
+      54.11615759539208
+     ]
+    ],
+    [
+     "GENESYS",
+     [
+      19,
+      47.411300720304695
+     ]
+    ],
+    [
+     "SPARC",
+     [
+      40,
+      46.637888639498776
+     ]
+    ],
+    [
+     "ICIL",
+     [
+      66,
+      45.44251832027512
+     ]
+    ],
+    [
+     "SHARDACROP",
+     [
+      47,
+      44.294086480326385
+     ]
+    ],
+    [
+     "JAMNAAUTO",
+     [
+      66,
+      41.91998705384993
+     ]
+    ],
+    [
+     "SETL",
+     [
+      47,
+      39.79367300981446
+     ]
+    ],
+    [
+     "DEEPAKFERT",
+     [
+      50,
+      38.32494003694597
+     ]
+    ]
+   ],
+   "worst": [
+    [
+     "QPOWER",
+     [
+      81,
+      -70.36738666909271
+     ]
+    ],
+    [
+     "ASHOKA",
+     [
+      144,
+      -63.244748229264964
+     ]
+    ],
+    [
+     "ASIANENE",
+     [
+      70,
+      -61.424757718906726
+     ]
+    ],
+    [
+     "ACI",
+     [
+      111,
+      -60.30177101891066
+     ]
+    ],
+    [
+     "AFFLE",
+     [
+      120,
+      -58.659532076552516
+     ]
+    ],
+    [
+     "APOLLOPIPE",
+     [
+      63,
+      -58.55387445345697
+     ]
+    ],
+    [
+     "AGARWALEYE",
+     [
+      51,
+      -57.09513322976343
+     ]
+    ],
+    [
+     "THYROCARE",
+     [
+      62,
+      -55.992200863543
+     ]
+    ],
+    [
+     "SIGMAADV",
+     [
+      56,
+      -55.86992052416742
+     ]
+    ],
+    [
+     "ABREL",
+     [
+      122,
+      -55.869374090660656
+     ]
+    ]
+   ],
+   "n_symbols": 1021,
+   "top10_share_pct": -12.4
+  },
+  "momo_1000_open_1pct": {
+   "best": [
+    [
+     "LXCHEM",
+     [
+      54,
+      17.165115258869154
+     ]
+    ],
+    [
+     "SKYGOLD",
+     [
+      64,
+      16.07416222987788
+     ]
+    ],
+    [
+     "VENUSPIPES",
+     [
+      51,
+      15.37656944359638
+     ]
+    ],
+    [
+     "AFCONS",
+     [
+      113,
+      14.939717536220153
+     ]
+    ],
+    [
+     "SONATSOFTW",
+     [
+      61,
+      14.045808923201442
+     ]
+    ],
+    [
+     "GROWW",
+     [
+      59,
+      11.808554306425677
+     ]
+    ],
+    [
+     "SHK",
+     [
+      31,
+      11.28995648211482
+     ]
+    ],
+    [
+     "DALBHARAT",
+     [
+      51,
+      10.897288102072507
+     ]
+    ],
+    [
+     "MOTILALOFS",
+     [
+      65,
+      10.561200457023606
+     ]
+    ],
+    [
+     "ICIL",
+     [
+      55,
+      10.500000000000005
+     ]
+    ]
+   ],
+   "worst": [
+    [
+     "AKUMS",
+     [
+      86,
+      -33.76008590411885
+     ]
+    ],
+    [
+     "ANURAS",
+     [
+      83,
+      -29.302428982080052
+     ]
+    ],
+    [
+     "KRN",
+     [
+      63,
+      -26.93017510927831
+     ]
+    ],
+    [
+     "STLTECH",
+     [
+      107,
+      -26.922739670669298
+     ]
+    ],
+    [
+     "APOLLOTYRE",
+     [
+      110,
+      -26.602955970742936
+     ]
+    ],
+    [
+     "AVANTIFEED",
+     [
+      59,
+      -25.301239867566238
+     ]
+    ],
+    [
+     "APLAPOLLO",
+     [
+      103,
+      -23.7773241679752
+     ]
+    ],
+    [
+     "ADANIPOWER",
+     [
+      108,
+      -22.575654260409426
+     ]
+    ],
+    [
+     "ANANDRATHI",
+     [
+      103,
+      -22.03617008237572
+     ]
+    ],
+    [
+     "ASIANPAINT",
+     [
+      110,
+      -20.954419500855852
+     ]
+    ]
+   ],
+   "n_symbols": 1017,
+   "top10_share_pct": -3.3
+  },
+  "momo_1000_open_close": {
+   "best": [
+    [
+     "AMBER",
+     [
+      111,
+      68.25442017600913
+     ]
+    ],
+    [
+     "ICIL",
+     [
+      55,
+      47.68615660274069
+     ]
+    ],
+    [
+     "HINDCOPPER",
+     [
+      121,
+      41.64410767165363
+     ]
+    ],
+    [
+     "ATLANTAELE",
+     [
+      56,
+      41.34615710828599
+     ]
+    ],
+    [
+     "HDFCSILVER",
+     [
+      163,
+      40.515373142375
+     ]
+    ],
+    [
+     "AGI",
+     [
+      91,
+      37.61440546156978
+     ]
+    ],
+    [
+     "JAMNAAUTO",
+     [
+      61,
+      35.92002146968725
+     ]
+    ],
+    [
+     "ACUTAAS",
+     [
+      79,
+      35.72096440358218
+     ]
+    ],
+    [
+     "AARTIIND",
+     [
+      89,
+      34.04087920162986
+     ]
+    ],
+    [
+     "LXCHEM",
+     [
+      54,
+      33.597257642934196
+     ]
+    ]
+   ],
+   "worst": [
+    [
+     "STLTECH",
+     [
+      107,
+      -73.05833222242045
+     ]
+    ],
+    [
+     "YATRA",
+     [
+      78,
+      -68.57620336165563
+     ]
+    ],
+    [
+     "ACI",
+     [
+      92,
+      -57.125931429834885
+     ]
+    ],
+    [
+     "ABREL",
+     [
+      108,
+      -52.61324752439847
+     ]
+    ],
+    [
+     "AGARWALEYE",
+     [
+      43,
+      -52.42585696332325
+     ]
+    ],
+    [
+     "ANURAS",
+     [
+      83,
+      -51.799618647279566
+     ]
+    ],
+    [
+     "QPOWER",
+     [
+      73,
+      -51.79846535087031
+     ]
+    ],
+    [
+     "PWL",
+     [
+      47,
+      -50.618824751232964
+     ]
+    ],
+    [
+     "APOLLOPIPE",
+     [
+      45,
+      -49.197467741575366
+     ]
+    ],
+    [
+     "SIRCA",
+     [
+      86,
+      -48.45383813495522
+     ]
+    ]
+   ],
+   "n_symbols": 1017,
+   "top10_share_pct": -9.8
+  }
+ }
+}

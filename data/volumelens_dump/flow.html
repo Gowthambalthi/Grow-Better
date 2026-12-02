@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Money Flow · reconciled river</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#0f172a; --mut:#64748b; --line:#e2e8f0;
+    --up:#16a34a; --dn:#dc2626;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Avenir,Roboto,sans-serif}
+  .wrap{max-width:1240px;margin:0 auto;padding:26px 22px 48px}
+  h1{font-size:24px;margin:0 0 6px}
+  .sub{color:var(--mut);margin:0 0 18px;max-width:820px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .bar b{font-size:20px}
+  .pill{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+  .mut{color:var(--mut)}
+  #chart{width:100%;height:660px;display:block}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:12px;margin-top:10px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+  #check{margin-top:10px;font-size:12px}
+  #check .ok{color:var(--up)} #check .bad{color:var(--dn)}
+  #tip{position:fixed;pointer-events:none;background:#0f172a;color:#fff;border-radius:8px;
+       padding:6px 9px;font-size:12px;opacity:0;transition:opacity .1s;z-index:50;white-space:pre}
+  text{font-size:11px;fill:#334155}
+  .colhead{font-size:11px;letter-spacing:.06em;text-transform:uppercase;fill:#94a3b8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Money Flow · reconciled river</h1>
+  <p class="sub">Every band is sized by rupees traded and the three columns add up to the same
+    total, so nothing is left undrawn. A sector's stocks plus an explicit “others” remainder
+    equal that sector exactly. Green intensity is the buyers' share of classified volume;
+    grey means there were not enough samples to classify it.</p>
+
+  <div class="card">
+    <div class="bar">
+      <b id="total">—</b><span class="mut">traded</span>
+      <span class="pill" id="session">…</span>
+      <span class="pill" id="buyers">buyers —</span>
+      <span class="pill" id="pulse">pace —</span>
+    </div>
+    <svg id="chart" viewBox="0 0 1200 660"></svg>
+    <div class="legend">
+      <span><i style="background:#16a34a"></i>buyers in control</span>
+      <span><i style="background:#86efac"></i>sellers in control</span>
+      <span><i style="background:#cbd5e1"></i>no classified samples</span>
+      <span>band width = ₹ traded</span>
+    </div>
+    <div id="check" class="mut">loading…</div>
+  </div>
+</div>
+<div id="tip"></div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const fmt = v => v >= 1000 ? (v/1000).toFixed(2)+"k" : v.toFixed(0);
+const inr = v => "₹" + Number(v||0).toLocaleString("en-IN",{maximumFractionDigits:0});
+const el = (n, a={}) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+function shareColor(b){
+  if (b == null) return "#cbd5e1";
+  // 50 % is neutral: more green with more buyers, paler green with more sellers
+  const t = Math.min(1, Math.max(0, (b - 50) / 50));      // 0..1 buyers
+  const s = Math.min(1, Math.max(0, (50 - b) / 50));      // 0..1 sellers
+  if (t > 0) return `rgb(${134-(134-22)*t},${239-(239-163)*t},${172-(172-74)*t})`;
+  if (s > 0) return `rgb(${134+(253-134)*s*0},${239-(239-200)*s},${172-(172-130)*s})`;
+  return "#cbd5e1";
+}
+
+async function main(){
+  const svg = document.getElementById("chart");
+  const r = await fetch("/api/money-flow/board");
+  const j = await r.json();
+  const b = j.board || j;
+  const mk = b.market || {};
+  const stocks = b.stocks || {}, sectors = (b.sectors || []).filter(s => (s.v||0) > 0);
+
+  document.getElementById("total").textContent = inr(mk.v) + " cr";
+  document.getElementById("session").textContent =
+    (b.state === "live" ? "LIVE · " : "CLOSED · ") + (b.sessionYmd || "—");
+  document.getElementById("buyers").textContent =
+    mk.b != null ? Math.round(mk.b) + "% buyers (sampled)" : "buyers —";
+  document.getElementById("pulse").textContent = mk.p != null ? mk.p.toFixed(2) + "× normal" : "pace —";
+
+  if (!sectors.length){ document.getElementById("check").textContent = "No sector rows in the board payload."; return; }
+
+  // ---- geometry ---------------------------------------------------------
+  // one user unit = one pixel, so nothing is scaled down and the labels stay legible
+  const W = Math.max(560, svg.clientWidth || 1200), H = 620, top = 34, bottom = 20;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H + 20}`);
+  const x0 = Math.round(W * 0.09), x1 = Math.round(W * 0.38), x2 = Math.round(W * 0.62), bw = 12;
+  const usable = H - top - bottom;
+  const totalSector = sectors.reduce((a,s) => a + s.v, 0);
+  const px = v => usable * (v / totalSector);      // ₹cr -> px
+
+  svg.innerHTML = "";
+  [["ALL NSE", x0], ["SECTORS", x1], ["STOCKS", x2]].forEach(([t,x]) =>
+    svg.appendChild(el("text", {x, y: 16, class:"colhead"})).textContent = t);
+  svg.querySelectorAll("text").forEach(t => { if (t.textContent && !t.getAttribute("class")) t.setAttribute("class","colhead"); });
+
+  const gap = sectors.length > 1 ? Math.min(8, usable * 0.02 / (sectors.length-1)) : 0;
+  const sectTop = [];
+  let y = top;
+  sectors.forEach(s => { const h = Math.max(2, px(s.v) - gap); sectTop.push({s, y, h}); y += h + gap; });
+  const drawn = y - gap - top;
+  const scale = usable / drawn;                     // absorb gaps so columns still end together
+
+  // ---- left column: one bar for the whole market ------------------------
+  const lh = usable;
+  svg.appendChild(el("rect", {x:x0-bw, y:top, width:bw, height:lh, rx:2, fill:shareColor(mk.b)}));
+
+  // ---- ribbons + right column -------------------------------------------
+  const nodesBySector = sectTop.map(({s, y, h}) => {
+    const names = (s.topV || []).slice(0, 8).map(sym => stocks[sym]).filter(Boolean);
+    const shown = names.reduce((a,x) => a + (x.v||0), 0);
+    const rest = Math.max(0, (s.v||0) - shown);
+    const kids = names.map(x => ({label:x.sym, v:x.v, b:x.b, detail:x}));
+    if (rest > 0.5) kids.push({label:"others", v:rest, b:null, others:true});
+    const sum = kids.reduce((a,k) => a + k.v, 0) || 1;
+    let ky = y, out = [];
+    kids.forEach(k => {
+      const kh = (h * (k.v / sum));
+      out.push({...k, y: ky, h: kh});
+      ky += kh;
+    });
+    return {s, y, h, kids: out};
+  });
+
+  const rrH = nodesBySector.reduce((a,n) => a + n.h, 0);
+  const rrScale = usable / rrH;
+  let ry = top;
+  nodesBySector.forEach(n => {
+    n.kids.forEach(k => { k.y = ry + (k.y - n.y) * rrScale; k.h *= rrScale; });
+    n.y = ry; n.h *= rrScale; ry += n.h;
+  });
+
+  // ribbon from sector band to each child
+  const ribbon2 = (xa, xb, y0a, y0b, y1a, y1b, fill, op) => {
+    const c = (xa + xb) / 2;
+    const d = `M${xa} ${y0a} C${c} ${y0a}, ${c} ${y1a}, ${xb} ${y1a} ` +
+              `L${xb} ${y1b} C${c} ${y1b}, ${c} ${y0b}, ${xa} ${y0b} Z`;
+    return el("path", {d, fill, opacity:op, stroke:"none"});
+  };
+
+  // left bar -> each sector, split in proportion to that sector's value
+  let ly = top;
+  nodesBySector.forEach(n => {
+    svg.appendChild(ribbon2(x0, x1 - bw / 2, ly, ly + n.h, n.y, n.y + n.h,
+                            shareColor(n.s.b), 0.4));
+    ly += n.h;
+  });
+
+  // sector -> its stocks and remainder
+  let cy = top;
+  nodesBySector.forEach(n => {
+    let kidY = n.y;
+    n.kids.forEach(k => {
+      const h = k.h;
+      svg.appendChild(ribbon2(x1 + bw / 2, x2, cy, cy + h, kidY, kidY + h,
+                              shareColor(k.b ?? n.s.b), 0.55));
+      kidY += h;
+    });
+    cy += n.h;
+  });
+
+  // sector bars + labels
+  nodesBySector.forEach(n => {
+    svg.appendChild(el("rect", {x:x1-bw/2, y:n.y, width:bw, height:Math.max(1,n.h), rx:2, fill:shareColor(n.s.b)}));
+    const l = el("text", {x:x1+14, y:n.y + Math.min(n.h/2 + 4, 14)});
+    const pct = n.s.b != null ? ` · ${Math.round(n.s.b)}% buy` : "";
+    l.textContent = `${n.s.name}  ${fmt(n.s.v)}${pct}`;
+    if (n.h < 26) l.setAttribute("font-size", "9");
+    svg.appendChild(l);
+    n.el = el("rect", {x:x1-4, y:n.y, width:260, height:Math.max(1,n.h), fill:"transparent"});
+    n.el.addEventListener("mousemove", ev => {
+      showTip(ev, `${cur(n.s.name)}\n${inr(n.s.v)} cr` +
+        (n.s.b != null ? `\n${n.s.b.toFixed(1)}% buyers` : "\nbuyers: not enough samples") +
+        (n.s.p != null ? `\n${n.s.p.toFixed(2)}× its normal pace` : ""));
+    });
+    n.el.addEventListener("mouseleave", hideTip);
+    svg.appendChild(n.el);
+  });
+
+  // stock bars + labels
+  nodesBySector.forEach(n => {
+    n.kids.forEach(k => {
+      const hh = Math.max(1, k.h);
+      svg.appendChild(el("rect", {x:x2, y:k.y, width:bw, height:hh, rx:2, fill:shareColor(k.b)}));
+      if (hh >= 13) {
+        const t = el("text", {x:x2+16, y:k.y + Math.min(hh/2 + 4, 12), "font-size": hh < 22 ? 9 : 11});
+        t.textContent = `${k.label}  ${fmt(k.v)}`;
+        svg.appendChild(t);
+      }
+      const hit = el("rect", {x:x2, y:k.y, width:240, height:hh, fill:"transparent"});
+      hit.addEventListener("mousemove", ev => showTip(ev,
+        `${cur(k.label)}\n${inr(k.v)} cr` +
+        (k.b != null ? `\n${k.b.toFixed(1)}% buyers` : "") +
+        (k.detail ? `\n${cur(k.detail.c>=0?"+":"")}${(k.detail.c||0).toFixed(2)}% on the session` : "\nremainder of the sector")));
+      hit.addEventListener("mouseleave", hideTip);
+      svg.appendChild(hit);
+    });
+  });
+
+  // ---- reconciliation ---------------------------------------------------
+  const sumSectors = sectors.reduce((a,s) => a + s.v, 0);
+  const sumKids = nodesBySector.reduce((a,n) => a + n.kids.reduce((x,k) => x + k.v, 0), 0);
+  const diffS = Math.abs(sumSectors - (mk.v || sumSectors));
+  const diffK = Math.abs(sumKids - sumSectors);
+  const ok = diffS < 1 && diffK < 1;
+  const c = document.getElementById("check");
+  c.innerHTML = `<span class="${ok?"ok":"bad"}">${ok?"reconciled":"mismatch"}</span> · ` +
+    `sectors ${inr(sumSectors)} cr · stocks+others ${inr(sumKids)} cr · market ${inr(mk.v)} cr` +
+    ` · ${sectors.length} sectors, ${stocks && Object.keys(stocks).length} names in the pool`;
+}
+
+const cur = s => String(s||"");
+let _reflow = null;
+window.addEventListener("resize", () => { clearTimeout(_reflow); _reflow = setTimeout(() => main(), 250); });
+const tip = document.getElementById("tip");
+function showTip(ev, txt){
+  tip.textContent = txt; tip.style.opacity = 1;
+  tip.style.left = Math.min(window.innerWidth - 260, ev.clientX + 14) + "px";
+  tip.style.top = (ev.clientY + 12) + "px";
+}
+function hideTip(){ tip.style.opacity = 0; }
+main().catch(e => { document.getElementById("check").textContent = "Failed to load the board: " + e; });
+</script>
+</body>
+</html>

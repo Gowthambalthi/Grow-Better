@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NSE Sector Map & Capital Rotation | Grow Better</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,300..900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080f1c;
+      --card-bg: #0b1526;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #00c08b;
+      --green: #10b981;
+      --red: #ef4444;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: #0a1322;
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #00c08b 0%, #059669 100%);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #080f1c;
+      font-size: 16px;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .nav-btn.active {
+      color: var(--accent);
+      background: rgba(0, 192, 139, 0.1);
+      border: 1px solid rgba(0, 192, 139, 0.25);
+    }
+    .main-wrap {
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .hero-banner {
+      background: linear-gradient(180deg, rgba(0, 192, 139, 0.05) 0%, rgba(13, 21, 39, 0.6) 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .sector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+      gap: 20px;
+    }
+    .sector-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .sector-panel:hover {
+      border-color: rgba(0, 192, 139, 0.35);
+    }
+    .sec-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding-bottom: 12px;
+    }
+    .sec-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .sec-stats {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .flow-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .stock-chip-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .stock-chip {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .stock-chip:hover {
+      background: rgba(0, 192, 139, 0.1);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .mono { font-family: var(--font-mono); }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <a href="/market-pulse.html" class="brand-wrap">
+        <div class="brand-logo" style="background: none;"><img src="/logo.png" alt="Grow Better" style="width: 28px; height: 28px; object-fit: contain;"></div>
+        <span class="brand-title">Grow Better</span>
+        <span style="font-size: 10px; font-weight: 800; background: rgba(0, 192, 139, 0.12); color: var(--accent); padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">Sector Map</span>
+      </a>
+    </div>
+
+    <nav class="nav-links">
+      <a href="/market-pulse.html" class="nav-btn">📊 Market Pulse</a>
+      <a href="/dashboard2.html" class="nav-btn">🛡️ Terminal</a>
+      <a href="/delivery-scanner.html" class="nav-btn">📦 Delivery Scanner</a>
+      <a href="/sector-map.html" class="nav-btn active">🗺️ Sector Map</a>
+      <a href="/stock-lens.html?symbol=INFY" class="nav-btn">📈 Stock Lens</a>
+      <a href="/scalping.html" class="nav-btn" style="color: #34d399;">⚡ Scalping Hub</a>
+    </nav>
+  </header>
+
+  <main class="main-wrap">
+    <div class="hero-banner">
+      <div>
+        <h1 style="font-size: 20px; font-weight: 800; color: #fff;">🗺️ Sector Capital Rotation Matrix</h1>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 4px;">
+          Tracks institutional capital rotation across 9 key NSE sectors in real-time. Displays sector turnover rollups, advance/decline breadth, and individual constituent stock momentum.
+        </p>
+      </div>
+      <div style="font-family: var(--font-mono); font-size: 12px; background: rgba(0,0,0,0.3); padding: 8px 14px; border-radius: 6px; border: 1px solid var(--card-border);">
+        <span>Total Sectors:</span> <strong style="color: var(--accent);">9 Major Industry Groups</strong>
+      </div>
+    </div>
+
+    <div class="sector-grid" id="sectorGrid">
+      <!-- Dynamic -->
+    </div>
+  </main>
+
+  <script>
+    async function loadSectorMap() {
+      try {
+        const res = await fetch('/market/sector-rotation');
+        const json = await res.json();
+        if (json && json.success && Array.isArray(json.sectors)) {
+          renderSectorGrid(json.sectors);
+        }
+      } catch (err) {
+        console.error('Error loading sector map:', err);
+      }
+    }
+
+    function renderSectorGrid(sectors) {
+      const grid = document.getElementById('sectorGrid');
+      grid.innerHTML = sectors.map(sec => {
+        const isPos = sec.avgChangePct >= 0;
+        const cls = isPos ? 'pos' : 'neg';
+        const sign = isPos ? '+' : '';
+
+        const chips = (sec.leaders || []).map(st => {
+          const stPos = st.changePct >= 0;
+          return `
+            <a href="/stock-lens.html?symbol=${st.symbol}" class="stock-chip">
+              <span style="font-weight: 700; color: #fff;">${st.symbol}</span>
+              <span class="${stPos ? 'pos' : 'neg'}" style="font-weight: 800;">${stPos ? '+' : ''}${st.changePct.toFixed(2)}%</span>
+            </a>
+          `;
+        }).join('');
+
+        return `
+          <div class="sector-panel">
+            <div class="sec-header">
+              <div>
+                <div class="sec-title">${sec.sector}</div>
+                <div style="font-size: 11px; color: var(--text-muted); margin-top: 2px;">
+                  Turnover: <strong style="color: #fff;" class="mono">₹${sec.totalTurnoverCr.toLocaleString('en-IN')} Cr</strong> · Breadth: <span class="pos">${sec.breadth.advances} Adv</span> / <span class="neg">${sec.breadth.declines} Dec</span>
+                </div>
+              </div>
+              <div class="sec-stats">
+                <span class="flow-badge" style="background: ${isPos ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)'}; color: ${isPos ? 'var(--green)' : 'var(--red)'};">
+                  ${sign}${sec.avgChangePct.toFixed(2)}%
+                </span>
+                <span class="flow-badge" style="background: rgba(0, 192, 139, 0.1); color: var(--accent);">
+                  ${sec.capitalFlow}
+                </span>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-size: 11px; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
+                Leading Constituent Stocks:
+              </div>
+              <div class="stock-chip-grid">
+                ${chips}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    loadSectorMap();
+    setInterval(loadSectorMap, 4000);
+  </script>
+  <script src="/js/volumelens-nav.js"></script>
+  <script src="/gb-shell.js" data-title="Sector Map" data-hide="nav.nav-links"></script>
+
+</body>
+</html>

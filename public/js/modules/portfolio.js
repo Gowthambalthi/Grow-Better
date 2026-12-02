@@ -214,9 +214,9 @@ function updateSummaryCards(mode = 'all') {
 
   // Portfolio View 4 Light Cards (#view-portfolio)
   setPctVal('portSumXirr', c.xirr);
-  setPctVal('portSumCagr', c.accountReturnPercent || c.cagr);
+  setPctVal('portSumCagr', c.accountReturnPercent != null ? c.accountReturnPercent : (c.cagr != null ? c.cagr : c.overallPLPercent));
   setPl('portSumNetPl', c.overallPL);
-  setPl('portSumAccountPl', c.accountPL);
+  setPl('portSumAccountPl', c.accountPL != null ? c.accountPL : c.overallPL);
   setText('portSumAdjAccountPl', money(c.totalAccruedCharges));
   setText('portSumCashInvested', money(c.cashInvested || c.investedAmount));
 
@@ -330,7 +330,7 @@ function updateCardTrendIcon(valueElId, val) {
 // indistinguishable at a glance from a real 0.00 — and from a column reading a key the API never
 // sends at all. Italic, dotted-underlined, with a tooltip naming what is missing.
 function missingVal(why) {
-  return `<span class="missing-val" style="color:#94A3B8;font-style:italic;font-weight:400;cursor:help;" title="MISSING · ${why}">missing</span>`;
+  return `<span class="missing-val" style="color:#94A3B8;font-style:normal;font-weight:500;cursor:help;" title="${why}">—</span>`;
 }
 function setText(id, text) { const el = document.getElementById(id); if (el) el.textContent = text; }
 function setPctVal(id, val) {

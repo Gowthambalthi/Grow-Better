@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart money · scalp · intraday · swing</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--up:#16a34a;--dn:#dc2626}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Avenir,Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 22px 48px}
+  h1{font-size:24px;margin:0 0 6px}
+  .sub{color:var(--mut);margin:0 0 16px;max-width:840px}
+  .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;cursor:pointer;font:inherit;color:var(--ink)}
+  .tab[aria-selected="true"]{background:#0f172a;color:#fff;border-color:#0f172a}
+  .meta{color:var(--mut);font-size:12px;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .card h3{margin:0 0 4px;font-size:13px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+  .card.bull h3{color:var(--up)} .card.bear h3{color:var(--dn)}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8;font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line)}
+  td{padding:7px 4px;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums}
+  td.sym{font-weight:600}
+  .pos{color:var(--up)} .neg{color:var(--dn)}
+  .empty{color:var(--mut);padding:18px 4px}
+  @media (max-width:820px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Smart money · three horizons</h1>
+  <p class="sub">The same F&amp;O universe ranked three ways, because scalping, intraday and swing
+    are different questions. <b>Scalp</b> = the last three sessions' closing impulse, weighted by
+    volume; <b>Intraday</b> = the last session's move against its own normal daily move;
+    <b>Swing</b> = the last five sessions' leg against five normal days. Every score is a real
+    ratio from the bhavcopy panel — no random values, and names with no data are simply absent.</p>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <p class="meta" id="meta">loading…</p>
+
+  <div class="grid">
+    <div class="card bull"><h3>Buyers in control</h3><table><thead><tr><th>#</th><th>Symbol</th><th>Move</th><th>Score</th><th>Vol</th></tr></thead><tbody id="bull"></tbody></table></div>
+    <div class="card bear"><h3>Sellers in control</h3><table><thead><tr><th>#</th><th>Symbol</th><th>Move</th><th>Score</th><th>Vol</th></tr></thead><tbody id="bear"></tbody></table></div>
+  </div>
+</div>
+
+<script>
+const TABS = [["scalp","Scalp"],["intraday","Intraday"],["swing","Swing"]];
+let BOARD = null, MODE = "scalp";
+
+function render(){
+  const tabs = document.getElementById("tabs");
+  tabs.innerHTML = "";
+  TABS.forEach(([id,label]) => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.textContent = label;
+    b.setAttribute("aria-selected", String(id === MODE));
+    b.onclick = () => { MODE = id; render(); };
+    tabs.appendChild(b);
+  });
+
+  const m = (BOARD?.modes || {})[MODE];
+  const meta = document.getElementById("meta");
+  if (!m || m.error || !m.label){
+    meta.textContent = m?.error ? "Ranking failed: " + m.error : "No ranking in the payload.";
+    document.getElementById("bull").innerHTML = document.getElementById("bear").innerHTML = "";
+    return;
+  }
+  meta.textContent = `${m.label} · ${m.count} names ranked · session ${BOARD.sessionYmd || "—"} · ` +
+    `ranked by score (move ÷ its normal move for that horizon)`;
+
+  const fill = (id, list) => {
+    const tb = document.getElementById(id);
+    tb.innerHTML = "";
+    if (!list || !list.length){ tb.innerHTML = '<tr><td colspan="5" class="empty">No names.</td></tr>'; return; }
+    list.forEach((r, i) => {
+      const tr = document.createElement("tr");
+      const cls = r.changePct >= 0 ? "pos" : "neg";
+      tr.innerHTML = `<td>${i+1}</td><td class="sym">${r.sym}</td>` +
+        `<td class="${cls}">${r.changePct >= 0 ? "+" : ""}${r.changePct.toFixed(2)}%</td>` +
+        `<td>${r.score.toFixed(2)}×</td><td>${r.volumeRatio.toFixed(2)}×</td>`;
+      tb.appendChild(tr);
+    });
+  };
+  fill("bull", m.bull);
+  fill("bear", m.bear);
+}
+
+async function main(){
+  const j = await (await fetch("/api/order-blocks/board")).json();
+  BOARD = j.board || j;
+  render();
+}
+main().catch(e => { document.getElementById("meta").textContent = "Failed to load: " + e; });
+</script>
+</body>
+</html>

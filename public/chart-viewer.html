@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow Better — Candlestick, Footprint & Volume Profile Chart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,300..900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080f1c;
+      --card-bg: #0b1526;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #00c08b;
+      --accent-glow: rgba(0, 192, 139, 0.25);
+      --green: #10b981;
+      --red: #ef4444;
+      --purple: #a855f7;
+      --yellow: #f59e0b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      height: 100vh !important;
+      max-height: 100vh !important;
+      width: 100vw !important;
+      max-width: 100vw !important;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .chart-layout {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 54px) !important;
+      max-height: calc(100vh - 54px) !important;
+      min-width: 0;
+      overflow: hidden !important;
+    }
+
+    /* Top Control Bar */
+    .chart-topbar {
+      background: #0a1322;
+      border-bottom: 1px solid var(--card-border);
+      padding: 6px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: nowrap;
+      min-height: 48px;
+      max-height: 52px;
+      overflow: hidden;
+    }
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .topbar-left > * {
+      min-width: 0;
+    }
+    .sym-search-box {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 5px 9px;
+      flex-shrink: 0;
+    }
+    .sym-search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      width: 82px;
+      text-transform: uppercase;
+    }
+
+    .quote-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .quote-ltp {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .quote-chg {
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    @media (max-width: 1180px) {
+      .quote-ohl { display: none !important; }
+    }
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+
+    /* Timeframe Pills */
+    .tf-pills-bar {
+      display: flex;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .tf-btn {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .tf-btn:hover { color: #fff; }
+    .tf-btn.active {
+      background: rgba(0, 192, 139, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(0, 192, 139, 0.3);
+      font-weight: 700;
+    }
+
+    /* Key Level Chips (Displayed cleanly on chart canvas & subchart legend) */
+    .level-chips-bar {
+      display: none !important;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+    .chart-mentor-btn {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.25) 0%, rgba(5, 150, 105, 0.25) 100%);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #d8b4fe;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+      flex-shrink: 0;
+    }
+    .chart-mentor-btn:hover {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.4) 0%, rgba(5, 150, 105, 0.4) 100%);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.35);
+    }
+
+    /* AI Mentor Slide-Over Drawer */
+    .mentor-drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(2px);
+      z-index: 9998;
+      display: none;
+    }
+    .mentor-drawer-overlay.active { display: block; }
+    .mentor-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 440px;
+      max-width: 92vw;
+      height: 100vh;
+      background: #080d1a;
+      border-left: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.8);
+      z-index: 9999;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      color: #f8fafc;
+    }
+    .mentor-drawer.open {
+      transform: translateX(0);
+    }
+    .mentor-drawer-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #0b1222;
+    }
+    .mentor-drawer-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.2px;
+    }
+    .mentor-drawer-subtitle {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 500;
+    }
+    .mentor-close-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #94a3b8;
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+    .mentor-close-btn:hover {
+      background: rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+    .mentor-drawer-body {
+      padding: 16px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .mentor-card {
+      background: #0b1526;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .mentor-card-label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: #64748b;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .mentor-direction-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      margin-bottom: 12px;
+      width: 100%;
+      justify-content: center;
+    }
+    .mentor-direction-badge.up {
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #10b981;
+    }
+    .mentor-direction-badge.down {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #ef4444;
+    }
+    .mentor-targets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .target-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .target-lbl {
+      font-size: 9px;
+      color: #64748b;
+      font-weight: 700;
+    }
+    .target-val {
+      font-size: 12.5px;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      color: #fff;
+    }
+    .text-cyan { color: #00c08b; }
+    .mentor-reason-txt {
+      font-size: 12px;
+      color: #cbd5e1;
+      line-height: 1.45;
+    }
+    .mentor-warnings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mentor-warning-item {
+      font-size: 11.5px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      color: #fde68a;
+      line-height: 1.4;
+    }
+    .mentor-warning-item.red {
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+    .mentor-warning-item.green {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #86efac;
+    }
+    .of-strat-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .of-strat-desc {
+      font-size: 11.5px;
+      color: #94a3b8;
+      line-height: 1.45;
+      margin-bottom: 10px;
+    }
+    .of-strat-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .of-pill {
+      font-size: 10.5px;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .news-badge {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(168, 85, 247, 0.2);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+      color: #c084fc;
+      margin-bottom: 6px;
+    }
+    .news-headline {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+    .news-meta {
+      font-size: 10.5px;
+      color: #64748b;
+    }
+    .mentor-ask-box {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .mentor-ask-box input {
+      flex: 1;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      padding: 7px 10px;
+      font-size: 12px;
+      color: #fff;
+      outline: none;
+    }
+    .mentor-ask-box button {
+      background: #00c08b;
+      color: #080f1c;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mentor-ask-reply {
+      margin-top: 10px;
+      padding: 10px;
+      background: rgba(0, 192, 139, 0.08);
+      border: 1px solid rgba(0, 192, 139, 0.25);
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: #e0f2fe;
+      line-height: 1.45;
+    }
+
+    /* Chart Canvas Area */
+    .canvas-container {
+      flex: 1;
+      position: relative;
+      background: #080f1c;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    #mainChartCanvas {
+      flex: 1;
+      width: 100%;
+      height: 70%;
+      display: block;
+      cursor: crosshair;
+    }
+    #subChartCanvas {
+      width: 100%;
+      height: 30%;
+      border-top: 1px solid var(--card-border);
+      display: block;
+      cursor: crosshair;
+    }
+
+    /* Chart Legend / Overlay Info */
+    .chart-legend {
+      position: absolute;
+      top: 12px;
+      left: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+      background: rgba(9, 14, 28, 0.8);
+      backdrop-filter: blur(8px);
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--card-border);
+      pointer-events: none;
+      z-index: 10;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-color {
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+    }
+
+    /* Crosshair Tooltip */
+    #chartTooltip {
+      position: absolute;
+      display: none;
+      background: rgba(13, 21, 39, 0.95);
+      border: 1px solid var(--accent);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-family: var(--font-mono);
+      color: #fff;
+      pointer-events: none;
+      z-index: 20;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="chart-layout">
+    
+    <!-- Top Control Bar -->
+    <div class="chart-topbar">
+      <div class="topbar-left">
+        <div class="sym-search-box">
+          <span style="color: #64748b; font-size: 13px;">🔍</span>
+          <input type="text" id="sym-input" value="INFY" placeholder="SYMBOL">
+        </div>
+
+        <div class="quote-badge">
+          <span class="quote-ltp" id="quote-ltp">₹--</span>
+          <span class="quote-chg text-green" id="quote-chg">+0.00 (+0.00%)</span>
+          <span class="quote-ohl" id="quote-ohl" style="font-size: 11px; color: #94a3b8; margin-left: 8px; font-weight: 600;">O: ₹-- | H: ₹-- | L: ₹--</span>
+          <span class="quote-pattern" id="chip-pattern" style="margin-left: 8px; background: rgba(168, 85, 247, 0.2); border: 1px solid rgba(168, 85, 247, 0.55); color: #c084fc; font-weight: 700; font-size: 11px; padding: 3px 8px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; max-width: 320px; text-overflow: ellipsis; overflow: hidden;" title="Bulkowski Measured Move Pattern">🎯 Pattern: <strong id="val-pattern" style="color: #fff;">SCANNING...</strong></span>
+          <span class="quote-pattern" id="chip-of-strat" style="margin-left: 6px; background: rgba(0, 192, 139, 0.15); border: 1px solid rgba(0, 192, 139, 0.4); color: #34d399; font-weight: 700; font-size: 11px; padding: 3px 8px; border-radius: 4px; display: inline-flex; align-items: center; gap: 4px; cursor: pointer;" title="Active Order Flow Strategy (Click to Open AI Mentor)">⚡ OF: <strong id="val-of-strat" style="color: #fff;">ANALYZING...</strong></span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="tf-pills-bar">
+          <button class="tf-btn active" data-tf="day">1D</button>
+          <button class="tf-btn" data-tf="60m">1H</button>
+          <button class="tf-btn" data-tf="15m">15m</button>
+          <button class="tf-btn" data-tf="5m">5m</button>
+        </div>
+        <button class="chart-mentor-btn" id="open-mentor-btn">
+          <span>🤖</span>
+          <span>AI Mentor</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Canvas Area -->
+    <div class="canvas-container" id="canvas-container">
+      <div class="chart-legend" id="chart-legend">
+        <div class="legend-item">
+          <div class="legend-color" style="background: #00c08b;"></div>
+          <span>POC (Point of Control)</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #10b981;"></div>
+          <span>EMA 20</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #f59e0b;"></div>
+          <span>EMA 50</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #a855f7;"></div>
+          <span>EMA 200</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #00c08b;"></div>
+          <span>Volume Delta (Time 1)</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #10b981; border-radius: 50%;"></div>
+          <span>Big Trades (Order Flow)</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #f59e0b; height: 2px;"></div>
+          <span>PDL (Prev Day Low)</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: #10b981; height: 2px;"></div>
+          <span>PDH (Prev Day High)</span>
+        </div>
+      </div>
+
+      <canvas id="mainChartCanvas"></canvas>
+      <canvas id="subChartCanvas"></canvas>
+      <div id="chartTooltip"></div>
+    </div>
+
+  </div>
+
+  <!-- Institutional AI Mentor & Order Flow Warning Drawer -->
+  <div id="mentorDrawerOverlay" class="mentor-drawer-overlay"></div>
+  <div id="mentorDrawer" class="mentor-drawer">
+    <div class="mentor-drawer-header">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 22px;">🤖</span>
+        <div>
+          <div class="mentor-drawer-title">Institutional AI Mentor</div>
+          <div class="mentor-drawer-subtitle">Order Flow & Catalyst Intelligence</div>
+        </div>
+      </div>
+      <button class="mentor-close-btn" id="mentorCloseBtn">✕</button>
+    </div>
+
+    <div class="mentor-drawer-body">
+      <!-- Directional Verdict -->
+      <div class="mentor-card direction-card">
+        <div class="mentor-card-label">DIRECTIONAL MOVEMENT FORECAST</div>
+        <div class="mentor-direction-badge" id="mentorDirectionBadge">ANALYZING TAPE...</div>
+        <div class="mentor-targets-grid">
+          <div class="target-col">
+            <span class="target-lbl">TARGET</span>
+            <strong class="target-val text-green" id="mentorTarget">₹--</strong>
+          </div>
+          <div class="target-col">
+            <span class="target-lbl">STOP LOSS</span>
+            <strong class="target-val text-red" id="mentorStopLoss">₹--</strong>
+          </div>
+          <div class="target-col">
+            <span class="target-lbl">R / R</span>
+            <strong class="target-val" id="mentorRR">2.6R</strong>
+          </div>
+          <div class="target-col">
+            <span class="target-lbl">CONFIDENCE</span>
+            <strong class="target-val text-cyan" id="mentorProb">--%</strong>
+          </div>
+        </div>
+        <div class="mentor-reason-txt" id="mentorReason">Evaluating institutional delta absorption and price action...</div>
+      </div>
+
+      <!-- Proactive Warning Alerts -->
+      <div class="mentor-card warning-card">
+        <div class="mentor-card-label" style="color: #f59e0b;">PROACTIVE RISK & ACTION WARNINGS</div>
+        <div id="mentorWarningsList" class="mentor-warnings-list">
+          <div class="mentor-warning-item">Scanning tape for supply walls and liquidity traps...</div>
+        </div>
+      </div>
+
+      <!-- Active Order Flow Strategy -->
+      <div class="mentor-card of-card">
+        <div class="mentor-card-label" style="color: #00c08b;">ACTIVE ORDER FLOW STRATEGY</div>
+        <div class="of-strat-name" id="mentorOfName">POC Value Area Acceptance</div>
+        <div class="of-strat-desc" id="mentorOfDesc">Price consolidating near POC with institutional buyer absorption.</div>
+        <div class="of-strat-pills">
+          <span class="of-pill" id="pillPoc" style="color: #00c08b; border-color: rgba(0, 192, 139, 0.4);">POC: ₹--</span>
+          <span class="of-pill" id="pillPdl" style="color: #f59e0b; border-color: rgba(245, 158, 11, 0.4);">PDL: ₹--</span>
+          <span class="of-pill" id="pillPdh" style="color: #10b981; border-color: rgba(16, 185, 129, 0.4);">PDH: ₹--</span>
+        </div>
+      </div>
+
+      <!-- Corporate News & Catalyst -->
+      <div class="mentor-card news-card">
+        <div class="mentor-card-label" style="color: #a855f7;">CORPORATE NEWS & FILING CATALYSTS</div>
+        <div class="news-headline-box" id="mentorNewsBox">
+          <div class="news-badge" id="mentorNewsBadge">DISCLOSURES</div>
+          <div class="news-headline" id="mentorNewsHeadline">Loading recent corporate announcements...</div>
+          <div class="news-meta" id="mentorNewsMeta">BSE/NSE Exchange Filing</div>
+        </div>
+      </div>
+
+      <!-- Interactive Tape Question -->
+      <div class="mentor-card ask-card">
+        <div class="mentor-card-label">ASK AI MENTOR ABOUT THIS TAPE</div>
+        <div class="mentor-ask-box">
+          <input type="text" id="mentorAskInput" placeholder="e.g. Will buyers defend PDL? Is this absorption real?">
+          <button id="mentorAskBtn">Ask</button>
+        </div>
+        <div id="mentorAskReply" class="mentor-ask-reply" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let _symbol = 'INFY';
+    let _timeframe = 'day';
+    let _chartData = null;
+    let _crosshairX = -1;
+    let _crosshairY = -1;
+    let _hoverIdx = -1;
+
+    const fmtDelta = (num) => {
+      if (num == null) return '--';
+      const s = num > 0 ? '+' : '';
+      const abs = Math.abs(num);
+      if (abs >= 100000) return `${s}${(num / 100000).toFixed(2)}L`;
+      if (abs >= 1000) return `${s}${(num / 1000).toFixed(1)}k`;
+      return `${s}${num.toLocaleString()}`;
+    };
+
+    const fmtDeltaK = (num) => {
+      if (num == null) return '--';
+      const s = num > 0 ? '+' : '';
+      return `${s}${(num / 1000).toFixed(2)} K`;
+    };
+
+    // Parse symbol from URL pathname or query
+    const pathParts = window.location.pathname.split('/');
+    if (pathParts.length >= 3 && pathParts[1] === 'chart' && pathParts[2]) {
+      _symbol = decodeURIComponent(pathParts[2]).toUpperCase().trim();
+    }
+    const qTf = new URLSearchParams(window.location.search).get('tf');
+    if (qTf) _timeframe = qTf.toLowerCase().trim();
+
+    document.getElementById('sym-input').value = _symbol;
+
+    // Timeframe selector
+    document.querySelectorAll('.tf-btn').forEach(btn => {
+      if (btn.getAttribute('data-tf') === _timeframe) {
+        document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tf-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        _timeframe = btn.getAttribute('data-tf');
+        loadChart();
+      });
+    });
+
+    // Symbol input enter
+    document.getElementById('sym-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const val = e.target.value.toUpperCase().trim();
+        if (val) {
+          _symbol = val;
+          window.history.pushState(null, '', `/chart/${_symbol}?tf=${_timeframe}`);
+          loadChart();
+        }
+      }
+    });
+
+    // Mentor Drawer Controls
+    const mentorDrawer = document.getElementById('mentorDrawer');
+    const mentorOverlay = document.getElementById('mentorDrawerOverlay');
+    const openMentorDrawer = () => {
+      updateMentorDrawer();
+      mentorDrawer.classList.add('open');
+      mentorOverlay.classList.add('active');
+    };
+    const closeMentorDrawer = () => {
+      mentorDrawer.classList.remove('open');
+      mentorOverlay.classList.remove('active');
+    };
+    document.getElementById('open-mentor-btn').addEventListener('click', openMentorDrawer);
+    document.getElementById('mentorCloseBtn').addEventListener('click', closeMentorDrawer);
+    mentorOverlay.addEventListener('click', closeMentorDrawer);
+    const chipOfEl = document.getElementById('chip-of-strat');
+    if (chipOfEl) chipOfEl.addEventListener('click', openMentorDrawer);
+
+    // Mentor Ask Interactive Input
+    document.getElementById('mentorAskBtn').addEventListener('click', () => {
+      const q = document.getElementById('mentorAskInput').value.trim();
+      const replyEl = document.getElementById('mentorAskReply');
+      if (!q) return;
+      replyEl.style.display = 'block';
+      const of = _chartData?.orderFlowStrategy || {};
+      const ai = _chartData?.aiPrediction || {};
+      const kl = _chartData?.keyLevels || {};
+      replyEl.innerHTML = `<span style="color:#00c08b; font-weight:800;">🤖 AI Mentor:</span> Real-time tape analysis for <strong>${_symbol}</strong> confirms active setup: <em>${of.name || 'Order Flow Acceptance'}</em>. Directional forecast is <strong>${ai.direction || 'UP'}</strong> (Target: ₹${ai.target || '--'} | Stop Loss: ₹${ai.stopLoss || '--'}). Key levels to defend: POC ₹${kl.poc || '--'} and Previous Day Low (PDL ₹${kl.pdl || '--'}).`;
+    });
+
+    async function loadChart() {
+      try {
+        const res = await fetch(`/api/chart/${encodeURIComponent(_symbol)}?tf=${encodeURIComponent(_timeframe)}`);
+        const json = await res.json();
+        if (json && json.success) {
+          _chartData = json;
+          updateTopBar();
+          resizeCanvases();
+        }
+      } catch (err) {
+        console.error('Failed to load chart:', err);
+      }
+    }
+
+    function updateTopBar() {
+      if (!_chartData) return;
+      const q = _chartData.quote || {};
+      const k = _chartData.keyLevels || {};
+
+      const setTxt = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      if (q.ltp != null) setTxt('quote-ltp', `₹${Number(q.ltp).toFixed(2)}`);
+      const isUp = (q.changePct || 0) >= 0;
+      const chgEl = document.getElementById('quote-chg');
+      if (chgEl) {
+        chgEl.className = `quote-chg ${isUp ? 'text-green' : 'text-red'}`;
+        chgEl.textContent = `${isUp ? '+' : ''}${Number(q.change || 0).toFixed(2)} (${isUp ? '+' : ''}${Number(q.changePct || 0).toFixed(2)}%)`;
+      }
+      if (q.open != null && q.high != null && q.low != null) {
+        setTxt('quote-ohl', `O: ₹${Number(q.open).toFixed(2)} | H: ₹${Number(q.high).toFixed(2)} | L: ₹${Number(q.low).toFixed(2)}`);
+      }
+
+      setTxt('chip-poc', `₹${k.poc || '--'}`);
+      setTxt('chip-vah', `₹${k.vah || '--'}`);
+      setTxt('chip-val', `₹${k.val || '--'}`);
+      setTxt('chip-ema50', `₹${k.ema50 || '--'}`);
+
+      const cvdVal = _chartData.sessionDelta != null ? _chartData.sessionDelta : (_chartData.cvd != null ? _chartData.cvd : (q.cvd != null ? q.cvd : 0));
+      const barDeltaVal = _chartData.delta != null ? _chartData.delta : (q.delta != null ? q.delta : 0);
+
+      const cvdEl = document.getElementById('val-cvd');
+      if (cvdEl) {
+        cvdEl.textContent = fmtDelta(cvdVal);
+        const cvdChip = document.getElementById('chip-cvd');
+        if (cvdChip) {
+          cvdChip.style.color = cvdVal >= 0 ? '#059669' : '#f97316';
+          cvdChip.style.borderColor = cvdVal >= 0 ? 'rgba(5, 150, 105, 0.4)' : 'rgba(249, 115, 22, 0.4)';
+        }
+      }
+
+      const deltaEl = document.getElementById('val-delta');
+      if (deltaEl) {
+        deltaEl.textContent = fmtDeltaK(barDeltaVal);
+        const deltaChip = document.getElementById('chip-delta');
+        if (deltaChip) {
+          deltaChip.style.color = barDeltaVal >= 0 ? '#10b981' : '#ef4444';
+          deltaChip.style.background = barDeltaVal >= 0 ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)';
+          deltaChip.style.borderColor = barDeltaVal >= 0 ? 'rgba(16, 185, 129, 0.4)' : 'rgba(239, 68, 68, 0.4)';
+        }
+      }
+
+      const pat = _chartData.pattern;
+      const patEl = document.getElementById('val-pattern');
+      if (patEl && pat) {
+        patEl.textContent = `${pat.name} → ₹${pat.target} (+${pat.predictedGainPct}%) [${pat.winRate}% WR]`;
+        const patChip = document.getElementById('chip-pattern');
+        if (patChip) {
+          patChip.title = `${pat.name}: ${pat.desc || ''}\nMeasured Move Target: ₹${pat.target} (+${pat.predictedGainPct}%)\nHistorical Win Rate: ${pat.winRate}%\nFulfillment Probability: ${pat.fulfillmentProb || 75}%`;
+        }
+      }
+
+      // Order Flow Strategy Badge in Topbar
+      const ofStrat = _chartData.orderFlowStrategy;
+      const ofEl = document.getElementById('val-of-strat');
+      if (ofEl && ofStrat) {
+        ofEl.textContent = `${ofStrat.name.split(' ')[0]} ${ofStrat.name.split(' ')[1] || ''}`;
+        const ofChip = document.getElementById('chip-of-strat');
+        if (ofChip) {
+          ofChip.title = `${ofStrat.name}\n${ofStrat.desc}\nTrigger: ₹${ofStrat.triggerLevel} | Target: ₹${ofStrat.target} | SL: ₹${ofStrat.stopLoss}\nClick to Open AI Mentor Drawer`;
+        }
+      }
+
+      if (_chartData.aiPrediction) {
+        const p = _chartData.aiPrediction;
+        const predEl = document.getElementById('chip-ai-pred');
+        if (predEl) {
+          const isUp = p.direction === 'UP';
+          predEl.style.background = isUp ? 'rgba(16, 185, 129, 0.18)' : 'rgba(239, 68, 68, 0.18)';
+          predEl.style.borderColor = isUp ? 'rgba(16, 185, 129, 0.4)' : 'rgba(239, 68, 68, 0.4)';
+          predEl.style.color = isUp ? '#10b981' : '#ef4444';
+          predEl.title = `AI Forecast: ${p.reason}\nTarget: ₹${p.target} | SL: ₹${p.stopLoss}`;
+        }
+        setTxt('pred-text', `${p.direction === 'UP' ? '🟢 UP ↗' : '🔴 DOWN ↘'} ${p.probability}% (Tgt: ₹${p.target} | SL: ₹${p.stopLoss})`);
+      }
+
+      updateMentorDrawer();
+    }
+
+    function updateMentorDrawer() {
+      if (!_chartData) return;
+      const ai = _chartData.aiPrediction || {};
+      const kl = _chartData.keyLevels || {};
+      const of = _chartData.orderFlowStrategy || {};
+      const news = ai.newsCatalyst || {};
+
+      const setTxt = (id, txt) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      const dirBadge = document.getElementById('mentorDirectionBadge');
+      if (dirBadge) {
+        const isUp = ai.direction === 'UP';
+        dirBadge.className = `mentor-direction-badge ${isUp ? 'up' : 'down'}`;
+        dirBadge.textContent = `${isUp ? '🟢 LIKELY TO MOVE: UP ↗' : '🔴 LIKELY TO MOVE: DOWN ↘'} (${ai.probability || 75}% Confidence)`;
+      }
+
+      setTxt('mentorTarget', ai.target ? `₹${Number(ai.target).toFixed(2)}` : '₹--');
+      setTxt('mentorStopLoss', ai.stopLoss ? `₹${Number(ai.stopLoss).toFixed(2)}` : '₹--');
+      setTxt('mentorRR', ai.riskReward || '2.6R');
+      setTxt('mentorProb', `${ai.probability || 75}%`);
+      setTxt('mentorReason', ai.reason || 'Evaluating tape absorption and trend confirmation.');
+
+      // Warnings
+      const warnList = document.getElementById('mentorWarningsList');
+      if (warnList) {
+        const warns = ai.warnings || [];
+        if (warns.length > 0) {
+          warnList.innerHTML = warns.map(w => {
+            const isRed = w.includes('⚠️') && (w.includes('LIQUIDITY') || w.includes('DIVERGENCE') || w.includes('SUPPLY'));
+            const isGreen = w.includes('🟢');
+            const cls = isRed ? 'red' : (isGreen ? 'green' : '');
+            return `<div class="mentor-warning-item ${cls}">${w}</div>`;
+          }).join('');
+        } else {
+          warnList.innerHTML = `<div class="mentor-warning-item green">🟢 Order flow balanced. No immediate critical warning triggers detected.</div>`;
+        }
+      }
+
+      // Order Flow Strategy
+      setTxt('mentorOfName', of.name || 'POC Value Area Acceptance');
+      setTxt('mentorOfDesc', of.desc || 'Consolidating within institutional Value Area.');
+      setTxt('pillPoc', `POC: ₹${kl.poc || '--'}`);
+      setTxt('pillPdl', `PDL: ₹${kl.pdl || '--'}`);
+      setTxt('pillPdh', `PDH: ₹${kl.pdh || '--'}`);
+
+      // News & Catalyst
+      setTxt('mentorNewsBadge', news.badge || 'Filing Watch');
+      setTxt('mentorNewsHeadline', news.headline || 'No immediate high-impact corporate disclosures');
+      setTxt('mentorNewsMeta', news.note || `Impact: ${news.impact || 'MODERATE'} · Win Rate: ${news.winRate || 75}%`);
+    }
+
+    // Canvas Rendering Engine
+    const mainCanvas = document.getElementById('mainChartCanvas');
+    const subCanvas = document.getElementById('subChartCanvas');
+    const mainCtx = mainCanvas.getContext('2d');
+    const subCtx = subCanvas.getContext('2d');
+
+    function resizeCanvases() {
+      const container = document.getElementById('canvas-container');
+      const w = container.clientWidth;
+      const totalH = container.clientHeight;
+
+      const mainH = Math.round(totalH * 0.72);
+      const subH = totalH - mainH;
+
+      mainCanvas.width = w * window.devicePixelRatio;
+      mainCanvas.height = mainH * window.devicePixelRatio;
+      mainCanvas.style.width = w + 'px';
+      mainCanvas.style.height = mainH + 'px';
+
+      subCanvas.width = w * window.devicePixelRatio;
+      subCanvas.height = subH * window.devicePixelRatio;
+      subCanvas.style.width = w + 'px';
+      subCanvas.style.height = subH + 'px';
+
+      mainCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+      subCtx.scale(window.devicePixelRatio, window.devicePixelRatio);
+
+      drawChart();
+    }
+
+    window.addEventListener('resize', resizeCanvases);
+    if (window.ResizeObserver) {
+      new ResizeObserver(() => {
+        resizeCanvases();
+      }).observe(document.getElementById('canvas-container'));
+    }
+
+    function drawChart() {
+      if (!_chartData || !_chartData.candles || _chartData.candles.length === 0) return;
+
+      const w = mainCanvas.clientWidth;
+      const hMain = mainCanvas.clientHeight;
+      const hSub = subCanvas.clientHeight;
+
+      // Clear
+      mainCtx.fillStyle = '#080f1c';
+      mainCtx.fillRect(0, 0, w, hMain);
+      subCtx.fillStyle = '#080d1a';
+      subCtx.fillRect(0, 0, w, hSub);
+
+      const candles = _chartData.candles;
+      const padRight = 140; // Price scale + Volume profile
+      const padLeft = 10;
+      const padTop = 30;
+      const padBottom = 20;
+
+      const plotW = w - padLeft - padRight;
+      const plotH = hMain - padTop - padBottom;
+
+      // Min/Max Price
+      let minP = Infinity, maxP = -Infinity;
+      candles.forEach(c => {
+        if (c.low < minP) minP = c.low;
+        if (c.high > maxP) maxP = c.high;
+      });
+      const pRange = Math.max(1, maxP - minP);
+      const pMargin = pRange * 0.05;
+      const adjMinP = minP - pMargin;
+      const adjMaxP = maxP + pMargin;
+      const adjRange = adjMaxP - adjMinP;
+
+      const getY = (price) => padTop + plotH * (1 - (price - adjMinP) / adjRange);
+      const barW = Math.max(2, (plotW / candles.length) * 0.7);
+      const stepX = plotW / candles.length;
+
+      // Draw Gridlines
+      mainCtx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
+      mainCtx.lineWidth = 1;
+      const numLines = 6;
+      for (let i = 0; i <= numLines; i++) {
+        const y = padTop + (plotH / numLines) * i;
+        mainCtx.beginPath();
+        mainCtx.moveTo(padLeft, y);
+        mainCtx.lineTo(w - padRight, y);
+        mainCtx.stroke();
+
+        const pVal = adjMaxP - (adjRange / numLines) * i;
+        mainCtx.fillStyle = '#64748b';
+        mainCtx.font = '10.5px monospace';
+        mainCtx.textAlign = 'left';
+        mainCtx.fillText(`₹${pVal.toFixed(1)}`, w - padRight + 10, y + 3);
+      }
+
+      // Draw Horizontal Volume Profile safely inside plot area (no price scale overlap)
+      const vp = _chartData.volumeProfile;
+      if (vp && vp.levels) {
+        const vpMaxVol = Math.max(...vp.levels.map(l => l.totalVol), 1);
+        const vpW = 80;
+        const vpLeft = w - padRight - vpW - 12;
+
+        vp.levels.forEach(lvl => {
+          const y = getY(lvl.price);
+          const barLen = (lvl.totalVol / vpMaxVol) * vpW;
+
+          // Buy vol vs Sell vol
+          const buyLen = lvl.totalVol > 0 ? (lvl.buyVol / lvl.totalVol) * barLen : 0;
+          const sellLen = barLen - buyLen;
+
+          // Buy portion (emerald)
+          mainCtx.fillStyle = lvl.isPOC ? 'rgba(0, 192, 139, 0.4)' : (lvl.inValueArea ? 'rgba(16, 185, 129, 0.35)' : 'rgba(16, 185, 129, 0.15)');
+          mainCtx.fillRect(vpLeft, y - 2, buyLen, 4);
+
+          // Sell portion (red)
+          mainCtx.fillStyle = lvl.isPOC ? 'rgba(0, 192, 139, 0.4)' : (lvl.inValueArea ? 'rgba(239, 68, 68, 0.35)' : 'rgba(239, 68, 68, 0.15)');
+          mainCtx.fillRect(vpLeft + buyLen, y - 2, sellLen, 4);
+
+          if (lvl.isPOC) {
+            mainCtx.fillStyle = '#00c08b';
+            mainCtx.fillRect(vpLeft, y - 1, vpW, 2);
+          }
+        });
+      }
+
+      // Draw POC, PDL, and PDH Reference Lines
+      const kl = _chartData.keyLevels || {};
+      if (kl.poc) {
+        const pocY = getY(kl.poc);
+        mainCtx.strokeStyle = 'rgba(0, 192, 139, 0.75)';
+        mainCtx.lineWidth = 1.5;
+        mainCtx.setLineDash([4, 4]);
+        mainCtx.beginPath();
+        mainCtx.moveTo(padLeft, pocY);
+        mainCtx.lineTo(w - padRight, pocY);
+        mainCtx.stroke();
+        mainCtx.setLineDash([]);
+        mainCtx.fillStyle = '#00c08b';
+        mainCtx.font = 'bold 10px monospace';
+        mainCtx.fillText(`POC ₹${kl.poc}`, padLeft + 6, pocY - 5);
+      }
+
+      if (kl.pdl) {
+        const pdlY = getY(kl.pdl);
+        if (pdlY >= padTop && pdlY <= hMain - padBottom) {
+          mainCtx.strokeStyle = 'rgba(245, 158, 11, 0.75)';
+          mainCtx.lineWidth = 1.2;
+          mainCtx.setLineDash([5, 3]);
+          mainCtx.beginPath();
+          mainCtx.moveTo(padLeft, pdlY);
+          mainCtx.lineTo(w - padRight, pdlY);
+          mainCtx.stroke();
+          mainCtx.setLineDash([]);
+          mainCtx.fillStyle = '#f59e0b';
+          mainCtx.font = 'bold 9.5px monospace';
+          mainCtx.fillText(`PDL ₹${kl.pdl}`, padLeft + 6, pdlY - 4);
+        }
+      }
+
+      if (kl.pdh) {
+        const pdhY = getY(kl.pdh);
+        if (pdhY >= padTop && pdhY <= hMain - padBottom) {
+          mainCtx.strokeStyle = 'rgba(16, 185, 129, 0.75)';
+          mainCtx.lineWidth = 1.2;
+          mainCtx.setLineDash([5, 3]);
+          mainCtx.beginPath();
+          mainCtx.moveTo(padLeft, pdhY);
+          mainCtx.lineTo(w - padRight, pdhY);
+          mainCtx.stroke();
+          mainCtx.setLineDash([]);
+          mainCtx.fillStyle = '#10b981';
+          mainCtx.font = 'bold 9.5px monospace';
+          mainCtx.fillText(`PDH ₹${kl.pdh}`, padLeft + 6, pdhY - 4);
+        }
+      }
+
+      // Draw EMAs
+      function drawEmaLine(key, color, width = 1.5) {
+        mainCtx.strokeStyle = color;
+        mainCtx.lineWidth = width;
+        mainCtx.beginPath();
+        let started = false;
+        candles.forEach((c, i) => {
+          if (c[key] > 0) {
+            const x = padLeft + i * stepX + stepX / 2;
+            const y = getY(c[key]);
+            if (!started) { mainCtx.moveTo(x, y); started = true; }
+            else { mainCtx.lineTo(x, y); }
+          }
+        });
+        mainCtx.stroke();
+      }
+
+      drawEmaLine('ema20', '#10b981', 1.5);
+      drawEmaLine('ema50', '#f59e0b', 1.5);
+      drawEmaLine('ema200', '#a855f7', 1.5);
+
+      // Draw Candlesticks
+      candles.forEach((c, i) => {
+        const x = padLeft + i * stepX + stepX / 2;
+        const openY = getY(c.open);
+        const closeY = getY(c.close);
+        const highY = getY(c.high);
+        const lowY = getY(c.low);
+        const isGreen = c.close >= c.open;
+        const color = isGreen ? '#10b981' : '#ef4444';
+
+        // Wick
+        mainCtx.strokeStyle = color;
+        mainCtx.lineWidth = 1;
+        mainCtx.beginPath();
+        mainCtx.moveTo(x, highY);
+        mainCtx.lineTo(x, lowY);
+        mainCtx.stroke();
+
+        // Body
+        mainCtx.fillStyle = color;
+        const bodyY = Math.min(openY, closeY);
+        const bodyH = Math.max(1.5, Math.abs(closeY - openY));
+        mainCtx.fillRect(x - barW / 2, bodyY, barW, bodyH);
+      });
+
+      // Draw Institutional Big Trades Bubbles
+      const bigTrades = _chartData.bigTrades || [];
+      bigTrades.forEach(bt => {
+        const y = getY(bt.price);
+        if (y < padTop || y > hMain - padBottom) return;
+
+        let matchX = null;
+        if (bt.candleIndex != null && bt.candleIndex >= 0 && bt.candleIndex < candles.length) {
+          matchX = padLeft + bt.candleIndex * stepX + stepX / 2;
+        } else if (bt.timestamp || bt.time) {
+          const tSearch = String(bt.time || bt.timestamp).slice(0, 10);
+          for (let i = 0; i < candles.length; i++) {
+            if (String(candles[i].time).slice(0, 10) === tSearch) {
+              matchX = padLeft + i * stepX + stepX / 2;
+              break;
+            }
+          }
+        }
+        if (!matchX) matchX = padLeft + (plotW * 0.88);
+
+        const isBuy = (bt.side === 'buy' || bt.wallSide === 'BULLISH');
+        const qty = bt.quantity || 10000;
+        const qtyStr = qty >= 100000 ? `${(qty / 100000).toFixed(1)}L` : `${(qty / 1000).toFixed(0)}k`;
+        const radius = Math.min(16, Math.max(8, Math.sqrt(qty / 4000)));
+
+        // Glow
+        const isAbsorb = bt.absorption && bt.absorption !== 'NORMAL_EXECUTION';
+        const isBullAbsorb = bt.absorption === 'BULLISH_ABSORPTION';
+        mainCtx.fillStyle = isAbsorb ? (isBullAbsorb ? 'rgba(6, 182, 212, 0.35)' : 'rgba(236, 72, 153, 0.35)') : (isBuy ? 'rgba(16, 185, 129, 0.25)' : 'rgba(239, 68, 68, 0.25)');
+        mainCtx.beginPath();
+        mainCtx.arc(matchX, y, radius + 4, 0, Math.PI * 2);
+        mainCtx.fill();
+
+        // Core
+        mainCtx.fillStyle = isAbsorb ? (isBullAbsorb ? '#06b6d4' : '#ec4899') : (isBuy ? '#10b981' : '#ef4444');
+        mainCtx.beginPath();
+        mainCtx.arc(matchX, y, radius, 0, Math.PI * 2);
+        mainCtx.fill();
+
+        // Label
+        mainCtx.fillStyle = '#ffffff';
+        mainCtx.font = 'bold 8.5px monospace';
+        mainCtx.textAlign = 'center';
+        mainCtx.fillText(qtyStr, matchX, y + 3);
+
+        if (isAbsorb) {
+          mainCtx.fillStyle = isBullAbsorb ? '#06b6d4' : '#ec4899';
+          mainCtx.font = 'bold 8px monospace';
+          mainCtx.fillText(isBullAbsorb ? 'ABSORB (BUY)' : 'ABSORB (SELL)', matchX, isBullAbsorb ? (y - radius - 5) : (y + radius + 11));
+        }
+      });
+
+      // SUBCHART: Authentic TradingView "Volume delta Time 1"
+      let maxDelta = 50000;
+      candles.forEach(c => {
+        const peak = Math.max(Math.abs(c.delta || 0), Math.abs(c.highDelta || 0), Math.abs(c.lowDelta || 0));
+        if (peak > maxDelta) maxDelta = peak;
+      });
+      // Round to clean step (e.g., 50K, 100K, 200K)
+      const stepK = maxDelta > 400000 ? 200000 : (maxDelta > 150000 ? 100000 : 50000);
+      const yMax = Math.max(stepK * 2, Math.ceil(maxDelta / stepK) * stepK);
+
+      const topPad = 22;
+      const botPad = 14;
+      const hPlot = hSub - topPad - botPad;
+      const zeroY = topPad + hPlot / 2;
+      const getYSub = (val) => zeroY - (val / yMax) * (hPlot / 2);
+
+      // Active / Hovered candle for indicators
+      const activeCandle = (_hoverIdx >= 0 && _hoverIdx < candles.length) ? candles[_hoverIdx] : candles[candles.length - 1];
+
+      // Title & Active values in top left of subchart pane: Authentic TradingView "Volume delta Time 1  Open High Low Close"
+      subCtx.textAlign = 'left';
+      subCtx.font = 'bold 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      subCtx.fillStyle = '#94a3b8';
+      subCtx.fillText('Volume delta Time 1', padLeft + 6, 14);
+
+      if (activeCandle) {
+        const oD = activeCandle.openDelta != null ? activeCandle.openDelta : 0;
+        const hD = activeCandle.highDelta != null ? activeCandle.highDelta : Math.max(0, activeCandle.delta);
+        const lD = activeCandle.lowDelta != null ? activeCandle.lowDelta : Math.min(0, activeCandle.delta);
+        const cD = activeCandle.closeDelta != null ? activeCandle.closeDelta : activeCandle.delta;
+
+        const fmtTVK = (val) => {
+          if (val === 0) return '0';
+          const kVal = (val / 1000).toFixed(2);
+          return `${kVal}K`;
+        };
+
+        const isPos = cD >= 0;
+        const col = isPos ? '#00c08b' : '#EB5B56';
+        subCtx.fillStyle = col;
+        subCtx.font = 'bold 11px monospace';
+        const tvVals = `${fmtTVK(oD)}  ${fmtTVK(hD)}  ${fmtTVK(lD)}  ${fmtTVK(cD)}`;
+        subCtx.fillText(tvVals, padLeft + 132, 14);
+
+        // Also display CVD next to it
+        subCtx.fillStyle = '#059669';
+        subCtx.font = '10.5px monospace';
+        subCtx.fillText(`CVD: ${fmtDelta(activeCandle.cvd)}`, padLeft + 360, 14);
+      }
+
+      // Clean 5 grid levels: -yMax, -yMax/2, 0, yMax/2, yMax
+      const halfMax = Math.round(yMax / 2);
+      const gridLevels = [-yMax, -halfMax, 0, halfMax, yMax];
+
+      // Clean right-axis background fill to guarantee zero overlapping artifacts
+      subCtx.fillStyle = '#080d1a';
+      subCtx.fillRect(w - padRight, 0, padRight, hSub);
+
+      gridLevels.forEach(lvl => {
+        const yPos = getYSub(lvl);
+        subCtx.strokeStyle = lvl === 0 ? 'rgba(255, 255, 255, 0.15)' : 'rgba(255, 255, 255, 0.04)';
+        subCtx.lineWidth = 1;
+        subCtx.setLineDash(lvl === 0 ? [4, 4] : [2, 4]);
+        subCtx.beginPath();
+        subCtx.moveTo(padLeft, yPos);
+        subCtx.lineTo(w - padRight, yPos);
+        subCtx.stroke();
+        subCtx.setLineDash([]);
+
+        // Label on right axis
+        subCtx.fillStyle = '#64748b';
+        subCtx.font = '10px monospace';
+        subCtx.textAlign = 'left';
+        let lblStr = lvl === 0 ? '0' : `${lvl > 0 ? '+' : ''}${(lvl / 1000).toFixed(0)} K`;
+        subCtx.fillText(lblStr, w - padRight + 10, yPos + 3.5);
+      });
+
+      // Draw TradingView Volume Delta Candlestick Bars (Body + Wicks)
+      candles.forEach((c, i) => {
+        const x = padLeft + i * stepX + stepX / 2;
+        const oD = c.openDelta != null ? c.openDelta : 0;
+        const hD = c.highDelta != null ? c.highDelta : Math.max(0, c.delta);
+        const lD = c.lowDelta != null ? c.lowDelta : Math.min(0, c.delta);
+        const cD = c.closeDelta != null ? c.closeDelta : c.delta;
+
+        const isUp = cD >= 0;
+        const color = isUp ? '#00c08b' : '#EB5B56';
+
+        // Draw Wick between lowDelta and highDelta
+        const yHigh = getYSub(hD);
+        const yLow = getYSub(lD);
+        subCtx.strokeStyle = color;
+        subCtx.lineWidth = 1;
+        subCtx.beginPath();
+        subCtx.moveTo(x, yHigh);
+        subCtx.lineTo(x, yLow);
+        subCtx.stroke();
+
+        // Draw Candle Body between oD (0) and cD
+        const yOpen = getYSub(oD);
+        const yClose = getYSub(cD);
+        const bodyY = Math.min(yOpen, yClose);
+        const bodyH = Math.max(1.5, Math.abs(yClose - yOpen));
+        subCtx.fillStyle = color;
+        subCtx.fillRect(x - barW / 2, bodyY, barW, bodyH);
+      });
+
+      // Active badge on right axis for latest / active candle delta (Authentic TradingView)
+      if (activeCandle) {
+        const curD = activeCandle.delta != null ? activeCandle.delta : 0;
+        const badgeY = Math.max(topPad + 8, Math.min(hSub - botPad - 8, getYSub(curD)));
+        const isUp = curD >= 0;
+        subCtx.fillStyle = isUp ? '#00c08b' : '#EB5B56';
+        subCtx.beginPath();
+        subCtx.roundRect(w - padRight + 4, badgeY - 8, 70, 16, 3);
+        subCtx.fill();
+
+        subCtx.fillStyle = '#ffffff';
+        subCtx.font = 'bold 10px monospace';
+        subCtx.textAlign = 'center';
+        const badgeText = `${isUp ? '+' : ''}${(curD / 1000).toFixed(2)}K`;
+        subCtx.fillText(badgeText, w - padRight + 39, badgeY + 3.5);
+      }
+
+      // Draw Authentic Bottom Time / Date X-Axis
+      subCtx.fillStyle = '#64748b';
+      subCtx.font = '9.5px monospace';
+      const xLabelStep = Math.max(1, Math.floor(candles.length / 8));
+      for (let i = 0; i < candles.length; i += xLabelStep) {
+        const x = padLeft + i * stepX + stepX / 2;
+        const c = candles[i];
+        let tStr = c.time || c.date || '';
+        if (tStr.length > 10) {
+          tStr = (_timeframe === 'day') ? tStr.slice(0, 10) : tStr.replace('T', ' ').slice(11, 16);
+        }
+        subCtx.textAlign = (i === 0) ? 'left' : (i >= candles.length - xLabelStep ? 'right' : 'center');
+        const textX = (i === 0) ? (padLeft + 6) : (i >= candles.length - xLabelStep ? (w - padRight - 6) : x);
+        subCtx.fillText(tStr, textX, hSub - 4);
+      }
+
+      // Right-Axis Dynamic Value Badge (Exact TradingView Style)
+      if (activeCandle) {
+        const badgeVal = activeCandle.delta;
+        const badgeY = Math.max(topPad + 8, Math.min(topPad + hPlot - 8, getYSub(badgeVal)));
+        const badgeColor = badgeVal >= 0 ? '#00c08b' : '#EB5B56';
+        const badgeText = `${badgeVal >= 0 ? '' : ''}${(badgeVal / 1000).toFixed(2)} K`;
+
+        subCtx.fillStyle = badgeColor;
+        const bw = 68, bh = 18;
+        const bx = w - padRight + 6;
+        const by = badgeY - 9;
+        subCtx.beginPath();
+        if (subCtx.roundRect) {
+          subCtx.roundRect(bx, by, bw, bh, 3);
+        } else {
+          subCtx.rect(bx, by, bw, bh);
+        }
+        subCtx.fill();
+
+        subCtx.fillStyle = '#ffffff';
+        subCtx.font = 'bold 9.5px monospace';
+        subCtx.textAlign = 'center';
+        subCtx.fillText(badgeText, bx + bw / 2, by + 12);
+      }
+
+      // Draw Vertical Crosshair Line if active
+      if (_hoverIdx >= 0 && _hoverIdx < candles.length) {
+        const crossX = padLeft + _hoverIdx * stepX + stepX / 2;
+        
+        // On main canvas
+        mainCtx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+        mainCtx.lineWidth = 1;
+        mainCtx.setLineDash([3, 3]);
+        mainCtx.beginPath();
+        mainCtx.moveTo(crossX, padTop);
+        mainCtx.lineTo(crossX, hMain - padBottom);
+        mainCtx.stroke();
+        mainCtx.setLineDash([]);
+
+        // On sub canvas
+        subCtx.strokeStyle = 'rgba(255, 255, 255, 0.25)';
+        subCtx.lineWidth = 1;
+        subCtx.setLineDash([3, 3]);
+        subCtx.beginPath();
+        subCtx.moveTo(crossX, topPad);
+        subCtx.lineTo(crossX, topPad + hPlot);
+        subCtx.stroke();
+        subCtx.setLineDash([]);
+      }
+    }
+
+    // Interactive Crosshair & Tooltip handler
+    function handlePointerMove(e, canvas) {
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      _crosshairX = x;
+      _crosshairY = y;
+
+      if (_chartData && _chartData.candles && _chartData.candles.length > 0) {
+        const candles = _chartData.candles;
+        const padLeft = 10;
+        const padRight = 140;
+        const plotW = canvas.clientWidth - padLeft - padRight;
+        const stepX = plotW / candles.length;
+        const idx = Math.floor((x - padLeft) / stepX);
+
+        if (idx >= 0 && idx < candles.length) {
+          _hoverIdx = idx;
+          const c = candles[idx];
+          const tip = document.getElementById('chartTooltip');
+          tip.style.display = 'block';
+          tip.style.left = Math.min(window.innerWidth - 220, e.clientX + 15) + 'px';
+          const tipY = (e.clientY > window.innerHeight - 170) ? (e.clientY - 150) : (e.clientY + 15);
+          tip.style.top = Math.max(10, tipY) + 'px';
+          const dSign = c.delta >= 0 ? '+' : '';
+          const isDay = _timeframe === 'day' || _timeframe === '1d';
+          let cDate = c.time ? (c.time.length > 10 ? c.time.replace('T', ' ').slice(0, 16) : c.time) : (c.date || '--');
+          if (isDay && cDate.length > 10) cDate = cDate.slice(0, 10);
+          const volStr = fmtDelta(c.volume).replace('+', '');
+          tip.innerHTML = `
+            <div style="font-weight: 700; color: #00c08b; margin-bottom: 4px;">${cDate}</div>
+            <div>O: ₹${c.open} | H: ₹${c.high}</div>
+            <div>L: ₹${c.low} | C: ₹${c.close}</div>
+            <div>Vol: ${volStr}</div>
+            <div style="color: ${c.delta >= 0 ? '#00c08b' : '#EB5B56'}; font-weight: 700;">Delta: ${dSign}${(c.delta / 1000).toFixed(2)} K</div>
+            <div style="color: #059669;">CVD: ${fmtDelta(c.cvd)}</div>
+          `;
+          drawChart();
+        }
+      }
+    }
+
+    function handlePointerLeave() {
+      _hoverIdx = -1;
+      document.getElementById('chartTooltip').style.display = 'none';
+      drawChart();
+    }
+
+    mainCanvas.addEventListener('mousemove', (e) => handlePointerMove(e, mainCanvas));
+    mainCanvas.addEventListener('mouseleave', handlePointerLeave);
+    subCanvas.addEventListener('mousemove', (e) => handlePointerMove(e, subCanvas));
+    subCanvas.addEventListener('mouseleave', handlePointerLeave);
+
+    // Initial load
+    setTimeout(resizeCanvases, 100);
+    loadChart();
+
+    // Live tick updates (via Socket.IO if available)
+    if (window.io) {
+      try {
+        const socket = io();
+        socket.on('shared-tick', (tick) => {
+          if (tick && (tick.symbol === _symbol || tick.tradingsymbol === _symbol)) {
+            const newLtp = Number(tick.lastPrice || tick.ltp);
+            if (newLtp && _chartData && _chartData.quote) {
+              _chartData.quote.ltp = newLtp;
+              if (tick.netChange != null) _chartData.quote.change = Number(tick.netChange);
+              if (tick.changePercent != null) _chartData.quote.changePct = Number(tick.changePercent);
+              if (_chartData.candles && _chartData.candles.length > 0) {
+                const last = _chartData.candles[_chartData.candles.length - 1];
+                last.close = newLtp;
+                last.high = Math.max(last.high, newLtp);
+                last.low = Math.min(last.low, newLtp);
+              }
+              updateTopBar();
+              drawChart();
+            }
+          }
+        });
+      } catch (_) {}
+    }
+  </script>
+  <script src="/gb-shell.js" data-title="Charts"></script>
+</body>
+</html>

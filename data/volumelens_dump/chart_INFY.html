@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" href="/logo.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Fonts are SELF-HOSTED (roadmap #9 — LCP): /fonts.css + /fonts/*.woff2,
+         mirrored from Google Fonts (variable fonts). No third-party origins on
+         the critical path. Preload only the two latin files the first paint uses;
+         font preloads need `crossorigin` even same-origin (CORS-mode fetch). -->
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono-latin.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/dm-sans-latin.woff2" crossorigin />
+    <link rel="stylesheet" href="/fonts.css" />
+
+    <!-- Landing page (/) only. A/B test (pages/LandingExperiment.jsx): a visitor already assigned the new
+         page (b) preloads its headline font (Barlow Condensed 700, the LCP element); everyone else gets
+         today's page (a), which preloads its hero screenshot on desktop exactly as before — the control
+         must load as fast as it always did. Other routes never pay for either. -->
+    <script>
+      if (location.pathname === '/') {
+        var lpB = false;
+        try { var lpA = JSON.parse(localStorage.getItem('vl_lp_ab') || 'null'); lpB = !!lpA && lpA.variant === 'b' && localStorage.getItem('vl_lp_ab_on') === '1'; } catch (e) { lpB = false; }
+        if (/[?&]lp=b\b/.test(location.search)) lpB = true;
+        var lpLink = document.createElement('link');
+        lpLink.rel = 'preload';
+        if (lpB) {
+          lpLink.as = 'font'; lpLink.type = 'font/woff2'; lpLink.crossOrigin = 'anonymous';
+          lpLink.href = '/fonts/barlow-condensed-700-latin.woff2';
+        } else {
+          var lpLight = false;
+          try { lpLight = localStorage.getItem('volumelens_theme') === 'light'; } catch (e) { lpLight = false; }
+          lpLink.as = 'image'; lpLink.media = '(min-width: 769px)';
+          // must equal LandingPageA.jsx IMG.light.hero exactly (incl. ?v=) or the preload is wasted
+          lpLink.href = lpLight ? '/media/landing-a/hero-light.webp?v=20261029' : '/hero_orderflow.webp';
+        }
+        document.head.appendChild(lpLink);
+      }
+    </script>
+
+    <title>VolumeLens — AI Trading + Order Flow for Indian Markets</title>
+    <meta name="description" content="Your AI trading buddy for Indian markets — voice-narrated AI chart analysis, footprint charts, CVD, volume profile, 55+ scanner filters and Zerodha execution." />
+
+    <link rel="canonical" href="https://volumelens.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="googlebot" content="index, follow" />
+
+    <meta property="og:site_name" content="VolumeLens" />
+    <meta property="og:title" content="VolumeLens — AI Trading Buddy for Indian Traders" />
+    <meta property="og:description" content="Scan, Analyze, Plan, Execute, Monitor — one AI-powered platform. AI Mentor, DeepResearch, Market Eye (all voice-narrated), plus order flow — footprint charts, big trades, per-candle & cumulative delta, volume profile — and 55+ filters. Works with Zerodha." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://volumelens.com/" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content="https://volumelens.com/og-image.png?v=2" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="VolumeLens — AI Trading Buddy for Indian Traders" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="VolumeLens — AI Trading Buddy for Indian Traders" />
+    <meta name="twitter:description" content="AI trading analysis for Indian markets. AI Mentor (voice walkthroughs), DeepResearch, Market Eye (live voice commentary) + footprint, delta, volume profile + 55+ scanner filters. Built for NSE/BSE." />
+    <meta name="twitter:image" content="https://volumelens.com/og-image.png?v=2" />
+    <meta name="twitter:image:alt" content="VolumeLens — AI Trading Buddy for Indian Traders" />
+
+    <meta name="theme-color" content="#0f172a" />
+    <!-- Theme bootstrap: apply the stored theme BEFORE the bundle paints, so there is
+         no dark→light flash. Kept inline + tiny on purpose. useTheme.js owns it after boot. -->
+    <script>try{if(localStorage.getItem('volumelens_theme')==='light'){document.documentElement.dataset.theme='light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#eef2f6')}}catch(e){}</script>
+    <!-- Google sign-in hands the login token over in the URL fragment (#token=…). Take it out of the
+         address before anything else runs — analytics records the page address — and keep it for
+         pages/OAuthCallback (window first, sessionStorage so a reload still finds it). -->
+    <script>try{if(location.pathname==='/auth/callback'&&location.hash.indexOf('token=')!==-1){var vt=new URLSearchParams(location.hash.slice(1)).get('token');if(vt){window.__vlOAuthToken=vt;try{sessionStorage.setItem('vl_oauth_token',vt)}catch(e){}}history.replaceState(null,'',location.pathname+location.search)}}catch(e){}</script>
+    <meta name="application-name" content="VolumeLens" />
+    <meta name="apple-mobile-web-app-title" content="VolumeLens" />
+    <meta name="geo.region" content="IN" />
+    <meta name="geo.placename" content="India" />
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://volumelens.com/#organization",
+          "name": "VolumeLens",
+          "url": "https://volumelens.com/",
+          "logo": "https://volumelens.com/logo.png",
+          "description": "VolumeLens is a trading analysis platform for Indian markets (NSE, BSE and index F&O) — voice-narrated AI chart analysis (AI Mentor, Market Eye, DeepResearch), order flow tools (footprint charts, delta, CVD, volume profile, large-trade detection), a 55+ filter stock scanner, and order placement through a connected Zerodha account. It is an analysis tool, not a SEBI-registered investment adviser.",
+          "areaServed": {
+            "@type": "Country",
+            "name": "India"
+          },
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer support",
+            "email": "support@volumelens.com",
+            "areaServed": "IN",
+            "availableLanguage": ["English", "Hindi"]
+          },
+          "knowsAbout": ["Order flow trading", "Footprint charts", "Cumulative volume delta", "Volume profile", "Depth of market", "NSE delivery percentage", "AI chart analysis", "Indian stock market"],
+          "sameAs": ["https://x.com/volumelens", "https://instagram.com/volumelens", "https://t.me/volumelens", "https://www.youtube.com/@VolumeLens"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://volumelens.com/#website",
+          "url": "https://volumelens.com/",
+          "name": "VolumeLens",
+          "description": "AI Trading Buddy for Indian Traders — AI Mentor, DeepResearch, Market Eye, footprint charts, delta and volume profile, 55+ scanner filters, and Zerodha execution.",
+          "publisher": { "@id": "https://volumelens.com/#organization" },
+          "inLanguage": "en-IN"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "VolumeLens",
+          "operatingSystem": "Web",
+          "applicationCategory": "FinanceApplication",
+          "description": "Your AI trading buddy for Indian retail traders. AI Mentor for voice-narrated chart walkthroughs with on-chart visuals, AI DeepResearch for instant stock analysis, Market Eye for live AI voice narration of market action on any stock or F&O during market hours. Plus order flow — footprint charts, big trades, per-candle and cumulative delta, volume profile, 55+ scanner filters, trailing stops, GTT OCO orders, and Zerodha execution.",
+          "url": "https://volumelens.com/",
+          "inLanguage": "en-IN",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "INR",
+            "availability": "https://schema.org/InStock"
+          },
+          "featureList": [
+            "AI Mentor — drag a range on the chart and get a voice-narrated AI walkthrough with on-chart visuals",
+            "AI DeepResearch — instant deep-dive stock analysis",
+            "Market Eye — live AI voice narration of market action on any stock or F&O during market hours",
+            "Footprint charts — see buy/sell imbalance inside every candle",
+            "Big trades — spot large buy and sell orders in real-time",
+            "Per-candle delta — buy vs sell pressure for every bar",
+            "Cumulative delta (CVD) — running tally of buy/sell flow",
+            "Volume profile — price levels with the highest traded volume",
+            "DOM ladder — live depth of market for precision entries",
+            "55+ stock scanner filters for NSE and BSE",
+            "Automated trailing stop loss and breakeven",
+            "GTT OCO orders and pyramid entries",
+            "Zerodha broker integration",
+            "Real-time market alerts and notifications",
+            "Backtesting and strategy validation"
+          ]
+        }
+      ]
+    }
+    </script>
+    <script type="module" crossorigin src="/assets/index-BoKXV38K.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/vendor-react-N3r3K0OR.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-axios-B9ygI19o.js">
+    <link rel="modulepreload" crossorigin href="/assets/vendor-icons-CDhNHmlj.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-G_0qaS6N.css">
+    <link rel="stylesheet" crossorigin href="/assets/OrderFlow-89iDLZNP.css">
+    <link rel="stylesheet" crossorigin href="/assets/useChartData-CreKTRs0.css">
+    <link rel="stylesheet" crossorigin href="/assets/DrawingToolbar-BlIL2Duw.css">
+    <link rel="stylesheet" crossorigin href="/assets/HeatmapPanel-B05lcBP-.css">
+    <link rel="stylesheet" crossorigin href="/assets/OrderBlocks-I-RmguUT.css">
+    <link rel="stylesheet" crossorigin href="/assets/CommentaryPanel-Bisf3gAy.css">
+    <link rel="stylesheet" crossorigin href="/assets/SectorMap-BbSh5Z8L.css">
+  </head>
+  <body>
+    <div id="root">
+      <noscript>
+        <div style="max-width:760px;margin:40px auto;padding:24px;font-family:system-ui,sans-serif;line-height:1.6;color:#0f172a">
+          <h1>VolumeLens — Your AI Trading Buddy + Order Flow for Indian Traders</h1>
+          <p>VolumeLens is your AI trading buddy for Indian markets — AI Mentor gives voice-narrated walkthroughs of any chart with on-chart visuals, AI DeepResearch analyzes any stock in seconds, and Market Eye narrates live market action on any stock or F&O during market hours. Plus order flow — footprint charts, big trades, per-candle and cumulative delta, volume profile — 55+ scanner filters and one-click Zerodha execution. One platform, zero tool-juggling.</p>
+          <h2>One Platform. Every Step of Your Trade.</h2>
+          <ul>
+            <li><strong>Scan</strong> 2000+ NSE stocks with 55+ technical and fundamental filters.</li>
+            <li><strong>Analyze</strong> any chart with AI-powered insights that understand Indian markets.</li>
+            <li><strong>Plan</strong> trades with position size and risk worked out from your own levels.</li>
+            <li><strong>Execute</strong> instantly via Zerodha integration.</li>
+            <li><strong>Monitor</strong> with automated trailing stops, GTT OCO, and real-time alerts.</li>
+          </ul>
+          <h2>Why Indian Traders Choose VolumeLens</h2>
+          <ul>
+            <li>Order flow for Indian markets — footprint charts, big trades, per-candle delta, cumulative delta (CVD) and volume profile for about 2,000 NSE stocks and the major index futures and options.</li>
+            <li>Chart Trading — place orders directly from the chart.</li>
+            <li>AI Mentor — drag a range on any chart for a voice-narrated AI walkthrough with on-chart visuals. Pause and ask follow-up questions.</li>
+            <li>AI DeepResearch — instant deep-dive stock analysis.</li>
+            <li>Market Eye — live AI voice narration of market action on any stock or F&O during market hours.</li>
+            <li>Automated Risk Management — trailing stops, breakeven locks, GTT OCO, 3-entry pyramids.</li>
+            <li>Scan-to-Execute — from a filter match to a live trade plan in under 30 seconds.</li>
+          </ul>
+          <h2>Free Public Resources</h2>
+          <ul>
+            <li><a href="/stocks/">Daily data pages for 450+ NSE stocks</a> — price, delivery percentage, 52-week position and order-flow numbers, refreshed every trading day</li>
+            <li><a href="/screener/">29 daily screeners</a> — 52-week highs, delivery spikes, order-flow delta leaders and more</li>
+            <li><a href="/learn/">Learn hub: 24 order-flow guides</a> — footprint charts, CVD, volume profile, delivery data, bhavcopy</li>
+            <li><a href="/tools/position-size-calculator/">Position size calculator</a> and <a href="/tools/fno-lot-sizes/">live F&amp;O lot sizes</a></li>
+            <li><a href="/order-flow-platforms-india/">Order flow platforms in India — compared</a></li>
+            <li><a href="/volume-profile-india/">Volume profile for NSE</a> · <a href="/footprint-chart-india/">Footprint charts</a> · <a href="/order-flow-india/">Order flow overview</a></li>
+            <li><a href="/pricing.md">Machine-readable pricing</a> · <a href="/llms.txt">Site overview for AI assistants</a></li>
+          </ul>
+          <p><a href="/login?tab=signup">Get started free</a> · <a href="/about">About VolumeLens</a> · <a href="/contact">Contact</a></p>
+          <p><small>VolumeLens is a trading and analysis tool for Indian retail traders. It is a screening, analysis and execution tool — not a SEBI-registered investment adviser, and nothing on it is investment advice. Please read our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</small></p>
+        </div>
+      </noscript>
+    </div>
+  </body>
+</html>

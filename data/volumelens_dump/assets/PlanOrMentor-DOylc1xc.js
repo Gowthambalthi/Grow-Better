@@ -1,0 +1,1 @@
+import{j as o}from"./vendor-react-N3r3K0OR.js";import{u as e}from"./useMentorEverywhere-5xsHLcnG.js";import{M as m}from"./MentorButton-DbrPiASg.js";function f({symbol:r,children:t,...n}){return e()&&r?o.jsx(m,{symbol:r,...n}):t??null}export{f as P};

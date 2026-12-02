@@ -44,13 +44,13 @@
   tbody tr:hover { background: rgba(74,158,255,.07); }
   .pos { color: var(--gain); } .neg { color: var(--loss); } .mut { color: var(--text-dim); }
   .tag { font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:6px; letter-spacing:.04em; white-space:nowrap; }
-  .tag.promoter { background: rgba(74,158,255,.16); color: #7cc0ff; }
+  .tag.promoter { background: rgba(74,158,255,.16); color: #34d399; }
   .tag.results  { background: rgba(0,230,153,.14); color: var(--gain); }
   .tag.deals    { background: rgba(178,132,255,.16); color: #c4a4ff; }
   .tag.bulk     { background: rgba(255,184,107,.15); color: var(--warn); }
   .tag.oil      { background: rgba(255,140,80,.15); color: #ffa060; }
   .tag.war      { background: rgba(255,77,109,.15); color: var(--loss); }
-  .tag.fed      { background: rgba(120,220,232,.15); color: #7fd9e6; }
+  .tag.fed      { background: rgba(120,220,232,.15); color: #34d399; }
   .tag.ceo      { background: rgba(255,214,102,.15); color: #ffd666; }
   .tag.ai       { background: rgba(0,230,153,.10); color: #37d6c0; }
   .tag.other    { background: rgba(148,163,184,.12); color: var(--text-dim); }
@@ -87,6 +87,32 @@
     <div class="row" id="chips"></div>
   </div>
 
+  <!-- ------------------------------------------------------------------
+       FLASH LANE. Deliberately ABOVE the archive, because the two answer
+       different questions and used to be confused for one: everything below
+       this card is a Google-News search ranked by relevance (measured: a
+       current-month query's newest item was 129 minutes old, median 94 HOURS),
+       which is why the page could look empty while the market was on fire. This
+       card is the exchange's own filing feed, timestamped to the second.
+       ------------------------------------------------------------------ -->
+  <div class="card">
+    <div class="row" style="justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+      <div>
+        <h2 style="display:inline;">Flash</h2>
+        <span class="sub" id="flashSrc">exchange filings — loading…</span>
+        <span class="sub" id="flashPoll" style="margin-left:8px;"></span>
+      </div>
+      <div class="row" style="gap:6px;">
+        <div class="seg" id="flashSeg">
+          <button data-f="material" class="on">Can move a stock</button>
+          <button data-f="all">Everything</button>
+        </div>
+      </div>
+    </div>
+    <div id="flashHost"><div class="empty">loading…</div></div>
+    <div class="note" id="flashNote" style="margin-top:8px;"></div>
+  </div>
+
   <div class="card">
     <div class="stats" id="stats"></div>
   </div>
@@ -96,11 +122,12 @@
       <div class="cats" id="cats"></div>
       <div class="row">
         <div class="seg" id="winSeg">
+          <button data-w="close" class="on">Since last close</button>
           <button data-w="1">Today</button>
           <button data-w="7">7 days</button>
           <button data-w="30">30 days</button>
           <button data-w="90">90 days</button>
-          <button data-w="0" class="on">All stored</button>
+          <button data-w="0">All stored</button>
         </div>
         <input type="search" id="q" placeholder="search headline or ticker…">
       </div>
@@ -145,7 +172,7 @@ const $ = (id) => document.getElementById(id);
 const CAT_LABEL = {};   // id -> {label, blurb}
 let SUMMARY = null;
 let REACT = null;
-let state = { cat: 'all', window: 0, q: '' };
+let state = { cat: 'all', window: 'close', q: '' };
 let feedTimer = null;
 
 function pct(x, digits) {
@@ -210,20 +237,85 @@ function cats() {
 function feedRows(items) {
   if (!items.length) return '<div class="empty">nothing stored for this filter yet — the harvester runs month by month, so widen the window</div>';
   const rows = items.map((it) => {
-    const syms = (it.symbols || []).map((s) =>
-      '<button class="symBtn" data-sym="' + esc(s) + '">' + esc(s) + '</button>').join('');
-    const dir = it.direction === 'UP' ? '<span class="dir pos">▲</span>'
-      : it.direction === 'DOWN' ? '<span class="dir neg">▼</span>'
-      : it.direction === 'MIXED' ? '<span class="dir mut">◆</span>' : '<span class="dir mut">·</span>';
+    // THE COMPANY CHIP CARRIES THAT COMPANY'S OWN MOVE on the session after the
+    // headline (server sends `moves`, measured from the daily bars). A company
+    // with no finished session yet is left plain — never a 0.00% it was not
+    // measured at.
+    const mv = {};
+    (it.moves || []).forEach((m) => { mv[m.symbol] = m; });
+    const syms = (it.symbols || []).map((s) => {
+      const m = mv[s];
+      if (!m) return '<button class="symBtn" data-sym="' + esc(s) + '" title="no finished session for this headline yet — it is measured after the close">' + esc(s) + '</button>';
+      const pctTxt = (m.pct >= 0 ? '+' : '') + Number(m.pct).toFixed(2) + '%';
+      const tip = s + ' moved ' + pctTxt + ' on ' + m.session + ' — the session after this headline, from the close before it' +
+        (m.adj === null || m.adj === undefined ? '' : '; ' + (m.adj >= 0 ? '+' : '') + Number(m.adj).toFixed(2) + '% vs the market');
+      return '<button class="symBtn ' + (m.pct > 0 ? 'pos' : (m.pct < 0 ? 'neg' : '')) + '" data-sym="' + esc(s) + '" title="' + esc(tip) + '">' +
+        esc(s) + ' ' + pctTxt + '</button>';
+    }).join('');
+    // THE MEASURED DIRECTION IS THE PREDICTION. THE FEED LABEL IS JUST A READING OF THE WORDS.
+    // The label used to own the big arrow, so "Q2 Profit Rises 12%" printed ▲ and the stock
+    // sold off the other way — the label was doing the talking and it has no measured edge.
+    // `predict` is what this category has ACTUALLY done on 1-minute candles (built by
+    // common/news/newsReaction.js), so it carries the arrow now, and the headline's own read
+    // is demoted to a small note that is struck through when it disagrees with the measurement.
+    const p = it.predict;
+    // HOW OLD the headline is, in MINUTES — the unit a trader actually acts on. A 4-hour-old
+    // "result" is already in the price; the same words 6 minutes old are not.
+    const ageMin = it.ts ? Math.max(0, Math.round((Date.now() - it.ts) / 60000)) : null;
+    const ageTxt = ageMin == null ? '—' : (ageMin < 60 ? ageMin + 'm' : (ageMin / 60).toFixed(1) + 'h');
+    const ageTip = it.ts
+      ? 'filed ' + new Date(it.ts + 330 * 60000).toISOString().slice(0, 16).replace('T', ' ') + ' IST'
+      : 'stamp not stored for this row';
+    const predTip = p
+      ? 'MEASURED on 1-minute candles: ' + p.n + ' similar headlines moved ' + (p.pct >= 0 ? '+' : '') +
+        Number(p.pct).toFixed(2) + '% over ' + p.minutes + ' minutes' +
+        (p.t == null ? '' : ', t=' + p.t) +
+        (p.agrees ? '; the feed label agrees' : '; the feed label points the OTHER way — trust this one')
+      : 'not measured for this category yet, so no direction is invented — the label column is all there is';
+    const predArrow = p
+      ? '<span class="dir ' + (p.dir === 'UP' ? 'pos' : 'neg') + '" title="' + esc(predTip) + '">' + (p.dir === 'UP' ? '▲' : '▼') + '</span>'
+      : '<span class="dir mut" title="' + esc(predTip) + '">·</span>';
+    const predTxt = p
+      ? '<span class="' + (p.pct >= 0 ? 'pos' : 'neg') + '" style="font-size:11px; font-weight:700; white-space:nowrap;" title="' + esc(predTip) + '">' +
+        (p.pct >= 0 ? '+' : '') + Number(p.pct).toFixed(2) + '% / ' + p.minutes + 'm</span>'
+      : '<span class="src" style="white-space:nowrap;">not measured</span>';
+    const labelArrow = it.direction === 'UP' ? '▲' : (it.direction === 'DOWN' ? '▼' : (it.direction === 'MIXED' ? '◆' : '·'));
+    const labelTxt = '<span class="src" style="white-space:nowrap;' + (p && !p.agrees ? ' opacity:.45; text-decoration:line-through;' : '') +
+      '" title="' + esc('keyword read of the headline, NOT a prediction: ' + (it.direction || 'none') +
+        (p ? (p.agrees ? ' (the measurement agrees)' : ' (the measurement says ' + p.dir + ')') : '')) + '">' +
+      labelArrow + ' ' + esc(it.direction || '—') + '</span>';
+    let finHtml = '';
+    const fc = it.financialComparison;
+    if (fc && Array.isArray(fc.metricsList) && fc.metricsList.length > 0) {
+      const gradeBg = fc.strengthGrade === 'BLOWOUT_BEAT' ? 'rgba(0, 230, 153, 0.18)' : (fc.strengthGrade === 'SEVERE_MISS' ? 'rgba(255, 77, 109, 0.18)' : 'rgba(74, 158, 255, 0.15)');
+      const gradeColor = fc.strengthGrade === 'BLOWOUT_BEAT' ? 'var(--gain)' : (fc.strengthGrade === 'SEVERE_MISS' ? 'var(--loss)' : '#34d399');
+      const gradeLabel = fc.strengthGrade ? fc.strengthGrade.replace(/_/g, ' ') : '';
+      const chips = fc.metricsList.map(m => {
+        const col = (m.status === 'BEAT' || m.status === 'BLOWOUT') ? 'var(--gain)' : ((m.status === 'MISS' || m.status === 'SEVERE_MISS') ? 'var(--loss)' : 'var(--text-muted)');
+        const valTxt = (m.current && m.current !== '—' && m.prior && m.prior !== '—')
+          ? esc(m.current) + ' vs ' + esc(m.prior) + ' (' + esc(m.change) + ')'
+          : esc(m.change);
+        return '<span style="display:inline-block; font-size:10px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.08); border-radius:4px; padding:2px 6px; margin:2px 3px 2px 0;">' +
+          '<b style="color:var(--text-dim);">' + esc(m.name) + ':</b> <span style="color:' + col + '; font-weight:700;">' + valTxt + '</span>' +
+          '</span>';
+      }).join('');
+      finHtml = '<div style="margin-top:4px; display:flex; flex-wrap:wrap; align-items:center; gap:3px;">' +
+        '<span style="font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:4px; background:' + gradeBg + '; color:' + gradeColor + '; margin-right:4px;">' + esc(gradeLabel) + '</span>' +
+        chips +
+        '</div>';
+    }
     return '<tr>' +
       '<td class="l" style="white-space:nowrap;">' + fmtDate(it.date) + '</td>' +
+      '<td class="l" style="white-space:nowrap;" title="' + esc(ageTip) + '">' + ageTxt + '</td>' +
       '<td class="l"><span class="tag ' + esc(it.category) + '">' + esc(it.category) + '</span></td>' +
       '<td class="l">' + (it.url ? '<a class="hl" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>'
-        : esc(it.title)) + ' <span class="src">· ' + esc(it.source) + '</span>' + syms + '</td>' +
-      '<td style="width:26px;">' + dir + '</td>' +
+        : esc(it.title)) + ' <span class="src">· ' + esc(it.source) + '</span>' + syms + finHtml + '</td>' +
+      '<td style="width:34px; white-space:nowrap;" title="' + esc(predTip) + '">' + predArrow + '</td>' +
+      '<td class="l" style="width:92px; white-space:nowrap;">' + predTxt + '</td>' +
+      '<td class="l" style="width:82px; white-space:nowrap;">' + labelTxt + '</td>' +
       '</tr>';
   }).join('');
-  return '<table><thead><tr><th class="l">Date</th><th class="l">Category</th><th class="l">Headline</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>';
+  return '<table><thead><tr><th class="l">Date</th><th class="l">Age</th><th class="l">Category</th><th class="l">Headline</th><th title="what this category has actually done on 1-minute candles">Pred.</th><th class="l">Move</th><th class="l" title="keyword read of the headline — not a prediction">Label</th></tr></thead><tbody>' + rows + '</tbody></table>';
 }
 
 function wireSymButtons(host) {
@@ -232,12 +324,28 @@ function wireSymButtons(host) {
   });
 }
 
-async function loadFeed() {
+// THE FEED REFRESHES ITSELF. Before this, loadFeed() only ran on a filter click, a search or a
+// page reload — so the main tab kept showing whatever it fetched when the page opened, while the
+// flash tab beside it polled every 25 s. That is the "news is not coming fast" the owner saw: the
+// server had the story, the open page simply never asked again. A background pass re-renders ONLY
+// when the newest row changed, so it cannot pull the list out from under a reader mid-scroll.
+let feedAutoTimer = null;
+let feedTopId = null;
+let feedBusy = false;
+
+async function loadFeed(opts) {
+  const quiet = !!(opts && opts.quiet);
+  if (feedBusy) return;
+  feedBusy = true;
   const host = $('feedHost');
   const params = new URLSearchParams();
   if (state.cat !== 'all') params.set('category', state.cat);
   if (state.q) params.set('q', state.q);
-  if (state.window > 0) {
+  if (state.window === 'close') {
+    // THE DEFAULT VIEW: news at or after the last 15:30 IST close. Older news
+    // already moved the market — it is one click away (All stored), not here.
+    params.set('sinceClose', '1');
+  } else if (state.window > 0) {
     const d = new Date(Date.now() - state.window * 86400000).toISOString().slice(0, 10);
     params.set('from', d);
   }
@@ -245,13 +353,25 @@ async function loadFeed() {
   try {
     const r = await fetch('/api/news?' + params.toString());
     const j = await r.json();
-    host.innerHTML = feedRows(j.items || []);
-    wireSymButtons(host);
+    const top = (j.items && j.items[0] && j.items[0].id) || null;
+    const changed = top !== feedTopId;
+    if (changed || !quiet) {
+      host.innerHTML = feedRows(j.items || []);
+      wireSymButtons(host);
+      feedTopId = top;
+    }
     $('feedHead').textContent = state.cat === 'all' ? 'The feed' : (CAT_LABEL[state.cat] ? CAT_LABEL[state.cat].label : state.cat);
     $('feedCount').textContent = (j.count || 0).toLocaleString() + ' of ' + (j.total || 0).toLocaleString() +
-      (state.q ? ' matching “' + state.q + '”' : '') + (j.total > (j.count || 0) ? ' · newest first' : '');
+      (state.q ? ' matching “' + state.q + '”' : '') +
+      (j.sinceClose && state.window === 'close' ? ' · since last close ' + esc(j.sinceClose.label) + ' (older already moved — All stored for history)' : '') +
+      (j.total > (j.count || 0) && state.window !== 'close' ? ' · newest first' : '');
   } catch (e) {
-    host.innerHTML = '<div class="empty">the news API did not answer: ' + esc(e.message) + '</div>';
+    if (!quiet) host.innerHTML = '<div class="empty">the news API did not answer: ' + esc(e.message) + '</div>';
+  } finally {
+    feedBusy = false;
+    // 8s matches the fast wire poll; an active search query stays quiet for 30s
+    if (feedAutoTimer) clearTimeout(feedAutoTimer);
+    feedAutoTimer = setTimeout(() => loadFeed({ quiet: true }), state.q ? 30000 : 8000);
   }
 }
 
@@ -312,7 +432,208 @@ function symTable() {
   return '<table><thead><tr><th class="l">Stock</th><th>news</th><th>d0</th><th>d1</th><th>d5</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>';
 }
 
+// ---------------------------------------------------------------------------
+// FLASH LANE
+//
+// The chips here are MATERIALITY, an ordering, not a prediction: RESULTS / ORDER /
+// RISK filings lead because they are the ones that have moved prices before, and
+// ROUTINE (investor decks, trading-window notices) stays visible but last. Nothing
+// on this card is a signal, and the study in docs/measurements/scratch/flash_study.js measured the
+// after-effect rather than assuming one.
+// ---------------------------------------------------------------------------
+let FLASH = null;
+let flashFilter = 'material';
+// A WHITELIST, not `!== ROUTINE`. Most NSE filings arrive under a GENERIC subject
+// ("General Updates"), which is classified OTHER because the subject alone says
+// nothing — a blacklist would put all 83,000 of those on the "can move a stock"
+// list. This is the opposite: the buckets that have actually moved prices.
+const MATERIAL_BUCKETS = new Set(['RESULTS', 'ORDER', 'RISK', 'CORPORATE_ACTION', 'RATING', 'CAPITAL', 'BOARD', 'MANAGEMENT']);
+let flashTimer = null;
+let flashFetchedAt = 0;
+
+function istTime(ts) {
+  if (!ts) return '—';
+  const d = new Date(ts + 330 * 60000);
+  return d.toISOString().slice(11, 19);
+}
+function ago(ms) {
+  if (ms === null || ms === undefined) return '';
+  const s = Math.max(0, Math.round(ms / 1000));
+  if (s < 60) return s + 's ago';
+  if (s < 3600) return Math.round(s / 60) + 'm ago';
+  return (s / 3600).toFixed(1) + 'h ago';
+}
+
+function flashRender() {
+  if (!FLASH || !FLASH.ok) {
+    $('flashHost').innerHTML = '<div class="empty">the flash endpoint did not answer</div>';
+    return;
+  }
+  const allRaw = FLASH.items || [];
+  // User rule: "from that remove before 3 30 news i said daily but u not removing"
+  // When market is closed (post-3:30 PM, overnight, morning before 09:15), remove all news filed before 15:30 IST!
+  const dNow = new Date(Date.now() + 330 * 60000);
+  const tNum = dNow.getUTCHours() * 100 + dNow.getUTCMinutes();
+  const day = dNow.getUTCDay();
+  const isPostClose = (tNum >= 1530 || tNum < 915 || day === 0 || day === 6);
+
+  let closeDate = new Date(dNow.getTime());
+  if (tNum < 1530) closeDate.setUTCDate(closeDate.getUTCDate() - 1);
+  while (closeDate.getUTCDay() === 0 || closeDate.getUTCDay() === 6) closeDate.setUTCDate(closeDate.getUTCDate() - 1);
+  const closeCutoffTs = Date.UTC(closeDate.getUTCFullYear(), closeDate.getUTCMonth(), closeDate.getUTCDate(), 10, 0, 0); // 15:30 IST
+
+  const all = isPostClose ? allRaw.filter(i => (Number(i.ts) || 0) >= closeCutoffTs) : allRaw;
+  const items = flashFilter === 'all' ? all : all.filter((i) => MATERIAL_BUCKETS.has(i.materiality));
+  const lat = FLASH.latency || {};
+  const poll = FLASH.poll || {};
+
+  // Display clearly that all rows shown are strictly AFTER 3:30 PM close
+  $('flashSrc').textContent = FLASH.source + ' · ' + (isPostClose ? all.length + ' filed after 3:30 PM close' : all.length + ' in the last ' + Math.round(FLASH.minutes / 60) + 'h') +
+    (flashFilter === 'material' ? ' · ' + items.length + ' can move a stock' : '');
+  $('flashPoll').textContent = poll.lastPollAt
+    ? (poll.lastOk ? '✓ polling every ' + (poll.intervalSec || 20) + 's' : '⚠ last poll failed: ' + (poll.lastError || '?'))
+    : '';
+
+  if (!all.length) {
+    $('flashHost').innerHTML = '<div class="empty">no filings stored yet — the poller runs every 20s during the session; the first rows appear within a minute</div>';
+    $('flashNote').innerHTML = '';
+    return;
+  }
+
+  const rows = items.slice(0, 40).map((i) => {
+    const t = istTime(i.ts);
+    const mat = i.materiality || 'OTHER';
+    const matCls = mat === 'ROUTINE' ? 'mut' : (mat === 'RISK' ? 'neg' : 'pos');
+    // AGE IN MINUTES beside the filing time: the timestamp says WHEN, the age says whether it
+    // is still news or already in the price — which is the question this table is actually for.
+    const fa = i.ts ? Math.max(0, Math.round((Date.now() - i.ts) / 60000)) : null;
+    const faTxt = fa == null ? '' : (fa < 60 ? fa + 'm ago' : (fa / 60).toFixed(1) + 'h ago');
+    // Same rule as the feed above: a measured after-effect beats a keyword read, and when there
+    // is no measurement the arrow is labelled as a label so nobody reads it as a forecast.
+    const fp = i.predict;
+    const drift = fp
+      ? '<span class="' + (fp.dir === 'UP' ? 'pos' : 'neg') + '" title="' + esc('measured on 1-minute candles: ' + fp.n +
+          ' similar filings, ' + (fp.pct >= 0 ? '+' : '') + Number(fp.pct).toFixed(2) + '% over ' + fp.minutes + ' min') + '">' +
+        (fp.dir === 'UP' ? '▲' : '▼') + ' ' + fp.minutes + 'm</span>'
+      : (i.direction === 'UP' ? '<span class="pos" title="keyword read of the subject only — this filing type has no measured after-effect yet">▲</span>'
+        : (i.direction === 'DOWN' ? '<span class="neg" title="keyword read of the subject only — this filing type has no measured after-effect yet">▼</span>' : ''));
+    const link = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener" class="sub">filing</a>' : '';
+
+    // INSTANT QUANTITATIVE ACTION IN SECONDS
+    const isBull = i.bias === 'BULLISH';
+    const isBear = i.bias === 'BEARISH';
+    const prob = i.probability || 50;
+    const rec = i.recommendation || (isBull ? 'BUY' : (isBear ? 'SELL / FADE' : 'WATCH'));
+    
+    let actionBadge = '';
+    if (i.tradeStatus === 'ALREADY_MOVED' || rec.includes('ALREADY MOVED')) {
+      actionBadge = '<span style="font-size:10px; font-weight:800; padding:2px 7px; border-radius:5px; background:rgba(255,184,107,0.18); color:var(--warn); border:1px solid rgba(255,184,107,0.35); white-space:nowrap;">🚫 DO NOT CHASE</span>';
+    } else if (i.tradeStatus === 'FLAT_DISAPPOINTING') {
+      actionBadge = '<span style="font-size:10px; font-weight:800; padding:2px 7px; border-radius:5px; background:rgba(148,163,184,0.15); color:var(--text-dim); border:1px solid rgba(148,163,184,0.3); white-space:nowrap;">⏳ FLAT / AVOID (' + prob + '%)</span>';
+    } else if (isBull) {
+      actionBadge = '<span style="font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:5px; background:rgba(0,230,153,0.18); color:var(--gain); border:1px solid rgba(0,230,153,0.4); white-space:nowrap;">🟢 ' + esc(rec) + ' (' + prob + '%)</span>';
+    } else if (isBear) {
+      actionBadge = '<span style="font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:5px; background:rgba(255,77,109,0.18); color:var(--loss); border:1px solid rgba(255,77,109,0.4); white-space:nowrap;">🔴 ' + esc(rec) + ' (' + prob + '%)</span>';
+    } else {
+      actionBadge = '<span style="font-size:10px; font-weight:700; padding:2px 7px; border-radius:5px; background:rgba(148,163,184,0.15); color:var(--text-muted); border:1px solid rgba(148,163,184,0.25); white-space:nowrap;">⚪ WATCH</span>';
+    }
+
+    let targetSlHtml = '—';
+    if (i.targetPrice && i.stopLossPrice) {
+      targetSlHtml = '<div style="font-size:10.5px; white-space:nowrap; line-height:1.4;">' +
+        '<span style="color:var(--gain); font-weight:700;">T: ₹' + Number(i.targetPrice).toFixed(2) + ' (' + (i.targetPct > 0 ? '+' : '') + i.targetPct + '%)</span><br>' +
+        '<span style="color:var(--loss); font-weight:600;">SL: ₹' + Number(i.stopLossPrice).toFixed(2) + ' (' + i.stopLossPct + '%)</span>' +
+        '<span class="src" style="margin-left:4px;">' + esc(i.rrRatio || '1:3.0') + '</span>' +
+        '</div>';
+    }
+
+    let finHtml = '';
+    const fc = i.financialComparison;
+    if (fc && Array.isArray(fc.metricsList) && fc.metricsList.length > 0) {
+      const gradeBg = fc.strengthGrade === 'BLOWOUT_BEAT' ? 'rgba(0, 230, 153, 0.18)' : (fc.strengthGrade === 'SEVERE_MISS' ? 'rgba(255, 77, 109, 0.18)' : 'rgba(74, 158, 255, 0.15)');
+      const gradeColor = fc.strengthGrade === 'BLOWOUT_BEAT' ? 'var(--gain)' : (fc.strengthGrade === 'SEVERE_MISS' ? 'var(--loss)' : '#34d399');
+      const gradeLabel = fc.strengthGrade ? fc.strengthGrade.replace(/_/g, ' ') : '';
+      const chips = fc.metricsList.map(m => {
+        const col = (m.status === 'BEAT' || m.status === 'BLOWOUT') ? 'var(--gain)' : ((m.status === 'MISS' || m.status === 'SEVERE_MISS') ? 'var(--loss)' : 'var(--text-muted)');
+        const valTxt = (m.current && m.current !== '—' && m.prior && m.prior !== '—')
+          ? esc(m.current) + ' vs ' + esc(m.prior) + ' (' + esc(m.change) + ')'
+          : esc(m.change);
+        return '<span style="display:inline-block; font-size:10px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.08); border-radius:4px; padding:2px 6px; margin:2px 3px 2px 0;">' +
+          '<b style="color:var(--text-dim);">' + esc(m.name) + ':</b> <span style="color:' + col + '; font-weight:700;">' + valTxt + '</span>' +
+          '</span>';
+      }).join('');
+      finHtml = '<div style="margin-top:4px; display:flex; flex-wrap:wrap; align-items:center; gap:3px;">' +
+        '<span style="font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:4px; background:' + gradeBg + '; color:' + gradeColor + '; margin-right:4px;">' + esc(gradeLabel) + '</span>' +
+        chips +
+        '</div>';
+    }
+
+    const fiveCandleHtml = i.fiveCandleVerdict
+      ? '<div class="src" style="margin-top:3px; font-style:italic; font-size:10px;">🕯️ ' + esc(i.fiveCandleVerdict) + '</div>'
+      : '';
+
+    const ltpDisp = i.ltp > 0 ? '<div class="src" style="font-size:10.5px; font-weight:700; color:var(--text-primary); margin-top:2px;">₹' + Number(i.ltp).toFixed(2) + '</div>' : '';
+
+    return '<tr>' +
+      '<td class="l" style="white-space:nowrap; font-variant-numeric:tabular-nums;">' + esc(t) +
+        (faTxt ? '<div class="src" style="font-size:10px;">' + esc(faTxt) + '</div>' : '') + '</td>' +
+      '<td class="l"><span class="sub" style="font-size:9px; font-weight:700; padding:1px 4px; border-radius:3px; background:rgba(255,255,255,0.08); margin-right:5px; color:' + (i.source === 'BSE' ? '#f59e0b' : '#34d399') + ';">' + esc(i.source || 'NSE') + '</span><button class="symBtn" data-sym="' + esc(i.symbol) + '">' + esc(i.symbol) + '</button>' + ltpDisp + '</td>' +
+      '<td class="l" style="white-space:nowrap;">' + actionBadge + '</td>' +
+      '<td class="l" style="white-space:nowrap;">' + targetSlHtml + '</td>' +
+      '<td class="l" style="max-width:580px;">' +
+        '<div style="font-weight:600;">' + esc((i.title || '').slice(0, 160)) + '</div>' +
+        finHtml +
+        fiveCandleHtml +
+      '</td>' +
+      '<td class="l" style="white-space:nowrap;">' + link + '</td>' +
+      '</tr>';
+  }).join('');
+
+  // Math.MAX — the newest stamp. Math.min here reported the age of the OLDEST row
+  // in the window as if it were the newest, so a live feed read "6870s old".
+  const hold = items.length ? Math.round((Date.now() - Math.max.apply(null, items.map((i) => i.ts))) / 1000) : null;
+  $('flashHost').innerHTML = '<div class="scroll" style="max-height:48vh;"><table><thead><tr>' +
+    '<th class="l">Filed (IST)</th><th class="l">Ticker</th><th class="l">⚡ Instant Action</th><th class="l">🎯 Target & SL</th><th class="l">Disclosure & Quantitative Financials (Old vs New)</th><th></th>' +
+    '</tr></thead><tbody>' + rows + '</tbody></table></div>';
+  wireSymButtons($('flashHost'));
+
+  // THE ONE NUMBER THAT SEPARATES A WIRE FROM A CRAWL: measured, not claimed.
+  const latTxt = lat.medianSec == null
+    ? esc(lat.note || '')
+    : 'measured lag: median <b>' + lat.medianSec + 's</b>, p95 ' + lat.p95Sec + 's over ' + lat.n + ' filing(s)' +
+      (lat.backlogN ? ' (' + lat.backlogN + ' backlog rows excluded)' : '');
+  $('flashNote').innerHTML = latTxt +
+    (hold != null ? ' · newest filing on screen is ' + hold + 's old.' : '') +
+    '<br><b>Read this before trading it.</b> ' + esc(FLASH.note || '');
+}
+
+async function loadFlash() {
+  try {
+    const r = await fetch('/api/news/flash?minutes=360');
+    FLASH = await r.json();
+    flashFetchedAt = Date.now();
+  } catch (e) {
+    $('flashHost').innerHTML = '<div class="empty">flash request failed: ' + esc(e.message) + '</div>';
+    return;
+  }
+  flashRender();
+  // Live high-speed refresh: 2s during session / 3s outside for instant BUY/SELL calculation
+  const nextIntervalMs = (FLASH && FLASH.poll && FLASH.poll.intervalSec) ? FLASH.poll.intervalSec * 1000 : 2500;
+  if (flashTimer) clearTimeout(flashTimer);
+  flashTimer = setTimeout(loadFlash, Math.min(nextIntervalMs, 2500));
+}
+
+Array.prototype.forEach.call($('flashSeg').querySelectorAll('button'), (b) => {
+  b.onclick = () => {
+    Array.prototype.forEach.call($('flashSeg').querySelectorAll('button'), (x) => x.classList.remove('on'));
+    b.classList.add('on');
+    flashFilter = b.getAttribute('data-f');
+    flashRender();
+  };
+});
+
 async function load() {
+  loadFlash();
   try {
     const r = await fetch('/api/news/summary');
     SUMMARY = await r.json();
@@ -339,7 +660,8 @@ Array.prototype.forEach.call($('winSeg').querySelectorAll('button'), (b) => {
   b.onclick = () => {
     Array.prototype.forEach.call($('winSeg').querySelectorAll('button'), (x) => x.classList.remove('on'));
     b.classList.add('on');
-    state.window = Number(b.getAttribute('data-w'));
+    const w = b.getAttribute('data-w');
+    state.window = w === 'close' ? 'close' : Number(w);
     loadFeed();
   };
 });
@@ -351,5 +673,7 @@ $('q').addEventListener('input', (e) => {
 
 load();
 </script>
+  <script src="/gb-shell.js" data-title="News"></script>
+
 </body>
 </html>

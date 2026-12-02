@@ -1,4 +1,4 @@
-let _prevCloses = null;
+﻿let _prevCloses = null;
 
 /**
 
@@ -14,7 +14,7 @@ let _prevCloses = null;
 
  * SECURITY: set SERVER_API_KEY in .env to require an X-API-Key header on
 
- * every request except /health. Without it, auth is a no-op — fine for
+ * every request except /health. Without it, auth is a no-op â€” fine for
 
  * local-only use on 127.0.0.1, but required before binding to 0.0.0.0 or
 
@@ -81,7 +81,7 @@ const portfolioService = require('./common/portfolio/portfolioService');
 
 const notificationService = require('./common/notifications/notificationService');
 
-// The POSITIVE / NEGATIVE ledger — one classification of every strategy, read
+// The POSITIVE / NEGATIVE ledger â€” one classification of every strategy, read
 
 // from the files that measured it. It performs no backtest and reads no candle.
 
@@ -91,7 +91,7 @@ const liveQuoteEngine = require('./common/market/liveQuoteEngine');
 
 // THE INTRADAY LIVE ENGINE IS DELETED (2026-10-31). `strategies/orderflow/` no longer exists:
 // the operator removed every intraday and scalping strategy from the backend permanently.
-// This tombstone keeps the routes that used to read it bootable instead of crashing on import —
+// This tombstone keeps the routes that used to read it bootable instead of crashing on import â€”
 // it reports nothing, emits nothing and can never produce a call. The live strategy surface is
 // the swing scan (`GET /api/terminal/swing`), which reads `scripts/swingScan.js`.
 const liveMinuteEngine = {
@@ -123,7 +123,7 @@ const { executeBracket } = require('./common/risk/bracketOrder');
 
 // CONFIRM FIRST. A press becomes a proposal held on disk and offered on Telegram; the order is
 
-// only sent when a human taps ✅ in the configured chat. See the APPROVALS block below.
+// only sent when a human taps âœ… in the configured chat. See the APPROVALS block below.
 
 const { defaultStore: approvalStore, STATUS: APPROVAL_STATUS } = require('./common/notifications/orderApproval');
 
@@ -159,7 +159,7 @@ app.use(express.json());
 
 // strategies this application does not run (Donchian breakout, Golden Cross, ...) with invented
 
-// percentages. It is kept in the repo as a record, but no URL serves it as a live view — the same
+// percentages. It is kept in the repo as a record, but no URL serves it as a live view â€” the same
 
 // treatment board.html already gets below.
 
@@ -167,11 +167,11 @@ app.get('/index.html', (req, res) => res.redirect('/'));
 
 
 
-// AND SO IS board.html — WHICH IS WHERE THIS REDIRECT ACTUALLY WAS.
+// AND SO IS board.html â€” WHICH IS WHERE THIS REDIRECT ACTUALLY WAS.
 
 // The /board.html redirect lived BELOW express.static, so the static handler answered it with the
 
-// 202,478-byte legacy page and the redirect was unreachable — the exact failure the comment above
+// 202,478-byte legacy page and the redirect was unreachable â€” the exact failure the comment above
 
 // describes for index.html, still happening one line below it. The visible symptom: a tunnel URL
 
@@ -223,7 +223,7 @@ app.use(express.static(path.join(__dirname, 'public'), {
 
 // rows (Donchian breakout, Golden Cross, ...) naming strategies this application does not run,
 
-// with invented percentages — while `/final` served the page wired to the engines' own call
+// with invented percentages â€” while `/final` served the page wired to the engines' own call
 
 // book. So the URL an operator opens by default showed other software than the one making the
 
@@ -257,13 +257,13 @@ app.get('/final-classic', (req, res) => {
 
 // NOTE: the legacy /board.html redirect is registered ABOVE express.static (see the top of this
 
-// file). It used to sit here, after it, and therefore never ran — express.static served the stale
+// file). It used to sit here, after it, and therefore never ran â€” express.static served the stale
 
 // page first. Re-registering it here would only create a second handler for the same path.
 
 
 
-// Freebuff calls page — the sweep+FVG engine's own calls, with a guarded path to a live Angel order.
+// Freebuff calls page â€” the sweep+FVG engine's own calls, with a guarded path to a live Angel order.
 
 // Read-only apart from the send button, which posts to the SAME /api/:broker/orders route every
 
@@ -279,7 +279,7 @@ app.get('/final-freebuff', (req, res) => {
 
 
 
-// News page — the world's headlines beside what the stock did next.
+// News page â€” the world's headlines beside what the stock did next.
 
 app.get('/news', (req, res) => {
 
@@ -293,7 +293,7 @@ app.get('/news', (req, res) => {
 
 // ===========================================================================
 
-// THE LIVE TIER FEED — the rows behind the three tier tables.
+// THE LIVE TIER FEED â€” the rows behind the three tier tables.
 
 // ===========================================================================
 
@@ -305,7 +305,7 @@ app.get('/news', (req, res) => {
 
 // targets, the live ltp and the live P&L. The Python /api/final/board is the
 
-// 3-core-strategy LEDGER view — it has no such rows, which is exactly why the
+// 3-core-strategy LEDGER view â€” it has no such rows, which is exactly why the
 
 // three tier tables sat empty while the page looked connected.
 
@@ -315,7 +315,7 @@ app.get('/news', (req, res) => {
 
 // older than five minutes is marked STALE rather than presented as current, and
 
-// a missing file is a 503 — never an empty success.
+// a missing file is a 503 â€” never an empty success.
 
 app.get('/api/final/candidates', (req, res) => {
 
@@ -365,7 +365,7 @@ app.get('/api/final/candidates', (req, res) => {
 
 
 
-// Final API Endpoints — Python Single Source of Truth
+// Final API Endpoints â€” Python Single Source of Truth
 
 //
 
@@ -373,11 +373,11 @@ app.get('/api/final/candidates', (req, res) => {
 
 // no index quotes, no session state. And start() further down ALSO binds port 4000
 
-// ([3000, 4000].forEach), the port the Python front door is meant to own — so on
+// ([3000, 4000].forEach), the port the Python front door is meant to own â€” so on
 
 // the port the browser actually uses, the payload had no `quotes` (four tiles stuck
 
-// on "waiting for live quote…") and no `session` (a badge that could only read
+// on "waiting for live quoteâ€¦") and no `session` (a badge that could only read
 
 // UNKNOWN), while those live pieces existed only in the unreachable Python payload.
 
@@ -387,7 +387,7 @@ app.get('/api/final/candidates', (req, res) => {
 
 // NOTE: `liveQuoteEngine` is already required further down this file (next to
 
-// /api/instruments/watchlist). One module-scope const is enough — the live helper
+// /api/instruments/watchlist). One module-scope const is enough â€” the live helper
 
 // below only runs when a request arrives, long after that line has executed.
 
@@ -400,7 +400,7 @@ let _catalystStockQuotes = {};
 
 
 
-// Background index quotes refresher — NEVER blocks HTTP requests
+// Background index quotes refresher â€” NEVER blocks HTTP requests
 
 let _refreshingBoardQuotes = false;
 async function refreshBoardIndexQuotes() {
@@ -408,10 +408,43 @@ async function refreshBoardIndexQuotes() {
   const sessionStatus = catalystAlerter.getMarketSessionStatus ? catalystAlerter.getMarketSessionStatus() : null;
   const isMarketHours = sessionStatus ? sessionStatus.isMarketHours : false;
   // GIFT NIFTY keeps trading after the NSE cash close (NSE IX runs to 02:45 IST), and it is
-  // the tile the header shows at night - so outside 09:15-15:30 it refreshes on the same
-  // 500ms tick as the session, i.e. back-to-back (one pass ≈ one feed round-trip). Any
-  // coarser gate made the tile visibly lag the giftnifty.org page it is sourced from.
-  if (!isMarketHours && Date.now() - (_boardQuotes?.at || 0) < 500) return;
+  // the tile the header shows at night - so outside 09:15-15:30 it refreshes every 2000ms.
+  if (!isMarketHours && Date.now() - (_boardQuotes?.at || 0) < 2000) return;
+
+  // Ultra-fast check: If WebSocket (angel_ws0) is actively streaming fresh NIFTY & BANKNIFTY ticks (< 2500ms),
+  // do NOT fire heavy HTTP requests that risk throttling or 8s timeouts!
+  const lastNiftyWs = _boardQuotes?.value?.NIFTY?.lastUpdated ? (Date.now() - new Date(_boardQuotes.value.NIFTY.lastUpdated).getTime()) : 999999;
+  if (isMarketHours && lastNiftyWs < 2500) {
+    // The NSE sockets are streaming, so the heavy REST batch is correctly skipped â€” but
+    // GIFT NIFTY is NOT on those sockets. It used to be skipped with them and froze at
+    // whatever level it held until the next NSE silence (measured: stuck at 25,426 while
+    // giftnifty.org moved). Its own feed caches for 900ms, so one cheap GET keeps it live.
+    try {
+      const gn = await require('./common/market/giftNiftyFeed').fetchQuote();
+      if (gn && gn.price > 10000) {
+        const prev = _boardQuotes.value.GIFTNIFTY || {};
+        if (prev.price !== gn.price || prev.change !== gn.change) {
+          _boardQuotes.value.GIFTNIFTY = {
+            price: gn.price,
+            change: gn.change,
+            pChange: gn.changePct,
+            source: 'giftnifty.org',
+            lastUpdated: new Date().toISOString()
+          };
+          _boardQuotes.at = Date.now();
+          broadcastScalpingEvent('index-tick', {
+            symbol: 'GIFTNIFTY',
+            price: gn.price,
+            change: gn.change,
+            pChange: gn.changePct,
+            source: 'giftnifty.org',
+            ts: Date.now()
+          });
+        }
+      }
+    } catch (_) {}
+    return;
+  }
 
   _refreshingBoardQuotes = true;
   try {
@@ -428,7 +461,21 @@ async function refreshBoardIndexQuotes() {
     }
 
     if (Object.keys(out).length > 0) {
-      _boardQuotes = { at: Date.now(), value: out };
+      _boardQuotes = { at: Date.now(), value: { ..._boardQuotes.value, ...out } };
+      try {
+        for (const [sym, q] of Object.entries(out)) {
+          if (q && q.price) {
+            broadcastScalpingEvent('index-tick', {
+              symbol: sym,
+              price: q.price,
+              change: q.change,
+              pChange: q.pChange,
+              source: q.source || 'live_feed',
+              ts: Date.now()
+            });
+          }
+        }
+      } catch (_) {}
     }
   } catch (_) {}
   finally {
@@ -438,7 +485,8 @@ async function refreshBoardIndexQuotes() {
 
 
 
-setInterval(refreshBoardIndexQuotes, 500);
+// Relax index REST poll to 30s since WebSocket 1 streams live NIFTY, BANKNIFTY, SENSEX at 0ms
+setInterval(refreshBoardIndexQuotes, 30000);
 
 setTimeout(refreshBoardIndexQuotes, 500);
 
@@ -465,7 +513,7 @@ function broadcastScalpingEvent(event, data) {
 
 
 
-// The session phase comes from common/market/sessionTiming.js — the same rules the
+// The session phase comes from common/market/sessionTiming.js â€” the same rules the
 
 // rest of the app trades on (observation / settlement / active / cutoff / square-off).
 
@@ -521,11 +569,11 @@ const { callBookHistory, classify, tallyOutcomes, liveRollingRecord, entryRiskBp
 
  *
 
- * WHY THIS FUNCTION EXISTS. `/api/final/board` shipped `strategyPerformance: []` —
+ * WHY THIS FUNCTION EXISTS. `/api/final/board` shipped `strategyPerformance: []` â€”
 
- * a hardcoded empty array — so the page's per-strategy table printed "no
+ * a hardcoded empty array â€” so the page's per-strategy table printed "no
 
- * per-strategy performance in this payload yet — the engine publishes it with every
+ * per-strategy performance in this payload yet â€” the engine publishes it with every
 
  * scan" for ever, and the owner read that as the frontend not being updated with
 
@@ -543,7 +591,7 @@ const { callBookHistory, classify, tallyOutcomes, liveRollingRecord, entryRiskBp
 
  * stop. Dividing them gives R without inventing a figure, and a strategy cannot look
 
- * better by taking wider stops — the same convention backtest/metrics.js uses.
+ * better by taking wider stops â€” the same convention backtest/metrics.js uses.
 
  */
 
@@ -570,7 +618,7 @@ function liveStrategyPerformance(opts) {
 
   // live here read the stop at request time, and that is what painted NET +3.70R on 2026-10-21's
 
-  // honest −₹1,722 day (docs/OF-MOMENTUM-LOSS-2026-10-21.md).
+  // honest âˆ’â‚¹1,722 day (docs/OF-MOMENTUM-LOSS-2026-10-21.md).
 
   const riskBpsOf = (c) => entryRiskBps(c);
 
@@ -594,7 +642,7 @@ function liveStrategyPerformance(opts) {
 
     // ENGINE FIRST, NAME LAST. The order used to be strategyId || strategyName || engine, and
 
-    // since a name is always present the engine stamp was never consulted — so the Sweep+FVG
+    // since a name is always present the engine stamp was never consulted â€” so the Sweep+FVG
 
     // engine's calls were aggregated under whatever label the row happened to carry. The engine
 
@@ -638,13 +686,13 @@ function liveStrategyPerformance(opts) {
 
     // `verdict.includes('WON')`, which counted a session-close flatten the engine marked
 
-    // WON as a target hit — one of the four different win-rate formulas that used to run
+    // WON as a target hit â€” one of the four different win-rate formulas that used to run
 
     // over the same book. Only a call whose target was actually hit counts here.
 
     //
 
-    // READ THE MAPPER'S VERDICT — DO NOT RE-CLASSIFY THE MAPPED ROW. `getClosedHistory()`
+    // READ THE MAPPER'S VERDICT â€” DO NOT RE-CLASSIFY THE MAPPED ROW. `getClosedHistory()`
 
     // already ran `classify()` on the raw engine record, and that raw record is the only
 
@@ -654,7 +702,7 @@ function liveStrategyPerformance(opts) {
 
     // every call collapsed to UNRECORDED. On the 2026-10-16 book that read 0 targets and
 
-    // 0 stops in this table while `dailyNet` — which classifies raw records — reported
+    // 0 stops in this table while `dailyNet` â€” which classifies raw records â€” reported
 
     // 4 won / 3 lost on the very same calls. Two answers, one book. The mapped row's own
 
@@ -702,9 +750,9 @@ function liveStrategyPerformance(opts) {
 
   // The rows above come from the book, so a strategy that ran all session and found
 
-  // nothing simply did not appear. On 2026-10-21 that hid BOTH verified setups — GB01
+  // nothing simply did not appear. On 2026-10-21 that hid BOTH verified setups â€” GB01
 
-  // and GB03a — while the one row on the page belonged to OF_MOMENTUM, which the same
+  // and GB03a â€” while the one row on the page belonged to OF_MOMENTUM, which the same
 
   // payload reported as disarmed (`ofMomentum.armed: false`). The owner read three
 
@@ -714,7 +762,7 @@ function liveStrategyPerformance(opts) {
 
   // row carries the EVIDENCE of being evaluated (closed bars fed, symbol-minutes
 
-  // handed to the engine, refusals by gate) — a count of zero calls beside a count of
+  // handed to the engine, refusals by gate) â€” a count of zero calls beside a count of
 
   // 120,748 bars fed is a base rate; zero beside zero bars is a broken wire.
 
@@ -734,9 +782,9 @@ function liveStrategyPerformance(opts) {
 
   };
 
-  // The label already carries its GB code ("GB06: EMA Crossover…"), and the row prints the
+  // The label already carries its GB code ("GB06: EMA Crossoverâ€¦"), and the row prints the
 
-  // code in its own strong tag — repeating it read "GB06: GB06: EMA Crossover".
+  // code in its own strong tag â€” repeating it read "GB06: GB06: EMA Crossover".
 
   const stripCode = (label, code) => String(label || '').replace(new RegExp('^' + String(code).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ':?\\s*'), '').trim();
 
@@ -746,7 +794,7 @@ function liveStrategyPerformance(opts) {
 
     const setup = String(a.setup || '');
 
-    // "GB06: EMA Crossover…" must yield "GB06", not "GB06:" — the label's colon is punctuation.
+    // "GB06: EMA Crossoverâ€¦" must yield "GB06", not "GB06:" â€” the label's colon is punctuation.
 
     const code = setup === 'FG01' ? 'GB01'
 
@@ -824,7 +872,7 @@ function liveStrategyPerformance(opts) {
 
 
 
-  // EVERY ARMED SETUP GETS A ROW, EVEN AT ZERO CALLS — and the row says whether the
+  // EVERY ARMED SETUP GETS A ROW, EVEN AT ZERO CALLS â€” and the row says whether the
 
   // engine was actually fed. Folded rows keep their counts; the rest are zeroed.
 
@@ -842,7 +890,7 @@ function liveStrategyPerformance(opts) {
 
       // strategy's own backtest, not of today's book, so it must not disappear the moment another
 
-      // engine happens to trade — which is exactly when nobody is looking at the empty state.
+      // engine happens to trade â€” which is exactly when nobody is looking at the empty state.
 
       a.merged.costLadder = a.meta.costLadder || null;
 
@@ -872,11 +920,11 @@ function liveStrategyPerformance(opts) {
 
         ? (a.live
 
-          ? 'wired and evaluating — ' + a.live.evaluated.toLocaleString() + ' ' + a.live.unit
+          ? 'wired and evaluating â€” ' + a.live.evaluated.toLocaleString() + ' ' + a.live.unit
 
             + (Object.keys(a.live.refusedGates).length ? ', refused by gate ' + Object.entries(a.live.refusedGates).map(([k, v]) => k + ' ' + v).join(' / ') : '')
 
-            + ' · 0 calls is the measured base rate, not a missing wire'
+            + ' Â· 0 calls is the measured base rate, not a missing wire'
 
           : 'armed, but this session has published no evaluation evidence yet')
 
@@ -890,9 +938,9 @@ function liveStrategyPerformance(opts) {
 
   // A DISARMED ENGINE'S CALLS ARE HISTORY. After `GB_OF_MOMENTUM_LIVE=0` the current
 
-  // process cannot add one, so its row must not read as the live portfolio — which is
+  // process cannot add one, so its row must not read as the live portfolio â€” which is
 
-  // exactly how a −₹1,722 day belonging to a prototype got presented as the master
+  // exactly how a âˆ’â‚¹1,722 day belonging to a prototype got presented as the master
 
   // table while both verified setups were absent.
 
@@ -922,13 +970,13 @@ function liveStrategyPerformance(opts) {
 
       row.enabled = false;
 
-      row.statusNote = 'DISARMED in this process — the ' + row.closed + ' call(s) on this row were made before '
+      row.statusNote = 'DISARMED in this process â€” the ' + row.closed + ' call(s) on this row were made before '
 
         + 'it was turned off (GB_OF_MOMENTUM_LIVE=0) and cannot repeat today. It is not one of the armed setups.';
 
     } else if (!row.armed) {
 
-      row.statusNote = 'not in the armed set — its calls are historical, not the live portfolio';
+      row.statusNote = 'not in the armed set â€” its calls are historical, not the live portfolio';
 
     }
 
@@ -970,9 +1018,9 @@ function liveStrategyPerformance(opts) {
 
       netPF: r._loss > 0 ? +(r._win / r._loss).toFixed(2) : null,
 
-      // THE HEADLINE WIN RATE, by the one rule: target hits over DECIDED trades. Null —
+      // THE HEADLINE WIN RATE, by the one rule: target hits over DECIDED trades. Null â€”
 
-      // not zero — when nothing has decided, so a fresh session cannot read 0%.
+      // not zero â€” when nothing has decided, so a fresh session cannot read 0%.
 
       closedWinRate: (r.targetsHit + r.stopsHit) > 0
 
@@ -998,7 +1046,7 @@ function liveStrategyPerformance(opts) {
 
     .sort((a, b) => {
 
-      // Armed-and-evaluated first, then anything with calls, then the rest — so the
+      // Armed-and-evaluated first, then anything with calls, then the rest â€” so the
 
       // three strategies the application is actually running cannot be pushed off the
 
@@ -1024,7 +1072,7 @@ function liveStrategyPerformance(opts) {
 
  * `{success:false, reason:'Bot token is missing.'}` and the engine's dispatchers
 
- * discard the result — so "no alert arrived" is indistinguishable from "nothing
+ * discard the result â€” so "no alert arrived" is indistinguishable from "nothing
 
  * happened". This is the same question, asked once, answered in the payload and
 
@@ -1046,7 +1094,7 @@ function notificationState() {
 
   // This reported `configured: true, telegram: true` on a .env whose bot token was valid and
 
-  // whose chat id was empty — which is the exact state this repo shipped in (getUpdates has
+  // whose chat id was empty â€” which is the exact state this repo shipped in (getUpdates has
 
   // never seen a message, so auto-detect has nothing to find). The badge then says alerts are
 
@@ -1072,19 +1120,19 @@ function notificationState() {
 
     if (!hasToken && !hasWaKey) {
 
-      reason = 'no TELEGRAM_BOT_TOKEN and no WHATSAPP_API_KEY configured — call and exit alerts cannot be sent';
+      reason = 'no TELEGRAM_BOT_TOKEN and no WHATSAPP_API_KEY configured â€” call and exit alerts cannot be sent';
 
     } else if (hasToken && !hasChat) {
 
-      reason = 'bot token is valid but no chat is linked — open @GBTerminalAlertsBot in Telegram and tap START, or set TELEGRAM_CHAT_ID (alerts cannot be sent until then)';
+      reason = 'bot token is valid but no chat is linked â€” open @GBTerminalAlertsBot in Telegram and tap START, or set TELEGRAM_CHAT_ID (alerts cannot be sent until then)';
 
     } else if (hasWaKey && !hasPhone) {
 
-      reason = 'WHATSAPP_API_KEY is set but USER_PHONE_NUMBER is missing — alerts cannot be sent';
+      reason = 'WHATSAPP_API_KEY is set but USER_PHONE_NUMBER is missing â€” alerts cannot be sent';
 
     } else {
 
-      reason = 'credentials are incomplete — alerts cannot be sent';
+      reason = 'credentials are incomplete â€” alerts cannot be sent';
 
     }
 
@@ -1228,7 +1276,7 @@ app.get('/api/final/board', (req, res) => {
 
             costLadder: costLadderOf(rec) || costLadderOf(eng),
 
-            basis: 'measured on the replayed corpus, not a live call — the live book has no row yet',
+            basis: 'measured on the replayed corpus, not a live call â€” the live book has no row yet',
 
           };
 
@@ -1250,9 +1298,9 @@ app.get('/api/final/board', (req, res) => {
 
     // literal string 'OPEN_AFTER_0925_IST' and `angelOneConnected` the literal `true`, on
 
-    // every request of every day — including a weekend with the session CLOSED and Angel
+    // every request of every day â€” including a weekend with the session CLOSED and Angel
 
-    // One logged out — while `/api/status`, asked at the same moment, reported
+    // One logged out â€” while `/api/status`, asked at the same moment, reported
 
     // `angelone.connected: false` with a connect error. Two endpoints disagreeing about one
 
@@ -1336,7 +1384,7 @@ app.get('/api/final/board', (req, res) => {
 
       pollingInterval: 'live quote poll + 3s reactive stream',
 
-      costBasis: { brokerage: 'Groww Flat ₹20/trade', stt: '0.025%', label: 'Net of Groww Brokerage & Govt Taxes' },
+      costBasis: { brokerage: 'Groww Flat â‚¹20/trade', stt: '0.025%', label: 'Net of Groww Brokerage & Govt Taxes' },
 
       investorMoodRegime: sessionTiming.getInvestorMoodRegime(),
 
@@ -1346,7 +1394,7 @@ app.get('/api/final/board', (req, res) => {
 
       //
 
-      // `totalR` used to carry `dailyNet.totalPoints` — the engine's net in POINTS of price —
+      // `totalR` used to carry `dailyNet.totalPoints` â€” the engine's net in POINTS of price â€”
 
       // while the basis line beside it read "1R = structural stop loss distance", and the page
 
@@ -1356,7 +1404,7 @@ app.get('/api/final/board', (req, res) => {
 
       // from the per-strategy rows, each of which divides a call's net move by THAT call's own
 
-      // entry→stop risk — the convention backtest/metrics.js uses — and only over CLOSED calls,
+      // entryâ†’stop risk â€” the convention backtest/metrics.js uses â€” and only over CLOSED calls,
 
       // because an open call has no realised R. The engine's own points total is still published
 
@@ -1376,7 +1424,7 @@ app.get('/api/final/board', (req, res) => {
 
         totalPoints: dailyNet.totalPoints,
 
-        basis: "1R = the call's own entry→stop risk · closed calls only",
+        basis: "1R = the call's own entryâ†’stop risk Â· closed calls only",
 
         note: dailyNet.verdict,
 
@@ -1386,7 +1434,7 @@ app.get('/api/final/board', (req, res) => {
 
       // `[]`, so the page's per-strategy table could never fill. `signals` is the open
 
-      // calls the three tier tables already show — the field is published with real
+      // calls the three tier tables already show â€” the field is published with real
 
       // rows instead of an empty array that reads as "nothing measured".
 
@@ -1394,13 +1442,13 @@ app.get('/api/final/board', (req, res) => {
 
       // WHAT IS ARMED, EVEN WHEN NOTHING TRADED. The master strategy table is built from the
 
-      // live book, so outside a session (or on a weekend) it is empty — and the operator could
+      // live book, so outside a session (or on a weekend) it is empty â€” and the operator could
 
       // not see which strategies the application is actually running. These rows come from the
 
       // registry (strategy-core/engines.js) and the measured artifact, and they say so in their
 
-      // own `basis`: they are NOT live calls, and the page prints them under "ARMED — no live
+      // own `basis`: they are NOT live calls, and the page prints them under "ARMED â€” no live
 
       // calls today" rather than as trades.
 
@@ -1420,7 +1468,7 @@ app.get('/api/final/board', (req, res) => {
 
       alerts: notificationState(),
 
-      // WHY NOTHING ARMED, per gate, for the scan that just ran — plus how many names were actually
+      // WHY NOTHING ARMED, per gate, for the scan that just ran â€” plus how many names were actually
 
       // in play. "Candidates: 0 qualified" used to be the entire report. See getScanFunnel() and
 
@@ -1434,7 +1482,7 @@ app.get('/api/final/board', (req, res) => {
 
       // THE WHOLE DAY'S BOOK, not just the closed half of it. This was `history` (closed
 
-      // calls only), so a call the engines CANCELLED — never filled, invalidated, expired —
+      // calls only), so a call the engines CANCELLED â€” never filled, invalidated, expired â€”
 
       // appeared in the Sweep+FVG panel and in none of the tier tables. Each row now states
 
@@ -1446,7 +1494,7 @@ app.get('/api/final/board', (req, res) => {
 
       // THE LIVE RECORD ACROSS SESSIONS. Every other per-strategy row on this page is built
 
-      // from TODAY's book, and the engine drops that book at the day rollover — so outside
+      // from TODAY's book, and the engine drops that book at the day rollover â€” so outside
 
       // the session (and on a weekend) the page could only say "no measured calls yet
 
@@ -1534,7 +1582,7 @@ app.get('/api/exchange', (req, res) => {
 
 /**
 
- * STRATEGY SHOWDOWN — the measured comparison of candidate rule sets, served verbatim.
+ * STRATEGY SHOWDOWN â€” the measured comparison of candidate rule sets, served verbatim.
 
  *
 
@@ -1568,7 +1616,7 @@ app.get('/api/strategy-showdown', (req, res) => {
 
         ok: false,
 
-        error: 'no showdown artifact yet — run: node docs/measurements/scratch/strategy_showdown.js'
+        error: 'no showdown artifact yet â€” run: node docs/measurements/scratch/strategy_showdown.js'
 
       });
 
@@ -1592,7 +1640,7 @@ app.get('/api/strategy-showdown', (req, res) => {
 
 /**
 
- * THE MULTI-SESSION CALL BOOK — what was called, and what happened to each call.
+ * THE MULTI-SESSION CALL BOOK â€” what was called, and what happened to each call.
 
  *
 
@@ -1696,7 +1744,7 @@ if (process.env.RENDER) {
 
 /**
 
- * ORDER-FLOW TICK CAPTURE — the live feed behind every 1-minute rule, GB01 included.
+ * ORDER-FLOW TICK CAPTURE â€” the live feed behind every 1-minute rule, GB01 included.
 
  *
 
@@ -1708,7 +1756,7 @@ if (process.env.RENDER) {
 
  * when the old gb_scoring_v2 stack was removed. This re-arms that capture against
 
- * the board's OK universe. It RECORDS ONLY — see orderflow/armCapture.js — and
+ * the board's OK universe. It RECORDS ONLY â€” see orderflow/armCapture.js â€” and
 
  * cannot reach a signal, a planner gate or the board.
 
@@ -1718,7 +1766,7 @@ if (process.env.RENDER) {
 
  * detail. `onRow` hands each tick to liveMinuteEngine, whose `symBars` is what
 
- * scanMinuteTape walks — so the tick-tier table can only fill with names this
+ * scanMinuteTape walks â€” so the tick-tier table can only fill with names this
 
  * function subscribes to. It armed `board.rows` (the three rows the board DISPLAYS)
 
@@ -1734,7 +1782,7 @@ if (process.env.RENDER) {
 
  *   - THE ARMING RULE IS THE CALL SITE'S, NOT THIS COMMENT'S. It is called when
 
- *     `process.env.GB_TICK_CAPTURE !== '0'` (see initBrokers) — i.e. armed by
+ *     `process.env.GB_TICK_CAPTURE !== '0'` (see initBrokers) â€” i.e. armed by
 
  *     default, disabled only by an explicit 0. This header claimed the opposite
 
@@ -1748,7 +1796,7 @@ if (process.env.RENDER) {
 
  *     at all, since the capture is the only writer of them;
 
- *   - every failure is caught and logged as "NOT ARMED" — a capture problem must
+ *   - every failure is caught and logged as "NOT ARMED" â€” a capture problem must
 
  *     not take the trading server down;
 
@@ -1766,9 +1814,9 @@ if (process.env.RENDER) {
 
 // TOKENS THE BOOT/INDEX STREAM HOLDS ON THE ONE WEBSOCKET SESSION.
 
-// NIFTY, BANKNIFTY, the broad index and four bellwethers — filled in where the socket is
+// NIFTY, BANKNIFTY, the broad index and four bellwethers â€” filled in where the socket is
 
-// subscribed, read here so the capture budget is (Angel's 1,000) − (these), not 1,000.
+// subscribed, read here so the capture budget is (Angel's 1,000) âˆ’ (these), not 1,000.
 
 const BOOT_STREAM_TOKENS = [];
 
@@ -1794,7 +1842,7 @@ async function armOrderflowCapture(angel) {
 
 
 
-    // SYMBOL → TOKEN needs the broker's instrument master. The server refreshes
+    // SYMBOL â†’ TOKEN needs the broker's instrument master. The server refreshes
 
     // it at startup too, so wait for that download instead of racing it and
 
@@ -1808,7 +1856,7 @@ async function armOrderflowCapture(angel) {
 
     if (!loaded()) {
 
-      console.log('[orderflow/capture] waiting for the instrument master…');
+      console.log('[orderflow/capture] waiting for the instrument masterâ€¦');
 
       const deadline = Date.now() + 45000;
 
@@ -1822,7 +1870,7 @@ async function armOrderflowCapture(angel) {
 
 
 
-    // SCOPE: the board's own OK universe. THIS READ `board.rows` — and `rows` holds what the board
+    // SCOPE: the board's own OK universe. THIS READ `board.rows` â€” and `rows` holds what the board
 
     // DISPLAYS (three names on 2026-10-18), not what it approves, so the capture armed 136 symbols
 
@@ -1842,7 +1890,7 @@ async function armOrderflowCapture(angel) {
 
     // Default budget = the session quota minus what the boot/index stream already holds
 
-    // (BOOT_STREAM_TOKENS above). An explicit GB_TICK_CAPTURE_LIMIT is honoured as given —
+    // (BOOT_STREAM_TOKENS above). An explicit GB_TICK_CAPTURE_LIMIT is honoured as given â€”
 
     // the operator may be spreading names over a second connection.
 
@@ -1922,7 +1970,7 @@ async function armOrderflowCapture(angel) {
 
     if (!symbols.length) {
 
-      console.log('[orderflow/capture] NOT ARMED: no symbol list — board.json has neither ' +
+      console.log('[orderflow/capture] NOT ARMED: no symbol list â€” board.json has neither ' +
 
         'universe.okSymbols nor unblocked rows, and backtest/f1/universe.json added nothing');
 
@@ -1932,13 +1980,13 @@ async function armOrderflowCapture(angel) {
 
     console.log('[orderflow/capture] universe: source ' + chosen.source +
 
-      ' · armed ' + chosen.counts.armed + ' of ' + chosen.counts.available + ' available' +
+      ' Â· armed ' + chosen.counts.armed + ' of ' + chosen.counts.available + ' available' +
 
-      ' (okList ' + chosen.counts.fromOkList + ' · rows ' + chosen.counts.fromRows +
+      ' (okList ' + chosen.counts.fromOkList + ' Â· rows ' + chosen.counts.fromRows +
 
-      ' · extras ' + chosen.counts.fromExtras + ' · cap ' + (chosen.counts.cap || 'none') +
+      ' Â· extras ' + chosen.counts.fromExtras + ' Â· cap ' + (chosen.counts.cap || 'none') +
 
-      ' · dropped ' + chosen.counts.droppedByCap + ')');
+      ' Â· dropped ' + chosen.counts.droppedByCap + ')');
 
 
 
@@ -2020,7 +2068,7 @@ async function armOrderflowCapture(angel) {
 
       }
 
-      // THE LIVE SWITCH — and it is SWEEP_FVG'S OWN.
+      // THE LIVE SWITCH â€” and it is SWEEP_FVG'S OWN.
 
       //
 
@@ -2028,7 +2076,7 @@ async function armOrderflowCapture(angel) {
 
       // order to arm GB01 also armed THIS engine: a different scanner with a different live
 
-      // record (−₹974 over 26 closed calls, 1 win, 22 closed without a level, 10 cancelled).
+      // record (âˆ’â‚¹974 over 26 closed calls, 1 win, 22 closed without a level, 10 cancelled).
 
       // Five SHORT calls on 2026-10-29 (HINDUNILVR, ONGC, MASTEK, MAXESTATES, JYOTICNC), four
 
@@ -2060,7 +2108,7 @@ async function armOrderflowCapture(angel) {
 
       // unconditionally, so a boot that had just written "DISARMED" three lines earlier ALSO
 
-      // wrote "EXCLUSIVELY ARMED" — the same class of lie as the "OF_MOMENTUM left disarmed"
+      // wrote "EXCLUSIVELY ARMED" â€” the same class of lie as the "OF_MOMENTUM left disarmed"
 
       // line that stayed false all session on 2026-10-29. Only the armed branch speaks now.
 
@@ -2074,9 +2122,9 @@ async function armOrderflowCapture(angel) {
 
       } else {
 
-        console.log('[sweep-fvg] sweep-FVG DISARMED — SWEEP_FVG_LIVE is false in strategy-core/engines.js ' +
+        console.log('[sweep-fvg] sweep-FVG DISARMED â€” SWEEP_FVG_LIVE is false in strategy-core/engines.js ' +
 
-          '(live −₹974 over 26 closed calls, 10 cancelled). Its switch is separate from GB01\u2019s, ' +
+          '(live âˆ’â‚¹974 over 26 closed calls, 10 cancelled). Its switch is separate from GB01\u2019s, ' +
 
           'so GB01 keeps running inside liveMinuteEngine.');
 
@@ -2116,9 +2164,9 @@ async function armOrderflowCapture(angel) {
 
 
 
-    // THE HOOK THE FLASH POLL NEEDS — see common/news/filingCapture.js and
+    // THE HOOK THE FLASH POLL NEEDS â€” see common/news/filingCapture.js and
 
-    // docs/NEWS-KEY-IDEA-AUDIT-2026-10-24.md §3.3. Arming capture on a filing means
+    // docs/NEWS-KEY-IDEA-AUDIT-2026-10-24.md Â§3.3. Arming capture on a filing means
 
     // subscribing a token this fixed universe never carried, and nothing inside this
 
@@ -2126,7 +2174,7 @@ async function armOrderflowCapture(angel) {
 
     //   - the broker, to subscribe;
 
-    //   - the capture module, to register token→symbol BEFORE the first tick (a token
+    //   - the capture module, to register tokenâ†’symbol BEFORE the first tick (a token
 
     //     registered lazily stores a bare number the event can never find);
 
@@ -2150,9 +2198,9 @@ async function armOrderflowCapture(angel) {
 
     // The only thing that moved an open call's price was its own tick on the WebSocket, so a
 
-    // symbol that stopped printing — a dropped stream, a resubscribe, a symbol the capture
+    // symbol that stopped printing â€” a dropped stream, a resubscribe, a symbol the capture
 
-    // subscription never carried — left the call showing its entry price for the rest of the
+    // subscription never carried â€” left the call showing its entry price for the rest of the
 
     // day. On the page that reads as "the LTP is stuck and nothing is happening", and the
 
@@ -2178,7 +2226,7 @@ async function armOrderflowCapture(angel) {
 
         // OPEN FOR BUSINESS, NOT "ALLOWED TO SIGNAL". `isSignalAllowed` is true only in
 
-        // ACTIVE_TRADING (09:25-15:00), so gating on it would stop marking at 3:00 PM —
+        // ACTIVE_TRADING (09:25-15:00), so gating on it would stop marking at 3:00 PM â€”
 
         // through CUTOFF and SQUARE_OFF, which is when every open position has to be marked
 
@@ -2190,7 +2238,7 @@ async function armOrderflowCapture(angel) {
 
         if (!liveSessionState().marketOpen) {
 
-          liveMinuteEngine.lastMarkToMarket = { at: new Date().toISOString(), symbols: 0, asked: 0, note: 'market not open — no mark' };
+          liveMinuteEngine.lastMarkToMarket = { at: new Date().toISOString(), symbols: 0, asked: 0, note: 'market not open â€” no mark' };
 
           return;
 
@@ -2220,9 +2268,9 @@ async function armOrderflowCapture(angel) {
 
           if (!px || !(px > 0)) continue;
 
-          // The minute engine's own mark path — it stamps ltp, live P&L, MFE and evaluates
+          // The minute engine's own mark path â€” it stamps ltp, live P&L, MFE and evaluates
 
-          // breakeven/stagnation — for EVERY open call on that symbol, both engines' included.
+          // breakeven/stagnation â€” for EVERY open call on that symbol, both engines' included.
 
           liveMinuteEngine.checkPositionForTick(sym, px);
 
@@ -2260,7 +2308,7 @@ async function armOrderflowCapture(angel) {
 
     // The market feed had exactly one failure mode nobody could see: Angel accepts the
 
-    // handshake, then stops pushing frames — because the account's feed was taken over by a
+    // handshake, then stops pushing frames â€” because the account's feed was taken over by a
 
     // newer login/connection, or because the jwtToken the socket was built with has been
 
@@ -2270,7 +2318,7 @@ async function armOrderflowCapture(angel) {
 
     // is then dead until someone restarts the server, while /api/status and the broker card
 
-    // both read “connected”, and the page looks like a market with nothing happening.
+    // both read â€œconnectedâ€, and the page looks like a market with nothing happening.
 
     //
 
@@ -2278,7 +2326,7 @@ async function armOrderflowCapture(angel) {
 
     // trading day: if the socket is open, subscribed, and has delivered nothing for three
 
-    // minutes (indices print far more often than that), the socket is rebuilt from scratch —
+    // minutes (indices print far more often than that), the socket is rebuilt from scratch â€”
 
     // which replays every subscription. Once per five minutes at most, so a genuinely
 
@@ -2290,7 +2338,7 @@ async function armOrderflowCapture(angel) {
 
       try {
 
-        // Market open for MANAGEMENT, not "signals allowed" — the same rule the payload's
+        // Market open for MANAGEMENT, not "signals allowed" â€” the same rule the payload's
 
         // session block and the mark-to-market loop use, so the three cannot disagree.
 
@@ -2320,11 +2368,11 @@ async function armOrderflowCapture(angel) {
 
         lastFeedRecycle = Date.now();
 
-        console.warn('[server] ⚠️ ANGEL FEED IS OPEN BUT SILENT (' +
+        console.warn('[server] âš ï¸ ANGEL FEED IS OPEN BUT SILENT (' +
 
           (st.ticks === 0 ? 'no tick since this socket opened' : Math.round(silentFor / 1000) + 's since the last tick') +
 
-          ' · ' + subs + ' tokens subscribed) — rebuilding the socket, because a displaced feed never reports itself.');
+          ' Â· ' + subs + ' tokens subscribed) â€” rebuilding the socket, because a displaced feed never reports itself.');
 
         brokers.angelone.recycleFeed('open but silent for >3 min during the session');
 
@@ -2354,9 +2402,9 @@ async function armOrderflowCapture(angel) {
 
       if (!_notif.configured) {
 
-        console.warn('[server] ⚠️ PHONE ALERTS ARE DISABLED: ' + _notif.reason +
+        console.warn('[server] âš ï¸ PHONE ALERTS ARE DISABLED: ' + _notif.reason +
 
-          ' — add TELEGRAM_BOT_TOKEN (+ TELEGRAM_CHAT_ID) or WHATSAPP_API_KEY + USER_PHONE_NUMBER to .env and restart.');
+          ' â€” add TELEGRAM_BOT_TOKEN (+ TELEGRAM_CHAT_ID) or WHATSAPP_API_KEY + USER_PHONE_NUMBER to .env and restart.');
 
       } else {
 
@@ -2414,11 +2462,11 @@ async function armOrderflowCapture(angel) {
 
             : sp.winRatePct + '% (' + sp.targets + ' target / ' + (sp.targets + sp.stops) + ' decided)';
 
-          console.log('[sweep-fvg/live] SESSION SETTLED (15:30 IST) · trades ' + sp.n +
+          console.log('[sweep-fvg/live] SESSION SETTLED (15:30 IST) Â· trades ' + sp.n +
 
-            ' · win rate ' + wrTxt + ' · closed without a level ' + sp.otherExits +
+            ' Â· win rate ' + wrTxt + ' Â· closed without a level ' + sp.otherExits +
 
-            ' · gross ' + sp.meanGross + 'bps · net ' + sp.meanNet + 'bps · PF ' + sp.pfNet);
+            ' Â· gross ' + sp.meanGross + 'bps Â· net ' + sp.meanNet + 'bps Â· PF ' + sp.pfNet);
 
         }
 
@@ -2464,11 +2512,11 @@ async function armOrderflowCapture(angel) {
 
       console.log('[orderflow/capture] quality: stored ' + q.stored + '/' + q.received +
 
-        ' · coverage ' + q.coverage + ' · monotonic ' + q.monotonic +
+        ' Â· coverage ' + q.coverage + ' Â· monotonic ' + q.monotonic +
 
-        ' · flushErrors ' + q.flushErrors + (q.lastFlushError ? ' (' + q.lastFlushError + ')' : '') +
+        ' Â· flushErrors ' + q.flushErrors + (q.lastFlushError ? ' (' + q.lastFlushError + ')' : '') +
 
-        ' · age ' + (q.tickAgeMs == null ? 'n/a' : Math.round(q.tickAgeMs / 1000) + 's'));
+        ' Â· age ' + (q.tickAgeMs == null ? 'n/a' : Math.round(q.tickAgeMs / 1000) + 's'));
 
     }, 5 * 60 * 1000).unref();
 
@@ -2488,7 +2536,7 @@ async function armOrderflowCapture(angel) {
 
 /**
 
- * EXPERIMENTAL SCALPING SERVICE — a SEPARATE module (scalping/). It reads live
+ * EXPERIMENTAL SCALPING SERVICE â€” a SEPARATE module (scalping/). It reads live
 
  * ticks and produces ROC10/ROC20 BUY/SELL/WAIT candidates on its OWN board and
 
@@ -2530,7 +2578,7 @@ async function initBrokers() {
 
       brokerStatus.angelone = { connected: true, loginTime: new Date().toISOString(), lastError: null };
 
-      // Pre-emptive session refresh every 4 hours — beats waiting for a 403
+      // Pre-emptive session refresh every 4 hours â€” beats waiting for a 403
 
       // mid-session and serving dead portfolio/quote data.
 
@@ -2550,7 +2598,7 @@ async function initBrokers() {
 
       attachAutoRecording(angel, 'angelone');
 
-      // Always listen for broker errors — an unhandled 'error' event on an
+      // Always listen for broker errors â€” an unhandled 'error' event on an
 
       // EventEmitter crashes the whole Node process (seen: ECONNRESET from
 
@@ -2596,11 +2644,12 @@ async function initBrokers() {
 
       // 1,000 token subscriptions per WebSocket session, and the capture is armed on this
 
-      // same session — so the capture budget below is the quota minus this list, not the
+      // same session â€” so the capture budget below is the quota minus this list, not the
 
       // quota itself. Without the reserve the last names subscribed would simply never tick.
 
       try {
+        const _lastStockBroadcast = new Map();
         const angelMultiFeed = require('./common/market/angelMultiFeedManager');
         angelMultiFeed.setupAngelMultiStream(angel, {
           onIndexTick: (symbol, tick) => {
@@ -2644,17 +2693,80 @@ async function initBrokers() {
               change,
               changePct: pChange,
               volume: tick.volumeTradedToday || 0,
+              source: 'angel_ws0',
+              wsTime: now,
               lastUpdated: new Date().toISOString()
             };
             trackPrice10s(sym, ltp, now);
-            broadcastScalpingEvent('stock-tick', {
-              symbol: sym,
-              ltp,
-              change,
-              changePct: pChange,
-              volume: tick.volumeTradedToday || 0,
-              ts: now
-            });
+            if (global._cachedOvernightTop5 && Array.isArray(global._cachedOvernightTop5)) {
+              for (const item of global._cachedOvernightTop5) {
+                if (item && item.symbol === sym) {
+                  item.ltp = ltp;
+                  item.price = ltp;
+                  item.dayMovePct = pChange;
+                  item.changePct = pChange;
+                  item.change = change;
+                  if (item.priceAtFiling && item.priceAtFiling > 0) {
+                    item.postNewsMovePts = +(ltp - item.priceAtFiling).toFixed(2);
+                    item.postNewsMovePct = +((item.postNewsMovePts / item.priceAtFiling) * 100).toFixed(2);
+                  }
+                  // TAPE SUPREMACY: NEVER allow green Buy on red tape
+                  if (pChange < 0) {
+                    const isBearishHead = item.direction === 'DOWN' || item.bias === 'BEARISH' || /loss|miss|fraud|raid|penalty/i.test(item.title || '');
+                    if (isBearishHead) {
+                      item.action = 'SELL';
+                      item.bias = 'BEARISH';
+                      item.direction = 'DOWN';
+                      item.pillClass = 'sell';
+                      item.confidence = Math.min(92, Math.max(72, Math.round(70 + Math.abs(pChange) * 4)));
+                      item.badge = `Take Trade: Sell ${item.confidence}%`;
+                      item.actionBtnLabel = item.badge;
+                    } else {
+                      // Positive headline that failed into retail dump:
+                      item.action = 'WATCH';
+                      item.bias = 'NEUTRAL';
+                      item.direction = 'FLAT';
+                      item.pillClass = 'watch';
+                      item.takeTrade = false;
+                      item.confidence = 25;
+                      item.badge = `Avoid Trap (${pChange.toFixed(1)}%)`;
+                      item.actionBtnLabel = item.badge;
+                    }
+                  } else if (pChange >= 6.0) {
+                    item.action = 'WATCH';
+                    item.bias = 'BULLISH';
+                    item.direction = 'UP';
+                    item.pillClass = 'watch';
+                    item.takeTrade = false;
+                    item.confidence = 50;
+                    item.badge = `Already Moved (+${pChange.toFixed(1)}%)`;
+                    item.actionBtnLabel = item.badge;
+                  } else if (pChange >= 0) {
+                    item.action = 'BUY';
+                    item.bias = 'BULLISH';
+                    item.direction = 'UP';
+                    item.pillClass = 'buy';
+                    item.takeTrade = true;
+                    item.confidence = Math.min(95, Math.max(82, Math.round(82 + pChange * 2)));
+                    item.badge = `Take Trade: Buy ${item.confidence}%`;
+                    item.actionBtnLabel = item.badge;
+                  }
+                }
+              }
+            }
+            // Throttle SSE broadcasts per symbol to max once per 50ms (avoids freezing React with 1,300 ticks/sec)
+            const lastBcast = _lastStockBroadcast.get(sym) || 0;
+            if (now - lastBcast >= 50) {
+              _lastStockBroadcast.set(sym, now);
+              broadcastScalpingEvent('stock-tick', {
+                symbol: sym,
+                ltp,
+                change,
+                changePct: pChange,
+                volume: tick.volumeTradedToday || 0,
+                ts: now
+              });
+            }
           },
           onOptionTick: (tokenStr, tick, updatedTracker) => {
             // Live options tick processed instantaneously into in-memory tracker
@@ -2671,7 +2783,7 @@ async function initBrokers() {
           }
         });
 
-        console.log('[server] angelone 3-websocket live streams active (Indices, Options, Universe)');
+        console.log('[server] angelone 3 dedicated WebSockets live stream active: 1. Indices (Spot), 2. Strangle Options (8 Legs), 3. Universe & Catalysts');
       } catch (wsErr) {
         console.error('[server] angelone 3-ws stream setup error:', wsErr.message);
       }
@@ -2689,7 +2801,7 @@ async function initBrokers() {
 
 
 
-      // Legacy experimental scalping services DISABLED — Exclusively running 3-Tier 9 Core Strategies after 09:25 AM IST
+      // Legacy experimental scalping services DISABLED â€” Exclusively running 3-Tier 9 Core Strategies after 09:25 AM IST
 
       // if (env.scalping.enabled()) armScalpingService(angel);
 
@@ -2729,9 +2841,13 @@ async function initBrokers() {
 
     } catch (err) {
 
-      brokerStatus.groww = { connected: true, loginTime: new Date().toISOString(), lastError: null, mode: 'ledger_fallback' };
+      // NOT connected. This used to report connected:true on a FAILED login just because
+      // the portfolio/ledger path still worked â€” a green Groww light beside a Groww session
+      // that has never served a quote. Angel One is the live feed; Groww is ledger-only
+      // until these credentials actually log in.
+      brokerStatus.groww = { connected: false, loginTime: null, lastError: err.message, mode: 'ledger_fallback' };
 
-      console.log('[server] groww connected via ledger portfolio mode (live quotes fallback active)');
+      console.log('[server] groww login failed â€” ledger portfolio mode only, no Groww live quotes:', err.message);
 
     }
 
@@ -2767,7 +2883,7 @@ function getBroker(req, res, next) {
 
 // SERVER_API_KEY is set in .env. If SERVER_API_KEY is unset, this is a
 
-// no-op — fine for local-only use on 127.0.0.1, but set it before binding
+// no-op â€” fine for local-only use on 127.0.0.1, but set it before binding
 
 // to 0.0.0.0 or exposing this port to anything else on your network.
 
@@ -2779,7 +2895,7 @@ function requireApiKey(req, res, next) {
 
   const expected = env.server.apiKey();
 
-  if (!expected) return next(); // no key configured — auth disabled
+  if (!expected) return next(); // no key configured â€” auth disabled
 
 
 
@@ -2787,7 +2903,7 @@ function requireApiKey(req, res, next) {
 
   // NOTE: req.hostname is derived from the client-controlled Host header and
 
-  // must NEVER be trusted here — a remote attacker sending `Host: localhost`
+  // must NEVER be trusted here â€” a remote attacker sending `Host: localhost`
 
   // would otherwise bypass authentication entirely.
 
@@ -2820,7 +2936,7 @@ function requireApiKey(req, res, next) {
   const PUBLIC_READS = new Set([
     '/api/news', '/api/news/summary', '/api/news/reaction', '/api/news/moves',
     '/api/news/signals', '/api/news/flash', '/api/news/stream', '/api/news/wire/status',
-    '/api/news/refresh/status', '/api/client-config', '/api/scalping/sweeps',
+    '/api/news/refresh/status', '/api/news/reaction-database', '/api/client-config', '/api/scalping/sweeps',
     '/api/scalping/board', '/api/scalping/catalysts', '/api/scalping/smc-gems',
     '/api/scalping/iep-calls', '/api/scalping/active-calls', '/api/scalping/pre-market',
     '/api/scalping/strangle', '/api/scalping/breakouts', '/api/scalping/support-bounces',
@@ -2937,11 +3053,11 @@ app.post('/api/:broker/login', getBroker, async (req, res) => {
 
 
 
-// Connection status for both brokers — the "small settings" panel data.
+// Connection status for both brokers â€” the "small settings" panel data.
 
 app.get('/api/status', (req, res) => {
 
-  // THE LOGIN IS NOT THE CONNECTION. `connected: true` only means loginByPassword succeeded —
+  // THE LOGIN IS NOT THE CONNECTION. `connected: true` only means loginByPassword succeeded â€”
 
   // a session can be valid while the market feed socket is open and delivering nothing (or
 
@@ -2975,7 +3091,7 @@ app.get('/api/status', (req, res) => {
 
 // ===========================================================================
 
-// TERMINAL — the two-panel system. Angel is the ONLY signal authority.
+// TERMINAL â€” the two-panel system. Angel is the ONLY signal authority.
 
 // ===========================================================================
 
@@ -2985,7 +3101,7 @@ app.get('/api/status', (req, res) => {
 
 // rest). During the session only the 500 are read here, and only ANGEL_LIVE may
 
-// carry a side — a Yahoo row is structurally incapable of becoming a trade.
+// carry a side â€” a Yahoo row is structurally incapable of becoming a trade.
 
 const TERMINAL_UNIVERSE_DIR = path.join(__dirname, 'data', 'universe');
 
@@ -3123,7 +3239,7 @@ app.get('/api/terminal/watchlist', (req, res) => {
 
 // ===========================================================================
 
-// TERMINAL — the executed book.
+// TERMINAL â€” the executed book.
 
 // ===========================================================================
 
@@ -3137,7 +3253,7 @@ app.get('/api/terminal/watchlist', (req, res) => {
 
 //
 
-// Kept as ONE file, read back split into three sections — one per engine — so the
+// Kept as ONE file, read back split into three sections â€” one per engine â€” so the
 
 // comparison the user wants (Liquidity vs FVG vs Order Flow) is a group-by on a
 
@@ -3191,7 +3307,7 @@ function writeExecuted(rows) {
 
 
 
-// OK / EXECUTE — freeze the plan exactly as the user saw it and start tracking.
+// OK / EXECUTE â€” freeze the plan exactly as the user saw it and start tracking.
 
 app.post('/api/terminal/execute', (req, res) => {
 
@@ -3201,7 +3317,7 @@ app.post('/api/terminal/execute', (req, res) => {
 
   if (b.side !== 'BUY' && b.side !== 'SHORT') {
 
-    return res.status(400).json({ error: 'only ANGEL_LIVE may create a directional signal — side must be BUY or SHORT' });
+    return res.status(400).json({ error: 'only ANGEL_LIVE may create a directional signal â€” side must be BUY or SHORT' });
 
   }
 
@@ -3271,7 +3387,7 @@ app.post('/api/terminal/execute', (req, res) => {
 
 
 
-// HISTORY — three sections, one per engine, so they are read side by side.
+// HISTORY â€” three sections, one per engine, so they are read side by side.
 
 app.get('/api/terminal/history', (req, res) => {
 
@@ -3303,7 +3419,7 @@ app.get('/api/terminal/history', (req, res) => {
 
 // ===========================================================================
 
-// TERMINAL — the BOARD page.
+// TERMINAL â€” the BOARD page.
 
 // ===========================================================================
 
@@ -3317,7 +3433,7 @@ app.get('/api/terminal/history', (req, res) => {
 
 // three engines over the last recorded session. Reading a file rather than
 
-// scanning inside the request is deliberate — a scan is minutes, and no HTTP
+// scanning inside the request is deliberate â€” a scan is minutes, and no HTTP
 
 // request should hold the event loop for it.
 
@@ -3337,7 +3453,7 @@ const EMPTY_BOARD = {
 
   built: false,
 
-  hint: 'No board snapshot yet — press \u27f3 Rescan (or run `node scripts/buildBoard.js`).',
+  hint: 'No board snapshot yet â€” press \u27f3 Rescan (or run `node scripts/buildBoard.js`).',
 
   feed: { mode: 'NONE' },
 
@@ -3391,7 +3507,7 @@ app.get('/api/terminal/swing', (req, res) => {
   // a weekly snapshot whose own source labels two of its five rows "HTF CHEAT PIVOT", a
   // branch that could never fire in the Pine it came from (volRatio <= 1.2 against a strict
   // mode requiring >= 1.5). It is served only when no scan exists, and it says so in
-  // `source` — a page must not present a snapshot as a scan.
+  // `source` â€” a page must not present a snapshot as a scan.
   const scanPath = path.join(__dirname, 'data', 'terminal', 'swing_scan.json');
   if (fs.existsSync(scanPath)) {
     try {
@@ -3433,7 +3549,7 @@ app.get('/api/terminal/swing', (req, res) => {
         tier: 'SWING',
         harness: 'daily',
         source: 'SWING_SCAN',
-        note: 'live scan of the three registered swing engines — rows are observations, not calls: every one of them is DISARMED',
+        note: 'live scan of the three registered swing engines â€” rows are observations, not calls: every one of them is DISARMED',
         count: rows.length,
         calls: rows,
       });
@@ -3478,7 +3594,7 @@ app.get('/api/terminal/swing', (req, res) => {
         // NOT 'ACTIVE'. This file is a weekly snapshot with no engine behind it and no scan
         // timestamp of its own; calling it ACTIVE was the page asserting something the
         // artifact cannot support.
-        status: 'SNAPSHOT — no engine run; see scripts/swingScan.js for the live scan',
+        status: 'SNAPSHOT â€” no engine run; see scripts/swingScan.js for the live scan',
         time: c.time || new Date().toISOString().slice(0, 10),
       };
     });
@@ -3554,13 +3670,13 @@ app.get('/api/terminal/board/status', (req, res) => {
 
 
 
-// ---- THE LIVE TAPE — the raw captured ticks, as a board ----------------
+// ---- THE LIVE TAPE â€” the raw captured ticks, as a board ----------------
 
 // The tick capture has been writing data/orderflow/ticks-<day>.jsonl every
 
 // second but NOTHING rendered it: the pipeline ran and no page showed it. This
 
-// reads the TAIL of today's tape (never the whole file — it is hundreds of
+// reads the TAIL of today's tape (never the whole file â€” it is hundreds of
 
 // megabytes) and folds it into one row per symbol over a short window.
 
@@ -3655,7 +3771,7 @@ function readFileTail(file, bytes) {
 
  * ONE ROW PER SYMBOL, over the last `windowMs` of tape. Everything is measured
 
- * from the ticks themselves — the price now, the price at the window's start, the
+ * from the ticks themselves â€” the price now, the price at the window's start, the
 
  * volume the symbol actually traded inside the window (the tape carries CUMULATIVE
 
@@ -3914,9 +4030,9 @@ app.get('/api/orderflow/sweep-fvg/signals', (req, res) => {
 
 // Both live engines write the same session book (`data/orderflow/daily_calls_<date>.json`), and
 
-// liveMinuteEngine loads that whole file — so `getCalls()` returned the minute engine's calls AND
+// liveMinuteEngine loads that whole file â€” so `getCalls()` returned the minute engine's calls AND
 
-// the sweep engine's, and the section headed "SWEEP + FVG — TODAY'S CALLS" listed 18 calls when
+// the sweep engine's, and the section headed "SWEEP + FVG â€” TODAY'S CALLS" listed 18 calls when
 
 // that engine armed 9. Attribution goes through callBookHistory's engineOf(), the same reader the
 
@@ -3934,7 +4050,7 @@ app.get('/api/orderflow/sweep-fvg/calls', (req, res) => {
 
   } catch (_) { mine = []; }
 
-  // THE VERDICT AND THE TALLY ARE COMPUTED HERE, BY THE ONE RULE — the page renders
+  // THE VERDICT AND THE TALLY ARE COMPUTED HERE, BY THE ONE RULE â€” the page renders
 
   // them and does no arithmetic of its own. Each call carries the shared classifier's
 
@@ -3942,7 +4058,7 @@ app.get('/api/orderflow/sweep-fvg/calls', (req, res) => {
 
   // "won / lost / win rate" in the sweep panel can never be a page-side filter that
 
-  // counts a +₹0.01 close as a win or a 15:30 flatten as a target.
+  // counts a +â‚¹0.01 close as a win or a 15:30 flatten as a target.
 
   const calls = mine.map((c) => {
 
@@ -3956,9 +4072,9 @@ app.get('/api/orderflow/sweep-fvg/calls', (req, res) => {
 
     // neither in the day's rupee total nor anywhere else. The classifier already answers
 
-    // both questions, so it answers them here — once.
+    // both questions, so it answers them here â€” once.
 
-    // `outcomePaid` — NOT `outcomeWon`. The classifier's `won` flag on a non-level exit means
+    // `outcomePaid` â€” NOT `outcomeWon`. The classifier's `won` flag on a non-level exit means
 
     // "the net came out ahead", which is true of a 15:30 flatten that drifted up a few paise;
 
@@ -4004,7 +4120,7 @@ app.get('/api/orderflow/sweep-fvg/calls', (req, res) => {
 
 // taken/skipped ledger, so the page can price what they actually took against what the engine emitted.
 
-const INTRADAY_REMOVED = { ok: false, removed: true, tier: 'SWING', error: 'intraday strategies were deleted on 2026-10-31 — the live strategy surface is /api/terminal/swing' };
+const INTRADAY_REMOVED = { ok: false, removed: true, tier: 'SWING', error: 'intraday strategies were deleted on 2026-10-31 â€” the live strategy surface is /api/terminal/swing' };
 
 app.get('/api/orderflow/sweep-fvg/outcomes', (req, res) => {
 
@@ -4102,7 +4218,7 @@ app.post('/api/orderflow/sweep-fvg/scorecard/send', async (req, res) => {
 
 // 2026-10-29 and removed the same evening at the owner's request: it annotated every call row with
 
-// the newest headline for its symbol, but nothing consumed it — no gate, no entry rule, no exit —
+// the newest headline for its symbol, but nothing consumed it â€” no gate, no entry rule, no exit â€”
 
 // so it was decoration on the one surface that must stay load-bearing. Everything it needed still
 
@@ -4117,8 +4233,13 @@ app.get('/api/scalping/board', (req, res) => {
     'Expires': '0'
   });
   const now = Date.now();
-  if (global._boardResponseCache && (now - (global._boardResponseCacheTime || 0)) < 200) {
-    return res.json(global._boardResponseCache);
+  if (global._boardResponseCache && (now - (global._boardResponseCacheTime || 0)) < 2500) {
+    const angelMultiFeed = require('./common/market/angelMultiFeedManager');
+    return res.json({
+      ...global._boardResponseCache,
+      quotes: liveBoardQuotes(),
+      strangleTracker: angelMultiFeed.getLiveStrangleTracker()
+    });
   }
   try {
     const board = (liveMinuteEngine && typeof liveMinuteEngine.getScalpingBoard === 'function')
@@ -4287,7 +4408,7 @@ app.get('/api/scalping/board', (req, res) => {
             dayChange: sb.dayChange || 0,
             timeframe: 'Daily / 1H Multi-TF',
             conviction: 'HIGH CONVICTION SUPPORT',
-            catalyst: `TraderHR Support Bounce [Floor: ₹${sb.supportPrice}] [Vol: ${sb.volumeSurge || 1.5}x] [R:R 1:${sb.rrRatio || 2.3}]`,
+            catalyst: `TraderHR Support Bounce [Floor: â‚¹${sb.supportPrice}] [Vol: ${sb.volumeSurge || 1.5}x] [R:R 1:${sb.rrRatio || 2.3}]`,
             entryTime: entryTime,
             triggeredAt: entryTime,
             scannedAt: entryTime,
@@ -4395,7 +4516,7 @@ app.get('/api/scalping/board', (req, res) => {
       supportCount: nSupport,
       avgRiskPct,
       avgVolSurge,
-      calibratedFreq: '4–5 Calls / Wk',
+      calibratedFreq: '4â€“5 Calls / Wk',
       universeSize: 998,
       active: nTotalSetups,
       profitFactor: 2.05,
@@ -4437,14 +4558,19 @@ app.get('/api/scalping/board', (req, res) => {
         const pmcBatch = pmc.getOvernightCatalystBatch(undefined, _catalystStockQuotes);
         const isEligible = (c) => {
           if (!c || !c.symbol) return false;
+          if (/^(LIQUID|HDFCNI|IKS|FUSIONCX|GOLD|SILVER|BEES|NIFTY|BANKNIFTY)/i.test(c.symbol)) return false;
+          if (c.symbol.length > 10) return false;
           if (c.isUntradeable || c.isPennyStock) return false;
           if (c.tradeStatus === 'ALREADY_MOVED' || c.tradeStatus === 'STALE_YESTERDAY') return false;
           if (c.actionBtnLabel && c.actionBtnLabel.includes('Already Moved')) return false;
           if (c.badge && c.badge.includes('Already Moved')) return false;
+          const head = String(c.title || c.rawTitle || '');
+          if (/picks?|brokerage|geojit|sell-off|bloodbath|smallcaps?\s+down|crude-sensitive|down\s+up\s+to/i.test(head)) return false;
           const pMove = Number(c.postNewsMovePct != null ? c.postNewsMovePct : (c.changePct || 0));
-          if (pMove <= -3.5) return false; // Downside exhaustion (already dumped)
+          if (pMove <= -0.5) return false; // Falling stocks cannot be buy candidates
           if (!c.isBlowoutBeat && pMove >= 3.8) return false; // Upside exhaustion (already ran)
-          const move = Math.abs(Number(c.dayMovePct || c.postNewsMovePct || c.movePct || 0));
+          const move = Number(c.dayMovePct || c.postNewsMovePct || c.movePct || 0);
+          if (move < 0) return false; // Zero tolerance for red tape on buy calls
           if (move >= (c.isBlowoutBeat ? 6.5 : 3.8)) return false;
           return c.takeTrade !== false;
         };
@@ -4459,12 +4585,62 @@ app.get('/api/scalping/board', (req, res) => {
             const top5Data = JSON.parse(fs.readFileSync(top5Path, 'utf8'));
             for (const c of (top5Data.catalysts || [])) {
               if (!c || !c.symbol || seenSymbols.has(c.symbol)) continue;
+              const symUpper = c.symbol.toUpperCase();
+              const q = _catalystStockQuotes[c.symbol] || _catalystStockQuotes[symUpper];
+              const curLtp = q && q.ltp > 0 ? q.ltp : (c.ltp || c.price || 0);
+              const curChg = q && q.change != null ? q.change : (c.change || 0);
+              const curMove = q && q.changePct != null ? q.changePct : Number(c.dayMovePct != null ? c.dayMovePct : (c.movePct || 0));
+
+              let finalAction = 'BUY';
+              let finalBias = 'BULLISH';
+              let finalDir = 'UP';
+              let finalPill = 'buy';
+              let finalTake = true;
+              let finalConf = Number(c.confidence || c.probability || 85);
+              let finalBadge = `Take Trade: Buy ${finalConf}%`;
+
+              if (curMove < 0) {
+                const isBearishHead = c.direction === 'DOWN' || c.bias === 'BEARISH' || /loss|miss|fraud|raid|penalty/i.test(c.title || '');
+                if (isBearishHead) {
+                  finalAction = 'SELL';
+                  finalBias = 'BEARISH';
+                  finalDir = 'DOWN';
+                  finalPill = 'sell';
+                  finalConf = Math.min(92, Math.max(72, Math.round(70 + Math.abs(curMove) * 4)));
+                  finalBadge = `Take Trade: Sell ${finalConf}%`;
+                } else {
+                  finalAction = 'WATCH';
+                  finalBias = 'NEUTRAL';
+                  finalDir = 'FLAT';
+                  finalPill = 'watch';
+                  finalTake = false;
+                  finalConf = 25;
+                  finalBadge = `Avoid Trap (${curMove.toFixed(1)}%)`;
+                }
+              } else if (curMove >= 1.5) {
+                finalConf = Math.min(95, Math.max(82, Math.round(82 + curMove * 2)));
+                finalBadge = `Take Trade: Buy ${finalConf}%`;
+              } else {
+                finalConf = Math.max(35, Math.min(50, Math.round(35 + curMove * 15)));
+                finalBadge = `Awaiting Breakout (${finalConf}%)`;
+              }
+
               seenSymbols.add(c.symbol);
               const mapped = Object.assign({}, c, {
-                actionBtnLabel: c.actionBtnLabel || c.badge || `Buy ${c.confidence || 90}%`,
-                takeTrade: true,
-                pillClass: c.pillClass || 'buy',
-                probability: c.probability || c.confidence || 90
+                ltp: curLtp,
+                price: curLtp,
+                change: curChg,
+                dayMovePct: curMove,
+                changePct: curMove,
+                action: finalAction,
+                bias: finalBias,
+                direction: finalDir,
+                actionBtnLabel: finalBadge,
+                badge: finalBadge,
+                takeTrade: finalTake,
+                pillClass: finalPill,
+                confidence: finalConf,
+                probability: finalConf
               });
               top5List.push(mapped);
               if (top5List.length >= 5) break;
@@ -4688,6 +4864,23 @@ app.get('/api/options/tracker', (req, res) => {
   }
 });
 
+// All-Index Multi-Strangle Ledger Endpoint (for Top 2 Selection & Index Pop-up Modals)
+app.get('/api/options/all-indices-ledger', (req, res) => {
+  res.set({
+    'Cache-Control': 'no-store, no-cache, must-revalidate',
+    'Pragma': 'no-cache'
+  });
+  try {
+    const ledgerPath = path.join(__dirname, 'data', 'options', 'all_indices_strangle_ledger.json');
+    if (fs.existsSync(ledgerPath)) {
+      return res.json(JSON.parse(fs.readFileSync(ledgerPath, 'utf8')));
+    }
+    return res.json({ ok: false, message: 'Ledger not yet initialized' });
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
 // Strangle Historical Performance Audit Endpoint
 app.get('/api/options/catalyst-verdict', (req, res) => {
   res.set({
@@ -4741,6 +4934,38 @@ app.get('/api/options/history', (req, res) => {
     }
     return res.json([]);
   } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+// F&O Structural Spread Endpoint (Defined-Risk â‚¹50,000 Capital Engine)
+const fnoSpreadEngine = require('./common/options/fnoStructuralSpreadEngine');
+const fnoEarningsEngine = require('./common/options/fnoEarningsBasketEngine');
+
+app.get('/api/options/fno-structural-spread', (req, res) => {
+  res.set({
+    'Cache-Control': 'no-store, no-cache, must-revalidate',
+    'Pragma': 'no-cache'
+  });
+  try {
+    const data = fnoSpreadEngine.getFnoSpreadCall();
+    return res.json(data);
+  } catch (err) {
+    console.error('[API /api/options/fno-structural-spread Error]', err);
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+app.get('/api/options/fno-earnings-baskets', (req, res) => {
+  res.set({
+    'Cache-Control': 'no-store, no-cache, must-revalidate',
+    'Pragma': 'no-cache'
+  });
+  try {
+    const data = fnoEarningsEngine.getFnoEarningsBaskets();
+    return res.json(data);
+  } catch (err) {
+    console.error('[API /api/options/fno-earnings-baskets Error]', err);
     return res.status(500).json({ ok: false, error: err.message });
   }
 });
@@ -4860,7 +5085,7 @@ app.get('/api/scalping/sweeps', (req, res) => {
 
     // can mean the engine is holding fewer than 31 bars per symbol and nothing can qualify at all.
 
-    // Without these counts the two look identical on the page — and they are very different bugs.
+    // Without these counts the two look identical on the page â€” and they are very different bugs.
 
     const funnel = { symbols: 0, withBars: 0, liquid: 0, maxBars: 0, emptyBars: 0 };
 
@@ -5066,13 +5291,13 @@ function enrichMoversWithCatalysts(existing) {
       const q = (_catalystStockQuotes && _catalystStockQuotes[sym]) || {};
       const c = catMap.get(sym) || {};
       const price = Number(q.ltp || c.ltp || c.price || 0);
-      if (price < 30) continue; // Price floor ₹30 (no penny stocks)
+      if (price < 30) continue; // Price floor â‚¹30 (no penny stocks)
 
       const vol = Number(q.volume || q.volume1m || 0);
       const trueTurnoverInr = Number(q.turnover) > 0 ? Number(q.turnover) : (price * vol);
       const toCr = +(trueTurnoverInr / 10000000).toFixed(2);
 
-      // Strict ghost stock elimination (turnover >= ₹25L, volume >= 10,000)
+      // Strict ghost stock elimination (turnover >= â‚¹25L, volume >= 10,000)
       if (trueTurnoverInr < 2500000 || vol < 10000) continue;
 
       const dayMove = Number(q.changePct || c.changePct || c.priorMove || 0);
@@ -5125,32 +5350,102 @@ function enrichMoversWithCatalysts(existing) {
 }
 
 let _refreshingQuotes = false;
+let _lastSuccessfulQuoteRefresh = 0;
 async function refreshCatalystStockQuotes() {
-  if (_refreshingQuotes) return;
+  const now = Date.now();
+  if (now - _lastSuccessfulQuoteRefresh < 30000) return;
+  if (_refreshingQuotes) {
+    if (now - _refreshingQuotesStartedAt > 5000) {
+      _refreshingQuotes = false;
+    } else {
+      return;
+    }
+  }
   _refreshingQuotes = true;
+  _refreshingQuotesStartedAt = now;
   try {
     const pmc = require('./common/news/preMarketCatalysts');
     const catMap = pmc.loadPreMarketCatalysts();
-    if (!catMap || catMap.size === 0) return;
-    const allItems = Array.from(catMap.values()).filter(c => c && c.symbol);
-    if (!allItems.length) return;
+    const allItems = catMap ? Array.from(catMap.values()).filter(c => c && c.symbol) : [];
 
-    // Prioritize newest 35 filings and top 20 high-priority symbols (50 symbols max per single batch)
+    // Guaranteed Top 5 inclusion + high priority watchlist
+    const hardcodedWatch = ['DBL', 'DIACABS', 'COALINDIA', 'JWL', 'VOLTAS', 'JKCEMENT', 'PNB', 'ARVIND', 'HFCL', 'APLAPOLLO'];
+    let top5Syms = [...hardcodedWatch];
+    try {
+      if (global._cachedOvernightTop5 && Array.isArray(global._cachedOvernightTop5)) {
+        top5Syms.push(...global._cachedOvernightTop5.map(c => c.symbol).filter(Boolean));
+      } else {
+        const top5Path = path.join(__dirname, 'data', 'news', 'top5_catalysts_verified.json');
+        if (fs.existsSync(top5Path)) {
+          const t5 = JSON.parse(fs.readFileSync(top5Path, 'utf8'));
+          top5Syms.push(...(t5.catalysts || []).map(c => c.symbol).filter(Boolean));
+        }
+      }
+    } catch (_) {}
+
+    try {
+      const fastWire = require('./common/news/fastWire');
+      const recentWires = fastWire.recentSince(0, 30) || [];
+      for (const w of recentWires) {
+        if (Array.isArray(w.symbols)) top5Syms.push(...w.symbols);
+      }
+    } catch (_) {}
+
     const sortedDesc = [...allItems].sort((a, b) => Number(b.ts || 0) - Number(a.ts || 0));
     const recentSyms = sortedDesc.slice(0, 35).map(c => c.symbol);
     const highPriSyms = allItems.filter(c => c.isHighPriority).slice(0, 20).map(c => c.symbol);
-    const syms = Array.from(new Set([...recentSyms, ...highPriSyms]));
+    const syms = Array.from(new Set([...top5Syms, ...recentSyms, ...highPriSyms])).filter(s => s && s !== 'BSE' && s !== 'NSE' && s !== 'ALL' && !/^\d+$/.test(s));
+
+    // Dynamically ensure all catalyst symbols are subscribed to WebSocket 2
+    try {
+      const angelMultiFeed = require('./common/market/angelMultiFeedManager');
+      if (typeof angelMultiFeed.subscribeStockSymbols === 'function') {
+        angelMultiFeed.subscribeStockSymbols(syms);
+      }
+    } catch (_) {}
 
     const quotes = await liveQuoteEngine.fetchStockQuotes(syms);
     if (quotes && Object.keys(quotes).length > 0) {
       const now = Date.now();
       for (const [sym, q] of Object.entries(quotes)) {
         if (q && q.ltp > 0) {
+          const cur = _catalystStockQuotes[sym];
+          // If we already have a live, fresh WebSocket tick (< 60s), NEVER overwrite with delayed REST quote!
+          if (cur && cur.source === 'angel_ws0' && (now - (cur.wsTime || 0)) < 60000) {
+            continue;
+          }
           trackPrice10s(sym, q.ltp, now);
+          broadcastScalpingEvent('stock-tick', {
+            symbol: sym,
+            ltp: q.ltp,
+            change: q.change,
+            changePct: q.changePct,
+            volume: q.volume || 0,
+            ts: now
+          });
+          _catalystStockQuotes[sym] = q;
         }
       }
-      _catalystStockQuotes = Object.assign(_catalystStockQuotes, quotes);
       try { fs.writeFileSync(CAT_QUOTES_FILE, JSON.stringify(_catalystStockQuotes), 'utf8'); } catch (_) {}
+
+      // Keep global._cachedOvernightTop5 reactive
+      if (global._cachedOvernightTop5 && Array.isArray(global._cachedOvernightTop5)) {
+        for (const item of global._cachedOvernightTop5) {
+          if (item && quotes[item.symbol] && quotes[item.symbol].ltp > 0) {
+            const q = quotes[item.symbol];
+            item.ltp = q.ltp;
+            item.price = q.ltp;
+            item.dayMovePct = q.changePct;
+            item.changePct = q.changePct;
+            item.change = q.change;
+            if (item.priceAtFiling && item.priceAtFiling > 0) {
+              item.postNewsMovePts = +(q.ltp - item.priceAtFiling).toFixed(2);
+              item.postNewsMovePct = +((item.postNewsMovePts / item.priceAtFiling) * 100).toFixed(2);
+            }
+          }
+        }
+      }
+
       for (const item of allItems) {
         if (item.symbol && quotes[item.symbol] && quotes[item.symbol].ltp > 0) {
           const q = quotes[item.symbol];
@@ -5162,33 +5457,52 @@ async function refreshCatalystStockQuotes() {
     console.warn('[refreshCatalystStockQuotes] error:', err.message);
   } finally {
     _refreshingQuotes = false;
+    _lastSuccessfulQuoteRefresh = Date.now();
   }
 }
 
-setInterval(refreshCatalystStockQuotes, 15000);
-setTimeout(refreshCatalystStockQuotes, 2000);
+let _refreshingQuotesStartedAt = 0;
+// Relax stock REST batch poll to 30s since WebSocket 2 streams live stock ticks at 0ms
+setInterval(refreshCatalystStockQuotes, 30000);
+setTimeout(refreshCatalystStockQuotes, 1000);
 
 const { exec } = require('child_process');
 const execPy = (cmd, cb) => exec(cmd, { env: { ...process.env, PYTHONIOENCODING: 'utf-8' } }, cb);
-let _lastOffMarketPy = 0;
+let _pythonEngineRunning = false;
+let _lastPythonEngineRun = 0;
 function runPythonCatalystEngine() {
-  const sessionStatus = catalystAlerter.getMarketSessionStatus ? catalystAlerter.getMarketSessionStatus() : null;
-  const isMarketHours = sessionStatus ? sessionStatus.isMarketHours : false;
-  if (!isMarketHours) {
-    if (Date.now() - _lastOffMarketPy < 300000) return; // 5m throttle outside market hours
-    _lastOffMarketPy = Date.now();
-  }
+  const now = Date.now();
+  if (_pythonEngineRunning || (now - _lastPythonEngineRun < 15000)) return;
+  _pythonEngineRunning = true;
+  _lastPythonEngineRun = now;
   execPy('python scripts/connect_live_news_wire.py', (err) => {
     if (err && !err.killed) console.warn('[connect_live_news_wire] note:', err.message);
     global._cachedOvernightTop5 = null;
+    _catalystsResponseCache.data = null;
+    _catalystsResponseCache.time = 0;
     execPy('python scripts/institutional_catalyst_engine.py', (err2) => {
+      _pythonEngineRunning = false;
       if (err2 && !err2.killed) console.warn('[institutional_catalyst_engine] note:', err2.message);
       global._cachedOvernightTop5 = null;
+      _catalystsResponseCache.data = null;
+      _catalystsResponseCache.time = 0;
+      try {
+        const top5File = path.join(__dirname, 'data', 'news', 'top5_catalysts_verified.json');
+        if (fs.existsSync(top5File)) {
+          const tData = JSON.parse(fs.readFileSync(top5File, 'utf8'));
+          if (tData && Array.isArray(tData.catalysts)) {
+            broadcastScalpingEvent('catalysts-update', {
+              catalysts: tData.catalysts,
+              ts: Date.now()
+            });
+          }
+        }
+      } catch (_) {}
     });
   });
 }
-setInterval(runPythonCatalystEngine, 30000);
-setTimeout(runPythonCatalystEngine, 3000);
+setInterval(runPythonCatalystEngine, 60000);
+setTimeout(runPythonCatalystEngine, 2000);
 
 let _lastStrangleTrackTime = 0;
 function runStrangleTrackerSync() {
@@ -5218,8 +5532,247 @@ function runStrangleTrackerSync() {
   });
 }
 global.runStrangleTrackerSync = runStrangleTrackerSync;
-setInterval(runStrangleTrackerSync, 20000);
+setInterval(runStrangleTrackerSync, 60000);
 setTimeout(runStrangleTrackerSync, 4000);
+
+// VolumeLens Institutional Order Flow & Volume Analytics API
+app.get('/api/volumelens/data', (req, res) => {
+  res.set({
+    'Cache-Control': 'no-store, no-cache, must-revalidate',
+    'Pragma': 'no-cache'
+  });
+  try {
+    const volumeLensEngine = require('./common/market/volumeLensEngine');
+    const snapshot = volumeLensEngine.getVolumeLensSnapshot(_catalystStockQuotes);
+    return res.json(snapshot);
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+app.get('/api/volumelens/stock/:symbol', (req, res) => {
+  res.set({
+    'Cache-Control': 'no-store, no-cache, must-revalidate',
+    'Pragma': 'no-cache'
+  });
+  try {
+    const volumeLensEngine = require('./common/market/volumeLensEngine');
+    const data = volumeLensEngine.getStockDetail(req.params.symbol, _catalystStockQuotes);
+    return res.json(data);
+  } catch (err) {
+    return res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
+// Mirror official VolumeLens API endpoint for compatibility with VolumeLens frontend modules
+app.get('/api/smart-money/delivery-history/:symbol', (req, res) => {
+  res.set({
+    'Cache-Control': 'no-store, no-cache, must-revalidate',
+    'Pragma': 'no-cache'
+  });
+  try {
+    const volumeLensEngine = require('./common/market/volumeLensEngine');
+    const data = volumeLensEngine.getDeliveryHistoryApi(req.params.symbol);
+    return res.json(data);
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.get('/stocks/:symbol', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'stock-lens.html'));
+});
+
+app.get('/stocks', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'stock-lens.html'));
+});
+
+app.get('/dashboard2', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'dashboard2.html'));
+});
+
+app.get('/market-pulse', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'market-pulse.html'));
+});
+
+app.get('/public-market-pulse', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'market-pulse.html'));
+});
+
+// Official VolumeLens Delivery Scanner API
+app.get('/market/delivery-scan', (req, res) => {
+  res.set({ 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache' });
+  try {
+    const volumeLensEngine = require('./common/market/volumeLensEngine');
+    const data = volumeLensEngine.getDeliveryScan(req.query.limit, req.query.setup || 'ALL', _catalystStockQuotes);
+    return res.json(data);
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// Official VolumeLens Sector Rotation API
+app.get('/market/sector-rotation', (req, res) => {
+  res.set({ 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache' });
+  try {
+    const volumeLensEngine = require('./common/market/volumeLensEngine');
+    const data = volumeLensEngine.getSectorRotation(_catalystStockQuotes);
+    return res.json(data);
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// Official VolumeLens Market Breadth API
+app.get('/market/market-breadth', (req, res) => {
+  res.set({ 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache' });
+  try {
+    const volumeLensEngine = require('./common/market/volumeLensEngine');
+    const snap = volumeLensEngine.getVolumeLensSnapshot(_catalystStockQuotes);
+    return res.json({ success: true, breadth: snap.breadth, kpis: snap.kpis });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// Official VolumeLens Sniper Scan API
+app.get('/market/sniper-scan', (req, res) => {
+  res.set({ 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache' });
+  try {
+    const volumeLensEngine = require('./common/market/volumeLensEngine');
+    const data = volumeLensEngine.getSniperScan(req.query.mode, _catalystStockQuotes);
+    return res.json(data);
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.get('/delivery-scanner', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'delivery-scanner.html'));
+});
+
+app.get('/sector-map', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'sector-map.html'));
+});
+
+app.get('/dashboard', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'dashboard2.html'));
+});
+
+// Official VolumeLens Custom Multi-Strategy Scanner API
+app.get('/market/custom-scan', (req, res) => {
+  res.set({ 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache' });
+  try {
+    const volumeLensEngine = require('./common/market/volumeLensEngine');
+    const data = volumeLensEngine.getCustomScanner(req.query.preset || 'ALL', _catalystStockQuotes);
+    return res.json(data);
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// Official VolumeLens Ad-Hoc Scanner API (POST /custom-scanner/run)
+app.post('/custom-scanner/run', express.json(), (req, res) => {
+  res.set({ 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache' });
+  try {
+    const mathEngine = require('./common/market/volumeLensMath');
+    const result = mathEngine.runCustomScannerAdHoc(req.body, _catalystStockQuotes);
+    return res.json(result);
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// Official VolumeLens Order Flow Session Profile API
+app.get('/api/orderflow/session-profile/:symbol', (req, res) => {
+  res.set({ 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache' });
+  try {
+    const mathEngine = require('./common/market/volumeLensMath');
+    const profile = mathEngine.buildSessionVolumeProfile(req.params.symbol, req.query.date, _catalystStockQuotes);
+    if (!profile) return res.status(404).json({ success: false, message: 'Profile not found' });
+    return res.json({ success: true, profile });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// Official VolumeLens Minervini SEPA & RS Scan API
+app.get('/market/sepa-scan', (req, res) => {
+  res.set({ 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache' });
+  try {
+    const mathEngine = require('./common/market/volumeLensMath');
+    const result = mathEngine.runCustomScannerAdHoc({
+      filters: [{ type: 'is_stage2', operator: 'equals', value: 'yes' }],
+      logic: 'AND',
+      sortBy: 'rs_rating',
+      sortDir: 'DESC',
+      pageSize: 200
+    }, _catalystStockQuotes);
+    return res.json(result);
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+// Official VolumeLens 4-Quarter RS Ratings API
+app.get('/market/rs-ratings', (req, res) => {
+  res.set({ 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache' });
+  try {
+    const mathEngine = require('./common/market/volumeLensMath');
+    const ratings = mathEngine.computeRelativeStrengthRatings();
+    return res.json({ success: true, count: Object.keys(ratings.ratings).length, ratings: ratings.ratings });
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+
+app.get('/custom-scanner', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'custom-scanner.html'));
+});
+
+app.get('/scanner', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'custom-scanner.html'));
+});
+
+app.get('/chart/:symbol', (req, res) => {
+  res.redirect(`/order-flow?symbol=${encodeURIComponent(req.params.symbol)}`);
+});
+
+app.get('/chart', (req, res) => {
+  res.redirect('/order-flow');
+});
+
+// Official VolumeLens Candlestick & Volume Profile / Footprint Chart API
+app.get('/api/chart/:symbol', (req, res) => {
+  res.set({ 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache' });
+  try {
+    const volumeLensEngine = require('./common/market/volumeLensEngine');
+    const tf = req.query.tf || req.query.timeframe || 'day';
+    const data = volumeLensEngine.getChartData(req.params.symbol, tf, _catalystStockQuotes);
+    return res.json(data);
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+app.get('/api/volumelens/chart/:symbol', (req, res) => {
+  res.redirect(307, `/api/chart/${encodeURIComponent(req.params.symbol)}?tf=${encodeURIComponent(req.query.tf || 'day')}`);
+});
+
+// Official VolumeLens AI Mentor Order Flow & Execution Walkthrough API
+app.get('/api/chart-mentor/:symbol', (req, res) => {
+  res.set({ 'Cache-Control': 'no-store, no-cache, must-revalidate', 'Pragma': 'no-cache' });
+  try {
+    const volumeLensEngine = require('./common/market/volumeLensEngine');
+    const tf = req.query.tf || req.query.timeframe || 'day';
+    const data = volumeLensEngine.getChartMentorAnalysis(req.params.symbol, tf, _catalystStockQuotes);
+    return res.json(data);
+  } catch (err) {
+    return res.status(500).json({ success: false, error: err.message });
+  }
+});
+app.get('/api/volumelens/mentor/:symbol', (req, res) => {
+  res.redirect(307, `/api/chart-mentor/${encodeURIComponent(req.params.symbol)}?tf=${encodeURIComponent(req.query.tf || 'day')}`);
+});
 
 let _catalystsResponseCache = {
   time: 0,
@@ -5243,21 +5796,9 @@ app.get('/api/scalping/catalysts', (req, res) => {
   const now = Date.now();
   const isBypass = req.query._nocache === 'true';
 
-  // DISABLED: Stale-While-Revalidate cache removed for real-time news latency
-  if (false && _catalystsResponseCache.data && !isBypass) { // DISABLED for real-time
-    res.json(_catalystsResponseCache.data);
-    // Background refresh if cache is older than 5 seconds
-    if ((now - _catalystsResponseCache.time) >= 500 && !global._isRefreshingCatalystsBg) { // REDUCED: 500ms cache (was 5000ms)
-      global._isRefreshingCatalystsBg = true;
-      setImmediate(() => {
-        const httpBg = require('http');
-        const reqBg = httpBg.get(`http://127.0.0.1:${process.env.PORT || 4000}/api/scalping/catalysts?_nocache=true`, (rBg) => {
-          rBg.resume();
-        });
-        reqBg.on('error', () => { global._isRefreshingCatalystsBg = false; });
-      });
-    }
-    return;
+  // In-memory cache to prevent CPU starvation and allow sub-millisecond responses
+  if (_catalystsResponseCache.data && !isBypass && (now - _catalystsResponseCache.time) < 400 && _catalystsResponseCache.key === cacheKey) {
+    return res.json(_catalystsResponseCache.data);
   }
 
   try {
@@ -5270,7 +5811,7 @@ app.get('/api/scalping/catalysts', (req, res) => {
 
 
 
-    // REMOVED 2026-11-07: this block merged data/news/live_news.json — RSS/WIRE HEADLINES —
+    // REMOVED 2026-11-07: this block merged data/news/live_news.json â€” RSS/WIRE HEADLINES â€”
     // into the exchange-filing map, so a headline with an extracted ticker became a row on
     // the LIVE EXCHANGE FILINGS panel with a predicted BUY/SELL and a confidence. On a
     // scalping board that is a filing that does not exist: it has no exchange stamp, no
@@ -5278,6 +5819,74 @@ app.get('/api/scalping/catalysts', (req, res) => {
     // market may already have read. The panel now shows ONLY what NSE/BSE actually filed.
     // Headlines still have their own page (/news.html) and /api/news/stream.
     const list = Array.from(catMap.values()).map(x => Object.assign({}, x));
+
+    // MERGE DAYTIME LIVE EXCHANGE FILINGS (NSE & BSE) & FAST WIRE HEADLINES (Pulse, ET, CNBC, Mint)
+    const seenKeys = new Set(list.map(x => (x.symbol || '') + '_' + (x.title || '').slice(0, 40)));
+    try {
+      const newsIngestion = require('./common/news/newsIngestion');
+      const liveCache = newsIngestion.getNewsCache() || [];
+      for (const item of liveCache) {
+        const syms = item.extractedSymbols || (item.symbol ? [item.symbol] : []);
+        for (const sym of syms) {
+          if (!sym || sym === 'BSE' || sym === 'NSE' || sym === 'ALL' || /^\d+$/.test(sym)) continue;
+          const key = sym + '_' + (item.title || '').slice(0, 40);
+          if (seenKeys.has(key)) continue;
+          seenKeys.add(key);
+          const itemTs = new Date(item.pubDate || item.receivedAt || Date.now()).getTime();
+          list.unshift({
+            id: item.id || ('LIVE:' + sym + ':' + itemTs),
+            symbol: sym,
+            title: item.title,
+            description: item.description || item.title,
+            url: item.link || item.url || null,
+            source: item.source || 'NSE/BSE Wire',
+            ts: itemTs,
+            date: new Date(itemTs + 330 * 60000).toISOString().slice(0, 10),
+            filingTime: new Date(itemTs + 330 * 60000).toISOString().slice(11, 16) + ' IST',
+            direction: item.direction || 'NEUTRAL',
+            bias: item.bias || 'NEUTRAL',
+            confidence: item.confidence || 75,
+            materiality: item.materiality || 'CATALYST',
+            badge: item.direction === 'UP' ? 'Order/Catalyst' : item.direction === 'DOWN' ? 'Risk/Filing' : 'Live Filing',
+            takeTrade: item.impactScore >= 20,
+            isLiveDaytime: true
+          });
+        }
+      }
+    } catch (_) {}
+
+    try {
+      const fastWire = require('./common/news/fastWire');
+      const wireRecent = fastWire.recentSince(0, 60) || [];
+      for (const w of wireRecent) {
+        const syms = w.symbols || [];
+        for (const sym of syms) {
+          if (!sym || sym === 'BSE' || sym === 'NSE' || sym === 'ALL' || /^\d+$/.test(sym)) continue;
+          const key = sym + '_' + (w.title || '').slice(0, 40);
+          if (seenKeys.has(key)) continue;
+          seenKeys.add(key);
+          const wTs = Number(w.ts || w.firstSeenAt || Date.now());
+          list.unshift({
+            id: w.id || ('WIRE:' + sym + ':' + wTs),
+            symbol: sym,
+            title: w.title,
+            description: w.desc || w.title,
+            url: w.url || null,
+            source: w.source || 'Breaking Wire',
+            ts: wTs,
+            date: new Date(wTs + 330 * 60000).toISOString().slice(0, 10),
+            filingTime: new Date(wTs + 330 * 60000).toISOString().slice(11, 16) + ' IST',
+            direction: w.direction === 'UP' ? 'UP' : w.direction === 'DOWN' ? 'DOWN' : 'NEUTRAL',
+            bias: w.direction === 'UP' ? 'BULLISH' : w.direction === 'DOWN' ? 'BEARISH' : 'NEUTRAL',
+            confidence: 75,
+            materiality: 'WIRE_NEWS',
+            badge: w.source || 'Wire',
+            takeTrade: true,
+            isLiveWire: true
+          });
+        }
+      }
+    } catch (_) {}
 
     // PAPERWORK IS NOT A TRADE - demoted at the source, not just in the UI.
     // Measured on the 2026-11-18 tape: SYRMA's "Update on disclosure under Regulation 30 of
@@ -5481,7 +6090,7 @@ app.get('/api/scalping/catalysts', (req, res) => {
         } catch (_) {}
       }
 
-      // 5. HARD PENNY STOCK & LOW-VOLUME EXCLUSION (< ₹20 or Volume < 5,000 or numeric debt tickers)
+      // 5. HARD PENNY STOCK & LOW-VOLUME EXCLUSION (< â‚¹20 or Volume < 5,000 or numeric debt tickers)
       const effectivePrice = Number(ltp || (open != null && open > 0 ? open : null) || (cq && (cq.ltp || cq.close || cq.open)) || 0);
       const quoteVol = (cq && cq.volume != null && isFinite(cq.volume)) ? Number(cq.volume) : 0;
       const effectiveVolume = Math.max(barVolume, quoteVol);
@@ -5590,7 +6199,7 @@ app.get('/api/scalping/catalysts', (req, res) => {
 
         pred.tradeStatus = 'ALREADY_FILLED';
 
-        pred.badge = '✅ ALREADY FILLED';
+        pred.badge = 'âœ… ALREADY FILLED';
 
         pred.rationale = `Trade on ${sym} already filled today by scalping engine. Re-entry strictly refused to prevent duplicate risk.`;
 
@@ -5604,13 +6213,13 @@ app.get('/api/scalping/catalysts', (req, res) => {
         pred.confidence = 0;
         pred.takeTrade = false;
         pred.tradeStatus = 'UNTRADEABLE';
-        pred.badge = '🚫 UNTRADEABLE';
+        pred.badge = 'ðŸš« UNTRADEABLE';
         pred.actionBtnClass = 'btn-trade-disabled';
-        pred.actionBtnLabel = 'Untradeable (< ₹30 / Low Vol)';
+        pred.actionBtnLabel = 'Untradeable (< â‚¹30 / Low Vol)';
         pred.recommendation = 'AVOID / UNTRADEABLE';
         pred.rationale = isPennyStock
-          ? (isNumericTicker ? `Numeric debt instrument (${sym}) · Untradeable non-equity code.` : `Penny stock (₹${effectivePrice.toFixed(2)} < ₹30 floor) · Untradeable illiquid micro-cap; trade calls strictly refused.`)
-          : `Low/Dead volume (${effectiveVolume.toLocaleString()} shares < 25,000) · Untradeable illiquid stock; trade calls strictly refused.`;
+          ? (isNumericTicker ? `Numeric debt instrument (${sym}) Â· Untradeable non-equity code.` : `Penny stock (â‚¹${effectivePrice.toFixed(2)} < â‚¹30 floor) Â· Untradeable illiquid micro-cap; trade calls strictly refused.`)
+          : `Low/Dead volume (${effectiveVolume.toLocaleString()} shares < 25,000) Â· Untradeable illiquid stock; trade calls strictly refused.`;
       }
 
       const cleanTitle = cleanSubject(c.title, c.description || c.text, sym, c.materiality);
@@ -5695,7 +6304,7 @@ app.get('/api/scalping/catalysts', (req, res) => {
 
         tradeStatus: pred.tradeStatus || 'WATCH',
 
-        badge: pred.badge || (pred.prediction === 'BUY / GO UP' ? '⚡ TAKE TRADE: BUY' : '👀 WATCH'),
+        badge: pred.badge || (pred.prediction === 'BUY / GO UP' ? 'âš¡ TAKE TRADE: BUY' : 'ðŸ‘€ WATCH'),
 
         movePct,
         dayMovePct: movePct,
@@ -6058,9 +6667,9 @@ app.get('/api/scalping/catalysts', (req, res) => {
 
           bannerMode: 'LIVE_NEW_NEWS',
 
-          bannerTitle: '⚡ FRESH BREAKING NEWS CATALYST (CONFIRMED MOMENTUM)',
+          bannerTitle: 'âš¡ FRESH BREAKING NEWS CATALYST (CONFIRMED MOMENTUM)',
 
-          badgeLabel: `🔥 TODAY ${fn.filingTime || 'LIVE'} · ACTIVE BREAKOUT`,
+          badgeLabel: `ðŸ”¥ TODAY ${fn.filingTime || 'LIVE'} Â· ACTIVE BREAKOUT`,
 
           actionLabel: 'LIVE PRE-MOVE ACTION PLAN',
 
@@ -6369,20 +6978,23 @@ app.get('/api/scalping/catalysts', (req, res) => {
             const sym = pc.symbol;
             const existing = cleanCatalysts.find(x => x.symbol === sym) || {};
             const cq = (_catalystStockQuotes && _catalystStockQuotes[sym]) || {};
+            const curMove = existing.movePct != null ? Number(existing.movePct) : (cq && cq.changePct != null ? Number(cq.changePct) : Number(pc.dayMovePct || 0));
+            const isTapeDown = curMove < 0;
+            const isBearBias = pc.bias === 'BEARISH' || isTapeDown;
             const item = Object.assign({}, existing, pc, {
               symbol: sym,
               ltp: existing.ltp || (cq && cq.ltp) || pc.ltp || 0,
-              movePct: existing.movePct != null ? existing.movePct : (cq && cq.changePct != null ? Number(cq.changePct) : 0),
+              movePct: curMove,
               move1mPct: existing.move1mPct || 0,
               move5mPct: existing.move5mPct || 0,
               probability: pc.confidence || 85,
               confidence: pc.confidence || 85,
-              bias: pc.bias,
-              direction: pc.bias === 'BULLISH' ? 'UP' : (pc.bias === 'BEARISH' ? 'DOWN' : 'NEUTRAL'),
-              prediction: pc.bias === 'BULLISH' ? 'BUY / GO UP' : (pc.bias === 'BEARISH' ? 'SELL / FADE' : 'NEUTRAL / WATCH'),
-              badge: pc.badge,
-              takeTrade: pc.takeTrade !== false,
-              actionBtnLabel: pc.actionBtnLabel || pc.badge || ((pc.bias === 'BULLISH' || !pc.bias) ? `Buy ${pc.confidence || 90}%` : `Sell ${pc.confidence || 90}%`),
+              bias: isBearBias ? 'BEARISH' : 'BULLISH',
+              direction: isBearBias ? 'DOWN' : 'UP',
+              prediction: isBearBias ? 'SELL / FADE' : 'BUY / GO UP',
+              badge: isTapeDown ? (curMove <= -0.5 ? `Sold on Tape (${curMove.toFixed(1)}%)` : `Tape Red (${curMove.toFixed(1)}%)`) : pc.badge,
+              takeTrade: isTapeDown ? false : (pc.takeTrade !== false),
+              actionBtnLabel: isTapeDown ? (curMove <= -0.5 ? `Sold on Tape (${curMove.toFixed(1)}%)` : `Tape Red (${curMove.toFixed(1)}%)`) : (pc.actionBtnLabel || pc.badge || `Buy ${pc.confidence || 90}%`),
               filingTime: pc.filingTime,
               timeAgo: pc.timeAgo || existing.timeAgo
             });
@@ -6398,8 +7010,10 @@ app.get('/api/scalping/catalysts', (req, res) => {
               if (prev.tradeStatus === 'ALREADY_MOVED' || prev.tradeStatus === 'STALE_YESTERDAY') continue;
               if (prev.actionBtnLabel && prev.actionBtnLabel.includes('Already Moved')) continue;
               if (prev.badge && prev.badge.includes('Already Moved')) continue;
+              const pHead = String(prev.title || prev.rawTitle || '');
+              if (/picks?|brokerage|geojit|sell-off|bloodbath|smallcaps?\s+down|crude-sensitive|down\s+up\s+to/i.test(pHead)) continue;
               const move = Number(prev.dayMovePct || prev.postNewsMovePct || prev.movePct || 0);
-              if (move <= -3.5) continue;
+              if (move < 0) continue; // Tape Supremacy: never backfill falling stocks as buy calls
               if (move >= (prev.isBlowoutBeat ? 6.5 : 3.8)) continue;
               if (prev.takeTrade === false && !prev.isBlowoutBeat) continue;
               seen.add(prev.symbol);
@@ -6506,7 +7120,9 @@ app.get('/api/scalping/catalysts', (req, res) => {
 
     // Lean wire list: Top 75 most recent items with compact keys (sufficient for TopNewsSquareBox 50 items)
     
-    // Load next 30 days corporate calendar events
+    // Load next 30 days corporate calendar events (the upcoming-events source).
+    // This is the ONLY place the dashboard's "upcoming events" panel reads from, so the 
+    // calendar must be the FULL list the backend can see — not a pre-filtered sliver.
     let calendarList = [];
     try {
       const calPath = path.join(__dirname, 'data', 'news', 'upcoming_corporate_calendar.json');
@@ -6515,17 +7131,60 @@ app.get('/api/scalping/catalysts', (req, res) => {
       }
     } catch (_) {}
 
-    // User Directive: "if already news came it will come to live news not will be there on that ok"
-    // Purge any scheduled events for which live news has already been published/filed!
-    const liveSymsSet = new Set(cleanWireList.map(x => String(x.symbol || '').toUpperCase().trim()));
-    calendarList = calendarList.filter(item => {
-      const sym = String(item.symbol || '').toUpperCase().trim();
-      const iso = item.isoDate || '';
-      if (iso && iso <= '2026-11-15' && liveSymsSet.has(sym)) {
-        return false;
-      }
-      return true;
-    });
+    // Make upcoming events accurate and complete: keep every row the calendar contains,
+    // sort it in the order a trader cares about (today first, then the next sessions, 
+    // then by time within a day), and annotate whether the news has ALREADY hit the live
+    // wire so the panel never shows the same story twice. Do NOT bake in today's hard 
+    // date here — the skin applies its own 30-day window from the live date.
+    {
+      const today = day;
+      const tomorrow = new Date(Date.parse(day) + 86400000).toISOString().slice(0, 10);
+      const entersBeforeMarketClose = (it, isod) => Boolean(it && (it.beforeClose || it.timeStr === 'BEFORE MARKET'));
+      const liveSymsSet = new Set(cleanWireList.map(x => String(x.symbol || '').toUpperCase().trim()));
+      const todayStore = new Map();
+      const tomorrowStore = new Map();
+      const futureStore = new Map();
+
+      calendarList.forEach(item => {
+        const sym = String(item.symbol || '').toUpperCase().trim() || '(unnamed)';
+        const iso = String(item.isoDate || '').slice(0, 10);
+        const occursToday = iso === today;
+        const occursTomorrow = (iso === tomorrow);
+        const liveNewsHere = occursToday && liveSymsSet.has(sym);
+
+        const entry = Object.assign({}, item, {
+          symbol: sym,
+          isoDate: iso,
+          occursToday,
+          occursTomorrow,
+          liveNewsHere,
+          timeStr: entersBeforeMarketClose(item, iso) ? 'BEFORE MARKET' : item.timeStr || '',
+          _sortKey: iso.localeCompare(today) === 0 ? 0 : iso.localeCompare(tomorrow) === 0 ? 1 : 2,
+        });
+
+        if (occursToday) todayStore.set(sym, entry);
+        else if (occursTomorrow) tomorrowStore.set(sym, entry);
+        else futureStore.set(sym + '|' + iso + '|' + String(item.title || '').slice(0, 30), entry);
+      });
+
+      calendarList = [];
+      // Today: keep every event, fresh-first, but demote anything the live wire already 
+      // published so users don't see a stale "upcoming event" that already came in.
+      const todaySorted = Array.from(todayStore.values()).sort((a, b) => {
+        if (a.liveNewsHere !== b.liveNewsHere) return a.liveNewsHere ? 1 : -1;
+        const ta = Number((a.ts || a.time || 0)) || 0;
+        const tb = Number((b.ts || b.time || 0)) || 0;
+        if (ta !== tb) return tb - ta;
+        return String(a.title || '').localeCompare(String(b.title || ''));
+      });
+      calendarList.push(...todaySorted);
+      calendarList.push(...Array.from(tomorrowStore.values()).sort((a, b) => {
+        const ta = Number((a.time || 0)) || 0;
+        const tb = Number((b.time || 0)) || 0;
+        return tb - ta;
+      }));
+      calendarList.push(...Array.from(futureStore.values()).sort((a, b) => String(a.isoDate).localeCompare(String(b.isoDate))));
+    }
 
     const leanWire = cleanWireList.slice(0, 75).map(item => {
       const ltpVal = item.ltp || item.effectivePrice || 0;
@@ -6783,7 +7442,7 @@ app.get('/api/scalp/outcomes', (req, res) => {
 
 
 
-// ---- EXPERIMENTAL ROC V2 (MOMENTUM vs REVERSAL) — its own board + outcomes ----
+// ---- EXPERIMENTAL ROC V2 (MOMENTUM vs REVERSAL) â€” its own board + outcomes ----
 
 app.get('/api/scalp/v2/board', (req, res) => {
 
@@ -6793,7 +7452,7 @@ app.get('/api/scalp/v2/board', (req, res) => {
 
     if (!fs.existsSync(file)) {
 
-      return res.json({ label: 'EXPERIMENTAL ROC V2 — MOMENTUM vs REVERSAL', columns: [], rows: [], note: 'start the server with GB_SCALPING_V2=1' });
+      return res.json({ label: 'EXPERIMENTAL ROC V2 â€” MOMENTUM vs REVERSAL', columns: [], rows: [], note: 'start the server with GB_SCALPING_V2=1' });
 
     }
 
@@ -6817,7 +7476,7 @@ app.get('/api/scalp/v2/outcomes', (req, res) => {
 
     if (!fs.existsSync(file)) {
 
-      return res.json({ label: 'EXPERIMENTAL ROC V2 — MOMENTUM vs REVERSAL', count: 0, note: 'no settled outcomes yet' });
+      return res.json({ label: 'EXPERIMENTAL ROC V2 â€” MOMENTUM vs REVERSAL', count: 0, note: 'no settled outcomes yet' });
 
     }
 
@@ -6833,7 +7492,7 @@ app.get('/api/scalp/v2/outcomes', (req, res) => {
 
 
 
-// The engine catalogue and its measured record — the Board's "Live Calls"
+// The engine catalogue and its measured record â€” the Board's "Live Calls"
 
 // panel reads the tuned numbers rather than re-deriving them.
 
@@ -6847,9 +7506,9 @@ app.get('/api/scalp/v2/outcomes', (req, res) => {
 
 // OF03 was retightened and re-measured on 2026-10-17 this route kept publishing the
 
-// OLD configuration (87 trades · netPF 1.383) while data/terminal/backtest_results
+// OLD configuration (87 trades Â· netPF 1.383) while data/terminal/backtest_results
 
-// .json held the shipped one (19 trades · netPF 2.093). A page must not describe a
+// .json held the shipped one (19 trades Â· netPF 2.093). A page must not describe a
 
 // configuration that is not on disk. The arithmetic lives in strategy-core/engines
 
@@ -6889,7 +7548,7 @@ app.get('/api/terminal/strategies', (req, res) => {
 
   const snap = readBoard();
 
-  // The catalogue comes from the ONE registry (strategy-core/engines.js) — this
+  // The catalogue comes from the ONE registry (strategy-core/engines.js) â€” this
 
   // route used to carry its own list of module paths, which is the same list the
 
@@ -6935,7 +7594,7 @@ app.get('/api/terminal/strategies', (req, res) => {
 
 // ===========================================================================
 
-// THE POSITIVE / NEGATIVE LEDGER — every strategy, classified, with history.
+// THE POSITIVE / NEGATIVE LEDGER â€” every strategy, classified, with history.
 
 // ===========================================================================
 
@@ -6989,7 +7648,7 @@ app.get('/api/terminal/strategies/ledger', (req, res) => {
 
 // ===========================================================================
 
-// TERMINAL — the PLAN AUDIT. Every number, the working, and the code.
+// TERMINAL â€” the PLAN AUDIT. Every number, the working, and the code.
 
 // ===========================================================================
 
@@ -7003,7 +7662,7 @@ app.get('/api/terminal/strategies/ledger', (req, res) => {
 
 // returned. A disagreement is returned as MISMATCH and the page is required to
 
-// show it — a wrong calculation fails loudly instead of quietly disagreeing.
+// show it â€” a wrong calculation fails loudly instead of quietly disagreeing.
 
 //
 
@@ -7065,7 +7724,7 @@ function findBoardCall(snap, lookup) {
 
 
 
-/** The audit payload BOTH detail routes answer with — one shape, one renderer. */
+/** The audit payload BOTH detail routes answer with â€” one shape, one renderer. */
 
 function planPayload(snap, call) {
 
@@ -7101,9 +7760,9 @@ function planPayload(snap, call) {
 
     // THE ROW'S TAPE TRAVELS WITH ITS PLAN. The Board's row now carries only the
 
-    // values that decide (call, entry, stop, T1, T2, R:R, risk); the tape — price,
+    // values that decide (call, entry, stop, T1, T2, R:R, risk); the tape â€” price,
 
-    // move, volume, VWAP, POC, range, all three ROC horizons — plus the engine,
+    // move, volume, VWAP, POC, range, all three ROC horizons â€” plus the engine,
 
     // the bars-ago count and the gate/blocked reason live in this sheet's Tape tab.
 
@@ -7177,7 +7836,7 @@ app.get('/api/terminal/plan/:setupId', (req, res) => {
 
   const snap = readBoard();
 
-  if (!snap) return res.status(404).json({ error: 'no board snapshot — build it first', hint: EMPTY_BOARD.hint });
+  if (!snap) return res.status(404).json({ error: 'no board snapshot â€” build it first', hint: EMPTY_BOARD.hint });
 
   const wanted = String(req.params.setupId);
 
@@ -7193,7 +7852,7 @@ app.get('/api/terminal/plan/:setupId', (req, res) => {
 
 // THE SAME SHEET, REACHED BY SYMBOL. A row whose verdict the snapshot's call cap
 
-// dropped carries no setupId to open, only the symbol it belongs to — and every
+// dropped carries no setupId to open, only the symbol it belongs to â€” and every
 
 // row has a DETAIL, so every row needs a way in.
 
@@ -7201,7 +7860,7 @@ app.get('/api/terminal/plan/by-symbol/:symbol', (req, res) => {
 
   const snap = readBoard();
 
-  if (!snap) return res.status(404).json({ error: 'no board snapshot — build it first', hint: EMPTY_BOARD.hint });
+  if (!snap) return res.status(404).json({ error: 'no board snapshot â€” build it first', hint: EMPTY_BOARD.hint });
 
   const symbol = String(req.params.symbol).toUpperCase();
 
@@ -7215,13 +7874,13 @@ app.get('/api/terminal/plan/by-symbol/:symbol', (req, res) => {
 
 
 
-// HOW THE BACKTEST WAS RUN — the four rules, the live fill code, the corpus and
+// HOW THE BACKTEST WAS RUN â€” the four rules, the live fill code, the corpus and
 
 // every engine's measured record.
 
 // ===========================================================================
 
-// NEWS — what was said, and what the stock did next.
+// NEWS â€” what was said, and what the stock did next.
 
 // ===========================================================================
 
@@ -7251,13 +7910,13 @@ app.get('/api/terminal/plan/by-symbol/:symbol', (req, res) => {
 
 const newsStore = require('./common/news/newsStore');
 
-// The ONE lean computation — /api/news/signals, the morning Telegram digest
+// The ONE lean computation â€” /api/news/signals, the morning Telegram digest
 
 // (cronJobs) and the tests all read it, so page and phone cannot disagree.
 
 const newsSignalsMod = require('./common/news/newsSignals');
 
-// PER-HEADLINE COMPANY MOVES: "this headline named TCS — how much did TCS move?"
+// PER-HEADLINE COMPANY MOVES: "this headline named TCS â€” how much did TCS move?"
 
 // Precomputed by scripts/buildNewsMoves.js so a feed request is a lookup, not a
 
@@ -7265,7 +7924,7 @@ const newsSignalsMod = require('./common/news/newsSignals');
 
 const newsMoves = require('./common/news/newsMoves');
 
-// THE FLASH LANE — the exchange's own filing feed, timestamped to the second.
+// THE FLASH LANE â€” the exchange's own filing feed, timestamped to the second.
 
 // Separate store, separate endpoint (/api/news/flash) and separate page tab: the
 
@@ -7313,7 +7972,7 @@ app.get('/api/news', (req, res) => {
 
     // SINCE-LAST-CLOSE (the default view on the news page): only news published
 
-    // at or after the most recent 15:30 IST close — what can still move the
+    // at or after the most recent 15:30 IST close â€” what can still move the
 
     // next session. Everything before it already moved the market and is not
 
@@ -7327,9 +7986,9 @@ app.get('/api/news', (req, res) => {
 
     if (sinceClose) items = items.filter((i) => Number.isFinite(i.ts) ? i.ts >= close.instant : i.date >= close.date);
 
-    // GLOBAL → INDIA FILTER (the board's 🌍 chip): keep only the headlines
+    // GLOBAL â†’ INDIA FILTER (the board's ðŸŒ chip): keep only the headlines
 
-    // whose (category, direction) cleared the measured bridge gate — the same
+    // whose (category, direction) cleared the measured bridge gate â€” the same
 
     // rows the mapping section can act on, so the two views can never disagree.
 
@@ -7412,7 +8071,7 @@ app.get('/api/news', (req, res) => {
 
           ? 'the session after each headline, measured through ' + lastSession + '; a headline from today is measured after the close (scripts/topUpNewsBars.js)'
 
-          : 'no company move measurement yet — run node scripts/buildNewsMoves.js',
+          : 'no company move measurement yet â€” run node scripts/buildNewsMoves.js',
 
       } });
 
@@ -7438,7 +8097,7 @@ app.get('/api/news/summary', (req, res) => {
 
     const reaction = newsStore.readReaction();
 
-    // the count behind the board's 🌍 Global → India chip: how many stored
+    // the count behind the board's ðŸŒ Global â†’ India chip: how many stored
 
     // headlines belong to a (category, direction) class the bridge measured.
 
@@ -7450,9 +8109,9 @@ app.get('/api/news/summary', (req, res) => {
 
       generatedAt: new Date().toISOString(),
 
-      source: 'Google News RSS (en-IN) — free, no key, honours after:/before:',
+      source: 'Google News RSS (en-IN) â€” free, no key, honours after:/before:',
 
-      limitNote: 'historical items carry a date, not a market time — every reaction is measured DAILY',
+      limitNote: 'historical items carry a date, not a market time â€” every reaction is measured DAILY',
 
       categories: newsStore.CATEGORIES.map((c) => ({ id: c.id, label: c.label, blurb: c.blurb })),
 
@@ -7468,7 +8127,7 @@ app.get('/api/news/summary', (req, res) => {
 
       },
 
-      // EVERY COMPANY, AND WHAT ITS OWN NEWS DID TO IT — data/news/company_moves.json
+      // EVERY COMPANY, AND WHAT ITS OWN NEWS DID TO IT â€” data/news/company_moves.json
 
       // (scripts/buildNewsMoves.js). This is the per-headline measurement, NOT the
 
@@ -7520,7 +8179,7 @@ app.get('/api/news/summary', (req, res) => {
 
 // ---------------------------------------------------------------------------
 
-// LIVE PULL — the news equivalent of a refresh button.
+// LIVE PULL â€” the news equivalent of a refresh button.
 
 // ---------------------------------------------------------------------------
 
@@ -7616,7 +8275,7 @@ app.get('/api/news/refresh/status', (req, res) => {
 
 
 
-// REBUILD THE GATE INDEX NOW — the manual equivalent of the 10-minute cron. Used after a
+// REBUILD THE GATE INDEX NOW â€” the manual equivalent of the 10-minute cron. Used after a
 
 // flash burst (a results season evening) so the next session's gate is not reading
 
@@ -7692,7 +8351,7 @@ app.post('/api/news/index/rebuild', (req, res) => {
 
  * THE ONE PULL. The button used to own this body, which meant the ONLY way the
 
- * store ever got today's headlines was a human pressing it — and the store sat
+ * store ever got today's headlines was a human pressing it â€” and the store sat
 
  * from 2026-10-07 to 2026-10-20 with nothing new in it while the page faithfully
 
@@ -7724,7 +8383,7 @@ function pullNewsLive(force) {
 
   if (cooldownLeft > 0 && !force) {
 
-    return Object.assign({ started: false, reason: 'pulled recently — cooling down' }, newsRefreshStatus());
+    return Object.assign({ started: false, reason: 'pulled recently â€” cooling down' }, newsRefreshStatus());
 
   }
 
@@ -7786,7 +8445,7 @@ app.post('/api/news/refresh', (req, res) => res.json(pullNewsLive(req.query.forc
 
 // store so the page's 60-second read loop always has something current to read.
 
-// The single-flight guard and the 3-minute cooldown above are the rate limit — a
+// The single-flight guard and the 3-minute cooldown above are the rate limit â€” a
 
 // browser that polls /api/news/refresh cannot stack pulls on top of this.
 
@@ -7803,13 +8462,13 @@ const NEWS_PULL_INTERVAL_MS = 5 * 60 * 1000;
 // Legacy archive headline pull disabled as requested:
 // setTimeout(() => { try { pullNewsLive(false); } catch (e) { console.error('[News] boot pull failed:', e.message); } }, 45 * 1000);
 // setInterval(() => { try { pullNewsLive(false); } catch (e) { console.error('[News] scheduled pull failed:', e.message); } }, NEWS_PULL_INTERVAL_MS);
-console.log('[News] legacy archive headline pull disabled — modern exchange filings active on /api/scalping/catalysts');
+console.log('[News] legacy archive headline pull disabled â€” modern exchange filings active on /api/scalping/catalysts');
 
 
 
 // ---------------------------------------------------------------------------
 
-// THE FLASH LANE — exchange filings, polled in seconds.
+// THE FLASH LANE â€” exchange filings, polled in seconds.
 
 //
 
@@ -7821,9 +8480,9 @@ console.log('[News] legacy archive headline pull disabled — modern exchange fi
 
 // No polling interval fixes that. NSE's corporate-announcements feed answers with
 
-// the ticker, the filing category and a timestamp to the second — the same minute
+// the ticker, the filing category and a timestamp to the second â€” the same minute
 
-// we ask — so this is the lane that can actually say "something just happened".
+// we ask â€” so this is the lane that can actually say "something just happened".
 
 //
 
@@ -7835,9 +8494,8 @@ console.log('[News] legacy archive headline pull disabled — modern exchange fi
 
 // ---------------------------------------------------------------------------
 
-const FLASH_OPEN_MS = 500; // 1s during session — the exchange publishes a filing once; every 2s of poll interval is up to 2s of dead time on a scalping board
-
-const FLASH_CLOSED_MS = 1000; // 2s outside session for fast breaking evening/morning announcements
+const FLASH_OPEN_MS = 5000; // 5s during session — rapid exchange filing ingestion without event loop starvation
+const FLASH_CLOSED_MS = 10000; // 10s outside session
 
 let _flash = { running: false, lastPollAt: null, lastOk: null, lastAdded: 0, lastError: null, polls: 0, latency: null };
 
@@ -7847,7 +8505,7 @@ let _flash = { running: false, lastPollAt: null, lastOk: null, lastAdded: 0, las
 
 const { chooseFilingSymbols } = require('./common/news/filingCapture');
 
-// MODE and CAPTURE_CORRELATION must match what armCapture.js subscribes with — a different
+// MODE and CAPTURE_CORRELATION must match what armCapture.js subscribes with â€” a different
 
 // mode would change what the tape records, and a different correlation id would silently
 
@@ -7872,7 +8530,7 @@ let _filingCaptureState = { armedTotal: 0, lastArmAt: null, lastError: null, err
 
 /**
 
- * ARM CAPTURE ON A FILING — plan of record: docs/NEWS-KEY-IDEA-AUDIT-2026-10-24.md §3.3.
+ * ARM CAPTURE ON A FILING â€” plan of record: docs/NEWS-KEY-IDEA-AUDIT-2026-10-24.md Â§3.3.
 
  *
 
@@ -7880,7 +8538,7 @@ let _filingCaptureState = { armedTotal: 0, lastArmAt: null, lastError: null, err
 
  * by GB_TICK_CAPTURE_LIMIT). A filing on a name outside that list produced a headline and
 
- * NO TAPE — and ticks cannot be regenerated later. That is precisely the first minute the
+ * NO TAPE â€” and ticks cannot be regenerated later. That is precisely the first minute the
 
  * audit measured as carrying 61-68% of the five-minute move, so it was being lost by
 
@@ -7898,7 +8556,7 @@ let _filingCaptureState = { armedTotal: 0, lastArmAt: null, lastError: null, err
 
  *
 
- * NEVER THROWS — a capture problem must not stop the flash lane from recording the headline,
+ * NEVER THROWS â€” a capture problem must not stop the flash lane from recording the headline,
 
  * and must never take the trading server down.
 
@@ -7918,7 +8576,7 @@ function armFilingCapture(items) {
 
 
 
-    // IST is UTC+5:30 — the clock is read here rather than inside the pure chooser so the
+    // IST is UTC+5:30 â€” the clock is read here rather than inside the pure chooser so the
 
     // chooser stays testable. Postclose means the reaction is TOMORROW's session, so
 
@@ -7934,7 +8592,7 @@ function armFilingCapture(items) {
 
     // differently-named key leaves it undefined, the session test never fires, and every
 
-    // postclose filing arms tape nobody will watch — which is the whole point of the filter.
+    // postclose filing arms tape nobody will watch â€” which is the whole point of the filter.
 
     const chosen = chooseFilingSymbols({ items, armed, maxArmed: headroom, nowMinutes });
 
@@ -7986,11 +8644,11 @@ function armFilingCapture(items) {
 
       console.log('[orderflow/capture] ARMED ' + tokens.length + ' filing symbol(s) on ' +
 
-        CAPTURE_CORRELATION + ' (' + chosen.counts.material + ' material · ' +
+        CAPTURE_CORRELATION + ' (' + chosen.counts.material + ' material Â· ' +
 
-        chosen.counts.alreadyArmed + ' already heard · ' + unresolved.length +
+        chosen.counts.alreadyArmed + ' already heard Â· ' + unresolved.length +
 
-        ' unresolvable) — session total armed on filings: ' + _filingCaptureState.armedTotal);
+        ' unresolvable) â€” session total armed on filings: ' + _filingCaptureState.armedTotal);
 
     }
 
@@ -8000,7 +8658,7 @@ function armFilingCapture(items) {
 
         ' filing symbol(s) had no Angel token: ' + unresolved.slice(0, 5).join(', ') +
 
-        (unresolved.length > 5 ? ',…' : ''));
+        (unresolved.length > 5 ? ',â€¦' : ''));
 
     }
 
@@ -8076,22 +8734,28 @@ async function pollFlashOnce() {
 
     // readRecent reads the same store the poll just wrote, so this sees the new rows.
 
-    // Only material, in-session rows arm — that filter lives in chooseFilingSymbols.
+    // Only material, in-session rows arm â€” that filter lives in chooseFilingSymbols.
 
     if (r && r.ok && r.added > 0) {
-
       const recent = flashNews.readRecent(30);
-
       armFilingCapture(recent);
-
       catalystAlerter.dispatchNewFilingAlerts(recent.slice(0, Math.max(5, r.added)), {
-
         getLtp: (sym) => liveMinuteEngine && liveMinuteEngine.prevPrice ? liveMinuteEngine.prevPrice.get(sym) : null,
-
         getQuote: getLiveQuoteForAlerter
-
       }).catch(e => console.error('[Server.js] Catalyst alert dispatch error:', e.message));
 
+      // IMMEDIATE SUB-SECOND CACHE INVASION & SSE BROADCAST:
+      _catalystsResponseCache.data = null;
+      _catalystsResponseCache.time = 0;
+      global._cachedOvernightTop5 = null;
+      const freshRows = recent.slice(0, Math.max(5, r.added));
+      broadcastScalpingEvent('news-tick', { items: freshRows, added: r.added, ts: Date.now() });
+
+      // Trigger immediate background catalyst engine update
+      _lastOffMarketPy = 0;
+      if (typeof runPythonCatalystEngine === 'function') {
+        runPythonCatalystEngine();
+      }
     }
 
     _flash = {
@@ -8222,7 +8886,7 @@ app.get('/api/news/live', (req, res) => {
 
 // newest item already was when we saw it, and the lag distribution for rows that arrived AFTER
 
-// this lane started (backlog excluded — see common/news/fastWire.js).
+// this lane started (backlog excluded â€” see common/news/fastWire.js).
 
 app.get('/api/news/wire/status', (req, res) => {
 
@@ -8244,7 +8908,7 @@ app.get('/api/news/wire/status', (req, res) => {
 
 
 
-// THE LIVE STRIP FEED — news that has landed since a cursor, in seconds.
+// THE LIVE STRIP FEED â€” news that has landed since a cursor, in seconds.
 
 //
 
@@ -8258,7 +8922,7 @@ app.get('/api/news/wire/status', (req, res) => {
 
 //
 
-// `cursor` is the caller's high-water mark in `firstSeenAt` (arrival), never publication time — a
+// `cursor` is the caller's high-water mark in `firstSeenAt` (arrival), never publication time â€” a
 
 // story published an hour ago but found now must still arrive once. The page passes its own last
 
@@ -8284,7 +8948,7 @@ app.get('/api/news/stream', (req, res) => {
 
     // INSTANT CLASSIFICATION (2026-10-29): predict() is a table lookup in microseconds.
 
-    // Every item in the stream gets up/down conviction at the moment it is served —
+    // Every item in the stream gets up/down conviction at the moment it is served â€”
 
     // the browser shows the direction tag immediately, no second round-trip needed.
 
@@ -8326,7 +8990,7 @@ app.get('/api/news/stream', (req, res) => {
 
         lagSec: Number.isFinite(Number(r.lagSec)) ? Number(r.lagSec) : null,
 
-        // INSTANT UP/DOWN — measured reaction for this (category, direction) class
+        // INSTANT UP/DOWN â€” measured reaction for this (category, direction) class
 
         predict: _streamPredict(_cat, _dir),
 
@@ -8346,7 +9010,7 @@ app.get('/api/news/stream', (req, res) => {
 
         id: f.id, lane: 'flash', at: Number(f.firstSeenAt) || null, ts: Number(f.ts) || null,
 
-        src: f.symbol ? ('NSE · ' + f.symbol) : 'NSE filing',
+        src: f.symbol ? ('NSE Â· ' + f.symbol) : 'NSE filing',
 
         title: f.title, url: f.url || null, sym: f.symbol || null,
 
@@ -8354,7 +9018,7 @@ app.get('/api/news/stream', (req, res) => {
 
         lagSec: Number.isFinite(Number(f.lagMs)) ? Math.round(Number(f.lagMs) / 1000) : null,
 
-        // INSTANT CLASSIFICATION — materiality + prediction attached at serve time
+        // INSTANT CLASSIFICATION â€” materiality + prediction attached at serve time
 
         materiality: f.materiality || null,
 
@@ -8536,7 +9200,7 @@ app.get('/api/news/flash', (req, res) => {
 
     // (MATERIAL_BUCKETS). On 2026-10-26 the 6h window held 105 material filings and the
 
-    // newest 60 contained only 18 of them — so the default view showed 18 and silently
+    // newest 60 contained only 18 of them â€” so the default view showed 18 and silently
 
     // dropped 87 filings that could move a stock, while "Everything" showed routine
 
@@ -8594,11 +9258,36 @@ app.get('/api/news/flash', (req, res) => {
       };
     }),
 
-    note: 'Flash = the exchange\'s own filing feed (NSE), seconds-level. The Google-News store is an archive lane and stays separate. A filing is not a signal — see docs/measurements/scratch/flash_study.js for what the stock did after one.',
+    note: 'Flash = the exchange\'s own filing feed (NSE/BSE) plus the in-process pre-open news wire (non-filing headlines seen during the 09:08 -> 09:30 catalyst window). The Google-News store is an archive lane and stays separate. A headline is not a signal â€” see docs/measurements/scratch/flash_study.js for what the stock did after one.',
 
   });
 
 });
+
+
+
+// ---------------------------------------------------------------------------
+
+// PRE-OPEN NEWS WIRE — live headlines that are not exchange filings.
+
+//
+
+// The flash card on the dashboard now merges this ring into /api/news/flash so the
+
+// 09:08 AM view can show wire stories (analyst cuts, results flashes, wire reports)
+
+// alongside exchange filings. This is intentionally NOT written to the archive files;
+
+// those stay exchange-filing-only so the event study and search stay honest.
+
+const livePreMarketWire = require('./common/news/livePreMarketWire');
+let _wireStarted = false;
+function ensureWire() {
+  if (_wireStarted) return;
+  _wireStarted = true;
+  try { livePreMarketWire.start(); } catch (_) {}
+}
+
 
 
 
@@ -8610,7 +9299,7 @@ app.get('/api/news/flash', (req, res) => {
 
 // The pieces were built and nothing consumed them: the filing store recorded the
 
-// headline, filingCapture armed the tape, and filingExclusion refused entries —
+// headline, filingCapture armed the tape, and filingExclusion refused entries â€”
 
 // all into a console log. This endpoint is the missing join: every name that filed
 
@@ -8666,7 +9355,7 @@ app.get('/api/news/calls', async (req, res) => {
 
     // THIS ENDPOINT QUOTES LIVE. Asking it for a past session would compute that
 
-    // session's gap from TODAY's open and previous close — a real number with a
+    // session's gap from TODAY's open and previous close â€” a real number with a
 
     // wrong label, which is the most dangerous kind of wrong. Historical sessions
 
@@ -8685,26 +9374,8 @@ app.get('/api/news/calls', async (req, res) => {
         instead: 'for history use docs/measurements/scratch/gapdown_exclusion_backtest.js or ./src/main/run.sh backtest',
 
       });
-
     }
 
-
-
-    // Cached by default: this endpoint hits the broker, so a page refresh must not
-
-    // re-quote five hundred names. ?refresh=1 rebuilds.
-
-    if (req.query.refresh !== '1') {
-
-      const cached = keyIdeaCalls.read();
-
-      if (cached && cached.day === day && Array.isArray(cached.calls)) {
-
-        return res.json(Object.assign({ ok: true, cached: true }, cached));
-
-      }
-
-    }
 
 
 
@@ -8714,7 +9385,7 @@ app.get('/api/news/calls', async (req, res) => {
 
     // argument so test/keyIdeaCalls.test.js can exercise the whole path without a
 
-    // broker session. This route only parses the query and serves the result — a
+    // broker session. This route only parses the query and serves the result â€” a
 
     // route that re-implements its own module is a route that silently diverges
 
@@ -8748,165 +9419,129 @@ scheduleFlash();
 
 // The unit was wrong here (FLASH_CLOSED_MS is SECONDS, so /60000 printed "0min" for a 10s loop),
 
-// and scheduleFlash() was called twice — two independent poll chains for one lane.
+// and scheduleFlash() was called twice â€” two independent poll chains for one lane.
 
 console.log('[News] flash lane armed: NSE + BSE dual exchange corporate announcements, ' + (FLASH_OPEN_MS / 1000) + 's during the session / ' + (FLASH_CLOSED_MS / 1000) + 's outside it');
 
 
 
-// THE FAST WIRE — the lane that made the news tab keep up. The archive pull above asks Google
+// THE FAST WIRE â€” the lane that made the news tab keep up. The archive pull above asks Google
 
 // News "what was published this month" every 30 minutes, and its ranking is why the tab's newest
 
 // item was 13 minutes old with a 2.5-hour median (measured 2026-10-29). This lane polls WIRE
 
-// feeds — Google News scoped with `when:1h`, CNBC-TV18, BusinessLine, NDTV Profit, ET Markets,
+// feeds â€” Google News scoped with `when:1h`, CNBC-TV18, BusinessLine, NDTV Profit, ET Markets,
 
-// LiveMint — every 20 seconds and writes into the SAME store /api/news already serves, so the
+// LiveMint â€” every 20 seconds and writes into the SAME store /api/news already serves, so the
 
 // page, its filters and its measurement joins need no change.
 
+// Enable fastWire for ultra-high-speed news wire polling (500ms fast tier, 2s slow tier)
 try {
-  // fastWire disabled as requested to remove legacy background wire polling
-  // fastWire.start();
-  console.log('[News] legacy fast wire polling disabled');
+  fastWire.start({ fastMs: 15000, pollMs: 30000 });
+  if (typeof fastWire.onNewItems === 'function') {
+    fastWire.onNewItems((freshItems) => {
+      try {
+        const wireItems = (freshItems || []).map(w => {
+          const syms = w.symbols || [];
+          const primarySym = syms.find(s => s && s !== 'BSE' && s !== 'NSE' && s !== 'ALL' && !/^\d+$/.test(s)) || '';
+          return {
+            id: w.id,
+            symbol: primarySym,
+            extractedSymbols: syms,
+            title: w.title,
+            description: w.desc || w.title,
+            url: w.url,
+            source: w.source || 'Wire',
+            lane: 'wire',
+            ts: Number(w.ts || w.firstSeenAt || Date.now()),
+            direction: w.direction || 'NEUTRAL',
+            bias: w.direction === 'UP' ? 'BULLISH' : w.direction === 'DOWN' ? 'BEARISH' : 'NEUTRAL',
+            impactScore: 25,
+            isLiveWire: true
+          };
+        });
+        if (wireItems.length > 0) {
+          broadcastScalpingEvent('news-tick', { items: wireItems, ts: Date.now() });
+        }
+      } catch (err) {
+        console.warn('[fastWire onNewItems error]', err.message);
+      }
+    });
+  }
+  console.log('[News] fastWire started: 15s fast tier / 30s slow tier');
 } catch (e) {
-
   console.warn('[News] fast wire could not start:', e.message);
-
 }
 
-
+// newsWorker disabled to prevent event loop saturation; news is handled by fastWire & flashNews
+// try {
+//   const { Worker } = require('worker_threads');
+//   const newsWorker = new Worker('./news/newsWorker.js', { workerData: { pollIntervalMs: 500 } });
+//   ...
+// } catch (e) {}
 
 // Arm high-speed parallel NSE + BSE Live News Ingestion (every 2s) and instant direction classification
-
 try {
-
   const newsIngestion = require('./common/news/newsIngestion');
-
   newsIngestion.loadNseSymbols();
-
   newsIngestion.fetchRssFeeds().then(() => {
-
     let _lastOffMarketPoll = 0;
     setInterval(async () => {
-
       try {
-
         const sessionStatus = catalystAlerter.getMarketSessionStatus ? catalystAlerter.getMarketSessionStatus() : null;
         const isMarketHours = sessionStatus ? sessionStatus.isMarketHours : false;
         if (!isMarketHours) {
-          if (Date.now() - _lastOffMarketPoll < 60000) return; // 60s throttle outside market hours
+          if (Date.now() - _lastOffMarketPoll < 60000) return;
           _lastOffMarketPoll = Date.now();
         }
-
         await newsIngestion.fetchRssFeeds();
-
         const cache = newsIngestion.getNewsCache();
-
         const topNews = cache.filter(i => (i.impactScore >= 30 || (i.extractedSymbols && i.extractedSymbols.length && i.impactScore >= 15)) && (Date.now() - new Date(i.receivedAt).getTime() < 30000));
-
         for (const item of topNews) {
-
           for (const sym of item.extractedSymbols) {
-
             if (!sym || sym === 'BSE' || sym === 'NSE' || sym === 'ALL' || /^\d+$/.test(sym) || /-(RE|BE|BZ|SM|NC|N\d)$/i.test(sym)) continue;
-
-
-
             const textToInspect = ((item.title || '') + ' ' + (item.description || '')).toLowerCase();
-
             let mat = 'ROUTINE';
-
             const isNewspaper = textToInspect.includes('newspaper publication') || textToInspect.includes('newspapers publication') || textToInspect.includes('copy of newspaper') || textToInspect.includes('paper cutting');
             const isBoardScheduleNotice = /meeting\s+of\s+(?:the\s+)?board\s+of\s+directors\s+(?:is\s+)?scheduled|intimation\s+of\s+board\s+meeting|board\s+meeting\s+intimation|board\s+meeting\s+notice/i.test(textToInspect) && !/outcome\s+of\s+(?:the\s+)?board\s+meeting/i.test(textToInspect);
             const isConcallTranscript = /transcript.*?(?:conference|earnings|analyst|concall)|audio\s+recording.*?(?:conference|earnings|concall)|concall\s+transcript|earnings\s+call\s+transcript/i.test(textToInspect);
             const isSastReg29 = /disclosure\s+under\s+reg(?:ulation)?\s*(?:29|10|7)|substantial\s+acquisition\s+of\s+shares|sebi\s*\(\s*sast\s*\)|sebi\s*\(\s*pit\s*\)|regulation\s*29\s*\(\s*[12]\s*\)/i.test(textToInspect);
-
-            if (isNewspaper || isBoardScheduleNotice || isConcallTranscript || isSastReg29) {
-              mat = 'ROUTINE';
-            } else if (textToInspect.includes('result') || textToInspect.includes('financial') || textToInspect.includes('unaudited') || textToInspect.includes('audited') || textToInspect.includes('profit') || textToInspect.includes('revenue') || /\bufr\b|\bafr\b/i.test(textToInspect)) {
-
-              mat = 'RESULTS';
-
-            } else if (textToInspect.includes('dividend') || textToInspect.includes('bonus') || textToInspect.includes('split') || textToInspect.includes('buyback') || textToInspect.includes('acquisition') || textToInspect.includes('takeover') || textToInspect.includes('merger') || textToInspect.includes('demerger')) {
-
-              mat = 'CAPITAL';
-
-            } else if (item.direction === 'DOWN' || textToInspect.includes('insolvency') || textToInspect.includes('nclt') || textToInspect.includes('fraud') || textToInspect.includes('raid')) {
-
-              mat = 'RISK';
-
-            } else if (item.direction === 'UP' || textToInspect.includes('order') || textToInspect.includes('contract') || textToInspect.includes('bags') || textToInspect.includes('wins') || textToInspect.includes('usfda')) {
-
-              mat = 'ORDER';
-
-            } else if (textToInspect.includes('monthly business update') || textToInspect.includes('monthly sales') || textToInspect.includes('turnover') || textToInspect.includes('dispatches')) {
-
-              mat = 'SALES_UPDATE';
-
-            }
-
+            if (isNewspaper || isBoardScheduleNotice || isConcallTranscript || isSastReg29) { mat = 'ROUTINE'; }
+            else if (textToInspect.includes('result') || textToInspect.includes('financial') || textToInspect.includes('unaudited') || textToInspect.includes('audited') || textToInspect.includes('profit') || textToInspect.includes('revenue') || /\bufr\b|\bafr\b/i.test(textToInspect)) { mat = 'RESULTS'; }
+            else if (textToInspect.includes('dividend') || textToInspect.includes('bonus') || textToInspect.includes('split') || textToInspect.includes('buyback') || textToInspect.includes('acquisition') || textToInspect.includes('takeover') || textToInspect.includes('merger') || textToInspect.includes('demerger')) { mat = 'CAPITAL'; }
+            else if (item.direction === 'DOWN' || textToInspect.includes('insolvency') || textToInspect.includes('nclt') || textToInspect.includes('fraud') || textToInspect.includes('raid')) { mat = 'RISK'; }
+            else if (item.direction === 'UP' || textToInspect.includes('order') || textToInspect.includes('contract') || textToInspect.includes('bags') || textToInspect.includes('wins') || textToInspect.includes('usfda')) { mat = 'ORDER'; }
+            else if (textToInspect.includes('monthly business update') || textToInspect.includes('monthly sales') || textToInspect.includes('turnover') || textToInspect.includes('dispatches')) { mat = 'SALES_UPDATE'; }
             const isPureAdminPaperwork = mat === 'ROUTINE' && (/loss of share|duplicate share|reg\.?\s*(?:39|74|57)|trading window closure|closure of trading window/i.test(textToInspect));
             if (isPureAdminPaperwork) continue;
-
-
-
             catalystAlerter.dispatchNewFilingAlerts([{
-
               id: item.id || ('RSS:' + sym + ':' + item.pubDate),
-
               symbol: sym,
-
               materiality: mat,
-
               direction: item.direction,
-
               bias: item.bias,
-
               confidence: item.confidence,
-
               targetMovePct: item.targetMovePct,
-
               title: item.title,
-
               text: item.description,
-
               url: item.link,
-
               ts: new Date(item.pubDate).getTime(),
-
               firstSeenAt: new Date(item.receivedAt).getTime()
-
             }], {
-
               getLtp: (s) => liveMinuteEngine && liveMinuteEngine.prevPrice ? liveMinuteEngine.prevPrice.get(s) : null,
-
               getQuote: getLiveQuoteForAlerter
-
             }).catch(() => {});
-
           }
-
         }
-
       } catch (_) {}
-
-    }, newsIngestion.CONFIG.rssPollInterval || 2000).unref();
-
+    }, newsIngestion.CONFIG.rssPollInterval || 10000).unref();
   }).catch(() => {});
-
-  console.log('[News] parallel NSE+BSE high-speed news wire armed (2s cadence) outputting to live_news.json');
-
+  console.log('[News] parallel NSE+BSE high-speed news wire armed (10s cadence) outputting to live_news.json');
 } catch (e) {
-
   console.warn('[News] fast parallel wire init warning:', e.message);
-
 }
-
-
-
-// Arm fast Google News polling for breaking corporate headlines (every 3 minutes)
 
 try {
 
@@ -8930,13 +9565,16 @@ try {
 
   setInterval(pollGoogle, 15 * 1000).unref(); // 15s fast Google News wire
 
-} catch (_) {}
+} catch (e) {
+  console.warn('[News] fastGoogleNews init warning:', e.message);
+}
+
 
 
 
 // ---------------------------------------------------------------------------
 
-// WHICH STOCK LEANS UP OR DOWN ON THE NEWS — with the MEASURED reliability of
+// WHICH STOCK LEANS UP OR DOWN ON THE NEWS â€” with the MEASURED reliability of
 
 // the tag beside it, so a lean is never shown without the base rate that earned
 
@@ -8946,13 +9584,13 @@ try {
 
 // stock actually did: UP tags were right 58.6% of the news day (+0.81% mean),
 
-// DOWN 63.0% (−1.21%), NEUTRAL a coin flip as it should be. After the tagger
+// DOWN 63.0% (âˆ’1.21%), NEUTRAL a coin flip as it should be. After the tagger
 
 // fixes the best (category, direction) classes are stronger still (results
 
-// DOWN 65.4%, deals DOWN 80.0% on n=35), and it is THOSE classes — hit rate
+// DOWN 65.4%, deals DOWN 80.0% on n=35), and it is THOSE classes â€” hit rate
 
-// ≥ 55% on ≥ 30 measured events — that may produce a lean. Everything else
+// â‰¥ 55% on â‰¥ 30 measured events â€” that may produce a lean. Everything else
 
 // stays a headline, and macro stories (oil/war/fed) are reported as market
 
@@ -9055,6 +9693,24 @@ app.get('/api/news/reaction', (req, res) => {
 
   res.json(reaction);
 
+});
+
+// Flash News & Stock Reaction Review Database
+const reactionDbModule = require('./common/news/reactionDatabase');
+
+app.get('/api/news/reaction-database', (req, res) => {
+  try {
+    const data = reactionDbModule.getReactionDatabase({
+      search: req.query.search,
+      category: req.query.category,
+      verdict: req.query.verdict,
+      limit: req.query.limit
+    });
+    res.json(data);
+  } catch (err) {
+    console.error('[API /api/news/reaction-database Error]', err);
+    res.status(500).json({ ok: false, error: err.message });
+  }
 });
 
 
@@ -9167,7 +9823,7 @@ app.get('/api/:broker/positions/strict', getBroker, async (req, res) => {
 
 
 
-// Angel One only — Groww doesn't expose a funds endpoint in these adapters
+// Angel One only â€” Groww doesn't expose a funds endpoint in these adapters
 
 app.get('/api/:broker/funds', getBroker, async (req, res) => {
 
@@ -9199,11 +9855,11 @@ app.get('/api/:broker/funds', getBroker, async (req, res) => {
 
 let _mfRefreshRunning = false;
 
-// GET /api/mutual-funds/data-quality — open validation flags + source health
+// GET /api/mutual-funds/data-quality â€” open validation flags + source health
 
 
 
-// GET /api/mutual-funds/scheme-nav-series/:schemeId — NAV series for a single scheme (graph overlay)
+// GET /api/mutual-funds/scheme-nav-series/:schemeId â€” NAV series for a single scheme (graph overlay)
 
 
 
@@ -9383,7 +10039,7 @@ app.post('/api/:broker/orders', getBroker, async (req, res) => {
 
 
 
-// POST /api/:broker/orders/bracket — SIZE, BUY, AND ATTACH THE STOP AND TARGET IN ONE PRESS.
+// POST /api/:broker/orders/bracket â€” SIZE, BUY, AND ATTACH THE STOP AND TARGET IN ONE PRESS.
 
 //
 
@@ -9391,9 +10047,9 @@ app.post('/api/:broker/orders', getBroker, async (req, res) => {
 
 // seconds late or not at all, and "not at all" is a live position nobody is guarding. This route
 
-// runs the whole press: the live RMS balance decides the size (under ₹3,000 the whole balance is
+// runs the whole press: the live RMS balance decides the size (under â‚¹3,000 the whole balance is
 
-// the position, above it the per-trade risk budget binds — see common/risk/positionSizing.js), the
+// the position, above it the per-trade risk budget binds â€” see common/risk/positionSizing.js), the
 
 // entry is sent, and once it fills an Angel One GTT OCO rule carries the stop and the target,
 
@@ -9419,7 +10075,7 @@ app.post('/api/:broker/orders/bracket', getBroker, async (req, res) => {
 
       return res.status(501).json({
 
-        error: 'Bracket orders are available for Angel One only — no GTT client for this broker.',
+        error: 'Bracket orders are available for Angel One only â€” no GTT client for this broker.',
 
         stage: 'deps',
 
@@ -9483,7 +10139,7 @@ app.post('/api/:broker/orders/bracket', getBroker, async (req, res) => {
 
       if (!sized.ok) {
 
-        // A proposal that cannot be sized is not offered at all — a button that can only fail is
+        // A proposal that cannot be sized is not offered at all â€” a button that can only fail is
 
         // worse than no button, and the reason is more useful than a message nobody can act on.
 
@@ -9571,7 +10227,7 @@ app.post('/api/:broker/orders/bracket', getBroker, async (req, res) => {
 
         delivery: delivered,
 
-        problems: delivered.ok ? undefined : ['the proposal could not be sent to Telegram: ' + (delivered.reason || 'unknown') + ' — nothing was placed'],
+        problems: delivered.ok ? undefined : ['the proposal could not be sent to Telegram: ' + (delivered.reason || 'unknown') + ' â€” nothing was placed'],
 
       });
 
@@ -9579,7 +10235,7 @@ app.post('/api/:broker/orders/bracket', getBroker, async (req, res) => {
 
 
 
-    // `dryRun` runs the identical path — funds, sizing, geometry — and stops before a rupee moves,
+    // `dryRun` runs the identical path â€” funds, sizing, geometry â€” and stops before a rupee moves,
 
     // so the modal can show the broker-bound quantity rather than a second calculation.
 
@@ -9603,7 +10259,7 @@ app.post('/api/:broker/orders/bracket', getBroker, async (req, res) => {
 
 // ===========================================================================
 
-// CONFIRM FIRST — THE OTHER HALF OF THE PRESS.
+// CONFIRM FIRST â€” THE OTHER HALF OF THE PRESS.
 
 // ===========================================================================
 
@@ -9633,33 +10289,33 @@ function bracketDepsFor(broker, brokerOptions) {
 
 
 
-/** The one-line summary a message edits itself into, so a stale ✅ cannot be tapped again by sight. */
+/** The one-line summary a message edits itself into, so a stale âœ… cannot be tapped again by sight. */
 
 function outcomeLine(approval, exec) {
 
-  if (!exec) return '❌ Dropped — no order was placed.';
+  if (!exec) return 'âŒ Dropped â€” no order was placed.';
 
   if (exec.ok) {
 
     const p = approval.proposal || {};
 
-    return '✅ Ordered ' + (exec.quantity || p.quantity) + ' ' + (p.symbol || '') +
+    return 'âœ… Ordered ' + (exec.quantity || p.quantity) + ' ' + (p.symbol || '') +
 
-      (exec.entryOrder && exec.entryOrder.orderId ? ' — order ' + exec.entryOrder.orderId : '') +
+      (exec.entryOrder && exec.entryOrder.orderId ? ' â€” order ' + exec.entryOrder.orderId : '') +
 
-      (exec.protection && exec.protection.ruleId ? ' · stop+target attached (' + exec.protection.ruleId + ')' : '');
+      (exec.protection && exec.protection.ruleId ? ' Â· stop+target attached (' + exec.protection.ruleId + ')' : '');
 
   }
 
   if (exec.stage === 'protection') {
 
-    return '⚠️ <b>ENTRY IS LIVE AND UNPROTECTED.</b> ' + ((exec.problems || [])[0] || '') +
+    return 'âš ï¸ <b>ENTRY IS LIVE AND UNPROTECTED.</b> ' + ((exec.problems || [])[0] || '') +
 
       '\n' + ((exec.problems || [])[1] || '');
 
   }
 
-  return '⛔ <b>Not placed</b> (' + (exec.stage || 'refused') + '): ' + ((exec.problems || [])[0] || 'no reason given');
+  return 'â›” <b>Not placed</b> (' + (exec.stage || 'refused') + '): ' + ((exec.problems || [])[0] || 'no reason given');
 
 }
 
@@ -9683,7 +10339,7 @@ async function placeApprovedProposal(approval) {
 
   if (!broker) {
 
-    return { ok: false, stage: 'deps', problems: ['broker ' + brokerName + ' is not active — nothing was placed'] };
+    return { ok: false, stage: 'deps', problems: ['broker ' + brokerName + ' is not active â€” nothing was placed'] };
 
   }
 
@@ -9719,7 +10375,7 @@ async function placeApprovedProposal(approval) {
 
 /**
 
- * Answer a proposal — from Telegram or from the page. Returns before/after so both callers can
+ * Answer a proposal â€” from Telegram or from the page. Returns before/after so both callers can
 
  * report the same thing. A second answer is refused by the store, never acted on.
 
@@ -9791,7 +10447,7 @@ async function answerApproval(id, decision, { channel = 'api', message = null } 
 
 
 
-// The pending list — what the page polls after a press, so "sent to your phone" is observable
+// The pending list â€” what the page polls after a press, so "sent to your phone" is observable
 
 // from the page rather than only from the chat.
 
@@ -9851,7 +10507,7 @@ app.post('/api/orders/approvals/:id', async (req, res) => {
 
  * Boot the Telegram listener. Silent no-op when the bot is not configured, because a machine with
 
- * no alerts set up must still run — the page's own confirm button is then the only way to answer.
+ * no alerts set up must still run â€” the page's own confirm button is then the only way to answer.
 
  */
 
@@ -9863,7 +10519,7 @@ function startApprovalListener() {
 
   if (!cfg.botToken || !cfg.chatId) {
 
-    console.log('[telegramApprovals] no bot token/chat id — approvals can only be answered from the page.');
+    console.log('[telegramApprovals] no bot token/chat id â€” approvals can only be answered from the page.');
 
     return;
 
@@ -9903,13 +10559,13 @@ function startApprovalListener() {
 
           const list = pending.length
 
-            ? 'Waiting: ' + pending.map((p) => p.id + ' ' + p.proposal.symbol).join(', ') + ' — reply "yes <id>".'
+            ? 'Waiting: ' + pending.map((p) => p.id + ' ' + p.proposal.symbol).join(', ') + ' â€” reply "yes <id>".'
 
             : 'There is no proposal waiting.';
 
           try {
 
-            await telegramConfig.sendPhoneNotificationNow('ℹ️ ' + list);
+            await telegramConfig.sendPhoneNotificationNow('â„¹ï¸ ' + list);
 
           } catch (e) {
 
@@ -9943,7 +10599,7 @@ function startApprovalListener() {
 
     // `maybeAnswer` returns null for anything else, so the older P&L handler still owns "holdings"
 
-    // and "pnl" — one stream, two vocabularies, no competing poller.
+    // and "pnl" â€” one stream, two vocabularies, no competing poller.
 
     onText: async (message) => {
 
@@ -9973,7 +10629,7 @@ function startApprovalListener() {
 
 
 
-// GET /api/:broker/gtt/rules — IS THE OPEN POSITION ACTUALLY PROTECTED?
+// GET /api/:broker/gtt/rules â€” IS THE OPEN POSITION ACTUALLY PROTECTED?
 
 //
 
@@ -9983,7 +10639,7 @@ function startApprovalListener() {
 
 // entry, and neither shows the leg that is supposed to get you out. So the one question that matters
 
-// after a press — "is this guarded?" — could only be answered by logging in to Angel's own UI.
+// after a press â€” "is this guarded?" â€” could only be answered by logging in to Angel's own UI.
 
 //
 
@@ -10073,7 +10729,7 @@ app.get('/api/:broker/gtt/rules', getBroker, async (req, res) => {
 
       // UNKNOWN IS NOT SAFE. When the position book could not be read, `open` is empty and an
 
-      // empty `unprotectedSymbols` would read as "everything is protected" — the worst possible
+      // empty `unprotectedSymbols` would read as "everything is protected" â€” the worst possible
 
       // way to be wrong about a stop. null means "could not check"; [] means "checked, all good".
 
@@ -10085,7 +10741,7 @@ app.get('/api/:broker/gtt/rules', getBroker, async (req, res) => {
 
         : (unprotectedSymbols.length
 
-          ? 'these positions have NO GTT rule at the broker — nothing will close them if you are not watching'
+          ? 'these positions have NO GTT rule at the broker â€” nothing will close them if you are not watching'
 
           : null),
 
@@ -10257,7 +10913,7 @@ const angelMarketQuote = require('./angelone/marketQuote');
 
 // Either broker also accepts: { watch: ['NIFTY','BANKNIFTY','GOLD','SILVER'] }
 
-// — auto-resolves indices/nearest-expiry MCX futures/equities via the
+// â€” auto-resolves indices/nearest-expiry MCX futures/equities via the
 
 // instrument master instead of you looking up tokens by hand.
 
@@ -10321,7 +10977,7 @@ app.post('/api/:broker/live/subscribe', getBroker, (req, res) => {
 
       // endpoint with `mode: 3` on the default id therefore re-binds the INDEX subscription to
 
-      // SNAP_QUOTE — silently changing the mode of a feed three other consumers depend on. An
+      // SNAP_QUOTE â€” silently changing the mode of a feed three other consumers depend on. An
 
       // explicit mode gets its own id, so this route can only ever ADD a subscription.
 
@@ -10379,7 +11035,7 @@ app.get('/api/:broker/live/stream', getBroker, (req, res) => {
 
   // EventEmitter listener propagates out of the socket's message handler, so the stream
 
-  // produced nothing at all and looked exactly like "Angel One is not connecting" — while
+  // produced nothing at all and looked exactly like "Angel One is not connecting" â€” while
 
   // the socket was in fact open and delivering ticks. Each tick is now guarded, and a bad
 
@@ -10445,7 +11101,7 @@ app.get('/api/:broker/live/stream', getBroker, (req, res) => {
 
 // Server-Sent Events stream of order updates (fills, rejections, etc.)
 
-// for a broker — separate from the price ticks above. Opens the
+// for a broker â€” separate from the price ticks above. Opens the
 
 // underlying feed (WebSocket for Angel One, polling for Groww) on first
 
@@ -10499,7 +11155,7 @@ app.get('/api/:broker/orders/stream', getBroker, (req, res) => {
 
 // ---- Ledger: trades, funds, MTF (data the broker APIs don't track) ----
 
-// :broker here is just a label for filtering — not validated against
+// :broker here is just a label for filtering â€” not validated against
 
 // getBroker/live login, since you can backfill historical trades for a
 
@@ -10545,7 +11201,7 @@ app.get('/api/:broker/ledger/trades', (req, res) => {
 
 
 
-// Mark a position (MTF or otherwise) closed — stops MTF interest accrual.
+// Mark a position (MTF or otherwise) closed â€” stops MTF interest accrual.
 
 app.post('/api/:broker/ledger/trades/:id/close', (req, res) => {
 
@@ -10647,7 +11303,7 @@ app.delete('/api/:broker/ledger/funds/:id', (req, res) => {
 
 
 
-// On-demand charge estimate for a trade not yet recorded — e.g. to show
+// On-demand charge estimate for a trade not yet recorded â€” e.g. to show
 
 // "estimated charges" before confirming an order.
 
@@ -10669,7 +11325,7 @@ app.post('/api/:broker/ledger/estimate-charges', (req, res) => {
 
 
 
-// POST /api/:broker/ledger/holding-settings — update buy date & MTF ratio for a holding
+// POST /api/:broker/ledger/holding-settings â€” update buy date & MTF ratio for a holding
 
 app.post('/api/:broker/ledger/holding-settings', (req, res) => {
 
@@ -10803,7 +11459,7 @@ let portfolioCacheTime = 0;
 
 // PORTFOLIO REFRESH POLICY (user rule): holdings/MF are position data, not trading
 
-// data — no intraday polling. Fetch once, then only refresh at/after 15:15 IST
+// data â€” no intraday polling. Fetch once, then only refresh at/after 15:15 IST
 
 // (market close, when no trade can be missed). Before 15:15 the cache is served
 
@@ -10825,9 +11481,9 @@ function portfolioCacheFresh() {
 
   const cutoff = new Date(now); cutoff.setHours(15, 15, 0, 0);
 
-  if (now >= cutoff) return portfolioCacheTime >= cutoff.getTime(); // past 15:15 → need a fetch from after 15:15 today
+  if (now >= cutoff) return portfolioCacheTime >= cutoff.getTime(); // past 15:15 â†’ need a fetch from after 15:15 today
 
-  return portfolioCacheTime >= new Date(now).setHours(0, 0, 0, 0); // before 15:15 → today's fetch is enough
+  return portfolioCacheTime >= new Date(now).setHours(0, 0, 0, 0); // before 15:15 â†’ today's fetch is enough
 
 }
 
@@ -10881,7 +11537,7 @@ app.get('/api/portfolio', async (req, res) => {
 
             angelCash = Number(funds.net);
 
-            console.log(`[Server] Live Angel One RMS Cash Balance fetched: ₹${angelCash}`);
+            console.log(`[Server] Live Angel One RMS Cash Balance fetched: â‚¹${angelCash}`);
 
           }
 
@@ -10921,7 +11577,7 @@ app.get('/api/portfolio', async (req, res) => {
 
             app.set('angelSession', brokers.angelone.session);
 
-            console.log('[Server] Angel One relogged in after holdings 403 — retrying holdings');
+            console.log('[Server] Angel One relogged in after holdings 403 â€” retrying holdings');
 
             angelRows = await portfolioService.getAngelPortfolio(brokers.angelone.session);
 
@@ -11047,7 +11703,7 @@ try { initScheduler(); } catch (e) { console.warn('Scheduler init warning:', e.m
 
 
 
-// ---- WHAT THE LIVE SESSION IS, DECLARED AT BOOT — NOT AS A SIDE EFFECT OF A LOGIN ----
+// ---- WHAT THE LIVE SESSION IS, DECLARED AT BOOT â€” NOT AS A SIDE EFFECT OF A LOGIN ----
 
 //
 
@@ -11057,7 +11713,7 @@ try { initScheduler(); } catch (e) { console.warn('Scheduler init warning:', e.m
 
 // It used to be armed from inside `armOrderflowCapture`, which only runs after a successful Angel
 
-// One login. On 2026-10-19 the login failed with a 403, so the arming never happened — and the
+// One login. On 2026-10-19 the login failed with a 403, so the arming never happened â€” and the
 
 // board would have reported "off" all day for a reason that had nothing to do with the strategy.
 
@@ -11069,7 +11725,7 @@ try { initScheduler(); } catch (e) { console.warn('Scheduler init warning:', e.m
 
 // put these calls on the board: only this process says yes. The caps are the 2026-10-19 review's
 
-// condition for re-arming an unverified prototype — at most 3 of the 6 board slots, at most 12
+// condition for re-arming an unverified prototype â€” at most 3 of the 6 board slots, at most 12
 
 // calls a session (counted from the day's own book, so a restart cannot reset it), and every
 
@@ -11095,19 +11751,19 @@ if (process.env.GB_OF_MOMENTUM_LIVE === '1') {
 
 } else {
 
-  console.log('[server] OF_MOMENTUM left disarmed by GB_OF_MOMENTUM_LIVE=0 — verified setups only (GB01, GB03a).');
+  console.log('[server] OF_MOMENTUM left disarmed by GB_OF_MOMENTUM_LIVE=0 â€” verified setups only (GB01, GB03a).');
 
 }
 
 
 
-// THE BOT LISTENS TOO — /calls, /book, /status, /why.
+// THE BOT LISTENS TOO â€” /calls, /book, /status, /why.
 
 //
 
-// Alerts were one-way, so the one question that mattered on 2026-10-19 — "the phone shows calls,
+// Alerts were one-way, so the one question that mattered on 2026-10-19 â€” "the phone shows calls,
 
-// the page shows none, which is right?" — could only be asked from a laptop. The inbox answers
+// the page shows none, which is right?" â€” could only be asked from a laptop. The inbox answers
 
 // from the engines this process is running, not from a copy of the page.
 
@@ -11157,7 +11813,7 @@ function boardInbox() {
 
 /**
 
- * THE BOT LISTENS TOO — /calls, /book, /status, /why.
+ * THE BOT LISTENS TOO â€” /calls, /book, /status, /why.
 
  *
 
@@ -11167,7 +11823,7 @@ function boardInbox() {
 
  * poller here would make BOTH miss messages (409 Conflict). The commands are therefore answered
 
- * from that same hook — see `startApprovalListener` — and this function only starts a poller of
+ * from that same hook â€” see `startApprovalListener` â€” and this function only starts a poller of
 
  * its own in the one case where nobody else is polling: a valid token with no chat linked yet, so
 
@@ -11183,7 +11839,7 @@ function startTelegramInbox() {
 
   if (cfg.chatId) {
 
-    console.log('[telegram-inbox] commands ready on the approval poller — /calls /book /status /why');
+    console.log('[telegram-inbox] commands ready on the approval poller â€” /calls /book /status /why');
 
     return;
 
@@ -11233,7 +11889,7 @@ try {
 
     // Auto-build if missing (e.g. on Render cold start)
 
-    console.log('[server] stock_holdings.db missing — building from MF data...');
+    console.log('[server] stock_holdings.db missing â€” building from MF data...');
 
     try {
 
@@ -11305,7 +11961,7 @@ try {
 
 
 
-// GET /api/stock-holdings — All stocks with fund counts
+// GET /api/stock-holdings â€” All stocks with fund counts
 
 app.get('/api/stock-holdings', (req, res) => {
 
@@ -11371,7 +12027,7 @@ app.get('/api/stock-holdings', (req, res) => {
 
 
 
-// GET /api/stock-holdings/:stockId — Which funds hold this stock
+// GET /api/stock-holdings/:stockId â€” Which funds hold this stock
 
 app.get('/api/stock-holdings/:stockId', (req, res) => {
 
@@ -11417,7 +12073,7 @@ app.get('/api/stock-holdings/:stockId', (req, res) => {
 
 
 
-// GET /api/stock-holdings/sectors — List all sectors with counts
+// GET /api/stock-holdings/sectors â€” List all sectors with counts
 
 app.get('/api/stock-holdings/sectors/list', (req, res) => {
 
@@ -11449,7 +12105,7 @@ app.get('/api/stock-holdings/sectors/list', (req, res) => {
 
 
 
-// GET /api/fii-dii/daily — FII/DII daily trading activity
+// GET /api/fii-dii/daily â€” FII/DII daily trading activity
 
 app.get('/api/fii-dii/daily', (req, res) => {
 
@@ -11479,7 +12135,7 @@ app.get('/api/fii-dii/daily', (req, res) => {
 
 
 
-// GET /api/fii-dii/shareholding — Company shareholding patterns
+// GET /api/fii-dii/shareholding â€” Company shareholding patterns
 
 app.get('/api/fii-dii/shareholding', (req, res) => {
 
@@ -11527,7 +12183,7 @@ app.get('/api/fii-dii/shareholding', (req, res) => {
 
 
 
-// GET /api/fii-dii/investors — Individual significant investors
+// GET /api/fii-dii/investors â€” Individual significant investors
 
 app.get('/api/fii-dii/investors', (req, res) => {
 
@@ -11569,7 +12225,7 @@ app.get('/api/fii-dii/investors', (req, res) => {
 
 
 
-// GET /api/fii-dii/investors/:investorId/holdings — Holdings of a specific investor
+// GET /api/fii-dii/investors/:investorId/holdings â€” Holdings of a specific investor
 
 app.get('/api/fii-dii/investors/:investorId/holdings', (req, res) => {
 
@@ -11597,7 +12253,7 @@ app.get('/api/fii-dii/investors/:investorId/holdings', (req, res) => {
 
 
 
-// GET /api/fii-dii/status — Source status for monitoring
+// GET /api/fii-dii/status â€” Source status for monitoring
 
 app.get('/api/fii-dii/status', (req, res) => {
 
@@ -11619,7 +12275,7 @@ app.get('/api/fii-dii/status', (req, res) => {
 
 
 
-// ─── Section 4: International AMCs ───────────────────────────────
+// â”€â”€â”€ Section 4: International AMCs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 app.get('/api/fii-dii/international-amcs', (req, res) => {
 
@@ -11651,7 +12307,7 @@ app.get('/api/fii-dii/international-amcs', (req, res) => {
 
 
 
-// ─── Section 5: International Funds / ETFs ───────────────────────
+// â”€â”€â”€ Section 5: International Funds / ETFs â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 app.get('/api/fii-dii/international-funds', (req, res) => {
 
@@ -11709,7 +12365,7 @@ app.get('/api/fii-dii/international-funds/:fundId/holdings', (req, res) => {
 
 
 
-// ─── Section 6: Key Investors ────────────────────────────────────
+// â”€â”€â”€ Section 6: Key Investors â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 app.get('/api/fii-dii/key-investors', (req, res) => {
 
@@ -11769,7 +12425,7 @@ app.get('/api/fii-dii/key-investors/:investorId/holdings', (req, res) => {
 
 
 
-// ─── Section 7: Promoters / Strategic Holders ─────────────────────
+// â”€â”€â”€ Section 7: Promoters / Strategic Holders â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 app.get('/api/fii-dii/promoters', (req, res) => {
 
@@ -11829,7 +12485,7 @@ app.get('/api/fii-dii/promoters/:promoterId/holdings', (req, res) => {
 
 
 
-// ─── Company Master ──────────────────────────────────────────────
+// â”€â”€â”€ Company Master â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
 app.get('/api/fii-dii/companies', (req, res) => {
 
@@ -11891,7 +12547,7 @@ app.get('/api/fii-dii/companies/:companyId/all-holders', (req, res) => {
 
 
 
-// ---- HDFC Mutual Fund Scheme Data (from SQLite — real scheme-level data) ----
+// ---- HDFC Mutual Fund Scheme Data (from SQLite â€” real scheme-level data) ----
 
 hdfcMfDb = hdfcMfDb || require("./db/mutualFunds");
 
@@ -11905,11 +12561,11 @@ hdfcMfDb = hdfcMfDb || require("./db/mutualFunds");
 
 
 
-// GET /api/mutual-funds/all — List ALL AMC schemes with summary (multi-AMC endpoint)
+// GET /api/mutual-funds/all â€” List ALL AMC schemes with summary (multi-AMC endpoint)
 
 
 
-// GET /api/mutual-funds/all-schemes-summary — Lightweight summary for Smart Money page
+// GET /api/mutual-funds/all-schemes-summary â€” Lightweight summary for Smart Money page
 
 app.get('/api/mutual-funds/all-schemes-summary', (req, res) => {
 
@@ -12067,7 +12723,7 @@ app.get('/api/mutual-funds/all', (req, res) => {
 
 
 
-// GET /api/mutual-funds/amcs — List all AMCs with scheme counts
+// GET /api/mutual-funds/amcs â€” List all AMCs with scheme counts
 
 app.get('/api/mutual-funds/amcs', (req, res) => {
 
@@ -12107,7 +12763,7 @@ app.get('/api/mutual-funds/amcs', (req, res) => {
 
 
 
-// POST /api/mutual-funds/run-all — Trigger multi-AMC import pipeline
+// POST /api/mutual-funds/run-all â€” Trigger multi-AMC import pipeline
 
 let allAmcPipelineRunning = false;
 
@@ -12147,7 +12803,7 @@ app.post('/api/mutual-funds/run-all', async (req, res) => {
 
 
 
-// GET /api/mutual-funds/hdfc — List all HDFC schemes with summary
+// GET /api/mutual-funds/hdfc â€” List all HDFC schemes with summary
 
 // Auto-triggers pipeline if database is empty
 
@@ -12183,7 +12839,7 @@ app.get('/api/mutual-funds/hdfc', (req, res) => {
 
       const reason = schemeCount === 0 ? 'empty' : 'stale (>1 day old)';
 
-      console.log('[server] HDFC MF DB ' + reason + ' — auto-refreshing from Groww...');
+      console.log('[server] HDFC MF DB ' + reason + ' â€” auto-refreshing from Groww...');
 
       const { main: runGrowwPipeline } = require('./scripts/hdfc/importGrowwEquity');
 
@@ -12253,7 +12909,7 @@ app.get('/api/mutual-funds/hdfc', (req, res) => {
 
 
 
-// GET /api/mutual-funds/hdfc/data-status — Data integrity report
+// GET /api/mutual-funds/hdfc/data-status â€” Data integrity report
 
 app.get('/api/mutual-funds/hdfc/data-status', (req, res) => {
 
@@ -12273,7 +12929,7 @@ app.get('/api/mutual-funds/hdfc/data-status', (req, res) => {
 
 
 
-// POST /api/mutual-funds/hdfc/run-pipeline — Trigger HDFC data import
+// POST /api/mutual-funds/hdfc/run-pipeline â€” Trigger HDFC data import
 
 let hdfcPipelineRunning = false;
 
@@ -12315,7 +12971,7 @@ app.post('/api/mutual-funds/hdfc/run-pipeline', async (req, res) => {
 
 
 
-// GET /api/mutual-funds/hdfc/:schemeId — Full scheme profile with latest holdings
+// GET /api/mutual-funds/hdfc/:schemeId â€” Full scheme profile with latest holdings
 
 app.get('/api/mutual-funds/hdfc/:schemeId', (req, res) => {
 
@@ -12343,7 +12999,7 @@ app.get('/api/mutual-funds/hdfc/:schemeId', (req, res) => {
 
 
 
-// GET /api/mutual-funds/hdfc/:schemeId/holdings — Full holdings for a specific month
+// GET /api/mutual-funds/hdfc/:schemeId/holdings â€” Full holdings for a specific month
 
 app.get('/api/mutual-funds/hdfc/:schemeId/holdings', (req, res) => {
 
@@ -12425,7 +13081,7 @@ app.get('/api/mutual-funds/hdfc/:schemeId/holdings', (req, res) => {
 
 
 
-// GET /api/mutual-funds/hdfc/:schemeId/months — List available portfolio months
+// GET /api/mutual-funds/hdfc/:schemeId/months â€” List available portfolio months
 
 app.get('/api/mutual-funds/hdfc/:schemeId/months', (req, res) => {
 
@@ -12457,7 +13113,7 @@ app.get('/api/mutual-funds/hdfc/:schemeId/months', (req, res) => {
 
 
 
-// GET /api/mutual-funds/hdfc/:schemeId/nav-history — NAV chart from portfolio date to today
+// GET /api/mutual-funds/hdfc/:schemeId/nav-history â€” NAV chart from portfolio date to today
 
 app.get('/api/mutual-funds/hdfc/:schemeId/nav-history', async (req, res) => {
 
@@ -12595,7 +13251,7 @@ app.get('/api/mutual-funds/hdfc/:schemeId/nav-history', async (req, res) => {
 
 
 
-// POST /api/mutual-funds/hdfc/track-nav — Trigger daily NAV tracking
+// POST /api/mutual-funds/hdfc/track-nav â€” Trigger daily NAV tracking
 
 app.post('/api/mutual-funds/hdfc/track-nav', async (req, res) => {
 
@@ -12865,7 +13521,7 @@ async function start() {
 
     (err) => console.error('[server] instrument master load failed:', err.message)
 
-  ); // deliberately not awaited — server starts serving immediately, instrument search just 503s until this resolves
+  ); // deliberately not awaited â€” server starts serving immediately, instrument search just 503s until this resolves
 
 
 
@@ -12891,7 +13547,7 @@ async function start() {
 
 
 
-  // ONE SERVER, ONE BOOK — SINGLE-INSTANCE GUARD.
+  // ONE SERVER, ONE BOOK â€” SINGLE-INSTANCE GUARD.
 
   // Every Telegram defect the channel showed on 2026-10-13 traces to CONCURRENT Server.js
 
@@ -12899,7 +13555,7 @@ async function start() {
 
   // ~11:08 IST) and `logs/server_reorg.log` (armed from ~11:09 IST) overlap, and the channel
 
-  // shows the fingerprints of that overlap — NEW CALL / exit pairs seconds apart with
+  // shows the fingerprints of that overlap â€” NEW CALL / exit pairs seconds apart with
 
   // DIVERGENT breadth and book values (two engines scanning the same tape independently),
 
@@ -12964,7 +13620,7 @@ async function start() {
         const prev = fs.existsSync(serverLockPath) ? JSON.parse(fs.readFileSync(serverLockPath, 'utf8')) : null;
         const prevPid = prev && Number(prev.pid);
         if (prevPid && prevPid !== process.pid) {
-          console.warn(`[server] ⚠️ Detected previous instance (PID ${prevPid}) on port ${port}. Gracefully taking over...`);
+          console.warn(`[server] âš ï¸ Detected previous instance (PID ${prevPid}) on port ${port}. Gracefully taking over...`);
           if (process.platform === 'win32') {
             const { execSync } = require('child_process');
             execSync(`taskkill /F /PID ${prevPid} /T`, { stdio: 'ignore' });
@@ -13012,7 +13668,7 @@ async function start() {
   // (with auto-restart transports that becomes a crash-loop of half-running servers).
   const server = app.listen(port, host, () => {
     console.log(`[server] OpenAlgo single server listening on http://${host}:${port}`);
-    console.log(`[server] active brokers: ${Object.keys(brokers).join(', ') || '(none — check ANGEL_ENABLED/GROWW_ENABLED)'}`);
+    console.log(`[server] active brokers: ${Object.keys(brokers).join(', ') || '(none â€” check ANGEL_ENABLED/GROWW_ENABLED)'}`);
     // Pre-load tape bars and activate 1-minute engine immediately on boot (does not require broker login)
     try {
       liveMinuteEngine.start().catch((e) => console.error('[liveMinuteEngine] boot start error:', e.message));
@@ -13041,7 +13697,7 @@ async function start() {
 
   server.on('error', (err) => {
     if (err && err.code === 'EADDRINUSE') {
-      console.error(`[server] FATAL: port ${port} is already bound — another server (or a non-node holder) has it. Refusing to half-run; exiting.`);
+      console.error(`[server] FATAL: port ${port} is already bound â€” another server (or a non-node holder) has it. Refusing to half-run; exiting.`);
       process.exit(1);
     } else if (err) {
       console.error('[server] HTTP server error:', err);
@@ -13055,17 +13711,18 @@ async function start() {
 if (require.main === module) {
 
   start();
-
 }
-
-
 
 module.exports = { app, initBrokers, brokers };
 
-// GET /api/mutual-funds/metrics — Serve computed risk metrics for all schemes
+// GET /api/mutual-funds/metrics â€” Serve computed risk metrics for all schemes
 
 
 
 // DEBUG: Trigger NAV collection + metrics computation on Render
+
+
+
+
 
 

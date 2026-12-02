@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grow Better — Custom Multi-Strategy Quantitative Stock Scanner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,300..900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080f1c;
+      --card-bg: #0b1526;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #00c08b;
+      --accent-glow: rgba(0, 192, 139, 0.2);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --purple: #a855f7;
+      --yellow: #f59e0b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+    }
+
+    .scanner-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Mode Switcher */
+    .mode-switcher-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .mode-pills-bar {
+      display: inline-flex;
+      background: #0b1526;
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .mode-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #94a3b8;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .mode-pill:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .mode-pill.active {
+      color: #00c08b;
+      background: rgba(0, 192, 139, 0.12);
+      border: 1px solid rgba(0, 192, 139, 0.3);
+      box-shadow: 0 0 12px rgba(0, 192, 139, 0.15);
+    }
+
+    .feed-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--green-bg);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 6px 14px;
+      border-radius: 20px;
+    }
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--green);
+      border-radius: 50%;
+      animation: pulse 1.6s infinite;
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.9); opacity: 1; }
+      50% { transform: scale(1.2); opacity: 0.6; }
+      100% { transform: scale(0.9); opacity: 1; }
+    }
+
+    /* Page Header */
+    .page-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .page-title {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .page-subtitle {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Summary Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #64748b;
+    }
+    .stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      color: #fff;
+    }
+    .stat-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Preset Filters Bar */
+    .presets-container {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .presets-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .presets-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: #94a3b8;
+    }
+    .presets-pills-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .preset-chip {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .preset-chip:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+    .preset-chip.active {
+      background: rgba(0, 192, 139, 0.12);
+      border-color: var(--accent);
+      color: #00c08b;
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    /* Controls Bar */
+    .table-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .search-input-wrap {
+      position: relative;
+      width: 320px;
+      max-width: 100%;
+    }
+    .search-input-wrap input {
+      width: 100%;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 9px 14px 9px 36px;
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .search-input-wrap input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+      font-size: 14px;
+    }
+
+    /* Table */
+    .table-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    th {
+      background: #0a1322;
+      color: #64748b;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      white-space: nowrap;
+    }
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .sym-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .sym-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sym-sector {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .price-col {
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+    .text-green { color: var(--green); }
+    .text-red { color: var(--red); }
+
+    .delta-bar-wrap {
+      width: 90px;
+      height: 5px;
+      background: rgba(239, 68, 68, 0.4);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .delta-bar-fill {
+      height: 100%;
+      background: var(--green);
+    }
+
+    .setup-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(0, 192, 139, 0.1);
+      color: #00c08b;
+      border: 1px solid rgba(0, 192, 139, 0.25);
+    }
+
+    .rs-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+    }
+    .rs-leader {
+      background: rgba(16, 185, 129, 0.15);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .rs-mid {
+      background: rgba(245, 158, 11, 0.15);
+      color: #f59e0b;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .rs-low {
+      background: rgba(148, 163, 184, 0.1);
+      color: #94a3b8;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .action-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-action {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--card-border);
+      color: #cbd5e1;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.15s;
+    }
+    .btn-action:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+    .btn-mentor {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(5, 150, 105, 0.2) 100%);
+      border-color: rgba(168, 85, 247, 0.4);
+      color: #d8b4fe;
+    }
+    .btn-mentor:hover {
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.35) 0%, rgba(5, 150, 105, 0.35) 100%);
+      color: #fff;
+    }
+
+    .tick-flash-up {
+      animation: flash-green 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .tick-flash-down {
+      animation: flash-red 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    @keyframes flash-green {
+      0% { background-color: rgba(16, 185, 129, 0.35); }
+      100% { background-color: transparent; }
+    }
+    @keyframes flash-red {
+      0% { background-color: rgba(239, 68, 68, 0.35); }
+      100% { background-color: transparent; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scanner-container">
+    
+    <!-- Scanner Mode Switcher (replicates VolumeLens ScannerModeSwitcher) -->
+    <div class="mode-switcher-row">
+      <div class="mode-pills-bar">
+        <a href="/scanner?scan=sea" class="mode-pill" id="mode-sea">
+          <span>🎯</span> Sniper SEA
+        </a>
+        <a href="/scanner?scan=rocket" class="mode-pill" id="mode-rocket">
+          <span>🚀</span> Rocket Breakout
+        </a>
+        <a href="/custom-scanner" class="mode-pill active" id="mode-custom">
+          <span>⚙️</span> Custom Multi-Strategy
+        </a>
+        <a href="/delivery-scanner" class="mode-pill" id="mode-delivery">
+          <span>📦</span> Institutional Delivery
+        </a>
+      </div>
+
+      <div class="feed-status-badge">
+        <div class="pulse-dot"></div>
+        <span>Angel One 0ms WebSockets Active</span>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="page-header">
+      <h1 class="page-title">
+        <span>⚙️</span> Custom Multi-Strategy Quantitative Stock Scanner
+      </h1>
+      <p class="page-subtitle">
+        Authentic mathematical order flow models: 4-Quarter RS Rating vs NIFTY, Minervini SEPA Stage 2 Template, VCP Contractions, Bollinger Squeezes & CVD Divergence across 1,006 NSE equities.
+      </p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total NSE Universe</div>
+        <div class="stat-val" id="stat-scanned">1,006</div>
+        <div class="stat-sub">Liquid NSE equities tracked</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Matched Setups</div>
+        <div class="stat-val" style="color: var(--accent);" id="stat-matched">--</div>
+        <div class="stat-sub">Passing exact quantitative filters</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Minervini Stage 2 Leaders</div>
+        <div class="stat-val" style="color: var(--green);" id="stat-stage2">--</div>
+        <div class="stat-sub">50 > 150 > 200 EMA + RS > 70</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Execution Speed</div>
+        <div class="stat-val" style="color: var(--purple);" id="stat-exec-time">-- ms</div>
+        <div class="stat-sub">Server compute time</div>
+      </div>
+    </div>
+
+    <!-- Strategy Preset Filters -->
+    <div class="presets-container">
+      <div class="presets-header">
+        <div class="presets-title">Institutional Strategy Presets</div>
+        <div style="font-size: 12px; color: var(--text-muted);" id="preset-count-label">Executing mathematical filters via POST /custom-scanner/run</div>
+      </div>
+      <div class="presets-pills-wrap">
+        <button class="preset-chip active" data-preset="ALL">
+          <span>🌟</span> All Setups
+        </button>
+        <button class="preset-chip" data-preset="SEPA">
+          <span>🌊</span> Minervini Stage 2 (SEPA)
+        </button>
+        <button class="preset-chip" data-preset="ROCKET">
+          <span>🚀</span> Rocket Breakout (2x Vol)
+        </button>
+        <button class="preset-chip" data-preset="FRESH_52W">
+          <span>👑</span> Fresh 52W High
+        </button>
+        <button class="preset-chip" data-preset="BOLLINGER">
+          <span>🎯</span> Bollinger Squeeze (Coiled)
+        </button>
+        <button class="preset-chip" data-preset="SUPERTREND">
+          <span>⚡</span> SuperTrend Momentum
+        </button>
+        <button class="preset-chip" data-preset="ABSORPTION">
+          <span>🧱</span> Institutional Absorption
+        </button>
+        <button class="preset-chip" data-preset="CVD_DIV">
+          <span>📊</span> Bullish CVD Divergence
+        </button>
+        <button class="preset-chip" data-preset="GAP_UP">
+          <span>💥</span> Gap Up Movers
+        </button>
+        <button class="preset-chip" data-preset="MOMENTUM">
+          <span>⚡</span> Momentum Leaders (RS > 70)
+        </button>
+        <button class="preset-chip" data-preset="OVERSOLD">
+          <span>🛡️</span> Oversold Bounce (RSI < 38)
+        </button>
+        <button class="preset-chip" data-preset="PANIC">
+          <span>🩸</span> Panic 5-Day Dip (-15%, 50-DMA)
+        </button>
+      </div>
+    </div>
+
+    <!-- Table Controls -->
+    <div class="table-controls">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="symbol-search" placeholder="Search symbol or sector (e.g. INFY, IT, DBL)...">
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="font-size: 12px; color: var(--text-muted);">Sort by:</span>
+        <select id="sort-select" style="background: var(--card-bg); border: 1px solid var(--card-border); color: #fff; padding: 8px 12px; border-radius: 6px; font-size: 12px; outline: none;">
+          <option value="rs_rating">RS Rating vs NIFTY (99 → 1)</option>
+          <option value="volume_surge_ratio">Volume Surge Multiple (High → Low)</option>
+          <option value="change_pct">Change % (High → Low)</option>
+          <option value="delivery_percent">Delivery % (High → Low)</option>
+          <option value="sepa_score">SEPA Score (High → Low)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Data Table -->
+    <div class="table-card">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Symbol & Sector</th>
+              <th>LTP & Change</th>
+              <th>Volume Multiplier</th>
+              <th>Delivery % & Ratio</th>
+              <th>RS Rating (4-Qtr)</th>
+              <th>SEPA Stage 2</th>
+              <th>Buyer Delta (CVD)</th>
+              <th>Technicals</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="scanner-table-body">
+            <tr>
+              <td colspan="10" style="text-align: center; padding: 40px; color: #64748b;">
+                Computing Grow Better quantitative models across 1,006 NSE equities...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Include Global VolumeLens Sidebar & AI Mentor Engine -->
+  <script src="/js/volumelens-nav.js"></script>
+
+  <script>
+    const PRESET_FILTERS = {
+      ALL: [],
+      SEPA: [
+        { type: "is_stage2", operator: "equals", value: "yes" },
+        { type: "rs_rating", operator: "greater_than", value: 70 },
+        { type: "price_near_52w_high", operator: "within", value: 25 }
+      ],
+      ROCKET: [
+        { type: "volume_ratio", operator: "greater_than", value: 1.8 },
+        { type: "price_change_pct", operator: "greater_than", value: 1.5 }
+      ],
+      FRESH_52W: [
+        { type: "price_near_52w_high", operator: "within", value: 2.0 },
+        { type: "price_change_pct", operator: "greater_than", value: 0.5 },
+        { type: "volume_ratio", operator: "greater_than", value: 1.2 }
+      ],
+      BOLLINGER: [
+        { type: "bb_squeeze", operator: "equals", value: "yes" },
+        { type: "market_cap", operator: "greater_than", value: 500 }
+      ],
+      SUPERTREND: [
+        { type: "supertrend_direction", operator: "equals", value: "UP" },
+        { type: "price_above_ema", operator: "equals", value: "21" }
+      ],
+      ABSORPTION: [
+        { type: "delivery_ratio", operator: "greater_than", value: 1.2 },
+        { type: "delivery_percent", operator: "greater_than", value: 50 },
+        { type: "price_change_pct", operator: "greater_than", value: 0.5 }
+      ],
+      CVD_DIV: [
+        { type: "cvd_divergence", operator: "equals", value: "bullish" }
+      ],
+      GAP_UP: [
+        { type: "price_change_pct", operator: "greater_than", value: 2.0 },
+        { type: "volume_ratio", operator: "greater_than", value: 1.5 }
+      ],
+      MOMENTUM: [
+        { type: "momentum_score", operator: "greater_than", value: 65 },
+        { type: "rs_rating", operator: "greater_than", value: 70 }
+      ],
+      OVERSOLD: [
+        { type: "rsi", operator: "less_than", value: 38 },
+        { type: "volume_ratio", operator: "greater_than", value: 1.2 }
+      ],
+      // Measured on the bhavcopy panel, 2024-01..2026-11: +65.3 %, PF 2.53, 215 trades,
+      // win 60.9 %, max DD 14.0 %, positive in every year. It fires rarely (~6 a month),
+      // so an empty table here means no stock qualifies today, not a broken scanner.
+      // Matches the backtest preset panic_dip_15_50dma.
+      PANIC: [
+        { type: "perf_1w", operator: "less_than_equal", value: -15 },
+        { type: "above_ema50", operator: "is_true", value: 1 },
+        { type: "price", operator: "greater_than_equal", value: 50 },
+        { type: "turnover", operator: "greater_than_equal", value: 15 }
+      ]
+    };
+
+    let _activePreset = 'ALL';
+    let _allStocks = [];
+    let _liveQuotes = {};
+
+    async function fetchScannerData() {
+      try {
+        const filters = PRESET_FILTERS[_activePreset] || [];
+        const sortBy = document.getElementById('sort-select').value;
+
+        const res = await fetch('/custom-scanner/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            filters,
+            logic: 'AND',
+            page: 1,
+            pageSize: 2000,
+            sortBy,
+            sortDir: 'DESC',
+            timeframe: 'daily'
+          })
+        });
+
+        const json = await res.json();
+        if (json && json.success) {
+          _allStocks = json.results || [];
+          document.getElementById('stat-matched').textContent = json.total;
+          document.getElementById('stat-exec-time').textContent = json.execution_time_ms + ' ms';
+          const _lbl = document.getElementById('preset-count-label');
+          if (_activePreset === 'PANIC') {
+            _lbl.textContent = json.total
+              ? json.total + ' qualifying now \u00b7 this rule fires about 6 times a month'
+              : 'No stock qualifies today \u2014 a 15% weekly drop above the 50-DMA on Rs 15 Cr+ turnover is rare by design (~6 signals a month). An empty list is normal, not a broken scan.';
+          } else {
+            _lbl.textContent = 'Executing mathematical filters via POST /custom-scanner/run';
+          }
+
+          const stage2Count = _allStocks.filter(s => s.is_stage2).length;
+          document.getElementById('stat-stage2').textContent = stage2Count;
+
+          renderTable();
+        }
+      } catch (err) {
+        console.error('Fetch scanner data error:', err);
+      }
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('scanner-table-body');
+      const query = document.getElementById('symbol-search').value.toUpperCase().trim();
+      const sortBy = document.getElementById('sort-select').value;
+
+      let filtered = _allStocks.filter(s => {
+        if (!query) return true;
+        return s.symbol.includes(query) || (s.sector && s.sector.toUpperCase().includes(query)) || (s.name && s.name.toUpperCase().includes(query));
+      });
+
+      // Sort
+      filtered.sort((a, b) => {
+        const vA = a[sortBy] != null ? a[sortBy] : (a.indicators ? a.indicators[sortBy] : 0);
+        const vB = b[sortBy] != null ? b[sortBy] : (b.indicators ? b.indicators[sortBy] : 0);
+        return vB - vA;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="10" style="text-align: center; padding: 40px; color: #64748b;">
+              No stocks matched active quantitative filter "${_activePreset}".
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      let html = '';
+      filtered.forEach((s, idx) => {
+        const live = _liveQuotes[s.symbol];
+        const ltp = live && live.ltp > 0 ? live.ltp : s.current_price;
+        const changePct = live && live.changePct != null ? live.changePct : s.change_pct;
+        const isUp = changePct >= 0;
+
+        const rs = s.rs_rating || 50;
+        const rsClass = rs >= 80 ? 'rs-leader' : (rs >= 60 ? 'rs-mid' : 'rs-low');
+
+        const buyer = s.cvd ? s.cvd.buyer_ratio : 50;
+
+        html += `
+          <tr id="row-${s.symbol}">
+            <td style="color: #64748b; font-family: var(--font-mono); font-size: 12px;">${idx + 1}</td>
+            <td>
+              <div class="sym-col">
+                <span class="sym-name">
+                  ${s.symbol}
+                  ${s.is_stage2 ? '<span style="font-size: 9px; padding: 1px 5px; border-radius: 4px; background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.3);">Stage 2</span>' : ''}
+                </span>
+                <span class="sym-sector">${s.sector || 'Equities'}</span>
+              </div>
+            </td>
+            <td>
+              <div class="price-col">
+                <div style="font-size: 14px; color: #fff;">₹${Number(ltp).toFixed(2)}</div>
+                <div style="font-size: 11.5px;" class="${isUp ? 'text-green' : 'text-red'}">
+                  ${isUp ? '+' : ''}${Number(changePct).toFixed(2)}%
+                </div>
+              </div>
+            </td>
+            <td>
+              <div style="font-family: var(--font-mono); font-weight: 700; color: ${s.volume_surge_ratio >= 1.8 ? 'var(--green)' : '#fff'};">
+                ${s.volume_surge_ratio}x Vol
+              </div>
+              <div style="font-size: 11px; color: #64748b;">${(s.volume / 1e5).toFixed(1)}L shares</div>
+            </td>
+            <td>
+              <div style="font-family: var(--font-mono); font-weight: 700; color: ${s.delivery_percent >= 50 ? 'var(--accent)' : '#fff'};">
+                ${s.delivery_percent}%
+              </div>
+              <div style="font-size: 11px; color: #64748b;">${s.delivery_ratio}x 20d avg</div>
+            </td>
+            <td>
+              <div class="rs-badge ${rsClass}">
+                <span>★</span>
+                <span>${rs}</span>
+              </div>
+              <div style="font-size: 10px; color: #64748b; margin-top: 2px;">Percentile</div>
+            </td>
+            <td>
+              <div style="font-family: var(--font-mono); font-weight: 700; color: ${s.sepa_score >= 80 ? 'var(--green)' : '#cbd5e1'};">
+                ${s.sepa_score}/100
+              </div>
+              <div style="font-size: 10.5px; color: #64748b;">${s.is_stage2 ? 'Confirmed' : 'Testing'}</div>
+            </td>
+            <td>
+              <div style="font-family: var(--font-mono); font-weight: 700; color: ${buyer >= 55 ? 'var(--green)' : '#94a3b8'};">
+                ${buyer}% Buyer
+              </div>
+              <div class="delta-bar-wrap">
+                <div class="delta-bar-fill" style="width: ${buyer}%;"></div>
+              </div>
+            </td>
+            <td>
+              <div style="font-size: 11px; color: #cbd5e1; font-family: var(--font-mono);">
+                RSI: <strong>${s.indicators ? Number(s.indicators.rsi).toFixed(0) : 50}</strong>
+              </div>
+              <div style="font-size: 10px; color: #64748b;">
+                EMA50: ₹${s.indicators ? s.indicators.ema50 : '--'}
+              </div>
+            </td>
+            <td>
+              <div class="action-btn-group">
+                <a href="/chart/${s.symbol}" class="btn-action" title="Open Candlestick & Footprint Chart">
+                  <span>📈</span> Chart
+                </a>
+                <button class="btn-action btn-mentor" onclick="window.openAIMentor('${s.symbol}')" title="AI Mentor Order Flow Explanation">
+                  <span>🤖</span> Mentor
+                </button>
+                <a href="/stocks/${s.symbol}" class="btn-action" title="Stock Lens Profile">
+                  <span>🔍</span> Lens
+                </a>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    // Preset filter click handlers
+    document.querySelectorAll('.preset-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        _activePreset = btn.getAttribute('data-preset');
+        fetchScannerData();
+      });
+    });
+
+    // Search and Sort
+    document.getElementById('symbol-search').addEventListener('input', renderTable);
+    document.getElementById('sort-select').addEventListener('change', fetchScannerData);
+
+    // Initial load
+    fetchScannerData();
+    setInterval(fetchScannerData, 10000);
+
+    // Live Server-Sent Events (SSE) for 0ms price updates
+    const evtSource = new EventSource('/stream/market-events');
+    evtSource.addEventListener('stock-tick', (e) => {
+      try {
+        const tick = JSON.parse(e.data);
+        if (tick && tick.symbol) {
+          _liveQuotes[tick.symbol] = tick;
+          const row = document.getElementById(`row-${tick.symbol}`);
+          if (row) {
+            const priceEl = row.querySelector('.price-col div:first-child');
+            const changeEl = row.querySelector('.price-col div:last-child');
+            if (priceEl && tick.ltp) {
+              const oldPrice = parseFloat(priceEl.textContent.replace('₹', ''));
+              priceEl.textContent = `₹${Number(tick.ltp).toFixed(2)}`;
+              if (oldPrice && tick.ltp > oldPrice) {
+                row.classList.remove('tick-flash-up', 'tick-flash-down');
+                void row.offsetWidth;
+                row.classList.add('tick-flash-up');
+              } else if (oldPrice && tick.ltp < oldPrice) {
+                row.classList.remove('tick-flash-up', 'tick-flash-down');
+                void row.offsetWidth;
+                row.classList.add('tick-flash-down');
+              }
+            }
+            if (changeEl && tick.changePct != null) {
+              const isUp = tick.changePct >= 0;
+              changeEl.className = isUp ? 'text-green' : 'text-red';
+              changeEl.textContent = `${isUp ? '+' : ''}${Number(tick.changePct).toFixed(2)}%`;
+            }
+          }
+        }
+      } catch (_) {}
+    });
+  </script>
+  <script src="/gb-shell.js" data-title="Stock Scanner"></script>
+</body>
+</html>

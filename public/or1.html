@@ -35,7 +35,7 @@
   .log .item { margin:12px 0; }
   .log .date { color:var(--dim); font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
   .tag { display:inline-block; padding:1px 7px; border-radius:10px; font-size:11px; border:1px solid currentColor; }
-  a { color:#58a6ff; }
+  a { color:#00c08b; }
 </style>
 </head>
 <body>
@@ -202,10 +202,12 @@
     })
     .catch(function (e) {
       el('sub').textContent = 'Could not load /data/or1_signals.json — run '
-        + 'python research/pipeline/export_frontend.py';
+        + 'python docs/measurements/research/pipeline/export_frontend.py';
       console.error(e);
     });
 })();
 </script>
+  <script src="/gb-shell.js" data-title="Opening Range"></script>
+
 </body>
 </html>

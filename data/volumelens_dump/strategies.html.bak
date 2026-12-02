@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built strategies · backtest win rate</title>
+<style>
+  :root{--bg:#f6f7f9;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--up:#16a34a;--dn:#dc2626}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Avenir,Roboto,sans-serif}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 22px 48px}
+  h1{font-size:24px;margin:0 0 6px}
+  .sub{color:var(--mut);margin:0 0 16px;max-width:860px}
+  .meta{color:var(--mut);font-size:12px;margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px 10px}
+  table{width:100%;border-collapse:collapse}
+  th{text-align:left;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8;font-weight:600;padding:9px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:10px 6px;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums;vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  td.num{text-align:right;white-space:nowrap}
+  .name{font-weight:650}
+  .wr{display:inline-block;margin-left:8px;padding:1px 7px;border-radius:999px;
+      font-size:11px;font-weight:700;letter-spacing:.02em;border:1px solid var(--line);background:#f8fafc;color:var(--mut)}
+  .wr.good{color:#15803d;border-color:#bbf7d0;background:#f0fdf4}
+  .wr.bad{color:#b91c1c;border-color:#fecaca;background:#fef2f2}
+  .cat{display:inline-block;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:#94a3b8;margin-left:8px;font-weight:600}
+  .pos{color:var(--up);font-weight:600} .neg{color:var(--dn);font-weight:600}
+  .empty{color:var(--mut);padding:18px 6px}
+  @media (max-width:720px){th.hide,td.hide{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Built strategies</h1>
+  <p class="sub">Every strategy this app ships, in one list, with the backtest win rate kept
+    on the strategy name. Win rate = share of closed trades that ended in profit; a name with no
+    measured run shows no percentage rather than a guess.</p>
+  <p class="meta" id="meta">loading…</p>
+
+  <div class="card">
+    <table>
+      <thead><tr>
+        <th>Strategy</th>
+        <th class="num">PF</th>
+        <th class="num">Return</th>
+        <th class="num hide">Max DD</th>
+        <th class="num hide">Trades</th>
+        <th class="num hide">Hold</th>
+      </tr></thead>
+      <tbody id="rows"><tr><td class="empty" colspan="6">loading…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+const num = v => (v === null || v === undefined || !isFinite(Number(v))) ? null : Number(v);
+const pct = (v, dec) => v === null ? "—" : (v >= 0 ? "+" : "") + v.toFixed(dec ?? 1) + "%";
+
+function winBadge(w){
+  if (w === null) return "";
+  const cls = w >= 45 ? "good" : (w < 40 ? "bad" : "");
+  return '<span class="wr ' + cls + '">' + w.toFixed(1) + "% win</span>";
+}
+
+function row(s, dfltEx){
+  const m = s.metrics || {};
+  const win = num(m.win_rate);
+  const pf = num(m.profit_factor);
+  const ret = num(m.total_return_pct);
+  const dd = num(m.max_drawdown_pct);
+  const n = num(m.total_trades);
+  const ex = s.exit_strategy || s.exitStrategy || dfltEx || {};
+  const hold = num(ex.hold_days);
+  const cat = s.category ? '<span class="cat">' + s.category + "</span>" : "";
+  const retCell = ret === null ? "—"
+    : '<span class="' + (ret >= 0 ? "pos" : "neg") + '">' + pct(ret) + "</span>";
+  const pfCell = pf === null ? "—"
+    : '<span class="' + (pf >= 1 ? "pos" : "neg") + '">' + pf.toFixed(2) + "</span>";
+  return "<tr>" +
+    '<td><span class="name">' + (s.name || s.id || "unnamed") + "</span>" + winBadge(win) + cat + "</td>" +
+    '<td class="num">' + pfCell + "</td>" +
+    '<td class="num">' + retCell + "</td>" +
+    '<td class="num hide">' + (dd === null ? "—" : dd.toFixed(1) + "%") + "</td>" +
+    '<td class="num hide">' + (n === null ? "—" : n) + "</td>" +
+    '<td class="num hide">' + (hold === null ? "—" : hold + "d") + "</td>" +
+    "</tr>";
+}
+
+async function load(){
+  const meta = document.getElementById("meta");
+  const body = document.getElementById("rows");
+  try {
+    const r = await fetch("/api/backtest/presets", {headers: {accept: "application/json"}});
+    const d = await r.json();
+    const list = (d.results || []).filter(s => s && (s.name || s.id));
+    if (!list.length){
+      meta.textContent = "No backtest results on this server yet — run a preset backtest and the list fills in.";
+      body.innerHTML = '<tr><td class="empty" colspan="6">nothing measured yet</td></tr>';
+      return;
+    }
+    const withWin = list.map(s => ({s, w: num((s.metrics || {}).win_rate)}));
+    withWin.sort((a, b) => (b.w ?? -1) - (a.w ?? -1));
+    body.innerHTML = withWin.map(x => row(x.s, d.exitStrategy)).join("");
+
+    const ex = d.exitStrategy || {};
+    const range = d.range || {};
+    const stamp = d.generatedAt ? new Date(d.generatedAt).toLocaleString() : "unknown time";
+    let measured = withWin.filter(x => x.w !== null).length;
+    meta.textContent = list.length + " strategies · " + measured + " with a measured win rate · " +
+      "baseline exits hold " + (ex.hold_days ?? "—") + " / stop " + (ex.stop_loss_pct ?? "—") +
+      "% / target " + (ex.target_pct ?? "—") + "% · " +
+      (range.start || "?") + " → " + (range.end || "?") + " · generated " + stamp;
+  } catch (err) {
+    meta.textContent = "Could not read /api/backtest/presets: " + err.message;
+    body.innerHTML = '<tr><td class="empty" colspan="6">no data</td></tr>';
+  }
+}
+load();
+</script>
+</body>
+</html>

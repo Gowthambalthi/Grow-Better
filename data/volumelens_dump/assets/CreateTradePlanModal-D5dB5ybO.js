@@ -1,0 +1,1 @@
+import{j as e}from"./vendor-react-N3r3K0OR.js";import t from"./NewTradePlanner-B5lpQ26F.js";export default function CreateTradePlanModal(r){return e.jsx(t,{modalMode:!0,...r})};

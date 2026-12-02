@@ -47,3 +47,21 @@ data/backtests/
 
 # javac output for the Java key-idea module (src/main/run.sh rebuilds it).
 target/
+
+# Backups, scratch, large caches/datasets (>20MB), and temp root scripts/screenshots
+*.bak_*
+*.parquet
+*.parquet.*
+*.pkl
+*.bin
+data/news/flash_history.jsonl
+data/news/items*.jsonl
+data/terminal/rank-grow-trades.json
+scratch/
+/*.png
+/write_*.js
+/write_*.py
+/test_*.py
+/test_*.js
+/test_b64.txt
+/test_cat.json

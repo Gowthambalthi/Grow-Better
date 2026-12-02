@@ -18,14 +18,14 @@
   <link rel="prefetch" href="/final.html" as="document">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="icon" href="/logo.png">
-  <link rel="stylesheet" href="/css/style.css?v=20261114_probabilty_catalyst_v32">
+  <link rel="stylesheet" href="/css/style.css?v=20261119_1215_3_dedicated_angel_websockets">
   <style>
     :root, [data-theme="light"] {
       --bg: #F8FAFC;
       --card-bg: #FFFFFF;
       --card-border: #E2E8F0;
       --line: #E2E8F0;
-      --text: #0F172A;
+      --text: #080f1c;
       --text-muted: #64748B;
       --gain: #10B981;
       --loss: #EF4444;
@@ -244,7 +244,7 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.04) !important;
       transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
       contain: layout style !important;
-      color: #0f172a !important;
+      color: #080f1c !important;
     }
     .scalp-card:hover {
       border-color: #cbd5e1 !important;
@@ -413,7 +413,7 @@
     }
     .btn-broker:hover {
       background: #f1f5f9;
-      color: #0f172a;
+      color: #080f1c;
       border-color: #cbd5e1;
     }
     .btn-broker.groww {
@@ -572,18 +572,25 @@
     .top5-catalyst-row {
       display: grid !important;
       grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-      grid-auto-flow: column !important;
-      gap: 8px !important;
-      margin-bottom: 16px !important;
+      gap: 10px !important;
+      margin-bottom: 14px !important;
       width: 100% !important;
       box-sizing: border-box !important;
+    }
+    @media (max-width: 1100px) {
+      .top5-catalyst-row {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)) !important;
+      }
+    }
+    .top5-catalyst-row.empty {
+      display: block !important;
     }
     .top5-catalyst-row .cat-card {
       min-width: 0 !important;
       width: 100% !important;
-      padding: 7px 9px !important;
-      min-height: 85px !important;
-      border-radius: 8px !important;
+      padding: 6px 8px !important;
+      min-height: 72px !important;
+      border-radius: 6px !important;
       box-sizing: border-box !important;
       overflow: hidden !important;
       display: flex !important;
@@ -591,6 +598,11 @@
       justify-content: space-between !important;
       background: var(--card-bg, #ffffff) !important;
       border: 1px solid var(--card-border, #e2e8f0) !important;
+    }
+    .top5-catalyst-row .cat-card.cat-card-no-news {
+      border-style: dashed !important;
+      opacity: 0.85 !important;
+      background: rgba(100, 116, 139, 0.02) !important;
     }
     .top5-catalyst-row .cat-card:hover {
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
@@ -601,7 +613,7 @@
       align-items: flex-start !important;
       justify-content: space-between !important;
       gap: 6px !important;
-      margin-bottom: 3px !important;
+      margin-bottom: 2px !important;
     }
     .top5-catalyst-row .cat-sym-col {
       display: flex !important;
@@ -612,14 +624,14 @@
       flex: 1 !important;
     }
     .top5-catalyst-row .cat-time-row {
-      font-size: 10px !important;
+      font-size: 9.5px !important;
       color: var(--text-muted, #64748b) !important;
       font-weight: 500 !important;
       line-height: 1.2 !important;
       white-space: nowrap !important;
     }
     .top5-catalyst-row .cat-symbol-title {
-      font-size: 12px !important;
+      font-size: 11.5px !important;
       font-weight: 700 !important;
     }
     .top5-catalyst-row .cat-price-col {
@@ -630,28 +642,28 @@
       text-align: right !important;
     }
     .top5-catalyst-row .cat-price-val {
-      font-size: 12px !important;
+      font-size: 11.5px !important;
       font-weight: 700 !important;
       line-height: 1.1 !important;
     }
     .top5-catalyst-row .cat-pct-wrap {
-      font-size: 10px !important;
+      font-size: 9.5px !important;
       font-weight: 500 !important;
       line-height: 1.1 !important;
       color: var(--text-muted, #64748b) !important;
     }
     .top5-catalyst-row .cat-headline-compact {
-      font-size: 11px !important;
+      font-size: 10px !important;
       line-height: 1.25 !important;
       font-weight: 500 !important;
       color: #475569 !important;
-      max-height: 32px !important;
+      max-height: 25px !important;
       overflow: hidden !important;
       display: -webkit-box !important;
       -webkit-line-clamp: 2 !important;
       -webkit-box-orient: vertical !important;
       word-break: break-word !important;
-      margin-bottom: 4px !important;
+      margin-bottom: 2px !important;
     }
     .top5-catalyst-row .cat-reason-compact {
       font-size: 10px !important;
@@ -746,7 +758,7 @@
     .cat-symbol-title {
       font-size: 17px;
       font-weight: 700;
-      color: var(--text, #0f172a);
+      color: var(--text, #080f1c);
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       cursor: pointer;
       letter-spacing: -0.01em;
@@ -777,7 +789,7 @@
     .cat-price-val {
       font-size: 14.5px;
       font-weight: 700;
-      color: var(--text, #0f172a);
+      color: var(--text, #080f1c);
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       font-variant-numeric: tabular-nums;
       text-align: right;
@@ -852,7 +864,7 @@
     .cat-headline-compact {
       font-size: 13.5px;
       font-weight: 700;
-      color: var(--text, #0f172a);
+      color: var(--text, #080f1c);
       line-height: 1.35;
       margin-bottom: 10px;
       display: -webkit-box;
@@ -928,7 +940,7 @@
       padding: 5.5px 12px;
       font-size: 12px;
       font-weight: 600;
-      color: #0f172a;
+      color: #080f1c;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -1030,7 +1042,7 @@
       white-space: nowrap;
       flex-shrink: 0;
     }
-    .cat-tag.tag-results { background: rgba(59, 130, 246, 0.12); color: #3b82f6; border: 1px solid rgba(59, 130, 246, 0.3); }
+    .cat-tag.tag-results { background: rgba(5, 150, 105, 0.12); color: #059669; border: 1px solid rgba(5, 150, 105, 0.3); }
     .cat-tag.tag-board { background: rgba(168, 85, 247, 0.12); color: #a855f7; border: 1px solid rgba(168, 85, 247, 0.3); }
     .cat-tag.tag-mgmt { background: rgba(20, 184, 166, 0.12); color: #14b8a6; border: 1px solid rgba(20, 184, 166, 0.3); }
     .cat-tag.tag-dividend { background: rgba(245, 158, 11, 0.12); color: var(--accent); border: 1px solid rgba(245, 158, 11, 0.3); }
@@ -1263,11 +1275,11 @@
     .blue-pulse-dot {
       width: 8px;
       height: 8px;
-      background-color: #2563eb;
+      background-color: #059669;
       border-radius: 50%;
       display: inline-block;
       animation: pulseBlue 1.4s infinite;
-      box-shadow: 0 0 6px #2563eb;
+      box-shadow: 0 0 6px #059669;
     }
     .price-flash-up {
       animation: flashGreen 0.7s ease-out;
@@ -1315,18 +1327,18 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: nowrap;
+      flex-wrap: wrap;
       min-height: 32px;
-      max-height: 32px;
       margin-bottom: 8px;
       padding-bottom: 6px;
+      gap: 6px;
       border-bottom: 1px solid var(--card-border, #f1f5f9);
     }
     .top-news-box-title {
       font-size: 18px;
       font-weight: 800;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      color: var(--text, #0f172a);
+      color: var(--text, #080f1c);
       display: flex;
       align-items: center;
       gap: 8px;
@@ -1335,7 +1347,7 @@
     .top-news-box-count {
       font-size: 11px;
       font-weight: 700;
-      color: #2563eb;
+      color: #059669;
       background: rgba(37, 99, 235, 0.1);
       padding: 2px 8px;
       border-radius: 10px;
@@ -1386,7 +1398,7 @@
     .top-news-sym {
       font-weight: 800;
       font-size: 13px;
-      color: #0f172a;
+      color: #080f1c;
     }
     .top-news-timeago {
       font-size: 10.5px;
@@ -1582,19 +1594,19 @@
     .overnight-sym-title {
       font-size: 24px;
       font-weight: 900;
-      color: #0f172a;
+      color: #080f1c;
       display: inline-flex;
       align-items: center;
       gap: 8px;
       cursor: pointer;
     }
     .overnight-sym-title:hover {
-      color: #2563eb;
+      color: #059669;
     }
     .overnight-copy-hint {
       font-size: 10px;
       font-weight: 700;
-      color: #2563eb;
+      color: #059669;
       background: rgba(37, 99, 235, 0.1);
       padding: 2px 6px;
       border-radius: 4px;
@@ -1635,7 +1647,7 @@
       margin-top: 2px;
     }
     .overnight-pdf-link {
-      color: #2563eb;
+      color: #059669;
       text-decoration: none;
       font-weight: 600;
     }
@@ -1678,7 +1690,7 @@
     }
 
     [data-theme="dark"] .overnight-top-banner {
-      background: linear-gradient(135deg, #131B2E 0%, #0F172A 100%);
+      background: linear-gradient(135deg, #131B2E 0%, #080f1c 100%);
       border-color: #22c55e;
       box-shadow: 0 4px 16px rgba(34, 197, 94, 0.2);
     }
@@ -1715,7 +1727,7 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
       font-size: 13.5px !important;
       font-weight: 600 !important;
-      color: var(--text, #0f172a) !important;
+      color: var(--text, #080f1c) !important;
       display: inline-flex !important;
       align-items: center !important;
       justify-content: flex-start !important;
@@ -1776,7 +1788,7 @@
       if (root && (!root.children || root.children.length === 0 || root.innerText.trim() === '')) {
         root.innerHTML = '<div style="padding: 60px 24px; text-align: center; font-family: Plus Jakarta Sans, sans-serif;">' +
           '<div style="font-size: 32px; margin-bottom: 12px;">🏛️</div>' +
-          '<div style="font-size: 18px; font-weight: 800; color: var(--text, #0f172a);">Restoring Swing Feed…</div>' +
+          '<div style="font-size: 18px; font-weight: 800; color: var(--text, #080f1c);">Restoring Swing Feed…</div>' +
           '<div style="font-size: 13px; color: var(--text-muted, #64748b); margin: 8px 0 20px;">' + (e.message || 'Auto-recovering live feed connection') + '</div>' +
           '<button onclick="window.location.reload(true)" style="padding: 10px 24px; background: #d97706; color: #fff; border: none; border-radius: 8px; font-weight: 700; cursor: pointer;">Reload Dashboard</button>' +
           '</div>';
@@ -1785,6 +1797,8 @@
   </script>
 
   <!-- Precompiled React 18 Application (Native JS, 0ms compile overhead, cache-busting timestamp) -->
-  <script src="/js/scalping-app.js?v=20261118_v199_silence_radar_backtest_priority"></script>
+  <script src="/js/scalping-app.js?v=20261119_1431_ml_stats"></script>
+  <script src="/gb-shell.js" data-title="Scalping Wire"></script>
+
 </body>
 </html>

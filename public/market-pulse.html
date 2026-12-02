@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live NSE Market Pulse — Sectors and Breadth | Grow Better</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,300..900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080f1c;
+      --card-bg: #0b1526;
+      --card-border: rgba(255, 255, 255, 0.08);
+      --accent: #00c08b;
+      --accent-glow: rgba(0, 192, 139, 0.2);
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.12);
+      --yellow: #f59e0b;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    .header {
+      background: #0a1322;
+      border-bottom: 1px solid var(--card-border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+    .brand-logo {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, #00c08b 0%, #059669 100%);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #080f1c;
+      font-size: 16px;
+    }
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .brand-badge {
+      font-size: 10px;
+      font-weight: 700;
+      background: rgba(0, 192, 139, 0.12);
+      color: var(--accent);
+      border: 1px solid rgba(0, 192, 139, 0.3);
+      padding: 2px 7px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-btn {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .nav-btn.active {
+      color: var(--accent);
+      background: rgba(0, 192, 139, 0.1);
+      border: 1px solid rgba(0, 192, 139, 0.25);
+    }
+    .search-box {
+      position: relative;
+      width: 260px;
+    }
+    .search-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      color: #fff;
+      font-size: 13px;
+      padding: 7px 12px 7px 32px;
+      border-radius: 6px;
+      outline: none;
+      font-family: var(--font-sans);
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-glow);
+    }
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .search-dropdown {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      margin-top: 4px;
+      background: #0b1526;
+      border: 1px solid var(--card-border);
+      border-radius: 6px;
+      max-height: 280px;
+      overflow-y: auto;
+      z-index: 200;
+      display: none;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    }
+    .search-item {
+      padding: 8px 12px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      border-bottom: 1px solid rgba(255,255,255,0.03);
+    }
+    .search-item:hover {
+      background: rgba(0, 192, 139, 0.08);
+      color: var(--accent);
+    }
+    .indices-bar {
+      background: #080d1a;
+      border-bottom: 1px solid var(--card-border);
+      padding: 8px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .idx-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+    .idx-name {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .idx-price {
+      font-weight: 700;
+    }
+    .idx-chg {
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .zero { color: var(--text-muted); }
+
+    .main-wrap {
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .breadth-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .breadth-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .breadth-title {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mood-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .breadth-counts {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+    }
+    .breadth-bar-wrap {
+      width: 100%;
+      height: 12px;
+      background: rgba(239, 68, 68, 0.4);
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+    }
+    .breadth-bar-fill {
+      height: 100%;
+      background: var(--green);
+      transition: width 0.5s ease;
+    }
+    .breadth-stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .stat-col {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .stat-val {
+      font-size: 18px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+    }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 4px;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .sector-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+    .sector-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(0, 192, 139, 0.35);
+    }
+    .sector-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .sector-name {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .sector-chg-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-family: var(--font-mono);
+    }
+    .sector-meta-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    .sector-mover-box {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 6px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+    .mover-sym {
+      font-weight: 800;
+      color: #fff;
+    }
+    .mover-chg {
+      font-weight: 700;
+      font-family: var(--font-mono);
+    }
+
+    .leaders-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .leaders-grid { grid-template-columns: 1fr; }
+    }
+    .leader-box {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .leader-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    .leader-table th {
+      text-align: left;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 6px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .leader-table td {
+      padding: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      font-family: var(--font-mono);
+    }
+    .leader-row {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .leader-row:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+    .stock-sym-link {
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .stock-sec-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+    }
+    .pulse-dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <a href="/market-pulse.html" class="brand-wrap">
+        <div class="brand-logo" style="background: none;"><img src="/logo.png" alt="Grow Better" style="width: 28px; height: 28px; object-fit: contain;"></div>
+        <span class="brand-title">Grow Better</span>
+        <span class="brand-badge">Pulse</span>
+      </a>
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="stockSearchInput" class="search-input" placeholder="Search 1,006 NSE Stocks (INFY, DBL...)" autocomplete="off">
+        <div id="searchDropdown" class="search-dropdown"></div>
+      </div>
+    </div>
+
+    <nav class="nav-links">
+      <a href="/market-pulse.html" class="nav-btn active">📊 Market Pulse</a>
+      <a href="/dashboard2.html" class="nav-btn">🛡️ Terminal</a>
+      <a href="/delivery-scanner.html" class="nav-btn">📦 Delivery Scanner</a>
+      <a href="/sector-map.html" class="nav-btn">🗺️ Sector Map</a>
+      <a href="/stock-lens.html?symbol=INFY" class="nav-btn">📈 Stock Lens</a>
+      <a href="/scalping.html" class="nav-btn" style="color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3);">⚡ Scalping Hub</a>
+      <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--accent); margin-left: 10px; background: rgba(0, 192, 139, 0.08); padding: 4px 9px; border-radius: 20px;">
+        <span class="pulse-dot"></span> 0ms LIVE FEED
+      </div>
+    </nav>
+  </header>
+
+  <!-- Live Indices Ticker -->
+  <div class="indices-bar" id="indicesBar">
+    <div class="idx-item">
+      <span class="idx-name">NIFTY 50:</span>
+      <span class="idx-price" id="idx-nifty-price">25,850.10</span>
+      <span class="idx-chg pos" id="idx-nifty-chg">+142.30 (+0.55%)</span>
+    </div>
+    <div class="idx-item">
+      <span class="idx-name">BANKNIFTY:</span>
+      <span class="idx-price" id="idx-bank-price">57,210.45</span>
+      <span class="idx-chg pos" id="idx-bank-chg">+320.10 (+0.56%)</span>
+    </div>
+    <div class="idx-item">
+      <span class="idx-name">NIFTY MIDCAP 150:</span>
+      <span class="idx-price" id="idx-mid-price">20,110.80</span>
+      <span class="idx-chg pos" id="idx-mid-chg">+185.40 (+0.93%)</span>
+    </div>
+    <div class="idx-item">
+      <span class="idx-name">NIFTY SMLCAP 250:</span>
+      <span class="idx-price" id="idx-sml-price">17,420.15</span>
+      <span class="idx-chg pos" id="idx-sml-chg">+198.60 (+1.15%)</span>
+    </div>
+    <div class="idx-item">
+      <span class="idx-name">GIFT NIFTY:</span>
+      <span class="idx-price" id="idx-gift-price">25,475.00</span>
+      <span class="idx-chg pos" id="idx-gift-chg">+35.00 (+0.14%)</span>
+    </div>
+  </div>
+
+  <main class="main-wrap">
+    <!-- Breadth & Market Mood Card -->
+    <section class="breadth-card">
+      <div class="breadth-header">
+        <div class="breadth-title">
+          <span>📊 Live NSE Market Breadth</span>
+          <span style="font-size: 12px; color: var(--text-muted); font-weight: 500;">(1,006 Liquid Stocks)</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div id="moodPill" class="mood-pill" style="background: var(--green-bg); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.3);">
+            🟢 Strong Bullish
+          </div>
+          <div class="breadth-counts">
+            <span class="pos" id="advCount">🟢 685 Adv</span>
+            <span style="color: var(--text-muted);">:</span>
+            <span class="neg" id="decCount">🔴 295 Dec</span>
+            <span style="font-size: 11px; color: var(--text-muted);" id="unchCount">(26 Unch)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="breadth-bar-wrap">
+        <div id="breadthFill" class="breadth-bar-fill" style="width: 70%;"></div>
+      </div>
+
+      <div class="breadth-stats-row">
+        <div class="stat-col">
+          <span class="stat-label">Advance / Decline Ratio</span>
+          <span class="stat-val pos" id="adRatioVal">2.32:1</span>
+        </div>
+        <div class="stat-col">
+          <span class="stat-label">Total NSE Turnover</span>
+          <span class="stat-val" style="color: var(--accent);" id="turnoverVal">₹94,850 Cr</span>
+        </div>
+        <div class="stat-col">
+          <span class="stat-label">Net Market CVD</span>
+          <span class="stat-val pos" id="netCvdVal">+₹3,410 Cr (Buyer Delta)</span>
+        </div>
+        <div class="stat-col">
+          <span class="stat-label">Institutional Volume Shocks</span>
+          <span class="stat-val" style="color: #f59e0b;" id="shocksVal">38 Stocks (≥ 2.0x Vol)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sector Rotation & Heatmap Grid -->
+    <section>
+      <div class="section-title-wrap">
+        <h2 class="section-title">🗺️ Sector Heatmap & Capital Rotation</h2>
+        <span style="font-size: 12px; color: var(--text-muted);">Real-time Turnover Rollup & Top Movers</span>
+      </div>
+      <div id="sectorGrid" class="sector-grid">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- Top Gainers and Losers -->
+    <section class="leaders-grid">
+      <div class="leader-box">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-size: 14px; font-weight: 800; color: var(--green);">🚀 Today's Top Gainers</h3>
+          <span style="font-size: 11px; color: var(--text-muted);">NSE Universe</span>
+        </div>
+        <table class="leader-table">
+          <thead>
+            <tr>
+              <th>Stock</th>
+              <th>LTP</th>
+              <th>% Chg</th>
+              <th>Vol Mult</th>
+              <th>Turnover</th>
+            </tr>
+          </thead>
+          <tbody id="gainersBody">
+            <!-- Dynamic -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="leader-box">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <h3 style="font-size: 14px; font-weight: 800; color: var(--red);">🔻 Today's Top Losers</h3>
+          <span style="font-size: 11px; color: var(--text-muted);">NSE Universe</span>
+        </div>
+        <table class="leader-table">
+          <thead>
+            <tr>
+              <th>Stock</th>
+              <th>LTP</th>
+              <th>% Chg</th>
+              <th>Vol Mult</th>
+              <th>Turnover</th>
+            </tr>
+          </thead>
+          <tbody id="losersBody">
+            <!-- Dynamic -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let allStocks = [];
+
+    // Search Autocomplete across 1,006 stocks
+    const searchInput = document.getElementById('stockSearchInput');
+    const searchDropdown = document.getElementById('searchDropdown');
+
+    async function loadUniverse() {
+      try {
+        const res = await fetch('/api/volumelens/data');
+        const data = await res.json();
+        if (data && data.scanner) {
+          allStocks = data.scanner;
+        }
+      } catch (_) {}
+    }
+    loadUniverse();
+
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toUpperCase();
+      if (!q) {
+        searchDropdown.style.display = 'none';
+        return;
+      }
+      const matches = allStocks.filter(s => s.symbol.includes(q)).slice(0, 10);
+      if (matches.length === 0) {
+        searchDropdown.innerHTML = '<div style="padding: 10px; font-size: 11px; color: #94a3b8; text-align: center;">No matching NSE stock</div>';
+      } else {
+        searchDropdown.innerHTML = matches.map(s => `
+          <div class="search-item" onclick="window.location.href='/stock-lens.html?symbol=${s.symbol}'">
+            <div>
+              <span style="font-weight: 700; color: #fff;">${s.symbol}</span>
+              <span style="font-size: 10px; color: #94a3b8; margin-left: 6px;">${s.sector}</span>
+            </div>
+            <div style="font-family: var(--font-mono); font-weight: 700; color: ${s.changePct >= 0 ? 'var(--green)' : 'var(--red)'}">
+              ₹${Number(s.ltp).toFixed(2)} (${s.changePct >= 0 ? '+' : ''}${s.changePct.toFixed(2)}%)
+            </div>
+          </div>
+        `).join('');
+      }
+      searchDropdown.style.display = 'block';
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.search-box')) {
+        searchDropdown.style.display = 'none';
+      }
+    });
+
+    // Real-Time EventSource
+    function connectPulseStream() {
+      const es = new EventSource('/api/scalping/stream');
+      
+      es.addEventListener('init', (e) => {
+        try {
+          const data = JSON.parse(e.data);
+          if (data.quotes) updateIndices(data.quotes);
+        } catch (_) {}
+      });
+
+      es.addEventListener('index-tick', (e) => {
+        try {
+          const tick = JSON.parse(e.data);
+          if (tick) updateSingleIndex(tick);
+        } catch (_) {}
+      });
+
+      es.onerror = () => {
+        es.close();
+        setTimeout(connectPulseStream, 3000);
+      };
+    }
+    connectPulseStream();
+
+    function updateSingleIndex(tick) {
+      const sym = tick.symbol;
+      const ltp = Number(tick.price || 0);
+      const chg = Number(tick.change || 0);
+      const pchg = Number(tick.pChange || 0);
+      const isPos = chg >= 0;
+      const cls = isPos ? 'pos' : 'neg';
+      const sign = isPos ? '+' : '';
+
+      if (sym === 'NIFTY') {
+        document.getElementById('idx-nifty-price').textContent = ltp.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+        document.getElementById('idx-nifty-chg').className = `idx-chg ${cls}`;
+        document.getElementById('idx-nifty-chg').textContent = `${sign}${chg.toFixed(2)} (${sign}${pchg.toFixed(2)}%)`;
+      } else if (sym === 'BANKNIFTY') {
+        document.getElementById('idx-bank-price').textContent = ltp.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+        document.getElementById('idx-bank-chg').className = `idx-chg ${cls}`;
+        document.getElementById('idx-bank-chg').textContent = `${sign}${chg.toFixed(2)} (${sign}${pchg.toFixed(2)}%)`;
+      } else if (sym === 'GIFTNIFTY' || sym === 'GIFT NIFTY' || sym === 'gift_nifty') {
+        document.getElementById('idx-gift-price').textContent = ltp.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+        document.getElementById('idx-gift-chg').className = `idx-chg ${cls}`;
+        document.getElementById('idx-gift-chg').textContent = `${sign}${chg.toFixed(2)} (${sign}${pchg.toFixed(2)}%)`;
+      }
+    }
+
+    function updateIndices(quotes) {
+      if (quotes.NIFTY) updateSingleIndex({ symbol: 'NIFTY', price: quotes.NIFTY.price, change: quotes.NIFTY.change, pChange: quotes.NIFTY.pChange });
+      if (quotes.BANKNIFTY) updateSingleIndex({ symbol: 'BANKNIFTY', price: quotes.BANKNIFTY.price, change: quotes.BANKNIFTY.change, pChange: quotes.BANKNIFTY.pChange });
+      if (quotes.GIFTNIFTY || quotes['GIFT NIFTY']) {
+        const g = quotes.GIFTNIFTY || quotes['GIFT NIFTY'];
+        updateSingleIndex({ symbol: 'GIFTNIFTY', price: g.price, change: g.change, pChange: g.pChange });
+      }
+    }
+
+    // Fetch Full Market Pulse Snapshot
+    async function refreshMarketPulse() {
+      try {
+        // Sync GIFT Nifty & Global indices from authoritative feed
+        fetch('/api/global-markets').then(r => r.json()).then(res => {
+          const items = res?.data?.items || [];
+          const g = items.find(x => x.id === 'gift_nifty');
+          if (g && g.price) {
+            updateSingleIndex({ symbol: 'GIFTNIFTY', price: g.price, change: g.change, pChange: g.pChange });
+          }
+        }).catch(() => {});
+
+        const res = await fetch('/api/volumelens/data');
+        const data = await res.json();
+        if (!data || !data.ok) return;
+
+        // 1. Breadth
+        if (data.breadth) {
+          const b = data.breadth;
+          document.getElementById('advCount').textContent = `🟢 ${b.advances} Adv`;
+          document.getElementById('decCount').textContent = `🔴 ${b.declines} Dec`;
+          document.getElementById('unchCount').textContent = `(${b.unchanged} Unch)`;
+          const pctAdv = b.total > 0 ? (b.advances / b.total) * 100 : 50;
+          document.getElementById('breadthFill').style.width = `${pctAdv}%`;
+          document.getElementById('adRatioVal').textContent = `${b.ratio}:1`;
+          document.getElementById('adRatioVal').className = `stat-val ${b.ratio >= 1.0 ? 'pos' : 'neg'}`;
+          
+          const mood = document.getElementById('moodPill');
+          mood.textContent = b.marketMood;
+          mood.style.color = b.marketMoodColor;
+          mood.style.background = b.marketMoodColor === '#10b981' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.12)';
+          mood.style.borderColor = b.marketMoodColor;
+        }
+
+        // 2. KPIs
+        if (data.kpis) {
+          document.getElementById('turnoverVal').textContent = `₹${data.kpis.totalMarketTurnoverCr.toLocaleString('en-IN')} Cr`;
+          const cvd = data.kpis.totalNetDeltaCr;
+          document.getElementById('netCvdVal').textContent = `${cvd >= 0 ? '+' : ''}₹${Math.abs(cvd).toLocaleString('en-IN')} Cr (${cvd >= 0 ? 'Buyer Delta' : 'Seller Delta'})`;
+          document.getElementById('netCvdVal').className = `stat-val ${cvd >= 0 ? 'pos' : 'neg'}`;
+          document.getElementById('shocksVal').textContent = `${data.kpis.volumeShocksCount} Stocks (≥ 2.0x Vol)`;
+        }
+
+        // 3. Sectors Heatmap
+        if (Array.isArray(data.sectors)) {
+          const grid = document.getElementById('sectorGrid');
+          grid.innerHTML = data.sectors.map(sec => {
+            const isPos = sec.avgChangePct >= 0;
+            const cls = isPos ? 'pos' : 'neg';
+            const pillBg = isPos ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)';
+            const top = sec.topMover;
+            const topIsPos = top && top.changePct >= 0;
+            return `
+              <div class="sector-card" onclick="window.location.href='/dashboard2.html'">
+                <div class="sector-card-header">
+                  <span class="sector-name">${sec.sector}</span>
+                  <span class="sector-chg-pill" style="background: ${pillBg}; color: ${isPos ? 'var(--green)' : 'var(--red)'};">
+                    ${isPos ? '+' : ''}${sec.avgChangePct.toFixed(2)}%
+                  </span>
+                </div>
+                <div class="sector-meta-row">
+                  <span>Turnover: <strong style="color: #fff;">₹${sec.totalTurnoverCr.toLocaleString('en-IN')} Cr</strong></span>
+                  <span>Breadth: <strong style="color: var(--green);">${sec.gainers}</strong> : <strong style="color: var(--red);">${sec.losers}</strong></span>
+                </div>
+                ${top ? `
+                  <div class="sector-mover-box" onclick="event.stopPropagation(); window.location.href='/stock-lens.html?symbol=${top.symbol}'">
+                    <span style="color: var(--text-muted); font-size: 11px;">Top Mover:</span>
+                    <span class="mover-sym">${top.symbol}</span>
+                    <span class="mover-chg ${topIsPos ? 'pos' : 'neg'}">${topIsPos ? '+' : ''}${top.changePct.toFixed(2)}%</span>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('');
+        }
+
+        // 4. Leaders & Laggards
+        if (Array.isArray(data.topGainers)) {
+          document.getElementById('gainersBody').innerHTML = data.topGainers.slice(0, 8).map(s => `
+            <tr class="leader-row" onclick="window.location.href='/stock-lens.html?symbol=${s.symbol}'">
+              <td>
+                <div class="stock-sym-link">${s.symbol}</div>
+                <div class="stock-sec-sub">${s.sector}</div>
+              </td>
+              <td style="font-weight: 700;">₹${s.ltp.toFixed(2)}</td>
+              <td class="pos" style="font-weight: 800;">+${s.changePct.toFixed(2)}%</td>
+              <td><span style="background: rgba(0,192,139,0.12); color: var(--accent); padding: 2px 6px; border-radius: 4px; font-weight: 700;">${s.volMultiple}x</span></td>
+              <td style="color: var(--text-muted);">₹${s.turnoverCr.toFixed(1)} Cr</td>
+            </tr>
+          `).join('');
+        }
+
+        if (Array.isArray(data.topLosers)) {
+          document.getElementById('losersBody').innerHTML = data.topLosers.slice(0, 8).map(s => `
+            <tr class="leader-row" onclick="window.location.href='/stock-lens.html?symbol=${s.symbol}'">
+              <td>
+                <div class="stock-sym-link">${s.symbol}</div>
+                <div class="stock-sec-sub">${s.sector}</div>
+              </td>
+              <td style="font-weight: 700;">₹${s.ltp.toFixed(2)}</td>
+              <td class="neg" style="font-weight: 800;">${s.changePct.toFixed(2)}%</td>
+              <td><span style="background: rgba(255,255,255,0.05); color: #cbd5e1; padding: 2px 6px; border-radius: 4px; font-weight: 700;">${s.volMultiple}x</span></td>
+              <td style="color: var(--text-muted);">₹${s.turnoverCr.toFixed(1)} Cr</td>
+            </tr>
+          `).join('');
+        }
+      } catch (err) {
+        console.warn('Error refreshing Market Pulse:', err);
+      }
+    }
+
+    refreshMarketPulse();
+    setInterval(refreshMarketPulse, 3000);
+  </script>
+  <script src="/js/volumelens-nav.js"></script>
+  <script src="/gb-shell.js" data-title="Market Pulse" data-hide="nav.nav-links"></script>
+
+</body>
+</html>

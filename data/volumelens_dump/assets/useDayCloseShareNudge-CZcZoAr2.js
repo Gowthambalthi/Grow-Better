@@ -1,0 +1,1 @@
+import{r as u}from"./vendor-react-N3r3K0OR.js";import{i as a,s as c}from"./shareNudge-Ccyl8QTX.js";const f=935,i=8e3;function m(e,o,t){const s=u.useRef(!1),r=JSON.stringify(o||{});u.useEffect(()=>{if(!t||s.current||!a(new Date,f))return;const n=setTimeout(()=>{s.current=!0,c.request("day_close",{kind:e,input:JSON.parse(r)})},i);return()=>clearTimeout(n)},[e,r,t])}export{m as u};

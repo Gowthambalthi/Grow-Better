@@ -20,17 +20,31 @@ const DISPLAY_NAMES = {
   GOLD: 'MCX GOLD', SILVER: 'MCX SILVER', CRUDEOIL: 'MCX CRUDE', NATURALGAS: 'MCX NATGAS',
 };
 const ALL_SYMBOLS = Array.from(new Set([...INDIA_SYMBOLS, ...EXTRA_SYMBOLS]));
-const tickerPrices = {
-  GIFTNIFTY: { price: 22888.95, prevPrice: 23146.15, change: -257.20, changePct: -1.11 },
-  NIFTY: { price: 23398.10, prevPrice: 23477.80, change: -79.70, changePct: -0.34 },
-  SENSEX: { price: 74781.76, prevPrice: 74902.59, change: -120.83, changePct: -0.16 },
-  BANKNIFTY: { price: 56606.55, prevPrice: 56471.95, change: 134.60, changePct: 0.24 },
-  FINNIFTY: { price: 25545.40, prevPrice: 25520.30, change: 25.10, changePct: 0.10 },
-  BANKEX: { price: 64025.06, prevPrice: 63963.64, change: 61.42, changePct: 0.10 },
-  MIDCPNIFTY: { price: 14584.70, prevPrice: 14528.30, change: 56.40, changePct: 0.39 },
-  INDIAVIX: { price: 12.29, prevPrice: 11.80, change: 0.49, changePct: 4.15 },
-  NIFTYNXT50: { price: 72083.70, prevPrice: 72530.90, change: -447.20, changePct: -0.62 },
-};
+const tickerPrices = (function() {
+  try {
+    const raw = sessionStorage.getItem('openalgo_live_quotes');
+    if (raw) {
+      const q = JSON.parse(raw);
+      const res = {};
+      if (q.NIFTY && q.NIFTY.price != null) {
+        res.NIFTY = {
+          price: q.NIFTY.price,
+          change: q.NIFTY.change,
+          changePct: q.NIFTY.pChange || q.NIFTY.changePct
+        };
+      }
+      if (q.BANKNIFTY && q.BANKNIFTY.price != null) {
+        res.BANKNIFTY = {
+          price: q.BANKNIFTY.price,
+          change: q.BANKNIFTY.change,
+          changePct: q.BANKNIFTY.pChange || q.BANKNIFTY.changePct
+        };
+      }
+      return res;
+    }
+  } catch (_) {}
+  return {};
+})();
 
 export function isIndianMarketOpen() {
   const now = new Date();
@@ -131,6 +145,7 @@ async function updateTickerData() {
     if (Array.isArray(watchlist)) {
       for (const item of watchlist) {
         if (item && item.quote && item.quote.price != null) {
+          if (item.symbol === 'GIFTNIFTY' && Number(item.quote.price) < 10000) continue;
           tickerPrices[item.symbol] = {
             price: item.quote.price,
             prevPrice: item.quote.close,
@@ -142,6 +157,9 @@ async function updateTickerData() {
           };
         }
       }
+      try {
+        sessionStorage.setItem('openalgo_live_quotes', JSON.stringify(tickerPrices));
+      } catch (_) {}
     }
     renderTickerUI();
   } catch (err) {
@@ -155,12 +173,6 @@ function renderTickerUI() {
   const activeSymbol = selectedSymbolOverride || defaultSym;
   const topData = tickerPrices[activeSymbol] || tickerPrices[defaultSym] || tickerPrices.NIFTY;
 
-  // There is no pre-open phase any more (the 09:00-09:15 tag and its `isPreOpen` flag were
-  // removed with the pre-open feature); the clock below is only used for the header time.
-  const now = new Date();
-  const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-  const ist = new Date(utc + (3600000 * 5.5));
-
   // Header Title & Market Tag Update
   const nameEl = document.getElementById('mainHeaderIndexName');
   const marketTagEl = document.getElementById('popoverMarketTag');
@@ -169,6 +181,9 @@ function renderTickerUI() {
   }
   const liveClockEl = document.getElementById('popoverLiveClock');
   if (liveClockEl) {
+    const now = new Date();
+    const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+    const ist = new Date(utc + (3600000 * 5.5));
     const timeStr = ist.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true });
     const parts = timeStr.split(' ');
     liveClockEl.textContent = parts[0];
@@ -177,67 +192,122 @@ function renderTickerUI() {
   }
 
   // Update Topbar Ticker Value
+  const valEl = document.getElementById('niftyCardValue');
+  const subEl = document.getElementById('niftyCardSub');
+  const arrowEl = document.getElementById('mainHeaderArrow');
+  const triEl = document.getElementById('mainHeaderTriangle');
+  const valRow = document.getElementById('mainHeaderValRow');
+
+  if (arrowEl) {
+    arrowEl.style.display = 'none';
+  }
+
   if (topData && topData.price != null) {
-    const valEl = document.getElementById('niftyCardValue');
-    const subEl = document.getElementById('niftyCardSub');
-    const arrowEl = document.getElementById('mainHeaderArrow');
-    const triEl = document.getElementById('mainHeaderTriangle');
-    const valRow = document.getElementById('mainHeaderValRow');
+    const change = topData.change != null ? topData.change : (topData.prevPrice != null ? topData.price - topData.prevPrice : null);
+    const changePct = topData.changePct != null ? topData.changePct : (topData.prevPrice != null && change != null ? (change / topData.prevPrice) * 100 : null);
+    const chgVal = change != null ? Number(change) : null;
+    const isPos = chgVal != null ? chgVal >= 0 : true;
 
     if (valEl) {
       valEl.textContent = rawMoney(topData.price);
-      valEl.style.color = isPos ? '#10B981' : '#D64D4D';
-    }
-    const change = topData.change != null ? topData.change : (topData.prevPrice != null ? topData.price - topData.prevPrice : 0);
-    const changePct = topData.changePct != null ? topData.changePct : (topData.prevPrice != null ? (change / topData.prevPrice) * 100 : 0);
-
-    const chgVal = Number(change || 0);
-    const isPos = chgVal >= 0;
-    if (arrowEl) {
-      arrowEl.style.display = 'none';
+      valEl.style.color = chgVal != null ? (isPos ? '#10B981' : '#D64D4D') : 'var(--text, #1E293B)';
     }
     if (triEl) {
-      triEl.textContent = isPos ? '▲' : '▼';
-      triEl.style.color = isPos ? '#10B981' : '#D64D4D';
+      if (chgVal != null) {
+        triEl.style.display = 'inline';
+        triEl.textContent = isPos ? '▲' : '▼';
+        triEl.style.color = isPos ? '#10B981' : '#D64D4D';
+      } else {
+        triEl.style.display = 'none';
+      }
     }
     if (subEl) {
-      const chgStr = Math.abs(chgVal).toFixed(2);
-      const pctStr = Math.abs(changePct).toFixed(2);
-      subEl.textContent = isPos ? `+${chgStr} (+${pctStr}%)` : `-${chgStr} (-${pctStr}%)`;
-      subEl.style.color = '#475569';
+      if (chgVal != null) {
+        const chgStr = Math.abs(chgVal).toFixed(2);
+        const pctStr = changePct != null ? Math.abs(changePct).toFixed(2) : '0.00';
+        subEl.textContent = isPos ? `+${chgStr} (+${pctStr}%)` : `-${chgStr} (-${pctStr}%)`;
+        subEl.style.color = isPos ? '#10B981' : '#D64D4D';
+      } else {
+        subEl.textContent = '—';
+        subEl.style.color = 'var(--text-muted, #64748b)';
+      }
     }
     if (valRow) {
-      valRow.className = `topbar-index-data ${isPos ? 'positive' : 'negative'}`;
+      valRow.className = `topbar-index-data ${chgVal != null ? (isPos ? 'positive' : 'negative') : ''}`;
+    }
+  } else {
+    // If not live, strictly show lines (—)
+    if (valEl) {
+      valEl.textContent = '—';
+      valEl.style.color = 'var(--text, #1E293B)';
+    }
+    if (triEl) {
+      triEl.style.display = 'none';
+    }
+    if (subEl) {
+      subEl.textContent = '—';
+      subEl.style.color = 'var(--text-muted, #64748b)';
+    }
+    if (valRow) {
+      valRow.className = 'topbar-index-data';
     }
   }
 
   // Update Side-by-Side BANKNIFTY Ticker Pill if present
   const bankData = tickerPrices.BANKNIFTY;
+  const bValEl = document.getElementById('bankCardValue');
+  const bSubEl = document.getElementById('bankCardSub');
+  const bTriEl = document.getElementById('bankHeaderTriangle');
+  const bValRow = document.getElementById('bankHeaderValRow');
+
   if (bankData && bankData.price != null) {
-    const bValEl = document.getElementById('bankCardValue');
-    const bSubEl = document.getElementById('bankCardSub');
-    const bTriEl = document.getElementById('bankHeaderTriangle');
-    const bValRow = document.getElementById('bankHeaderValRow');
+    const bChange = bankData.change != null ? bankData.change : (bankData.prevPrice != null ? bankData.price - bankData.prevPrice : null);
+    const bChangePct = bankData.changePct != null ? bankData.changePct : (bankData.prevPrice != null && bChange != null ? (bChange / bankData.prevPrice) * 100 : null);
+    const bChgVal = bChange != null ? Number(bChange) : null;
+    const bIsPos = bChgVal != null ? bChgVal >= 0 : true;
+
     if (bValEl) {
       bValEl.textContent = rawMoney(bankData.price);
-      bValEl.style.color = bIsPos ? '#10B981' : '#D64D4D';
+      bValEl.style.color = bChgVal != null ? (bIsPos ? '#10B981' : '#D64D4D') : 'var(--text, #1E293B)';
     }
-    const bChange = bankData.change != null ? bankData.change : (bankData.prevPrice != null ? bankData.price - bankData.prevPrice : 0);
-    const bChangePct = bankData.changePct != null ? bankData.changePct : (bankData.prevPrice != null ? (bChange / bankData.prevPrice) * 100 : 0);
-    const bChgVal = Number(bChange || 0);
-    const bIsPos = bChgVal >= 0;
     if (bTriEl) {
-      bTriEl.textContent = bIsPos ? '▲' : '▼';
-      bTriEl.style.color = bIsPos ? '#10B981' : '#D64D4D';
+      if (bChgVal != null) {
+        bTriEl.style.display = 'inline';
+        bTriEl.textContent = bIsPos ? '▲' : '▼';
+        bTriEl.style.color = bIsPos ? '#10B981' : '#D64D4D';
+      } else {
+        bTriEl.style.display = 'none';
+      }
     }
     if (bSubEl) {
-      const chgStr = Math.abs(bChgVal).toFixed(2);
-      const pctStr = Math.abs(bChangePct).toFixed(2);
-      bSubEl.textContent = bIsPos ? `+${chgStr} (+${pctStr}%)` : `-${chgStr} (-${pctStr}%)`;
-      bSubEl.style.color = '#475569';
+      if (bChgVal != null) {
+        const chgStr = Math.abs(bChgVal).toFixed(2);
+        const pctStr = bChangePct != null ? Math.abs(bChangePct).toFixed(2) : '0.00';
+        bSubEl.textContent = bIsPos ? `+${chgStr} (+${pctStr}%)` : `-${chgStr} (-${pctStr}%)`;
+        bSubEl.style.color = bIsPos ? '#10B981' : '#D64D4D';
+      } else {
+        bSubEl.textContent = '—';
+        bSubEl.style.color = 'var(--text-muted, #64748b)';
+      }
     }
     if (bValRow) {
-      bValRow.className = `topbar-index-data ${bIsPos ? 'positive' : 'negative'}`;
+      bValRow.className = `topbar-index-data ${bChgVal != null ? (bIsPos ? 'positive' : 'negative') : ''}`;
+    }
+  } else {
+    // If not live, strictly show lines (—)
+    if (bValEl) {
+      bValEl.textContent = '—';
+      bValEl.style.color = 'var(--text, #1E293B)';
+    }
+    if (bTriEl) {
+      bTriEl.style.display = 'none';
+    }
+    if (bSubEl) {
+      bSubEl.textContent = '—';
+      bSubEl.style.color = 'var(--text-muted, #64748b)';
+    }
+    if (bValRow) {
+      bValRow.className = 'topbar-index-data';
     }
   }
 

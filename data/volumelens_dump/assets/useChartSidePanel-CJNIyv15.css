@@ -1,0 +1,70 @@
+/* useChartSidePanel-CJNIyv15.css — Light Theme for Right-Side Chart Panel */
+.csp-surface {
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-left: 1px solid #e2e8f0 !important;
+  flex-shrink: 0 !important;
+}
+
+.csp-divider {
+  border-color: #e2e8f0 !important;
+}
+
+.csp-surface .text-white,
+.csp-surface .text-slate-100,
+.csp-surface .text-slate-200 {
+  color: #0f172a !important;
+}
+
+.csp-surface .text-slate-300,
+.csp-surface .text-slate-400,
+.csp-surface .text-slate-500 {
+  color: #64748b !important;
+}
+
+.csp-surface .bg-primary,
+.csp-surface .bg-secondary,
+.csp-surface .bg-slate-900,
+.csp-surface .bg-slate-800 {
+  background: #f8fafc !important;
+}
+
+.csp-surface .border-slate-700,
+.csp-surface .border-slate-800 {
+  border-color: #e2e8f0 !important;
+}
+
+.csp-surface .text-accent {
+  color: #0284c7 !important;
+}
+
+.csp-rail-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748b;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.csp-rail-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.ts-sm { font-size: 13px; line-height: 1.3; }
+.ts-xs { font-size: 12px; line-height: 1.4; }
+.ts-micro { font-size: 11px; line-height: 1.4; }
+.ts-dense { font-size: 11px; line-height: 1.25; }
+.ts-nano { font-size: 10px; line-height: 1.2; }
