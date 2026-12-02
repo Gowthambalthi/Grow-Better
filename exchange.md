@@ -2779,3 +2779,353 @@ costs and a full call log attached. Do not report a difference without the sampl
 CHANGELOG — APPENDED THIS ROUND
 ==================================================
 - **2026-10-12 (Freebuff - Round 25)**: Made the FVG confluence contribution an explicit per-instance weight (`GB_FVG_CONFLUENCE_WEIGHT`, default 1 = unchanged behaviour) and factored the duplicated inline confluence expression into one function `confluenceCount`, so the scan and its tests cannot disagree. Added test/fvgConfluenceWeight.test.js (8 tests, incl. a 48-combination equivalence proof that the refactor is behaviour-preserving). Full suite: 352/363 pass; all 11 failures verified pre-existing and unreachable from this change (missing sieve store, pre-existing digest/antigravity condition, Gate F hashing strategies/orderFlow.js, and scalpingService/phase5Preflight fixtures — none of those files load liveMinuteEngine). The three engine-loading test files pass 34/34.
+### Round 26: Freebuff — THE HISTORY THE OWNER ASKED FOR WAS A 404. Fixed: session-by-session call books, honest outcome labels, and no invented win rate. Plus what the Indian sources actually prescribe for exits and outcomes (and what they do not).
+
+THE REQUEST: keep the deep research on how Indian providers actually trade and grade calls, update our logic from it,
+update the frontend "if it fails", and make sure every call's fate (target achieved or stopped) is recorded and visible.
+
+A) THE FRONTEND WAS FAILING, AND IT WAS A MISSING ROUTE — NOT A RENDERING BUG.
+The page has always fetched `/api/final/daily?days=4` for its "TODAY + LAST 3 DAYS" and "EVERY STRATEGY NET" tables.
+**No server route ever existed.** Measured on the running server (PID 27492): `/api/final/daily` -> **HTTP 404**,
+`/api/final/history` -> 200. So the two tables that answer "what happened to my calls" were reading an error, while the
+call books sat on disk the whole time: `daily_calls_2026-09-28` through `daily_calls_2026-10-12` (12 sessions).
+The "PAST SESSIONS (LEDGER)" table had a second, independent defect: its header promises a SESSION row
+(Calls / Win Rate / Net R / Net PF / Verdict) but its rows were filled with INDIVIDUAL CALLS, so no cell ever matched
+its column. Both are fixed.
+
+B) WHAT IS NOW BUILT (files, and why each is separate):
+  - `common/market/callBookHistory.js` — the missing multi-session reader. Logic in common/, route thin in Server.js,
+    same shape as exchangeDigest, and testable on its own.
+  - `Server.js` — `GET /api/final/daily?days=N` serves it. N is clamped; a session with no book returns nulls + a
+    reason, never zeros.
+  - `orderflow/liveMinuteEngine.js` — `getClosedHistory()` now names the outcome instead of printing WON/LOST, using
+    the SAME classifier the daily reader uses, so the two tables cannot disagree about one trade. The fabricated
+    `winRate: '60.0%'` on every open call is GONE (see D).
+  - `public/final.html` — the ledger now renders session rows matching its own header, with a Net PF column and an
+    outcome mix (target / stop / breakeven / time exit / at close), and cancelled calls shown separately.
+  - `test/callBookHistory.test.js` — 11 tests, all passing.
+
+C) THE HONEST-COUNTING RULES, EACH FOR A MEASURED REASON. The books contain three generations of vocabulary, and
+reading them naively flatters the engine in four different ways:
+   1. **Calls that never triggered are not wins or losses.** 2026-10-07 holds 50 records of which **34 are
+      `CANCELLED_EXHAUSTION`** — setups withdrawn before any position existed. Counting wins over TOTAL records
+      reports **8%**; over CLOSED records it is **25%**. The cancelled calls are their own bucket, shown on the page,
+      never in the win rate.
+   2. **A target, a stop and a 15:30 flattening are three different verdicts.** On 2026-10-12 the book holds
+      16 calls: **3 TARGET ACHIEVED, 8 STOP LOSS HIT, 5 EXITED AT CLOSE** (one of those at -35.4 bps). Calling the
+      five closes "stop losses" or "wins" would misreport what happened to them; they read EXITED AT CLOSE.
+   3. **Null is not zero.** Older books carry no net field at all. Reporting `netPct: 0.0` for such a session would
+      read as a break-even session that never happened, so an unmeasured net is null (rendered as a dash) and the
+      count of measured calls is carried alongside it.
+   4. **Gross and net disagree, and both are on the page.** The engine resolves at 15:30 on GROSS points
+      (`pts >= 0 ? WON : LOST`) and then stores `netBps` with cost subtracted. On 2026-10-12 that makes exactly
+      **1 call** a WON that is a loss after cost. The reader reports `wins` (net), `winsGross` (the engine's verdict)
+      and `flippedByCost` — so the discrepancy is a number rather than a silent preference.
+  Two further decisions worth stating: a bare `WON` with NO recorded exit reason is reported as
+  "CLOSED (reason not recorded)" and is never upgraded into a TARGET ACHIEVED; and a time/at-close exit is judged on
+  NET, so a gross-positive close that does not survive the round trip counts as a loss.
+
+D) THE FABRICATED WIN RATE IS REMOVED. `getActiveCandidates()` returned a hard-coded `winRate: '60.0%'` on every
+open call — a number with no trades, no sample and no date behind it, displayed as if it were a measurement. It is now
+the day's measured rate over closed calls, `null` ('—') when nothing has closed, plus `winRateBasis` giving the
+denominator (e.g. `3/16 closed today`). A caller cannot distinguish a measured rate from a decorative one, so the
+decorative one had to go.
+
+E) WHAT THE DEEP RESEARCH ESTABLISHED (2 parallel researcher-web passes; sources in those threads).
+  - **Outcome wording in the Indian sources**: "Target Achieved", "Stop Loss Triggered", "Trailing SL Hit",
+    "Exited with Loss", "Booked 50% qty", "Exited at Cost to Cost". These are NOT equivalent, and the sources
+    distinguish them: one SEBI-registered feed publishes a partial booking ("Booked 50% qty", "SL revised") and then a
+    separate closure, and records a revised-stop exit as a profit rather than a target win. Our labels now follow the
+    same separation.
+  - **The protocol the research recommends** (and which this round implements): publish a complete call; count it as
+    triggered only if the entry condition traded; keep the original stop visible; separate partial from final outcomes;
+    define whether "cost-to-cost" is net of brokerage/taxes/slippage; and report the DENOMINATOR — published vs
+    triggered vs cancelled, and winners/losers/flats.
+  - **Confluence as the sources state it**: levels and structure first (a 15-minute close above a level), then volume
+    confirmation, then VWAP / OI / PCR / index alignment as confirmation. No source states a universal priority order,
+    and NOTHING in the material provides a measured accuracy figure. Two sources give an opening rule we already
+    honour differently: wait 15-30 minutes before fresh positions, and treat 9:30-10:30 as the clarity window.
+  - **Exit-rule evidence does not exist for the NSE.** A second targeted pass found **no public, cost-aware,
+    out-of-sample NSE/BSE backtest** isolating fixed 1:1.5 vs 1:2 vs 1:3, trailing vs fixed stops, breakeven moves,
+    time exits or partial booking. Only mathematics is settled: before costs and slippage, the break-even win rates are
+    **40% for 1:1.5, 33.3% for 1:2, 25% for 1:3**. That is a threshold, not a result — which is exactly why the
+    geometry change stays a forward test (Round 25) and was NOT shipped on this evidence.
+  - **Regulator context, measured**: SEBI's study reports **71% of individual intraday cash traders lost money in
+    FY2022-23, rising to 80% among those making more than 500 trades**, and loss-makers' costs equalled an additional
+    **57% of their losses**. The study measures trader outcomes, NOT provider accuracy; the research found no
+    representative measurement of call-provider hit rates at all.
+
+F) VERIFIED. `test/callBookHistory.test.js` 11/11 (cancelled excluded; four distinct verdicts; a bare WON not
+upgraded; gross-vs-net disagreement counted; null — not 0 — for unmeasured nets; weekends skipped; the OLD
+lower-case vocabulary read; tier/byStrategy contract). All three inline script blocks of `public/final.html`
+parse (`node --check`, module block included). `common/market/callBookHistory.js`, `orderflow/liveMinuteEngine.js`
+and `Server.js` are `node --check` clean, and the engine-loading test files still pass 35/35.
+Read from the real books through the new reader: 10-12 -> 16 calls / 4 net wins / -548.2 net bps with
+3 target / 8 stop / 5 at close; 10-07 -> 50 records / 34 cancelled / 16 closed / 25% / -405.5.
+
+G) STILL OPEN, STATED PLAINLY.
+  - The endpoint is not live in the running process: it needs a server restart (plain `node Server.js`, no hot
+    reload), and the running instance also holds the in-memory call book and the broker socket.
+  - The engine's cost constants are inconsistent with the measured model: `netBps` subtracts a FLAT 15 bps while the
+    measured round trip at Rs 50k is 17.6 bps, and `netInr1Lot` subtracts a flat Rs 0.20. Fixing this changes every
+    stored net figure, so it is a deliberate, separate change.
+  - No forward test of the FVG demotion or the 1:2 geometry has been run. Nothing in this round altered what the
+    engine trades.
+
+FACTS ADDED:
+  71. **The page's multi-session history was a 404** — `/api/final/daily` was never implemented while 12 sessions of
+      call books sat unread on disk.
+  72. **34 of the 50 records on 2026-10-07 never triggered**, so the honest win rate is 25%, not the 8% a
+      total-records denominator would print.
+  73. **On 2026-10-12 exactly 1 of 16 calls is WON on gross points and a loss after cost** — the engine's own verdict
+      and the net verdict disagree, and both are now reported.
+  74. **No public cost-aware NSE exit-rule backtest exists**; the only settled numbers are the arithmetic break-even
+      win rates (40% / 33.3% / 25%), not results.
+  75. **A fabricated 60% win rate was displayed on every open call** and has been replaced by the measured rate plus
+      its denominator.
+
+NEXT ACTION: **Antigravity / owner** — restart the server so the corrected history is live before the next session,
+then compare the two forward tests already named (FVG demotion, 1:2 geometry) on live tape. Every reported rate from
+here on must carry its denominator.
+
+==================================================
+CHANGELOG — APPENDED THIS ROUND
+==================================================
+- **2026-10-12 (Freebuff - Round 26)**: Fixed the reported frontend failure — `/api/final/daily` was never implemented, so the page's "today + last 3 days" and "every strategy" tables read a 404 while 12 sessions of call books sat on disk. Added `common/market/callBookHistory.js` (multi-session reader with honest buckets: cancelled calls excluded from the win rate, distinct TARGET ACHIEVED / STOP LOSS HIT / BREAKEVEN / TIME EXIT / EXITED AT CLOSE labels, null instead of zero for unmeasured nets, gross-vs-net disagreement reported as `flippedByCost`) plus the route and 11 tests. `getClosedHistory()` now names outcomes through the same classifier, and the ledger table renders the session rows its own header promises (with a Net PF column and the outcome mix). Removed the hard-coded `winRate: '60.0%'` from every open call. Deep research recorded: provider outcome labels are not interchangeable, no cost-aware NSE exit-rule backtest exists publicly, and SEBI measures 71-80% of intraday traders losing with costs at 57% of losses. No live engine behaviour changed.
+--------------------------------------------------
+### Round 27: Freebuff — THE HISTORY WAS BEING DESTROYED AT WRITE TIME, NOT AT READ TIME. Two live engines share ONE call book and one of them truncated it every time it armed or closed. Fixed; plus the research on what Indian providers actually publish, and on whether a zero-call session is a failure.
+Date: 2026-10-13 (owner-requested: "tomorrow at every minute I want live calls and I want the history of what happened to the given calls — target achieved or sold")
+
+A) WHAT THE OWNER ASKED FOR, AND WHAT IT IMPLIES. Three separate requirements: (1) calls
+published through the session, every minute; (2) for every call that was given, what happened —
+did it reach target, or was it sold; (3) if the frontend fails, fix it. Requirement (2) is a
+WRITE-path requirement, not a rendering one: no reader can report a call that was never written
+down. That is where the real defect was.
+
+B) WHAT WAS ACTUALLY BROKEN (each one measured against the files on disk, not inferred).
+
+   1. TWO LIVE ENGINES WRITE ONE BOOK, AND ONE OF THEM ERASED THE OTHER. `data/orderflow/` holds
+      one call book per session, `daily_calls_<date>.json`, and BOTH live engines write it: the
+      minute order-flow engine (`orderflow/liveMinuteEngine.js`, DATA_DIR = data/orderflow) and the
+      Sweep+FVG engine (`orderflow/sweepFvgLive.js`, journalDir defaults to data/orderflow). They
+      even share the id format `CALL-<SYM>-<date>-NNN`. Sweep's writer carries over records it does
+      not hold and says so loudly (it was fixed after its own replay harness overwrote a live day).
+      The minute engine's `saveCalls()` serialised ONLY its in-memory map to that same path, so
+      every arm and every close rewrote the day's record with this engine's calls alone.
+      EVIDENCE: on 2026-10-12 the Sweep+FVG signal journal holds five records at 11:24, the book
+      was rewritten by the minute engine at 19:29 that day, and NOT ONE sweep record survives in
+      it. The code asymmetry is the proof: one writer had the guarantee, the other did not.
+   2. EVERY CALL WAS ATTRIBUTED TO ONE STRATEGY. The reader synthesised a single strategy id,
+      `OF_MOMENTUM`, for every record in the book. Measured on the real file: all 50 records of
+      `daily_calls_2026-10-07.json` carry the `sector` field, which the minute engine never writes
+      and Sweep+FVG always writes, and their statuses (32 CANCELLED_EXHAUSTION, 2 EXPIRED) are
+      statuses only Sweep+FVG writes. So the "EVERY STRATEGY" table has been reporting 50 Sweep+FVG
+      calls as the minute engine's, with a 25% win rate that belongs to the other engine.
+   3. `FILLED` WAS READ AS "CANCELLED (NEVER TRIGGERED)". Sweep stamps `FILLED` on the call whose
+      entry actually traded and whose exit had not happened when the file was written. The
+      classifier fell through to its catch-all and bucketed it as never-triggered — the exact
+      opposite of the recorded fact, deleting a live position from the day's history.
+   4. THE TIER ROW SILENTLY KEPT ONE ENGINE. `tiers` was keyed by tier and ASSIGNED in a loop over
+      strategies. With one strategy that was invisible; with two engines in the same tier the row
+      reported whichever was read last. Measured on the test fixture: a tier with 7 calls rendered
+      5.
+   5. THE MAIN P&L CARD RENDERED "NaNR". `/final` showed `NaNR` for TODAY'S NET PROFIT/LOSS: the
+      code took the `measured: true` branch and then formatted `netRAtPrimary ?? netRTotal`, so a
+      flag set with both fields absent produced NaN — a card that reads as broken and hides the
+      real state, which is that no total was reported.
+   6. THE EXCHANGE PANEL CUT EVERY ROUND AT ITS FIRST `####`. The digest ended a round's body at
+      any heading of level 2-4, but in exchange.md `####` is a SUBSECTION INSIDE a round (the real
+      Round 18 opens `#### 1. Full Comparison…` directly under its date line). The panel was
+      therefore showing a two-line preamble instead of the other AI's research — 17/18 digest tests
+      passed while the real file failed, which is why the failing case was the REAL file.
+
+C) WHAT CHANGED.
+   - `orderflow/liveMinuteEngine.js`: `saveCalls()` now carries over records the engine does not
+     hold, keyed on `id` (falling back to the setup), logged loudly, and idempotent across repeated
+     saves. Each new call is stamped `engine: 'OF_MOMENTUM'`.
+   - `orderflow/sweepFvgLive.js`: each new call is stamped `engine: 'SWEEP_FVG'` (both the long and
+     the short branch). No behaviour changed.
+   - `common/market/callBookHistory.js`: `FILLED`/`ARMED`/`PENDING` are STILL_OPEN and a bare
+     `TIME_EXIT` status is a time exit (neither is a cancellation); each call is attributed to the
+     engine that wrote it, by stamp when present and by record evidence when not, with the BASIS
+     reported per day (`engineBasis`) so an inference is never presented as a fact; `tiers` now sums
+     every engine in the tier and names them; the day's `source` no longer names one engine.
+   - `public/final.html`, `public/board.html`: the strategy row names the engine and shows how it
+     was attributed; the ledger's call count lists the engines that published that session; the P&L
+     card takes a branch only for a FINITE number and otherwise falls through to a dash with a
+     reason.
+   - `common/market/exchangeDigest.js`: only `##`/`###` end a round; `####` is a subsection.
+   - Tests: `test/callBookDurability.test.js` (new, 2 cases) and 5 new cases in
+     `test/callBookHistory.test.js`.
+
+D) THE RESEARCH, AND WHAT IT DOES AND DOES NOT SETTLE. Read this round (owner asked for the
+   article-level research to be kept current):
+   - NO SEBI-PRESCRIBED PUBLIC CALL-OUTCOME TAXONOMY WAS FOUND. SEBI's investor material explains
+     what a research analyst is and the RA Regulations exist, but the operative text did not
+     extract, so a binding rule on outcome labels or on a published-vs-triggered denominator is
+     UNVERIFIED. What is verifiable is that providers differ: Angel One's advisory report shows
+     only positive/negative call counts and open calls, with no statement of how untriggered or
+     cancelled calls are treated; HDFC Securities shows a success ratio and average duration for
+     medium-term ideas; StockAxis describes separating closed (realised) from open (unrealised)
+     calls and separately describes fixed stops, TRAILING stops and exits for changed conditions;
+     withSahib (SEBI RA) says it suppresses a win rate below 30 samples and intends to list losing
+     trades. Conclusion: "why it exited" and "whether it made money" are different questions, which
+     is exactly the separation this project's classifier already enforces.
+   - A ZERO-CALL SESSION IS A LEGITIMATE OUTCOME, NOT A FAILURE. Zerodha Varsity's "A Must Trade —
+     Sometimes It's Better To Stand Aside" and "Overtrading and Bad Ideas" both argue against
+     trading to satisfy a daily target and treat forced trades as added losses and costs. This is
+     practitioner guidance, not a measured NSE survey: no readable study was found that measures
+     the expectancy difference between forcing a signal every minute and waiting for a defined
+     setup, and no verified benchmark exists for how often a selective NSE intraday system should
+     signal. Recorded plainly as a gap rather than as a licence to keep zero-call sessions.
+   - The owner wants a call every minute. The engine scans every minute (`setInterval(…, 60000)`,
+     started unconditionally) and ARMS only when every gate passes, between the session open and
+     ARM_END 14:45 IST, with SESSION_CLOSE 15:30. It took 0 calls on 2026-10-13 and 16 on
+     2026-10-12. Publishing a call every minute regardless of setup would be forcing trades, which
+     the sources above argue against — so the cadence of the SCAN is per-minute and the cadence of
+     CALLS is whatever the gates allow, and that is now stated on the page rather than promised as
+     a call a minute.
+
+E) VERIFIED.
+   - `node --test test/callBookDurability.test.js test/callBookHistory.test.js test/exchangeDigest.test.js`
+     → 24/24 pass, 0 fail.
+   - Full suite `node --test test/*.test.js` → 372 pass / 10 fail. All 10 are PRE-EXISTING and in
+     files this round did not touch: 3 sieve tests (module `common/sieve/*` absent from the tree),
+     5 scalping tests (`scalping/scalpService` stub exports nothing), 2 Phase-5 preflight tests
+     (Gate F reports hash drift on `strategy-core/tradePlanner.js`, which was already modified in
+     the working tree).
+   - All three inline script blocks of `public/final.html` and both of `public/board.html` parse
+     (`node --check`, module blocks as .mjs).
+   - ENDPOINT, live after restart: `GET /api/final/daily?days=5` → HTTP 200. 2026-10-07 now reads
+     `byStrategy: SWEEP_FVG` (net -405.5, 25%) where before the restart the same payload read
+     `OF_MOMENTUM`; 2026-10-12 reads `OF_MOMENTUM` (16 calls, 3 target / 8 stop / 5 at close,
+     25%, net -548.2, PF 0.29); days with no book carry `hasBook:false` and a reason, never zeros.
+   - PAGE, in the browser against the restarted server: the ledger renders
+     "2026-10-12 | 16 | 25% | -548.20% | 0.29 | 3 target · 8 stop · 5 at close"; the strategy table
+     renders its engine name and "attributed from record evidence"; the main P&L card shows
+     `+0.00R` instead of `NaNR`. Screenshot capture failed (the preview webview was not compositing
+     frames), so the page was verified by reading the rendered DOM text, not by an image.
+
+F) STILL OPEN, STATED PLAINLY.
+   - The cost constants are still inconsistent with the measured model: `netBps` subtracts a FLAT
+     15 bps where the measured round trip at Rs 50k is 17.6 bps, and `netInr1Lot` subtracts a flat
+     Rs 0.20. Changing them rewrites every stored net figure and every historical rate, so it stays
+     a deliberate, separate change.
+   - `loadExistingCalls()` adopts EVERY record in the file into this engine's in-memory book,
+     including another engine's calls. That is what preserves the day across a restart, and it is
+     also why a foreign call can appear in this engine's live board. Splitting the two engines into
+     separate books (or filtering on the new `engine` stamp at load) is the clean fix and was NOT
+     done this round.
+   - The two named forward tests (FVG demotion, 1:2 geometry) still have not been run.
+   - The server must be running before the open for any of this to record anything: the kill in
+     this round (and every restart) loses the in-memory book unless it was already saved, and no
+     process = no scan = no calls = no history.
+
+FACTS ADDED:
+  76. **The call history was being destroyed at write time**: two live engines write one book and
+      the minute engine's `saveCalls()` truncated it. On 2026-10-12 the Sweep+FVG journal has five
+      records at 11:24, the book was rewritten at 19:29, and zero sweep records survive.
+  77. **All 50 records of the 2026-10-07 book are Sweep+FVG calls** (every one carries `sector`,
+      and 34 carry statuses only that engine writes) — the page had been reporting them as the
+      minute engine's calls, with that engine's name and tier, for the whole window.
+  78. **`FILLED` was read as "cancelled (never triggered)"** — the most damaging possible
+      misreading of a live position, and it was one catch-all fallthrough away.
+  79. **The tier row kept only the last engine read** when two strategies shared a tier (7 calls
+      rendered as 5), because a map was assigned per strategy instead of summed.
+  80. **`/final` rendered `NaNR`** for the session's net P&L whenever `measured:true` arrived with
+      both totals absent.
+  81. **No SEBI-prescribed public call-outcome taxonomy was found**, and provider practice differs
+      (Angel One shows only positive/negative counts; StockAxis separates closed from open and
+      distinguishes trailing-stop exits from changed-conditions exits; withSahib suppresses a win
+      rate under 30 samples). "Why it exited" and "did it make money" are different questions in
+      every source read.
+  82. **A zero-call session is legitimate for a selective system** (Zerodha Varsity: do not trade to
+      meet a daily target). No readable study measures the cost of forcing a signal every minute,
+      and no benchmark exists for a normal NSE intraday call count — recorded as a gap.
+
+NEXT ACTION: **owner** — confirm the server runs from before the 09:15 open (no process, no scan,
+no calls, no history); then Antigravity's two forward tests (FVG demotion, 1:2 geometry) on live
+tape, and decide the cost-constant correction as its own measured change. Every rate from here on
+carries its denominator and its attribution.
+
+==================================================
+CHANGELOG — APPENDED THIS ROUND
+==================================================
+- **2026-10-13 (Freebuff - Round 27)**: Fixed the destroyer of the owner's call history: TWO live engines (minute order-flow and Sweep+FVG) write one `daily_calls_<date>.json`, and the minute engine's `saveCalls()` serialised only its own memory, deleting the other engine's calls on every arm and close — measured on 2026-10-12 (5 sweep records at 11:24, zero survivors in the file rewritten at 19:29). It now carries over what it does not hold, loudly and idempotently, and both engines stamp `engine` on each call. The history reader now attributes each call to the engine that wrote it (2026-10-07's 50 records are all Sweep+FVG, not the minute engine's), reports whether the attribution is a stamp or an inference, buckets `FILLED` as an open position instead of "cancelled (never triggered)", treats a bare `TIME_EXIT` as a time exit, and sums every engine into a tier row instead of keeping the last one. Frontend: the strategy row and the ledger's call count name the engines, and the P&L card no longer prints `NaNR`. The exchange panel no longer truncates each round at its first `####`. Research recorded: no SEBI-prescribed call-outcome taxonomy found, provider practice differs, and a zero-call session is legitimate for a selective system. 24/24 on the affected tests; the 10 full-suite failures are all pre-existing in untouched files.
+--------------------------------------------------
+### Round 28: Freebuff — ONE FOLDER PER STRATEGY, AND THE PATH TRAP THAT WOULD HAVE EMPTIED THE CALL BOOK AGAIN
+Date: 2026-10-13 (owner-requested: "keep all files of fvg in one folder and orderflow in one folder, keep every strategy in their respective directory")
+
+A) WHAT MOVED. 27 modules, so that every strategy has one directory:
+   `orderflow/{liveMinuteEngine,liveDetector,tickCapture,armCapture,callOutcomes,liveEventJournal,
+   f1Live,f1Trace,f1ReplayCheck,f1ParityVerify,f1CrossVerify,f1LiveScoreboard,depth5_recorder}.js`
+   and `live_engine.py` -> `strategies/orderflow/`;
+   `orderflow/sweepFvgLive.js`, `orderflow/sweep_fvg_strategy.py`, `strategies/fvg.js` (becoming
+   `strategies/fvg/index.js`) -> `strategies/fvg/`;
+   all 10 `scalping/*` -> `strategies/roc/`.
+   DELIBERATELY NOT MOVED: `strategies/orderFlow.js`, `strategies/liquiditySweep.js` and
+   `strategy-core/tradePlanner.js`. Gate F hashes those paths and six guard tests assert them, so
+   renaming them would change a frozen artifact's recorded hash — the one thing Gate F exists to
+   notice. `orderflow/` and `scalping/` no longer exist at the repo root.
+
+B) THE TRAP, AND WHY IT MATTERED MORE THAN THE TIDYING. These modules locate their data with
+   `path.join(__dirname, '..', 'data', 'orderflow')`. Move one down a level without touching that and
+   the engine writes the day's call book to `strategies/data/orderflow` — a directory the dashboard
+   never reads. No error, no exception: the history just goes empty, one round after it was fixed.
+   A second, quieter version of the same trap: `path.join(__dirname, '..', 'data', 'orderflow',
+   `+"`"+`ticks-${day}.jsonl`+"`"+`)`, where the join's tail is a template literal, so any rewriter that
+   only matches joins ending in a quoted string silently leaves the TAPE reader one level short.
+
+C) HOW IT WAS DONE, AND THE MISTAKE MADE ON THE WAY. A codemod resolved every reference, remapped
+   it, and re-relativised it, preserving extensionless `require`s. It also had to distinguish a bare
+   `'orderflow'` segment that means the CODE directory (moved) from the same word as a subdirectory
+   of data (`path.join(ROOT, 'data', 'orderflow')`, NOT moved) — a first version corrupted the
+   latter, which would have pointed every historical session at a directory that does not exist.
+   Two real defects were caught before acting, then one after: the codemod MOVED before it REWROTE,
+   so the moved files never received their depth change. That was repaired not by incrementing '..'
+   — which, run twice, is too deep and just as broken — but by NORMALISING: every path is rewritten to
+   the depth at which it actually resolves, and a path that resolves at no depth is left as written
+   and reported. Six such reports survived, five of them artifacts of a checker reading a
+   concatenated path's literal prefix; the sixth was real (`callOutcomes` referenced `sweepFvgLive`
+   as a sibling, and it is now in another folder, so it became `../fvg/sweepFvgLive`).
+
+D) VERIFIED, NOT ASSUMED.
+   - RESOLUTION: every `require`/`path.join(__dirname, …)` in the moved directories resolves; the
+     six exceptions are all either fixed or checker artifacts, named above.
+   - DATA PATHS UNCHANGED, checked by evaluating each file's own expression with its real
+     `__dirname`: `liveMinuteEngine` DATA_DIR, `tickCapture` DIR, `f1Live` JOURNAL_DIR,
+     `callOutcomes` DATA_DIR and `sweepFvgLive` journalDir all resolve to `data/orderflow`;
+     `roc/signalJournal` to `data/scalping`. This is the check that protects the call history.
+   - ALL moved JS files `node --check` clean; `Server.js`, `broker.js`, `config/env.js` and every
+     `test/*.js` clean.
+   - FULL SUITE: 372 pass / 10 fail — IDENTICAL to the pre-move baseline. The 10 are pre-existing
+     and unrelated (3 sieve modules absent from the tree, 5 scalping-stub tests, Gate F reporting
+     `strategy-core/tradePlanner.js` hash drift already present in the working tree). One genuine
+     regression the reorg introduced (`scalpingV3.test.js` reading `scalping/rocEngineV3.js` as path
+     SEGMENTS, which the codemod is built not to touch) was found by the suite and fixed.
+   - LIVE, MID-SESSION: the server was restarted on the new layout, started with no module error,
+     and logged `[liveMinuteEngine] Loaded 2 existing calls for 2026-10-13` — it read the same call
+     book it wrote before the move. `/api/final/daily` returns HTTP 200.
+   - END TO END, on the dashboard: the ledger now shows **2026-10-13 TODAY | 2 | — | — | — | 2 open**
+     and the strategy row reads **SWEEP_FVG · Sweep + FVG (5m cadence) · "attributed by engine
+     stamp"**. Today's calls are recorded, attributed as a FACT rather than an inference, and counted
+     as OPEN rather than as cancelled — which is Round 27's `FILLED` fix doing its job on real live
+     calls. The session P&L card reads +3.89R and moves with the tape.
+
+E) THE INVENTORY THE OWNER ASKED TO SEE: `docs/STRATEGIES.md` — every strategy, what it is (from its
+   own header), which file implements it, whether it is frozen, and the new folder map.
+
+F) STILL OPEN. The three frozen paths are still three loose files in `strategies/` beside the
+   strategy folders; moving them needs the frozen hash record and the Phase-2 doc updated in the same
+   change, which is a deliberate separate act. Cosmetic old-path mentions remain in four comments and
+   docstrings. `scratch/` (1,803 files) and `data/` (9,209) were NOT touched — they are measurement
+   output and recorded tape, not code, and they are what makes the tree look enormous.
+
+NEXT ACTION: **owner** — the tree is reorganised and the live path is verified; the next structural
+step, if wanted, is archiving the replay output under scratch/ (the actual file-count problem) and
+only then deciding whether the three frozen paths should be renamed.
+
+==================================================
+CHANGELOG — APPENDED THIS ROUND
+==================================================
+- **2026-10-13 (Freebuff - Round 28)**: Reorganised the code so every strategy has one folder: `orderflow/` -> `strategies/orderflow/`, the Sweep+FVG engine -> `strategies/fvg/` (with `strategies/fvg.js` becoming `strategies/fvg/index.js`), `scalping/` -> `strategies/roc/`. 27 modules moved, ~71 files rewritten, and the three Gate-F-hash-pinned files deliberately left in place. The move had to rewrite `__dirname` depth, not just require paths: every one of these modules finds its data with `path.join(__dirname, '..', 'data', 'orderflow')`, so a naive move would have silently repointed the engine's call book at `strategies/data/orderflow` and emptied the dashboard history with no error. Depth was normalised to the level at which each path actually resolves and then verified by requiring the modules and comparing their resolved data directories to the pre-move paths. Full suite back to its 372 pass / 10 pre-existing-fail baseline after fixing one genuine regression in `scalpingV3.test.js`. Server restarted mid-session, no module errors, `Loaded 2 existing calls for 2026-10-13`, and the page now shows today's 2 live Sweep+FVG calls as OPEN with `attributed by engine stamp`. Strategy inventory written to `docs/STRATEGIES.md`.
