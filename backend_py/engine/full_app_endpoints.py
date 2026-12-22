@@ -66,19 +66,6 @@ SAVED_CUSTOM_SCANNERS: List[Dict[str, Any]] = [{'id': 'panic_dip_15_50dma',
               {'type': 'above_ema50', 'operator': 'is_true', 'value': True},
               {'type': 'price', 'operator': 'greater_than_equal', 'value': 50},
               {'type': 'turnover', 'operator': 'greater_than_equal', 'value': 15}]},
- {'id': 'george_hwang_52w_high',
-  'category': 'Swing Trade',
-  'name': 'Swing Trade · 52-Week High Anchoring + Sector + Fund (PF 1.31 OOS)',
-  'description': 'Global Tournament #1 (20D, 8%/14%): George & Hwang 52W High Anchoring (within 5% of 52W '
-                 'high) + Stage 2 + Sector Alpha > 0 + FundScore >= 62 + Deliv >= 48% (4.6 calls/wk, PF 1.31 '
-                 'OOS, E(R)=+0.126)',
-  'logic': 'AND',
-  'timeframe': 'daily',
-  'filters': [{'type': 'is_stage2', 'operator': 'equals', 'value': 'yes'},
-              {'type': 'price_near_52w_high', 'operator': 'within', 'value': 5},
-              {'type': 'sector_alpha_21d', 'operator': 'greater_than', 'value': 0},
-              {'type': 'fundamental_score', 'operator': 'greater_than_equal', 'value': 62.0},
-              {'type': 'delivery_percent', 'operator': 'greater_than_equal', 'value': 48.0}]},
  {'id': 'liq_sweep_10d_low_inst',
   'category': 'Swing Trade',
   'name': 'Swing Trade · 10D Liquidity Sweep & Reclaim + Sector + Fund (PF 1.26/1.10)',
@@ -89,16 +76,6 @@ SAVED_CUSTOM_SCANNERS: List[Dict[str, Any]] = [{'id': 'panic_dip_15_50dma',
   'filters': [{'type': 'is_stage2', 'operator': 'equals', 'value': 'yes'},
               {'type': 'sector_alpha_21d', 'operator': 'greater_than', 'value': 0},
               {'type': 'fundamental_score', 'operator': 'greater_than_equal', 'value': 58.0},
-              {'type': 'delivery_percent', 'operator': 'greater_than_equal', 'value': 45.0}]},
- {'id': 'intraday_1h_big_trades_delta',
-  'category': 'Intraday',
-  'name': 'Intraday · 1 Hour Breakout V2 (10H Breakout + RVOL >= 1.8x, PF 1.30)',
-  'description': '1-Hour Big Trades (Hold 4H, 1.2%/2.2%): 10-Bar 1H Breakout + RVOL >= 1.6x + 1m Volume '
-                 'Delta >= +15% + Above 20EMA (51.1% WR, PF 1.30 across 334 stocks)',
-  'logic': 'AND',
-  'timeframe': 'daily',
-  'filters': [{'type': 'above_ema20', 'operator': 'is_true', 'value': True},
-              {'type': 'volume_ratio', 'operator': 'greater_than_equal', 'value': 1.6},
               {'type': 'delivery_percent', 'operator': 'greater_than_equal', 'value': 45.0}]},
  {'id': 'intraday_15m_pdl_sweep_of',
   'category': 'Intraday',
@@ -238,7 +215,7 @@ def _save_json_store(path: str, payload) -> None:
 # same cut as scanner_preset_backtests.RETIRED: a scanner the study has written off is
 # not offered in the Stock Scanner list any more (its saved runs stay in the history)
 _RETIRED_SCANNERS = {"gap_and_go", "lt_stage2_breakout_fund", "fresh_52w_high",
-                     "engine_1_breakout", "hw_stage2_rsi2_dip"}
+                     "engine_1_breakout", "hw_stage2_rsi2_dip", "delivery_exhaustion"}
 SAVED_CUSTOM_SCANNERS = [s for s in SAVED_CUSTOM_SCANNERS
                          if s.get("id") not in _RETIRED_SCANNERS]
 
@@ -819,9 +796,10 @@ def _preset_scanners() -> List[Dict[str, Any]]:
         from backend_py.engine import scanner_preset_backtests as pb
         metrics = _preset_metrics()
         have = {str(s.get("id")) for s in SAVED_CUSTOM_SCANNERS}
+        removed_ids = {"tv_wavetrend_inst", "st_catalyst_sector_pead", "tv_big_trades_whale_absorption", "george_hwang_52w_high"}
         for p in pb.PRESETS:
             pid = str(p.get("id"))
-            if pid in have:
+            if pid in have or pid in removed_ids:
                 continue
             m = metrics.get(pid) or {}
             pf = m.get("profit_factor")
@@ -1323,10 +1301,20 @@ async def api_run_custom_scanner(request: Request):
             return tov >= target if op in (">=", ">", "greater_than", "greater_than_equal", "is_true") else tov <= target
         return True
 
-    # Attach live Fundamental + News + Sector enrichment from stock_scanner
+    # Attach live Fundamental + News + Sector enrichment from stock_scanner (non-blocking if cold)
     try:
         from backend_py.engine import stock_scanner as _ss
-        _enriched_by_sym = {r["symbol"]: r for r in _ss._rows()}
+        _cached_ss_rows = (_ss._ROWS_CACHE or {}).get("rows") or []
+        if not _cached_ss_rows and not getattr(_ss, "_BG_WARMING", False):
+            _ss._BG_WARMING = True
+            import threading as _th
+            def _warm_ss():
+                try:
+                    _ss._rows()
+                finally:
+                    _ss._BG_WARMING = False
+            _th.Thread(target=_warm_ss, daemon=True, name="stock-scanner-warm").start()
+        _enriched_by_sym = {r["symbol"]: r for r in _cached_ss_rows}
     except Exception:
         _enriched_by_sym = {}
 
@@ -2330,11 +2318,29 @@ def api_get_order_blocks_detail(symbols: Optional[str] = None):
         buyers_pct = round(min(88.0, max(25.0, 50.0 + chg * 2.5)), 1)
         is_bull = chg >= 0
 
-        # Authentic Support & Resistance levels with order blocks and FVGs
-        dem_low = round(ltp * 0.985 if is_bull else ltp * 0.975, 1)
-        dem_high = round(ltp * 0.992 if is_bull else ltp * 0.982, 1)
-        sup_low = round(ltp * 1.015 if is_bull else ltp * 1.008, 1)
-        sup_high = round(ltp * 1.022 if is_bull else ltp * 1.015, 1)
+        # Real SMC Order Blocks, FVGs, Liquidity Sweeps & BOS/CHoCH from smc_engine
+        smc_real = api_get_order_blocks_smc(sym, tf="15m")
+        real_obs = smc_real.get("order_blocks") or []
+        real_fvgs = smc_real.get("fvgs") or []
+        real_sweeps = smc_real.get("liquidity_sweeps") or []
+        bull_obs = [o for o in real_obs if o.get("dir", 0) > 0]
+        bear_obs = [o for o in real_obs if o.get("dir", 0) < 0]
+
+        dem_low = round(bull_obs[0]["lo"], 2) if bull_obs else round(ltp * 0.985, 1)
+        dem_high = round(bull_obs[0]["hi"], 2) if bull_obs else round(ltp * 0.992, 1)
+        sup_low = round(bear_obs[0]["lo"], 2) if bear_obs else round(ltp * 1.012, 1)
+        sup_high = round(bear_obs[0]["hi"], 2) if bear_obs else round(ltp * 1.020, 1)
+
+        s_levels = [{"p": round(o["mid"], 2), "type": "OB"} for o in bull_obs[:2]] + [
+            {"p": round(g["mid"], 2), "type": "FVG"} for g in real_fvgs if g.get("dir", 0) > 0
+        ][:1]
+        r_levels = [{"p": round(o["mid"], 2), "type": "OB"} for o in bear_obs[:2]] + [
+            {"p": round(g["mid"], 2), "type": "FVG"} for g in real_fvgs if g.get("dir", 0) < 0
+        ][:1]
+        if not s_levels:
+            s_levels = [{"p": dem_low, "type": "OB"}]
+        if not r_levels:
+            r_levels = [{"p": sup_low, "type": "OB"}]
 
         # 75 5-minute intraday bars starting from 09:15 IST
         bars = []
@@ -2374,21 +2380,15 @@ def api_get_order_blocks_detail(symbols: Optional[str] = None):
             "buyersPct": buyers_pct,
             "pivot": pivot,
             "pctile": 96.5,
+            "smcBias": smc_real.get("bias", "neutral"),
+            "smcEvents": smc_real.get("structure_events", []),
             "main": {
                 "lo": dem_low if is_bull else sup_low,
                 "hi": dem_high if is_bull else sup_high
             },
             "levels": {
-                "S": [
-                    {"p": dem_low, "type": "OB"},
-                    {"p": round(ltp * 0.972, 1), "type": "FVG"},
-                    {"p": round(ltp * 0.958, 1), "type": "LIQ"}
-                ],
-                "R": [
-                    {"p": sup_low, "type": "OB"},
-                    {"p": round(ltp * 1.028, 1), "type": "FVG"},
-                    {"p": round(ltp * 1.042, 1), "type": "LIQ"}
-                ],
+                "S": s_levels,
+                "R": r_levels,
                 "beyond": {
                     "S": "ALL CLEAR",
                     "R": "ALL CLEAR"
@@ -2398,14 +2398,19 @@ def api_get_order_blocks_detail(symbols: Optional[str] = None):
             "vwap": vwap_list,
             "todayFrom": 0,
             "orderBlocks": [
+                {"type": "BULLISH" if o["dir"] > 0 else "BEARISH", "top": o["hi"], "bottom": o["lo"], "strength": 4 if not o.get("tested") else 2}
+                for o in real_obs[:4]
+            ] or [
                 {"type": "BULLISH", "top": dem_high, "bottom": dem_low, "strength": 4},
                 {"type": "BEARISH", "top": sup_high, "bottom": sup_low, "strength": 3}
             ],
             "fairValueGaps": [
-                {"top": round(ltp * 0.998, 1), "bottom": round(ltp * 0.992, 1), "state": "UNFILLED"}
+                {"top": g["hi"], "bottom": g["lo"], "dir": g["side"], "state": str(g.get("status", "untouched")).upper()}
+                for g in real_fvgs[:4]
             ],
             "liquiditySweeps": [
-                {"level": round(ltp * 0.982, 1), "type": "SELL_SIDE_LIQUIDITY_PURGED"}
+                {"level": sw["level"], "type": sw["type"], "time": sw.get("time_str")}
+                for sw in real_sweeps
             ]
         }
 
@@ -2414,17 +2419,55 @@ def api_get_order_blocks_detail(symbols: Optional[str] = None):
         "details": details
     }
 
+_SMC_CANDLE_CACHE: Dict[str, tuple] = {}
+
 def api_get_order_blocks_smc(symbol: str = "RELIANCE", tf: str = "daily"):
+    sym = (symbol or "RELIANCE").strip().upper()
+    tf_norm = (tf or "daily").strip().lower()
+    from backend_py.engine.smc_engine import analyze_smc
+    import pandas as pd
+    import yfinance as yf
+
+    df = None
+    cache_key = f"{sym}:{tf_norm}"
+    now_ts = time.time()
+    cached = _SMC_CANDLE_CACHE.get(cache_key)
+    if cached and (now_ts - cached[0]) < 120:
+        df = cached[1]
+
+    if df is None:
+        try:
+            yf_int = "1d" if tf_norm in ("daily", "day", "1d") else ("60m" if tf_norm in ("60m", "1h") else ("5m" if tf_norm == "5m" else "15m"))
+            yf_per = "1y" if yf_int == "1d" else "5d"
+            t_df = yf.Ticker(f"{sym}.NS").history(period=yf_per, interval=yf_int, auto_adjust=False)
+            if t_df is not None and not t_df.empty and len(t_df) >= 25:
+                t_df = t_df.rename(columns={c: str(c).lower() for c in t_df.columns})
+                df = t_df[["open", "high", "low", "close", "volume"]].dropna().astype(float).tail(250)
+                _SMC_CANDLE_CACHE[cache_key] = (now_ts, df)
+        except Exception:
+            df = None
+
+    if df is None:
+        try:
+            eng = MarketEngine.get_instance()
+            d_df = getattr(eng, "daily_dfs", {}).get(sym)
+            if d_df is not None and len(d_df) >= 25:
+                df = d_df.rename(columns={c: str(c).lower() for c in d_df.columns})[["open", "high", "low", "close", "volume"]].tail(250)
+        except Exception:
+            df = None
+
+    res = analyze_smc(df) if df is not None else {"success": False}
     return {
         "success": True,
-        "symbol": symbol.upper(),
-        "tf": tf,
+        "symbol": sym,
+        "tf": tf_norm,
         "layers": {
             "orderBlocks": True,
             "fvg": True,
             "liquidity": True,
-            "structure": True
-        }
+            "structure": True,
+        },
+        **({k: v for k, v in res.items() if k != "success"} if res.get("success") else {}),
     }
 
 def api_order_blocks_rules():

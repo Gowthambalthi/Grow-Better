@@ -99,9 +99,9 @@ PRESETS: List[Dict[str, Any]] = [
         "name": "Delivery · Pullback Entry",
         "category": "Delivery",
         "rule": "delivery_pullback",
-        "note": "Live rule: delivery ≥ 40%, close above 50DMA, change between -5% and +1.5%.",
+        "note": "Live rule: delivery ≥ 55%, close above 50DMA, change between -5% and +1.5%.",
         "filters": [
-            {"type": "delivery_percent", "operator": "greater_than_equal", "value": 40},
+            {"type": "delivery_percent", "operator": "greater_than_equal", "value": 55},
             {"type": "above_ema50", "operator": "is_true", "value": 1},
         ],
     },
@@ -419,6 +419,7 @@ RETIRED: Dict[str, str] = {
     "fresh_52w_high": "+0.94 % net over 801 trades (PF 1.00): no edge",
     "engine_1_breakout": "+9.49 % over 977 trades (PF 1.03), live +0.17 %: cost-eaten",
     "hw_stage2_rsi2_dip": "live -1.24 %, 27.3 % winners: dip-buying against a strong tape",
+    "delivery_exhaustion": "removed by user (PF 1.12, +24.0%)",
 }
 
 PRESETS = [p for p in PRESETS if p["id"] not in RETIRED]

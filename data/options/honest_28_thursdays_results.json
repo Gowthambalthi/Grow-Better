@@ -1,0 +1,762 @@
+{
+  "strategies": [
+    {
+      "strategy_name": "1. 09:20 Iron Condor (Non-Directional)",
+      "sessions_evaluated": 28,
+      "trades_executed": 28,
+      "win_rate_pct": 85.7,
+      "profit_factor": 1.45,
+      "net_profit_inr": 6733.5,
+      "final_capital_inr": 56733.5,
+      "max_drawdown_pct": 17.7,
+      "avg_trade_pnl": 240.48,
+      "trades": [
+        {
+          "date": "2026-05-07",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-05-14",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-05-21",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-06-04",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-06-11",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-06-18",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-06-25",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-07-02",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-07-09",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-07-16",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-07-23",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-07-30",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-08-06",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-08-13",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-08-20",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-08-27",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-09-03",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-09-10",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-09-17",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-09-24",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-10-01",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-10-08",
+          "pnl": -5600.0,
+          "win": false,
+          "pts": -84.0
+        },
+        {
+          "date": "2026-10-15",
+          "pnl": -2177.7,
+          "win": false,
+          "pts": -31.3
+        },
+        {
+          "date": "2026-10-22",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-10-29",
+          "pnl": -1488.8,
+          "win": false,
+          "pts": -20.8
+        },
+        {
+          "date": "2026-11-05",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-11-12",
+          "pnl": 900.0,
+          "win": true,
+          "pts": 16.0
+        },
+        {
+          "date": "2026-11-19",
+          "pnl": -5600.0,
+          "win": false,
+          "pts": -84.0
+        }
+      ]
+    },
+    {
+      "strategy_name": "2. 09:20 Directional-Adaptive Credit Spread",
+      "sessions_evaluated": 28,
+      "trades_executed": 28,
+      "win_rate_pct": 89.3,
+      "profit_factor": 2.67,
+      "net_profit_inr": 16579.25,
+      "final_capital_inr": 66579.25,
+      "max_drawdown_pct": 8.1,
+      "avg_trade_pnl": 592.12,
+      "trades": [
+        {
+          "date": "2026-05-07",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-05-14",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-05-21",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-06-04",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-06-11",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-06-18",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-06-25",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-07-02",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-07-09",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-07-16",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-07-23",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-07-30",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-08-06",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-08-13",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-08-20",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-08-27",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-09-03",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-09-10",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-09-17",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-09-24",
+          "pnl": -4588.5,
+          "win": false,
+          "pts": -68.9
+        },
+        {
+          "date": "2026-10-01",
+          "pnl": -763.2,
+          "win": false,
+          "pts": -10.0
+        },
+        {
+          "date": "2026-10-08",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-10-15",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-10-22",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-10-29",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-11-05",
+          "pnl": -4569.0,
+          "win": false,
+          "pts": -68.6
+        },
+        {
+          "date": "2026-11-12",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        },
+        {
+          "date": "2026-11-19",
+          "pnl": 1060.0,
+          "win": true,
+          "pts": 18.0
+        }
+      ]
+    },
+    {
+      "strategy_name": "3. 13:00 Afternoon Breakout (Option Buyer / Zero-to-Hero)",
+      "sessions_evaluated": 28,
+      "trades_executed": 17,
+      "win_rate_pct": 29.4,
+      "profit_factor": 0.77,
+      "net_profit_inr": -6980.5,
+      "final_capital_inr": 43019.5,
+      "max_drawdown_pct": 50.4,
+      "avg_trade_pnl": -410.62,
+      "trades": [
+        {
+          "date": "2026-05-14",
+          "dir": "UP",
+          "pnl": -2374.0,
+          "win": false,
+          "pts": -35.6
+        },
+        {
+          "date": "2026-06-18",
+          "dir": "UP",
+          "pnl": -2861.5,
+          "win": false,
+          "pts": -43.1
+        },
+        {
+          "date": "2026-06-25",
+          "dir": "DOWN",
+          "pnl": -1701.3,
+          "win": false,
+          "pts": -25.3
+        },
+        {
+          "date": "2026-07-02",
+          "dir": "UP",
+          "pnl": -3654.5,
+          "win": false,
+          "pts": -55.3
+        },
+        {
+          "date": "2026-07-16",
+          "dir": "DOWN",
+          "pnl": -3531.0,
+          "win": false,
+          "pts": -53.4
+        },
+        {
+          "date": "2026-07-23",
+          "dir": "DOWN",
+          "pnl": -2383.8,
+          "win": false,
+          "pts": -35.8
+        },
+        {
+          "date": "2026-07-30",
+          "dir": "UP",
+          "pnl": -2432.5,
+          "win": false,
+          "pts": -36.5
+        },
+        {
+          "date": "2026-08-27",
+          "dir": "DOWN",
+          "pnl": -921.2,
+          "win": false,
+          "pts": -13.2
+        },
+        {
+          "date": "2026-09-03",
+          "dir": "DOWN",
+          "pnl": -2994.8,
+          "win": false,
+          "pts": -45.2
+        },
+        {
+          "date": "2026-09-10",
+          "dir": "DOWN",
+          "pnl": -2341.5,
+          "win": false,
+          "pts": -35.1
+        },
+        {
+          "date": "2026-09-24",
+          "dir": "DOWN",
+          "pnl": 4451.0,
+          "win": true,
+          "pts": 69.4
+        },
+        {
+          "date": "2026-10-01",
+          "dir": "DOWN",
+          "pnl": 4288.5,
+          "win": true,
+          "pts": 66.9
+        },
+        {
+          "date": "2026-10-08",
+          "dir": "DOWN",
+          "pnl": -2227.8,
+          "win": false,
+          "pts": -33.4
+        },
+        {
+          "date": "2026-10-15",
+          "dir": "UP",
+          "pnl": -2305.8,
+          "win": false,
+          "pts": -34.5
+        },
+        {
+          "date": "2026-10-29",
+          "dir": "UP",
+          "pnl": 4405.5,
+          "win": true,
+          "pts": 68.7
+        },
+        {
+          "date": "2026-11-05",
+          "dir": "UP",
+          "pnl": 4711.0,
+          "win": true,
+          "pts": 73.4
+        },
+        {
+          "date": "2026-11-19",
+          "dir": "UP",
+          "pnl": 4893.0,
+          "win": true,
+          "pts": 76.2
+        }
+      ]
+    },
+    {
+      "strategy_name": "4. 13:00 Afternoon Trend-Lock (Sell Dead Side Spread)",
+      "sessions_evaluated": 28,
+      "trades_executed": 17,
+      "win_rate_pct": 88.2,
+      "profit_factor": 1.88,
+      "net_profit_inr": 4513.0,
+      "final_capital_inr": 54513.0,
+      "max_drawdown_pct": 8.0,
+      "avg_trade_pnl": 265.47,
+      "trades": [
+        {
+          "date": "2026-05-14",
+          "dir": "UP",
+          "pnl": 670.0,
+          "win": true,
+          "pts": 12.0
+        },
+        {
+          "date": "2026-06-18",
+          "dir": "UP",
+          "pnl": 670.0,
+          "win": true,
+          "pts": 12.0
+        },
+        {
+          "date": "2026-06-25",
+          "dir": "DOWN",
+          "pnl": 670.0,
+          "win": true,
+          "pts": 12.0
+        },
+        {
+          "date": "2026-07-02",
+          "dir": "UP",
+          "pnl": 670.0,
+          "win": true,
+          "pts": 12.0
+        },
+        {
+          "date": "2026-07-16",
+          "dir": "DOWN",
+          "pnl": 670.0,
+          "win": true,
+          "pts": 12.0
+        },
+        {
+          "date": "2026-07-23",
+          "dir": "DOWN",
+          "pnl": 670.0,
+          "win": true,
+          "pts": 12.0
+        },
+        {
+          "date": "2026-07-30",
+          "dir": "UP",
+          "pnl": 449.0,
+          "win": true,
+          "pts": 8.6
+        },
+        {
+          "date": "2026-08-27",
+          "dir": "DOWN",
+          "pnl": 670.0,
+          "win": true,
+          "pts": 12.0
+        },
+        {
+          "date": "2026-09-03",
+          "dir": "DOWN",
+          "pnl": 670.0,
+          "win": true,
+          "pts": 12.0
+        },
+        {
+          "date": "2026-09-10",
+          "dir": "DOWN",
+          "pnl": -1137.0,
+          "win": false,
+          "pts": -15.8
+        },
+        {
+          "date": "2026-09-24",
+          "dir": "DOWN",
+          "pnl": 670.0,
+          "win": true,
+          "pts": 12.0
+        },
+        {
+          "date": "2026-10-01",
+          "dir": "DOWN",
+          "pnl": -4006.8,
+          "win": false,
+          "pts": -60.0
+        },
+        {
+          "date": "2026-10-08",
+          "dir": "DOWN",
+          "pnl": 670.0,
+          "win": true,
+          "pts": 12.0
+        },
+        {
+          "date": "2026-10-15",
+          "dir": "UP",
+          "pnl": 497.7,
+          "win": true,
+          "pts": 9.3
+        },
+        {
+          "date": "2026-10-29",
+          "dir": "UP",
+          "pnl": 670.0,
+          "win": true,
+          "pts": 12.0
+        },
+        {
+          "date": "2026-11-05",
+          "dir": "UP",
+          "pnl": 670.0,
+          "win": true,
+          "pts": 12.0
+        },
+        {
+          "date": "2026-11-19",
+          "dir": "UP",
+          "pnl": 670.0,
+          "win": true,
+          "pts": 12.0
+        }
+      ]
+    },
+    {
+      "strategy_name": "5. 13:00 Afternoon Index Momentum (Futures Target/SL)",
+      "sessions_evaluated": 28,
+      "trades_executed": 17,
+      "win_rate_pct": 47.1,
+      "profit_factor": 1.42,
+      "net_profit_inr": 7406.25,
+      "final_capital_inr": 57406.25,
+      "max_drawdown_pct": 18.8,
+      "avg_trade_pnl": 435.66,
+      "trades": [
+        {
+          "date": "2026-05-14",
+          "dir": "UP",
+          "pnl": -2150.0,
+          "win": false,
+          "pts": -30.0
+        },
+        {
+          "date": "2026-06-18",
+          "dir": "UP",
+          "pnl": 1659.0,
+          "win": true,
+          "pts": 28.6
+        },
+        {
+          "date": "2026-06-25",
+          "dir": "DOWN",
+          "pnl": 3700.0,
+          "win": true,
+          "pts": 60.0
+        },
+        {
+          "date": "2026-07-02",
+          "dir": "UP",
+          "pnl": -606.2,
+          "win": false,
+          "pts": -6.2
+        },
+        {
+          "date": "2026-07-16",
+          "dir": "DOWN",
+          "pnl": -2150.0,
+          "win": false,
+          "pts": -30.0
+        },
+        {
+          "date": "2026-07-23",
+          "dir": "DOWN",
+          "pnl": -2150.0,
+          "win": false,
+          "pts": -30.0
+        },
+        {
+          "date": "2026-07-30",
+          "dir": "UP",
+          "pnl": -2150.0,
+          "win": false,
+          "pts": -30.0
+        },
+        {
+          "date": "2026-08-27",
+          "dir": "DOWN",
+          "pnl": -2150.0,
+          "win": false,
+          "pts": -30.0
+        },
+        {
+          "date": "2026-09-03",
+          "dir": "DOWN",
+          "pnl": 1353.5,
+          "win": true,
+          "pts": 23.9
+        },
+        {
+          "date": "2026-09-10",
+          "dir": "DOWN",
+          "pnl": -2150.0,
+          "win": false,
+          "pts": -30.0
+        },
+        {
+          "date": "2026-09-24",
+          "dir": "DOWN",
+          "pnl": 3700.0,
+          "win": true,
+          "pts": 60.0
+        },
+        {
+          "date": "2026-10-01",
+          "dir": "DOWN",
+          "pnl": 3700.0,
+          "win": true,
+          "pts": 60.0
+        },
+        {
+          "date": "2026-10-08",
+          "dir": "DOWN",
+          "pnl": -2150.0,
+          "win": false,
+          "pts": -30.0
+        },
+        {
+          "date": "2026-10-15",
+          "dir": "UP",
+          "pnl": -2150.0,
+          "win": false,
+          "pts": -30.0
+        },
+        {
+          "date": "2026-10-29",
+          "dir": "UP",
+          "pnl": 3700.0,
+          "win": true,
+          "pts": 60.0
+        },
+        {
+          "date": "2026-11-05",
+          "dir": "UP",
+          "pnl": 3700.0,
+          "win": true,
+          "pts": 60.0
+        },
+        {
+          "date": "2026-11-19",
+          "dir": "UP",
+          "pnl": 3700.0,
+          "win": true,
+          "pts": 60.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-10-24T08:14:19.298Z",
+  "day": "2026-10-24",
+  "count": 0,
+  "avoids": 0,
+  "clears": 0,
+  "noQuote": 0,
+  "calls": [],
+  "note": "AVOID refuses a BUY (measured, t=-7.6). CLEAR is not a signal — the research found no news entry edge.",
+  "filedCount": 0,
+  "quotedCount": 0,
+  "truncated": false,
+  "quoteErrors": []
+}

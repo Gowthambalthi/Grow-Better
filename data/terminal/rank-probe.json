@@ -1,0 +1,1042 @@
+{
+  "generatedAt": "2026-10-28T11:56:14.106Z",
+  "corpus": {
+    "symbols": 50,
+    "bars": 1687793,
+    "span": {
+      "from": "2026-05-14",
+      "to": "2026-10-06",
+      "sessions": 100
+    }
+  },
+  "costs": [
+    0,
+    0.0125
+  ],
+  "onePerDay": true,
+  "window": {
+    "from": "2026-05-14",
+    "to": null,
+    "requested": "last 100 sessions",
+    "sessions": 100,
+    "firstSession": "2026-05-14",
+    "lastSession": "2026-10-06",
+    "corpusSessions": 580,
+    "symbolsDropped": 0,
+    "authorized": null,
+    "sealedRefused": []
+  },
+  "gate": {
+    "manifest": null,
+    "note": "no manifest: window not authorized, no sealed session refused"
+  },
+  "entryWindow": {
+    "label": "09:20–15:00 IST",
+    "checkedOn": "decision bar",
+    "fromMinute": 560,
+    "toMinute": 900,
+    "blockedWindows": [
+      [
+        735,
+        765
+      ],
+      [
+        795,
+        825
+      ]
+    ],
+    "blockedLabel": "12:15–12:45 · 13:15–13:45",
+    "blockedNote": "measured 2026-10-16 (docs/measurements/scratch/time_buckets_2026-10-16.md): refused in both one-per-day modes and both split halves at 0.05% cost"
+  },
+  "maxHoldBars": {
+    "FVG": 180,
+    "ORDERFLOW": 90,
+    "GB06": 60,
+    "KEYIDEA": 180,
+    "GROW_SCALPING": 15
+  },
+  "engines": {
+    "FVG": {
+      "key": "FVG",
+      "name": "FVG / Gap Retest",
+      "frameMinutes": 1,
+      "signalsFired": 15,
+      "rejections": {
+        "EXTENSION": 6845,
+        "VOLUME": 23,
+        "STOP_TOO_WIDE": 30,
+        "RR": 66
+      },
+      "refills": {},
+      "byCost": {
+        "0.00": {
+          "trades": 14,
+          "winPct": 42.857142857142854,
+          "sessionEndPct": 0,
+          "sessions": 14,
+          "grossPF": 1.523243453967376,
+          "netPF": 1.523243453967376,
+          "netR": 4.185947631739007,
+          "expectancyR": 0.2989962594099291,
+          "medianR": -1,
+          "avgWinR": 2.0309912719565015,
+          "avgLossR": -1,
+          "t1Pct": 28.57142857142857,
+          "t2Pct": 14.285714285714285,
+          "stopPct": 57.14285714285714,
+          "expiredPct": 0,
+          "avgHoldBars": 10.857142857142858,
+          "maxDDR": 4.131035198837066,
+          "long": {
+            "trades": 10,
+            "winPct": 50,
+            "sessionEndPct": 0,
+            "sessions": 10,
+            "grossPF": 1.5200093283280445,
+            "netPF": 1.5200093283280445,
+            "netR": 2.6000466416402226,
+            "expectancyR": 0.26000466416402224,
+            "medianR": 0.13085690784644344,
+            "avgWinR": 1.5200093283280445,
+            "avgLossR": -1,
+            "t1Pct": 40,
+            "t2Pct": 10,
+            "stopPct": 50,
+            "expiredPct": 0,
+            "avgHoldBars": 15.1,
+            "maxDDR": 3
+          },
+          "short": {
+            "trades": 4,
+            "winPct": 25,
+            "sessionEndPct": 0,
+            "sessions": 4,
+            "grossPF": 1.5286336633662618,
+            "netPF": 1.5286336633662618,
+            "netR": 1.5859009900987857,
+            "expectancyR": 0.39647524752469643,
+            "medianR": -1,
+            "avgWinR": 4.585900990098786,
+            "avgLossR": -1,
+            "t1Pct": 0,
+            "t2Pct": 25,
+            "stopPct": 75,
+            "expiredPct": 0,
+            "avgHoldBars": 0.25,
+            "maxDDR": 3
+          }
+        },
+        "0.01": {
+          "trades": 14,
+          "winPct": 42.857142857142854,
+          "sessionEndPct": 0,
+          "sessions": 14,
+          "grossPF": 1.523243453967376,
+          "netPF": 1.464058404312523,
+          "netR": 3.8154496741185486,
+          "expectancyR": 0.2725321195798963,
+          "medianR": -1.0128491606930279,
+          "avgWinR": 2.0062277756827287,
+          "avgLossR": -1.027739622497228,
+          "t1Pct": 28.57142857142857,
+          "t2Pct": 14.285714285714285,
+          "stopPct": 57.14285714285714,
+          "expiredPct": 0,
+          "avgHoldBars": 10.857142857142858,
+          "maxDDR": 4.314023622596421,
+          "long": {
+            "trades": 10,
+            "winPct": 50,
+            "sessionEndPct": 0,
+            "sessions": 10,
+            "grossPF": 1.5200093283280445,
+            "netPF": 1.4550382185872104,
+            "netR": 2.3465738526326705,
+            "expectancyR": 0.23465738526326704,
+            "medianR": 0.11437725367543683,
+            "avgWinR": 1.5006891724034774,
+            "avgLossR": -1.0313744018769435,
+            "t1Pct": 40,
+            "t2Pct": 10,
+            "stopPct": 50,
+            "expiredPct": 0,
+            "avgHoldBars": 15.1,
+            "maxDDR": 3.1232511452450606
+          },
+          "short": {
+            "trades": 4,
+            "winPct": 25,
+            "sessionEndPct": 0,
+            "sessions": 4,
+            "grossPF": 1.5286336633662618,
+            "netPF": 1.4792346721104195,
+            "netR": 1.4688758214858781,
+            "expectancyR": 0.36721895537146954,
+            "medianR": -1.0145299452451897,
+            "avgWinR": 4.533920792078986,
+            "avgLossR": -1.0216816568643692,
+            "t1Pct": 0,
+            "t2Pct": 25,
+            "stopPct": 75,
+            "expiredPct": 0,
+            "avgHoldBars": 0.25,
+            "maxDDR": 3.0650449705931075
+          }
+        }
+      },
+      "trades": 14,
+      "long": {
+        "trades": 10,
+        "winPct": 50,
+        "sessionEndPct": 0,
+        "sessions": 10,
+        "grossPF": 1.5200093283280445,
+        "netPF": 1.5200093283280445,
+        "netR": 2.6000466416402226,
+        "expectancyR": 0.26000466416402224,
+        "medianR": 0.13085690784644344,
+        "avgWinR": 1.5200093283280445,
+        "avgLossR": -1,
+        "t1Pct": 40,
+        "t2Pct": 10,
+        "stopPct": 50,
+        "expiredPct": 0,
+        "avgHoldBars": 15.1,
+        "maxDDR": 3
+      },
+      "short": {
+        "trades": 4,
+        "winPct": 25,
+        "sessionEndPct": 0,
+        "sessions": 4,
+        "grossPF": 1.5286336633662618,
+        "netPF": 1.5286336633662618,
+        "netR": 1.5859009900987857,
+        "expectancyR": 0.39647524752469643,
+        "medianR": -1,
+        "avgWinR": 4.585900990098786,
+        "avgLossR": -1,
+        "t1Pct": 0,
+        "t2Pct": 25,
+        "stopPct": 75,
+        "expiredPct": 0,
+        "avgHoldBars": 0.25,
+        "maxDDR": 3
+      },
+      "blocks": [
+        {
+          "block": "09:20-10:00",
+          "trades": 4,
+          "expectancyR": 0.39647524752469643
+        },
+        {
+          "block": "10:00-12:00",
+          "trades": 5,
+          "expectancyR": 0.6125414345186531
+        },
+        {
+          "block": "12:00-14:00",
+          "trades": 3,
+          "expectancyR": 0.512446489682319
+        },
+        {
+          "block": "14:00-15:00",
+          "trades": 2,
+          "expectancyR": -1
+        }
+      ],
+      "bySetup": {
+        "FG01": {
+          "trades": 14,
+          "winPct": 42.857142857142854,
+          "sessionEndPct": 0,
+          "sessions": 14,
+          "grossPF": 1.523243453967376,
+          "netPF": 1.523243453967376,
+          "netR": 4.185947631739007,
+          "expectancyR": 0.2989962594099291,
+          "medianR": -1,
+          "avgWinR": 2.0309912719565015,
+          "avgLossR": -1,
+          "t1Pct": 28.57142857142857,
+          "t2Pct": 14.285714285714285,
+          "stopPct": 57.14285714285714,
+          "expiredPct": 0,
+          "avgHoldBars": 10.857142857142858,
+          "maxDDR": 4.131035198837066,
+          "long": {
+            "trades": 10,
+            "winPct": 50,
+            "sessionEndPct": 0,
+            "sessions": 10,
+            "grossPF": 1.5200093283280445,
+            "netPF": 1.5200093283280445,
+            "netR": 2.6000466416402226,
+            "expectancyR": 0.26000466416402224,
+            "medianR": 0.13085690784644344,
+            "avgWinR": 1.5200093283280445,
+            "avgLossR": -1,
+            "t1Pct": 40,
+            "t2Pct": 10,
+            "stopPct": 50,
+            "expiredPct": 0,
+            "avgHoldBars": 15.1,
+            "maxDDR": 3
+          },
+          "short": {
+            "trades": 4,
+            "winPct": 25,
+            "sessionEndPct": 0,
+            "sessions": 4,
+            "grossPF": 1.5286336633662618,
+            "netPF": 1.5286336633662618,
+            "netR": 1.5859009900987857,
+            "expectancyR": 0.39647524752469643,
+            "medianR": -1,
+            "avgWinR": 4.585900990098786,
+            "avgLossR": -1,
+            "t1Pct": 0,
+            "t2Pct": 25,
+            "stopPct": 75,
+            "expiredPct": 0,
+            "avgHoldBars": 0.25,
+            "maxDDR": 3
+          },
+          "costLadder": [
+            {
+              "costPct": 0,
+              "trades": 14,
+              "winPct": 42.857142857142854,
+              "netPF": 1.523243453967376,
+              "netR": 4.185947631739007,
+              "expectancyR": 0.2989962594099291
+            },
+            {
+              "costPct": 0.0125,
+              "trades": 14,
+              "winPct": 42.857142857142854,
+              "netPF": 1.464058404312523,
+              "netR": 3.8154496741185486,
+              "expectancyR": 0.2725321195798963
+            }
+          ]
+        }
+      }
+    },
+    "ORDERFLOW": {
+      "key": "ORDERFLOW",
+      "name": "Order Flow (OHLCV proxy)",
+      "frameMinutes": 1,
+      "signalsFired": 2,
+      "rejections": {
+        "RR": 822,
+        "EXTENSION": 134,
+        "STOP_TOO_WIDE": 17
+      },
+      "refills": {},
+      "byCost": {
+        "0.00": {
+          "trades": 2,
+          "winPct": 100,
+          "sessionEndPct": 0,
+          "sessions": 2,
+          "grossPF": null,
+          "netPF": null,
+          "netR": 3.7837543603381754,
+          "expectancyR": 1.8918771801690877,
+          "medianR": 1.8918771801690877,
+          "avgWinR": 1.8918771801690877,
+          "avgLossR": null,
+          "t1Pct": 100,
+          "t2Pct": 0,
+          "stopPct": 0,
+          "expiredPct": 0,
+          "avgHoldBars": 1,
+          "maxDDR": 0,
+          "long": {
+            "trades": 0
+          },
+          "short": {
+            "trades": 2,
+            "winPct": 100,
+            "sessionEndPct": 0,
+            "sessions": 2,
+            "grossPF": null,
+            "netPF": null,
+            "netR": 3.7837543603381754,
+            "expectancyR": 1.8918771801690877,
+            "medianR": 1.8918771801690877,
+            "avgWinR": 1.8918771801690877,
+            "avgLossR": null,
+            "t1Pct": 100,
+            "t2Pct": 0,
+            "stopPct": 0,
+            "expiredPct": 0,
+            "avgHoldBars": 1,
+            "maxDDR": 0
+          }
+        },
+        "0.01": {
+          "trades": 2,
+          "winPct": 100,
+          "sessionEndPct": 0,
+          "sessions": 2,
+          "grossPF": null,
+          "netPF": null,
+          "netR": 3.6497830684721446,
+          "expectancyR": 1.8248915342360723,
+          "medianR": 1.8248915342360723,
+          "avgWinR": 1.8248915342360723,
+          "avgLossR": null,
+          "t1Pct": 100,
+          "t2Pct": 0,
+          "stopPct": 0,
+          "expiredPct": 0,
+          "avgHoldBars": 1,
+          "maxDDR": 0,
+          "long": {
+            "trades": 0
+          },
+          "short": {
+            "trades": 2,
+            "winPct": 100,
+            "sessionEndPct": 0,
+            "sessions": 2,
+            "grossPF": null,
+            "netPF": null,
+            "netR": 3.6497830684721446,
+            "expectancyR": 1.8248915342360723,
+            "medianR": 1.8248915342360723,
+            "avgWinR": 1.8248915342360723,
+            "avgLossR": null,
+            "t1Pct": 100,
+            "t2Pct": 0,
+            "stopPct": 0,
+            "expiredPct": 0,
+            "avgHoldBars": 1,
+            "maxDDR": 0
+          }
+        }
+      },
+      "trades": 2,
+      "long": {
+        "trades": 0
+      },
+      "short": {
+        "trades": 2,
+        "winPct": 100,
+        "sessionEndPct": 0,
+        "sessions": 2,
+        "grossPF": null,
+        "netPF": null,
+        "netR": 3.7837543603381754,
+        "expectancyR": 1.8918771801690877,
+        "medianR": 1.8918771801690877,
+        "avgWinR": 1.8918771801690877,
+        "avgLossR": null,
+        "t1Pct": 100,
+        "t2Pct": 0,
+        "stopPct": 0,
+        "expiredPct": 0,
+        "avgHoldBars": 1,
+        "maxDDR": 0
+      },
+      "blocks": [
+        {
+          "block": "09:20-10:00",
+          "trades": 1,
+          "expectancyR": 2.5128213459841215
+        },
+        {
+          "block": "10:00-12:00",
+          "trades": 1,
+          "expectancyR": 1.2709330143540538
+        },
+        {
+          "block": "12:00-14:00",
+          "trades": 0,
+          "expectancyR": null
+        },
+        {
+          "block": "14:00-15:00",
+          "trades": 0,
+          "expectancyR": null
+        }
+      ],
+      "bySetup": {
+        "OF03": {
+          "trades": 2,
+          "winPct": 100,
+          "sessionEndPct": 0,
+          "sessions": 2,
+          "grossPF": null,
+          "netPF": null,
+          "netR": 3.7837543603381754,
+          "expectancyR": 1.8918771801690877,
+          "medianR": 1.8918771801690877,
+          "avgWinR": 1.8918771801690877,
+          "avgLossR": null,
+          "t1Pct": 100,
+          "t2Pct": 0,
+          "stopPct": 0,
+          "expiredPct": 0,
+          "avgHoldBars": 1,
+          "maxDDR": 0,
+          "long": {
+            "trades": 0
+          },
+          "short": {
+            "trades": 2,
+            "winPct": 100,
+            "sessionEndPct": 0,
+            "sessions": 2,
+            "grossPF": null,
+            "netPF": null,
+            "netR": 3.7837543603381754,
+            "expectancyR": 1.8918771801690877,
+            "medianR": 1.8918771801690877,
+            "avgWinR": 1.8918771801690877,
+            "avgLossR": null,
+            "t1Pct": 100,
+            "t2Pct": 0,
+            "stopPct": 0,
+            "expiredPct": 0,
+            "avgHoldBars": 1,
+            "maxDDR": 0
+          },
+          "costLadder": [
+            {
+              "costPct": 0,
+              "trades": 2,
+              "winPct": 100,
+              "netPF": null,
+              "netR": 3.7837543603381754,
+              "expectancyR": 1.8918771801690877
+            },
+            {
+              "costPct": 0.0125,
+              "trades": 2,
+              "winPct": 100,
+              "netPF": null,
+              "netR": 3.6497830684721446,
+              "expectancyR": 1.8248915342360723
+            }
+          ]
+        }
+      }
+    },
+    "GB06": {
+      "key": "GB06",
+      "name": "GB06 EMA Crossover Scalping Strategy",
+      "frameMinutes": 1,
+      "signalsFired": 9293,
+      "rejections": {
+        "EXTENSION": 6371,
+        "BLOCKED_TIME_WINDOW": 122,
+        "STOP_TOO_WIDE": 1
+      },
+      "refills": {
+        "REFILL_RR": 818,
+        "FILL_INVERTED": 85,
+        "REFILL_TARGET": 14
+      },
+      "byCost": {
+        "0.00": {
+          "trades": 4603,
+          "winPct": 37.1931349120139,
+          "sessionEndPct": 0,
+          "sessions": 100,
+          "grossPF": 1.0273213751287056,
+          "netPF": 1.0273213751287056,
+          "netR": 78.4995099425337,
+          "expectancyR": 0.01705398869053524,
+          "medianR": -1,
+          "avgWinR": 1.7241178783582305,
+          "avgLossR": -0.9938396049141317,
+          "t1Pct": 35.56376276341516,
+          "t2Pct": 0,
+          "stopPct": 62.19856615250924,
+          "expiredPct": 2.2376710840756027,
+          "avgHoldBars": 9.974147295242233,
+          "maxDDR": 64.77278210841322,
+          "long": {
+            "trades": 2301,
+            "winPct": 34.98478922207735,
+            "sessionEndPct": 0,
+            "sessions": 100,
+            "grossPF": 0.9383553624367085,
+            "netPF": 0.9383553624367085,
+            "netR": -91.55072805291914,
+            "expectancyR": -0.03978736551626212,
+            "medianR": -1,
+            "avgWinR": 1.731162989250488,
+            "avgLossR": -0.9927385925130761,
+            "t1Pct": 33.89830508474576,
+            "t2Pct": 0,
+            "stopPct": 64.27640156453715,
+            "expiredPct": 1.8252933507170794,
+            "avgHoldBars": 9.22077357670578,
+            "maxDDR": 133.2081492564456
+          },
+          "short": {
+            "trades": 2302,
+            "winPct": 39.4005212858384,
+            "sessionEndPct": 0,
+            "sessions": 100,
+            "grossPF": 1.1225098706421754,
+            "netPF": 1.1225098706421754,
+            "netR": 170.0502379954528,
+            "expectancyR": 0.07387065073651294,
+            "medianR": -1,
+            "avgWinR": 1.717865051160579,
+            "avgLossR": -0.9950203321915364,
+            "t1Pct": 37.22849695916594,
+            "t2Pct": 0,
+            "stopPct": 60.12163336229366,
+            "expiredPct": 2.6498696785403997,
+            "avgHoldBars": 10.72719374456994,
+            "maxDDR": 38.21431527495203
+          }
+        },
+        "0.01": {
+          "trades": 4603,
+          "winPct": 37.1931349120139,
+          "sessionEndPct": 0,
+          "sessions": 100,
+          "grossPF": 1.0273213751287056,
+          "netPF": 0.9436292203876409,
+          "netR": -170.87997092405143,
+          "expectancyR": -0.03712360871693492,
+          "medianR": -1.0367366277829884,
+          "avgWinR": 1.6708395265543152,
+          "avgLossR": -1.0485497199533254,
+          "t1Pct": 35.56376276341516,
+          "t2Pct": 0,
+          "stopPct": 62.19856615250924,
+          "expiredPct": 2.2376710840756027,
+          "avgHoldBars": 9.974147295242233,
+          "maxDDR": 208.95778935281635,
+          "long": {
+            "trades": 2301,
+            "winPct": 34.98478922207735,
+            "sessionEndPct": 0,
+            "sessions": 100,
+            "grossPF": 0.9383553624367085,
+            "netPF": 0.8634698297470424,
+            "netR": -213.7866719125275,
+            "expectancyR": -0.09291033112235007,
+            "medianR": -1.0367929726963794,
+            "avgWinR": 1.6795900066518443,
+            "avgLossR": -1.0466956064620687,
+            "t1Pct": 33.89830508474576,
+            "t2Pct": 0,
+            "stopPct": 64.27640156453715,
+            "expiredPct": 1.8252933507170794,
+            "avgHoldBars": 9.22077357670578,
+            "maxDDR": 246.90086859264022
+          },
+          "short": {
+            "trades": 2302,
+            "winPct": 39.4005212858384,
+            "sessionEndPct": 0,
+            "sessions": 100,
+            "grossPF": 1.1225098706421754,
+            "netPF": 1.0292778458121539,
+            "netR": 42.90670098847655,
+            "expectancyR": 0.01863887966484646,
+            "medianR": -1.0367279401956533,
+            "avgWinR": 1.6630731136783405,
+            "avgLossR": -1.0505380739195527,
+            "t1Pct": 37.22849695916594,
+            "t2Pct": 0,
+            "stopPct": 60.12163336229366,
+            "expiredPct": 2.6498696785403997,
+            "avgHoldBars": 10.72719374456994,
+            "maxDDR": 64.12308298682102
+          }
+        }
+      },
+      "trades": 4603,
+      "long": {
+        "trades": 2301,
+        "winPct": 34.98478922207735,
+        "sessionEndPct": 0,
+        "sessions": 100,
+        "grossPF": 0.9383553624367085,
+        "netPF": 0.9383553624367085,
+        "netR": -91.55072805291914,
+        "expectancyR": -0.03978736551626212,
+        "medianR": -1,
+        "avgWinR": 1.731162989250488,
+        "avgLossR": -0.9927385925130761,
+        "t1Pct": 33.89830508474576,
+        "t2Pct": 0,
+        "stopPct": 64.27640156453715,
+        "expiredPct": 1.8252933507170794,
+        "avgHoldBars": 9.22077357670578,
+        "maxDDR": 133.2081492564456
+      },
+      "short": {
+        "trades": 2302,
+        "winPct": 39.4005212858384,
+        "sessionEndPct": 0,
+        "sessions": 100,
+        "grossPF": 1.1225098706421754,
+        "netPF": 1.1225098706421754,
+        "netR": 170.0502379954528,
+        "expectancyR": 0.07387065073651294,
+        "medianR": -1,
+        "avgWinR": 1.717865051160579,
+        "avgLossR": -0.9950203321915364,
+        "t1Pct": 37.22849695916594,
+        "t2Pct": 0,
+        "stopPct": 60.12163336229366,
+        "expiredPct": 2.6498696785403997,
+        "avgHoldBars": 10.72719374456994,
+        "maxDDR": 38.21431527495203
+      },
+      "blocks": [
+        {
+          "block": "09:20-10:00",
+          "trades": 3931,
+          "expectancyR": 0.027225677189194237
+        },
+        {
+          "block": "10:00-12:00",
+          "trades": 641,
+          "expectancyR": -0.019480921710284434
+        },
+        {
+          "block": "12:00-14:00",
+          "trades": 30,
+          "expectancyR": -0.5012452090632203
+        },
+        {
+          "block": "14:00-15:00",
+          "trades": 1,
+          "expectancyR": -1
+        }
+      ],
+      "bySetup": {
+        "EMA01": {
+          "trades": 4603,
+          "winPct": 37.1931349120139,
+          "sessionEndPct": 0,
+          "sessions": 100,
+          "grossPF": 1.0273213751287056,
+          "netPF": 1.0273213751287056,
+          "netR": 78.4995099425337,
+          "expectancyR": 0.01705398869053524,
+          "medianR": -1,
+          "avgWinR": 1.7241178783582305,
+          "avgLossR": -0.9938396049141317,
+          "t1Pct": 35.56376276341516,
+          "t2Pct": 0,
+          "stopPct": 62.19856615250924,
+          "expiredPct": 2.2376710840756027,
+          "avgHoldBars": 9.974147295242233,
+          "maxDDR": 64.77278210841322,
+          "long": {
+            "trades": 2301,
+            "winPct": 34.98478922207735,
+            "sessionEndPct": 0,
+            "sessions": 100,
+            "grossPF": 0.9383553624367085,
+            "netPF": 0.9383553624367085,
+            "netR": -91.55072805291914,
+            "expectancyR": -0.03978736551626212,
+            "medianR": -1,
+            "avgWinR": 1.731162989250488,
+            "avgLossR": -0.9927385925130761,
+            "t1Pct": 33.89830508474576,
+            "t2Pct": 0,
+            "stopPct": 64.27640156453715,
+            "expiredPct": 1.8252933507170794,
+            "avgHoldBars": 9.22077357670578,
+            "maxDDR": 133.2081492564456
+          },
+          "short": {
+            "trades": 2302,
+            "winPct": 39.4005212858384,
+            "sessionEndPct": 0,
+            "sessions": 100,
+            "grossPF": 1.1225098706421754,
+            "netPF": 1.1225098706421754,
+            "netR": 170.0502379954528,
+            "expectancyR": 0.07387065073651294,
+            "medianR": -1,
+            "avgWinR": 1.717865051160579,
+            "avgLossR": -0.9950203321915364,
+            "t1Pct": 37.22849695916594,
+            "t2Pct": 0,
+            "stopPct": 60.12163336229366,
+            "expiredPct": 2.6498696785403997,
+            "avgHoldBars": 10.72719374456994,
+            "maxDDR": 38.21431527495203
+          },
+          "costLadder": [
+            {
+              "costPct": 0,
+              "trades": 4603,
+              "winPct": 37.1931349120139,
+              "netPF": 1.0273213751287056,
+              "netR": 78.4995099425337,
+              "expectancyR": 0.01705398869053524
+            },
+            {
+              "costPct": 0.0125,
+              "trades": 4603,
+              "winPct": 37.1931349120139,
+              "netPF": 0.9436292203876409,
+              "netR": -170.87997092405143,
+              "expectancyR": -0.03712360871693492
+            }
+          ]
+        }
+      }
+    },
+    "KEYIDEA": {
+      "key": "KEYIDEA",
+      "name": "KEYIDEA: MTF Liquidity-Sweep Reversal",
+      "frameMinutes": 1,
+      "signalsFired": 3,
+      "rejections": {},
+      "refills": {},
+      "byCost": {
+        "0.00": {
+          "trades": 3,
+          "winPct": 0,
+          "sessionEndPct": 0,
+          "sessions": 3,
+          "grossPF": 0,
+          "netPF": 0,
+          "netR": -3,
+          "expectancyR": -1,
+          "medianR": -1,
+          "avgWinR": null,
+          "avgLossR": -1,
+          "t1Pct": 0,
+          "t2Pct": 0,
+          "stopPct": 100,
+          "expiredPct": 0,
+          "avgHoldBars": 32.333333333333336,
+          "maxDDR": 3,
+          "long": {
+            "trades": 0
+          },
+          "short": {
+            "trades": 3,
+            "winPct": 0,
+            "sessionEndPct": 0,
+            "sessions": 3,
+            "grossPF": 0,
+            "netPF": 0,
+            "netR": -3,
+            "expectancyR": -1,
+            "medianR": -1,
+            "avgWinR": null,
+            "avgLossR": -1,
+            "t1Pct": 0,
+            "t2Pct": 0,
+            "stopPct": 100,
+            "expiredPct": 0,
+            "avgHoldBars": 32.333333333333336,
+            "maxDDR": 3
+          }
+        },
+        "0.01": {
+          "trades": 3,
+          "winPct": 0,
+          "sessionEndPct": 0,
+          "sessions": 3,
+          "grossPF": 0,
+          "netPF": 0,
+          "netR": -3.0212678040339247,
+          "expectancyR": -1.0070892680113082,
+          "medianR": -1.006667099341754,
+          "avgWinR": null,
+          "avgLossR": -1.0070892680113082,
+          "t1Pct": 0,
+          "t2Pct": 0,
+          "stopPct": 100,
+          "expiredPct": 0,
+          "avgHoldBars": 32.333333333333336,
+          "maxDDR": 3.0212678040339247,
+          "long": {
+            "trades": 0
+          },
+          "short": {
+            "trades": 3,
+            "winPct": 0,
+            "sessionEndPct": 0,
+            "sessions": 3,
+            "grossPF": 0,
+            "netPF": 0,
+            "netR": -3.0212678040339247,
+            "expectancyR": -1.0070892680113082,
+            "medianR": -1.006667099341754,
+            "avgWinR": null,
+            "avgLossR": -1.0070892680113082,
+            "t1Pct": 0,
+            "t2Pct": 0,
+            "stopPct": 100,
+            "expiredPct": 0,
+            "avgHoldBars": 32.333333333333336,
+            "maxDDR": 3.0212678040339247
+          }
+        }
+      },
+      "trades": 3,
+      "long": {
+        "trades": 0
+      },
+      "short": {
+        "trades": 3,
+        "winPct": 0,
+        "sessionEndPct": 0,
+        "sessions": 3,
+        "grossPF": 0,
+        "netPF": 0,
+        "netR": -3,
+        "expectancyR": -1,
+        "medianR": -1,
+        "avgWinR": null,
+        "avgLossR": -1,
+        "t1Pct": 0,
+        "t2Pct": 0,
+        "stopPct": 100,
+        "expiredPct": 0,
+        "avgHoldBars": 32.333333333333336,
+        "maxDDR": 3
+      },
+      "blocks": [
+        {
+          "block": "09:20-10:00",
+          "trades": 3,
+          "expectancyR": -1
+        },
+        {
+          "block": "10:00-12:00",
+          "trades": 0,
+          "expectancyR": null
+        },
+        {
+          "block": "12:00-14:00",
+          "trades": 0,
+          "expectancyR": null
+        },
+        {
+          "block": "14:00-15:00",
+          "trades": 0,
+          "expectancyR": null
+        }
+      ],
+      "bySetup": {
+        "KI01": {
+          "trades": 3,
+          "winPct": 0,
+          "sessionEndPct": 0,
+          "sessions": 3,
+          "grossPF": 0,
+          "netPF": 0,
+          "netR": -3,
+          "expectancyR": -1,
+          "medianR": -1,
+          "avgWinR": null,
+          "avgLossR": -1,
+          "t1Pct": 0,
+          "t2Pct": 0,
+          "stopPct": 100,
+          "expiredPct": 0,
+          "avgHoldBars": 32.333333333333336,
+          "maxDDR": 3,
+          "long": {
+            "trades": 0
+          },
+          "short": {
+            "trades": 3,
+            "winPct": 0,
+            "sessionEndPct": 0,
+            "sessions": 3,
+            "grossPF": 0,
+            "netPF": 0,
+            "netR": -3,
+            "expectancyR": -1,
+            "medianR": -1,
+            "avgWinR": null,
+            "avgLossR": -1,
+            "t1Pct": 0,
+            "t2Pct": 0,
+            "stopPct": 100,
+            "expiredPct": 0,
+            "avgHoldBars": 32.333333333333336,
+            "maxDDR": 3
+          },
+          "costLadder": [
+            {
+              "costPct": 0,
+              "trades": 3,
+              "winPct": 0,
+              "netPF": 0,
+              "netR": -3,
+              "expectancyR": -1
+            },
+            {
+              "costPct": 0.0125,
+              "trades": 3,
+              "winPct": 0,
+              "netPF": 0,
+              "netR": -3.0212678040339247,
+              "expectancyR": -1.0070892680113082
+            }
+          ]
+        }
+      }
+    },
+    "GROW_SCALPING": {
+      "key": "GROW_SCALPING",
+      "frameMinutes": 1,
+      "signalsFired": 2447,
+      "rejections": {},
+      "refills": {},
+      "byCost": {
+        "0.00": {
+          "trades": 0
+        },
+        "0.01": {
+          "trades": 0
+        }
+      },
+      "trades": 0,
+      "long": {
+        "trades": 0
+      },
+      "short": {
+        "trades": 0
+      },
+      "blocks": [
+        {
+          "block": "09:20-10:00",
+          "trades": 0,
+          "expectancyR": null
+        },
+        {
+          "block": "10:00-12:00",
+          "trades": 0,
+          "expectancyR": null
+        },
+        {
+          "block": "12:00-14:00",
+          "trades": 0,
+          "expectancyR": null
+        },
+        {
+          "block": "14:00-15:00",
+          "trades": 0,
+          "expectancyR": null
+        }
+      ],
+      "bySetup": {}
+    }
+  }
+}

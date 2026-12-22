@@ -1,0 +1,360 @@
+{
+ "kind": "global-india-bridge",
+ "generatedAt": "2026-10-20T16:13:20.393Z",
+ "window": "learning window ≤ 2026-05-29",
+ "method": "on each day a global headline appeared, the basket member returns minus the equal-weighted Indian corpus return, averaged over members",
+ "baskets": {
+  "it-services": {
+   "label": "Indian IT services (US tech/AI spending is their revenue)",
+   "expect": "same",
+   "members": [
+    "TCS",
+    "INFY",
+    "HCLTECH",
+    "WIPRO",
+    "PERSISTENT",
+    "COFORGE",
+    "MPHASIS",
+    "KPITTECH"
+   ],
+   "missing": [
+    "TECHM",
+    "LTIM"
+   ]
+  },
+  "oil-upstream": {
+   "label": "Indian oil upstream (produces the crude that is getting expensive)",
+   "expect": "same",
+   "members": [
+    "MRPL"
+   ],
+   "missing": [
+    "ONGC",
+    "OIL"
+   ]
+  },
+  "oil-downstream": {
+   "label": "Indian oil marketing / refining (import the crude that is getting expensive)",
+   "expect": "inverse",
+   "members": [
+    "IOC",
+    "BPCL"
+   ],
+   "missing": [
+    "HPCL"
+   ]
+  }
+ },
+ "themes": {
+  "ai_DOWN": {
+   "category": "ai",
+   "direction": "DOWN",
+   "days": 138,
+   "baskets": {
+    "it-services": {
+     "n": 56,
+     "meanAr": -0.00506003215848648,
+     "t": -2.6809396403321153,
+     "rightRate": 0.6785714285714286,
+     "expectedMove": "DOWN",
+     "meanRaw": -0.0030132405084504323
+    },
+    "oil-upstream": {
+     "n": 23,
+     "meanAr": -0.005367529818900799,
+     "t": -0.6040679017491221,
+     "rightRate": 0.6956521739130435,
+     "expectedMove": "DOWN",
+     "meanRaw": 0.00009460197487798843
+    },
+    "oil-downstream": {
+     "n": 56,
+     "meanAr": 0.00008996627210769509,
+     "t": 0.04186849324734609,
+     "rightRate": 0.5178571428571429,
+     "expectedMove": "UP",
+     "meanRaw": 0.0021367579221437424
+    }
+   }
+  },
+  "ai_UP": {
+   "category": "ai",
+   "direction": "UP",
+   "days": 377,
+   "baskets": {
+    "it-services": {
+     "n": 131,
+     "meanAr": -0.0015073462886682832,
+     "t": -1.1515713337884428,
+     "rightRate": 0.40458015267175573,
+     "expectedMove": "UP",
+     "meanRaw": -0.000938597738327427
+    },
+    "oil-upstream": {
+     "n": 44,
+     "meanAr": -0.01030417142348252,
+     "t": -2.2699125350277,
+     "rightRate": 0.36363636363636365,
+     "expectedMove": "UP",
+     "meanRaw": -0.007467244773502877
+    },
+    "oil-downstream": {
+     "n": 131,
+     "meanAr": 0.0007364351897653847,
+     "t": 0.602578043590435,
+     "rightRate": 0.5038167938931297,
+     "expectedMove": "DOWN",
+     "meanRaw": 0.0013051837401062412
+    }
+   }
+  },
+  "fed_DOWN": {
+   "category": "fed",
+   "direction": "DOWN",
+   "days": 420,
+   "baskets": {
+    "it-services": {
+     "n": 110,
+     "meanAr": -0.0007383372466159602,
+     "t": -0.5004992925540572,
+     "rightRate": 0.5636363636363636,
+     "expectedMove": "DOWN",
+     "meanRaw": -0.00016040891725584394
+    },
+    "oil-upstream": {
+     "n": 40,
+     "meanAr": -0.007729116160475458,
+     "t": -1.4144263864399722,
+     "rightRate": 0.675,
+     "expectedMove": "DOWN",
+     "meanRaw": -0.00508353066528199
+    },
+    "oil-downstream": {
+     "n": 110,
+     "meanAr": -0.0005723455013580651,
+     "t": -0.3966643518794797,
+     "rightRate": 0.4818181818181818,
+     "expectedMove": "UP",
+     "meanRaw": 0.000005582828002050697
+    }
+   }
+  },
+  "fed_UP": {
+   "category": "fed",
+   "direction": "UP",
+   "days": 722,
+   "baskets": {
+    "it-services": {
+     "n": 192,
+     "meanAr": -0.001465079580647297,
+     "t": -1.3951988864728924,
+     "rightRate": 0.40625,
+     "expectedMove": "UP",
+     "meanRaw": -0.001123808057271917
+    },
+    "oil-upstream": {
+     "n": 48,
+     "meanAr": -0.007874414565426575,
+     "t": -1.4078530684242208,
+     "rightRate": 0.3541666666666667,
+     "expectedMove": "UP",
+     "meanRaw": -0.005668092996551334
+    },
+    "oil-downstream": {
+     "n": 192,
+     "meanAr": -0.00046053706604772286,
+     "t": -0.46255621474893777,
+     "rightRate": 0.5260416666666666,
+     "expectedMove": "DOWN",
+     "meanRaw": -0.00011926554267234345
+    }
+   }
+  },
+  "oil_DOWN": {
+   "category": "oil",
+   "direction": "DOWN",
+   "days": 494,
+   "baskets": {
+    "it-services": {
+     "n": 149,
+     "meanAr": -0.0009313858580736124,
+     "t": -0.7667101371380105,
+     "rightRate": 0.5838926174496645,
+     "expectedMove": "DOWN",
+     "meanRaw": -0.00018360549844289377
+    },
+    "oil-upstream": {
+     "n": 47,
+     "meanAr": -0.0049988031317639145,
+     "t": -0.9443794560854955,
+     "rightRate": 0.6382978723404256,
+     "expectedMove": "DOWN",
+     "meanRaw": -0.00180228793837487
+    },
+    "oil-downstream": {
+     "n": 149,
+     "meanAr": -0.0009636835719135904,
+     "t": -0.8348897488831484,
+     "rightRate": 0.4697986577181208,
+     "expectedMove": "UP",
+     "meanRaw": -0.00021590321228287187
+    }
+   }
+  },
+  "oil_UP": {
+   "category": "oil",
+   "direction": "UP",
+   "days": 546,
+   "baskets": {
+    "it-services": {
+     "n": 160,
+     "meanAr": -0.0014544076931582459,
+     "t": -1.1909375102189186,
+     "rightRate": 0.41875,
+     "expectedMove": "UP",
+     "meanRaw": -0.0010151419285936198
+    },
+    "oil-upstream": {
+     "n": 53,
+     "meanAr": -0.008237047757714715,
+     "t": -1.618916576001152,
+     "rightRate": 0.33962264150943394,
+     "expectedMove": "UP",
+     "meanRaw": -0.0057681540677344606
+    },
+    "oil-downstream": {
+     "n": 160,
+     "meanAr": -0.0011770846741810924,
+     "t": -1.0548021960524405,
+     "rightRate": 0.55,
+     "expectedMove": "DOWN",
+     "meanRaw": -0.000737818909616466
+    }
+   }
+  },
+  "results_DOWN": {
+   "category": "results",
+   "direction": "DOWN",
+   "days": 663,
+   "baskets": {
+    "it-services": {
+     "n": 171,
+     "meanAr": -0.0020216010625687245,
+     "t": -1.8253762817762598,
+     "rightRate": 0.6140350877192983,
+     "expectedMove": "DOWN",
+     "meanRaw": -0.0025903546875719673
+    },
+    "oil-upstream": {
+     "n": 45,
+     "meanAr": -0.006297900858223051,
+     "t": -1.1929158801784865,
+     "rightRate": 0.6444444444444445,
+     "expectedMove": "DOWN",
+     "meanRaw": -0.0051908140370310945
+    },
+    "oil-downstream": {
+     "n": 171,
+     "meanAr": -0.00021863172624860601,
+     "t": -0.20219689348210385,
+     "rightRate": 0.5146198830409356,
+     "expectedMove": "UP",
+     "meanRaw": -0.0007873853512518539
+    }
+   }
+  },
+  "results_UP": {
+   "category": "results",
+   "direction": "UP",
+   "days": 791,
+   "baskets": {
+    "it-services": {
+     "n": 182,
+     "meanAr": -0.0021433927682751974,
+     "t": -2.05877869913248,
+     "rightRate": 0.4010989010989011,
+     "expectedMove": "UP",
+     "meanRaw": -0.001830790350401653
+    },
+    "oil-upstream": {
+     "n": 48,
+     "meanAr": -0.007716306694019842,
+     "t": -1.4086361609987137,
+     "rightRate": 0.3541666666666667,
+     "expectedMove": "UP",
+     "meanRaw": -0.0052979301097487745
+    },
+    "oil-downstream": {
+     "n": 182,
+     "meanAr": -0.0007374059093689543,
+     "t": -0.714850302832466,
+     "rightRate": 0.521978021978022,
+     "expectedMove": "DOWN",
+     "meanRaw": -0.00042480349149541383
+    }
+   }
+  },
+  "war_DOWN": {
+   "category": "war",
+   "direction": "DOWN",
+   "days": 422,
+   "baskets": {
+    "it-services": {
+     "n": 123,
+     "meanAr": 0.0008882362909037952,
+     "t": 0.6889723574329863,
+     "rightRate": 0.5040650406504065,
+     "expectedMove": "DOWN",
+     "meanRaw": 0.0002554978953967303
+    },
+    "oil-upstream": {
+     "n": 40,
+     "meanAr": -0.012065849070417495,
+     "t": -2.7909614989824547,
+     "rightRate": 0.65,
+     "expectedMove": "DOWN",
+     "meanRaw": -0.009530241360048828
+    },
+    "oil-downstream": {
+     "n": 123,
+     "meanAr": -0.0009486197205086153,
+     "t": -0.758588134023177,
+     "rightRate": 0.5203252032520326,
+     "expectedMove": "UP",
+     "meanRaw": -0.00158135811601568
+    }
+   }
+  },
+  "war_UP": {
+   "category": "war",
+   "direction": "UP",
+   "days": 561,
+   "baskets": {
+    "it-services": {
+     "n": 153,
+     "meanAr": -0.001459218202676441,
+     "t": -1.2023185965763112,
+     "rightRate": 0.41830065359477125,
+     "expectedMove": "UP",
+     "meanRaw": -0.0009442972422034605
+    },
+    "oil-upstream": {
+     "n": 52,
+     "meanAr": -0.007494946583955363,
+     "t": -1.479094752444997,
+     "rightRate": 0.3269230769230769,
+     "expectedMove": "UP",
+     "meanRaw": -0.0049486108517818855
+    },
+    "oil-downstream": {
+     "n": 153,
+     "meanAr": -0.0008455110524884001,
+     "t": -0.7457928512554955,
+     "rightRate": 0.5032679738562091,
+     "expectedMove": "DOWN",
+     "meanRaw": -0.0003305900920154195
+    }
+   }
+  }
+ }
+}

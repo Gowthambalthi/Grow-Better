@@ -1,0 +1,175 @@
+{
+  "y_big": {
+    "fit_seconds": 3.4,
+    "val": {
+      "auc": 0.7458,
+      "accuracy": 0.7113,
+      "balanced_acc": 0.6714,
+      "precision": 0.6921,
+      "recall": 0.4826,
+      "f1": 0.5687,
+      "mcc": 0.3752,
+      "base_rate": 0.3944
+    },
+    "test": {
+      "auc": 0.7812,
+      "accuracy": 0.7426,
+      "balanced_acc": 0.7031,
+      "precision": 0.7089,
+      "recall": 0.5414,
+      "f1": 0.6139,
+      "mcc": 0.4347,
+      "base_rate": 0.3781
+    },
+    "test_at_val_f1_threshold": {
+      "threshold": 0.32,
+      "auc": 0.7812,
+      "accuracy": 0.6964,
+      "balanced_acc": 0.7002,
+      "precision": 0.5798,
+      "recall": 0.7157,
+      "f1": 0.6407,
+      "mcc": 0.3892,
+      "base_rate": 0.3781
+    }
+  },
+  "y_up": {
+    "fit_seconds": 2.0,
+    "val": {
+      "auc": 0.525,
+      "accuracy": 0.5252,
+      "balanced_acc": 0.5196,
+      "precision": 0.5023,
+      "recall": 0.4004,
+      "f1": 0.4456,
+      "mcc": 0.0404,
+      "base_rate": 0.4765
+    },
+    "test": {
+      "auc": 0.5105,
+      "accuracy": 0.5154,
+      "balanced_acc": 0.507,
+      "precision": 0.4744,
+      "recall": 0.3869,
+      "f1": 0.4262,
+      "mcc": 0.0144,
+      "base_rate": 0.4652
+    },
+    "test_at_val_f1_threshold": {
+      "threshold": 0.2,
+      "auc": 0.5105,
+      "accuracy": 0.4648,
+      "balanced_acc": 0.4994,
+      "precision": 0.4649,
+      "recall": 0.9957,
+      "f1": 0.6338,
+      "mcc": -0.0103,
+      "base_rate": 0.4652
+    }
+  },
+  "y_up_excess": {
+    "fit_seconds": 1.8,
+    "val": {
+      "auc": 0.5286,
+      "accuracy": 0.524,
+      "balanced_acc": 0.5196,
+      "precision": 0.4979,
+      "recall": 0.4355,
+      "f1": 0.4646,
+      "mcc": 0.0398,
+      "base_rate": 0.4743
+    },
+    "test": {
+      "auc": 0.5218,
+      "accuracy": 0.5187,
+      "balanced_acc": 0.5154,
+      "precision": 0.5025,
+      "recall": 0.4159,
+      "f1": 0.4551,
+      "mcc": 0.0313,
+      "base_rate": 0.4833
+    },
+    "test_at_val_f1_threshold": {
+      "threshold": 0.2,
+      "auc": 0.5218,
+      "accuracy": 0.4841,
+      "balanced_acc": 0.5007,
+      "precision": 0.4837,
+      "recall": 0.9985,
+      "f1": 0.6517,
+      "mcc": 0.0141,
+      "base_rate": 0.4833
+    }
+  },
+  "sector_holdout": {
+    "y_big": {
+      "auc": 0.7848,
+      "accuracy": 0.7437,
+      "balanced_acc": 0.7115,
+      "precision": 0.741,
+      "recall": 0.5512,
+      "f1": 0.6322,
+      "mcc": 0.4533,
+      "base_rate": 0.3996
+    },
+    "y_up": {
+      "auc": 0.5312,
+      "accuracy": 0.5302,
+      "balanced_acc": 0.5244,
+      "precision": 0.4964,
+      "recall": 0.4363,
+      "f1": 0.4644,
+      "mcc": 0.0495,
+      "base_rate": 0.4669
+    }
+  },
+  "basic_context_only": {
+    "y_big": {
+      "auc": 0.7779,
+      "accuracy": 0.6813,
+      "balanced_acc": 0.5844,
+      "precision": 0.86,
+      "recall": 0.1874,
+      "f1": 0.3078,
+      "mcc": 0.2978,
+      "base_rate": 0.3781
+    },
+    "y_up": {
+      "auc": 0.4967,
+      "accuracy": 0.5341,
+      "balanced_acc": 0.4995,
+      "precision": 0.4,
+      "recall": 0.0031,
+      "f1": 0.0062,
+      "mcc": -0.0079,
+      "base_rate": 0.4652
+    }
+  },
+  "y_big_feature_importance": {
+    "tmin_norm": 345,
+    "nifty_vol20": 320,
+    "gap_open": 307,
+    "vwap_dist": 301,
+    "nifty_jump30": 283,
+    "stock_vol20": 276,
+    "jump5": 275,
+    "vol5_ratio": 273,
+    "rvol_log": 264,
+    "day_ret": 264,
+    "entry_log": 250,
+    "nifty_jump5": 247,
+    "nifty_r1": 239,
+    "day_pos": 238,
+    "vol5": 231,
+    "jump1": 228,
+    "mins_since_high": 226,
+    "range1": 214,
+    "body": 205,
+    "atr20": 201,
+    "vol20_std": 194,
+    "vol1_ratio": 186,
+    "nifty_r5": 182,
+    "mins_since_low": 177,
+    "r10_pre": 171
+  }
+}

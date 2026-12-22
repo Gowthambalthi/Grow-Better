@@ -1,0 +1,56 @@
+{
+  "ok": true,
+  "updatedAt": "2026-11-19T13:30:14.823Z",
+  "accountBudget": 50000,
+  "activeStatus": "ACTIVE_STRUCTURAL_SETUP",
+  "underlying": "NIFTY 50",
+  "spotPrice": 25227.95,
+  "setupName": "Stage 2 · 20-EMA Pullback Bounce",
+  "setupBadge": "📈 Shape 2 (Pullback Bounce)",
+  "expiry": "26-NOV-2026",
+  "spreadType": "BULL_CALL_SPREAD",
+  "spreadWidthPts": 150,
+  "lotSize": 65,
+  "legs": [
+    {
+      "legIndex": 1,
+      "action": "BUY",
+      "role": "ATM Long Option (Buy First for SEBI Margin)",
+      "strike": 25250,
+      "optionType": "CE",
+      "brokerSymbol": "NIFTY 26NOV 25250 CE",
+      "tradingSymbol": "NIFTY26NOV2625250CE",
+      "estimatedPrem": 140.2,
+      "currentPrem": 140.2,
+      "token": "NIFTY_ATM"
+    },
+    {
+      "legIndex": 2,
+      "action": "SELL",
+      "role": "OTM Short Option (Decay Hedge)",
+      "strike": 25400,
+      "optionType": "CE",
+      "brokerSymbol": "NIFTY 26NOV 25400 CE",
+      "tradingSymbol": "NIFTY26NOV2625400CE",
+      "estimatedPrem": 78.7,
+      "currentPrem": 78.7,
+      "token": "NIFTY_OTM"
+    }
+  ],
+  "financials": {
+    "netDebitPts": 61.5,
+    "maxRiskInr": 3998,
+    "maxRiskPctOfAccount": 8,
+    "stopLossCutoffPts": 30.8,
+    "stopLossInr": 2002,
+    "stopLossPctOfAccount": 4,
+    "targetSpreadPts": 112.5,
+    "targetProfitInr": 3315,
+    "payoffRatio": 1.66,
+    "marginRequiredInr": 24500,
+    "freeCashReserveInr": 25500
+  },
+  "clipboardText": "=== NIFTY 50K STRUCTURAL SPREAD (26-NOV-2026) ===\n1. BUY  NIFTY26NOV2625250CE | Qty: 65 | ATM Long Option (Hedge First)\n2. SELL NIFTY26NOV2625400CE | Qty: 65 | OTM Short Option (+150 pts)\nNet Debit: ₹61.5 pts (Max Risk: ₹3,998)\nStop Loss: Cut at -50% Debit (Max Loss: ₹2,002)\nTarget: 75% Spread Width (Target Gain: +₹3,315)\nMargin: ~₹24,500 | Free Cash Buffer: ~₹25,500 (₹50k Account)",
+  "angelBasketUrl": "https://www.angelone.in/trade/orders/basket-order",
+  "tradingViewChartUrl": "https://in.tradingview.com/chart/?symbol=NSE%3ANIFTY"
+}

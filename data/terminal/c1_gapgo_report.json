@@ -1,0 +1,328 @@
+{
+ "candidate": "C1 gap-and-go",
+ "manifest": {
+  "path": "C:\\Users\\goutham\\openalgo\\research\\framework\\manifests\\learning_1m.json",
+  "gates": "a9c0889157cd434ba8c6f0a7d8370fcea963a42b02dc1b65ea230252a0ff6b0b",
+  "sessions": 172,
+  "from": "2025-09-16",
+  "to": "2026-05-29"
+ },
+ "cost_bp": 7.0,
+ "nifty": {
+  "zero_volume": true,
+  "days": 172,
+  "note": "index volume is zero; VWAP is an equal-weighted mean of typical prices"
+ },
+ "universe": {
+  "lookback": 20,
+  "min_prior": 5,
+  "turnover_floor_cr": 5.0
+ },
+ "variants": {
+  "v1_baseline": {
+   "gap": [
+    0.0075,
+    0.015
+   ],
+   "or_max_pct": 1.0,
+   "index_confirm": true,
+   "require_retest": true,
+   "retest_tol": 0.001,
+   "atr_filter": true,
+   "overhead_R": 1.5
+  },
+  "v2_wide_gap": {
+   "gap": [
+    0.01,
+    0.02
+   ],
+   "or_max_pct": 1.2,
+   "index_confirm": true,
+   "require_retest": true,
+   "retest_tol": 0.001,
+   "atr_filter": true,
+   "overhead_R": 1.5
+  },
+  "v3_tight_or": {
+   "gap": [
+    0.0075,
+    0.015
+   ],
+   "or_max_pct": 0.7,
+   "index_confirm": true,
+   "require_retest": true,
+   "retest_tol": 0.001,
+   "atr_filter": true,
+   "overhead_R": 1.5
+  },
+  "v4_no_index": {
+   "gap": [
+    0.0075,
+    0.015
+   ],
+   "or_max_pct": 1.0,
+   "index_confirm": false,
+   "require_retest": true,
+   "retest_tol": 0.001,
+   "atr_filter": true,
+   "overhead_R": 1.5
+  },
+  "v5_no_retest": {
+   "gap": [
+    0.0075,
+    0.015
+   ],
+   "or_max_pct": 1.0,
+   "index_confirm": true,
+   "require_retest": false,
+   "retest_tol": 0.001,
+   "atr_filter": true,
+   "overhead_R": 1.5
+  }
+ },
+ "results": {
+  "v1_baseline": {
+   "trades": 49,
+   "sessions": 41,
+   "symbols": 47,
+   "win_rate": 0.2449,
+   "net_expectancy_pct": -0.0793,
+   "gross_expectancy_pct": -0.0093,
+   "profit_factor": 0.421,
+   "trades_per_session": 1.2,
+   "session_median_pnl_pct": -0.078,
+   "positive_session_pct": 22.0,
+   "max_day_profit_share": 0.493,
+   "max_symbol_profit_share": 0.273,
+   "stop_pct": 63.3,
+   "target_pct": 30.6,
+   "mfe_bp": {
+    "p25": 5.73,
+    "p50": 14.85,
+    "p75": 31.85,
+    "p90": 63.04
+   },
+   "mae_bp": {
+    "p25": -26.02,
+    "p50": -13.78,
+    "p75": -7.99,
+    "p10": -50.01
+   },
+   "cost_bp": 7.0,
+   "funnel": {
+    "opening_range_too_wide": 55000,
+    "gap_ok_LONG": 2680,
+    "gap_ok_SHORT": 2211,
+    "above_vwap_0930_SHORT": 1234,
+    "above_vwap_0930_LONG": 1207,
+    "index_ok_LONG": 809,
+    "index_ok_SHORT": 782,
+    "entry_SHORT": 428,
+    "no_open_bar": 403,
+    "entry_LONG": 400,
+    "no_entry_after_break_LONG": 384,
+    "no_vwap_at_0930": 324,
+    "no_entry_after_break_SHORT": 308,
+    "taken_SHORT": 25,
+    "taken_LONG": 24,
+    "no_room_support_SHORT": 4,
+    "no_room_overhead_LONG": 3,
+    "no_opening_range": 2
+   }
+  },
+  "v2_wide_gap": {
+   "trades": 60,
+   "sessions": 45,
+   "symbols": 57,
+   "win_rate": 0.3,
+   "net_expectancy_pct": -0.059,
+   "gross_expectancy_pct": 0.011,
+   "profit_factor": 0.5,
+   "trades_per_session": 1.33,
+   "session_median_pnl_pct": -0.078,
+   "positive_session_pct": 28.9,
+   "max_day_profit_share": 0.293,
+   "max_symbol_profit_share": 0.218,
+   "stop_pct": 63.3,
+   "target_pct": 35.0,
+   "mfe_bp": {
+    "p25": 6.47,
+    "p50": 14.85,
+    "p75": 31.66,
+    "p90": 61.43
+   },
+   "mae_bp": {
+    "p25": -24.97,
+    "p50": -13.78,
+    "p75": -6.17,
+    "p10": -37.41
+   },
+   "cost_bp": 7.0,
+   "funnel": {
+    "opening_range_too_wide": 45174,
+    "gap_ok_LONG": 3485,
+    "gap_ok_SHORT": 2664,
+    "above_vwap_0930_LONG": 1578,
+    "above_vwap_0930_SHORT": 1473,
+    "index_ok_LONG": 1075,
+    "index_ok_SHORT": 949,
+    "entry_SHORT": 533,
+    "no_entry_after_break_LONG": 526,
+    "entry_LONG": 510,
+    "no_vwap_at_0930": 439,
+    "no_open_bar": 403,
+    "no_entry_after_break_SHORT": 369,
+    "taken_LONG": 34,
+    "taken_SHORT": 26,
+    "no_room_support_SHORT": 4,
+    "no_opening_range": 2,
+    "no_room_overhead_LONG": 2
+   }
+  },
+  "v3_tight_or": {
+   "trades": 17,
+   "sessions": 16,
+   "symbols": 17,
+   "win_rate": 0.1176,
+   "net_expectancy_pct": -0.1649,
+   "gross_expectancy_pct": -0.0949,
+   "profit_factor": 0.041,
+   "trades_per_session": 1.06,
+   "session_median_pnl_pct": -0.113,
+   "positive_session_pct": 12.5,
+   "max_day_profit_share": 0.923,
+   "max_symbol_profit_share": 0.923,
+   "stop_pct": 82.4,
+   "target_pct": 11.8,
+   "mfe_bp": {
+    "p25": 2.59,
+    "p50": 7.23,
+    "p75": 16.01,
+    "p90": 22.48
+   },
+   "mae_bp": {
+    "p25": -28.91,
+    "p50": -15.49,
+    "p75": -12.02,
+    "p10": -35.92
+   },
+   "cost_bp": 7.0,
+   "funnel": {
+    "opening_range_too_wide": 68655,
+    "gap_ok_LONG": 697,
+    "gap_ok_SHORT": 510,
+    "no_open_bar": 403,
+    "above_vwap_0930_LONG": 308,
+    "above_vwap_0930_SHORT": 297,
+    "index_ok_LONG": 216,
+    "index_ok_SHORT": 172,
+    "entry_LONG": 119,
+    "no_vwap_at_0930": 113,
+    "entry_SHORT": 94,
+    "no_entry_after_break_LONG": 89,
+    "no_entry_after_break_SHORT": 66,
+    "taken_LONG": 9,
+    "taken_SHORT": 8,
+    "no_room_support_SHORT": 2,
+    "no_opening_range": 2
+   }
+  },
+  "v4_no_index": {
+   "trades": 73,
+   "sessions": 63,
+   "symbols": 67,
+   "win_rate": 0.2192,
+   "net_expectancy_pct": -0.0792,
+   "gross_expectancy_pct": -0.0092,
+   "profit_factor": 0.381,
+   "trades_per_session": 1.16,
+   "session_median_pnl_pct": -0.098,
+   "positive_session_pct": 20.6,
+   "max_day_profit_share": 0.346,
+   "max_symbol_profit_share": 0.242,
+   "stop_pct": 67.1,
+   "target_pct": 27.4,
+   "mfe_bp": {
+    "p25": 4.52,
+    "p50": 11.19,
+    "p75": 28.11,
+    "p90": 47.76
+   },
+   "mae_bp": {
+    "p25": -25.41,
+    "p50": -13.44,
+    "p75": -6.39,
+    "p10": -37.25
+   },
+   "cost_bp": 7.0,
+   "funnel": {
+    "opening_range_too_wide": 55000,
+    "gap_ok_LONG": 2680,
+    "gap_ok_SHORT": 2211,
+    "above_vwap_0930_SHORT": 1234,
+    "index_ok_SHORT": 1234,
+    "above_vwap_0930_LONG": 1207,
+    "index_ok_LONG": 1207,
+    "entry_SHORT": 696,
+    "entry_LONG": 591,
+    "no_entry_after_break_LONG": 580,
+    "no_entry_after_break_SHORT": 465,
+    "no_open_bar": 403,
+    "no_vwap_at_0930": 324,
+    "taken_LONG": 39,
+    "taken_SHORT": 34,
+    "no_room_support_SHORT": 6,
+    "no_room_overhead_LONG": 6,
+    "no_opening_range": 2
+   }
+  },
+  "v5_no_retest": {
+   "trades": 24,
+   "sessions": 22,
+   "symbols": 24,
+   "win_rate": 0.4167,
+   "net_expectancy_pct": 0.0438,
+   "gross_expectancy_pct": 0.1138,
+   "profit_factor": 1.327,
+   "trades_per_session": 1.09,
+   "session_median_pnl_pct": -0.085,
+   "positive_session_pct": 40.9,
+   "max_day_profit_share": 0.213,
+   "max_symbol_profit_share": 0.213,
+   "stop_pct": 50.0,
+   "target_pct": 37.5,
+   "mfe_bp": {
+    "p25": 11.27,
+    "p50": 28.72,
+    "p75": 62.39,
+    "p90": 94.48
+   },
+   "mae_bp": {
+    "p25": -34.05,
+    "p50": -19.59,
+    "p75": -5.22,
+    "p10": -52.13
+   },
+   "cost_bp": 7.0,
+   "funnel": {
+    "opening_range_too_wide": 55000,
+    "gap_ok_LONG": 2680,
+    "gap_ok_SHORT": 2211,
+    "above_vwap_0930_SHORT": 1234,
+    "above_vwap_0930_LONG": 1207,
+    "index_ok_LONG": 809,
+    "index_ok_SHORT": 782,
+    "entry_SHORT": 532,
+    "entry_LONG": 515,
+    "no_open_bar": 403,
+    "no_vwap_at_0930": 324,
+    "no_entry_after_break_LONG": 283,
+    "no_entry_after_break_SHORT": 219,
+    "taken_LONG": 14,
+    "taken_SHORT": 10,
+    "no_room_overhead_LONG": 5,
+    "no_opening_range": 2
+   }
+  }
+ }
+}

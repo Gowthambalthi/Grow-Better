@@ -1,0 +1,82 @@
+{
+  "analyzedAt": "2026-11-18T12:08:41.044Z",
+  "totalEvents": 0,
+  "failureDrivers": {
+    "preNewsOverheating": 0,
+    "gapExhaustion": 0,
+    "intradaySellingPressure": 0,
+    "marketRegimeDrag": 0
+  },
+  "runupBuckets": {
+    "Severe Pre-Runup (>= +5%)": {
+      "n": 0,
+      "winRate": 0,
+      "d0Mean": 0
+    },
+    "Moderate Pre-Runup (+2% to +5%)": {
+      "n": 0,
+      "winRate": 0,
+      "d0Mean": 0
+    },
+    "Flat / Quiet Base (-2% to +2%)": {
+      "n": 0,
+      "winRate": 0,
+      "d0Mean": 0
+    },
+    "Dip / Oversold (< -2%)": {
+      "n": 0,
+      "winRate": 0,
+      "d0Mean": 0
+    }
+  },
+  "gapBuckets": {
+    "Extreme Gap (> +4.0%)": {
+      "n": 0,
+      "intraMean": 0
+    },
+    "Sweet Spot Gap (+0.8% to +3.5%)": {
+      "n": 0,
+      "intraMean": 0
+    },
+    "Mild / Flat Gap (0% to +0.8%)": {
+      "n": 0,
+      "intraMean": 0
+    },
+    "Gap Down (Trap) (< 0%)": {
+      "n": 0,
+      "intraMean": 0
+    }
+  },
+  "multiDayDecay": {
+    "d0": {
+      "n": 0,
+      "mean": 0,
+      "t": 0
+    },
+    "d1": {
+      "n": 0,
+      "mean": 0,
+      "t": 0
+    },
+    "d3": {
+      "n": 0,
+      "mean": 0,
+      "t": 0
+    },
+    "d5": {
+      "n": 0,
+      "mean": 0,
+      "t": 0
+    },
+    "d10": {
+      "n": 0,
+      "mean": 0,
+      "t": 0
+    },
+    "d20": {
+      "n": 0,
+      "mean": 0,
+      "t": 0
+    }
+  }
+}

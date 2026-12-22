@@ -1924,6 +1924,20 @@
     </div>
   </div>
 
+  <!-- Live Flash News Rule F (SHORT) calls -->
+  <div id="ruleFLiveBox" style="background:var(--card-bg, #ffffff); border:1px solid #fca5a5; border-radius:8px; padding:12px 16px; margin-bottom:16px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+        <span style="font-size:13px; font-weight:800; color:#b91c1c;">⚡ Flash News — Rule F LIVE CALLS (SHORT)</span>
+        <span id="ruleFMarketBadge" style="font-size:10.5px; font-weight:700; background:#f1f5f9; color:#475569; padding:2px 8px; border-radius:12px;">Loading...</span>
+        <span style="font-size:10.5px; color:#64748b;">09:15–14:45 IST · TP +0.75% · exit 30m · cost 0.06%</span>
+      </div>
+      <div id="ruleFStats" style="font-size:11px; font-weight:700; color:#334155;">—</div>
+    </div>
+    <div style="font-size:10.5px; color:#64748b; margin-top:3px;">Backtest OOS: 178 trades · WR 80.3% · avg +0.188%/trade · PF 1.53 · TP hit 77%. Live scores use the saved models on live quotes + 1-min bars (missing features = 0), so live scores can differ a little from the backtest.</div>
+    <div id="ruleFCallsList" style="display:flex; flex-direction:column; gap:5px; margin-top:8px;"></div>
+  </div>
+
   <!-- KPI Strip -->
   <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:12px; margin-bottom:16px;">
     <div style="background:var(--card-bg, #ffffff); padding:12px 16px; border-radius:8px; border:1px solid var(--card-border, #e2e8f0);">
@@ -6027,6 +6041,63 @@
       try { if (window.loadAlertsDatabase) window.loadAlertsDatabase(); } catch (e) { console.error('Alerts DB error:', e); }
     }
   };
+
+  let _ruleFCallsSnapshot = null;
+  function _ruleFEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]; }); }
+  function _ruleFFmt(v) { return v == null ? '—' : ((Number(v) >= 0 ? '+' : '') + Number(v).toFixed(2) + '%'); }
+  function renderRuleFLive() {
+    const d = _ruleFCallsSnapshot;
+    if (!d) return;
+    const market = d.market || {};
+    const today = (d.live && d.live.today) || {};
+    const calls = d.calls || [];
+    const badge = document.getElementById('ruleFMarketBadge');
+    if (badge) {
+      badge.textContent = market.open ? '● LIVE' : '○ market closed';
+      badge.style.background = market.open ? '#dcfce7' : '#f1f5f9';
+      badge.style.color = market.open ? '#15803d' : '#475569';
+    }
+    const stats = document.getElementById('ruleFStats');
+    if (stats) {
+      stats.textContent = 'Today: ' + (today.open || 0) + ' open · ' + (today.closed || 0) + ' closed · WR ' + (today.winRate != null ? today.winRate + '%' : '—') + ' · avg ' + _ruleFFmt(today.avgNetPct) + ' · ' + ((d.live && d.live.evaluatedToday) || 0) + ' filings scored';
+    }
+    const box = document.getElementById('ruleFCallsList');
+    if (!box) return;
+    if (!calls.length) {
+      box.innerHTML = '<div style="font-size:11.5px; color:#64748b; padding:4px 0;">' + (market.scanning ? 'No Rule F live SHORT call yet today. The scanner reads fresh NSE filings every 1s in the entry window.' : 'Rule F scanner is not running yet — restart the server to start live scanning.') + '</div>';
+      return;
+    }
+    box.innerHTML = calls.slice(0, 8).map(function(c) {
+      const isOpen = c.status === 'OPEN';
+      const win = Number(c.returnPct || 0) > 0;
+      const col = isOpen ? '#b91c1c' : (win ? '#15803d' : '#dc2626');
+      const statusTxt = isOpen ? ('OPEN ' + _ruleFFmt(c.returnPct)) : ((c.exitReason || c.status) + ' ' + _ruleFFmt(c.returnPct));
+      const url = 'https://www.nseindia.com';
+      return '<div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; border:1px solid var(--card-border, #e2e8f0); border-radius:6px; padding:6px 10px; font-size:12px;">' +
+        '<div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0;">' +
+          '<span style="font-weight:800; color:#0f172a;">⚡ ' + _ruleFEsc(c.symbol) + '</span>' +
+          '<span style="font-weight:800; color:#dc2626; background:rgba(239,68,68,0.12); border-radius:4px; padding:1px 5px;">SHORT</span>' +
+          '<span style="color:#334155;">Entry ₹' + _ruleFEsc(c.entry) + '</span>' +
+          '<span style="color:#334155;">TP ₹' + _ruleFEsc(c.target) + ' (-0.75%)</span>' +
+          '<span style="color:#334155;">LTP ₹' + _ruleFEsc(c.ltp) + '</span>' +
+          '<span style="color:#64748b;">' + _ruleFEsc(c.date) + ' ' + _ruleFEsc(c.time) + ' IST</span>' +
+          '<span style="color:#64748b; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:420px;">' + _ruleFEsc(c.title) + '</span>' +
+        '</div>' +
+        '<div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">' +
+          '<span style="font-weight:800; color:' + col + ';">' + statusTxt + '</span>' +
+          '<span style="font-size:11px; color:#64748b;">pMove ' + _ruleFEsc(c.pMove) + ' · bear ' + _ruleFEsc(c.bear) + ' · big ' + _ruleFEsc(c.pBig) + ' · RVOL ' + _ruleFEsc(c.rvol) + ' · day ' + _ruleFEsc(c.dayRet) + '%</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  window.loadRuleFLive = function() {
+    fetch('/api/news/flash-calls?_t=' + Date.now())
+      .then(function(r) { return r.ok ? r.json() : null; })
+      .then(function(d) { if (d) { _ruleFCallsSnapshot = d; renderRuleFLive(); } })
+      .catch(function() {});
+  };
+  window.loadRuleFLive();
+  setInterval(function() { if (window.loadRuleFLive) window.loadRuleFLive(); }, 2000);
 
   let _alertsDbData = null;
   let _alertsDbFilter = 'ALL';

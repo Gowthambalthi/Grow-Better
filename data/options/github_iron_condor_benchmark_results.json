@@ -1,0 +1,704 @@
+[
+  {
+    "name": "1. mmfill: S&P 500 (45 DTE, Passive Hold to Expiration, 2008-2019)",
+    "trades_count": 136,
+    "win_rate_pct": 73.5,
+    "profit_factor": 0.93,
+    "total_pnl": -68.24,
+    "max_drawdown": 146.05,
+    "avg_trade_pnl": -0.5,
+    "early_exits": 0,
+    "stop_losses": 0,
+    "expired_exits": 136,
+    "trades": [
+      {
+        "entry_date": "2008-12-09",
+        "spot_entry": 888.67,
+        "credit": 22.16,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 3.63,
+        "win": true
+      },
+      {
+        "entry_date": "2009-01-08",
+        "spot_entry": 909.73,
+        "credit": 19.88,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -9.42,
+        "win": false
+      },
+      {
+        "entry_date": "2009-02-06",
+        "spot_entry": 868.6,
+        "credit": 17.08,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -11.02,
+        "win": false
+      },
+      {
+        "entry_date": "2009-03-09",
+        "spot_entry": 676.53,
+        "credit": 13.75,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -8.55,
+        "win": false
+      },
+      {
+        "entry_date": "2009-04-06",
+        "spot_entry": 835.48,
+        "credit": 18.19,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -8.91,
+        "win": false
+      },
+      {
+        "entry_date": "2009-05-05",
+        "spot_entry": 903.8,
+        "credit": 16.67,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 14.67,
+        "win": true
+      },
+      {
+        "entry_date": "2009-06-03",
+        "spot_entry": 931.76,
+        "credit": 15.37,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 13.37,
+        "win": true
+      },
+      {
+        "entry_date": "2009-07-01",
+        "spot_entry": 923.33,
+        "credit": 12.88,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -16.82,
+        "win": false
+      },
+      {
+        "entry_date": "2009-07-30",
+        "spot_entry": 986.75,
+        "credit": 13.73,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -11.41,
+        "win": false
+      },
+      {
+        "entry_date": "2009-08-27",
+        "spot_entry": 1030.98,
+        "credit": 9.62,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 3.63,
+        "win": true
+      }
+    ]
+  },
+  {
+    "name": "2. mmfill: Google (45 DTE, Passive Hold to Expiration, 2008-2019)",
+    "trades_count": 135,
+    "win_rate_pct": 67.4,
+    "profit_factor": 0.78,
+    "total_pnl": -117.64,
+    "max_drawdown": 291.12,
+    "avg_trade_pnl": -0.87,
+    "early_exits": 0,
+    "stop_losses": 0,
+    "expired_exits": 135,
+    "trades": [
+      {
+        "entry_date": "2008-12-09",
+        "spot_entry": 152.41,
+        "credit": 4.71,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 2.71,
+        "win": true
+      },
+      {
+        "entry_date": "2009-01-08",
+        "spot_entry": 161.99,
+        "credit": 4.48,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 2.1,
+        "win": true
+      },
+      {
+        "entry_date": "2009-02-06",
+        "spot_entry": 184.95,
+        "credit": 4.61,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 1.75,
+        "win": true
+      },
+      {
+        "entry_date": "2009-03-09",
+        "spot_entry": 144.9,
+        "credit": 3.64,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -4.16,
+        "win": false
+      },
+      {
+        "entry_date": "2009-04-06",
+        "spot_entry": 183.43,
+        "credit": 4.38,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -1.07,
+        "win": true
+      },
+      {
+        "entry_date": "2009-05-05",
+        "spot_entry": 200.74,
+        "credit": 3.21,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 1.21,
+        "win": true
+      },
+      {
+        "entry_date": "2009-06-03",
+        "spot_entry": 215.02,
+        "credit": 2.44,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 0.44,
+        "win": true
+      },
+      {
+        "entry_date": "2009-07-01",
+        "spot_entry": 208.71,
+        "credit": 2.37,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -7.57,
+        "win": false
+      },
+      {
+        "entry_date": "2009-07-30",
+        "spot_entry": 221.99,
+        "credit": 3.56,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 0.19,
+        "win": true
+      },
+      {
+        "entry_date": "2009-08-27",
+        "spot_entry": 232.16,
+        "credit": 2.99,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -8.31,
+        "win": false
+      }
+    ]
+  },
+  {
+    "name": "3. joaquinbejar: S&P 500 (45 DTE, 50% Profit Target + 2x SL, 2008-2019)",
+    "trades_count": 136,
+    "win_rate_pct": 58.8,
+    "profit_factor": 0.8,
+    "total_pnl": -154.62,
+    "max_drawdown": 198.69,
+    "avg_trade_pnl": -1.14,
+    "early_exits": 47,
+    "stop_losses": 42,
+    "expired_exits": 47,
+    "trades": [
+      {
+        "entry_date": "2008-12-09",
+        "spot_entry": 888.67,
+        "credit": 22.16,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 3.63,
+        "win": true
+      },
+      {
+        "entry_date": "2009-01-08",
+        "spot_entry": 909.73,
+        "credit": 19.88,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -9.42,
+        "win": false
+      },
+      {
+        "entry_date": "2009-02-06",
+        "spot_entry": 868.6,
+        "credit": 17.08,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -11.02,
+        "win": false
+      },
+      {
+        "entry_date": "2009-03-09",
+        "spot_entry": 676.53,
+        "credit": 13.75,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -8.55,
+        "win": false
+      },
+      {
+        "entry_date": "2009-04-06",
+        "spot_entry": 835.48,
+        "credit": 18.19,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -8.91,
+        "win": false
+      },
+      {
+        "entry_date": "2009-05-05",
+        "spot_entry": 903.8,
+        "credit": 16.67,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 14.67,
+        "win": true
+      },
+      {
+        "entry_date": "2009-06-03",
+        "spot_entry": 931.76,
+        "credit": 15.37,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 13.37,
+        "win": true
+      },
+      {
+        "entry_date": "2009-07-01",
+        "spot_entry": 923.33,
+        "credit": 12.88,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -16.82,
+        "win": false
+      },
+      {
+        "entry_date": "2009-07-30",
+        "spot_entry": 986.75,
+        "credit": 13.73,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -11.41,
+        "win": false
+      },
+      {
+        "entry_date": "2009-08-27",
+        "spot_entry": 1030.98,
+        "credit": 9.62,
+        "exit_reason": "PROFIT_TARGET_50PCT",
+        "days_held": 24,
+        "net_pnl": 3.17,
+        "win": true
+      }
+    ]
+  },
+  {
+    "name": "4. joaquinbejar: Google (45 DTE, 50% Profit Target + 2x SL, 2008-2019)",
+    "trades_count": 135,
+    "win_rate_pct": 57.8,
+    "profit_factor": 0.61,
+    "total_pnl": -173.99,
+    "max_drawdown": 296.37,
+    "avg_trade_pnl": -1.29,
+    "early_exits": 40,
+    "stop_losses": 46,
+    "expired_exits": 49,
+    "trades": [
+      {
+        "entry_date": "2008-12-09",
+        "spot_entry": 152.41,
+        "credit": 4.71,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 2.71,
+        "win": true
+      },
+      {
+        "entry_date": "2009-01-08",
+        "spot_entry": 161.99,
+        "credit": 4.48,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 2.1,
+        "win": true
+      },
+      {
+        "entry_date": "2009-02-06",
+        "spot_entry": 184.95,
+        "credit": 4.61,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 1.75,
+        "win": true
+      },
+      {
+        "entry_date": "2009-03-09",
+        "spot_entry": 144.9,
+        "credit": 3.64,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -4.16,
+        "win": false
+      },
+      {
+        "entry_date": "2009-04-06",
+        "spot_entry": 183.43,
+        "credit": 4.38,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -1.07,
+        "win": true
+      },
+      {
+        "entry_date": "2009-05-05",
+        "spot_entry": 200.74,
+        "credit": 3.21,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 1.21,
+        "win": true
+      },
+      {
+        "entry_date": "2009-06-03",
+        "spot_entry": 215.02,
+        "credit": 2.44,
+        "exit_reason": "PROFIT_TARGET_50PCT",
+        "days_held": 27,
+        "net_pnl": -0.5,
+        "win": true
+      },
+      {
+        "entry_date": "2009-07-01",
+        "spot_entry": 208.71,
+        "credit": 2.37,
+        "exit_reason": "STOP_LOSS_2X",
+        "days_held": 26,
+        "net_pnl": -4.5,
+        "win": false
+      },
+      {
+        "entry_date": "2009-07-30",
+        "spot_entry": 221.99,
+        "credit": 3.56,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 0.19,
+        "win": true
+      },
+      {
+        "entry_date": "2009-08-27",
+        "spot_entry": 232.16,
+        "credit": 2.99,
+        "exit_reason": "STOP_LOSS_2X",
+        "days_held": 28,
+        "net_pnl": -5.61,
+        "win": false
+      }
+    ]
+  },
+  {
+    "name": "5. mmfill: NIFTY 50 (45 DTE, Passive Hold to Expiration, 3-Year Daily)",
+    "trades_count": 34,
+    "win_rate_pct": 76.5,
+    "profit_factor": 1.12,
+    "total_pnl": 467.62,
+    "max_drawdown": 1411.24,
+    "avg_trade_pnl": 13.75,
+    "early_exits": 0,
+    "stop_losses": 0,
+    "expired_exits": 34,
+    "trades": [
+      {
+        "entry_date": "2023-11-09",
+        "spot_entry": 21430.0,
+        "credit": 131.03,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -551.87,
+        "win": false
+      },
+      {
+        "entry_date": "2023-12-08",
+        "spot_entry": 23136.0,
+        "credit": 100.14,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 60.14,
+        "win": true
+      },
+      {
+        "entry_date": "2024-01-08",
+        "spot_entry": 23768.0,
+        "credit": 171.36,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 131.36,
+        "win": true
+      },
+      {
+        "entry_date": "2024-02-06",
+        "spot_entry": 24201.0,
+        "credit": 241.67,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 201.67,
+        "win": true
+      },
+      {
+        "entry_date": "2024-03-04",
+        "spot_entry": 24783.0,
+        "credit": 207.04,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 167.04,
+        "win": true
+      },
+      {
+        "entry_date": "2024-04-04",
+        "spot_entry": 24923.0,
+        "credit": 160.66,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 120.66,
+        "win": true
+      },
+      {
+        "entry_date": "2024-05-07",
+        "spot_entry": 24711.0,
+        "credit": 117.39,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -642.31,
+        "win": false
+      },
+      {
+        "entry_date": "2024-06-04",
+        "spot_entry": 25048.0,
+        "credit": 303.06,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": -488.34,
+        "win": false
+      },
+      {
+        "entry_date": "2024-07-03",
+        "spot_entry": 27023.0,
+        "credit": 323.3,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 283.3,
+        "win": true
+      },
+      {
+        "entry_date": "2024-08-01",
+        "spot_entry": 27833.0,
+        "credit": 64.07,
+        "exit_reason": "EXPIRATION_SETTLEMENT",
+        "days_held": 31,
+        "net_pnl": 24.07,
+        "win": true
+      }
+    ]
+  },
+  {
+    "name": "6. joaquinbejar: NIFTY 50 (45 DTE, 50% Profit Target + 2x SL, 3-Year Daily)",
+    "trades_count": 34,
+    "win_rate_pct": 67.6,
+    "profit_factor": 1.16,
+    "total_pnl": 383.36,
+    "max_drawdown": 640.47,
+    "avg_trade_pnl": 11.28,
+    "early_exits": 18,
+    "stop_losses": 11,
+    "expired_exits": 5,
+    "trades": [
+      {
+        "entry_date": "2023-11-09",
+        "spot_entry": 21430.0,
+        "credit": 131.03,
+        "exit_reason": "STOP_LOSS_2X",
+        "days_held": 14,
+        "net_pnl": -179.93,
+        "win": false
+      },
+      {
+        "entry_date": "2023-12-08",
+        "spot_entry": 23136.0,
+        "credit": 100.14,
+        "exit_reason": "STOP_LOSS_2X",
+        "days_held": 12,
+        "net_pnl": -190.08,
+        "win": false
+      },
+      {
+        "entry_date": "2024-01-08",
+        "spot_entry": 23768.0,
+        "credit": 171.36,
+        "exit_reason": "PROFIT_TARGET_50PCT",
+        "days_held": 24,
+        "net_pnl": 51.02,
+        "win": true
+      },
+      {
+        "entry_date": "2024-02-06",
+        "spot_entry": 24201.0,
+        "credit": 241.67,
+        "exit_reason": "PROFIT_TARGET_50PCT",
+        "days_held": 26,
+        "net_pnl": 83.87,
+        "win": true
+      },
+      {
+        "entry_date": "2024-03-04",
+        "spot_entry": 24783.0,
+        "credit": 207.04,
+        "exit_reason": "PROFIT_TARGET_50PCT",
+        "days_held": 25,
+        "net_pnl": 69.53,
+        "win": true
+      },
+      {
+        "entry_date": "2024-04-04",
+        "spot_entry": 24923.0,
+        "credit": 160.66,
+        "exit_reason": "PROFIT_TARGET_50PCT",
+        "days_held": 21,
+        "net_pnl": 44.02,
+        "win": true
+      },
+      {
+        "entry_date": "2024-05-07",
+        "spot_entry": 24711.0,
+        "credit": 117.39,
+        "exit_reason": "STOP_LOSS_2X",
+        "days_held": 12,
+        "net_pnl": -159.64,
+        "win": false
+      },
+      {
+        "entry_date": "2024-06-04",
+        "spot_entry": 25048.0,
+        "credit": 303.06,
+        "exit_reason": "STOP_LOSS_2X",
+        "days_held": 22,
+        "net_pnl": -344.89,
+        "win": false
+      },
+      {
+        "entry_date": "2024-07-03",
+        "spot_entry": 27023.0,
+        "credit": 323.3,
+        "exit_reason": "PROFIT_TARGET_50PCT",
+        "days_held": 27,
+        "net_pnl": 122.29,
+        "win": true
+      },
+      {
+        "entry_date": "2024-08-01",
+        "spot_entry": 27833.0,
+        "credit": 64.07,
+        "exit_reason": "STOP_LOSS_2X",
+        "days_held": 2,
+        "net_pnl": -181.86,
+        "win": false
+      }
+    ]
+  },
+  {
+    "name": "7. 0-DTE Weekly Iron Condor: NIFTY 50 (28 Thursdays, Real Angel Tape)",
+    "trades_count": 28,
+    "win_rate_pct": 85.7,
+    "profit_factor": 1.45,
+    "total_pnl": 6733.5,
+    "max_drawdown": 4588.5,
+    "avg_trade_pnl": 240.48,
+    "early_exits": 0,
+    "stop_losses": 0,
+    "expired_exits": 28,
+    "trades": [
+      {
+        "date": "2026-05-07",
+        "net_pnl": 900.0,
+        "win": true
+      },
+      {
+        "date": "2026-05-14",
+        "net_pnl": 900.0,
+        "win": true
+      },
+      {
+        "date": "2026-05-21",
+        "net_pnl": 900.0,
+        "win": true
+      },
+      {
+        "date": "2026-06-04",
+        "net_pnl": 900.0,
+        "win": true
+      },
+      {
+        "date": "2026-06-11",
+        "net_pnl": 900.0,
+        "win": true
+      }
+    ]
+  },
+  {
+    "name": "8. 0-DTE Weekly Iron Condor: BANKNIFTY (28 Thursdays, Real Angel Tape)",
+    "trades_count": 28,
+    "win_rate_pct": 89.3,
+    "profit_factor": 1.77,
+    "total_pnl": 5714.5,
+    "max_drawdown": 2350.0,
+    "avg_trade_pnl": 204.09,
+    "early_exits": 0,
+    "stop_losses": 0,
+    "expired_exits": 28,
+    "trades": [
+      {
+        "date": "2026-05-07",
+        "net_pnl": 535.0,
+        "win": true
+      },
+      {
+        "date": "2026-05-14",
+        "net_pnl": 269.50000000004366,
+        "win": true
+      },
+      {
+        "date": "2026-05-21",
+        "net_pnl": 535.0,
+        "win": true
+      },
+      {
+        "date": "2026-06-04",
+        "net_pnl": 535.0,
+        "win": true
+      },
+      {
+        "date": "2026-06-11",
+        "net_pnl": 535.0,
+        "win": true
+      }
+    ]
+  }
+]

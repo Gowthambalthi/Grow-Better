@@ -1,0 +1,1943 @@
+TAP version 13
+# Subtest: a liquid tape is eligible
+ok 1 - a liquid tape is eligible
+  ---
+  duration_ms: 3.2686
+  type: 'test'
+  ...
+# Subtest: RELIANCE’s REAL shape passes the default and fails the literal rule
+ok 2 - RELIANCE’s REAL shape passes the default and fails the literal rule
+  ---
+  duration_ms: 1.7257
+  type: 'test'
+  ...
+# Subtest: a null 1m volume counts as a thin bar, not as a missing field
+ok 3 - a null 1m volume counts as a thin bar, not as a missing field
+  ---
+  duration_ms: 0.5612
+  type: 'test'
+  ...
+# Subtest: the measured dead names are refused; the measured live names are kept
+ok 4 - the measured dead names are refused; the measured live names are kept
+  ---
+  duration_ms: 0.7997
+  type: 'test'
+  ...
+# Subtest: the floor and the tolerance are the PUBLISHED defaults and are overridable
+ok 5 - the floor and the tolerance are the PUBLISHED defaults and are overridable
+  ---
+  duration_ms: 0.4096
+  type: 'test'
+  ...
+# Subtest: a refusal always carries the number that caused it
+ok 6 - a refusal always carries the number that caused it
+  ---
+  duration_ms: 1.0565
+  type: 'test'
+  ...
+# Subtest: an empty or absent series is refused rather than crashing
+ok 7 - an empty or absent series is refused rather than crashing
+  ---
+  duration_ms: 0.283
+  type: 'test'
+  ...
+# Subtest: null bars do not corrupt `worst`
+ok 8 - null bars do not corrupt `worst`
+  ---
+  duration_ms: 0.2355
+  type: 'test'
+  ...
+# Subtest: decisionInstant is the last observable millisecond of the decision bar
+ok 9 - decisionInstant is the last observable millisecond of the decision bar
+  ---
+  duration_ms: 2.5281
+  type: 'test'
+  ...
+# Subtest: the blind engine is handed a prefix array, never the full frame
+ok 10 - the blind engine is handed a prefix array, never the full frame
+  ---
+  duration_ms: 6.5715
+  type: 'test'
+  ...
+# Subtest: a frozen signal carries the plan and the detector inputs, and nothing future
+ok 11 - a frozen signal carries the plan and the detector inputs, and nothing future
+  ---
+  duration_ms: 2.2834
+  type: 'test'
+  ...
+# Subtest: LEAKAGE TEST: mutating all future bars does not change the decision
+ok 12 - LEAKAGE TEST: mutating all future bars does not change the decision
+  ---
+  duration_ms: 3.0478
+  type: 'test'
+  ...
+# Subtest: the boundary invariants hold for every evaluated signal
+ok 13 - the boundary invariants hold for every evaluated signal
+  ---
+  duration_ms: 1.1212
+  type: 'test'
+  ...
+# Subtest: the evaluator uses follow(): a stop-first tie is a STOP at exactly -1R
+ok 14 - the evaluator uses follow(): a stop-first tie is a STOP at exactly -1R
+  ---
+  duration_ms: 0.7805
+  type: 'test'
+  ...
+# Subtest: no signals outside the entry window or the session day are emitted
+ok 15 - no signals outside the entry window or the session day are emitted
+  ---
+  duration_ms: 0.9284
+  type: 'test'
+  ...
+# Subtest: cost sensitivity uses the same execution path and the framework cost
+ok 16 - cost sensitivity uses the same execution path and the framework cost
+  ---
+  duration_ms: 2.2265
+  type: 'test'
+  ...
+# Subtest: the first blind session is a fixed calendar date, not chosen by outcome
+ok 17 - the first blind session is a fixed calendar date, not chosen by outcome
+  ---
+  duration_ms: 0.6598
+  type: 'test'
+  ...
+# Subtest: blindSessionList is a deterministic ascending calendar rule, >= FIRST_BLIND_SESSION
+ok 18 - blindSessionList is a deterministic ascending calendar rule, >= FIRST_BLIND_SESSION
+  ---
+  duration_ms: 3.1102
+  type: 'test'
+  ...
+# Subtest: fullSessionList is the whole corpus calendar, ascending, with no bound
+ok 19 - fullSessionList is the whole corpus calendar, ascending, with no bound
+  ---
+  duration_ms: 2.391
+  type: 'test'
+  ...
+# Subtest: runBlindDataset rows carry symbols / wins / losses for the audit table
+ok 20 - runBlindDataset rows carry symbols / wins / losses for the audit table
+  ---
+  duration_ms: 5.4122
+  type: 'test'
+  ...
+# Subtest: the blind window is a fixed predeclared range, and days outside it are excluded
+ok 21 - the blind window is a fixed predeclared range, and days outside it are excluded
+  ---
+  duration_ms: 1.2463
+  type: 'test'
+  ...
+# Subtest: methodologyOf PASSes only when every declared session ran and nothing leaked
+ok 22 - methodologyOf PASSes only when every declared session ran and nothing leaked
+  ---
+  duration_ms: 1.9739
+  type: 'test'
+  ...
+# Subtest: runBlindDataset replays every declared session in order, including zero-signal days
+ok 23 - runBlindDataset replays every declared session in order, including zero-signal days
+  ---
+  duration_ms: 2.016
+  type: 'test'
+  ...
+# [liveMinuteEngine] calls file carried over 1 record(s) this engine does not hold (SAMBHV) - not erased. They stay in the day's record but not in this engine's own live book.
+# [liveMinuteEngine] calls file carried over 1 record(s) this engine does not hold (SAMBHV) - not erased. They stay in the day's record but not in this engine's own live book.
+# [liveMinuteEngine] calls file carried over 1 record(s) this engine does not hold (SAMBHV) - not erased. They stay in the day's record but not in this engine's own live book.
+# [liveMinuteEngine] calls file carried over 1 record(s) this engine does not hold (SAMBHV) - not erased. They stay in the day's record but not in this engine's own live book.
+# Subtest: the minute engine does not erase another engine's calls from the day's book
+ok 24 - the minute engine does not erase another engine's calls from the day's book
+  ---
+  duration_ms: 58.5048
+  type: 'test'
+  ...
+# Subtest: a call the engine holds only in memory is written even with no other engine present
+ok 25 - a call the engine holds only in memory is written even with no other engine present
+  ---
+  duration_ms: 9.6172
+  type: 'test'
+  ...
+# Subtest: a call that never triggered is NOT counted as a win or a loss
+ok 26 - a call that never triggered is NOT counted as a win or a loss
+  ---
+  duration_ms: 16.8356
+  type: 'test'
+  ...
+# Subtest: a target, a stop and an at-close exit are three DIFFERENT verdicts
+ok 27 - a target, a stop and an at-close exit are three DIFFERENT verdicts
+  ---
+  duration_ms: 4.6674
+  type: 'test'
+  ...
+# Subtest: the labels are what a trader reads, in the classifier itself
+ok 28 - the labels are what a trader reads, in the classifier itself
+  ---
+  duration_ms: 0.3147
+  type: 'test'
+  ...
+# Subtest: a bare WON with no recorded reason is NOT upgraded into a target hit
+ok 29 - a bare WON with no recorded reason is NOT upgraded into a target hit
+  ---
+  duration_ms: 0.2725
+  type: 'test'
+  ...
+# Subtest: a time exit is judged on NET, not on which way the engine leaned
+ok 30 - a time exit is judged on NET, not on which way the engine leaned
+  ---
+  duration_ms: 0.2194
+  type: 'test'
+  ...
+# Subtest: the engine gross verdict and the net verdict are BOTH reported when they differ
+ok 31 - the engine gross verdict and the net verdict are BOTH reported when they differ
+  ---
+  duration_ms: 8.3585
+  type: 'test'
+  ...
+# Subtest: the win rate carries its denominator, and is NULL when nothing closed
+ok 32 - the win rate carries its denominator, and is NULL when nothing closed
+  ---
+  duration_ms: 9.1144
+  type: 'test'
+  ...
+# Subtest: a session with no file at all still gets a row, with a reason
+ok 33 - a session with no file at all still gets a row, with a reason
+  ---
+  duration_ms: 1.8549
+  type: 'test'
+  ...
+# Subtest: weekends are not sessions, so the window walks back over them
+ok 34 - weekends are not sessions, so the window walks back over them
+  ---
+  duration_ms: 4.5209
+  type: 'test'
+  ...
+# Subtest: the OLD file vocabulary is read too — lower-case reasons, no net fields
+ok 35 - the OLD file vocabulary is read too — lower-case reasons, no net fields
+  ---
+  duration_ms: 4.5764
+  type: 'test'
+  ...
+# Subtest: the tier map and the by-strategy table are the page's own contract
+ok 36 - the tier map and the by-strategy table are the page's own contract
+  ---
+  duration_ms: 5.9052
+  type: 'test'
+  ...
+# Subtest: a FILLED call is an OPEN POSITION, never "CANCELLED (never triggered)"
+ok 37 - a FILLED call is an OPEN POSITION, never "CANCELLED (never triggered)"
+  ---
+  duration_ms: 0.2011
+  type: 'test'
+  ...
+# Subtest: a TIME_EXIT status is a time exit even with no reason string recorded
+ok 38 - a TIME_EXIT status is a time exit even with no reason string recorded
+  ---
+  duration_ms: 0.1987
+  type: 'test'
+  ...
+# Subtest: two engines share the call book, and each call keeps its own engine
+ok 39 - two engines share the call book, and each call keeps its own engine
+  ---
+  duration_ms: 4.5407
+  type: 'test'
+  ...
+# Subtest: a session where every record is stamped reports the stamp as the basis
+ok 40 - a session where every record is stamped reports the stamp as the basis
+  ---
+  duration_ms: 3.2045
+  type: 'test'
+  ...
+# Subtest: an OLDER record with no stamp is attributed from the evidence in the record
+ok 41 - an OLDER record with no stamp is attributed from the evidence in the record
+  ---
+  duration_ms: 3.9948
+  type: 'test'
+  ...
+# Subtest: a limit that is never traded through is NOT a trade, and is worth nothing
+ok 42 - a limit that is never traded through is NOT a trade, and is worth nothing
+  ---
+  duration_ms: 4.583
+  type: 'test'
+  ...
+# Subtest: a call that runs 101.90 before its limit is refused, not marked as a miss (live engine parity)
+ok 43 - a call that runs 101.90 before its limit is refused, not marked as a miss (live engine parity)
+  ---
+  duration_ms: 0.5394
+  type: 'test'
+  ...
+# Subtest: one tick through the limit fills, and the target pays the target
+ok 44 - one tick through the limit fills, and the target pays the target
+  ---
+  duration_ms: 0.8066
+  type: 'test'
+  ...
+# Subtest: the stop comes first when it comes first, and the loss is booked at the stop
+ok 45 - the stop comes first when it comes first, and the loss is booked at the stop
+  ---
+  duration_ms: 0.5504
+  type: 'test'
+  ...
+# Subtest: a setup that runs 60% to target before the limit is refused, exactly as the live engine refuses it
+ok 46 - a setup that runs 60% to target before the limit is refused, exactly as the live engine refuses it
+  ---
+  duration_ms: 0.5453
+  type: 'test'
+  ...
+# Subtest: a collapse through the limit still fills it - the stop is booked, not the paper loss it flew past
+ok 47 - a collapse through the limit still fills it - the stop is booked, not the paper loss it flew past
+  ---
+  duration_ms: 0.3849
+  type: 'test'
+  ...
+# Subtest: after 15:30 a filled position is squared off, not left OPEN for the night
+ok 48 - after 15:30 a filled position is squared off, not left OPEN for the night
+  ---
+  duration_ms: 0.5216
+  type: 'test'
+  ...
+# Subtest: a SHORT fills on a print through its limit and wins on the way down
+ok 49 - a SHORT fills on a print through its limit and wins on the way down
+  ---
+  duration_ms: 0.6537
+  type: 'test'
+  ...
+# Subtest: the day reconciles: journal-only calls reappear, artifacts are excluded, and the money is split by who decided
+ok 50 - the day reconciles: journal-only calls reappear, artifacts are excluded, and the money is split by who decided
+  ---
+  duration_ms: 34.8988
+  type: 'test'
+  ...
+# Subtest: a symbol with a regex metacharacter is still read off the tape (M&M, A+B)
+ok 51 - a symbol with a regex metacharacter is still read off the tape (M&M, A+B)
+  ---
+  duration_ms: 14.2162
+  type: 'test'
+  ...
+# Subtest: the tape is read incrementally, and an appended line changes the verdict
+ok 52 - the tape is read incrementally, and an appended line changes the verdict
+  ---
+  duration_ms: 33.557
+  type: 'test'
+  ...
+# Subtest: the ledger refuses nonsense rather than storing it
+ok 53 - the ledger refuses nonsense rather than storing it
+  ---
+  duration_ms: 12.3053
+  type: 'test'
+  ...
+# Subtest: PASSES candidate with robust after-cost shape
+ok 54 - PASSES candidate with robust after-cost shape
+  ---
+  duration_ms: 5.6872
+  type: 'test'
+  ...
+# Subtest: REJECT thin sample
+ok 55 - REJECT thin sample
+  ---
+  duration_ms: 0.6643
+  type: 'test'
+  ...
+# Subtest: REJECT fatally concentrated tail
+ok 56 - REJECT fatally concentrated tail
+  ---
+  duration_ms: 1.0808
+  type: 'test'
+  ...
+# Subtest: REJECT negative after cost
+ok 57 - REJECT negative after cost
+  ---
+  duration_ms: 0.722
+  type: 'test'
+  ...
+# Subtest: REJECT fatally concentrated top-10 tail
+ok 58 - REJECT fatally concentrated top-10 tail
+  ---
+  duration_ms: 0.6026
+  type: 'test'
+  ...
+# Subtest: CONDITIONAL fragile but positive
+ok 59 - CONDITIONAL fragile but positive
+  ---
+  duration_ms: 1.6997
+  type: 'test'
+  ...
+# Subtest: track field is preserved and reused by both tracks
+ok 60 - track field is preserved and reused by both tracks
+  ---
+  duration_ms: 0.4422
+  type: 'test'
+  ...
+# Subtest: best-hour and best-DOW shares are computed when provided
+ok 61 - best-hour and best-DOW shares are computed when provided
+  ---
+  duration_ms: 0.5168
+  type: 'test'
+  ...
+# Subtest: double-cost survival is checked from the cost curve
+ok 62 - double-cost survival is checked from the cost curve
+  ---
+  duration_ms: 0.9466
+  type: 'test'
+  ...
+# Subtest: precomputed aggregates are assessed without a per-trade array
+ok 63 - precomputed aggregates are assessed without a per-trade array
+  ---
+  duration_ms: 0.8994
+  type: 'test'
+  ...
+# Subtest: best-hour/DOW shares stay interpretable when bucket net R nearly cancels
+ok 64 - best-hour/DOW shares stay interpretable when bucket net R nearly cancels
+  ---
+  duration_ms: 0.5819
+  type: 'test'
+  ...
+# Subtest: summary prints the verdict
+ok 65 - summary prints the verdict
+  ---
+  duration_ms: 0.5559
+  type: 'test'
+  ...
+# Subtest: delivery brokerage is no longer zero
+ok 66 - delivery brokerage is no longer zero
+  ---
+  duration_ms: 2.6984
+  type: 'test'
+  ...
+# Subtest: delivery follows the tiered rule: 0.1% of value, capped at ₹20
+ok 67 - delivery follows the tiered rule: 0.1% of value, capped at ₹20
+  ---
+  duration_ms: 0.3445
+  type: 'test'
+  ...
+# Subtest: delivery has a ₹5 floor, which binds on small trades
+ok 68 - delivery has a ₹5 floor, which binds on small trades
+  ---
+  duration_ms: 0.2728
+  type: 'test'
+  ...
+# Subtest: the floor and cap are exactly the documented Angel One figures
+ok 69 - the floor and cap are exactly the documented Angel One figures
+  ---
+  duration_ms: 1.7286
+  type: 'test'
+  ...
+# Subtest: intraday keeps its own identical tier (unchanged by the delivery fix)
+ok 70 - intraday keeps its own identical tier (unchanged by the delivery fix)
+  ---
+  duration_ms: 0.5012
+  type: 'test'
+  ...
+# Subtest: a round trip now pays brokerage on BOTH delivery legs
+ok 71 - a round trip now pays brokerage on BOTH delivery legs
+  ---
+  duration_ms: 0.4403
+  type: 'test'
+  ...
+# Subtest: delivery pays STT on both legs while intraday pays it on the sell leg only
+ok 72 - delivery pays STT on both legs while intraday pays it on the sell leg only
+  ---
+  duration_ms: 0.2871
+  type: 'test'
+  ...
+# Subtest: stamp duty is buy-side only, and delivery pays the higher rate
+ok 73 - stamp duty is buy-side only, and delivery pays the higher rate
+  ---
+  duration_ms: 0.3252
+  type: 'test'
+  ...
+# Subtest: DP charge applies to a delivery sell only, and carries GST
+ok 74 - DP charge applies to a delivery sell only, and carries GST
+  ---
+  duration_ms: 0.6655
+  type: 'test'
+  ...
+# Subtest: GST is 18% of brokerage + exchange charges + SEBI fees
+ok 75 - GST is 18% of brokerage + exchange charges + SEBI fees
+  ---
+  duration_ms: 0.7293
+  type: 'test'
+  ...
+# Subtest: totalCharges is the sum of its parts (no silent component)
+ok 76 - totalCharges is the sum of its parts (no silent component)
+  ---
+  duration_ms: 0.352
+  type: 'test'
+  ...
+# Subtest: MTF interest accrues per day and never goes negative
+ok 77 - MTF interest accrues per day and never goes negative
+  ---
+  duration_ms: 0.2433
+  type: 'test'
+  ...
+# [liveMinuteEngine] DAY ROLLOVER 2026-10-07 -> 2026-10-12: dropped 1 symbol(s) of bars plus the book and 1 call(s) from the closed day; 0 open call(s) settled at the boundary. No yesterday VWAP, day range or day-change reaches the new session.
+# [liveMinuteEngine] DAY ROLLOVER 2026-10-07 -> 2026-10-12: dropped 1 symbol(s) of bars plus the book and 0 call(s) from the closed day; 0 open call(s) settled at the boundary. No yesterday VWAP, day range or day-change reaches the new session.
+# [liveMinuteEngine] SESSION CLOSED (15:30 IST) — 1 open call(s) settled at market close
+# [liveMinuteEngine] DAY ROLLOVER 2026-10-07 -> 2026-10-12: dropped 1 symbol(s) of bars plus the book and 1 call(s) from the closed day; 1 open call(s) settled at the boundary. No yesterday VWAP, day range or day-change reaches the new session.
+# [liveMinuteEngine] Daily Telegram summary dispatched!
+# [liveMinuteEngine] DAY ROLLOVER 2026-10-07 -> 2026-10-12: dropped 0 symbol(s) of bars plus the book and 0 call(s) from the closed day; 0 open call(s) settled at the boundary. No yesterday VWAP, day range or day-change reaches the new session.
+# [liveMinuteEngine] Loaded 1 existing calls for 2026-10-13 (1 closed)
+# [liveMinuteEngine] DAY ROLLOVER 2026-10-12 -> 2026-10-13: dropped 1 symbol(s) of bars plus the book and 0 call(s) from the closed day; 0 open call(s) settled at the boundary. No yesterday VWAP, day range or day-change reaches the new session.
+# [liveMinuteEngine] DAY ROLLOVER 2026-10-07 -> 2026-10-12: dropped 0 symbol(s) of bars plus the book and 0 call(s) from the closed day; 0 open call(s) settled at the boundary. No yesterday VWAP, day range or day-change reaches the new session.
+# [liveMinuteEngine] SESSION CLOSED (15:30 IST) — 1 open call(s) settled at market close
+# [liveMinuteEngine] Daily Telegram summary dispatched!
+# Subtest: a tick inside the same day never rolls the engine over
+ok 78 - a tick inside the same day never rolls the engine over
+  ---
+  duration_ms: 2.7724
+  type: 'test'
+  ...
+# Subtest: the first tick of a new day drops the closed day's bars, book, calls and latch
+ok 79 - the first tick of a new day drops the closed day's bars, book, calls and latch
+  ---
+  duration_ms: 2.4717
+  type: 'test'
+  ...
+# Subtest: day change and VWAP read today's bars only (the gate the leak corrupted)
+ok 80 - day change and VWAP read today's bars only (the gate the leak corrupted)
+  ---
+  duration_ms: 1.3308
+  type: 'test'
+  ...
+# Subtest: a day whose tape ended before 15:30 has its open calls settled at the boundary
+ok 81 - a day whose tape ended before 15:30 has its open calls settled at the boundary
+  ---
+  duration_ms: 18.3043
+  type: 'test'
+  ...
+# Subtest: the new day resumes its own book, written earlier by another engine or a restart
+ok 82 - the new day resumes its own book, written earlier by another engine or a restart
+  ---
+  duration_ms: 7.2207
+  type: 'test'
+  ...
+# Subtest: the released latch lets the new session settle its own 15:30 close
+ok 83 - the released latch lets the new session settle its own 15:30 close
+  ---
+  duration_ms: 4.1803
+  type: 'test'
+  ...
+# [liveMinuteEngine] DAY ROLLOVER 2026-10-15 -> 2026-10-13: dropped 0 symbol(s) of bars plus the book and 0 call(s) from the closed day; 0 open call(s) settled at the boundary. No yesterday VWAP, day range or day-change reaches the new session.
+# [liveMinuteEngine] 🚀 LIVE CALL DISPATCHED (21:04:40): WALLSYM BUY @ ₹101.52000000000001 (Target: ₹102.36 | SL: ₹100.96)
+# [liveMinuteEngine] 🚀 LIVE CALL DISPATCHED (21:04:40): LATESYM BUY @ ₹101.52000000000001 (Target: ₹102.36 | SL: ₹100.96)
+# [liveMinuteEngine] calls file carried over 1 record(s) this engine does not hold (WALLSYM) - not erased. They stay in the day's record but not in this engine's own live book.
+# [liveMinuteEngine] 🚀 LIVE CALL DISPATCHED (21:04:40): LATESYM BUY @ ₹101.52000000000001 (Target: ₹102.36 | SL: ₹100.96)
+# [liveMinuteEngine] calls file carried over 1 record(s) this engine does not hold (WALLSYM) - not erased. They stay in the day's record but not in this engine's own live book.
+# [liveMinuteEngine] 🚀 LIVE CALL DISPATCHED (21:04:40): CLOSER BUY @ ₹101.52000000000001 (Target: ₹102.36 | SL: ₹100.96)
+# [liveMinuteEngine] calls file carried over 2 record(s) this engine does not hold (LATESYM, WALLSYM) - not erased. They stay in the day's record but not in this engine's own live book.
+# [liveMinuteEngine] calls file carried over 2 record(s) this engine does not hold (LATESYM, WALLSYM) - not erased. They stay in the day's record but not in this engine's own live book.
+# [liveMinuteEngine] SESSION CLOSED (15:30 IST) — 1 open call(s) settled at market close
+# [liveMinuteEngine] Daily Telegram summary dispatched!
+# [liveMinuteEngine] 🚀 LIVE CALL DISPATCHED (21:04:40): FLATSYM BUY @ ₹101.52000000000001 (Target: ₹102.36 | SL: ₹100.96)
+# [liveMinuteEngine] calls file carried over 3 record(s) this engine does not hold (CLOSER, LATESYM, WALLSYM) - not erased. They stay in the day's record but not in this engine's own live book.
+# [liveMinuteEngine] calls file carried over 3 record(s) this engine does not hold (CLOSER, LATESYM, WALLSYM) - not erased. They stay in the day's record but not in this engine's own live book.
+# [liveMinuteEngine] SESSION CLOSED (15:30 IST) — 1 open call(s) settled at market close
+# [liveMinuteEngine] scorecard for 2026-10-13 was already dispatched; refusing a second one.
+# [liveMinuteEngine] 🚀 LIVE CALL DISPATCHED (21:04:40): RICHSYM BUY @ ₹8629.2 (Target: ₹8700.82 | SL: ₹8581.74)
+# [liveMinuteEngine] calls file carried over 4 record(s) this engine does not hold (FLATSYM, CLOSER, LATESYM, WALLSYM) - not erased. They stay in the day's record but not in this engine's own live book.
+# [liveMinuteEngine] 🚀 LIVE CALL DISPATCHED (21:04:40): MIDSYM BUY @ ₹2538.0000000000005 (Target: ₹2559.07 | SL: ₹2524.04)
+# [liveMinuteEngine] calls file carried over 5 record(s) this engine does not hold (RICHSYM, FLATSYM, CLOSER, LATESYM, WALLSYM) - not erased. They stay in the day's record but not in this engine's own live book.
+# [liveMinuteEngine] 🚀 LIVE CALL DISPATCHED (21:04:40): MORNINGSYM BUY @ ₹101.52000000000001 (Target: ₹102.36 | SL: ₹100.96)
+# [liveMinuteEngine] calls file carried over 6 record(s) this engine does not hold (MIDSYM, RICHSYM, FLATSYM, CLOSER, LATESYM, WALLSYM) - not erased. They stay in the day's record but not in this engine's own live book.
+# Subtest: the parsed tick puts the LOWER-priced group in bestBids, not the flag-0 group
+ok 84 - the parsed tick puts the LOWER-priced group in bestBids, not the flag-0 group
+  ---
+  duration_ms: 4.8022
+  type: 'test'
+  ...
+# Subtest: _parseBest5 splits every level of both sides, not just level 1
+ok 85 - _parseBest5 splits every level of both sides, not just level 1
+  ---
+  duration_ms: 3.382
+  type: 'test'
+  ...
+# Subtest: the side is decided by PRICE, so a flag that means the opposite still orients
+ok 86 - the side is decided by PRICE, so a flag that means the opposite still orients
+  ---
+  duration_ms: 0.6516
+  type: 'test'
+  ...
+# Subtest: level 1 is the BEST price on its side even when levels arrive worst-first
+ok 87 - level 1 is the BEST price on its side even when levels arrive worst-first
+  ---
+  duration_ms: 0.7235
+  type: 'test'
+  ...
+# Subtest: an overlap cannot be oriented — both sides are dropped, never published crossed
+ok 88 - an overlap cannot be oriented — both sides are dropped, never published crossed
+  ---
+  duration_ms: 1.1361
+  type: 'test'
+  ...
+# Subtest: a row written from an INVERTED feed still stores bid <= ask, quantities attached
+ok 89 - a row written from an INVERTED feed still stores bid <= ask, quantities attached
+  ---
+  duration_ms: 7.0744
+  type: 'test'
+  ...
+# Subtest: a correctly-oriented feed passes through untouched and is not counted as swapped
+ok 90 - a correctly-oriented feed passes through untouched and is not counted as swapped
+  ---
+  duration_ms: 1.0129
+  type: 'test'
+  ...
+# Subtest: orientLevel1 leaves a one-sided or absent book alone rather than inventing a price
+ok 91 - orientLevel1 leaves a one-sided or absent book alone rather than inventing a price
+  ---
+  duration_ms: 0.391
+  type: 'test'
+  ...
+# Subtest: delta uses the BOOK: a print at/above the ask is a buy, at/below the bid a sell
+ok 92 - delta uses the BOOK: a print at/above the ask is a buy, at/below the bid a sell
+  ---
+  duration_ms: 3.2522
+  type: 'test'
+  ...
+# Subtest: a print inside the spread falls back to the tick rule, not to a guess
+ok 93 - a print inside the spread falls back to the tick rule, not to a guess
+  ---
+  duration_ms: 1.0519
+  type: 'test'
+  ...
+# Subtest: a print AT the bid is seller-initiated — the book decides, not the label order
+ok 94 - a print AT the bid is seller-initiated — the book decides, not the label order
+  ---
+  duration_ms: 0.6155
+  type: 'test'
+  ...
+# Subtest: a RESTING ask wall blocks a long, but an ABSORBED one does not
+ok 95 - a RESTING ask wall blocks a long, but an ABSORBED one does not
+  ---
+  duration_ms: 20.0182
+  type: 'test'
+  ...
+# Subtest: with the SHIPPED default a 10x ask wall does not block, and the book is still reported
+ok 96 - with the SHIPPED default a 10x ask wall does not block, and the book is still reported
+  ---
+  duration_ms: 3.9664
+  type: 'test'
+  ...
+# Subtest: no NEW arm after the arm cutoff — the tail of the session is not time for a target
+ok 97 - no NEW arm after the arm cutoff — the tail of the session is not time for a target
+  ---
+  duration_ms: 10.5118
+  type: 'test'
+  ...
+# Subtest: at 15:30 every open call is settled at the close, exactly once
+ok 98 - at 15:30 every open call is settled at the close, exactly once
+  ---
+  duration_ms: 16.7182
+  type: 'test'
+  ...
+# Subtest: the close settle does not call a FLAT call a win
+ok 99 - the close settle does not call a FLAT call a win
+  ---
+  duration_ms: 6.3167
+  type: 'test'
+  ...
+# Subtest: position weight is normalized by notional, and the share-price bound is a sanity ceiling
+ok 100 - position weight is normalized by notional, and the share-price bound is a sanity ceiling
+  ---
+  duration_ms: 8.8965
+  type: 'test'
+  ...
+# Subtest: EXP010: Longs are blocked during the 12:30-13:45 IST midday window, allowed outside it
+ok 101 - EXP010: Longs are blocked during the 12:30-13:45 IST midday window, allowed outside it
+  ---
+  duration_ms: 3.031
+  type: 'test'
+  ...
+# Subtest: FVG F1: a zero-body candle is not a gap; a real displacement candle is
+ok 102 - FVG F1: a zero-body candle is not a gap; a real displacement candle is
+  ---
+  duration_ms: 0.3965
+  type: 'test'
+  ...
+# Subtest: FVG F2/F4: a short must sell INTO the imbalance and the structural stop must fit 1:1.50
+ok 103 - FVG F2/F4: a short must sell INTO the imbalance and the structural stop must fit 1:1.50
+  ---
+  duration_ms: 0.3137
+  type: 'test'
+  ...
+# Subtest: FVG F3: a completed CLOSE above the distal wick kills the gap
+ok 104 - FVG F3: a completed CLOSE above the distal wick kills the gap
+  ---
+  duration_ms: 0.2092
+  type: 'test'
+  ...
+# Subtest: FVG F4b: a gap the price has RECLAIMED cannot qualify a short
+ok 105 - FVG F4b: a gap the price has RECLAIMED cannot qualify a short
+  ---
+  duration_ms: 0.2479
+  type: 'test'
+  ...
+# Subtest: FVG shipped default: the gate is MEASURED but must not VETO
+ok 106 - FVG shipped default: the gate is MEASURED but must not VETO
+  ---
+  duration_ms: 0.126
+  type: 'test'
+  ...
+# Subtest: the module is importable without reading the tapes
+ok 107 - the module is importable without reading the tapes
+  ---
+  duration_ms: 3.1068
+  type: 'test'
+  ...
+# Subtest: a LONG event: the dip is adverse, the recovery favourable
+ok 108 - a LONG event: the dip is adverse, the recovery favourable
+  ---
+  duration_ms: 1.6683
+  type: 'test'
+  ...
+# Subtest: a SHORT event: a FALL is favourable, a RISE is adverse
+ok 109 - a SHORT event: a FALL is favourable, a RISE is adverse
+  ---
+  duration_ms: 0.5271
+  type: 'test'
+  ...
+# Subtest: an event with no tape after it reports nulls, never a fake zero
+ok 110 - an event with no tape after it reports nulls, never a fake zero
+  ---
+  duration_ms: 0.6515
+  type: 'test'
+  ...
+# Subtest: every Stage-C trigger is recorded separately, and baseline always fires
+ok 111 - every Stage-C trigger is recorded separately, and baseline always fires
+  ---
+  duration_ms: 0.5318
+  type: 'test'
+  ...
+# Subtest: the latest round of EACH side is returned, even when it sits after the changelog
+ok 112 - the latest round of EACH side is returned, even when it sits after the changelog
+  ---
+  duration_ms: 10.6842
+  type: 'test'
+  ...
+# Subtest: a round body stops at the next heading or rule rather than swallowing the file
+ok 113 - a round body stops at the next heading or rule rather than swallowing the file
+  ---
+  duration_ms: 9.144
+  type: 'test'
+  ...
+# Subtest: the NEXT ACTION block is returned verbatim, with its rule lines stripped
+ok 114 - the NEXT ACTION block is returned verbatim, with its rule lines stripped
+  ---
+  duration_ms: 5.2019
+  type: 'test'
+  ...
+# Subtest: round history is counted per side so the page can show how far the loop has run
+ok 115 - round history is counted per side so the page can show how far the loop has run
+  ---
+  duration_ms: 5.5754
+  type: 'test'
+  ...
+# Subtest: a missing exchange file degrades to ok:false instead of throwing
+ok 116 - a missing exchange file degrades to ok:false instead of throwing
+  ---
+  duration_ms: 1.962
+  type: 'test'
+  ...
+# Subtest: the real exchange.md yields a usable digest
+ok 117 - the real exchange.md yields a usable digest
+  ---
+  duration_ms: 5.7303
+  type: 'test'
+  ...
+# Subtest: F1 live is OFF unless GB_F1_LIVE is the literal "1"
+ok 118 - F1 live is OFF unless GB_F1_LIVE is the literal "1"
+  ---
+  duration_ms: 49.9926
+  type: 'test'
+  ...
+# Subtest: the live F1 evaluator never reaches a decision path
+ok 119 - the live F1 evaluator never reaches a decision path
+  ---
+  duration_ms: 4.1616
+  type: 'test'
+  ...
+# Subtest: the live F1 evaluator cannot place an order
+ok 120 - the live F1 evaluator cannot place an order
+  ---
+  duration_ms: 1.7732
+  type: 'test'
+  ...
+# Subtest: the per-pattern table is attributed the research way, not by raw pattern set
+ok 121 - the per-pattern table is attributed the research way, not by raw pattern set
+  ---
+  duration_ms: 1.3117
+  type: 'test'
+  ...
+# Subtest: the server feeds its live strategy through the row hook, never the raw socket event
+ok 122 - the server feeds its live strategy through the row hook, never the raw socket event
+  ---
+  duration_ms: 4.3958
+  type: 'test'
+  ...
+# Subtest: a replayed session cannot masquerade as a captured one
+ok 123 - a replayed session cannot masquerade as a captured one
+  ---
+  duration_ms: 8.7512
+  type: 'test'
+  ...
+# [orderflow/capture] armed — ticks append to C:\\Users\\goutham\\AppData\\Local\\Temp\\f1-wiring-Wdbta5 every 1s (ring 1500/symbol)
+# [orderflow/capture] subscription mode: SNAP_QUOTE (best-5 bid/ask prices recorded forward) · correlation gb_capture
+# [orderflow/capture] armed on 3 tokens · mode QUOTE · correlation gb_capture
+# [orderflow/capture] armed — ticks append to C:\\Users\\goutham\\AppData\\Local\\Temp\\f1-wiring-Wdbta5 every 1s (ring 1500/symbol)
+# [orderflow/capture] subscription mode: SNAP_QUOTE (best-5 bid/ask prices recorded forward) · correlation gb_capture
+# [orderflow/capture] armed on 3 tokens · mode QUOTE · correlation gb_capture
+# [orderflow/capture] armed — ticks append to C:\\Users\\goutham\\AppData\\Local\\Temp\\f1-wiring-Wdbta5 every 1s (ring 1500/symbol)
+# [orderflow/capture] subscription mode: SNAP_QUOTE (best-5 bid/ask prices recorded forward) · correlation gb_capture
+# [orderflow/capture] armed on 3 tokens · mode QUOTE · correlation gb_capture
+# Subtest: the row hook feeds the evaluator real bars — the wiring is not a silent no-op
+ok 124 - the row hook feeds the evaluator real bars — the wiring is not a silent no-op
+  ---
+  duration_ms: 72.8741
+  type: 'test'
+  ...
+# Subtest: the returned row is self-describing: it carries `s`, like the persisted line
+ok 125 - the returned row is self-describing: it carries `s`, like the persisted line
+  ---
+  duration_ms: 0.5424
+  type: 'test'
+  ...
+# Subtest: attaching the evaluator to the raw socket event is DETECTABLY broken
+ok 126 - attaching the evaluator to the raw socket event is DETECTABLY broken
+  ---
+  duration_ms: 5.0565
+  type: 'test'
+  ...
+# Subtest: no neutral pattern can appear in the per-pattern table
+ok 127 - no neutral pattern can appear in the per-pattern table
+  ---
+  duration_ms: 77.8943
+  type: 'test'
+  ...
+# Subtest: the wired path and a directly-fed evaluator agree exactly
+ok 128 - the wired path and a directly-fed evaluator agree exactly
+  ---
+  duration_ms: 110.7402
+  type: 'test'
+  ...
+# Subtest: relative volume is measured against the SAME MINUTE on prior sessions, not a rolling window
+ok 129 - relative volume is measured against the SAME MINUTE on prior sessions, not a rolling window
+  ---
+  duration_ms: 5.0558
+  type: 'test'
+  ...
+# Subtest: a rolling average would have called that dead minute normal — this baseline calls it 0x
+ok 130 - a rolling average would have called that dead minute normal — this baseline calls it 0x
+  ---
+  duration_ms: 0.8246
+  type: 'test'
+  ...
+# Subtest: the classic oscillator has NO usable zero crossing — it is monotone, so the vote uses the split
+ok 131 - the classic oscillator has NO usable zero crossing — it is monotone, so the vote uses the split
+  ---
+  duration_ms: 0.4845
+  type: 'test'
+  ...
+# Subtest: the buy/sell split is a close-in-range PROXY and is labelled one
+ok 132 - the buy/sell split is a close-in-range PROXY and is labelled one
+  ---
+  duration_ms: 1.046
+  type: 'test'
+  ...
+# Subtest: an unreadable minute is null (no vote), never false (a sell)
+ok 133 - an unreadable minute is null (no vote), never false (a sell)
+  ---
+  duration_ms: 0.9232
+  type: 'test'
+  ...
+# Subtest: state round-trips, so a restart keeps the same baseline
+ok 134 - state round-trips, so a restart keeps the same baseline
+  ---
+  duration_ms: 0.8478
+  type: 'test'
+  ...
+# Subtest: the FIRST pivot of a type can never be a regression level — the model has nothing to learn from
+ok 135 - the FIRST pivot of a type can never be a regression level — the model has nothing to learn from
+  ---
+  duration_ms: 3.4405
+  type: 'test'
+  ...
+# Subtest: a SUPPORT that is pierced and reclaimed is a RETEST (the level HELD) -> BUY
+ok 136 - a SUPPORT that is pierced and reclaimed is a RETEST (the level HELD) -> BUY
+  ---
+  duration_ms: 1.0209
+  type: 'test'
+  ...
+# Subtest: a SUPPORT that closes beyond is a BREAK -> SHORT, and that level is finished
+ok 137 - a SUPPORT that closes beyond is a BREAK -> SHORT, and that level is finished
+  ---
+  duration_ms: 2.6897
+  type: 'test'
+  ...
+# Subtest: the retest cooldown suppresses repeats without losing the respect count
+ok 138 - the retest cooldown suppresses repeats without losing the respect count
+  ---
+  duration_ms: 1.246
+  type: 'test'
+  ...
+# Subtest: a RESISTANCE floors the tape: pierced and rejected is SHORT, closed above is a BUY break
+ok 139 - a RESISTANCE floors the tape: pierced and rejected is SHORT, closed above is a BUY break
+  ---
+  duration_ms: 0.791
+  type: 'test'
+  ...
+# Subtest: an old level is not current evidence: the reading goes back to null
+ok 140 - an old level is not current evidence: the reading goes back to null
+  ---
+  duration_ms: 0.3652
+  type: 'test'
+  ...
+# Subtest: the carried-forward RSI and ATR equal the recomputed series, bar for bar
+ok 141 - the carried-forward RSI and ATR equal the recomputed series, bar for bar
+  ---
+  duration_ms: 2.3773
+  type: 'test'
+  ...
+# Subtest: the golden zone is the 0.5-0.618 band of the rolling leg, low-first whatever the fib order
+ok 142 - the golden zone is the 0.5-0.618 band of the rolling leg, low-first whatever the fib order
+  ---
+  duration_ms: 0.5663
+  type: 'test'
+  ...
+# Subtest: the SHIPPED default still counts the FVG (weight 1, behaviour unchanged)
+ok 143 - the SHIPPED default still counts the FVG (weight 1, behaviour unchanged)
+  ---
+  duration_ms: 2.0387
+  type: 'test'
+  ...
+# Subtest: under the shipped default, gap + volume surge alone reaches the threshold
+ok 144 - under the shipped default, gap + volume surge alone reaches the threshold
+  ---
+  duration_ms: 0.6725
+  type: 'test'
+  ...
+# Subtest: demoting the gap drops that same setup below the threshold
+ok 145 - demoting the gap drops that same setup below the threshold
+  ---
+  duration_ms: 0.2969
+  type: 'test'
+  ...
+# Subtest: demotion removes ONLY the gap — every other point still counts
+ok 146 - demotion removes ONLY the gap — every other point still counts
+  ---
+  duration_ms: 1.4269
+  type: 'test'
+  ...
+# Subtest: the delta point follows the direction, at the live +/-15% boundaries
+ok 147 - the delta point follows the direction, at the live +/-15% boundaries
+  ---
+  duration_ms: 0.4386
+  type: 'test'
+  ...
+# Subtest: demotion can only make the Nifty-bearish gate (>= 3) stricter
+ok 148 - demotion can only make the Nifty-bearish gate (>= 3) stricter
+  ---
+  duration_ms: 0.3094
+  type: 'test'
+  ...
+# Subtest: at weight 1 the new arithmetic is EXACTLY the expression it replaced
+ok 149 - at weight 1 the new arithmetic is EXACTLY the expression it replaced
+  ---
+  duration_ms: 1.1265
+  type: 'test'
+  ...
+# Subtest: the weight is per-instance, so a study can demote the gap at runtime
+ok 150 - the weight is per-instance, so a study can demote the gap at runtime
+  ---
+  duration_ms: 0.3011
+  type: 'test'
+  ...
+# Subtest: provenance: the rule is enforced — "measured" requires rows, variation, and reproducibility
+ok 151 - provenance: the rule is enforced — "measured" requires rows, variation, and reproducibility
+  ---
+  duration_ms: 1.9358
+  type: 'test'
+  ...
+# Subtest: provenance: a constant component column forces the table to be unmeasured
+ok 152 - provenance: a constant component column forces the table to be unmeasured
+  ---
+  duration_ms: 2.0154
+  type: 'test'
+  ...
+# Subtest: provenance: it names the tables no code writes, and the real data path
+ok 153 - provenance: it names the tables no code writes, and the real data path
+  ---
+  duration_ms: 0.3795
+  type: 'test'
+  ...
+# Subtest: provenance: the summary note refuses to call the scores a measurement
+ok 154 - provenance: the summary note refuses to call the scores a measurement
+  ---
+  duration_ms: 0.6067
+  type: 'test'
+  ...
+# Subtest: provenance: empty source tables are reported, not glossed over
+ok 155 - provenance: empty source tables are reported, not glossed over
+  ---
+  duration_ms: 0.3884
+  type: 'test'
+  ...
+# Subtest: recompute: a dry run never writes, and reports a degenerate outcome before anyone commits it
+ok 156 - recompute: a dry run never writes, and reports a degenerate outcome before anyone commits it
+  ---
+  duration_ms: 69.1897
+  type: 'test'
+  ...
+# Subtest: recompute: it writes only the score column, so the components stay reversible
+ok 157 - recompute: it writes only the score column, so the components stay reversible
+  ---
+  duration_ms: 1.1196
+  type: 'test'
+  ...
+# Subtest: percentiles: sorted input maps linearly onto 0..100
+ok 158 - percentiles: sorted input maps linearly onto 0..100
+  ---
+  duration_ms: 4.1585
+  type: 'test'
+  ...
+# Subtest: percentiles: the rank is assigned back to the ORIGINAL index, not the sorted one
+ok 159 - percentiles: the rank is assigned back to the ORIGINAL index, not the sorted one
+  ---
+  duration_ms: 0.339
+  type: 'test'
+  ...
+# Subtest: percentiles: degenerate inputs do not produce NaN
+ok 160 - percentiles: degenerate inputs do not produce NaN
+  ---
+  duration_ms: 0.3303
+  type: 'test'
+  ...
+# Subtest: percentiles: TIED values share a percentile (midrank)
+ok 161 - percentiles: TIED values share a percentile (midrank)
+  ---
+  duration_ms: 0.4263
+  type: 'test'
+  ...
+# Subtest: percentiles: an all-equal column carries no information at all
+ok 162 - percentiles: an all-equal column carries no information at all
+  ---
+  duration_ms: 0.3251
+  type: 'test'
+  ...
+# Subtest: growth: the documented ceiling of 100 is actually REACHABLE
+ok 163 - growth: the documented ceiling of 100 is actually REACHABLE
+  ---
+  duration_ms: 0.5318
+  type: 'test'
+  ...
+# Subtest: growth: the floor is 0 and the attainable range is the full 0..100
+ok 164 - growth: the floor is 0 and the attainable range is the full 0..100
+  ---
+  duration_ms: 0.3581
+  type: 'test'
+  ...
+# Subtest: growth: a median performer reads 50, not 40
+ok 165 - growth: a median performer reads 50, not 40
+  ---
+  duration_ms: 0.2015
+  type: 'test'
+  ...
+# Subtest: growth: the offset equals the exit penalty, and the weights sum to 0.90
+ok 166 - growth: the offset equals the exit penalty, and the weights sum to 0.90
+  ---
+  duration_ms: 0.562
+  type: 'test'
+  ...
+# Subtest: growth: the institute and scheme scorers can no longer drift apart
+ok 167 - growth: the institute and scheme scorers can no longer drift apart
+  ---
+  duration_ms: 1.3478
+  type: 'test'
+  ...
+# Subtest: growth: empty and missing input return empty rather than throwing
+ok 168 - growth: empty and missing input return empty rather than throwing
+  ---
+  duration_ms: 0.3314
+  type: 'test'
+  ...
+# Subtest: growth: higher on every metric can never score lower
+ok 169 - growth: higher on every metric can never score lower
+  ---
+  duration_ms: 0.262
+  type: 'test'
+  ...
+# Subtest: conviction: both signals missing is null (unranked), not zero
+ok 170 - conviction: both signals missing is null (unranked), not zero
+  ---
+  duration_ms: 0.2924
+  type: 'test'
+  ...
+# Subtest: conviction: each component is normalised by 3 and clipped to +/-1
+ok 171 - conviction: each component is normalised by 3 and clipped to +/-1
+  ---
+  duration_ms: 1.5461
+  type: 'test'
+  ...
+# Subtest: conviction: the default weights are 0.6 bulk / 0.4 delivery
+ok 172 - conviction: the default weights are 0.6 bulk / 0.4 delivery
+  ---
+  duration_ms: 0.2359
+  type: 'test'
+  ...
+# Subtest: conviction: a missing component falls back to 100% weight on the other (documented)
+ok 173 - conviction: a missing component falls back to 100% weight on the other (documented)
+  ---
+  duration_ms: 0.1793
+  type: 'test'
+  ...
+# Subtest: amfi bucket: the four (1M, 3M) quadrants
+ok 174 - amfi bucket: the four (1M, 3M) quadrants
+  ---
+  duration_ms: 0.1711
+  type: 'test'
+  ...
+# Subtest: amfi bucket: missing values are treated as zero rather than throwing
+ok 175 - amfi bucket: missing values are treated as zero rather than throwing
+  ---
+  duration_ms: 0.091
+  type: 'test'
+  ...
+# Subtest: flow velocity: needs at least two months to say anything about shape
+ok 176 - flow velocity: needs at least two months to say anything about shape
+  ---
+  duration_ms: 0.2902
+  type: 'test'
+  ...
+# Subtest: flow velocity: total is GROSS flow, so the ratio stays a concentration share
+ok 177 - flow velocity: total is GROSS flow, so the ratio stays a concentration share
+  ---
+  duration_ms: 0.1993
+  type: 'test'
+  ...
+# Subtest: flow velocity: the caller-supplied net flow gates the ratio when present
+ok 178 - flow velocity: the caller-supplied net flow gates the ratio when present
+  ---
+  duration_ms: 0.1623
+  type: 'test'
+  ...
+# Subtest: flow velocity: junk input collapses to neutral rather than a fake boost
+ok 179 - flow velocity: junk input collapses to neutral rather than a fake boost
+  ---
+  duration_ms: 0.1657
+  type: 'test'
+  ...
+# Subtest: velocity multiplier: a concentrated recent burst actually moves the score now
+ok 180 - velocity multiplier: a concentrated recent burst actually moves the score now
+  ---
+  duration_ms: 0.9495
+  type: 'test'
+  ...
+# Subtest: velocity multiplier: a net-SELLING name gets no boost even if the latest month is its biggest
+ok 181 - velocity multiplier: a net-SELLING name gets no boost even if the latest month is its biggest
+  ---
+  duration_ms: 0.431
+  type: 'test'
+  ...
+# Subtest: corpus slice is available for the strategy audit
+ok 182 - corpus slice is available for the strategy audit
+  ---
+  duration_ms: 0.8203
+  type: 'test'
+  ...
+# Subtest: no strategy exits on its entry bar for the bulk of its trades
+ok 183 - no strategy exits on its entry bar for the bulk of its trades
+  ---
+  duration_ms: 44936.6471
+  type: 'test'
+  ...
+# Subtest: Gap fade to VWAP holds a position long enough to reach its target
+ok 184 - Gap fade to VWAP holds a position long enough to reach its target
+  ---
+  duration_ms: 3109.0941
+  type: 'test'
+  ...
+# Subtest: portfolio sizing follows the enforced concurrency limit
+ok 185 - portfolio sizing follows the enforced concurrency limit
+  ---
+  duration_ms: 1.5827
+  type: 'test'
+  ...
+# Subtest: every booked exit price was actually traded in its exit bar
+ok 186 - every booked exit price was actually traded in its exit bar
+  ---
+  duration_ms: 44344.871
+  type: 'test'
+  ...
+# Subtest: entry is the OPEN of the bar after the signal bar
+ok 187 - entry is the OPEN of the bar after the signal bar
+  ---
+  duration_ms: 14799.8263
+  type: 'test'
+  ...
+# Subtest: requiring the harness does not run the sweep
+ok 188 - requiring the harness does not run the sweep
+  ---
+  duration_ms: 0.2311
+  type: 'test'
+  ...
+# Subtest: sliceFor keeps exactly WARMUP sessions of context before the first authorized session
+ok 189 - sliceFor keeps exactly WARMUP sessions of context before the first authorized session
+  ---
+  duration_ms: 0.3991
+  type: 'test'
+  ...
+# Subtest: sliceFor never hands a strategy a bar after the last authorized session
+ok 190 - sliceFor never hands a strategy a bar after the last authorized session
+  ---
+  duration_ms: 0.5221
+  type: 'test'
+  ...
+# Subtest: sliceFor returns nothing when the authorized window is absent from the bars
+ok 191 - sliceFor returns nothing when the authorized window is absent from the bars
+  ---
+  duration_ms: 0.5043
+  type: 'test'
+  ...
+# Subtest: a zero-volume index FALLING below its own time-weighted VWAP reads BEARISH
+ok 192 - a zero-volume index FALLING below its own time-weighted VWAP reads BEARISH
+  ---
+  duration_ms: 2.602
+  type: 'test'
+  ...
+# Subtest: a zero-volume index RISING above its own time-weighted VWAP reads BULLISH
+ok 193 - a zero-volume index RISING above its own time-weighted VWAP reads BULLISH
+  ---
+  duration_ms: 0.4809
+  type: 'test'
+  ...
+# Subtest: the volume-weighted VWAP is still used when the series DOES carry volume
+ok 194 - the volume-weighted VWAP is still used when the series DOES carry volume
+  ---
+  duration_ms: 0.3403
+  type: 'test'
+  ...
+# Subtest: too few bars is NEUTRAL rather than a guess
+ok 195 - too few bars is NEUTRAL rather than a guess
+  ---
+  duration_ms: 0.2865
+  type: 'test'
+  ...
+# Subtest: OF03 fires on a marginal new high that closes back down
+ok 196 - OF03 fires on a marginal new high that closes back down
+  ---
+  duration_ms: 2.5749
+  type: 'test'
+  ...
+# Subtest: OF03 refuses a new extreme that is not marginal — that is continuation
+ok 197 - OF03 refuses a new extreme that is not marginal — that is continuation
+  ---
+  duration_ms: 0.3765
+  type: 'test'
+  ...
+# Subtest: OF03 refuses a new extreme it did NOT close back away from
+ok 198 - OF03 refuses a new extreme it did NOT close back away from
+  ---
+  duration_ms: 0.2661
+  type: 'test'
+  ...
+# Subtest: OF03 refuses when participation did not rise
+ok 199 - OF03 refuses when participation did not rise
+  ---
+  duration_ms: 0.2694
+  type: 'test'
+  ...
+# Subtest: OF03 mirrors: a marginal new low that closes back up is a LONG
+ok 200 - OF03 mirrors: a marginal new low that closes back up is a LONG
+  ---
+  duration_ms: 0.4784
+  type: 'test'
+  ...
+# Subtest: an exhaustion is armed, then emitted only once its extreme is taken out
+not ok 201 - an exhaustion is armed, then emitted only once its extreme is taken out
+  ---
+  duration_ms: 7.0725
+  type: 'test'
+  location: 'C:\\Users\\goutham\\openalgo\\test\\ofEngine.test.js:108:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (C:\Users\goutham\openalgo\test\ofEngine.test.js:123:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: an event whose invalidation breaks first is dropped, not fired
+ok 202 - an event whose invalidation breaks first is dropped, not fired
+  ---
+  duration_ms: 2.313
+  type: 'test'
+  ...
+# Subtest: an event that is never confirmed expires instead of firing late
+ok 203 - an event that is never confirmed expires instead of firing late
+  ---
+  duration_ms: 0.8324
+  type: 'test'
+  ...
+# Subtest: preflight returns the exact body placeOrder would send, and sends nothing
+ok 204 - preflight returns the exact body placeOrder would send, and sends nothing
+  ---
+  duration_ms: 4.3668
+  type: 'test'
+  ...
+# Subtest: preflight reports every validation reason and still sends nothing
+ok 205 - preflight reports every validation reason and still sends nothing
+  ---
+  duration_ms: 2.0091
+  type: 'test'
+  ...
+# Subtest: preflight (and placeOrder) refuse an order with no instrument token
+ok 206 - preflight (and placeOrder) refuse an order with no instrument token
+  ---
+  duration_ms: 0.9064
+  type: 'test'
+  ...
+# Subtest: a failing order-book read makes the preflight say so instead of claiming all is well
+ok 207 - a failing order-book read makes the preflight say so instead of claiming all is well
+  ---
+  duration_ms: 1.1341
+  type: 'test'
+  ...
+# Subtest: excursionsR is direction-aware and measures the trade life only
+ok 208 - excursionsR is direction-aware and measures the trade life only
+  ---
+  duration_ms: 2.1135
+  type: 'test'
+  ...
+# Subtest: a stopped LONG shows MAE >= 1R by construction
+ok 209 - a stopped LONG shows MAE >= 1R by construction
+  ---
+  duration_ms: 0.5427
+  type: 'test'
+  ...
+# Subtest: a candidate approved by both branches is executed identically
+ok 210 - a candidate approved by both branches is executed identically
+  ---
+  duration_ms: 8.3207
+  type: 'test'
+  ...
+# Subtest: retake: baseline takes the first candidate, change30 takes the later approved one
+ok 211 - retake: baseline takes the first candidate, change30 takes the later approved one
+  ---
+  duration_ms: 2.3408
+  type: 'test'
+  ...
+# Subtest: change30 stays flat on a day whose only candidate is not approved
+ok 212 - change30 stays flat on a day whose only candidate is not approved
+  ---
+  duration_ms: 2.6883
+  type: 'test'
+  ...
+# Subtest: no tape evidence refuses the candidate as MICRO_NO_DATA, never as a guessed false
+ok 213 - no tape evidence refuses the candidate as MICRO_NO_DATA, never as a guessed false
+  ---
+  duration_ms: 1.2099
+  type: 'test'
+  ...
+# Subtest: an armed/signal mismatch is counted as a join miss, not silently joined
+ok 214 - an armed/signal mismatch is counted as a join miss, not silently joined
+  ---
+  duration_ms: 3.9543
+  type: 'test'
+  ...
+# Subtest: an expired event is no longer joined to a later signal
+ok 215 - an expired event is no longer joined to a later signal
+  ---
+  duration_ms: 1.7957
+  type: 'test'
+  ...
+# Subtest: approve() distinguishes the three refusal reasons from approval
+ok 216 - approve() distinguishes the three refusal reasons from approval
+  ---
+  duration_ms: 1.0616
+  type: 'test'
+  ...
+# Subtest: minuteKey buckets a tick into its IST minute
+ok 217 - minuteKey buckets a tick into its IST minute
+  ---
+  duration_ms: 1.6837
+  type: 'test'
+  ...
+# Subtest: the detector journals live decisions but NOT its warm-up seed
+ok 218 - the detector journals live decisions but NOT its warm-up seed
+  ---
+  duration_ms: 5.1649
+  type: 'test'
+  ...
+# Subtest: a tick for an unknown symbol is ignored, not invented
+ok 219 - a tick for an unknown symbol is ignored, not invented
+  ---
+  duration_ms: 0.4886
+  type: 'test'
+  ...
+# Subtest: mergeSymbol appends new candles and never rewrites existing ones
+ok 220 - mergeSymbol appends new candles and never rewrites existing ones
+  ---
+  duration_ms: 8.83
+  type: 'test'
+  ...
+# Subtest: decisionBarTs is the CLOSE of the existing 1-minute decision bar
+ok 221 - decisionBarTs is the CLOSE of the existing 1-minute decision bar
+  ---
+  duration_ms: 2.0237
+  type: 'test'
+  ...
+# Subtest: candidateId is shared and exact: symbol|setup|side|decisionBarTs
+ok 222 - candidateId is shared and exact: symbol|setup|side|decisionBarTs
+  ---
+  duration_ms: 0.5216
+  type: 'test'
+  ...
+# Subtest: a clean capture passes Gate A with the seven ordered checks
+ok 223 - a clean capture passes Gate A with the seven ordered checks
+  ---
+  duration_ms: 30.0776
+  type: 'test'
+  ...
+# Subtest: malformed rows are detected and reported, never deleted
+ok 224 - malformed rows are detected and reported, never deleted
+  ---
+  duration_ms: 8.8427
+  type: 'test'
+  ...
+# Subtest: out-of-order rows are detected and reported
+ok 225 - out-of-order rows are detected and reported
+  ---
+  duration_ms: 14.0634
+  type: 'test'
+  ...
+# Subtest: gaps are detected and reported
+ok 226 - gaps are detected and reported
+  ---
+  duration_ms: 6.4179
+  type: 'test'
+  ...
+# Subtest: duplicate candidates are counted, not silently collapsed
+ok 227 - duplicate candidates are counted, not silently collapsed
+  ---
+  duration_ms: 13.4189
+  type: 'test'
+  ...
+# Subtest: a tick from a foreign session day is reported as contamination
+ok 228 - a tick from a foreign session day is reported as contamination
+  ---
+  duration_ms: 11.4369
+  type: 'test'
+  ...
+# Subtest: an unresolved symbol/token mapping is detected
+ok 229 - an unresolved symbol/token mapping is detected
+  ---
+  duration_ms: 12.0858
+  type: 'test'
+  ...
+# Subtest: a missing file is unreadable, not a crash
+ok 230 - a missing file is unreadable, not a crash
+  ---
+  duration_ms: 1.2341
+  type: 'test'
+  ...
+# Subtest: POST-CAPTURE SHA vs PRE-REPLAY SHA mismatch is CAPTURE_FIDELITY
+ok 231 - POST-CAPTURE SHA vs PRE-REPLAY SHA mismatch is CAPTURE_FIDELITY
+  ---
+  duration_ms: 0.4392
+  type: 'test'
+  ...
+# Subtest: primary reason classification uses only the five fixed codes
+ok 232 - primary reason classification uses only the five fixed codes
+  ---
+  duration_ms: 0.6677
+  type: 'test'
+  ...
+# Subtest: normalization sorts by candidateId and excludes transient metadata
+ok 233 - normalization sorts by candidateId and excludes transient metadata
+  ---
+  duration_ms: 17.156
+  type: 'test'
+  ...
+# Subtest: transient metadata cannot move the canonical hash
+ok 234 - transient metadata cannot move the canonical hash
+  ---
+  duration_ms: 0.9369
+  type: 'test'
+  ...
+# Subtest: Gate B: a live-only candidate fails alignment (DETECTOR_STATE)
+ok 235 - Gate B: a live-only candidate fails alignment (DETECTOR_STATE)
+  ---
+  duration_ms: 1.4414
+  type: 'test'
+  ...
+# Subtest: Gate B: a replay-only candidate fails alignment (DETECTOR_STATE)
+ok 236 - Gate B: a replay-only candidate fails alignment (DETECTOR_STATE)
+  ---
+  duration_ms: 0.4675
+  type: 'test'
+  ...
+# Subtest: Gate B: a planted decision-field mismatch is reported (DETECTOR_STATE)
+ok 237 - Gate B: a planted decision-field mismatch is reported (DETECTOR_STATE)
+  ---
+  duration_ms: 0.6591
+  type: 'test'
+  ...
+# Subtest: Gate D: a planted change30Input mismatch is reported (FEED_TIMING)
+ok 238 - Gate D: a planted change30Input mismatch is reported (FEED_TIMING)
+  ---
+  duration_ms: 0.7436
+  type: 'test'
+  ...
+# Subtest: Gate E: replay\#1 == replay\#2 (normalized hash)
+ok 239 - Gate E: replay\#1 == replay\#2 (normalized hash)
+  ---
+  duration_ms: 0.9851
+  type: 'test'
+  ...
+# Subtest: Gate G: a SHA mismatch stops before any comparison (CAPTURE_FIDELITY)
+ok 240 - Gate G: a SHA mismatch stops before any comparison (CAPTURE_FIDELITY)
+  ---
+  duration_ms: 0.7817
+  type: 'test'
+  ...
+# Subtest: a failed gate stops downstream comparison (Gate C not reached after B fails)
+ok 241 - a failed gate stops downstream comparison (Gate C not reached after B fails)
+  ---
+  duration_ms: 0.4822
+  type: 'test'
+  ...
+# Subtest: Gate F: frozen engine/planner/follow verification
+ok 242 - Gate F: frozen engine/planner/follow verification
+  ---
+  duration_ms: 2.2497
+  type: 'test'
+  ...
+# Subtest: Gate F: a drifted engine hash is CONFIG_DRIFT and fails
+ok 243 - Gate F: a drifted engine hash is CONFIG_DRIFT and fails
+  ---
+  duration_ms: 0.8436
+  type: 'test'
+  ...
+# Subtest: the journal wrapper reads the existing engine and measurement — no second detector
+ok 244 - the journal wrapper reads the existing engine and measurement — no second detector
+  ---
+  duration_ms: 3.8725
+  type: 'test'
+  ...
+# Subtest: SYNTHETIC PROOF: live and replay journals align exactly, then a planted mismatch is reported
+ok 245 - SYNTHETIC PROOF: live and replay journals align exactly, then a planted mismatch is reported
+  ---
+  duration_ms: 23.8457
+  type: 'test'
+  ...
+# Subtest: the discovery window is read from the Phase 2 doc, not guessed
+ok 246 - the discovery window is read from the Phase 2 doc, not guessed
+  ---
+  duration_ms: 2.6647
+  type: 'test'
+  ...
+# Subtest: selectSessions excludes the discovery sessions from validation
+ok 247 - selectSessions excludes the discovery sessions from validation
+  ---
+  duration_ms: 10.9928
+  type: 'test'
+  ...
+# Subtest: detailedMetrics adds wins/losses/avg fields on top of the shared metrics()
+ok 248 - detailedMetrics adds wins/losses/avg fields on top of the shared metrics()
+  ---
+  duration_ms: 3.9692
+  type: 'test'
+  ...
+# Subtest: acceptance: PASS only when net PF and expectancy improve across multiple sessions
+ok 249 - acceptance: PASS only when net PF and expectancy improve across multiple sessions
+  ---
+  duration_ms: 1.2051
+  type: 'test'
+  ...
+# Subtest: acceptance: a single-session improvement is not enough
+ok 250 - acceptance: a single-session improvement is not enough
+  ---
+  duration_ms: 0.4077
+  type: 'test'
+  ...
+# Subtest: acceptance: a major sign reversal is flagged and blocks
+ok 251 - acceptance: a major sign reversal is flagged and blocks
+  ---
+  duration_ms: 0.3173
+  type: 'test'
+  ...
+# Subtest: acceptance: a population mismatch blocks
+ok 252 - acceptance: a population mismatch blocks
+  ---
+  duration_ms: 0.4737
+  type: 'test'
+  ...
+# Subtest: acceptance: a tiny sample is called out, not promoted
+ok 253 - acceptance: a tiny sample is called out, not promoted
+  ---
+  duration_ms: 0.2824
+  type: 'test'
+  ...
+# Subtest: the harness never modifies the strategy files
+ok 254 - the harness never modifies the strategy files
+  ---
+  duration_ms: 1.3203
+  type: 'test'
+  ...
+# Subtest: a stop-hit is never queued for the evening summary
+ok 255 - a stop-hit is never queued for the evening summary
+  ---
+  duration_ms: 1.8415
+  type: 'test'
+  ...
+# Subtest: an exit takes its own branch: once per call, and not the entry cooldown
+ok 256 - an exit takes its own branch: once per call, and not the entry cooldown
+  ---
+  duration_ms: 8.9559
+  type: 'test'
+  ...
+# Subtest: the entry side still IS rate-limited, so the exemption is specific to exits
+ok 257 - the entry side still IS rate-limited, so the exemption is specific to exits
+  ---
+  duration_ms: 8.4186
+  type: 'test'
+  ...
+# Subtest: a plain SIGNAL stays dashboard-only unless it is marked strong
+ok 258 - a plain SIGNAL stays dashboard-only unless it is marked strong
+  ---
+  duration_ms: 1.9018
+  type: 'test'
+  ...
+# Subtest: status() separates holds from failures, so "no alert" is diagnosable
+ok 259 - status() separates holds from failures, so "no alert" is diagnosable
+  ---
+  duration_ms: 13.813
+  type: 'test'
+  ...
+# Subtest: an exit plan re-queued every scan becomes ONE digest entry (the 101-copy bug)
+ok 260 - an exit plan re-queued every scan becomes ONE digest entry (the 101-copy bug)
+  ---
+  duration_ms: 303.4654
+  type: 'test'
+  ...
+# Subtest: different events still queue separately
+ok 261 - different events still queue separately
+  ---
+  duration_ms: 8.1928
+  type: 'test'
+  ...
+# Subtest: the sub-minute tape layer never reaches a decision path
+ok 262 - the sub-minute tape layer never reaches a decision path
+  ---
+  duration_ms: 6.7198
+  type: 'test'
+  ...
+# Subtest: the frozen research version is pinned in the Phase 2 doc and copied verbatim
+ok 263 - the frozen research version is pinned in the Phase 2 doc and copied verbatim
+  ---
+  duration_ms: 5.6358
+  type: 'test'
+  ...
+# Subtest: a rule needs BOTH netPF >= 1.5 and a real sample before it may speak
+ok 264 - a rule needs BOTH netPF >= 1.5 and a real sample before it may speak
+  ---
+  duration_ms: 1.949
+  type: 'test'
+  ...
+# Subtest: tick capture is explicit opt-in — an ordinary restart never records
+ok 265 - tick capture is explicit opt-in — an ordinary restart never records
+  ---
+  duration_ms: 16.4331
+  type: 'test'
+  ...
+# Subtest: OF01 and OF02 are REMOVED from the engine and the registry, not merely disabled
+ok 266 - OF01 and OF02 are REMOVED from the engine and the registry, not merely disabled
+  ---
+  duration_ms: 11.702
+  type: 'test'
+  ...
+# Subtest: 1. Default minSessionBars: 0 allows any session to update prevDay
+ok 267 - 1. Default minSessionBars: 0 allows any session to update prevDay
+  ---
+  duration_ms: 3.9375
+  type: 'test'
+  ...
+# Subtest: 2. minSessionBars: 375 accepts a full 375-bar session
+ok 268 - 2. minSessionBars: 375 accepts a full 375-bar session
+  ---
+  duration_ms: 17.8504
+  type: 'test'
+  ...
+# Subtest: 3. minSessionBars: 375 guards against truncated session, resetting prevDay to null
+ok 269 - 3. minSessionBars: 375 guards against truncated session, resetting prevDay to null
+  ---
+  duration_ms: 9.6987
+  type: 'test'
+  ...
+# Subtest: 4. Recovery: Full session following truncated session restores prevDay
+ok 270 - 4. Recovery: Full session following truncated session restores prevDay
+  ---
+  duration_ms: 17.1727
+  type: 'test'
+  ...
+# Subtest: judge: breakeven is not positive, and a record without trades is not a finding
+ok 271 - judge: breakeven is not positive, and a record without trades is not a finding
+  ---
+  duration_ms: 2.0203
+  type: 'test'
+  ...
+# Subtest: every strategy is on exactly one side, and none is missing
+ok 272 - every strategy is on exactly one side, and none is missing
+  ---
+  duration_ms: 31.0111
+  type: 'test'
+  ...
+# Subtest: classification is exactly the rule: net R > 0 after cost, with trades
+ok 273 - classification is exactly the rule: net R > 0 after cost, with trades
+  ---
+  duration_ms: 19.3776
+  type: 'test'
+  ...
+# Subtest: the ledger agrees with the board snapshot it read (engine rows)
+ok 274 - the ledger agrees with the board snapshot it read (engine rows)
+  ---
+  duration_ms: 17.7538
+  type: 'test'
+  ...
+# Subtest: the ledger agrees with the setup record it read
+ok 275 - the ledger agrees with the setup record it read
+  ---
+  duration_ms: 21.2078
+  type: 'test'
+  ...
+# Subtest: every setup the registry declares is in the ledger, even one that never traded
+ok 276 - every setup the registry declares is in the ledger, even one that never traded
+  ---
+  duration_ms: 16.9419
+  type: 'test'
+  ...
+# Subtest: TELEGRAM carries the positive side only — exactly, by construction
+ok 277 - TELEGRAM carries the positive side only — exactly, by construction
+  ---
+  duration_ms: 21.1544
+  type: 'test'
+  ...
+# Subtest: today is reported as a live tape, separate from the classification
+ok 278 - today is reported as a live tape, separate from the classification
+  ---
+  duration_ms: 15.2837
+  type: 'test'
+  ...
+# Subtest: storing a day is idempotent, and does not touch the real history file
+ok 279 - storing a day is idempotent, and does not touch the real history file
+  ---
+  duration_ms: 23.5572
+  type: 'test'
+  ...
+# Subtest: the rule text states the threshold, the cost unit and the telegram gate
+ok 280 - the rule text states the threshold, the cost unit and the telegram gate
+  ---
+  duration_ms: 23.1247
+  type: 'test'
+  ...
+# [liveMinuteEngine] no calls recorded this session; no scorecard to send.
+# [liveMinuteEngine] SESSION CLOSED (15:30 IST) — 1 open call(s) settled at market close
+# [liveMinuteEngine] Daily Telegram summary dispatched!
+# [liveMinuteEngine] scorecard for 2026-10-15 was already dispatched; refusing a second one.
+# [liveMinuteEngine] Loaded 1 existing calls for 2026-10-15 (1 closed)
+# Subtest: fixed shape matches the shipped line exactly (default, not structural)
+ok 281 - fixed shape matches the shipped line exactly (default, not structural)
+  ---
+  duration_ms: 1.8649
+  type: 'test'
+  ...
+# Subtest: fixed shape long side is the mirror with the same clamp
+ok 282 - fixed shape long side is the mirror with the same clamp
+  ---
+  duration_ms: 0.3141
+  type: 'test'
+  ...
+# Subtest: structural short: stop at the nearer of swing high and FVG distal edge, target = RR x risk
+ok 283 - structural short: stop at the nearer of swing high and FVG distal edge, target = RR x risk
+  ---
+  duration_ms: 0.4827
+  type: 'test'
+  ...
+# Subtest: structural mode refuses what it cannot cap: no structure, wrong side, too far
+ok 284 - structural mode refuses what it cannot cap: no structure, wrong side, too far
+  ---
+  duration_ms: 0.4415
+  type: 'test'
+  ...
+# Subtest: structural FVG edge is used when it is nearer than the swing (short)
+ok 285 - structural FVG edge is used when it is nearer than the swing (short)
+  ---
+  duration_ms: 0.4066
+  type: 'test'
+  ...
+# Subtest: live clock default is bit-identical to the pre-replay formula (replayTimeMs null)
+ok 286 - live clock default is bit-identical to the pre-replay formula (replayTimeMs null)
+  ---
+  duration_ms: 0.3753
+  type: 'test'
+  ...
+# Subtest: the scorecard dispatches once per date and never for an empty book
+ok 287 - the scorecard dispatches once per date and never for an empty book
+  ---
+  duration_ms: 8.855
+  type: 'test'
+  ...
+# [orderflow/capture] subscription mode: SNAP_QUOTE (best-5 bid/ask prices recorded forward) · correlation gb_capture
+# [orderflow/capture] armed on 2 tokens · mode QUOTE · correlation gb_capture
+# [orderflow/capture] subscription mode: QUOTE (best-5 OFF, legacy) · correlation gb_capture
+# [orderflow/capture] armed on 1 tokens · mode QUOTE · correlation gb_capture
+# [orderflow/capture] subscription mode: SNAP_QUOTE (best-5 bid/ask prices recorded forward) · correlation gb_capture
+# [orderflow/capture] armed on 2 tokens · mode QUOTE · correlation gb_capture
+# [orderflow/capture] subscription mode: SNAP_QUOTE (best-5 bid/ask prices recorded forward) · correlation gb_capture
+# [orderflow/capture] armed on 1 tokens (1 symbol(s) had no token: NOSUCHCO) · mode QUOTE · correlation gb_capture
+# Subtest: a stored line carries the SYMBOL and the quantity fields, not a token
+ok 288 - a stored line carries the SYMBOL and the quantity fields, not a token
+  ---
+  duration_ms: 8.5693
+  type: 'test'
+  ...
+# Subtest: an LTP-mode tick (no quantity fields) stores q=0 — the mode matters
+ok 289 - an LTP-mode tick (no quantity fields) stores q=0 — the mode matters
+  ---
+  duration_ms: 1.5796
+  type: 'test'
+  ...
+# Subtest: out-of-order ticks are rejected and counted, and stay monotonic
+ok 290 - out-of-order ticks are rejected and counted, and stay monotonic
+  ---
+  duration_ms: 0.8063
+  type: 'test'
+  ...
+# Subtest: an identical repeat is a duplicate, not a violation
+ok 291 - an identical repeat is a duplicate, not a violation
+  ---
+  duration_ms: 0.3958
+  type: 'test'
+  ...
+# Subtest: a missing exchange timestamp falls back to wall clock AND is counted
+ok 292 - a missing exchange timestamp falls back to wall clock AND is counted
+  ---
+  duration_ms: 1.4233
+  type: 'test'
+  ...
+# Subtest: the ring is capped at GB_ORDERFLOW_RING_MAX
+ok 293 - the ring is capped at GB_ORDERFLOW_RING_MAX
+  ---
+  duration_ms: 3.8321
+  type: 'test'
+  ...
+# Subtest: arm subscribes in SNAP_QUOTE mode on its own correlation id (best-5 forward)
+ok 294 - arm subscribes in SNAP_QUOTE mode on its own correlation id (best-5 forward)
+  ---
+  duration_ms: 4.0067
+  type: 'test'
+  ...
+# Subtest: GB_CAPTURE_MODE=quote forces the legacy QUOTE-only subscription
+ok 295 - GB_CAPTURE_MODE=quote forces the legacy QUOTE-only subscription
+  ---
+  duration_ms: 0.5979
+  type: 'test'
+  ...
+# Subtest: SNAP_QUOTE ticks store level-1 bid/ask; plain QUOTE ticks carry none
+ok 296 - SNAP_QUOTE ticks store level-1 bid/ask; plain QUOTE ticks carry none
+  ---
+  duration_ms: 4.9846
+  type: 'test'
+  ...
+# Subtest: each tick is recorded against its SYMBOL
+ok 297 - each tick is recorded against its SYMBOL
+  ---
+  duration_ms: 3.1066
+  type: 'test'
+  ...
+# Subtest: an unresolved symbol is skipped, not fatal
+ok 298 - an unresolved symbol is skipped, not fatal
+  ---
+  duration_ms: 0.8262
+  type: 'test'
+  ...
+# Subtest: arm refuses to start when nothing resolves — a session of nothing is worse
+ok 299 - arm refuses to start when nothing resolves — a session of nothing is worse
+  ---
+  duration_ms: 0.8729
+  type: 'test'
+  ...
+# Subtest: 1. Normal target fill: target is strictly anchored to entry open
+ok 300 - 1. Normal target fill: target is strictly anchored to entry open
+  ---
+  duration_ms: 2.5734
+  type: 'test'
+  ...
+# Subtest: 2. Normal stop fill: exits at stopLoss
+ok 301 - 2. Normal stop fill: exits at stopLoss
+  ---
+  duration_ms: 0.3869
+  type: 'test'
+  ...
+# Subtest: 3. Gap-down through stop at bar open: captures open slippage
+ok 302 - 3. Gap-down through stop at bar open: captures open slippage
+  ---
+  duration_ms: 0.3047
+  type: 'test'
+  ...
+# Subtest: 4. Gap-up above target at bar open: fills at gapped open, not clamped target
+ok 303 - 4. Gap-up above target at bar open: fills at gapped open, not clamped target
+  ---
+  duration_ms: 0.3199
+  type: 'test'
+  ...
+# Subtest: 5. Dual same-bar hit: resolves conservatively as STOP_DUAL
+ok 304 - 5. Dual same-bar hit: resolves conservatively as STOP_DUAL
+  ---
+  duration_ms: 0.368
+  type: 'test'
+  ...
+# Subtest: 6. EOD settlement on truncated session (e.g. 15:14 end)
+ok 305 - 6. EOD settlement on truncated session (e.g. 15:14 end)
+  ---
+  duration_ms: 0.5652
+  type: 'test'
+  ...
+# Subtest: 7. Dropped trade accounting: all rejection paths tracked
+ok 306 - 7. Dropped trade accounting: all rejection paths tracked
+  ---
+  duration_ms: 0.5794
+  type: 'test'
+  ...
+# Subtest: 8. Two-way cluster bootstrap is deterministic with fixed seed
+ok 307 - 8. Two-way cluster bootstrap is deterministic with fixed seed
+  ---
+  duration_ms: 1.9751
+  type: 'test'
+  ...
+# Subtest: 9. Two-way cluster bootstrap matches exact analytical brute-force distribution across seeds
+ok 308 - 9. Two-way cluster bootstrap matches exact analytical brute-force distribution across seeds
+  ---
+  duration_ms: 89.9714
+  type: 'test'
+  ...
+# Subtest: 10. Gap precedence: open gap above target takes precedence over subsequent intrabar drop
+ok 309 - 10. Gap precedence: open gap above target takes precedence over subsequent intrabar drop
+  ---
+  duration_ms: 0.5013
+  type: 'test'
+  ...
+1..309
+# tests 309
+# suites 0
+# pass 308
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 110025.1201

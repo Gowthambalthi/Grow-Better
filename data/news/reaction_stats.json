@@ -1,0 +1,132 @@
+{
+  "builtAt": "2026-10-26T15:54:27.942Z",
+  "method": "first 1m bar at/after publication -> close at +15/+30/+60/+120 min, same session",
+  "horizons": [
+    15,
+    30,
+    60,
+    120
+  ],
+  "minN": 25,
+  "measured": 5494,
+  "groups": 13,
+  "predict": {
+    "ai|UP": {
+      "n": 25,
+      "minutes": 60,
+      "pct": -0.984,
+      "upShare": 28,
+      "t": -2.78,
+      "expectedDir": "DOWN",
+      "labelAgrees": false
+    },
+    "bulk|UP": {
+      "n": 95,
+      "minutes": 60,
+      "pct": -0.515,
+      "upShare": 36.8,
+      "t": -4.36,
+      "expectedDir": "DOWN",
+      "labelAgrees": false
+    },
+    "oil|UP": {
+      "n": 73,
+      "minutes": 120,
+      "pct": 0.435,
+      "upShare": 82.2,
+      "t": 5.71,
+      "expectedDir": "UP",
+      "labelAgrees": true
+    },
+    "deals|DOWN": {
+      "n": 80,
+      "minutes": 30,
+      "pct": -0.38,
+      "upShare": 43.8,
+      "t": -3.21,
+      "expectedDir": "DOWN",
+      "labelAgrees": true
+    },
+    "war|UP": {
+      "n": 25,
+      "minutes": 60,
+      "pct": -0.299,
+      "upShare": 36,
+      "t": -2.6,
+      "expectedDir": "DOWN",
+      "labelAgrees": false
+    },
+    "fed|DOWN": {
+      "n": 42,
+      "minutes": 120,
+      "pct": -0.293,
+      "upShare": 38.1,
+      "t": -2.18,
+      "expectedDir": "DOWN",
+      "labelAgrees": true
+    },
+    "deals|UP": {
+      "n": 647,
+      "minutes": 60,
+      "pct": -0.288,
+      "upShare": 34,
+      "t": -6.53,
+      "expectedDir": "DOWN",
+      "labelAgrees": false
+    },
+    "oil|DOWN": {
+      "n": 33,
+      "minutes": 120,
+      "pct": 0.266,
+      "upShare": 69.7,
+      "t": 2.68,
+      "expectedDir": "UP",
+      "labelAgrees": false
+    },
+    "ceo|DOWN": {
+      "n": 361,
+      "minutes": 60,
+      "pct": -0.236,
+      "upShare": 34.3,
+      "t": -4.65,
+      "expectedDir": "DOWN",
+      "labelAgrees": true
+    },
+    "bulk|DOWN": {
+      "n": 162,
+      "minutes": 60,
+      "pct": -0.209,
+      "upShare": 40.7,
+      "t": -3.8,
+      "expectedDir": "DOWN",
+      "labelAgrees": true
+    },
+    "results|UP": {
+      "n": 2559,
+      "minutes": 60,
+      "pct": -0.185,
+      "upShare": 39.3,
+      "t": -6.83,
+      "expectedDir": "DOWN",
+      "labelAgrees": false
+    },
+    "results|DOWN": {
+      "n": 1122,
+      "minutes": 60,
+      "pct": -0.152,
+      "upShare": 35.2,
+      "t": -4.23,
+      "expectedDir": "DOWN",
+      "labelAgrees": true
+    },
+    "fed|UP": {
+      "n": 90,
+      "minutes": 15,
+      "pct": 0.103,
+      "upShare": 56.7,
+      "t": 2.14,
+      "expectedDir": "UP",
+      "labelAgrees": true
+    }
+  }
+}

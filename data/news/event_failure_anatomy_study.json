@@ -1,0 +1,317 @@
+{
+  "generatedAt": "2026-11-01T15:31:53.820Z",
+  "totalAnalyzedEvents": 5006,
+  "bullishEventsCount": 3943,
+  "preRunupResults": [
+    {
+      "name": "Extreme Pre-Runup (Prior 5d >= +8%)",
+      "n": 256,
+      "wins": 130,
+      "failures": 126,
+      "winRate": 50.8,
+      "ci": [
+        44.7,
+        56.8
+      ],
+      "day0Mean": 0.33,
+      "abnMean": 0.19,
+      "day1Mean": 0.26,
+      "intraMean": -0.1,
+      "t": 1.09
+    },
+    {
+      "name": "Strong Pre-Runup (Prior 5d +4% to +8%)",
+      "n": 474,
+      "wins": 255,
+      "failures": 219,
+      "winRate": 53.8,
+      "ci": [
+        49.3,
+        58.2
+      ],
+      "day0Mean": 0.45,
+      "abnMean": 0.18,
+      "day1Mean": 0.46,
+      "intraMean": 0.06,
+      "t": 2.88
+    },
+    {
+      "name": "Mild Pre-Runup (Prior 5d +1% to +4%)",
+      "n": 962,
+      "wins": 519,
+      "failures": 443,
+      "winRate": 53.9,
+      "ci": [
+        50.8,
+        57.1
+      ],
+      "day0Mean": 0.06,
+      "abnMean": -0.12,
+      "day1Mean": 0.13,
+      "intraMean": 0.07,
+      "t": 0.31
+    },
+    {
+      "name": "Quiet Flat Base (Prior 5d -1% to +1%)",
+      "n": 803,
+      "wins": 403,
+      "failures": 400,
+      "winRate": 50.2,
+      "ci": [
+        46.7,
+        53.6
+      ],
+      "day0Mean": 0.21,
+      "abnMean": 0.15,
+      "day1Mean": 0.49,
+      "intraMean": -0.04,
+      "t": 1.87
+    },
+    {
+      "name": "Pre-Event Dip / Oversold (Prior 5d < -2%)",
+      "n": 1033,
+      "wins": 549,
+      "failures": 484,
+      "winRate": 53.1,
+      "ci": [
+        50.1,
+        56.2
+      ],
+      "day0Mean": 0.16,
+      "abnMean": 0.08,
+      "day1Mean": 0.19,
+      "intraMean": 0,
+      "t": 1.53
+    }
+  ],
+  "trendResults": [
+    {
+      "name": "Stage 2 Uptrend (Above 200 EMA & 50 EMA)",
+      "n": 1685,
+      "wins": 876,
+      "failures": 809,
+      "winRate": 52,
+      "ci": [
+        49.6,
+        54.4
+      ],
+      "day0Mean": 0.21,
+      "abnMean": 0.09,
+      "day1Mean": 0.29,
+      "intraMean": 0.01,
+      "t": 1.74
+    },
+    {
+      "name": "Above 20 EMA (Short-term Momentum)",
+      "n": 2109,
+      "wins": 1108,
+      "failures": 1001,
+      "winRate": 52.5,
+      "ci": [
+        50.4,
+        54.7
+      ],
+      "day0Mean": 0.24,
+      "abnMean": 0.11,
+      "day1Mean": 0.33,
+      "intraMean": 0.07,
+      "t": 2.35
+    },
+    {
+      "name": "Below 20 EMA (Short-term Pullback)",
+      "n": 1834,
+      "wins": 962,
+      "failures": 872,
+      "winRate": 52.4,
+      "ci": [
+        50.2,
+        54.7
+      ],
+      "day0Mean": 0.2,
+      "abnMean": 0.05,
+      "day1Mean": 0.2,
+      "intraMean": -0.05,
+      "t": 2.53
+    },
+    {
+      "name": "Stage 4 Downtrend (Below 200 EMA)",
+      "n": 1471,
+      "wins": 802,
+      "failures": 669,
+      "winRate": 54.5,
+      "ci": [
+        52,
+        57.1
+      ],
+      "day0Mean": 0.31,
+      "abnMean": 0.09,
+      "day1Mean": 0.47,
+      "intraMean": 0.12,
+      "t": 3.69
+    }
+  ],
+  "volResults": [
+    {
+      "name": "Massive Volume Surge (Vol >= 3.0x 20d Avg)",
+      "n": 793,
+      "wins": 470,
+      "failures": 323,
+      "winRate": 59.2,
+      "ci": [
+        55.8,
+        62.6
+      ],
+      "day0Mean": 1.21,
+      "abnMean": 1.05,
+      "day1Mean": 1.14,
+      "intraMean": 0.59,
+      "t": 5.52
+    },
+    {
+      "name": "Solid Institutional Flow (Vol 1.5x to 3.0x)",
+      "n": 859,
+      "wins": 450,
+      "failures": 409,
+      "winRate": 52.4,
+      "ci": [
+        49,
+        55.7
+      ],
+      "day0Mean": 0.29,
+      "abnMean": 0.24,
+      "day1Mean": 0.51,
+      "intraMean": 0,
+      "t": 2.81
+    },
+    {
+      "name": "Normal / Average Volume (Vol 0.8x to 1.5x)",
+      "n": 1245,
+      "wins": 625,
+      "failures": 620,
+      "winRate": 50.2,
+      "ci": [
+        47.4,
+        53
+      ],
+      "day0Mean": -0.28,
+      "abnMean": -0.45,
+      "day1Mean": -0.2,
+      "intraMean": -0.2,
+      "t": -2.26
+    },
+    {
+      "name": "Low Volume Vacuum (Vol < 0.8x 20d Avg)",
+      "n": 1046,
+      "wins": 525,
+      "failures": 521,
+      "winRate": 50.2,
+      "ci": [
+        47.2,
+        53.2
+      ],
+      "day0Mean": 0.01,
+      "abnMean": -0.16,
+      "day1Mean": -0.03,
+      "intraMean": -0.15,
+      "t": 0.14
+    }
+  ],
+  "gapResults": [
+    {
+      "name": "Exhaustion Gap-Up (Open Gap >= +3.5%)",
+      "n": 138,
+      "wins": 128,
+      "failures": 10,
+      "winRate": 91.6,
+      "ci": [
+        87.2,
+        96
+      ],
+      "day0Mean": 6.16,
+      "abnMean": 4.78,
+      "day1Mean": 7.1,
+      "intraMean": 0.8,
+      "t": 13.39
+    },
+    {
+      "name": "Sweet Spot Gap-Up (Open Gap +0.8% to +3.5%)",
+      "n": 793,
+      "wins": 572,
+      "failures": 221,
+      "winRate": 72,
+      "ci": [
+        68.9,
+        75.1
+      ],
+      "day0Mean": 1.77,
+      "abnMean": 1.16,
+      "day1Mean": 1.75,
+      "intraMean": 0.31,
+      "t": 14.19
+    },
+    {
+      "name": "Mild Flat Open (Open Gap 0% to +0.8%)",
+      "n": 1788,
+      "wins": 954,
+      "failures": 834,
+      "winRate": 53.3,
+      "ci": [
+        51,
+        55.7
+      ],
+      "day0Mean": 0.25,
+      "abnMean": 0.19,
+      "day1Mean": 0.25,
+      "intraMean": -0.05,
+      "t": 3.96
+    },
+    {
+      "name": "Gap-Down Trap on Good News (Gap < 0%)",
+      "n": 1224,
+      "wins": 416,
+      "failures": 808,
+      "winRate": 34,
+      "ci": [
+        31.4,
+        36.7
+      ],
+      "day0Mean": -1.5,
+      "abnMean": -1.3,
+      "day1Mean": -1.43,
+      "intraMean": -0.16,
+      "t": -10.65
+    }
+  ],
+  "goldenEval": {
+    "name": "⭐ INSTITUTIONAL GOLDEN CONFLUENCE",
+    "n": 221,
+    "wins": 153,
+    "failures": 68,
+    "winRate": 68.9,
+    "ci": [
+      62.9,
+      74.9
+    ],
+    "day0Mean": 2.09,
+    "abnMean": 1.83,
+    "day1Mean": 1.76,
+    "intraMean": 0.96,
+    "t": 7.85
+  },
+  "toxicEval": {
+    "name": "⚠️ TOXIC FADE TRAP (Exhausted/Stage 4)",
+    "n": 1692,
+    "wins": 916,
+    "failures": 776,
+    "winRate": 54.1,
+    "ci": [
+      51.8,
+      56.5
+    ],
+    "day0Mean": 0.32,
+    "abnMean": 0.11,
+    "day1Mean": 0.46,
+    "intraMean": 0.07,
+    "t": 3.8
+  }
+}

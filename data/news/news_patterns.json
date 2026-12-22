@@ -1,0 +1,4002 @@
+{
+  "generatedAt": "2026-12-18 13:05:36",
+  "train_rows": 7751,
+  "test_rows": 5462,
+  "cost_pct": 0.06,
+  "horizon": "30 minutes after entry",
+  "note": "direction is fitted on the train period only (date < 2026-05-01); test is the later period.",
+  "keyword_standards": [
+    {
+      "standard": "news mentions: board meeting",
+      "pattern": "\\bboard\\s+meeting\\b|\\boutcome\\s+of\\s+board\\b",
+      "direction": "DOWN",
+      "train": {
+        "n": 1179,
+        "up_rate": 46.7,
+        "avg_f30": -0.177,
+        "median_f30": -0.073,
+        "big_up_rate": 31.1,
+        "big_down_rate": 36.7,
+        "pf_long": 0.81,
+        "pf_short": 1.23,
+        "avg_net_long": -0.237,
+        "avg_net_short": 0.117
+      },
+      "test": {
+        "n": 638,
+        "up_rate": 49.4,
+        "avg_f30": -0.036,
+        "median_f30": -0.01,
+        "big_up_rate": 31.7,
+        "big_down_rate": 38.2,
+        "pf_long": 0.96,
+        "pf_short": 1.04,
+        "avg_net_long": -0.096,
+        "avg_net_short": -0.024
+      },
+      "examples": [
+        "Waaree Renewable Technologies Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025.",
+        "Waaree Renewable Technologies Limited has informed the Exchange regarding Board meeting held on July 17, 2025.",
+        "LMW Limited has informed the Exchange regarding 'Board Meeting Outcome for the Meeting held on 17.07.2025.'."
+      ]
+    },
+    {
+      "standard": "news mentions: financial results",
+      "pattern": "\\b(financial|quarterly|audited|unaudited)\\s+results?\\b",
+      "direction": "DOWN",
+      "train": {
+        "n": 928,
+        "up_rate": 45.6,
+        "avg_f30": -0.147,
+        "median_f30": -0.091,
+        "big_up_rate": 30.9,
+        "big_down_rate": 36.0,
+        "pf_long": 0.84,
+        "pf_short": 1.19,
+        "avg_net_long": -0.207,
+        "avg_net_short": 0.087
+      },
+      "test": {
+        "n": 556,
+        "up_rate": 47.7,
+        "avg_f30": 0.031,
+        "median_f30": -0.034,
+        "big_up_rate": 34.5,
+        "big_down_rate": 38.3,
+        "pf_long": 1.03,
+        "pf_short": 0.97,
+        "avg_net_long": -0.029,
+        "avg_net_short": -0.091
+      },
+      "examples": [
+        "The Exchange has sought clarification from Adani Energy Solutions Limited for the quarter ended 31-Mar-2025 with respect to Regulation 33 of the SEBI (Listing O",
+        "The Exchange has sought clarification from Asahi India Glass Limited for the quarter ended 31-Mar-2025 with respect to Regulation 33 of the SEBI (Listing Obliga",
+        "The Exchange has sought clarification from Alkem Laboratories Limited for the quarter ended 31-Mar-2025 with respect to Regulation 33 of the SEBI (Listing Oblig"
+      ]
+    },
+    {
+      "standard": "news mentions: general updates",
+      "pattern": "\\bgeneral\\s+updates?\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 1121,
+        "up_rate": 49.2,
+        "avg_f30": 0.068,
+        "median_f30": 0.0,
+        "big_up_rate": 16.8,
+        "big_down_rate": 13.9,
+        "pf_long": 1.29,
+        "pf_short": 0.78,
+        "avg_net_long": 0.008,
+        "avg_net_short": -0.128
+      },
+      "test": {
+        "n": 846,
+        "up_rate": 47.3,
+        "avg_f30": 0.081,
+        "median_f30": -0.015,
+        "big_up_rate": 14.8,
+        "big_down_rate": 14.2,
+        "pf_long": 1.34,
+        "pf_short": 0.75,
+        "avg_net_long": 0.021,
+        "avg_net_short": -0.141
+      },
+      "examples": [
+        "Adani Green Energy Limited has informed the Exchange about Incorporation of a Step-down Subsidiary Company",
+        "Ashok Leyland Limited has informed the Exchange about General Updates",
+        "Intimation under Regulation 30 of the SEBI (LODR) Regulations, 2015- corrigendum to Letter of Acceptance from Brihanmumbai Municipal Corporation (BMC)"
+      ]
+    },
+    {
+      "standard": "news mentions: dividend",
+      "pattern": "\\bdividend\\b",
+      "direction": "DOWN",
+      "train": {
+        "n": 332,
+        "up_rate": 46.7,
+        "avg_f30": -0.107,
+        "median_f30": -0.021,
+        "big_up_rate": 25.9,
+        "big_down_rate": 29.2,
+        "pf_long": 0.84,
+        "pf_short": 1.19,
+        "avg_net_long": -0.167,
+        "avg_net_short": 0.047
+      },
+      "test": {
+        "n": 324,
+        "up_rate": 43.5,
+        "avg_f30": 0.122,
+        "median_f30": -0.07,
+        "big_up_rate": 26.5,
+        "big_down_rate": 32.1,
+        "pf_long": 1.2,
+        "pf_short": 0.84,
+        "avg_net_long": 0.062,
+        "avg_net_short": -0.182
+      },
+      "examples": [
+        "Alembic Pharmaceuticals Limited has informed the Exchange that Record date for the purpose of Dividend is 29-Jul-2025.",
+        "MRF Limited has informed the Exchange that Record date for the purpose of payment of Final Dividend is 18-Jul-2025.",
+        "Eveready Industries India Limited has informed the Exchange that Record date for the purpose of Dividend & Meeting is 29-Jul-2025."
+      ]
+    },
+    {
+      "standard": "news mentions: press release",
+      "pattern": "\\bpress\\s+release\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 1277,
+        "up_rate": 48.1,
+        "avg_f30": 0.051,
+        "median_f30": -0.004,
+        "big_up_rate": 19.0,
+        "big_down_rate": 19.3,
+        "pf_long": 1.15,
+        "pf_short": 0.87,
+        "avg_net_long": -0.009,
+        "avg_net_short": -0.111
+      },
+      "test": {
+        "n": 752,
+        "up_rate": 46.0,
+        "avg_f30": 0.003,
+        "median_f30": -0.04,
+        "big_up_rate": 18.5,
+        "big_down_rate": 21.8,
+        "pf_long": 1.01,
+        "pf_short": 0.99,
+        "avg_net_long": -0.057,
+        "avg_net_short": -0.063
+      },
+      "examples": [
+        "COSMO FIRST LIMITED has informed the Exchange regarding a press release dated Jun 02, 2025, titled \"Media Release\".",
+        "Adani Enterprises Limited has informed the Exchange regarding a press release dated Jun 03, 2025, titled \"Adani Airports clinches USD 750 Mn Global Financing to",
+        "Allied Blenders and Distillers Limited has informed the Exchange regarding a press release dated Jun 06, 2025, titled \" ICONiQ White Retains Crown of World s Fa"
+      ]
+    },
+    {
+      "standard": "news mentions: commercial production",
+      "pattern": "\\bcommercial\\s+production\\b|\\bcommissioning\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 38,
+        "up_rate": 55.3,
+        "avg_f30": 0.256,
+        "median_f30": 0.138,
+        "big_up_rate": 23.7,
+        "big_down_rate": 10.5,
+        "pf_long": 2.67,
+        "pf_short": 0.37,
+        "avg_net_long": 0.196,
+        "avg_net_short": -0.316
+      },
+      "test": {
+        "n": 27,
+        "up_rate": 48.1,
+        "avg_f30": 0.018,
+        "median_f30": -0.031,
+        "big_up_rate": 22.2,
+        "big_down_rate": 14.8,
+        "pf_long": 1.06,
+        "pf_short": 0.95,
+        "avg_net_long": -0.042,
+        "avg_net_short": -0.078
+      },
+      "examples": [
+        "COSMO FIRST LIMITED has informed the Exchange about Commencement of commercial production/operations",
+        "Aegis Logistics Limited has informed the Exchange regarding Commissioning of Cryogenic LPG Terminal at Mangalore by Sea Lord Containers Limited, wholly owned su",
+        "Ambuja Cements Limited has informed the Exchange about Commissioning of Project"
+      ]
+    },
+    {
+      "standard": "news mentions: expansion / capex",
+      "pattern": "\\bexpansion\\b|\\bcapex\\b|\\bnew\\s+plant\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 25,
+        "up_rate": 48.0,
+        "avg_f30": 0.314,
+        "median_f30": 0.0,
+        "big_up_rate": 16.0,
+        "big_down_rate": 12.0,
+        "pf_long": 3.31,
+        "pf_short": 0.3,
+        "avg_net_long": 0.254,
+        "avg_net_short": -0.374
+      },
+      "test": {
+        "n": 13,
+        "up_rate": 46.2,
+        "avg_f30": 0.25,
+        "median_f30": -0.282,
+        "big_up_rate": 30.8,
+        "big_down_rate": 38.5,
+        "pf_long": 1.51,
+        "pf_short": 0.66,
+        "avg_net_long": 0.19,
+        "avg_net_short": -0.31
+      },
+      "examples": [
+        "Anant Raj Limited has informed the Exchange regarding a press release dated August 05, 2025, titled \"press release on expansion of Data Center business\".",
+        "Ingersoll Rand (India) Limited has informed the Exchange about General Updates on commencement at new plant",
+        "DEE Development Engineers Limited has informed the Exchange regarding a press release dated September 08, 2025, titled \"Press Release for Capacity Expansion at "
+      ]
+    },
+    {
+      "standard": "news mentions: net loss",
+      "pattern": "\\bnet\\s+loss\\b|\\bloss\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 22,
+        "up_rate": 27.3,
+        "avg_f30": -0.225,
+        "median_f30": -0.174,
+        "big_up_rate": 0.0,
+        "big_down_rate": 22.7,
+        "pf_long": 0.19,
+        "pf_short": 5.18,
+        "avg_net_long": -0.285,
+        "avg_net_short": 0.165
+      },
+      "test": {
+        "n": 3,
+        "up_rate": 33.3,
+        "avg_f30": -0.003,
+        "median_f30": 0.0,
+        "big_up_rate": 0.0,
+        "big_down_rate": 0.0,
+        "pf_long": 0.96,
+        "pf_short": 1.04,
+        "avg_net_long": -0.062,
+        "avg_net_short": -0.057
+      },
+      "examples": [
+        "CEAT Limited has informed the Exchange about Loss of Share Certificate(s).",
+        "UNO Minda Limited has informed the Exchange about Intimation under Regulation 39(3) of the SEBI (LODR) Regulations, 2015",
+        "CEAT Limited has informed the Exchange about Loss of Share Certificate(s)."
+      ]
+    },
+    {
+      "standard": "news mentions: acquisition",
+      "pattern": "\\bacqui(?:sition|red|re)\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 326,
+        "up_rate": 50.9,
+        "avg_f30": 0.058,
+        "median_f30": 0.013,
+        "big_up_rate": 14.4,
+        "big_down_rate": 11.3,
+        "pf_long": 1.33,
+        "pf_short": 0.75,
+        "avg_net_long": -0.002,
+        "avg_net_short": -0.118
+      },
+      "test": {
+        "n": 590,
+        "up_rate": 45.4,
+        "avg_f30": 0.004,
+        "median_f30": -0.023,
+        "big_up_rate": 13.9,
+        "big_down_rate": 13.6,
+        "pf_long": 1.02,
+        "pf_short": 0.98,
+        "avg_net_long": -0.056,
+        "avg_net_short": -0.064
+      },
+      "examples": [
+        "Aptus Value Housing Finance India Limited has Submitted to the Exchange a copy of Disclosure under Regulation 31(4) of the Securities and Exchange Board of Indi",
+        "Chandrakumar Laxminarayan Rathi has Submitted to the Exchange a copy of Disclosure under Regulation 31(4) of the Securities and Exchange Board of India (Substan",
+        "Sameer Gupta has Submitted to the Exchange a copy of Disclosure under Regulation 31(4) of the Securities and Exchange Board of India (Substantial Acquisition of"
+      ]
+    },
+    {
+      "standard": "news mentions: sebi action",
+      "pattern": "\\bsebi\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 572,
+        "up_rate": 46.9,
+        "avg_f30": 0.043,
+        "median_f30": -0.02,
+        "big_up_rate": 15.9,
+        "big_down_rate": 12.4,
+        "pf_long": 1.19,
+        "pf_short": 0.84,
+        "avg_net_long": -0.017,
+        "avg_net_short": -0.103
+      },
+      "test": {
+        "n": 712,
+        "up_rate": 45.6,
+        "avg_f30": -0.003,
+        "median_f30": -0.026,
+        "big_up_rate": 12.9,
+        "big_down_rate": 13.6,
+        "pf_long": 0.99,
+        "pf_short": 1.01,
+        "avg_net_long": -0.063,
+        "avg_net_short": -0.057
+      },
+      "examples": [
+        "Intimation under Regulation 30 of the SEBI (LODR) Regulations, 2015- corrigendum to Letter of Acceptance from Brihanmumbai Municipal Corporation (BMC)",
+        "Ashoka Buildcon Limited has informed the Exchange about Disclosure of information under Regulation 30 of the SEBI (LODR) Regulations, 2015",
+        "Intimation under Regulation 30 of the SEBI (LODR) Regulations, 2015 - Update on the Slum Rehabilitation Project at Worli, Mumbai"
+      ]
+    },
+    {
+      "standard": "news mentions: approval",
+      "pattern": "\\bapprov(?:al|ed)\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 212,
+        "up_rate": 50.0,
+        "avg_f30": 0.07,
+        "median_f30": 0.003,
+        "big_up_rate": 23.6,
+        "big_down_rate": 20.8,
+        "pf_long": 1.18,
+        "pf_short": 0.85,
+        "avg_net_long": 0.01,
+        "avg_net_short": -0.13
+      },
+      "test": {
+        "n": 137,
+        "up_rate": 54.7,
+        "avg_f30": 0.084,
+        "median_f30": 0.055,
+        "big_up_rate": 24.8,
+        "big_down_rate": 24.1,
+        "pf_long": 1.18,
+        "pf_short": 0.85,
+        "avg_net_long": 0.024,
+        "avg_net_short": -0.144
+      },
+      "examples": [
+        "Angel One Limited has informed the Exchange about approval received for re-classification of shareholders of Angel One Limited ( the Company ) from the Promoter",
+        "Alkem Laboratories Limited has informed the Exchange about Intimation of approval for the application for reclassification of certain members of Promoter Group ",
+        "BEML Limited has informed the Exchange that the Board of Directors at its meeting held on July 21, 2025, has considered and approved subdivision of 41644500 equ"
+      ]
+    },
+    {
+      "standard": "news mentions: order / contract",
+      "pattern": "\\b(order|orders|contract|contracts)\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 675,
+        "up_rate": 45.6,
+        "avg_f30": 0.039,
+        "median_f30": -0.043,
+        "big_up_rate": 16.7,
+        "big_down_rate": 18.4,
+        "pf_long": 1.14,
+        "pf_short": 0.87,
+        "avg_net_long": -0.021,
+        "avg_net_short": -0.099
+      },
+      "test": {
+        "n": 385,
+        "up_rate": 44.2,
+        "avg_f30": 0.07,
+        "median_f30": -0.04,
+        "big_up_rate": 18.7,
+        "big_down_rate": 21.6,
+        "pf_long": 1.23,
+        "pf_short": 0.81,
+        "avg_net_long": 0.01,
+        "avg_net_short": -0.13
+      },
+      "examples": [
+        "Alkem Laboratories Limited has informed the Exchange about Action(s) initiated or orders passed",
+        "Ashoka Buildcon Limited has informed the Exchange about Disclosure of information under Regulation 30 of the SEBI (LODR) Regulations, 2015",
+        "Ashoka Buildcon Limited has informed the Exchange that Goods & Service Tax Department, Mumbai, Maharashtra has served a notice for Search & Seizure operations a"
+      ]
+    },
+    {
+      "standard": "news mentions: merger / demerger",
+      "pattern": "\\b(merger|demerger|amalgamation)\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 36,
+        "up_rate": 41.7,
+        "avg_f30": -0.142,
+        "median_f30": -0.081,
+        "big_up_rate": 16.7,
+        "big_down_rate": 27.8,
+        "pf_long": 0.63,
+        "pf_short": 1.6,
+        "avg_net_long": -0.202,
+        "avg_net_short": 0.082
+      },
+      "test": {
+        "n": 39,
+        "up_rate": 43.6,
+        "avg_f30": -0.085,
+        "median_f30": -0.091,
+        "big_up_rate": 15.4,
+        "big_down_rate": 17.9,
+        "pf_long": 0.72,
+        "pf_short": 1.4,
+        "avg_net_long": -0.145,
+        "avg_net_short": 0.025
+      },
+      "examples": [
+        "Valor Estate Limited has informed the Exchange about the Effective Date of the Composite Scheme of Amalgamation and Arrangement",
+        "Happiest Minds Technologies Limited has informed the Exchange about Amalgamation/Merger",
+        "UNO Minda Limited has informed the Exchange regarding allotment of 281974 securities pursuant to Scheme of Amalgamation at its meeting held on August 06, 2025"
+      ]
+    },
+    {
+      "standard": "news mentions: clarification",
+      "pattern": "\\bclarification\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 281,
+        "up_rate": 48.4,
+        "avg_f30": 0.046,
+        "median_f30": 0.0,
+        "big_up_rate": 15.3,
+        "big_down_rate": 11.7,
+        "pf_long": 1.23,
+        "pf_short": 0.82,
+        "avg_net_long": -0.014,
+        "avg_net_short": -0.106
+      },
+      "test": {
+        "n": 109,
+        "up_rate": 42.2,
+        "avg_f30": -0.171,
+        "median_f30": -0.066,
+        "big_up_rate": 11.0,
+        "big_down_rate": 18.3,
+        "pf_long": 0.47,
+        "pf_short": 2.11,
+        "avg_net_long": -0.231,
+        "avg_net_short": 0.111
+      },
+      "examples": [
+        "The Exchange has sought clarification from Adani Energy Solutions Limited for the quarter ended 31-Mar-2025 with respect to Regulation 33 of the SEBI (Listing O",
+        "The Exchange has sought clarification from Asahi India Glass Limited for the quarter ended 31-Mar-2025 with respect to Regulation 33 of the SEBI (Listing Obliga",
+        "The Exchange has sought clarification from Alkem Laboratories Limited for the quarter ended 31-Mar-2025 with respect to Regulation 33 of the SEBI (Listing Oblig"
+      ]
+    },
+    {
+      "standard": "news mentions: resignation",
+      "pattern": "\\bresign(?:ation|ed)\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 98,
+        "up_rate": 43.9,
+        "avg_f30": 0.056,
+        "median_f30": -0.013,
+        "big_up_rate": 13.3,
+        "big_down_rate": 12.2,
+        "pf_long": 1.22,
+        "pf_short": 0.82,
+        "avg_net_long": -0.004,
+        "avg_net_short": -0.116
+      },
+      "test": {
+        "n": 83,
+        "up_rate": 38.6,
+        "avg_f30": -0.475,
+        "median_f30": -0.126,
+        "big_up_rate": 13.3,
+        "big_down_rate": 24.1,
+        "pf_long": 0.32,
+        "pf_short": 3.14,
+        "avg_net_long": -0.535,
+        "avg_net_short": 0.415
+      },
+      "examples": [
+        "Schneider Electric Infrastructure Limited has informed the Exchange regarding Resignation of Ms Suparna Banerjee Bhattacharyya as Chief Financial Officer of the",
+        "Wendt (India) Limited has informed the Exchange regarding Resignation of Mr. Ninad Gadgil as Executive Director & CEO of the company w.e.f. September 15, 2025.",
+        "Jubilant Pharmova Limited has informed the Exchange regarding Resignation of Mr Mr. Arvind Chokhany, Whole-time Director & CFO as Chief Financial Officer of the"
+      ]
+    },
+    {
+      "standard": "news mentions: change in management",
+      "pattern": "\\bchange\\s+in\\s+management\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 178,
+        "up_rate": 47.2,
+        "avg_f30": -0.035,
+        "median_f30": -0.024,
+        "big_up_rate": 15.2,
+        "big_down_rate": 12.9,
+        "pf_long": 0.88,
+        "pf_short": 1.13,
+        "avg_net_long": -0.095,
+        "avg_net_short": -0.025
+      },
+      "test": {
+        "n": 139,
+        "up_rate": 49.6,
+        "avg_f30": 0.087,
+        "median_f30": 0.0,
+        "big_up_rate": 18.7,
+        "big_down_rate": 12.2,
+        "pf_long": 1.37,
+        "pf_short": 0.73,
+        "avg_net_long": 0.027,
+        "avg_net_short": -0.147
+      },
+      "examples": [
+        "Alembic Pharmaceuticals Limited has informed the Exchange about change in Management",
+        "Alembic Pharmaceuticals Limited has informed the Exchange about change in Management - Appointment of Chief Financial Officer of the Company",
+        "Axis Bank Limited has informed the Exchange about change in Management"
+      ]
+    },
+    {
+      "standard": "news mentions: cessation",
+      "pattern": "\\bcessation\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 55,
+        "up_rate": 41.8,
+        "avg_f30": -0.056,
+        "median_f30": -0.087,
+        "big_up_rate": 12.7,
+        "big_down_rate": 18.2,
+        "pf_long": 0.82,
+        "pf_short": 1.22,
+        "avg_net_long": -0.116,
+        "avg_net_short": -0.004
+      },
+      "test": {
+        "n": 38,
+        "up_rate": 44.7,
+        "avg_f30": -0.217,
+        "median_f30": -0.033,
+        "big_up_rate": 2.6,
+        "big_down_rate": 10.5,
+        "pf_long": 0.33,
+        "pf_short": 3.04,
+        "avg_net_long": -0.277,
+        "avg_net_short": 0.157
+      },
+      "examples": [
+        "Granules India Limited has informed the Exchange regarding Cessation of Dr. Kandiraju Venkata Sitaram Rao (DIN: 08874100) as Joint Managing Director and Chief E",
+        "Kirloskar Pneumatic Company Limited has informed the Exchange regarding Cessation of Mrs NALINI VENKATESH as Non- Executive Independent Director of the company ",
+        "Jubilant Ingrevia Limited has informed the Exchange regarding Cessation of Mr Arjun Shanker Bhartia as Non- Executive Director of the company w.e.f. July 31, 20"
+      ]
+    },
+    {
+      "standard": "news mentions: credit rating",
+      "pattern": "\\bcredit\\s+rating\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 200,
+        "up_rate": 44.0,
+        "avg_f30": 0.028,
+        "median_f30": -0.022,
+        "big_up_rate": 10.5,
+        "big_down_rate": 10.5,
+        "pf_long": 1.17,
+        "pf_short": 0.85,
+        "avg_net_long": -0.032,
+        "avg_net_short": -0.088
+      },
+      "test": {
+        "n": 163,
+        "up_rate": 50.9,
+        "avg_f30": -0.007,
+        "median_f30": 0.013,
+        "big_up_rate": 9.2,
+        "big_down_rate": 11.0,
+        "pf_long": 0.96,
+        "pf_short": 1.04,
+        "avg_net_long": -0.067,
+        "avg_net_short": -0.053
+      },
+      "examples": [
+        "Aavas Financiers Limited has informed the Exchange about Credit Rating",
+        "Adani Power Limited has informed the Exchange about Credit Rating",
+        "Apollo Micro Systems Limited has informed the Exchange about Credit Rating"
+      ]
+    },
+    {
+      "standard": "news mentions: litigation / dispute",
+      "pattern": "\\blitigation\\b|\\bdispute\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 61,
+        "up_rate": 50.8,
+        "avg_f30": 0.049,
+        "median_f30": 0.004,
+        "big_up_rate": 4.9,
+        "big_down_rate": 1.6,
+        "pf_long": 1.5,
+        "pf_short": 0.67,
+        "avg_net_long": -0.011,
+        "avg_net_short": -0.109
+      },
+      "test": {
+        "n": 32,
+        "up_rate": 46.9,
+        "avg_f30": -0.05,
+        "median_f30": -0.025,
+        "big_up_rate": 12.5,
+        "big_down_rate": 21.9,
+        "pf_long": 0.81,
+        "pf_short": 1.23,
+        "avg_net_long": -0.11,
+        "avg_net_short": -0.01
+      },
+      "examples": [
+        "Tvs Supply Chain Solutions Limited has informed the Exchange about Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company",
+        "Akzo Nobel India Limited has informed the Exchange about Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company",
+        "Akzo Nobel India Limited has informed the Exchange about Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company"
+      ]
+    },
+    {
+      "standard": "news mentions: appointment",
+      "pattern": "\\bappoint(?:ment|ed)\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 273,
+        "up_rate": 44.0,
+        "avg_f30": -0.021,
+        "median_f30": -0.048,
+        "big_up_rate": 23.8,
+        "big_down_rate": 18.7,
+        "pf_long": 0.94,
+        "pf_short": 1.07,
+        "avg_net_long": -0.081,
+        "avg_net_short": -0.039
+      },
+      "test": {
+        "n": 218,
+        "up_rate": 51.8,
+        "avg_f30": -0.039,
+        "median_f30": 0.018,
+        "big_up_rate": 23.9,
+        "big_down_rate": 23.9,
+        "pf_long": 0.92,
+        "pf_short": 1.09,
+        "avg_net_long": -0.099,
+        "avg_net_short": -0.021
+      },
+      "examples": [
+        "Ashok Leyland Limited has informed the Exchange regarding Appointment of Mr. Sven Christoph Ennerst (DIN: 10942860) as an Additional Director (Non-Executive, In",
+        "Afcons Infrastructure Limited has informed the Exchange regarding Appointment of Mr. Dimitrius D'Mello as Senior Management Personnel of the company w.e.f. Jun ",
+        "Alembic Pharmaceuticals Limited has informed the Exchange about change in Management - Appointment of Chief Financial Officer of the Company"
+      ]
+    },
+    {
+      "standard": "news mentions: usfda approval",
+      "pattern": "\\busfda\\b|\\bus\\s+fda\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 50,
+        "up_rate": 42.0,
+        "avg_f30": 0.037,
+        "median_f30": -0.098,
+        "big_up_rate": 16.0,
+        "big_down_rate": 18.0,
+        "pf_long": 1.12,
+        "pf_short": 0.89,
+        "avg_net_long": -0.023,
+        "avg_net_short": -0.097
+      },
+      "test": {
+        "n": 18,
+        "up_rate": 33.3,
+        "avg_f30": -0.084,
+        "median_f30": -0.211,
+        "big_up_rate": 22.2,
+        "big_down_rate": 27.8,
+        "pf_long": 0.75,
+        "pf_short": 1.33,
+        "avg_net_long": -0.144,
+        "avg_net_short": 0.024
+      },
+      "examples": [
+        "Lupin Limited has informed the Exchange regarding a press release dated July 24, 2025, titled \"Lupin Receives US FDA Approvals for Liraglutide and Glucagon Inje",
+        "Zydus Lifesciences Limited has informed the Exchange regarding a press release dated July 24, 2025, titled \"Zydus receives tentative approval from USFDA for Ibr",
+        "Marksans Pharma Limited has informed the Exchange regarding a press release dated August 08, 2025, titled \"Marksans Pharma Limited s wholly owned subsidiary Mar"
+      ]
+    },
+    {
+      "standard": "news mentions: record date",
+      "pattern": "\\brecord\\s+date\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 196,
+        "up_rate": 49.5,
+        "avg_f30": -0.015,
+        "median_f30": 0.0,
+        "big_up_rate": 25.5,
+        "big_down_rate": 21.9,
+        "pf_long": 0.97,
+        "pf_short": 1.03,
+        "avg_net_long": -0.075,
+        "avg_net_short": -0.045
+      },
+      "test": {
+        "n": 175,
+        "up_rate": 41.1,
+        "avg_f30": 0.075,
+        "median_f30": -0.106,
+        "big_up_rate": 22.3,
+        "big_down_rate": 23.4,
+        "pf_long": 1.18,
+        "pf_short": 0.85,
+        "avg_net_long": 0.015,
+        "avg_net_short": -0.135
+      },
+      "examples": [
+        "Alembic Pharmaceuticals Limited has informed the Exchange that Record date for the purpose of Dividend is 29-Jul-2025.",
+        "MRF Limited has informed the Exchange about Annual General Meeting and Record date",
+        "MRF Limited has informed the Exchange that Record date for the purpose of payment of Final Dividend is 18-Jul-2025."
+      ]
+    },
+    {
+      "standard": "news mentions: joint venture",
+      "pattern": "\\bjoint\\s+venture\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 21,
+        "up_rate": 33.3,
+        "avg_f30": 0.026,
+        "median_f30": -0.031,
+        "big_up_rate": 14.3,
+        "big_down_rate": 9.5,
+        "pf_long": 1.16,
+        "pf_short": 0.86,
+        "avg_net_long": -0.034,
+        "avg_net_short": -0.086
+      },
+      "test": {
+        "n": 13,
+        "up_rate": 46.2,
+        "avg_f30": -0.118,
+        "median_f30": -0.097,
+        "big_up_rate": 7.7,
+        "big_down_rate": 30.8,
+        "pf_long": 0.65,
+        "pf_short": 1.54,
+        "avg_net_long": -0.178,
+        "avg_net_short": 0.058
+      },
+      "examples": [
+        "Bikaji Foods International Limited has informed the Exchange regarding a press release dated July 24, 2025, titled \"Press Release in relation to Joint Venture c",
+        "The Board of Directors at their meeting held today inter-alia considered and approved to incorporate a joint venture company in India inter-alia to carry on the",
+        "Please note that the Company and Allianz Europe B.V. have incorporated a joint venture company named Allianz Jio Reinsurance Limited on September 8, 2025, to ca"
+      ]
+    },
+    {
+      "standard": "news mentions: stock split",
+      "pattern": "\\b(stock\\s+split|sub[\\s-]?division|face\\s+value)\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 37,
+        "up_rate": 62.2,
+        "avg_f30": -0.016,
+        "median_f30": 0.028,
+        "big_up_rate": 21.6,
+        "big_down_rate": 8.1,
+        "pf_long": 0.94,
+        "pf_short": 1.06,
+        "avg_net_long": -0.076,
+        "avg_net_short": -0.044
+      },
+      "test": {
+        "n": 20,
+        "up_rate": 40.0,
+        "avg_f30": 0.28,
+        "median_f30": -0.049,
+        "big_up_rate": 20.0,
+        "big_down_rate": 15.0,
+        "pf_long": 2.05,
+        "pf_short": 0.49,
+        "avg_net_long": 0.22,
+        "avg_net_short": -0.34
+      },
+      "examples": [
+        "BEML Limited has informed the Exchange that the Board of Directors at its meeting held on July 21, 2025, has considered and approved subdivision of 41644500 equ",
+        "Steelcast Limited has informed the Exchange that Record date for the purpose of Split/Subdivision is 29-Aug-2025.",
+        "Adani Power Limited has informed the Exchange that the Board of Directors at its meeting held on August 01, 2025, has considered and approved subdivision of 1 e"
+      ]
+    },
+    {
+      "standard": "news mentions: fund raise",
+      "pattern": "\\bfund\\s+rais|\\bcapital\\s+rais|\\bpreferential\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 48,
+        "up_rate": 54.2,
+        "avg_f30": 0.01,
+        "median_f30": 0.082,
+        "big_up_rate": 22.9,
+        "big_down_rate": 20.8,
+        "pf_long": 1.03,
+        "pf_short": 0.97,
+        "avg_net_long": -0.05,
+        "avg_net_short": -0.07
+      },
+      "test": {
+        "n": 30,
+        "up_rate": 50.0,
+        "avg_f30": -0.132,
+        "median_f30": 0.007,
+        "big_up_rate": 10.0,
+        "big_down_rate": 23.3,
+        "pf_long": 0.66,
+        "pf_short": 1.51,
+        "avg_net_long": -0.192,
+        "avg_net_short": 0.072
+      },
+      "examples": [
+        "Hubtown Limited has informed the Exchange regarding allotment of 15,81,747 equity shares upon conversion of Warrants on Preferential Basis under the provisions ",
+        "Monitoring Agency Report issued by CRISIL Ratings Limited for the utilization of funds raised through Preferential Issue as approved by the Board and members of",
+        "Monitoring Agency Report issued by CRISIL Ratings Limited for the utilization of funds raised through Preferential Issue as approved by the Board and members of"
+      ]
+    },
+    {
+      "standard": "news mentions: revenue",
+      "pattern": "\\brevenue\\b|\\bturnover\\b",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 37,
+        "up_rate": 54.1,
+        "avg_f30": 0.005,
+        "median_f30": 0.147,
+        "big_up_rate": 37.8,
+        "big_down_rate": 27.0,
+        "pf_long": 1.01,
+        "pf_short": 0.99,
+        "avg_net_long": -0.055,
+        "avg_net_short": -0.065
+      },
+      "test": {
+        "n": 25,
+        "up_rate": 48.0,
+        "avg_f30": -0.44,
+        "median_f30": 0.0,
+        "big_up_rate": 32.0,
+        "big_down_rate": 44.0,
+        "pf_long": 0.52,
+        "pf_short": 1.92,
+        "avg_net_long": -0.5,
+        "avg_net_short": 0.38
+      },
+      "examples": [
+        "Cartrade Tech Limited has informed the Exchange regarding a press release dated July 28, 2025, titled \"CarTrade Tech Profit Surges 106% to &#8377;47 crs Deliver",
+        "Strides Pharma Science Limited has informed the Exchange regarding a press release dated July 29, 2025, titled \"Strides Delivers a Strong Q1FY26 with &#8377;11,",
+        "Brigade Enterprises Limited has informed the Exchange regarding a press release dated July 29, 2025, titled \"Brigade Group Signs Joint Development Agreements fo"
+      ]
+    }
+  ],
+  "event_context_standards": [
+    {
+      "standard": "EARNINGS | NO_WORD_BIAS | price already_down_gt1",
+      "event_type": "EARNINGS",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_down_gt1",
+      "direction": "DOWN",
+      "train": {
+        "n": 142,
+        "up_rate": 48.6,
+        "avg_f30": -0.468,
+        "median_f30": -0.107,
+        "big_up_rate": 40.1,
+        "big_down_rate": 45.8,
+        "pf_long": 0.62,
+        "pf_short": 1.6,
+        "avg_net_long": -0.528,
+        "avg_net_short": 0.408
+      },
+      "test": {
+        "n": 107,
+        "up_rate": 43.9,
+        "avg_f30": -0.478,
+        "median_f30": -0.515,
+        "big_up_rate": 38.3,
+        "big_down_rate": 50.5,
+        "pf_long": 0.68,
+        "pf_short": 1.48,
+        "avg_net_long": -0.538,
+        "avg_net_short": 0.418
+      },
+      "examples": [
+        "Atul Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025.",
+        "Hindustan Zinc Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025.",
+        "Rajratan Global Wire Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025."
+      ]
+    },
+    {
+      "standard": "EARNINGS | NO_WORD_BIAS | price already_down_0.3-1",
+      "event_type": "EARNINGS",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_down_0.3-1",
+      "direction": "DOWN",
+      "train": {
+        "n": 131,
+        "up_rate": 45.0,
+        "avg_f30": -0.307,
+        "median_f30": -0.147,
+        "big_up_rate": 26.0,
+        "big_down_rate": 41.2,
+        "pf_long": 0.62,
+        "pf_short": 1.62,
+        "avg_net_long": -0.367,
+        "avg_net_short": 0.247
+      },
+      "test": {
+        "n": 71,
+        "up_rate": 54.9,
+        "avg_f30": 0.048,
+        "median_f30": 0.217,
+        "big_up_rate": 39.4,
+        "big_down_rate": 36.6,
+        "pf_long": 1.07,
+        "pf_short": 0.94,
+        "avg_net_long": -0.012,
+        "avg_net_short": -0.108
+      },
+      "examples": [
+        "Mahindra Logistics Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025. detailed disclosure is enclosed.",
+        "Goodluck India Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025.",
+        "Aditya Birla Real Estate Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025."
+      ]
+    },
+    {
+      "standard": "GOVERNANCE | NO_WORD_BIAS | price already_down_gt1",
+      "event_type": "GOVERNANCE",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_down_gt1",
+      "direction": "DOWN",
+      "train": {
+        "n": 54,
+        "up_rate": 50.0,
+        "avg_f30": -0.427,
+        "median_f30": -0.034,
+        "big_up_rate": 33.3,
+        "big_down_rate": 40.7,
+        "pf_long": 0.7,
+        "pf_short": 1.44,
+        "avg_net_long": -0.487,
+        "avg_net_short": 0.367
+      },
+      "test": {
+        "n": 22,
+        "up_rate": 81.8,
+        "avg_f30": 0.696,
+        "median_f30": 0.816,
+        "big_up_rate": 72.7,
+        "big_down_rate": 18.2,
+        "pf_long": 2.68,
+        "pf_short": 0.37,
+        "avg_net_long": 0.636,
+        "avg_net_short": -0.756
+      },
+      "examples": [
+        "Outcome of the Board meeting held on July 21, 2025.",
+        "Strides Pharma Science Limited has informed the Exchange regarding Outcome of Board Meeting held on July 29, 2025.",
+        "Asahi India Glass Limited has informed the Exchange regarding Board meeting held on July 30, 2025."
+      ]
+    },
+    {
+      "standard": "MGMT | NO_WORD_BIAS | price already_up_0.3-1",
+      "event_type": "MGMT",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_up_0.3-1",
+      "direction": "DOWN",
+      "train": {
+        "n": 53,
+        "up_rate": 30.2,
+        "avg_f30": -0.373,
+        "median_f30": -0.152,
+        "big_up_rate": 15.1,
+        "big_down_rate": 32.1,
+        "pf_long": 0.34,
+        "pf_short": 2.9,
+        "avg_net_long": -0.433,
+        "avg_net_short": 0.313
+      },
+      "test": {
+        "n": 41,
+        "up_rate": 48.8,
+        "avg_f30": 0.064,
+        "median_f30": -0.02,
+        "big_up_rate": 31.7,
+        "big_down_rate": 24.4,
+        "pf_long": 1.16,
+        "pf_short": 0.86,
+        "avg_net_long": 0.004,
+        "avg_net_short": -0.124
+      },
+      "examples": [
+        "UltraTech Cement Limited has informed the Exchange regarding Appointment of Mr V. Chandrasekaran as Independent Director of the company w.e.f. August 13, 2025.",
+        "UltraTech Cement Limited has informed the Exchange regarding Appointment of Mr V. Chandrasekaran as Independent Director of the company w.e.f. August 13, 2025.",
+        "UltraTech Cement Limited has informed the Exchange regarding Appointment of Mr V. Chandrasekaran as Independent Director of the company w.e.f. August 13, 2025."
+      ]
+    },
+    {
+      "standard": "REGULATORY | NO_WORD_BIAS | price already_up_0.3-1",
+      "event_type": "REGULATORY",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_up_0.3-1",
+      "direction": "DOWN",
+      "train": {
+        "n": 49,
+        "up_rate": 34.7,
+        "avg_f30": -0.379,
+        "median_f30": -0.166,
+        "big_up_rate": 16.3,
+        "big_down_rate": 36.7,
+        "pf_long": 0.37,
+        "pf_short": 2.68,
+        "avg_net_long": -0.439,
+        "avg_net_short": 0.319
+      },
+      "test": {
+        "n": 28,
+        "up_rate": 39.3,
+        "avg_f30": 0.078,
+        "median_f30": -0.079,
+        "big_up_rate": 21.4,
+        "big_down_rate": 25.0,
+        "pf_long": 1.29,
+        "pf_short": 0.78,
+        "avg_net_long": 0.018,
+        "avg_net_short": -0.138
+      },
+      "examples": [
+        "Eveready Industries India Limited has informed the Exchange regarding Notice of Annual General Meeting to be held on August 05, 2025",
+        "Man Infraconstruction Limited has informed the Exchange about General Updates - Intimation letter sent to Shareholders under Reg 36 (1)(b) of SEBI LODR Regulati",
+        "Bombay Dyeing & Mfg Company Limited has informed the Exchange regarding Notice of Annual General Meeting to be held on August 13, 2025"
+      ]
+    },
+    {
+      "standard": "REGULATORY | NO_WORD_BIAS | price already_down_0.3-1",
+      "event_type": "REGULATORY",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_down_0.3-1",
+      "direction": "UP",
+      "train": {
+        "n": 48,
+        "up_rate": 68.8,
+        "avg_f30": 0.335,
+        "median_f30": 0.192,
+        "big_up_rate": 39.6,
+        "big_down_rate": 10.4,
+        "pf_long": 3.74,
+        "pf_short": 0.27,
+        "avg_net_long": 0.275,
+        "avg_net_short": -0.395
+      },
+      "test": {
+        "n": 26,
+        "up_rate": 38.5,
+        "avg_f30": 0.074,
+        "median_f30": -0.141,
+        "big_up_rate": 7.7,
+        "big_down_rate": 23.1,
+        "pf_long": 1.17,
+        "pf_short": 0.85,
+        "avg_net_long": 0.014,
+        "avg_net_short": -0.134
+      },
+      "examples": [
+        "360 ONE WAM LIMITED has intimated the Exchange on a disclosure under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 20",
+        "Tvs Supply Chain Solutions Limited has informed the Exchange regarding Notice of Annual General Meeting to be held on August 13, 2025",
+        "Suven Life Sciences Limited has informed the Exchange regarding Notice of Annual General Meeting to be held on August 22, 2025"
+      ]
+    },
+    {
+      "standard": "PRESS | NO_WORD_BIAS | price flat",
+      "event_type": "PRESS",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "flat",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 1127,
+        "up_rate": 52.3,
+        "avg_f30": 0.061,
+        "median_f30": 0.026,
+        "big_up_rate": 14.9,
+        "big_down_rate": 11.2,
+        "pf_long": 1.34,
+        "pf_short": 0.75,
+        "avg_net_long": 0.001,
+        "avg_net_short": -0.121
+      },
+      "test": {
+        "n": 717,
+        "up_rate": 46.6,
+        "avg_f30": 0.035,
+        "median_f30": -0.016,
+        "big_up_rate": 10.9,
+        "big_down_rate": 10.2,
+        "pf_long": 1.19,
+        "pf_short": 0.84,
+        "avg_net_long": -0.025,
+        "avg_net_short": -0.095
+      },
+      "examples": [
+        "COSMO FIRST LIMITED has informed the Exchange regarding a press release dated Jun 02, 2025, titled \"Media Release\".",
+        "Adani Green Energy Limited has informed the Exchange about Incorporation of a Step-down Subsidiary Company",
+        "Ashok Leyland Limited has informed the Exchange about General Updates"
+      ]
+    },
+    {
+      "standard": "REGULATORY | POSITIVE_WORDS | price flat",
+      "event_type": "REGULATORY",
+      "polarity": "POSITIVE_WORDS",
+      "jump_bucket": "flat",
+      "direction": "UP",
+      "train": {
+        "n": 191,
+        "up_rate": 55.0,
+        "avg_f30": 0.134,
+        "median_f30": 0.071,
+        "big_up_rate": 15.2,
+        "big_down_rate": 6.8,
+        "pf_long": 2.11,
+        "pf_short": 0.47,
+        "avg_net_long": 0.074,
+        "avg_net_short": -0.194
+      },
+      "test": {
+        "n": 420,
+        "up_rate": 46.4,
+        "avg_f30": 0.009,
+        "median_f30": -0.007,
+        "big_up_rate": 11.7,
+        "big_down_rate": 11.2,
+        "pf_long": 1.06,
+        "pf_short": 0.95,
+        "avg_net_long": -0.051,
+        "avg_net_short": -0.069
+      },
+      "examples": [
+        "Ashoka Buildcon Limited has informed the Exchange about Disclosure of information under Regulation 30 of the SEBI (LODR) Regulations, 2015",
+        "Aptus Value Housing Finance India Limited has Submitted to the Exchange a copy of Disclosure under Regulation 31(4) of the Securities and Exchange Board of Indi",
+        "Sameer Gupta has Submitted to the Exchange a copy of Disclosure under Regulation 31(4) of the Securities and Exchange Board of India (Substantial Acquisition of"
+      ]
+    },
+    {
+      "standard": "REGULATORY | NO_WORD_BIAS | price flat",
+      "event_type": "REGULATORY",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "flat",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 403,
+        "up_rate": 39.2,
+        "avg_f30": -0.091,
+        "median_f30": -0.069,
+        "big_up_rate": 7.9,
+        "big_down_rate": 11.9,
+        "pf_long": 0.59,
+        "pf_short": 1.68,
+        "avg_net_long": -0.151,
+        "avg_net_short": 0.031
+      },
+      "test": {
+        "n": 300,
+        "up_rate": 47.3,
+        "avg_f30": -0.013,
+        "median_f30": -0.013,
+        "big_up_rate": 10.3,
+        "big_down_rate": 11.0,
+        "pf_long": 0.93,
+        "pf_short": 1.08,
+        "avg_net_long": -0.073,
+        "avg_net_short": -0.047
+      },
+      "examples": [
+        "Alkem Laboratories Limited has informed the Exchange about Action(s) initiated or orders passed",
+        "Intimation under Regulation 30 of the SEBI (LODR) Regulations, 2015 - Update on the Slum Rehabilitation Project at Worli, Mumbai",
+        "Artemis Medicare Services Limited has informed the Exchange regarding Notice of Annual General Meeting to be held on July 30, 2025"
+      ]
+    },
+    {
+      "standard": "OTHER | NO_WORD_BIAS | price already_down_0.3-1",
+      "event_type": "OTHER",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_down_0.3-1",
+      "direction": "DOWN",
+      "train": {
+        "n": 68,
+        "up_rate": 38.2,
+        "avg_f30": -0.211,
+        "median_f30": -0.096,
+        "big_up_rate": 16.2,
+        "big_down_rate": 25.0,
+        "pf_long": 0.51,
+        "pf_short": 1.96,
+        "avg_net_long": -0.271,
+        "avg_net_short": 0.151
+      },
+      "test": {
+        "n": 40,
+        "up_rate": 35.0,
+        "avg_f30": -0.202,
+        "median_f30": -0.185,
+        "big_up_rate": 25.0,
+        "big_down_rate": 32.5,
+        "pf_long": 0.61,
+        "pf_short": 1.64,
+        "avg_net_long": -0.262,
+        "avg_net_short": 0.142
+      },
+      "examples": [
+        "Kolte - Patil Developers Limited has informed the Exchange about statement of deviation(s) or variation(s) under Reg. 32",
+        "Suven Life Sciences Limited has informed the Exchange regarding 'Business Responsibility and Sustainability Report for FY 2024-25'.",
+        "Harsha Engineers International Limited has informed the Exchange about statement of deviation(s) or variation(s) under Reg. 32"
+      ]
+    },
+    {
+      "standard": "EARNINGS | NO_WORD_BIAS | price flat",
+      "event_type": "EARNINGS",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "flat",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 382,
+        "up_rate": 46.9,
+        "avg_f30": 0.089,
+        "median_f30": -0.031,
+        "big_up_rate": 24.9,
+        "big_down_rate": 22.8,
+        "pf_long": 1.18,
+        "pf_short": 0.84,
+        "avg_net_long": 0.029,
+        "avg_net_short": -0.149
+      },
+      "test": {
+        "n": 204,
+        "up_rate": 47.5,
+        "avg_f30": -0.043,
+        "median_f30": 0.0,
+        "big_up_rate": 26.5,
+        "big_down_rate": 25.0,
+        "pf_long": 0.93,
+        "pf_short": 1.08,
+        "avg_net_long": -0.103,
+        "avg_net_short": -0.017
+      },
+      "examples": [
+        "The Exchange has sought clarification from Adani Energy Solutions Limited for the quarter ended 31-Mar-2025 with respect to Regulation 33 of the SEBI (Listing O",
+        "The Exchange has sought clarification from Asahi India Glass Limited for the quarter ended 31-Mar-2025 with respect to Regulation 33 of the SEBI (Listing Obliga",
+        "The Exchange has sought clarification from Alkem Laboratories Limited for the quarter ended 31-Mar-2025 with respect to Regulation 33 of the SEBI (Listing Oblig"
+      ]
+    },
+    {
+      "standard": "ORDER_WIN | NO_WORD_BIAS | price flat",
+      "event_type": "ORDER_WIN",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "flat",
+      "direction": "UP",
+      "train": {
+        "n": 256,
+        "up_rate": 51.6,
+        "avg_f30": 0.102,
+        "median_f30": 0.014,
+        "big_up_rate": 16.8,
+        "big_down_rate": 12.9,
+        "pf_long": 1.51,
+        "pf_short": 0.66,
+        "avg_net_long": 0.042,
+        "avg_net_short": -0.162
+      },
+      "test": {
+        "n": 145,
+        "up_rate": 45.5,
+        "avg_f30": 0.012,
+        "median_f30": -0.007,
+        "big_up_rate": 14.5,
+        "big_down_rate": 18.6,
+        "pf_long": 1.05,
+        "pf_short": 0.95,
+        "avg_net_long": -0.048,
+        "avg_net_short": -0.072
+      },
+      "examples": [
+        "Significant increase in volume has been observed in RACL Geartech Limited. The Exchange, in order to ensure that investors have latest relevant information abou",
+        "L&T Secures (Large *) Orders for Building & Factories Business",
+        "Significant increase in volume has been observed in Igarashi Motors India Limited. The Exchange, in order to ensure that investors have latest relevant informat"
+      ]
+    },
+    {
+      "standard": "GOVERNANCE | NO_WORD_BIAS | price already_down_0.3-1",
+      "event_type": "GOVERNANCE",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_down_0.3-1",
+      "direction": "DOWN",
+      "train": {
+        "n": 76,
+        "up_rate": 48.7,
+        "avg_f30": -0.185,
+        "median_f30": 0.0,
+        "big_up_rate": 26.3,
+        "big_down_rate": 34.2,
+        "pf_long": 0.7,
+        "pf_short": 1.42,
+        "avg_net_long": -0.245,
+        "avg_net_short": 0.125
+      },
+      "test": {
+        "n": 40,
+        "up_rate": 37.5,
+        "avg_f30": -0.168,
+        "median_f30": -0.266,
+        "big_up_rate": 27.5,
+        "big_down_rate": 40.0,
+        "pf_long": 0.74,
+        "pf_short": 1.35,
+        "avg_net_long": -0.228,
+        "avg_net_short": 0.108
+      },
+      "examples": [
+        "Aditya Birla Real Estate Limited has informed the Exchange regarding Outcome of Board Meeting held on July 23, 2025.",
+        "Strides Pharma Science Limited has informed the Exchange regarding Outcome of Board Meeting held on July 29, 2025.",
+        "Voltamp Transformers Limited has informed the Exchange regarding Outcome of the Board Meeting held on July 29, 2025"
+      ]
+    },
+    {
+      "standard": "APPROVAL | POSITIVE_WORDS | price flat",
+      "event_type": "APPROVAL",
+      "polarity": "POSITIVE_WORDS",
+      "jump_bucket": "flat",
+      "direction": "UP",
+      "train": {
+        "n": 54,
+        "up_rate": 55.6,
+        "avg_f30": 0.219,
+        "median_f30": 0.026,
+        "big_up_rate": 18.5,
+        "big_down_rate": 5.6,
+        "pf_long": 2.1,
+        "pf_short": 0.48,
+        "avg_net_long": 0.159,
+        "avg_net_short": -0.279
+      },
+      "test": {
+        "n": 33,
+        "up_rate": 60.6,
+        "avg_f30": 0.196,
+        "median_f30": 0.088,
+        "big_up_rate": 21.2,
+        "big_down_rate": 9.1,
+        "pf_long": 2.25,
+        "pf_short": 0.44,
+        "avg_net_long": 0.136,
+        "avg_net_short": -0.256
+      },
+      "examples": [
+        "Angel One Limited has informed the Exchange about approval received for re-classification of shareholders of Angel One Limited ( the Company ) from the Promoter",
+        "Alkem Laboratories Limited has informed the Exchange about Intimation of approval for the application for reclassification of certain members of Promoter Group ",
+        "Zydus Lifesciences Limited has informed the Exchange regarding a press release dated July 24, 2025, titled \"Zydus receives tentative approval from USFDA for Ibr"
+      ]
+    },
+    {
+      "standard": "ORDER_WIN | NO_WORD_BIAS | price already_up_gt1",
+      "event_type": "ORDER_WIN",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_up_gt1",
+      "direction": "DOWN",
+      "train": {
+        "n": 60,
+        "up_rate": 36.7,
+        "avg_f30": -0.206,
+        "median_f30": -0.359,
+        "big_up_rate": 23.3,
+        "big_down_rate": 41.7,
+        "pf_long": 0.69,
+        "pf_short": 1.44,
+        "avg_net_long": -0.266,
+        "avg_net_short": 0.146
+      },
+      "test": {
+        "n": 44,
+        "up_rate": 38.6,
+        "avg_f30": 0.123,
+        "median_f30": -0.389,
+        "big_up_rate": 34.1,
+        "big_down_rate": 45.5,
+        "pf_long": 1.16,
+        "pf_short": 0.86,
+        "avg_net_long": 0.063,
+        "avg_net_short": -0.183
+      },
+      "examples": [
+        "Acme Solar Holdings Limited has informed the Exchange regarding a press release dated July 07, 2025, titled \"ACME Solar places one of India slargest Battery Ene",
+        "Kernex Microsystems (India) Limited has informed the Exchange about Bagging/Receiving of orders/contracts",
+        "KEC International wins New Orders of Rs. 1,509 crores"
+      ]
+    },
+    {
+      "standard": "MGMT | NEGATIVE_WORDS | price flat",
+      "event_type": "MGMT",
+      "polarity": "NEGATIVE_WORDS",
+      "jump_bucket": "flat",
+      "direction": "DOWN",
+      "train": {
+        "n": 117,
+        "up_rate": 43.6,
+        "avg_f30": -0.134,
+        "median_f30": -0.023,
+        "big_up_rate": 10.3,
+        "big_down_rate": 12.8,
+        "pf_long": 0.49,
+        "pf_short": 2.03,
+        "avg_net_long": -0.194,
+        "avg_net_short": 0.074
+      },
+      "test": {
+        "n": 92,
+        "up_rate": 43.5,
+        "avg_f30": -0.197,
+        "median_f30": -0.036,
+        "big_up_rate": 8.7,
+        "big_down_rate": 13.0,
+        "pf_long": 0.48,
+        "pf_short": 2.1,
+        "avg_net_long": -0.257,
+        "avg_net_short": 0.137
+      },
+      "examples": [
+        "Schneider Electric Infrastructure Limited has informed the Exchange regarding Resignation of Ms Suparna Banerjee Bhattacharyya as Chief Financial Officer of the",
+        "Kirloskar Pneumatic Company Limited has informed the Exchange regarding Cessation of Mrs NALINI VENKATESH as Non- Executive Independent Director of the company ",
+        "Jubilant Pharmova Limited has informed the Exchange regarding Resignation of Mr Mr. Arvind Chokhany, Whole-time Director & CFO as Chief Financial Officer of the"
+      ]
+    },
+    {
+      "standard": "DIVIDEND | POSITIVE_WORDS | price flat",
+      "event_type": "DIVIDEND",
+      "polarity": "POSITIVE_WORDS",
+      "jump_bucket": "flat",
+      "direction": "UP",
+      "train": {
+        "n": 160,
+        "up_rate": 53.8,
+        "avg_f30": 0.104,
+        "median_f30": 0.055,
+        "big_up_rate": 21.9,
+        "big_down_rate": 14.4,
+        "pf_long": 1.3,
+        "pf_short": 0.77,
+        "avg_net_long": 0.044,
+        "avg_net_short": -0.164
+      },
+      "test": {
+        "n": 156,
+        "up_rate": 42.3,
+        "avg_f30": -0.121,
+        "median_f30": -0.058,
+        "big_up_rate": 15.4,
+        "big_down_rate": 22.4,
+        "pf_long": 0.71,
+        "pf_short": 1.4,
+        "avg_net_long": -0.181,
+        "avg_net_short": 0.061
+      },
+      "examples": [
+        "Alembic Pharmaceuticals Limited has informed the Exchange that Record date for the purpose of Dividend is 29-Jul-2025.",
+        "MRF Limited has informed the Exchange that Record date for the purpose of payment of Final Dividend is 18-Jul-2025.",
+        "COSMO FIRST LIMITED has informed the Exchange regarding 'Final Dividend for the Financial Year 2024-25 - Communication on Tax Deduction at Source (TDS) on Divid"
+      ]
+    },
+    {
+      "standard": "PRODUCT | POSITIVE_WORDS | price flat",
+      "event_type": "PRODUCT",
+      "polarity": "POSITIVE_WORDS",
+      "jump_bucket": "flat",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 68,
+        "up_rate": 48.5,
+        "avg_f30": 0.159,
+        "median_f30": 0.0,
+        "big_up_rate": 13.2,
+        "big_down_rate": 7.4,
+        "pf_long": 2.22,
+        "pf_short": 0.45,
+        "avg_net_long": 0.099,
+        "avg_net_short": -0.219
+      },
+      "test": {
+        "n": 24,
+        "up_rate": 50.0,
+        "avg_f30": 0.34,
+        "median_f30": -0.022,
+        "big_up_rate": 29.2,
+        "big_down_rate": 4.2,
+        "pf_long": 4.13,
+        "pf_short": 0.24,
+        "avg_net_long": 0.28,
+        "avg_net_short": -0.4
+      },
+      "examples": [
+        "COSMO FIRST LIMITED has informed the Exchange about Commencement of commercial production/operations",
+        "Apollo Pipes Limited has informed the Exchange about Product launch.",
+        "SBI Cards and Payment Services Limited has informed the Exchange about Product launch"
+      ]
+    },
+    {
+      "standard": "ORDER_WIN | NO_WORD_BIAS | price already_up_0.3-1",
+      "event_type": "ORDER_WIN",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_up_0.3-1",
+      "direction": "DOWN",
+      "train": {
+        "n": 87,
+        "up_rate": 36.8,
+        "avg_f30": -0.122,
+        "median_f30": -0.177,
+        "big_up_rate": 14.9,
+        "big_down_rate": 27.6,
+        "pf_long": 0.62,
+        "pf_short": 1.62,
+        "avg_net_long": -0.182,
+        "avg_net_short": 0.062
+      },
+      "test": {
+        "n": 79,
+        "up_rate": 41.8,
+        "avg_f30": 0.018,
+        "median_f30": -0.182,
+        "big_up_rate": 20.3,
+        "big_down_rate": 21.5,
+        "pf_long": 1.06,
+        "pf_short": 0.94,
+        "avg_net_long": -0.042,
+        "avg_net_short": -0.078
+      },
+      "examples": [
+        "Anupam Rasayan India Limited has informed the Exchange regarding a press release dated Jun 12, 2025, titled \"Anupam Rasayan Signs LOI with with E Lyte Innovatio",
+        "Significant increase in volume has been observed in Goldiam International Limited. The Exchange, in order to ensure that investors have latest relevant informat",
+        "TITAGARH RAIL SYSTEMS LIMITED has informed the Exchange about Bagging/Receiving of orders/contracts"
+      ]
+    },
+    {
+      "standard": "PRESS | NO_WORD_BIAS | price already_up_0.3-1",
+      "event_type": "PRESS",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_up_0.3-1",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 159,
+        "up_rate": 43.4,
+        "avg_f30": -0.082,
+        "median_f30": -0.11,
+        "big_up_rate": 23.3,
+        "big_down_rate": 23.3,
+        "pf_long": 0.82,
+        "pf_short": 1.23,
+        "avg_net_long": -0.142,
+        "avg_net_short": 0.022
+      },
+      "test": {
+        "n": 112,
+        "up_rate": 41.1,
+        "avg_f30": 0.007,
+        "median_f30": -0.126,
+        "big_up_rate": 17.9,
+        "big_down_rate": 24.1,
+        "pf_long": 1.02,
+        "pf_short": 0.98,
+        "avg_net_long": -0.053,
+        "avg_net_short": -0.067
+      },
+      "examples": [
+        "Acme Solar Holdings Limited has informed the Exchange regarding a press release dated Jun 25, 2025, titled \"ACME Solar executes Power Purchase Agreement withSEC",
+        "Amendment to Code of practices and procedures for fair disclosure of unpublished price sensitive information of the Bank ( the Fair Disclosure Code ) - Revised",
+        "Tata Communications Limited has informed the Exchange regarding a press release dated July 22, 2025, titled \"Intimation under Regulation 30 and Press Release - "
+      ]
+    },
+    {
+      "standard": "GOVERNANCE | NO_WORD_BIAS | price already_up_gt1",
+      "event_type": "GOVERNANCE",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_up_gt1",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 69,
+        "up_rate": 50.7,
+        "avg_f30": -0.123,
+        "median_f30": 0.071,
+        "big_up_rate": 36.2,
+        "big_down_rate": 43.5,
+        "pf_long": 0.91,
+        "pf_short": 1.1,
+        "avg_net_long": -0.183,
+        "avg_net_short": 0.063
+      },
+      "test": {
+        "n": 22,
+        "up_rate": 40.9,
+        "avg_f30": -0.517,
+        "median_f30": -0.688,
+        "big_up_rate": 27.3,
+        "big_down_rate": 54.5,
+        "pf_long": 0.6,
+        "pf_short": 1.66,
+        "avg_net_long": -0.577,
+        "avg_net_short": 0.457
+      },
+      "examples": [
+        "Waaree Renewable Technologies Limited has informed the Exchange regarding Board meeting held on July 17, 2025.",
+        "Bhagyanagar India Limited has informed the Exchange regarding Board meeting held on July 22, 2025.",
+        "SML Isuzu Limited has informed the Exchange regarding Board meeting held on July 22, 2025."
+      ]
+    },
+    {
+      "standard": "PRESS | POSITIVE_WORDS | price flat",
+      "event_type": "PRESS",
+      "polarity": "POSITIVE_WORDS",
+      "jump_bucket": "flat",
+      "direction": "UP",
+      "train": {
+        "n": 48,
+        "up_rate": 56.2,
+        "avg_f30": 0.14,
+        "median_f30": 0.043,
+        "big_up_rate": 14.6,
+        "big_down_rate": 4.2,
+        "pf_long": 2.33,
+        "pf_short": 0.43,
+        "avg_net_long": 0.08,
+        "avg_net_short": -0.2
+      },
+      "test": {
+        "n": 34,
+        "up_rate": 55.9,
+        "avg_f30": 0.196,
+        "median_f30": 0.085,
+        "big_up_rate": 20.6,
+        "big_down_rate": 5.9,
+        "pf_long": 2.54,
+        "pf_short": 0.39,
+        "avg_net_long": 0.136,
+        "avg_net_short": -0.256
+      },
+      "examples": [
+        "SBI Cards and Payment Services Limited has informed the Exchange regarding a press release dated July 22, 2025, titled \"SBI Card and PhonePe Forms Strategic Par",
+        "Castrol India Limited has informed the Exchange regarding a press release dated August 01, 2025, titled \"Castrol India launches upgraded MAGNATEC engine oil ran",
+        "JSW Steel Limited has informed the Exchange regarding a press release dated August 04, 2025, titled \"JSW Steel and JFE Steel to expand Grain-Oriented Electrical"
+      ]
+    },
+    {
+      "standard": "RATING | NO_WORD_BIAS | price flat",
+      "event_type": "RATING",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "flat",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 193,
+        "up_rate": 45.1,
+        "avg_f30": 0.054,
+        "median_f30": -0.014,
+        "big_up_rate": 11.4,
+        "big_down_rate": 9.3,
+        "pf_long": 1.37,
+        "pf_short": 0.73,
+        "avg_net_long": -0.006,
+        "avg_net_short": -0.114
+      },
+      "test": {
+        "n": 163,
+        "up_rate": 52.1,
+        "avg_f30": -0.017,
+        "median_f30": 0.018,
+        "big_up_rate": 6.7,
+        "big_down_rate": 11.0,
+        "pf_long": 0.89,
+        "pf_short": 1.12,
+        "avg_net_long": -0.077,
+        "avg_net_short": -0.043
+      },
+      "examples": [
+        "Aavas Financiers Limited has informed the Exchange about Credit Rating",
+        "Adani Power Limited has informed the Exchange about Credit Rating",
+        "Apollo Micro Systems Limited has informed the Exchange about Credit Rating"
+      ]
+    },
+    {
+      "standard": "GOVERNANCE | NO_WORD_BIAS | price already_up_0.3-1",
+      "event_type": "GOVERNANCE",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_up_0.3-1",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 87,
+        "up_rate": 41.4,
+        "avg_f30": -0.074,
+        "median_f30": -0.139,
+        "big_up_rate": 29.9,
+        "big_down_rate": 28.7,
+        "pf_long": 0.89,
+        "pf_short": 1.13,
+        "avg_net_long": -0.134,
+        "avg_net_short": 0.014
+      },
+      "test": {
+        "n": 53,
+        "up_rate": 35.8,
+        "avg_f30": -0.664,
+        "median_f30": -0.32,
+        "big_up_rate": 22.6,
+        "big_down_rate": 32.1,
+        "pf_long": 0.33,
+        "pf_short": 2.99,
+        "avg_net_long": -0.724,
+        "avg_net_short": 0.604
+      },
+      "examples": [
+        "LMW Limited has informed the Exchange regarding 'Board Meeting Outcome for the Meeting held on 17.07.2025.'.",
+        "Motilal Oswal Financial Services Limited has informed the Exchange regarding Board meeting held on July 24, 2025.",
+        "Veranda Learning Solutions Limited has informed the Exchange regarding Board meeting held on July 28, 2025."
+      ]
+    },
+    {
+      "standard": "LITIGATION | NO_WORD_BIAS | price flat",
+      "event_type": "LITIGATION",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "flat",
+      "direction": "UP",
+      "train": {
+        "n": 45,
+        "up_rate": 57.8,
+        "avg_f30": 0.101,
+        "median_f30": 0.087,
+        "big_up_rate": 6.7,
+        "big_down_rate": 0.0,
+        "pf_long": 2.47,
+        "pf_short": 0.4,
+        "avg_net_long": 0.041,
+        "avg_net_short": -0.161
+      },
+      "test": {
+        "n": 23,
+        "up_rate": 47.8,
+        "avg_f30": -0.027,
+        "median_f30": -0.019,
+        "big_up_rate": 8.7,
+        "big_down_rate": 13.0,
+        "pf_long": 0.87,
+        "pf_short": 1.15,
+        "avg_net_long": -0.087,
+        "avg_net_short": -0.033
+      },
+      "examples": [
+        "Tvs Supply Chain Solutions Limited has informed the Exchange about Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company",
+        "Akzo Nobel India Limited has informed the Exchange about Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company",
+        "Akzo Nobel India Limited has informed the Exchange about Pendency of Litigation(s)/dispute(s) or the outcome impacting the Company"
+      ]
+    },
+    {
+      "standard": "EARNINGS | NO_WORD_BIAS | price already_up_gt1",
+      "event_type": "EARNINGS",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_up_gt1",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 147,
+        "up_rate": 49.7,
+        "avg_f30": 0.054,
+        "median_f30": -0.118,
+        "big_up_rate": 41.5,
+        "big_down_rate": 46.3,
+        "pf_long": 1.04,
+        "pf_short": 0.96,
+        "avg_net_long": -0.006,
+        "avg_net_short": -0.114
+      },
+      "test": {
+        "n": 132,
+        "up_rate": 42.4,
+        "avg_f30": 0.358,
+        "median_f30": -0.431,
+        "big_up_rate": 38.6,
+        "big_down_rate": 49.2,
+        "pf_long": 1.27,
+        "pf_short": 0.79,
+        "avg_net_long": 0.298,
+        "avg_net_short": -0.418
+      },
+      "examples": [
+        "Latent View Analytics Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025.",
+        "Bhagyanagar India Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025.",
+        "Mahanagar Gas Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025."
+      ]
+    },
+    {
+      "standard": "EARNINGS | NO_WORD_BIAS | price already_up_0.3-1",
+      "event_type": "EARNINGS",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_up_0.3-1",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 169,
+        "up_rate": 45.0,
+        "avg_f30": 0.048,
+        "median_f30": -0.089,
+        "big_up_rate": 34.9,
+        "big_down_rate": 34.3,
+        "pf_long": 1.05,
+        "pf_short": 0.95,
+        "avg_net_long": -0.012,
+        "avg_net_short": -0.108
+      },
+      "test": {
+        "n": 82,
+        "up_rate": 54.9,
+        "avg_f30": 0.387,
+        "median_f30": 0.172,
+        "big_up_rate": 35.4,
+        "big_down_rate": 32.9,
+        "pf_long": 1.57,
+        "pf_short": 0.64,
+        "avg_net_long": 0.327,
+        "avg_net_short": -0.447
+      },
+      "examples": [
+        "Raghav Productivity Enhancers Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025 along with other matters as attache",
+        "Wendt (India) Limited has informed the Exchange regarding a press release dated July 21, 2025, titled \"Unaudited financial results for the quarter ended June 30",
+        "Blue Jet Healthcare Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025."
+      ]
+    },
+    {
+      "standard": "OTHER | NO_WORD_BIAS | price flat",
+      "event_type": "OTHER",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "flat",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 718,
+        "up_rate": 46.5,
+        "avg_f30": 0.023,
+        "median_f30": -0.014,
+        "big_up_rate": 11.7,
+        "big_down_rate": 12.1,
+        "pf_long": 1.13,
+        "pf_short": 0.89,
+        "avg_net_long": -0.037,
+        "avg_net_short": -0.083
+      },
+      "test": {
+        "n": 375,
+        "up_rate": 43.2,
+        "avg_f30": -0.059,
+        "median_f30": -0.048,
+        "big_up_rate": 11.5,
+        "big_down_rate": 14.1,
+        "pf_long": 0.75,
+        "pf_short": 1.34,
+        "avg_net_long": -0.119,
+        "avg_net_short": -0.001
+      },
+      "examples": [
+        "Alembic Pharmaceuticals Limited has informed the Exchange regarding 'Submission of BRSR for the FY 2024-25'.",
+        "Akums Drugs and Pharmaceuticals Limited has informed the Exchange regarding 'The company is hosting Plant Visit for Investors '.",
+        "Ashok Leyland Limited has informed the Exchange regarding Monthly Business Updates for the month of June 2025"
+      ]
+    },
+    {
+      "standard": "ORDER_WIN | NO_WORD_BIAS | price already_down_0.3-1",
+      "event_type": "ORDER_WIN",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_down_0.3-1",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 41,
+        "up_rate": 48.8,
+        "avg_f30": 0.089,
+        "median_f30": -0.043,
+        "big_up_rate": 22.0,
+        "big_down_rate": 22.0,
+        "pf_long": 1.29,
+        "pf_short": 0.78,
+        "avg_net_long": 0.029,
+        "avg_net_short": -0.149
+      },
+      "test": {
+        "n": 25,
+        "up_rate": 64.0,
+        "avg_f30": 0.268,
+        "median_f30": 0.232,
+        "big_up_rate": 36.0,
+        "big_down_rate": 24.0,
+        "pf_long": 2.06,
+        "pf_short": 0.49,
+        "avg_net_long": 0.208,
+        "avg_net_short": -0.328
+      },
+      "examples": [
+        "Significant increase in volume has been observed in Aeroflex Enterprises Limited. The Exchange, in order to ensure that investors have latest relevant informati",
+        "Significant increase in volume has been observed in Indo Count Industries Limited. The Exchange, in order to ensure that investors have latest relevant informat",
+        "Laxmi Organic Industries Limited has informed the Exchange that the Company has entered into a Global Sourcing Agreement dated 09/09/2025 with Hitachi Energy Li"
+      ]
+    },
+    {
+      "standard": "FUND_RAISE | POSITIVE_WORDS | price flat",
+      "event_type": "FUND_RAISE",
+      "polarity": "POSITIVE_WORDS",
+      "jump_bucket": "flat",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 41,
+        "up_rate": 61.0,
+        "avg_f30": 0.085,
+        "median_f30": 0.139,
+        "big_up_rate": 19.5,
+        "big_down_rate": 19.5,
+        "pf_long": 1.39,
+        "pf_short": 0.72,
+        "avg_net_long": 0.025,
+        "avg_net_short": -0.145
+      },
+      "test": {
+        "n": 26,
+        "up_rate": 57.7,
+        "avg_f30": 0.085,
+        "median_f30": 0.13,
+        "big_up_rate": 15.4,
+        "big_down_rate": 7.7,
+        "pf_long": 1.57,
+        "pf_short": 0.64,
+        "avg_net_long": 0.025,
+        "avg_net_short": -0.145
+      },
+      "examples": [
+        "Report of the Monitoring Agency with respect to utilization of proceeds raised through QIP by Azad Engineering Limited.",
+        "Mahindra & Mahindra Limited has informed the Exchange about Investment in Rights Issue of Mahindra Susten Private Limited ( MSPL ) a subsidiary of Mahindra Hold",
+        "We hereby submit Monitoring Agency Report for the quarter ended June 30, 2025 - QIP."
+      ]
+    },
+    {
+      "standard": "OTHER | NO_WORD_BIAS | price already_up_0.3-1",
+      "event_type": "OTHER",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_up_0.3-1",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 98,
+        "up_rate": 45.9,
+        "avg_f30": -0.054,
+        "median_f30": -0.044,
+        "big_up_rate": 20.4,
+        "big_down_rate": 24.5,
+        "pf_long": 0.86,
+        "pf_short": 1.17,
+        "avg_net_long": -0.114,
+        "avg_net_short": -0.006
+      },
+      "test": {
+        "n": 53,
+        "up_rate": 49.1,
+        "avg_f30": 0.237,
+        "median_f30": -0.015,
+        "big_up_rate": 18.9,
+        "big_down_rate": 22.6,
+        "pf_long": 1.73,
+        "pf_short": 0.58,
+        "avg_net_long": 0.177,
+        "avg_net_short": -0.297
+      },
+      "examples": [
+        "AGI Greenpac Limited has informed the Exchange regarding 'voluntary partial prepayment of its Term Loans'.",
+        "Waaree Renewable Technologies Limited has informed the Exchange about Agreements",
+        "Walchandnagar Industries Limited has submitted to the Exchange, Structural Digital Database for the period ended June 30, 2025"
+      ]
+    },
+    {
+      "standard": "FUND_RAISE | NO_WORD_BIAS | price flat",
+      "event_type": "FUND_RAISE",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "flat",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 176,
+        "up_rate": 42.0,
+        "avg_f30": -0.039,
+        "median_f30": -0.031,
+        "big_up_rate": 8.5,
+        "big_down_rate": 10.8,
+        "pf_long": 0.76,
+        "pf_short": 1.31,
+        "avg_net_long": -0.099,
+        "avg_net_short": -0.021
+      },
+      "test": {
+        "n": 108,
+        "up_rate": 52.8,
+        "avg_f30": 0.082,
+        "median_f30": 0.029,
+        "big_up_rate": 13.0,
+        "big_down_rate": 6.5,
+        "pf_long": 1.8,
+        "pf_short": 0.56,
+        "avg_net_long": 0.022,
+        "avg_net_short": -0.142
+      },
+      "examples": [
+        "Aptus Value Housing Finance India Limited has informed the Exchange regarding allotment of 9374 securities pursuant to ESOP/ESPS at its meeting held on Jun 02, ",
+        "Aadhar Housing Finance Limited has informed the Exchange regarding allotment of 20000 securities pursuant to Non Convertible Securities at its meeting held on J",
+        "Affle 3i Limited has informed the Exchange regarding 'Allotment of equity shares under Affle (India) Limited Employee Stock Option Scheme, 2021'."
+      ]
+    },
+    {
+      "standard": "MGMT | NO_WORD_BIAS | price already_down_0.3-1",
+      "event_type": "MGMT",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_down_0.3-1",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 45,
+        "up_rate": 35.6,
+        "avg_f30": -0.068,
+        "median_f30": -0.157,
+        "big_up_rate": 15.6,
+        "big_down_rate": 24.4,
+        "pf_long": 0.78,
+        "pf_short": 1.28,
+        "avg_net_long": -0.128,
+        "avg_net_short": 0.008
+      },
+      "test": {
+        "n": 44,
+        "up_rate": 63.6,
+        "avg_f30": 0.458,
+        "median_f30": 0.329,
+        "big_up_rate": 43.2,
+        "big_down_rate": 22.7,
+        "pf_long": 2.72,
+        "pf_short": 0.37,
+        "avg_net_long": 0.398,
+        "avg_net_short": -0.518
+      },
+      "examples": [
+        "Motilal Oswal Financial Services Limited has informed the Exchange regarding Appointment of Mr. Suresh Sharma, Chief Information Security Officer ( CISO ) as Se",
+        "Intellect Design Arena Limited has informed the Exchange about Appointment of Mr. Prakash Bharadwaj as Company secretary and Compliance Officer.",
+        "Asahi India Glass Limited has informed the Exchange regarding appointment of Mr. Sundeep Kumar Parashar, FCS, Company Secretary in Practice and proprietor of M/"
+      ]
+    },
+    {
+      "standard": "PRESS | NO_WORD_BIAS | price already_down_0.3-1",
+      "event_type": "PRESS",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_down_0.3-1",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 104,
+        "up_rate": 54.8,
+        "avg_f30": 0.041,
+        "median_f30": 0.056,
+        "big_up_rate": 20.2,
+        "big_down_rate": 14.4,
+        "pf_long": 1.14,
+        "pf_short": 0.88,
+        "avg_net_long": -0.019,
+        "avg_net_short": -0.101
+      },
+      "test": {
+        "n": 57,
+        "up_rate": 36.8,
+        "avg_f30": -0.287,
+        "median_f30": -0.215,
+        "big_up_rate": 17.5,
+        "big_down_rate": 36.8,
+        "pf_long": 0.52,
+        "pf_short": 1.91,
+        "avg_net_long": -0.347,
+        "avg_net_short": 0.227
+      },
+      "examples": [
+        "Mahindra Logistics Limited has informed the Exchange about the Presentation on the 18th Annual General Meeting of the Company. The presentation is attached.",
+        "Crompton Greaves Consumer Electricals Limited has informed the Exchange regarding a press release dated July 23, 2025, titled \"Press Release\".",
+        "Minda Corporation Limited has informed the Exchange regarding a press release dated July 23, 2025, titled \"Press Release for Technology Collaboration between Mi"
+      ]
+    },
+    {
+      "standard": "PRESS | NO_WORD_BIAS | price already_up_gt1",
+      "event_type": "PRESS",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "already_up_gt1",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 57,
+        "up_rate": 33.3,
+        "avg_f30": -0.052,
+        "median_f30": -0.548,
+        "big_up_rate": 26.3,
+        "big_down_rate": 54.4,
+        "pf_long": 0.94,
+        "pf_short": 1.06,
+        "avg_net_long": -0.112,
+        "avg_net_short": -0.008
+      },
+      "test": {
+        "n": 52,
+        "up_rate": 38.5,
+        "avg_f30": -0.244,
+        "median_f30": -0.569,
+        "big_up_rate": 26.9,
+        "big_down_rate": 51.9,
+        "pf_long": 0.73,
+        "pf_short": 1.38,
+        "avg_net_long": -0.304,
+        "avg_net_short": 0.184
+      },
+      "examples": [
+        "Anupam Rasayan India Limited has informed the Exchange regarding a press release dated Jun 12, 2025, titled \"Anupam Rasayan Signs Master Purchase Agreement with",
+        "Acme Solar Holdings Limited has informed the Exchange regarding a press release dated Jun 20, 2025, titled \"ACME Solar signs PPA with NHPC for 250 MW FDRE proje",
+        "Acme Solar Holdings Limited has informed the Exchange regarding a press release dated Jun 23, 2025, titled \"ACME Solar Holdings secures Rs 1,072 crore refinanci"
+      ]
+    },
+    {
+      "standard": "GOVERNANCE | NO_WORD_BIAS | price flat",
+      "event_type": "GOVERNANCE",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "flat",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 578,
+        "up_rate": 49.1,
+        "avg_f30": 0.008,
+        "median_f30": 0.0,
+        "big_up_rate": 13.3,
+        "big_down_rate": 13.7,
+        "pf_long": 1.03,
+        "pf_short": 0.97,
+        "avg_net_long": -0.052,
+        "avg_net_short": -0.068
+      },
+      "test": {
+        "n": 413,
+        "up_rate": 47.7,
+        "avg_f30": -0.012,
+        "median_f30": -0.016,
+        "big_up_rate": 11.1,
+        "big_down_rate": 11.1,
+        "pf_long": 0.95,
+        "pf_short": 1.06,
+        "avg_net_long": -0.072,
+        "avg_net_short": -0.048
+      },
+      "examples": [
+        "Archean Chemical Industries Limited has informed the Exchange regarding Proceedings of Annual General Meeting held on Jun 02, 2025",
+        "Angel One Limited has informed the Exchange regarding Grant of Options.",
+        "Ajanta Pharma Limited has informed the Exchange about Shareholders Meeting- AGM on 17th July 2025"
+      ]
+    },
+    {
+      "standard": "MNA | POSITIVE_WORDS | price flat",
+      "event_type": "MNA",
+      "polarity": "POSITIVE_WORDS",
+      "jump_bucket": "flat",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 122,
+        "up_rate": 46.7,
+        "avg_f30": -0.012,
+        "median_f30": 0.0,
+        "big_up_rate": 12.3,
+        "big_down_rate": 13.1,
+        "pf_long": 0.93,
+        "pf_short": 1.07,
+        "avg_net_long": -0.072,
+        "avg_net_short": -0.048
+      },
+      "test": {
+        "n": 84,
+        "up_rate": 51.2,
+        "avg_f30": 0.093,
+        "median_f30": 0.023,
+        "big_up_rate": 19.0,
+        "big_down_rate": 8.3,
+        "pf_long": 1.75,
+        "pf_short": 0.57,
+        "avg_net_long": 0.033,
+        "avg_net_short": -0.153
+      },
+      "examples": [
+        "JM Financial Limited has Submitted to the Exchange a copy of detailed public statement in terms of Regulations 3(1) and 4 read with Regulations 13(4), 14(3) and",
+        "Wheels India Limited has informed the Exchange about formation of wholly owned subsidiary viz., WIL Europe GmbH",
+        "Share India Securities Limited has informed the Exchange that the Company has additionally acquired 12,25,490 equity shares of Rs. 10/- each aggregating to Rs. "
+      ]
+    },
+    {
+      "standard": "DIVIDEND | POSITIVE_WORDS | price already_up_0.3-1",
+      "event_type": "DIVIDEND",
+      "polarity": "POSITIVE_WORDS",
+      "jump_bucket": "already_up_0.3-1",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 49,
+        "up_rate": 53.1,
+        "avg_f30": -0.011,
+        "median_f30": 0.11,
+        "big_up_rate": 28.6,
+        "big_down_rate": 28.6,
+        "pf_long": 0.98,
+        "pf_short": 1.02,
+        "avg_net_long": -0.071,
+        "avg_net_short": -0.049
+      },
+      "test": {
+        "n": 53,
+        "up_rate": 24.5,
+        "avg_f30": -0.332,
+        "median_f30": -0.456,
+        "big_up_rate": 18.9,
+        "big_down_rate": 47.2,
+        "pf_long": 0.52,
+        "pf_short": 1.91,
+        "avg_net_long": -0.392,
+        "avg_net_short": 0.272
+      },
+      "examples": [
+        "Eveready Industries India Limited has informed the Exchange that Record date for the purpose of Dividend & Meeting is 29-Jul-2025.",
+        "SRF Limited has informed the Exchange that Board of Directors at its meeting held on July 23, 2025, declared Interim Dividend of Rs. 4.00 per equity share.",
+        "Varun Beverages Limited has informed the Exchange that Record date for the purpose of Dividend is 02-Aug-2025."
+      ]
+    },
+    {
+      "standard": "MGMT | NO_WORD_BIAS | price flat",
+      "event_type": "MGMT",
+      "polarity": "NO_WORD_BIAS",
+      "jump_bucket": "flat",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 362,
+        "up_rate": 44.8,
+        "avg_f30": 0.001,
+        "median_f30": -0.029,
+        "big_up_rate": 15.2,
+        "big_down_rate": 11.6,
+        "pf_long": 1.01,
+        "pf_short": 0.99,
+        "avg_net_long": -0.059,
+        "avg_net_short": -0.061
+      },
+      "test": {
+        "n": 240,
+        "up_rate": 52.5,
+        "avg_f30": -0.052,
+        "median_f30": 0.021,
+        "big_up_rate": 14.6,
+        "big_down_rate": 10.8,
+        "pf_long": 0.78,
+        "pf_short": 1.28,
+        "avg_net_long": -0.112,
+        "avg_net_short": -0.008
+      },
+      "examples": [
+        "Ashok Leyland Limited has informed the Exchange regarding Appointment of Mr. Sven Christoph Ennerst (DIN: 10942860) as an Additional Director (Non-Executive, In",
+        "Afcons Infrastructure Limited has informed the Exchange regarding Appointment of Mr. Dimitrius D'Mello as Senior Management Personnel of the company w.e.f. Jun ",
+        "Affle 3i Limited has informed the Exchange regarding Change in Director(s) of the company."
+      ]
+    }
+  ],
+  "sector_standards": [
+    {
+      "standard": "EARNINGS in FINANCIALS sector",
+      "event_type": "EARNINGS",
+      "sector_group": "FINANCIALS",
+      "direction": "UP",
+      "train": {
+        "n": 46,
+        "up_rate": 60.9,
+        "avg_f30": 0.761,
+        "median_f30": 0.654,
+        "big_up_rate": 54.3,
+        "big_down_rate": 28.3,
+        "pf_long": 2.79,
+        "pf_short": 0.36,
+        "avg_net_long": 0.701,
+        "avg_net_short": -0.821
+      },
+      "test": {
+        "n": 30,
+        "up_rate": 56.7,
+        "avg_f30": 0.551,
+        "median_f30": 0.38,
+        "big_up_rate": 43.3,
+        "big_down_rate": 30.0,
+        "pf_long": 1.99,
+        "pf_short": 0.5,
+        "avg_net_long": 0.491,
+        "avg_net_short": -0.611
+      },
+      "examples": [
+        "CRISIL Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025.",
+        "Mahindra & Mahindra Financial Services Limited has submitted to the Exchange - Outcome of Board meeting - Unaudited standalone and consolidated financial result"
+      ]
+    },
+    {
+      "standard": "EARNINGS in INDUSTRIAL sector",
+      "event_type": "EARNINGS",
+      "sector_group": "INDUSTRIAL",
+      "direction": "DOWN",
+      "train": {
+        "n": 149,
+        "up_rate": 38.9,
+        "avg_f30": -0.346,
+        "median_f30": -0.318,
+        "big_up_rate": 22.8,
+        "big_down_rate": 43.6,
+        "pf_long": 0.62,
+        "pf_short": 1.6,
+        "avg_net_long": -0.406,
+        "avg_net_short": 0.286
+      },
+      "test": {
+        "n": 107,
+        "up_rate": 54.2,
+        "avg_f30": 0.11,
+        "median_f30": 0.055,
+        "big_up_rate": 40.2,
+        "big_down_rate": 33.6,
+        "pf_long": 1.14,
+        "pf_short": 0.88,
+        "avg_net_long": 0.05,
+        "avg_net_short": -0.17
+      },
+      "examples": [
+        "The Exchange had sought clarification from Aether Industries Limited for the quarter ended 31-Mar-2025 with respect to Regulation 33 of the SEBI (Listing Obliga",
+        "Atul Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025."
+      ]
+    },
+    {
+      "standard": "MGMT in OTHER sector",
+      "event_type": "MGMT",
+      "sector_group": "OTHER",
+      "direction": "DOWN",
+      "train": {
+        "n": 91,
+        "up_rate": 37.4,
+        "avg_f30": -0.33,
+        "median_f30": -0.143,
+        "big_up_rate": 9.9,
+        "big_down_rate": 19.8,
+        "pf_long": 0.29,
+        "pf_short": 3.43,
+        "avg_net_long": -0.39,
+        "avg_net_short": 0.27
+      },
+      "test": {
+        "n": 54,
+        "up_rate": 51.9,
+        "avg_f30": 0.044,
+        "median_f30": 0.013,
+        "big_up_rate": 9.3,
+        "big_down_rate": 11.1,
+        "pf_long": 1.18,
+        "pf_short": 0.85,
+        "avg_net_long": -0.016,
+        "avg_net_short": -0.104
+      },
+      "examples": [
+        "Wendt (India) Limited has informed the Exchange regarding Resignation of Mr. Ninad Gadgil as Executive Director & CEO of the company w.e.f. September 15, 2025.",
+        "Kansai Nerolac Paints Limited has informed the Exchange about change in Key Managerial Personnel."
+      ]
+    },
+    {
+      "standard": "EARNINGS in METALS sector",
+      "event_type": "EARNINGS",
+      "sector_group": "METALS",
+      "direction": "DOWN",
+      "train": {
+        "n": 56,
+        "up_rate": 42.9,
+        "avg_f30": -0.387,
+        "median_f30": -0.246,
+        "big_up_rate": 28.6,
+        "big_down_rate": 37.5,
+        "pf_long": 0.56,
+        "pf_short": 1.79,
+        "avg_net_long": -0.447,
+        "avg_net_short": 0.327
+      },
+      "test": {
+        "n": 21,
+        "up_rate": 47.6,
+        "avg_f30": -1.128,
+        "median_f30": -0.269,
+        "big_up_rate": 33.3,
+        "big_down_rate": 47.6,
+        "pf_long": 0.27,
+        "pf_short": 3.64,
+        "avg_net_long": -1.188,
+        "avg_net_short": 1.068
+      },
+      "examples": [
+        "Hindustan Zinc Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025.",
+        "APL Apollo Tubes Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025."
+      ]
+    },
+    {
+      "standard": "EARNINGS in HEALTHCARE sector",
+      "event_type": "EARNINGS",
+      "sector_group": "HEALTHCARE",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 104,
+        "up_rate": 49.0,
+        "avg_f30": 0.279,
+        "median_f30": -0.032,
+        "big_up_rate": 37.5,
+        "big_down_rate": 34.6,
+        "pf_long": 1.34,
+        "pf_short": 0.75,
+        "avg_net_long": 0.219,
+        "avg_net_short": -0.339
+      },
+      "test": {
+        "n": 58,
+        "up_rate": 51.7,
+        "avg_f30": 0.101,
+        "median_f30": 0.089,
+        "big_up_rate": 31.0,
+        "big_down_rate": 41.4,
+        "pf_long": 1.1,
+        "pf_short": 0.91,
+        "avg_net_long": 0.041,
+        "avg_net_short": -0.161
+      },
+      "examples": [
+        "The Exchange has sought clarification from Alkem Laboratories Limited for the quarter ended 31-Mar-2025 with respect to Regulation 33 of the SEBI (Listing Oblig",
+        "Indoco Remedies Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025."
+      ]
+    },
+    {
+      "standard": "GOVERNANCE in OTHER sector",
+      "event_type": "GOVERNANCE",
+      "sector_group": "OTHER",
+      "direction": "DOWN",
+      "train": {
+        "n": 135,
+        "up_rate": 44.4,
+        "avg_f30": -0.216,
+        "median_f30": -0.027,
+        "big_up_rate": 13.3,
+        "big_down_rate": 26.7,
+        "pf_long": 0.55,
+        "pf_short": 1.81,
+        "avg_net_long": -0.276,
+        "avg_net_short": 0.156
+      },
+      "test": {
+        "n": 76,
+        "up_rate": 36.8,
+        "avg_f30": -0.202,
+        "median_f30": -0.085,
+        "big_up_rate": 15.8,
+        "big_down_rate": 21.1,
+        "pf_long": 0.52,
+        "pf_short": 1.91,
+        "avg_net_long": -0.262,
+        "avg_net_short": 0.142
+      },
+      "examples": [
+        "Angel One Limited has informed the Exchange regarding Grant of Options.",
+        "Aditya Birla Sun Life AMC Limited has informed the Exchange regarding allotment of 22,377 Equity Shares pursuant to the Employee Stock Option Scheme of the Comp"
+      ]
+    },
+    {
+      "standard": "EARNINGS in OTHER sector",
+      "event_type": "EARNINGS",
+      "sector_group": "OTHER",
+      "direction": "DOWN",
+      "train": {
+        "n": 87,
+        "up_rate": 43.7,
+        "avg_f30": -0.262,
+        "median_f30": -0.077,
+        "big_up_rate": 24.1,
+        "big_down_rate": 31.0,
+        "pf_long": 0.66,
+        "pf_short": 1.52,
+        "avg_net_long": -0.322,
+        "avg_net_short": 0.202
+      },
+      "test": {
+        "n": 55,
+        "up_rate": 38.2,
+        "avg_f30": -0.173,
+        "median_f30": -0.159,
+        "big_up_rate": 27.3,
+        "big_down_rate": 38.2,
+        "pf_long": 0.81,
+        "pf_short": 1.23,
+        "avg_net_long": -0.233,
+        "avg_net_short": 0.113
+      },
+      "examples": [
+        "We refer to our intimation dated July 15, 2025, wherein the Company has informed stock exchanges about audited financial results of the Company for the quarter ",
+        "Wendt (India) Limited has informed the Exchange regarding a press release dated July 21, 2025, titled \"Unaudited financial results for the quarter ended June 30"
+      ]
+    },
+    {
+      "standard": "DIVIDEND in OTHER sector",
+      "event_type": "DIVIDEND",
+      "sector_group": "OTHER",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 40,
+        "up_rate": 60.0,
+        "avg_f30": -0.363,
+        "median_f30": 0.126,
+        "big_up_rate": 27.5,
+        "big_down_rate": 27.5,
+        "pf_long": 0.56,
+        "pf_short": 1.78,
+        "avg_net_long": -0.423,
+        "avg_net_short": 0.303
+      },
+      "test": {
+        "n": 35,
+        "up_rate": 51.4,
+        "avg_f30": 0.125,
+        "median_f30": 0.011,
+        "big_up_rate": 25.7,
+        "big_down_rate": 31.4,
+        "pf_long": 1.37,
+        "pf_short": 0.73,
+        "avg_net_long": 0.065,
+        "avg_net_short": -0.185
+      },
+      "examples": [
+        "Relaxo Footwears Limited has informed the Exchange regarding 'Communication to Shareholders - Intimation On Tax Deduction On Dividend'.",
+        "Godfrey Phillips India Limited has informed the Exchange about Intimation to Shareholders about TDS on Dividend for FY 2024-25"
+      ]
+    },
+    {
+      "standard": "DIVIDEND in INDUSTRIAL sector",
+      "event_type": "DIVIDEND",
+      "sector_group": "INDUSTRIAL",
+      "direction": "DOWN",
+      "train": {
+        "n": 44,
+        "up_rate": 31.8,
+        "avg_f30": -0.346,
+        "median_f30": -0.197,
+        "big_up_rate": 11.4,
+        "big_down_rate": 31.8,
+        "pf_long": 0.41,
+        "pf_short": 2.43,
+        "avg_net_long": -0.406,
+        "avg_net_short": 0.286
+      },
+      "test": {
+        "n": 62,
+        "up_rate": 29.0,
+        "avg_f30": -0.47,
+        "median_f30": -0.188,
+        "big_up_rate": 9.7,
+        "big_down_rate": 37.1,
+        "pf_long": 0.23,
+        "pf_short": 4.34,
+        "avg_net_long": -0.53,
+        "avg_net_short": 0.41
+      },
+      "examples": [
+        "Eveready Industries India Limited has informed the Exchange that Record date for the purpose of Dividend & Meeting is 29-Jul-2025.",
+        "Bharat Heavy Electricals Limited has informed the Exchange regarding 'Intimation of revised dates of 61st Annual General Meeting of BHEL & Record Date for Final"
+      ]
+    },
+    {
+      "standard": "PRESS in OTHER sector",
+      "event_type": "PRESS",
+      "sector_group": "OTHER",
+      "direction": "UP",
+      "train": {
+        "n": 153,
+        "up_rate": 56.2,
+        "avg_f30": 0.148,
+        "median_f30": 0.045,
+        "big_up_rate": 20.9,
+        "big_down_rate": 8.5,
+        "pf_long": 1.68,
+        "pf_short": 0.6,
+        "avg_net_long": 0.088,
+        "avg_net_short": -0.208
+      },
+      "test": {
+        "n": 101,
+        "up_rate": 45.5,
+        "avg_f30": -0.085,
+        "median_f30": -0.019,
+        "big_up_rate": 10.9,
+        "big_down_rate": 18.8,
+        "pf_long": 0.72,
+        "pf_short": 1.39,
+        "avg_net_long": -0.145,
+        "avg_net_short": 0.025
+      },
+      "examples": [
+        "Adani Enterprises Limited has informed the Exchange regarding a press release dated Jun 03, 2025, titled \"Adani Airports clinches USD 750 Mn Global Financing to",
+        "Adani Enterprises Limited has informed the Exchange regarding a press release dated Jun 23, 2025, titled \"Adani Commissions India s First Off-Grid Green Hydroge"
+      ]
+    },
+    {
+      "standard": "ORDER_WIN in INDUSTRIAL sector",
+      "event_type": "ORDER_WIN",
+      "sector_group": "INDUSTRIAL",
+      "direction": "UP",
+      "train": {
+        "n": 128,
+        "up_rate": 50.0,
+        "avg_f30": 0.144,
+        "median_f30": 0.004,
+        "big_up_rate": 16.4,
+        "big_down_rate": 13.3,
+        "pf_long": 1.77,
+        "pf_short": 0.57,
+        "avg_net_long": 0.084,
+        "avg_net_short": -0.204
+      },
+      "test": {
+        "n": 90,
+        "up_rate": 38.9,
+        "avg_f30": 0.032,
+        "median_f30": -0.06,
+        "big_up_rate": 15.6,
+        "big_down_rate": 21.1,
+        "pf_long": 1.11,
+        "pf_short": 0.9,
+        "avg_net_long": -0.028,
+        "avg_net_short": -0.092
+      },
+      "examples": [
+        "Anupam Rasayan India Limited has informed the Exchange regarding a press release dated Jun 12, 2025, titled \"Anupam Rasayan Signs LOI with with E Lyte Innovatio",
+        "Ashoka Buildcon Limited has informed the Exchange about Execution of Contract Agreement with Government of Guyana, Public Works Department"
+      ]
+    },
+    {
+      "standard": "PRESS in INDUSTRIAL sector",
+      "event_type": "PRESS",
+      "sector_group": "INDUSTRIAL",
+      "direction": "DOWN",
+      "train": {
+        "n": 197,
+        "up_rate": 43.7,
+        "avg_f30": -0.112,
+        "median_f30": -0.035,
+        "big_up_rate": 14.2,
+        "big_down_rate": 16.2,
+        "pf_long": 0.65,
+        "pf_short": 1.55,
+        "avg_net_long": -0.172,
+        "avg_net_short": 0.052
+      },
+      "test": {
+        "n": 136,
+        "up_rate": 47.1,
+        "avg_f30": 0.136,
+        "median_f30": 0.0,
+        "big_up_rate": 20.6,
+        "big_down_rate": 11.0,
+        "pf_long": 1.68,
+        "pf_short": 0.6,
+        "avg_net_long": 0.076,
+        "avg_net_short": -0.196
+      },
+      "examples": [
+        "Anupam Rasayan India Limited has informed the Exchange regarding a press release dated Jun 12, 2025, titled \"Anupam Rasayan Signs Master Purchase Agreement with",
+        "Ashoka Buildcon Limited has informed the Exchange about General Updates"
+      ]
+    },
+    {
+      "standard": "MGMT in INDUSTRIAL sector",
+      "event_type": "MGMT",
+      "sector_group": "INDUSTRIAL",
+      "direction": "DOWN",
+      "train": {
+        "n": 134,
+        "up_rate": 44.0,
+        "avg_f30": -0.131,
+        "median_f30": -0.044,
+        "big_up_rate": 15.7,
+        "big_down_rate": 17.2,
+        "pf_long": 0.65,
+        "pf_short": 1.54,
+        "avg_net_long": -0.191,
+        "avg_net_short": 0.071
+      },
+      "test": {
+        "n": 89,
+        "up_rate": 43.8,
+        "avg_f30": -0.054,
+        "median_f30": -0.036,
+        "big_up_rate": 19.1,
+        "big_down_rate": 14.6,
+        "pf_long": 0.8,
+        "pf_short": 1.26,
+        "avg_net_long": -0.114,
+        "avg_net_short": -0.006
+      },
+      "examples": [
+        "Afcons Infrastructure Limited has informed the Exchange regarding Appointment of Mr. Dimitrius D'Mello as Senior Management Personnel of the company w.e.f. Jun ",
+        "Schneider Electric Infrastructure Limited has informed the Exchange regarding Resignation of Ms Suparna Banerjee Bhattacharyya as Chief Financial Officer of the"
+      ]
+    },
+    {
+      "standard": "REGULATORY in IT sector",
+      "event_type": "REGULATORY",
+      "sector_group": "IT",
+      "direction": "UP",
+      "train": {
+        "n": 43,
+        "up_rate": 67.4,
+        "avg_f30": 0.217,
+        "median_f30": 0.309,
+        "big_up_rate": 2.3,
+        "big_down_rate": 4.7,
+        "pf_long": 4.94,
+        "pf_short": 0.2,
+        "avg_net_long": 0.157,
+        "avg_net_short": -0.277
+      },
+      "test": {
+        "n": 29,
+        "up_rate": 48.3,
+        "avg_f30": -0.025,
+        "median_f30": -0.031,
+        "big_up_rate": 10.3,
+        "big_down_rate": 13.8,
+        "pf_long": 0.91,
+        "pf_short": 1.1,
+        "avg_net_long": -0.085,
+        "avg_net_short": -0.035
+      },
+      "examples": [
+        "Allied Digital Services Limited has informed the Exchange regarding 'as per attachment'.",
+        "LTIMindtree Limited has informed the Exchange regarding 'Details of Authorized officials under Regulation 30(5) of SEBI LODR'."
+      ]
+    },
+    {
+      "standard": "EARNINGS in AUTO sector",
+      "event_type": "EARNINGS",
+      "sector_group": "AUTO",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 94,
+        "up_rate": 40.4,
+        "avg_f30": 0.146,
+        "median_f30": -0.133,
+        "big_up_rate": 26.6,
+        "big_down_rate": 36.2,
+        "pf_long": 1.2,
+        "pf_short": 0.83,
+        "avg_net_long": 0.086,
+        "avg_net_short": -0.206
+      },
+      "test": {
+        "n": 65,
+        "up_rate": 44.6,
+        "avg_f30": 0.024,
+        "median_f30": -0.108,
+        "big_up_rate": 27.7,
+        "big_down_rate": 40.0,
+        "pf_long": 1.02,
+        "pf_short": 0.98,
+        "avg_net_long": -0.036,
+        "avg_net_short": -0.084
+      },
+      "examples": [
+        "The Exchange has sought clarification from Asahi India Glass Limited for the quarter ended 31-Mar-2025 with respect to Regulation 33 of the SEBI (Listing Obliga",
+        "Maharashtra Scooters Limited has submitted to the Exchange, the un-audited financial results for the period ended 30 June 2025."
+      ]
+    },
+    {
+      "standard": "MGMT in CONSUMER sector",
+      "event_type": "MGMT",
+      "sector_group": "CONSUMER",
+      "direction": "DOWN",
+      "train": {
+        "n": 50,
+        "up_rate": 42.0,
+        "avg_f30": -0.187,
+        "median_f30": -0.037,
+        "big_up_rate": 14.0,
+        "big_down_rate": 8.0,
+        "pf_long": 0.44,
+        "pf_short": 2.28,
+        "avg_net_long": -0.247,
+        "avg_net_short": 0.127
+      },
+      "test": {
+        "n": 38,
+        "up_rate": 60.5,
+        "avg_f30": 0.263,
+        "median_f30": 0.077,
+        "big_up_rate": 21.1,
+        "big_down_rate": 10.5,
+        "pf_long": 2.63,
+        "pf_short": 0.38,
+        "avg_net_long": 0.203,
+        "avg_net_short": -0.323
+      },
+      "examples": [
+        "Cupid Limited has informed the Exchange regarding a press release dated July 18, 2025, titled \"Mr. Aditya Kumar Halwasiya, Chairman and Managing Director of Cup",
+        "The Board of Directors at their meeting held today inter-alia considered and approved appointment of Mr. Pankaj Madan as a Chief Financial Officer (CFO) and Key"
+      ]
+    },
+    {
+      "standard": "OTHER in FINANCIALS sector",
+      "event_type": "OTHER",
+      "sector_group": "FINANCIALS",
+      "direction": "UP",
+      "train": {
+        "n": 48,
+        "up_rate": 58.3,
+        "avg_f30": 0.174,
+        "median_f30": 0.048,
+        "big_up_rate": 25.0,
+        "big_down_rate": 12.5,
+        "pf_long": 2.2,
+        "pf_short": 0.46,
+        "avg_net_long": 0.114,
+        "avg_net_short": -0.234
+      },
+      "test": {
+        "n": 26,
+        "up_rate": 26.9,
+        "avg_f30": -0.165,
+        "median_f30": -0.188,
+        "big_up_rate": 3.8,
+        "big_down_rate": 15.4,
+        "pf_long": 0.39,
+        "pf_short": 2.58,
+        "avg_net_long": -0.225,
+        "avg_net_short": 0.105
+      },
+      "examples": [
+        "Please find attach integrated financial filing",
+        "State Bank of India has informed the Exchange about Utilisation of Funds"
+      ]
+    },
+    {
+      "standard": "ORDER_WIN in IT sector",
+      "event_type": "ORDER_WIN",
+      "sector_group": "IT",
+      "direction": "UP",
+      "train": {
+        "n": 42,
+        "up_rate": 54.8,
+        "avg_f30": 0.183,
+        "median_f30": 0.057,
+        "big_up_rate": 16.7,
+        "big_down_rate": 14.3,
+        "pf_long": 1.72,
+        "pf_short": 0.58,
+        "avg_net_long": 0.123,
+        "avg_net_short": -0.243
+      },
+      "test": {
+        "n": 12,
+        "up_rate": 50.0,
+        "avg_f30": 0.307,
+        "median_f30": 0.098,
+        "big_up_rate": 25.0,
+        "big_down_rate": 25.0,
+        "pf_long": 1.79,
+        "pf_short": 0.56,
+        "avg_net_long": 0.247,
+        "avg_net_short": -0.367
+      },
+      "examples": [
+        "Kernex Microsystems (India) Limited has informed the Exchange about Bagging/Receiving of orders/contracts",
+        "Bharat Electronics Limited has informed the Exchange about Awarding of order(s)/contract(s)"
+      ]
+    },
+    {
+      "standard": "GOVERNANCE in HEALTHCARE sector",
+      "event_type": "GOVERNANCE",
+      "sector_group": "HEALTHCARE",
+      "direction": "UP",
+      "train": {
+        "n": 77,
+        "up_rate": 55.8,
+        "avg_f30": 0.134,
+        "median_f30": 0.045,
+        "big_up_rate": 31.2,
+        "big_down_rate": 16.9,
+        "pf_long": 1.33,
+        "pf_short": 0.75,
+        "avg_net_long": 0.074,
+        "avg_net_short": -0.194
+      },
+      "test": {
+        "n": 40,
+        "up_rate": 52.5,
+        "avg_f30": -0.114,
+        "median_f30": 0.025,
+        "big_up_rate": 25.0,
+        "big_down_rate": 20.0,
+        "pf_long": 0.7,
+        "pf_short": 1.43,
+        "avg_net_long": -0.174,
+        "avg_net_short": 0.054
+      },
+      "examples": [
+        "Ajanta Pharma Limited has informed the Exchange about Shareholders Meeting- AGM on 17th July 2025",
+        "Cipla Limited has informed the Exchange regarding Outcome of Board Meeting held on July 25, 2025."
+      ]
+    },
+    {
+      "standard": "PRESS in HEALTHCARE sector",
+      "event_type": "PRESS",
+      "sector_group": "HEALTHCARE",
+      "direction": "UP",
+      "train": {
+        "n": 118,
+        "up_rate": 66.1,
+        "avg_f30": 0.108,
+        "median_f30": 0.104,
+        "big_up_rate": 17.8,
+        "big_down_rate": 8.5,
+        "pf_long": 1.58,
+        "pf_short": 0.63,
+        "avg_net_long": 0.048,
+        "avg_net_short": -0.168
+      },
+      "test": {
+        "n": 60,
+        "up_rate": 60.0,
+        "avg_f30": 0.144,
+        "median_f30": 0.125,
+        "big_up_rate": 23.3,
+        "big_down_rate": 16.7,
+        "pf_long": 1.67,
+        "pf_short": 0.6,
+        "avg_net_long": 0.084,
+        "avg_net_short": -0.204
+      },
+      "examples": [
+        "Cipla Limited has informed the Exchange regarding a press release dated July 25, 2025, titled \"Press Release\".",
+        "Biocon Limited has informed the Exchange regarding a press release dated July 28, 2025, titled \"Biocon Foundation and IISc Commemorate World Head & Neck Cancer "
+      ]
+    },
+    {
+      "standard": "REGULATORY in HEALTHCARE sector",
+      "event_type": "REGULATORY",
+      "sector_group": "HEALTHCARE",
+      "direction": "DOWN",
+      "train": {
+        "n": 50,
+        "up_rate": 36.0,
+        "avg_f30": -0.144,
+        "median_f30": -0.11,
+        "big_up_rate": 12.0,
+        "big_down_rate": 14.0,
+        "pf_long": 0.51,
+        "pf_short": 1.97,
+        "avg_net_long": -0.204,
+        "avg_net_short": 0.084
+      },
+      "test": {
+        "n": 61,
+        "up_rate": 32.8,
+        "avg_f30": -0.107,
+        "median_f30": -0.115,
+        "big_up_rate": 14.8,
+        "big_down_rate": 21.3,
+        "pf_long": 0.65,
+        "pf_short": 1.55,
+        "avg_net_long": -0.167,
+        "avg_net_short": 0.047
+      },
+      "examples": [
+        "Alkem Laboratories Limited has informed the Exchange about Action(s) initiated or orders passed",
+        "Alembic Pharmaceuticals Limited has informed the Exchange that it has received Establishment Inspection Report (EIR) for its API-III Facility at Karakhadi"
+      ]
+    },
+    {
+      "standard": "REGULATORY in AUTO sector",
+      "event_type": "REGULATORY",
+      "sector_group": "AUTO",
+      "direction": "UP",
+      "train": {
+        "n": 46,
+        "up_rate": 54.3,
+        "avg_f30": 0.137,
+        "median_f30": 0.047,
+        "big_up_rate": 15.2,
+        "big_down_rate": 10.9,
+        "pf_long": 1.92,
+        "pf_short": 0.52,
+        "avg_net_long": 0.077,
+        "avg_net_short": -0.197
+      },
+      "test": {
+        "n": 58,
+        "up_rate": 46.6,
+        "avg_f30": 0.086,
+        "median_f30": -0.015,
+        "big_up_rate": 8.6,
+        "big_down_rate": 3.4,
+        "pf_long": 1.93,
+        "pf_short": 0.52,
+        "avg_net_long": 0.026,
+        "avg_net_short": -0.146
+      },
+      "examples": [
+        "Ashok Leyland Limited has informed the Exchange regarding Notice of 76th Annual General Meeting to be held on August 14, 2025",
+        "Ather Energy Limited has informed the Exchange about the order passed by Office of the Assistant Commissioner (Tamil Nadu State tax Authority), Nungambakkam, Ce"
+      ]
+    },
+    {
+      "standard": "GOVERNANCE in INDUSTRIAL sector",
+      "event_type": "GOVERNANCE",
+      "sector_group": "INDUSTRIAL",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 86,
+        "up_rate": 46.5,
+        "avg_f30": 0.083,
+        "median_f30": -0.012,
+        "big_up_rate": 22.1,
+        "big_down_rate": 23.3,
+        "pf_long": 1.15,
+        "pf_short": 0.87,
+        "avg_net_long": 0.023,
+        "avg_net_short": -0.143
+      },
+      "test": {
+        "n": 74,
+        "up_rate": 55.4,
+        "avg_f30": -0.149,
+        "median_f30": 0.04,
+        "big_up_rate": 14.9,
+        "big_down_rate": 23.0,
+        "pf_long": 0.62,
+        "pf_short": 1.62,
+        "avg_net_long": -0.209,
+        "avg_net_short": 0.089
+      },
+      "examples": [
+        "Alkyl Amines Chemicals Limited has submitted the Exchange a copy Srutinizers report of Annual General Meeting held on July 01, 2025. Further, the company has in",
+        "Jubilant Ingrevia Limited has informed the Exchange that Record date for the purpose of Intimation od Record date for maturity of Commercial Papers is 15-Sep-20"
+      ]
+    },
+    {
+      "standard": "PRESS in FINANCIALS sector",
+      "event_type": "PRESS",
+      "sector_group": "FINANCIALS",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 63,
+        "up_rate": 49.2,
+        "avg_f30": -0.09,
+        "median_f30": 0.0,
+        "big_up_rate": 6.3,
+        "big_down_rate": 14.3,
+        "pf_long": 0.62,
+        "pf_short": 1.61,
+        "avg_net_long": -0.15,
+        "avg_net_short": 0.03
+      },
+      "test": {
+        "n": 48,
+        "up_rate": 39.6,
+        "avg_f30": -0.001,
+        "median_f30": -0.046,
+        "big_up_rate": 4.2,
+        "big_down_rate": 4.2,
+        "pf_long": 0.99,
+        "pf_short": 1.01,
+        "avg_net_long": -0.061,
+        "avg_net_short": -0.059
+      },
+      "examples": [
+        "Amendment to Code of practices and procedures for fair disclosure of unpublished price sensitive information of the Bank ( the Fair Disclosure Code ) - Revised",
+        "Motilal Oswal Financial Services Limited has informed the Exchange regarding a press release dated July 24, 2025, titled \"Press Release on the Financial & Opera"
+      ]
+    },
+    {
+      "standard": "GOVERNANCE in AUTO sector",
+      "event_type": "GOVERNANCE",
+      "sector_group": "AUTO",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 65,
+        "up_rate": 50.8,
+        "avg_f30": -0.082,
+        "median_f30": 0.066,
+        "big_up_rate": 23.1,
+        "big_down_rate": 24.6,
+        "pf_long": 0.89,
+        "pf_short": 1.13,
+        "avg_net_long": -0.142,
+        "avg_net_short": 0.022
+      },
+      "test": {
+        "n": 32,
+        "up_rate": 50.0,
+        "avg_f30": 0.21,
+        "median_f30": 0.064,
+        "big_up_rate": 21.9,
+        "big_down_rate": 15.6,
+        "pf_long": 1.49,
+        "pf_short": 0.67,
+        "avg_net_long": 0.15,
+        "avg_net_short": -0.27
+      },
+      "examples": [
+        "Ashok Leyland Limited has informed the Exchange regarding 'Reconstitution of the Committees of the Board'.",
+        "MRF Limited has informed the Exchange about Annual General Meeting and Record date"
+      ]
+    },
+    {
+      "standard": "RATING in INDUSTRIAL sector",
+      "event_type": "RATING",
+      "sector_group": "INDUSTRIAL",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 46,
+        "up_rate": 45.7,
+        "avg_f30": 0.096,
+        "median_f30": -0.015,
+        "big_up_rate": 10.9,
+        "big_down_rate": 10.9,
+        "pf_long": 1.55,
+        "pf_short": 0.64,
+        "avg_net_long": 0.036,
+        "avg_net_short": -0.156
+      },
+      "test": {
+        "n": 33,
+        "up_rate": 51.5,
+        "avg_f30": 0.0,
+        "median_f30": 0.013,
+        "big_up_rate": 3.0,
+        "big_down_rate": 3.0,
+        "pf_long": 1.0,
+        "pf_short": 1.0,
+        "avg_net_long": -0.06,
+        "avg_net_short": -0.06
+      },
+      "examples": [
+        "Disclosure of Credit Rating",
+        "SHREE CEMENT LIMITED has informed the Exchange about Credit Rating"
+      ]
+    },
+    {
+      "standard": "PRESS in AUTO sector",
+      "event_type": "PRESS",
+      "sector_group": "AUTO",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 106,
+        "up_rate": 50.9,
+        "avg_f30": 0.062,
+        "median_f30": 0.027,
+        "big_up_rate": 14.2,
+        "big_down_rate": 8.5,
+        "pf_long": 1.31,
+        "pf_short": 0.76,
+        "avg_net_long": 0.002,
+        "avg_net_short": -0.122
+      },
+      "test": {
+        "n": 87,
+        "up_rate": 42.5,
+        "avg_f30": 0.015,
+        "median_f30": -0.036,
+        "big_up_rate": 9.2,
+        "big_down_rate": 17.2,
+        "pf_long": 1.05,
+        "pf_short": 0.95,
+        "avg_net_long": -0.045,
+        "avg_net_short": -0.075
+      },
+      "examples": [
+        "Ashok Leyland Limited has informed the Exchange about General Updates",
+        "Ashok Leyland Limited has informed the Exchange about Newspaper Advertisement"
+      ]
+    },
+    {
+      "standard": "GOVERNANCE in CONSUMER sector",
+      "event_type": "GOVERNANCE",
+      "sector_group": "CONSUMER",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 56,
+        "up_rate": 57.1,
+        "avg_f30": 0.08,
+        "median_f30": 0.041,
+        "big_up_rate": 25.0,
+        "big_down_rate": 19.6,
+        "pf_long": 1.19,
+        "pf_short": 0.84,
+        "avg_net_long": 0.02,
+        "avg_net_short": -0.14
+      },
+      "test": {
+        "n": 37,
+        "up_rate": 56.8,
+        "avg_f30": 0.271,
+        "median_f30": 0.08,
+        "big_up_rate": 27.0,
+        "big_down_rate": 8.1,
+        "pf_long": 2.32,
+        "pf_short": 0.43,
+        "avg_net_long": 0.211,
+        "avg_net_short": -0.331
+      },
+      "examples": [
+        "Indo Rama Synthetics (India) Limited has informed the Exchange about Shareholders meeting",
+        "Outcome of the Board Meeting: Divestment / Monetization of stakes in Symphony AU Pty Limited"
+      ]
+    },
+    {
+      "standard": "PRESS in ENERGY sector",
+      "event_type": "PRESS",
+      "sector_group": "ENERGY",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 55,
+        "up_rate": 40.0,
+        "avg_f30": -0.078,
+        "median_f30": -0.03,
+        "big_up_rate": 9.1,
+        "big_down_rate": 12.7,
+        "pf_long": 0.62,
+        "pf_short": 1.6,
+        "avg_net_long": -0.138,
+        "avg_net_short": 0.018
+      },
+      "test": {
+        "n": 41,
+        "up_rate": 46.3,
+        "avg_f30": -0.077,
+        "median_f30": -0.038,
+        "big_up_rate": 9.8,
+        "big_down_rate": 12.2,
+        "pf_long": 0.64,
+        "pf_short": 1.57,
+        "avg_net_long": -0.137,
+        "avg_net_short": 0.017
+      },
+      "examples": [
+        "Adani Green Energy Limited has informed the Exchange about Incorporation of a Step-down Subsidiary Company",
+        "Acme Solar Holdings Limited has informed the Exchange regarding a press release dated Jun 20, 2025, titled \"ACME Solar signs PPA with NHPC for 250 MW FDRE proje"
+      ]
+    },
+    {
+      "standard": "PRESS in REALTY_MEDIA sector",
+      "event_type": "PRESS",
+      "sector_group": "REALTY_MEDIA",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 58,
+        "up_rate": 60.3,
+        "avg_f30": 0.073,
+        "median_f30": 0.062,
+        "big_up_rate": 8.6,
+        "big_down_rate": 10.3,
+        "pf_long": 1.52,
+        "pf_short": 0.66,
+        "avg_net_long": 0.013,
+        "avg_net_short": -0.133
+      },
+      "test": {
+        "n": 27,
+        "up_rate": 51.9,
+        "avg_f30": 0.022,
+        "median_f30": 0.016,
+        "big_up_rate": 11.1,
+        "big_down_rate": 11.1,
+        "pf_long": 1.13,
+        "pf_short": 0.89,
+        "avg_net_long": -0.038,
+        "avg_net_short": -0.082
+      },
+      "examples": [
+        "Aditya Birla Real Estate Limited has informed the Exchange regarding a press release dated Jun 09, 2025, titled \"Press release of Birla Estates Private Limited\"",
+        "Sterlite Technologies Limited has informed the Exchange regarding a press release dated July 17, 2025, titled \"STL leads the way in sustainable optical fibre ma"
+      ]
+    },
+    {
+      "standard": "OTHER in IT sector",
+      "event_type": "OTHER",
+      "sector_group": "IT",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 98,
+        "up_rate": 42.9,
+        "avg_f30": 0.055,
+        "median_f30": -0.044,
+        "big_up_rate": 11.2,
+        "big_down_rate": 7.1,
+        "pf_long": 1.35,
+        "pf_short": 0.74,
+        "avg_net_long": -0.005,
+        "avg_net_short": -0.115
+      },
+      "test": {
+        "n": 57,
+        "up_rate": 38.6,
+        "avg_f30": -0.159,
+        "median_f30": -0.045,
+        "big_up_rate": 5.3,
+        "big_down_rate": 10.5,
+        "pf_long": 0.43,
+        "pf_short": 2.34,
+        "avg_net_long": -0.219,
+        "avg_net_short": 0.099
+      },
+      "examples": [
+        "Affle 3i Limited has informed the Exchange regarding 'equity shares under Affle (India) Limited Employee Stock Option Scheme, 2021'.",
+        "Infosys Limited has informed the Exchange regarding 'Infosys and Telstra International Collaborate to Advance Technology Leadership'."
+      ]
+    },
+    {
+      "standard": "MGMT in HEALTHCARE sector",
+      "event_type": "MGMT",
+      "sector_group": "HEALTHCARE",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 42,
+        "up_rate": 42.9,
+        "avg_f30": 0.073,
+        "median_f30": -0.043,
+        "big_up_rate": 11.9,
+        "big_down_rate": 14.3,
+        "pf_long": 1.38,
+        "pf_short": 0.73,
+        "avg_net_long": 0.013,
+        "avg_net_short": -0.133
+      },
+      "test": {
+        "n": 35,
+        "up_rate": 54.3,
+        "avg_f30": -0.192,
+        "median_f30": 0.154,
+        "big_up_rate": 25.7,
+        "big_down_rate": 22.9,
+        "pf_long": 0.69,
+        "pf_short": 1.45,
+        "avg_net_long": -0.252,
+        "avg_net_short": 0.132
+      },
+      "examples": [
+        "Alkem Laboratories Limited has informed the Exchange regarding Change in Director(s) of the company.",
+        "Alembic Pharmaceuticals Limited has informed the Exchange about change in Management"
+      ]
+    },
+    {
+      "standard": "OTHER in METALS sector",
+      "event_type": "OTHER",
+      "sector_group": "METALS",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 48,
+        "up_rate": 37.5,
+        "avg_f30": -0.066,
+        "median_f30": -0.111,
+        "big_up_rate": 10.4,
+        "big_down_rate": 22.9,
+        "pf_long": 0.73,
+        "pf_short": 1.37,
+        "avg_net_long": -0.126,
+        "avg_net_short": 0.006
+      },
+      "test": {
+        "n": 26,
+        "up_rate": 26.9,
+        "avg_f30": -0.269,
+        "median_f30": -0.101,
+        "big_up_rate": 3.8,
+        "big_down_rate": 19.2,
+        "pf_long": 0.2,
+        "pf_short": 5.1,
+        "avg_net_long": -0.329,
+        "avg_net_short": 0.209
+      },
+      "examples": [
+        "APL Apollo Tubes Limited has informed the Exchange regarding 'Intimation of Issuance Of Commercial Paper(S) Of Rs 400 Crores'.",
+        "APL Apollo Tubes Limited has informed the Exchange regarding ''Intimation of Issuance Of Commercial Paper(S) Of Rs 100 Crores'."
+      ]
+    },
+    {
+      "standard": "OTHER in ENERGY sector",
+      "event_type": "OTHER",
+      "sector_group": "ENERGY",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 41,
+        "up_rate": 43.9,
+        "avg_f30": -0.067,
+        "median_f30": -0.056,
+        "big_up_rate": 4.9,
+        "big_down_rate": 22.0,
+        "pf_long": 0.74,
+        "pf_short": 1.35,
+        "avg_net_long": -0.127,
+        "avg_net_short": 0.007
+      },
+      "test": {
+        "n": 14,
+        "up_rate": 42.9,
+        "avg_f30": -0.018,
+        "median_f30": -0.028,
+        "big_up_rate": 14.3,
+        "big_down_rate": 14.3,
+        "pf_long": 0.88,
+        "pf_short": 1.13,
+        "avg_net_long": -0.078,
+        "avg_net_short": -0.042
+      },
+      "examples": [
+        "Adani Power Limited has informed the Exchange regarding Corrigendum to the Disclosure.",
+        "Chennai Petroleum Corporation Limited has informed the Exchange regarding '59th ANNUAL GENERAL MEETING OF THE COMPANY FOR THE YEAR 2024-25'."
+      ]
+    },
+    {
+      "standard": "OTHER in HEALTHCARE sector",
+      "event_type": "OTHER",
+      "sector_group": "HEALTHCARE",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 60,
+        "up_rate": 41.7,
+        "avg_f30": -0.052,
+        "median_f30": -0.038,
+        "big_up_rate": 10.0,
+        "big_down_rate": 10.0,
+        "pf_long": 0.78,
+        "pf_short": 1.29,
+        "avg_net_long": -0.112,
+        "avg_net_short": -0.008
+      },
+      "test": {
+        "n": 29,
+        "up_rate": 55.2,
+        "avg_f30": 0.158,
+        "median_f30": 0.034,
+        "big_up_rate": 17.2,
+        "big_down_rate": 10.3,
+        "pf_long": 1.95,
+        "pf_short": 0.51,
+        "avg_net_long": 0.098,
+        "avg_net_short": -0.218
+      },
+      "examples": [
+        "Alembic Pharmaceuticals Limited has informed the Exchange regarding 'Submission of BRSR for the FY 2024-25'.",
+        "IPCA Laboratories Limited has informed the Exchange regarding ''.Intimation to shareholder s whose e-mail addresses are not registered with the Company/Deposito"
+      ]
+    },
+    {
+      "standard": "REGULATORY in OTHER sector",
+      "event_type": "REGULATORY",
+      "sector_group": "OTHER",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 81,
+        "up_rate": 50.6,
+        "avg_f30": 0.043,
+        "median_f30": 0.004,
+        "big_up_rate": 14.8,
+        "big_down_rate": 6.2,
+        "pf_long": 1.27,
+        "pf_short": 0.79,
+        "avg_net_long": -0.017,
+        "avg_net_short": -0.103
+      },
+      "test": {
+        "n": 106,
+        "up_rate": 50.0,
+        "avg_f30": 0.006,
+        "median_f30": 0.005,
+        "big_up_rate": 10.4,
+        "big_down_rate": 9.4,
+        "pf_long": 1.04,
+        "pf_short": 0.97,
+        "avg_net_long": -0.054,
+        "avg_net_short": -0.066
+      },
+      "examples": [
+        "360 ONE WAM LIMITED has intimated the Exchange on a disclosure under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 20",
+        "Aptus Value Housing Finance India Limited has Submitted to the Exchange a copy of Disclosure under Regulation 31(4) of the Securities and Exchange Board of Indi"
+      ]
+    },
+    {
+      "standard": "REGULATORY in CONSUMER sector",
+      "event_type": "REGULATORY",
+      "sector_group": "CONSUMER",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 77,
+        "up_rate": 42.9,
+        "avg_f30": 0.041,
+        "median_f30": -0.083,
+        "big_up_rate": 15.6,
+        "big_down_rate": 7.8,
+        "pf_long": 1.22,
+        "pf_short": 0.82,
+        "avg_net_long": -0.019,
+        "avg_net_short": -0.101
+      },
+      "test": {
+        "n": 70,
+        "up_rate": 48.6,
+        "avg_f30": 0.138,
+        "median_f30": 0.0,
+        "big_up_rate": 12.9,
+        "big_down_rate": 8.6,
+        "pf_long": 1.9,
+        "pf_short": 0.53,
+        "avg_net_long": 0.078,
+        "avg_net_short": -0.198
+      },
+      "examples": [
+        "ITC Hotels Limited has informed the Exchange regarding Notice of Annual General Meeting to be held on August 11, 2025",
+        "Bombay Dyeing & Mfg Company Limited has informed the Exchange regarding Notice of Annual General Meeting to be held on August 13, 2025"
+      ]
+    },
+    {
+      "standard": "EARNINGS in CONSUMER sector",
+      "event_type": "EARNINGS",
+      "sector_group": "CONSUMER",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 76,
+        "up_rate": 59.2,
+        "avg_f30": -0.034,
+        "median_f30": 0.234,
+        "big_up_rate": 46.1,
+        "big_down_rate": 28.9,
+        "pf_long": 0.96,
+        "pf_short": 1.05,
+        "avg_net_long": -0.094,
+        "avg_net_short": -0.026
+      },
+      "test": {
+        "n": 49,
+        "up_rate": 49.0,
+        "avg_f30": -0.258,
+        "median_f30": 0.0,
+        "big_up_rate": 36.7,
+        "big_down_rate": 38.8,
+        "pf_long": 0.76,
+        "pf_short": 1.32,
+        "avg_net_long": -0.318,
+        "avg_net_short": 0.198
+      },
+      "examples": [
+        "Vardhman Textiles Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025.",
+        "Colgate Palmolive (India) Limited has submitted to the Exchange, the financial results for the period ended Jun 30, 2025."
+      ]
+    },
+    {
+      "standard": "OTHER in CONSUMER sector",
+      "event_type": "OTHER",
+      "sector_group": "CONSUMER",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 43,
+        "up_rate": 48.8,
+        "avg_f30": 0.045,
+        "median_f30": -0.015,
+        "big_up_rate": 9.3,
+        "big_down_rate": 11.6,
+        "pf_long": 1.35,
+        "pf_short": 0.74,
+        "avg_net_long": -0.015,
+        "avg_net_short": -0.105
+      },
+      "test": {
+        "n": 31,
+        "up_rate": 35.5,
+        "avg_f30": -0.256,
+        "median_f30": -0.079,
+        "big_up_rate": 3.2,
+        "big_down_rate": 12.9,
+        "pf_long": 0.25,
+        "pf_short": 4.06,
+        "avg_net_long": -0.316,
+        "avg_net_short": 0.196
+      },
+      "examples": [
+        "The Indian Hotels Company Limited has informed the Exchange regarding ' 'Adoption of revised IHCL Code of Corporate Disclosure Practices'",
+        "Vardhman Textiles Limited has informed the Exchange regarding 'Demat Report for the month ended July, 2025.'."
+      ]
+    },
+    {
+      "standard": "REGULATORY in METALS sector",
+      "event_type": "REGULATORY",
+      "sector_group": "METALS",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 40,
+        "up_rate": 37.5,
+        "avg_f30": -0.045,
+        "median_f30": -0.024,
+        "big_up_rate": 12.5,
+        "big_down_rate": 12.5,
+        "pf_long": 0.82,
+        "pf_short": 1.21,
+        "avg_net_long": -0.105,
+        "avg_net_short": -0.015
+      },
+      "test": {
+        "n": 46,
+        "up_rate": 43.5,
+        "avg_f30": -0.008,
+        "median_f30": -0.036,
+        "big_up_rate": 8.7,
+        "big_down_rate": 8.7,
+        "pf_long": 0.95,
+        "pf_short": 1.05,
+        "avg_net_long": -0.068,
+        "avg_net_short": -0.052
+      },
+      "examples": [
+        "Surya Roshni Limited has informed the Exchange about Bagging/Receiving of orders/contracts amounted to Rs.174.78 crores (with GST)",
+        "Vedanta Limited has informed the Exchange about Action(s) taken or orders passed"
+      ]
+    },
+    {
+      "standard": "OTHER in AUTO sector",
+      "event_type": "OTHER",
+      "sector_group": "AUTO",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 101,
+        "up_rate": 49.5,
+        "avg_f30": 0.028,
+        "median_f30": -0.02,
+        "big_up_rate": 13.9,
+        "big_down_rate": 17.8,
+        "pf_long": 1.11,
+        "pf_short": 0.9,
+        "avg_net_long": -0.032,
+        "avg_net_short": -0.088
+      },
+      "test": {
+        "n": 41,
+        "up_rate": 39.0,
+        "avg_f30": -0.139,
+        "median_f30": -0.087,
+        "big_up_rate": 19.5,
+        "big_down_rate": 31.7,
+        "pf_long": 0.68,
+        "pf_short": 1.48,
+        "avg_net_long": -0.199,
+        "avg_net_short": 0.079
+      },
+      "examples": [
+        "Ashok Leyland Limited has informed the Exchange regarding Monthly Business Updates for the month of June 2025",
+        "CEAT Limited has informed the Exchange about Loss of Share Certificate(s)."
+      ]
+    },
+    {
+      "standard": "PRESS in CONSUMER sector",
+      "event_type": "PRESS",
+      "sector_group": "CONSUMER",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 122,
+        "up_rate": 46.7,
+        "avg_f30": 0.019,
+        "median_f30": -0.018,
+        "big_up_rate": 17.2,
+        "big_down_rate": 15.6,
+        "pf_long": 1.08,
+        "pf_short": 0.93,
+        "avg_net_long": -0.041,
+        "avg_net_short": -0.079
+      },
+      "test": {
+        "n": 82,
+        "up_rate": 47.6,
+        "avg_f30": -0.016,
+        "median_f30": -0.022,
+        "big_up_rate": 13.4,
+        "big_down_rate": 20.7,
+        "pf_long": 0.94,
+        "pf_short": 1.07,
+        "avg_net_long": -0.076,
+        "avg_net_short": -0.044
+      },
+      "examples": [
+        "Allied Blenders and Distillers Limited has informed the Exchange regarding a press release dated Jun 06, 2025, titled \" ICONiQ White Retains Crown of World s Fa",
+        "Press Release Russian Standard Vodka spreads its wings in India with ABD Maestro"
+      ]
+    },
+    {
+      "standard": "PRESS in METALS sector",
+      "event_type": "PRESS",
+      "sector_group": "METALS",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 99,
+        "up_rate": 46.5,
+        "avg_f30": 0.021,
+        "median_f30": -0.007,
+        "big_up_rate": 21.2,
+        "big_down_rate": 15.2,
+        "pf_long": 1.09,
+        "pf_short": 0.92,
+        "avg_net_long": -0.039,
+        "avg_net_short": -0.081
+      },
+      "test": {
+        "n": 60,
+        "up_rate": 38.3,
+        "avg_f30": -0.056,
+        "median_f30": -0.08,
+        "big_up_rate": 13.3,
+        "big_down_rate": 11.7,
+        "pf_long": 0.82,
+        "pf_short": 1.22,
+        "avg_net_long": -0.116,
+        "avg_net_short": -0.004
+      },
+      "examples": [
+        "APL Apollo Tubes Limited has informed the Exchange regarding a press release dated July 01, 2025, titled \"Q1FY26 Sales Volume\".",
+        "Hindustan Zinc Limited has informed the Exchange regarding a press release dated July 18, 2025, titled \"Hindustan Zinc Limited, the World's Largest Integrated Z"
+      ]
+    },
+    {
+      "standard": "OTHER in INDUSTRIAL sector",
+      "event_type": "OTHER",
+      "sector_group": "INDUSTRIAL",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 155,
+        "up_rate": 43.2,
+        "avg_f30": 0.016,
+        "median_f30": -0.029,
+        "big_up_rate": 12.9,
+        "big_down_rate": 12.9,
+        "pf_long": 1.08,
+        "pf_short": 0.92,
+        "avg_net_long": -0.044,
+        "avg_net_short": -0.076
+      },
+      "test": {
+        "n": 77,
+        "up_rate": 40.3,
+        "avg_f30": -0.104,
+        "median_f30": -0.131,
+        "big_up_rate": 15.6,
+        "big_down_rate": 22.1,
+        "pf_long": 0.7,
+        "pf_short": 1.43,
+        "avg_net_long": -0.164,
+        "avg_net_short": 0.044
+      },
+      "examples": [
+        "Walchandnagar Industries Limited has submitted to the Exchange, Structural Digital Database for the period ended June 30, 2025",
+        "Jubilant Ingrevia Limited has informed the Exchange about Utilisation of Funds"
+      ]
+    },
+    {
+      "standard": "MGMT in FINANCIALS sector",
+      "event_type": "MGMT",
+      "sector_group": "FINANCIALS",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 57,
+        "up_rate": 38.6,
+        "avg_f30": -0.019,
+        "median_f30": -0.032,
+        "big_up_rate": 14.0,
+        "big_down_rate": 15.8,
+        "pf_long": 0.89,
+        "pf_short": 1.12,
+        "avg_net_long": -0.079,
+        "avg_net_short": -0.041
+      },
+      "test": {
+        "n": 23,
+        "up_rate": 69.6,
+        "avg_f30": 0.242,
+        "median_f30": 0.23,
+        "big_up_rate": 26.1,
+        "big_down_rate": 0.0,
+        "pf_long": 5.45,
+        "pf_short": 0.18,
+        "avg_net_long": 0.182,
+        "avg_net_short": -0.302
+      },
+      "examples": [
+        "Axis Bank Limited has informed the Exchange about change in Management",
+        "Axis Bank Limited has informed the Exchange regarding Change in Director(s) of the company."
+      ]
+    },
+    {
+      "standard": "GOVERNANCE in FINANCIALS sector",
+      "event_type": "GOVERNANCE",
+      "sector_group": "FINANCIALS",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 95,
+        "up_rate": 45.3,
+        "avg_f30": -0.014,
+        "median_f30": -0.035,
+        "big_up_rate": 7.4,
+        "big_down_rate": 11.6,
+        "pf_long": 0.92,
+        "pf_short": 1.08,
+        "avg_net_long": -0.074,
+        "avg_net_short": -0.046
+      },
+      "test": {
+        "n": 60,
+        "up_rate": 41.7,
+        "avg_f30": -0.054,
+        "median_f30": -0.058,
+        "big_up_rate": 3.3,
+        "big_down_rate": 6.7,
+        "pf_long": 0.67,
+        "pf_short": 1.48,
+        "avg_net_long": -0.114,
+        "avg_net_short": -0.006
+      },
+      "examples": [
+        "ICICI Bank Limited has informed the Exchange regarding Allotment of 71031 Shares.",
+        "Axis Bank Limited has informed the Exchange regarding Allotment of 53263 Shares."
+      ]
+    },
+    {
+      "standard": "PRESS in IT sector",
+      "event_type": "PRESS",
+      "sector_group": "IT",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 151,
+        "up_rate": 49.7,
+        "avg_f30": -0.011,
+        "median_f30": 0.0,
+        "big_up_rate": 7.9,
+        "big_down_rate": 12.6,
+        "pf_long": 0.94,
+        "pf_short": 1.06,
+        "avg_net_long": -0.071,
+        "avg_net_short": -0.049
+      },
+      "test": {
+        "n": 115,
+        "up_rate": 44.3,
+        "avg_f30": -0.094,
+        "median_f30": -0.039,
+        "big_up_rate": 8.7,
+        "big_down_rate": 15.7,
+        "pf_long": 0.62,
+        "pf_short": 1.62,
+        "avg_net_long": -0.154,
+        "avg_net_short": 0.034
+      },
+      "examples": [
+        "R Systems International Limited has informed the Exchange regarding 'Press Release titled R Systems Announces Strategic Adoption of Cursor to Embed AI into Ever",
+        "Intellect Design Arena Limited has informed the Exchange regarding a press release dated July 23, 2025, titled \"Large Destiny Deal Win: A Tier 1 Canadian Bank S"
+      ]
+    },
+    {
+      "standard": "OTHER in OTHER sector",
+      "event_type": "OTHER",
+      "sector_group": "OTHER",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 141,
+        "up_rate": 48.9,
+        "avg_f30": -0.011,
+        "median_f30": -0.007,
+        "big_up_rate": 10.6,
+        "big_down_rate": 13.5,
+        "pf_long": 0.95,
+        "pf_short": 1.05,
+        "avg_net_long": -0.071,
+        "avg_net_short": -0.049
+      },
+      "test": {
+        "n": 57,
+        "up_rate": 54.4,
+        "avg_f30": 0.166,
+        "median_f30": 0.032,
+        "big_up_rate": 19.3,
+        "big_down_rate": 15.8,
+        "pf_long": 1.68,
+        "pf_short": 0.6,
+        "avg_net_long": 0.106,
+        "avg_net_short": -0.226
+      },
+      "examples": [
+        "Angel One Limited has informed the Exchange regarding Monthly Business Updates for the month of June 2025",
+        "Timken India Limited has informed the Exchange regarding 'Business Responsibility and Sustainability Report for FY 2024-25'."
+      ]
+    },
+    {
+      "standard": "APPROVAL in HEALTHCARE sector",
+      "event_type": "APPROVAL",
+      "sector_group": "HEALTHCARE",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 60,
+        "up_rate": 45.0,
+        "avg_f30": -0.008,
+        "median_f30": -0.054,
+        "big_up_rate": 15.0,
+        "big_down_rate": 21.7,
+        "pf_long": 0.97,
+        "pf_short": 1.03,
+        "avg_net_long": -0.068,
+        "avg_net_short": -0.052
+      },
+      "test": {
+        "n": 20,
+        "up_rate": 45.0,
+        "avg_f30": -0.036,
+        "median_f30": -0.016,
+        "big_up_rate": 25.0,
+        "big_down_rate": 25.0,
+        "pf_long": 0.88,
+        "pf_short": 1.14,
+        "avg_net_long": -0.096,
+        "avg_net_short": -0.024
+      },
+      "examples": [
+        "Alkem Laboratories Limited has informed the Exchange about Intimation of approval for the application for reclassification of certain members of Promoter Group ",
+        "Lupin Limited has informed the Exchange regarding a press release dated July 24, 2025, titled \"Lupin Receives US FDA Approvals for Liraglutide and Glucagon Inje"
+      ]
+    },
+    {
+      "standard": "REGULATORY in INDUSTRIAL sector",
+      "event_type": "REGULATORY",
+      "sector_group": "INDUSTRIAL",
+      "direction": "NEUTRAL",
+      "train": {
+        "n": 150,
+        "up_rate": 47.3,
+        "avg_f30": 0.003,
+        "median_f30": -0.045,
+        "big_up_rate": 14.0,
+        "big_down_rate": 14.7,
+        "pf_long": 1.01,
+        "pf_short": 0.99,
+        "avg_net_long": -0.057,
+        "avg_net_short": -0.063
+      },
+      "test": {
+        "n": 153,
+        "up_rate": 46.4,
+        "avg_f30": 0.041,
+        "median_f30": -0.049,
+        "big_up_rate": 12.4,
+        "big_down_rate": 11.8,
+        "pf_long": 1.26,
+        "pf_short": 0.8,
+        "avg_net_long": -0.019,
+        "avg_net_short": -0.101
+      },
+      "examples": [
+        "Intimation under Regulation 30 of the SEBI (LODR) Regulations, 2015- corrigendum to Letter of Acceptance from Brihanmumbai Municipal Corporation (BMC)",
+        "Ashoka Buildcon Limited has informed the Exchange about Disclosure of information under Regulation 30 of the SEBI (LODR) Regulations, 2015"
+      ]
+    }
+  ]
+}

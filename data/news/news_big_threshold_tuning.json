@@ -1,0 +1,24 @@
+{
+  "full": {
+    "threshold": 0.31,
+    "val_f1": 0.6361,
+    "test": {
+      "accuracy": 0.6941,
+      "precision": 0.5748,
+      "recall": 0.7332,
+      "f1": 0.6444,
+      "auc": 0.7812
+    }
+  },
+  "basic": {
+    "threshold": 0.15,
+    "val_f1": 0.6262,
+    "test": {
+      "accuracy": 0.7063,
+      "precision": 0.5926,
+      "recall": 0.7143,
+      "f1": 0.6478,
+      "auc": 0.7779
+    }
+  }
+}

@@ -1,0 +1,554 @@
+{
+  "generatedAt": "2026-10-04T06:12:52.948Z",
+  "label": "SETUP STRUCTURE STUDY — SCALPING (READ-ONLY)",
+  "evidence": "DEVELOPMENT CORPUS (discovery tapes) — NOT Phase 5A independent validation",
+  "readOnly": true,
+  "data": {
+    "kind": "ticks",
+    "days": [
+      "2026-09-28",
+      "2026-09-29",
+      "2026-09-30",
+      "2026-10-01"
+    ],
+    "ticks": 16134718,
+    "symbolsPerDay": {
+      "2026-09-28": 938,
+      "2026-09-29": 967,
+      "2026-09-30": 1404,
+      "2026-10-01": 1145
+    }
+  },
+  "constants": {
+    "IMP_MS": 60000,
+    "IMP_MIN": 0.15,
+    "EXT_MS": 20000,
+    "EXT_MIN": 0.3,
+    "SHORT_MS": 10000,
+    "BURST_MS": 5000,
+    "BURST_MIN": 0.1,
+    "PULL_LO": 0.25,
+    "PULL_HI": 0.7,
+    "COMP_MS": 60000,
+    "COMP_BASE_MS": 300000,
+    "COMP_RATIO": 0.5,
+    "COMP_MAX": 0.4,
+    "FAIL_LOOK_MS": 10000,
+    "FAIL_MIN": 0.1,
+    "HIST_MS": 360000,
+    "COOLDOWN_MS": 15000,
+    "AT_EXTREME_PCT": 0.05
+  },
+  "outcome": {
+    "horizonsMs": [
+      30000,
+      60000,
+      120000,
+      300000
+    ],
+    "primaryHorizonMs": 60000,
+    "riskPct": 0.2,
+    "costPct": 0.05,
+    "maxHoldMs": 300000,
+    "targetR": 1
+  },
+  "results": {
+    "S1_CONTINUATION_PULLBACK": {
+      "trades": 109993,
+      "wins": 51351,
+      "losses": 58642,
+      "winRate": 0.4668569818079332,
+      "grossPF": 1.0026056941909371,
+      "netPF": 0.5108577509334663,
+      "avgForwardPct": 0.00018728411909812155,
+      "avgNetPct": -0.049812715880905564,
+      "expectancyR": 0.0009364205954906276,
+      "netExpectancyR": -0.24906357940450888,
+      "avgMFE": 0.2968493135257374,
+      "avgMAE": -0.2893776618684996,
+      "maxAdversePct": -24.21331566743956,
+      "maxDrawdownR": 27395.250289440148,
+      "maxDrawdownRPerTrade": 0.2490635794045089,
+      "avgTimeToMFEMs": 182152.0519597088,
+      "avgTimeToTargetMs": 158618.70114382074,
+      "holdMs": 60000,
+      "long": {
+        "trades": 51387,
+        "winRate": 0.45340261155545175,
+        "netExpectancyR": -0.24741058174072078
+      },
+      "short": {
+        "trades": 58606,
+        "winRate": 0.47865406272395317,
+        "netExpectancyR": -0.25051296327218703
+      },
+      "lateEntries": 7901,
+      "lateShare": 0.07183184384460829,
+      "costSensitivity": [
+        {
+          "costPct": 0,
+          "netExpectancyR": 0.0009364205954906077
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": -0.09906357940450938
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": -0.24906357940450938
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.4990635794045094
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -0.9990635794045094
+        }
+      ],
+      "perSession": {
+        "2026-09-28": 19785,
+        "2026-09-29": 27986,
+        "2026-09-30": 42130,
+        "2026-10-01": 20092
+      },
+      "byHour": {
+        "9": {
+          "trades": 28800,
+          "winRate": 0.4816666666666667,
+          "netExpectancyR": -0.2400012104077593
+        },
+        "10": {
+          "trades": 22855,
+          "winRate": 0.4605994311966747,
+          "netExpectancyR": -0.25232661669350076
+        },
+        "11": {
+          "trades": 14051,
+          "winRate": 0.4770478969468365,
+          "netExpectancyR": -0.22493253648870926
+        },
+        "12": {
+          "trades": 13839,
+          "winRate": 0.4637618325023484,
+          "netExpectancyR": -0.2446355612880893
+        },
+        "13": {
+          "trades": 11258,
+          "winRate": 0.457363652513768,
+          "netExpectancyR": -0.25186662460754367
+        },
+        "14": {
+          "trades": 14966,
+          "winRate": 0.45549913136442605,
+          "netExpectancyR": -0.2724502025817551
+        },
+        "15": {
+          "trades": 4224,
+          "winRate": 0.4415246212121212,
+          "netExpectancyR": -0.2976438945615023
+        }
+      },
+      "setupFrequencyPerSymbolSession": 24.69533004041311
+    },
+    "S2_EXTENSION_REVERSAL": {
+      "trades": 8368,
+      "wins": 4420,
+      "losses": 3948,
+      "winRate": 0.5282026768642447,
+      "grossPF": 1.0461023575158894,
+      "netPF": 0.7458387659310499,
+      "avgForwardPct": 0.006684001200489918,
+      "avgNetPct": -0.04331599879951029,
+      "expectancyR": 0.033420006002449675,
+      "netExpectancyR": -0.2165799939975513,
+      "avgMFE": 0.5596876726571892,
+      "avgMAE": -0.5679210608482098,
+      "maxAdversePct": -24.17218543046358,
+      "maxDrawdownR": 1904.2544269161515,
+      "maxDrawdownRPerTrade": 0.22756386554925329,
+      "avgTimeToMFEMs": 172921.9895375872,
+      "avgTimeToTargetMs": 86269.2200071839,
+      "holdMs": 60000,
+      "long": {
+        "trades": 3627,
+        "winRate": 0.5249517507582023,
+        "netExpectancyR": -0.21095852028833742
+      },
+      "short": {
+        "trades": 4741,
+        "winRate": 0.5306897279055052,
+        "netExpectancyR": -0.22088058145659198
+      },
+      "lateEntries": 669,
+      "lateShare": 0.07994741873804971,
+      "costSensitivity": [
+        {
+          "costPct": 0,
+          "netExpectancyR": 0.03342000600244959
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": -0.06657999399755041
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": -0.2165799939975504
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.4665799939975504
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -0.9665799939975503
+        }
+      ],
+      "perSession": {
+        "2026-09-28": 1434,
+        "2026-09-29": 1676,
+        "2026-09-30": 3864,
+        "2026-10-01": 1394
+      },
+      "byHour": {
+        "9": {
+          "trades": 2757,
+          "winRate": 0.5204932898077621,
+          "netExpectancyR": -0.23234349401599905
+        },
+        "10": {
+          "trades": 1574,
+          "winRate": 0.5641677255400254,
+          "netExpectancyR": -0.15369269557240467
+        },
+        "11": {
+          "trades": 997,
+          "winRate": 0.5336008024072216,
+          "netExpectancyR": -0.2427401710855385
+        },
+        "12": {
+          "trades": 930,
+          "winRate": 0.5075268817204301,
+          "netExpectancyR": -0.39526129741639643
+        },
+        "13": {
+          "trades": 811,
+          "winRate": 0.5413070283600493,
+          "netExpectancyR": -0.13292680704758875
+        },
+        "14": {
+          "trades": 976,
+          "winRate": 0.5081967213114754,
+          "netExpectancyR": -0.2202730568530655
+        },
+        "15": {
+          "trades": 323,
+          "winRate": 0.4891640866873065,
+          "netExpectancyR": 0.007854573483863873
+        }
+      },
+      "setupFrequencyPerSymbolSession": 1.878760664571172
+    },
+    "S3_COMPRESSION_EXPANSION": {
+      "trades": 90480,
+      "wins": 32070,
+      "losses": 58410,
+      "winRate": 0.35444297082228116,
+      "grossPF": 0.636393094569103,
+      "netPF": 0.3179235570742993,
+      "avgForwardPct": -0.029831243837055616,
+      "avgNetPct": -0.07983124383706615,
+      "expectancyR": -0.14915621918527697,
+      "netExpectancyR": -0.39915621918527466,
+      "avgMFE": 0.22303687229487704,
+      "avgMAE": -0.2717954341218909,
+      "maxAdversePct": -18.203309692671397,
+      "maxDrawdownR": 36116.13870725185,
+      "maxDrawdownRPerTrade": 0.3991615683825359,
+      "avgTimeToMFEMs": 209116.50535548505,
+      "avgTimeToTargetMs": 207640.17673128523,
+      "holdMs": 60000,
+      "long": {
+        "trades": 42030,
+        "winRate": 0.35527004520580535,
+        "netExpectancyR": -0.3824522876809021
+      },
+      "short": {
+        "trades": 48450,
+        "winRate": 0.3537254901960784,
+        "netExpectancyR": -0.41364675047792526
+      },
+      "lateEntries": 4231,
+      "lateShare": 0.046761715296198055,
+      "costSensitivity": [
+        {
+          "costPct": 0,
+          "netExpectancyR": -0.14915621918527808
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": -0.24915621918527808
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": -0.39915621918527805
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.6491562191852781
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -1.1491562191852782
+        }
+      ],
+      "perSession": {
+        "2026-09-28": 19139,
+        "2026-09-29": 25950,
+        "2026-09-30": 33807,
+        "2026-10-01": 11584
+      },
+      "byHour": {
+        "9": {
+          "trades": 24377,
+          "winRate": 0.39541370964433686,
+          "netExpectancyR": -0.3730403580797973
+        },
+        "10": {
+          "trades": 21113,
+          "winRate": 0.3525789797754938,
+          "netExpectancyR": -0.3938654830566047
+        },
+        "11": {
+          "trades": 12091,
+          "winRate": 0.34215532214043504,
+          "netExpectancyR": -0.4027303064396745
+        },
+        "12": {
+          "trades": 11011,
+          "winRate": 0.3348469712106076,
+          "netExpectancyR": -0.39187246187524644
+        },
+        "13": {
+          "trades": 8128,
+          "winRate": 0.3154527559055118,
+          "netExpectancyR": -0.4243125478517705
+        },
+        "14": {
+          "trades": 11111,
+          "winRate": 0.33462334623346235,
+          "netExpectancyR": -0.4337252281370993
+        },
+        "15": {
+          "trades": 2649,
+          "winRate": 0.3325783314458286,
+          "netExpectancyR": -0.473429500776738
+        }
+      },
+      "setupFrequencyPerSymbolSession": 20.31432420296363
+    },
+    "S4_FAILED_MOVE": {
+      "trades": 224409,
+      "wins": 82288,
+      "losses": 142121,
+      "winRate": 0.3666876105682036,
+      "grossPF": 0.6459214155793748,
+      "netPF": 0.3422507179816804,
+      "avgForwardPct": -0.03179423307484084,
+      "avgNetPct": -0.08179423307482271,
+      "expectancyR": -0.15897116537420175,
+      "netExpectancyR": -0.4089711653742049,
+      "avgMFE": 0.2515986156930007,
+      "avgMAE": -0.31253270537143585,
+      "maxAdversePct": -24.418604651162802,
+      "maxDrawdownR": 91815.76732082001,
+      "maxDrawdownRPerTrade": 0.4091447638945854,
+      "avgTimeToMFEMs": 195204.82794587838,
+      "avgTimeToTargetMs": 179569.67041985865,
+      "holdMs": 60000,
+      "long": {
+        "trades": 112357,
+        "winRate": 0.36583390442963054,
+        "netExpectancyR": -0.3866371814671054
+      },
+      "short": {
+        "trades": 112052,
+        "winRate": 0.367543640452647,
+        "netExpectancyR": -0.43136594128048283
+      },
+      "lateEntries": 37837,
+      "lateShare": 0.1686073196707797,
+      "costSensitivity": [
+        {
+          "costPct": 0,
+          "netExpectancyR": -0.1589711653742042
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": -0.25897116537420417
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": -0.40897116537420425
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.6589711653742042
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -1.158971165374204
+        }
+      ],
+      "perSession": {
+        "2026-09-28": 45170,
+        "2026-09-29": 61649,
+        "2026-09-30": 84209,
+        "2026-10-01": 33381
+      },
+      "byHour": {
+        "9": {
+          "trades": 56059,
+          "winRate": 0.4070354447992294,
+          "netExpectancyR": -0.40685275170500546
+        },
+        "10": {
+          "trades": 46189,
+          "winRate": 0.3767347203879712,
+          "netExpectancyR": -0.38638552327116027
+        },
+        "11": {
+          "trades": 29650,
+          "winRate": 0.3506239460370995,
+          "netExpectancyR": -0.40757850185390515
+        },
+        "12": {
+          "trades": 29571,
+          "winRate": 0.3435798586452944,
+          "netExpectancyR": -0.4078899051053885
+        },
+        "13": {
+          "trades": 25255,
+          "winRate": 0.3267867748960602,
+          "netExpectancyR": -0.43610364248414
+        },
+        "14": {
+          "trades": 29315,
+          "winRate": 0.3464096878731025,
+          "netExpectancyR": -0.41967091681746665
+        },
+        "15": {
+          "trades": 8370,
+          "winRate": 0.3709677419354839,
+          "netExpectancyR": -0.43720735089327106
+        }
+      },
+      "setupFrequencyPerSymbolSession": 50.383700044903456
+    },
+    "S5_EXTENDED_NO_CHASE": {
+      "trades": 54255,
+      "wins": 18645,
+      "losses": 35610,
+      "winRate": 0.34365496267625106,
+      "grossPF": 0.5939128246882691,
+      "netPF": 0.40528812905993944,
+      "avgForwardPct": -0.06357014665325589,
+      "avgNetPct": -0.11357014665326949,
+      "expectancyR": -0.3178507332662796,
+      "netExpectancyR": -0.5678507332662739,
+      "avgMFE": 0.3516911864679707,
+      "avgMAE": -0.4652921881312409,
+      "maxAdversePct": -25,
+      "maxDrawdownR": 30813.04638914058,
+      "maxDrawdownRPerTrade": 0.5679300781336389,
+      "avgTimeToMFEMs": 186397.9144505832,
+      "avgTimeToTargetMs": 135170.70223445597,
+      "holdMs": 60000,
+      "long": {
+        "trades": 28869,
+        "winRate": 0.3612179154109945,
+        "netExpectancyR": -0.4857347703913771
+      },
+      "short": {
+        "trades": 25386,
+        "winRate": 0.3236823445993855,
+        "netExpectancyR": -0.661233138223169
+      },
+      "lateEntries": 54255,
+      "lateShare": 1,
+      "costSensitivity": [
+        {
+          "costPct": 0,
+          "netExpectancyR": -0.31785073326627944
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": -0.4178507332662794
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": -0.5678507332662794
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.8178507332662794
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -1.3178507332662794
+        }
+      ],
+      "perSession": {
+        "2026-09-28": 8918,
+        "2026-09-29": 11845,
+        "2026-09-30": 24524,
+        "2026-10-01": 8968
+      },
+      "byHour": {
+        "9": {
+          "trades": 18131,
+          "winRate": 0.37786112183553033,
+          "netExpectancyR": -0.5239688519587946
+        },
+        "10": {
+          "trades": 10040,
+          "winRate": 0.3404382470119522,
+          "netExpectancyR": -0.5405784545678975
+        },
+        "11": {
+          "trades": 6227,
+          "winRate": 0.33467159145656017,
+          "netExpectancyR": -0.5413998677127051
+        },
+        "12": {
+          "trades": 6230,
+          "winRate": 0.32504012841091495,
+          "netExpectancyR": -0.5364437452223676
+        },
+        "13": {
+          "trades": 5203,
+          "winRate": 0.31885450701518353,
+          "netExpectancyR": -0.5443021409300219
+        },
+        "14": {
+          "trades": 6194,
+          "winRate": 0.316112366806587,
+          "netExpectancyR": -0.6674286633630074
+        },
+        "15": {
+          "trades": 2230,
+          "winRate": 0.2914798206278027,
+          "netExpectancyR": -0.9873793298312035
+        }
+      },
+      "setupFrequencyPerSymbolSession": 12.181185451279749
+    }
+  },
+  "ranked": [
+    "S2_EXTENSION_REVERSAL",
+    "S1_CONTINUATION_PULLBACK",
+    "S3_COMPRESSION_EXPANSION",
+    "S4_FAILED_MOVE",
+    "S5_EXTENDED_NO_CHASE"
+  ]
+}

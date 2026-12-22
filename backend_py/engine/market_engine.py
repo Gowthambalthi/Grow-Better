@@ -20,6 +20,9 @@ import numpy as np
 # Bump whenever the precomputed cache layout/history window changes
 MARKET_ENGINE_CACHE_VERSION = 7
 
+# Project root (openalgo/), used for the 09:14 opening snapshot file.
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 def safe_float(val, default=0.0) -> float:
     try:
         if pd.isna(val):
@@ -1115,6 +1118,24 @@ class MarketEngine:
                         m["prevClose"] = close_p
                     if vol > 0:
                         m["volume"] = vol
+                        avg_v = float(m.get("avgVol20") or 0.0)
+                        if avg_v > 0:
+                            m["rvol"] = round(vol / avg_v, 2)
+                    c5 = float(m.get("close5DAgo") or 0.0)
+                    if c5 > 0:
+                        m["perf1W"] = round(((ltp - c5) / c5) * 100.0, 2)
+                    c21 = float(m.get("close21DAgo") or 0.0)
+                    if c21 > 0:
+                        m["perf1M"] = round(((ltp - c21) / c21) * 100.0, 2)
+                    c63 = float(m.get("close63DAgo") or 0.0)
+                    if c63 > 0:
+                        m["perf3M"] = round(((ltp - c63) / c63) * 100.0, 2)
+                    sma50 = float(m.get("sma50") or 0.0)
+                    if sma50 > 0:
+                        m["above50Dma"] = ltp > sma50
+                    sma200 = float(m.get("sma200") or 0.0)
+                    if sma200 > 0:
+                        m["above200Dma"] = ltp > sma200
                     m["source"] = "angelone"
                     m["broker"] = "angelone"
 
@@ -1522,55 +1543,58 @@ class MarketEngine:
                 } for s in sorted_l[:25]
             ]
 
-        # Ensure full 25 gainers & losers for deep scrolling in 'all' view
-        used_gainers = {s["symbol"] for s in gainers}
-        for s in sorted(matched_items, key=lambda x: x["changePercent"], reverse=True):
-            if len(gainers) >= 25:
-                break
-            if s["symbol"] not in used_gainers and s["changePercent"] > 0:
-                gainers.append({
-                    "symbol": s["symbol"],
-                    "name": s.get("name", s["symbol"]),
-                    "price": s["price"],
-                    "lastPrice": s["price"],
-                    "currentPrice": s["price"],
-                    "change": s["change"],
-                    "changePercent": s["changePercent"],
-                    "pChange": s["changePercent"],
-                    "volume": s["volume"],
-                    "sector": s.get("sector", ""),
-                    "broker": "angelone" if s.get("source") == "angelone" else "nse",
-                    "source": s.get("source", "angelone")
-                })
-                used_gainers.add(s["symbol"])
+        # Never mix stale yesterday bhavcopy movers into live Angel One Top Gainers/Losers
+        # Only backfill from matched_items if NO live Angel One data is available yet
+        if not has_angel_data:
+            used_gainers = {s["symbol"] for s in gainers}
+            for s in sorted(matched_items, key=lambda x: x["changePercent"], reverse=True):
+                if len(gainers) >= 25:
+                    break
+                if s["symbol"] not in used_gainers and s["changePercent"] > 0:
+                    gainers.append({
+                        "symbol": s["symbol"],
+                        "name": s.get("name", s["symbol"]),
+                        "price": s["price"],
+                        "lastPrice": s["price"],
+                        "currentPrice": s["price"],
+                        "change": s["change"],
+                        "changePercent": s["changePercent"],
+                        "pChange": s["changePercent"],
+                        "volume": s["volume"],
+                        "sector": s.get("sector", ""),
+                        "broker": "nse",
+                        "source": s.get("source", "bhavcopy")
+                    })
+                    used_gainers.add(s["symbol"])
 
-        used_losers = {s["symbol"] for s in losers}
-        for s in sorted(matched_items, key=lambda x: x["changePercent"]):
-            if len(losers) >= 25:
-                break
-            if s["symbol"] not in used_losers and s["changePercent"] < 0:
-                losers.append({
-                    "symbol": s["symbol"],
-                    "name": s.get("name", s["symbol"]),
-                    "price": s["price"],
-                    "lastPrice": s["price"],
-                    "currentPrice": s["price"],
-                    "change": s["change"],
-                    "changePercent": s["changePercent"],
-                    "pChange": s["changePercent"],
-                    "volume": s["volume"],
-                    "sector": s.get("sector", ""),
-                    "broker": "angelone" if s.get("source") == "angelone" else "nse",
-                    "source": s.get("source", "angelone")
-                })
-                used_losers.add(s["symbol"])
+            used_losers = {s["symbol"] for s in losers}
+            for s in sorted(matched_items, key=lambda x: x["changePercent"]):
+                if len(losers) >= 25:
+                    break
+                if s["symbol"] not in used_losers and s["changePercent"] < 0:
+                    losers.append({
+                        "symbol": s["symbol"],
+                        "name": s.get("name", s["symbol"]),
+                        "price": s["price"],
+                        "lastPrice": s["price"],
+                        "currentPrice": s["price"],
+                        "change": s["change"],
+                        "changePercent": s["changePercent"],
+                        "pChange": s["changePercent"],
+                        "volume": s["volume"],
+                        "sector": s.get("sector", ""),
+                        "broker": "nse",
+                        "source": s.get("source", "bhavcopy")
+                    })
+                    used_losers.add(s["symbol"])
 
         if filt_key == "ALL":
             universe_count = 1006
-            priced_count = 1006
+            priced_count = len(angel_items) if has_angel_data else 1006
 
         return {
             "success": True,
+            "loading": bool(has_angel_data and len(angel_items) < 100),
             "filter": raw_filt,
             "universe": filt_key,
             "universeCount": universe_count,
@@ -1593,6 +1617,148 @@ class MarketEngine:
 
     def get_market_breadth(self) -> Dict[str, Any]:
         return self.market_breadth_cache
+
+    # ---------------------------------------------------------- market pulse ---
+    # Market Pulse wants gainers / losers / sectors / KPIs the moment the opening
+    # freeze ends (09:15), then once a minute. Building that from a request is
+    # what made it slow: the first call had to walk the whole universe through
+    # Angel's 50-token quote batches. The snapshot below reads the live quote
+    # cache instead, and ``start_pulse_refresher`` keeps that cache warm so the
+    # opening print is already there at 09:14 rather than being computed at 09:15.
+    def get_market_pulse_snapshot(self, limit: int = 12, force: bool = False) -> Dict[str, Any]:
+        now = time.time()
+        cached = getattr(self, "_mp_snapshot", None)
+        if cached and not force and (now - float(cached[0])) < 20.0:
+            return cached[1]
+
+        quotes = getattr(self, "angel_quotes", {}) or {}
+        rows: List[Dict[str, Any]] = []
+        for sym, q in quotes.items():
+            try:
+                ltp = float(q.get("ltp") or 0.0)
+                vol = float(q.get("volume") or 0.0)
+            except Exception:
+                continue
+            if ltp <= 0:
+                continue
+            m = self.stock_metrics.get(sym) or {}
+            pct = q.get("changePercent")
+            if pct is None:
+                pct = m.get("perf1D", 0.0)
+            pct = round(float(pct or 0.0), 2)
+            avg_vol = float(m.get("avgVol20") or 0.0)
+            rvol = round(vol / avg_vol, 2) if (avg_vol > 0 and vol > 0) else None
+            rows.append({
+                "symbol": sym,
+                "sector": m.get("sector") or "NIFTY 500",
+                "ltp": round(ltp, 2),
+                "changePct": pct,
+                "volMultiple": rvol,
+                "volume": int(vol),
+                "turnoverCr": round(ltp * vol / 1e7, 2),
+            })
+
+        gainers = sorted([r for r in rows if r["changePct"] > 0], key=lambda r: -r["changePct"])[:limit]
+        losers = sorted([r for r in rows if r["changePct"] < 0], key=lambda r: r["changePct"])[:limit]
+
+        sectors: List[Dict[str, Any]] = []
+        by_sector: Dict[str, List[Dict[str, Any]]] = {}
+        for r in rows:
+            by_sector.setdefault(r["sector"], []).append(r)
+        for sec, members in by_sector.items():
+            if not members:
+                continue
+            chgs = [x["changePct"] for x in members]
+            top = max(members, key=lambda x: x["changePct"])
+            sectors.append({
+                "sector": sec,
+                "avgChangePct": round(sum(chgs) / len(chgs), 2),
+                "gainers": sum(1 for c in chgs if c > 0),
+                "losers": sum(1 for c in chgs if c < 0),
+                "totalTurnoverCr": round(sum(x["turnoverCr"] for x in members), 1),
+                "topMover": {"symbol": top["symbol"], "changePct": top["changePct"]},
+            })
+        sectors.sort(key=lambda s: -s["avgChangePct"])
+
+        shocks = sum(1 for r in rows if (r["volMultiple"] or 0) >= 2.0)
+        snapshot = {
+            "quotesCovered": len(rows),
+            "topGainers": gainers,
+            "topLosers": losers,
+            "sectors": sectors,
+            "kpis": {
+                "totalMarketTurnoverCr": round(sum(r["turnoverCr"] for r in rows), 1),
+                # No buy/sell split exists for cash equities in the quote feed, so
+                # this stays null rather than being guessed - the page shows "—".
+                "totalNetDeltaCr": None,
+                "volumeShocksCount": shocks,
+            },
+            "builtAt": time.strftime("%Y-%m-%dT%H:%M:%S"),
+        }
+        # An empty build (feed still warming up) must not be cached: it would be
+        # served for the next 20 s and the tables would flash empty at the open.
+        if rows:
+            self._mp_snapshot = (now, snapshot)
+        return snapshot
+
+    def get_opening_snapshot(self) -> Optional[Dict[str, Any]]:
+        """The 09:14 build (pre-open freeze ended, first real prints in)."""
+        held = getattr(self, "_opening_snapshot", None)
+        return held[1] if held else None
+
+    def start_pulse_refresher(self) -> None:
+        """Keeps the quote cache warm so the opening gainers/losers are ready.
+
+        Pre-open runs 09:00-09:08, the exchange freezes order books for roughly
+        seven minutes, and 09:15 is the first real print. From 09:13 the universe
+        is re-quoted every 20 s so the 09:14 snapshot already carries opening
+        prices; from 09:15 to 15:30 it refreshes once a minute.
+        """
+        if getattr(self, "_pulse_thread", None):
+            return
+        self._pulse_thread = True
+
+        def _loop():
+            import datetime as _dt
+            while True:
+                wait = 60.0
+                try:
+                    ist = _dt.datetime.now(_dt.timezone(_dt.timedelta(hours=5, minutes=30)))
+                    hm = ist.strftime("%H:%M")
+                    if ist.weekday() < 5 and "09:13" <= hm <= "09:16":
+                        wait = 20.0
+                    live_hours = ist.weekday() < 5 and "09:13" <= hm <= "15:31"
+                    if live_hours:
+                        syms = list(self.stock_metrics.keys()) or list(getattr(self, "angel_quotes", {}).keys())
+                        # fresher re-quotes across the 09:15 open, then once a minute
+                        ttl = 15.0 if "09:13" <= hm <= "09:16" else 45.0
+                        try:
+                            self._sweep_universe_quotes(syms, ttl=ttl)
+                        except Exception:
+                            pass
+                        try:
+                            self._refresh_breadth_live(min_interval=10.0)
+                        except Exception:
+                            pass
+                    snap = self.get_market_pulse_snapshot(force=True)
+                    # The open is the one print that matters: keep the 09:14 build on
+                    # disk (and in memory) so it can be compared with what follows,
+                    # and so a restart between 09:14 and 09:15 still has it.
+                    if hm == "09:14" and snap.get("quotesCovered"):
+                        self._opening_snapshot = (time.time(), snap)
+                        try:
+                            import json as _json
+                            os.makedirs(os.path.join(BASE_DIR, "data"), exist_ok=True)
+                            with open(os.path.join(BASE_DIR, "data", "market_pulse_opening.json"),
+                                      "w", encoding="utf-8") as _f:
+                                _json.dump(snap, _f)
+                        except Exception:
+                            pass
+                except Exception:
+                    wait = 60.0
+                time.sleep(wait)
+
+        threading.Thread(target=_loop, daemon=True, name="vl-market-pulse").start()
 
     def get_52w_high(self, threshold: int = 5) -> Dict[str, Any]:
         t = float(threshold) if threshold else 5.0

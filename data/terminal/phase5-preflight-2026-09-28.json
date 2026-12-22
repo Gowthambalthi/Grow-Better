@@ -1,0 +1,272 @@
+{
+  "phase": "PHASE 5 PREFLIGHT",
+  "label": "PHASE 5 PREFLIGHT",
+  "generatedAt": "2026-10-03T15:52:37.425Z",
+  "isValidation": false,
+  "note": "Infrastructure alignment only. A PASS is NOT strategy validation and does not promote change30.",
+  "tape": {
+    "path": "C:\\Users\\goutham\\openalgo\\data\\orderflow\\ticks-2026-09-28.jsonl",
+    "day": "2026-09-28",
+    "scopeDays": [
+      "2026-09-28"
+    ]
+  },
+  "corpus": {
+    "symbols": 400
+  },
+  "gates": {
+    "A": {
+      "ok": true,
+      "checks": [
+        {
+          "step": 1,
+          "name": "file readable",
+          "ok": true,
+          "detail": "3623040 lines",
+          "fatal": true
+        },
+        {
+          "step": 2,
+          "name": "required fields valid",
+          "ok": true,
+          "detail": {
+            "malformedRows": 0,
+            "missingFields": 0
+          },
+          "fatal": true
+        },
+        {
+          "step": 3,
+          "name": "symbol/token resolvable",
+          "ok": true,
+          "detail": {
+            "unresolved": 0
+          },
+          "fatal": true
+        },
+        {
+          "step": 4,
+          "name": "ordering violations detected/reported",
+          "ok": true,
+          "detail": {
+            "violations": 0,
+            "samples": []
+          },
+          "fatal": false
+        },
+        {
+          "step": 5,
+          "name": "gaps detected/reported",
+          "ok": true,
+          "detail": {
+            "gaps": 5775,
+            "gapMs": 60000,
+            "samples": [
+              {
+                "symbol": "YASHO",
+                "from": 1790567131000,
+                "to": 1790567637000,
+                "dtMs": 506000
+              },
+              {
+                "symbol": "SHANTIGOLD",
+                "from": 1790567136000,
+                "to": 1790567637000,
+                "dtMs": 501000
+              },
+              {
+                "symbol": "GRAPHITE",
+                "from": 1790567130000,
+                "to": 1790567638000,
+                "dtMs": 508000
+              },
+              {
+                "symbol": "DYCL",
+                "from": 1790567131000,
+                "to": 1790567630000,
+                "dtMs": 499000
+              },
+              {
+                "symbol": "HDFCBANK",
+                "from": 1790567136000,
+                "to": 1790567637000,
+                "dtMs": 501000
+              }
+            ]
+          },
+          "fatal": false
+        },
+        {
+          "step": 6,
+          "name": "malformed/duplicate candidates detected/reported",
+          "ok": true,
+          "detail": {
+            "duplicates": 25737,
+            "candidates": [
+              {
+                "key": "NIFTY|1790567822000|22912.45",
+                "count": 2
+              },
+              {
+                "key": "NIFTY|1790567823000|22912.45",
+                "count": 2
+              },
+              {
+                "key": "NIFTY|1790567824000|22912.85",
+                "count": 3
+              },
+              {
+                "key": "NIFTY|1790567824000|22913.1",
+                "count": 2
+              },
+              {
+                "key": "NIFTY|1790567826000|22913.15",
+                "count": 2
+              },
+              {
+                "key": "NIFTY|1790567828000|22911.85",
+                "count": 2
+              },
+              {
+                "key": "NIFTY|1790567829000|22912.8",
+                "count": 2
+              },
+              {
+                "key": "NIFTY|1790567829000|22912.65",
+                "count": 2
+              },
+              {
+                "key": "NIFTY|1790567830000|22912.9",
+                "count": 2
+              },
+              {
+                "key": "PAYTM|1790567832000|1645",
+                "count": 2
+              }
+            ]
+          },
+          "fatal": false
+        },
+        {
+          "step": 7,
+          "name": "POST-CAPTURE SHA recorded",
+          "ok": true,
+          "detail": {
+            "postCaptureSha": "bf9afe7259d182c6"
+          },
+          "fatal": true
+        }
+      ]
+    },
+    "G": {
+      "ok": true,
+      "postCaptureSha": "bf9afe7259d182c6",
+      "preReplaySha": "bf9afe7259d182c6",
+      "reason": null
+    },
+    "B": {
+      "ok": true,
+      "liveCandidates": 96,
+      "replayCandidates": 96,
+      "mismatches": 0,
+      "detail": []
+    },
+    "C": {
+      "ok": true,
+      "liveEligible": 35,
+      "replayEligible": 35,
+      "mismatches": 0,
+      "detail": []
+    },
+    "D": {
+      "ok": true,
+      "compared": 96,
+      "mismatches": 0,
+      "detail": []
+    },
+    "E": {
+      "ok": true,
+      "replay1Hash": "5cade8352e8669ba",
+      "replay2Hash": "5cade8352e8669ba"
+    },
+    "F": {
+      "ok": true,
+      "checks": [
+        {
+          "file": "strategies/orderFlow.js",
+          "expected": "90471e9ae616cd62",
+          "actual": "90471e9ae616cd62",
+          "ok": true
+        },
+        {
+          "file": "strategy-core/tradePlanner.js",
+          "expected": "7a311fe0bc97b1d7",
+          "actual": "7a311fe0bc97b1d7",
+          "ok": true
+        },
+        {
+          "file": "backtest/follow.js",
+          "expected": null,
+          "actual": "e4753e0fe896dd02",
+          "ok": true,
+          "recorded": true
+        }
+      ],
+      "engineHash": "90471e9ae616cd62",
+      "plannerConfigHash": "7a311fe0bc97b1d7",
+      "followHash": "e4753e0fe896dd02"
+    }
+  },
+  "reasons": [
+    "CAPTURE_FIDELITY",
+    "FEED_TIMING",
+    "DETECTOR_STATE",
+    "BRANCH_LOGIC",
+    "CONFIG_DRIFT"
+  ],
+  "mismatches": [],
+  "pass": true,
+  "blocker": null,
+  "raw": {
+    "rawTickCount": 3623040,
+    "lines": 3623040,
+    "gaps": 5775,
+    "malformedRows": 0,
+    "orderingViolations": 0,
+    "duplicateCandidates": 25737,
+    "unresolvedSymbolToken": 0,
+    "foreignDayTicks": 0,
+    "symbols": 938,
+    "firstTickTs": 1790567121000,
+    "lastTickTs": 1790589608000,
+    "postCaptureSha": "bf9afe7259d182c6",
+    "preReplaySha": "bf9afe7259d182c6"
+  },
+  "live": {
+    "armedEvents": 96,
+    "eligibleEvents": 35,
+    "meta": {
+      "armedEvents": 96,
+      "signals": 931,
+      "eligible": 35,
+      "outsideScope": 888,
+      "outsideEntryWindow": 8
+    }
+  },
+  "replay": {
+    "armedEvents": 96,
+    "eligibleEvents": 35,
+    "meta": {
+      "armedEvents": 96,
+      "signals": 931,
+      "eligible": 35,
+      "outsideScope": 888,
+      "outsideEntryWindow": 8
+    }
+  },
+  "hashes": {
+    "engine": "90471e9ae616cd62",
+    "plannerConfig": "7a311fe0bc97b1d7",
+    "follow": "e4753e0fe896dd02"
+  }
+}

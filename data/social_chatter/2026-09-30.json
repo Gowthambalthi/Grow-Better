@@ -1,0 +1,561 @@
+{
+ "at": "2026-10-01T03:58:06.686Z",
+ "day": "2026-09-30",
+ "window": {
+  "from": "2026-09-29 15:30",
+  "to": "2026-09-30 09:15"
+ },
+ "sources": [
+  "news",
+  "telegram",
+  "reddit",
+  "stocktwits",
+  "finnhub",
+  "youtube"
+ ],
+ "posts": 24,
+ "symbols": [
+  {
+   "symbol": "TATASTEEL",
+   "mentions": 3,
+   "distinctAuthors": 2,
+   "sources": {
+    "news-rss": 3
+   },
+   "newsMentions": 3,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-29 21:29",
+   "lastAt": "2026-09-30 07:39",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-29 21:29",
+     "text": "Top stocks in focus today: Investors must watch Tata Steel, KSB, Power Mech, TCI shares on Wed, 30 Sept | Triggers"
+    },
+    {
+     "source": "news-rss",
+     "author": "tradingview.com",
+     "at": "2026-09-30 00:35",
+     "text": "Top stocks in focus tomorrow: Investors must watch Tata Steel, KSB, Power Mech, TCI shares on Wed, 30 Sept | Triggers"
+    },
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-30 07:39",
+     "text": "Top stocks to watch today: KPI Green, Tata Steel, NLC, NALCO shares in focus on Wednesday, 30 September | Full list"
+    }
+   ],
+   "move": {
+    "symbol": "TATASTEEL",
+    "day": "2026-09-30",
+    "open": 187.74,
+    "m5": 0.245,
+    "adj5": 0.013,
+    "m15": -0.064,
+    "adj15": -0.205,
+    "m30": 0.25,
+    "adj30": -0.012,
+    "m60": 0.272,
+    "adj60": -0.106,
+    "close": -1.832,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "TCI",
+   "mentions": 2,
+   "distinctAuthors": 2,
+   "sources": {
+    "news-rss": 2
+   },
+   "newsMentions": 2,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-29 21:29",
+   "lastAt": "2026-09-30 00:35",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-29 21:29",
+     "text": "Top stocks in focus today: Investors must watch Tata Steel, KSB, Power Mech, TCI shares on Wed, 30 Sept | Triggers"
+    },
+    {
+     "source": "news-rss",
+     "author": "tradingview.com",
+     "at": "2026-09-30 00:35",
+     "text": "Top stocks in focus tomorrow: Investors must watch Tata Steel, KSB, Power Mech, TCI shares on Wed, 30 Sept | Triggers"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "INFY",
+   "mentions": 2,
+   "distinctAuthors": 2,
+   "sources": {
+    "news-rss": 1,
+    "stocktwits": 1
+   },
+   "newsMentions": 1,
+   "bull": 1,
+   "bear": 0,
+   "leanPosts": 1,
+   "lean": 1,
+   "leanLabel": "BUY-lean",
+   "firstAt": "2026-09-29 16:43",
+   "lastAt": "2026-09-29 21:25",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-29 21:25",
+     "text": "Vaishali Parekh's top 3 stocks to buy: Vedanta Power, Kotak Mahindra Bank, Infosys | Target, stop-loss, market outlook"
+    },
+    {
+     "source": "stocktwits",
+     "author": "BigBreakingWire",
+     "at": 1790680405000,
+     "text": "Top 6 Indian IT Firms Cut H 1B Registrations 92% to 1,763 TCS, Infosys, HCLTech, Wipro, LTIMindtree and Tech Mahindra filed just 1,763 H 1B registrations for FY27, down 92% from 21"
+    }
+   ],
+   "move": {
+    "symbol": "INFY",
+    "day": "2026-09-30",
+    "open": 995.7,
+    "m5": 0.884,
+    "adj5": 0.652,
+    "m15": 1.416,
+    "adj15": 1.275,
+    "m30": 1.687,
+    "adj30": 1.425,
+    "m60": 2.651,
+    "adj60": 2.273,
+    "close": -0.161,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "WAAREEENER",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-29 16:56",
+   "lastAt": "2026-09-29 16:56",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Upstox",
+     "at": "2026-09-29 16:56",
+     "text": "Stock market today, Sept 29: 227 securities hit 52-week low on NSE; Waaree Energies, Canara Bank, Britannia on list"
+    }
+   ],
+   "move": {
+    "symbol": "WAAREEENER",
+    "day": "2026-09-30",
+    "open": 2386,
+    "m5": 0.524,
+    "adj5": 0.292,
+    "m15": 0.126,
+    "adj15": -0.015,
+    "m30": 0.134,
+    "adj30": -0.128,
+    "m60": 0.386,
+    "adj60": 0.008,
+    "close": -0.486,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "CANBK",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-29 16:56",
+   "lastAt": "2026-09-29 16:56",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Upstox",
+     "at": "2026-09-29 16:56",
+     "text": "Stock market today, Sept 29: 227 securities hit 52-week low on NSE; Waaree Energies, Canara Bank, Britannia on list"
+    }
+   ],
+   "move": {
+    "symbol": "CANBK",
+    "day": "2026-09-30",
+    "open": 120.23,
+    "m5": 0.948,
+    "adj5": 0.716,
+    "m15": 0.433,
+    "adj15": 0.292,
+    "m30": 0.965,
+    "adj30": 0.703,
+    "m60": 0.774,
+    "adj60": 0.396,
+    "close": -0.657,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "AUGMONT",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-29 18:30",
+   "lastAt": "2026-09-29 18:30",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Fortune India",
+     "at": "2026-09-29 18:30",
+     "text": "Augmont Enterprises shares hit 10% upper circuit for second day; here’s why"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "KOTAKBANK",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 1,
+   "bear": 0,
+   "leanPosts": 1,
+   "lean": 1,
+   "leanLabel": "BUY-lean",
+   "firstAt": "2026-09-29 21:25",
+   "lastAt": "2026-09-29 21:25",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-29 21:25",
+     "text": "Vaishali Parekh's top 3 stocks to buy: Vedanta Power, Kotak Mahindra Bank, Infosys | Target, stop-loss, market outlook"
+    }
+   ],
+   "move": {
+    "symbol": "KOTAKBANK",
+    "day": "2026-09-30",
+    "open": 409.15,
+    "m5": 0.049,
+    "adj5": -0.183,
+    "m15": 0.061,
+    "adj15": -0.08,
+    "m30": 0.244,
+    "adj30": -0.018,
+    "m60": 0.855,
+    "adj60": 0.477,
+    "close": 1.919,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "VEDPOWER",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 1,
+   "bear": 0,
+   "leanPosts": 1,
+   "lean": 1,
+   "leanLabel": "BUY-lean",
+   "firstAt": "2026-09-29 21:25",
+   "lastAt": "2026-09-29 21:25",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-29 21:25",
+     "text": "Vaishali Parekh's top 3 stocks to buy: Vedanta Power, Kotak Mahindra Bank, Infosys | Target, stop-loss, market outlook"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "VEDL",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 1,
+   "bear": 0,
+   "leanPosts": 1,
+   "lean": 1,
+   "leanLabel": "BUY-lean",
+   "firstAt": "2026-09-29 21:25",
+   "lastAt": "2026-09-29 21:25",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-29 21:25",
+     "text": "Vaishali Parekh's top 3 stocks to buy: Vedanta Power, Kotak Mahindra Bank, Infosys | Target, stop-loss, market outlook"
+    }
+   ],
+   "move": {
+    "symbol": "VEDL",
+    "day": "2026-09-30",
+    "open": 257.5,
+    "m5": 0.427,
+    "adj5": 0.195,
+    "m15": 0.485,
+    "adj15": 0.344,
+    "m30": 0.699,
+    "adj30": 0.437,
+    "m60": 0.466,
+    "adj60": 0.088,
+    "close": 0.583,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "GLAND",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 1,
+   "bear": 0,
+   "leanPosts": 1,
+   "lean": 1,
+   "leanLabel": "BUY-lean",
+   "firstAt": "2026-09-29 20:28",
+   "lastAt": "2026-09-29 20:28",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-29 20:28",
+     "text": "Top 5 Sumeet Bagadia's breakout stocks: Gland Pharma, Astra Micro, Meesho, Westlife, Ujjivan | Target price, stop-loss"
+    }
+   ],
+   "move": {
+    "symbol": "GLAND",
+    "day": "2026-09-30",
+    "open": 2980.1,
+    "m5": -0.819,
+    "adj5": -1.051,
+    "m15": -0.899,
+    "adj15": -1.04,
+    "m30": -1.185,
+    "adj30": -1.447,
+    "m60": 0.05,
+    "adj60": -0.328,
+    "close": -2.52,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "POWERMECH",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 06:16",
+   "lastAt": "2026-09-30 06:16",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Moneycontrol.com",
+     "at": "2026-09-30 06:16",
+     "text": "Stocks to Watch Today: GSPL Transmission, Avalon Tech, Elevate Campuses, Adroit Industries, Power Mech,..."
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "TECHM",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "stocktwits": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-29 16:43",
+   "lastAt": "2026-09-29 16:43",
+   "samples": [
+    {
+     "source": "stocktwits",
+     "author": "BigBreakingWire",
+     "at": 1790680405000,
+     "text": "Top 6 Indian IT Firms Cut H 1B Registrations 92% to 1,763 TCS, Infosys, HCLTech, Wipro, LTIMindtree and Tech Mahindra filed just 1,763 H 1B registrations for FY27, down 92% from 21"
+    }
+   ],
+   "move": {
+    "symbol": "TECHM",
+    "day": "2026-09-30",
+    "open": 1520.6,
+    "m5": 1.374,
+    "adj5": 1.142,
+    "m15": 1.776,
+    "adj15": 1.635,
+    "m30": 1.703,
+    "adj30": 1.441,
+    "m60": 2.275,
+    "adj60": 1.897,
+    "close": 0.224,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "TCS",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "stocktwits": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-29 16:43",
+   "lastAt": "2026-09-29 16:43",
+   "samples": [
+    {
+     "source": "stocktwits",
+     "author": "BigBreakingWire",
+     "at": 1790680405000,
+     "text": "Top 6 Indian IT Firms Cut H 1B Registrations 92% to 1,763 TCS, Infosys, HCLTech, Wipro, LTIMindtree and Tech Mahindra filed just 1,763 H 1B registrations for FY27, down 92% from 21"
+    }
+   ],
+   "move": {
+    "symbol": "TCS",
+    "day": "2026-09-30",
+    "open": 2057.6,
+    "m5": 1.089,
+    "adj5": 0.857,
+    "m15": 1.006,
+    "adj15": 0.865,
+    "m30": 1.23,
+    "adj30": 0.968,
+    "m60": 1.652,
+    "adj60": 1.274,
+    "close": -0.34,
+    "nextOpen": null
+   }
+  }
+ ],
+ "chatterMean": {
+  "n": 9,
+  "m5": 0.525,
+  "m15": 0.482,
+  "m30": 0.636,
+  "m60": 1.042,
+  "close": -0.363,
+  "nextOpen": null,
+  "adj15": 0.341
+ },
+ "universeMean": {
+  "n": 853,
+  "m5": 0.483,
+  "m15": 0.332,
+  "m30": 0.28,
+  "m60": 0.145,
+  "close": -0.699,
+  "nextOpen": null
+ },
+ "leanSummary": {
+  "buy": 5,
+  "sell": 0,
+  "mixed": 0,
+  "none": 8
+ },
+ "notMeasured": 4,
+ "notes": [
+  "et-markets: reachable but nothing published inside the window (that is not the same as nobody talking)",
+  "mc-buzzing: reachable but nothing published inside the window (that is not the same as nobody talking)",
+  "market feeds: 0 item(s) inside the window",
+  "news-rss: 23 headline(s) inside the window",
+  "telegram: no --channels given (web previews exist only for channels that enable them)",
+  "telegram: 0 message(s)",
+  "reddit/IndianStreetBets/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStreetBets/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndiaInvestments/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndiaInvestments/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStockMarket/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStockMarket/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStocks/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStocks/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit: 0 posts inside the window (keyless)",
+  "stocktwits/WAAREEENER: HTTP 403",
+  "stocktwits/CANBK: HTTP 404",
+  "stocktwits/AUGMONT: HTTP 404",
+  "stocktwits/TATASTEEL: HTTP 404",
+  "stocktwits/KOTAKBANK: HTTP 404",
+  "stocktwits/VEDPOWER: HTTP 404",
+  "stocktwits/GLAND: HTTP 404",
+  "stocktwits/POWERMECH: HTTP 403",
+  "stocktwits: 1 posts",
+  "finnhub: FINNHUB_KEY not set (free key required — this is the closest free read of X mentions)",
+  "finnhub: 0 posts",
+  "youtube: YOUTUBE_API_KEY not set (free key, 10k units/day)",
+  "youtube: 0 posts"
+ ],
+ "method": {
+  "tradeability": "a post in this window cannot be traded when it is written; the entry this measures is the NEXT session's open, which is the first moment the chatter is actionable",
+  "adjustment": "adj15 = the symbol's 15-minute move minus NIFTY's over the same span; the universe mean beside it is the same statistic over every symbol with tape that day",
+  "rule": "chatter is CONTEXT, never a BUY: nothing in this file emits a signal, a direction or an order, and mention counts do not gate anything",
+  "honesty": "if the chatter names do not beat the universe baseline, this file says so — a source that fails to answer is reported in `notes`, never as an empty list that looks like \"nobody talked\"",
+  "lean": "the BUY-lean / SELL-lean label is a KEYWORD TALLY over the post text (LEAN_BULL / LEAN_BEAR in social/index.js), not a model: it counts posts, it cannot see irony, sarcasm or questions, and its word list is English finance slang. It is shown WITH its counts and it emits nothing.",
+  "sourcesHonesty": "source names are kept on every post, so a newspaper headline can never be read as a punter's post: news-rss is NEWS, and the board shows the source mix per symbol",
+  "paste": "the paste route is the only ingest that cannot be taken away by a 403; pasted posts have no timestamp and keep `at: null` rather than inventing one"
+ },
+ "file": null
+}

@@ -107,11 +107,31 @@ def scan_live_session(force: bool = False, max_symbols: int = 250) -> Dict[str, 
     fno_syms = _load_fno_symbols()[:max_symbols]
     tickers = [f"{s}.NS" for s in fno_syms]
 
+    # Angel-first live screen: live quotes for the F&O list, exact Angel One 1m candles for
+    # the names that traded past PDH/PDL (or hold an open call). Yahoo's 15m copy is delayed
+    # and can drop bars, so it is only the fallback when Angel One is not connected.
+    live_frames: Dict[str, Any] = {}
+    live_quotes: Dict[str, Dict[str, Any]] = {}
+    used_live = False
     try:
-        raw = yf.download(tickers, period="5d", interval="15m", group_by="ticker", progress=False, threads=True)
+        with _LOCK:
+            _h = _load_history()
+            _open_syms = {c["symbol"] for c in (_h.get("calls") or []) if c.get("status") == "OPEN"}
+        from backend_py.engine.strategy_live_tracker import _angel_live_scan_frames
+        used_live, live_frames, live_quotes = _angel_live_scan_frames(
+            today_str, fno_syms, open_syms=_open_syms, max_candidates=10,
+            deadline=time.time() + 180.0)
     except Exception as exc:
-        _LAST_STATUS = f"fetch_error: {exc}"
-        return get_report()
+        print(f"[PDHSweepLive] angel live screen error: {exc}")
+        used_live = False
+
+    raw = None
+    if not used_live:
+        try:
+            raw = yf.download(tickers, period="5d", interval="15m", group_by="ticker", progress=False, threads=True)
+        except Exception as exc:
+            _LAST_STATUS = f"fetch_error: {exc}"
+            return get_report()
 
     with _LOCK:
         hist = _load_history()
@@ -121,15 +141,31 @@ def scan_live_session(force: bool = False, max_symbols: int = 250) -> Dict[str, 
 
         for sym, tkr in zip(fno_syms, tickers):
             try:
-                df = raw[tkr].copy() if isinstance(raw.columns, pd.MultiIndex) and tkr in raw.columns.levels[0] else None
-                if df is None or df.empty:
-                    continue
-                df.columns = [str(c).lower() for c in df.columns]
-                df = df[["open", "high", "low", "close", "volume"]].dropna()
-                if df.index.tz is not None:
-                    df.index = df.index.tz_convert("Asia/Kolkata").tz_localize(None)
-                df["date"] = df.index.strftime("%Y-%m-%d")
-                df["time"] = df.index.strftime("%H:%M")
+                if used_live:
+                    _df1 = live_frames.get(sym)
+                    if _df1 is not None and not _df1.empty:
+                        df = _df1.resample("15min", origin="start_day", offset="15min").agg({
+                            "open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"
+                        }).dropna()
+                        df["date"] = df.index.strftime("%Y-%m-%d")
+                        df["time"] = df.index.strftime("%H:%M")
+                    else:
+                        _q = live_quotes.get(sym) or {}
+                        _ltp = float(_q.get("ltp") or 0.0)
+                        if _ltp > 0:
+                            latest_prices[sym] = {"close": _ltp, "high": float(_q.get("high") or 0.0),
+                                                   "low": float(_q.get("low") or 0.0), "date": today_str}
+                        continue
+                else:
+                    df = raw[tkr].copy() if isinstance(raw.columns, pd.MultiIndex) and tkr in raw.columns.levels[0] else None
+                    if df is None or df.empty:
+                        continue
+                    df.columns = [str(c).lower() for c in df.columns]
+                    df = df[["open", "high", "low", "close", "volume"]].dropna()
+                    if df.index.tz is not None:
+                        df.index = df.index.tz_convert("Asia/Kolkata").tz_localize(None)
+                    df["date"] = df.index.strftime("%Y-%m-%d")
+                    df["time"] = df.index.strftime("%H:%M")
                 pc = df["close"].shift(1)
                 tr = np.maximum(df["high"] - df["low"], np.maximum((df["high"] - pc).abs(), (df["low"] - pc).abs()))
                 df["atr14"] = tr.rolling(14).mean()
@@ -236,6 +272,7 @@ def scan_live_session(force: bool = False, max_symbols: int = 250) -> Dict[str, 
         _LAST_STATUS = "ok"
         hist["calls"] = calls[-500:]  # keep latest 500 records
         hist["last_scan_at"] = _LAST_SCAN_AT
+        hist["data_source"] = "ANGEL_ONE" if used_live else "YAHOO_FALLBACK"
         if hhmm >= "09:30":
             hist["last_930_report_at"] = f"{today_str} 09:30:00 IST"
         _save_history(hist)
@@ -254,6 +291,7 @@ def get_report() -> Dict[str, Any]:
         "strategy": "Liquidity Sweep V1 (15m PDH Sweep Short | 09:15–11:30 Killzone, Exit 15:15 IST / 2.0R)",
         "schedule": "Live 09:15–15:15 IST | Morning & History Report at 09:30 IST",
         "status": _LAST_STATUS,
+        "data_source": hist.get("data_source"),
         "last_scan_at": hist.get("last_scan_at") or _LAST_SCAN_AT,
         "last_930_report_at": hist.get("last_930_report_at"),
         "today_date": today_str,

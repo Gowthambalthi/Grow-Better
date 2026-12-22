@@ -1,0 +1,116 @@
+{
+  "generatedAt": "2026-10-29T10:59:34.337Z",
+  "engine": "FVG",
+  "corpus": "data/ohlcv_1m_tape14",
+  "basis": "tick tape rebuilt to 1m by scripts/tapesToCorpus.js; runAll rules (next-open fill, plan re-derived, stop-first, intraday hold)",
+  "sessions": [
+    "2026-10-07",
+    "2026-10-19",
+    "2026-10-26",
+    "2026-10-28",
+    "2026-10-29"
+  ],
+  "tollPct": 0.125,
+  "ladder": [
+    {
+      "costPct": 0,
+      "trades": 1,
+      "winPct": 0,
+      "netPF": 0,
+      "netR": -1,
+      "expectancyR": -1,
+      "grossBps": -43.933229511387694
+    },
+    {
+      "costPct": 0.05,
+      "trades": 1,
+      "winPct": 0,
+      "netPF": 0,
+      "netR": -1.1138090701641676,
+      "expectancyR": -1.1138090701641676,
+      "grossBps": -43.933229511387694
+    },
+    {
+      "costPct": 0.1,
+      "trades": 1,
+      "winPct": 0,
+      "netPF": 0,
+      "netR": -1.2276181403283353,
+      "expectancyR": -1.2276181403283353,
+      "grossBps": -43.933229511387694
+    },
+    {
+      "costPct": 0.125,
+      "trades": 1,
+      "winPct": 0,
+      "netPF": 0,
+      "netR": -1.284522675410419,
+      "expectancyR": -1.284522675410419,
+      "grossBps": -43.933229511387694
+    },
+    {
+      "costPct": 0.15,
+      "trades": 1,
+      "winPct": 0,
+      "netPF": 0,
+      "netR": -1.341427210492503,
+      "expectancyR": -1.341427210492503,
+      "grossBps": -43.933229511387694
+    }
+  ],
+  "atToll": {
+    "trades": 1,
+    "winPct": 0,
+    "sessions": 1,
+    "grossR": -1,
+    "tollR": 0.284522675410419,
+    "netBpsOfNotional": -56.433229511387694,
+    "expectancyR": -1.284522675410419,
+    "netPF": 0,
+    "netR": -1.284522675410419,
+    "medianStopWidthPct": 0.4393322951138769,
+    "ciNetR": {
+      "p05": -1.284522675410419,
+      "p50": -1.284522675410419,
+      "p95": -1.284522675410419,
+      "iters": 5000
+    }
+  },
+  "verdict": {
+    "clears": false,
+    "requiresBoth": "mean net R > 0 AND bootstrap p05 > 0"
+  },
+  "bySession": {
+    "2026-10-19": {
+      "trades": 1,
+      "winPct": 0,
+      "sessions": 1,
+      "grossR": -1,
+      "tollR": 0.284522675410419,
+      "netBpsOfNotional": -56.433229511387694,
+      "expectancyR": -1.284522675410419,
+      "netPF": 0,
+      "netR": -1.284522675410419,
+      "medianStopWidthPct": 0.4393322951138769,
+      "ciNetR": {
+        "p05": -1.284522675410419,
+        "p50": -1.284522675410419,
+        "p95": -1.284522675410419,
+        "iters": 5000
+      }
+    }
+  },
+  "trades": [
+    {
+      "day": "2026-10-19",
+      "time": "2026-10-19 14:37",
+      "symbol": "IXIGO",
+      "side": "SHORT",
+      "setup": "FG01",
+      "r": -1,
+      "stopWidthPct": 0.4393322951138769,
+      "grossBps": -43.933229511387694,
+      "netBps": -56.433229511387694
+    }
+  ]
+}

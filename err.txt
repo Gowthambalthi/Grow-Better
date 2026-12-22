@@ -1,0 +1,9 @@
+Scheduler init warning: pathMod is not defined
+[liveQuoteEngine] Angel One batch quote note (throttled): connect EACCES 103.82.178.77:443
+[server] angelone broker error: 
+[broker] Angel One market feed [ws_indices_scalp] note: 
+[instrumentService] angel instrument refresh failed: connect EACCES 3.108.45.131:443; connect EACCES 13.206.217.103:443; connect EACCES 16.4.61.134:443
+[instrumentService] groww instrument refresh failed: connect EACCES 104.18.37.214:443; connect EACCES 172.64.150.42:443
+[liveQuoteEngine] Groww GIFT NIFTY live fetch note (throttled): connect EACCES 104.18.37.214:443; connect EACCES 172.64.150.42:443
+[broker] Angel One market feed [ws_options_strangle] note: 
+[broker] Angel One market feed [ws_universe_catalysts] note: 

@@ -328,7 +328,7 @@ def _mask_rule(df: pd.DataFrame, rule: str, close: pd.Series, liq: pd.Series,
     if rule == "delivery_exhaustion":
         return base & (del_pct >= 50) & (close < df["sma20"]) & (chg >= 0) & (close > df["sma200"] * 0.9)
     if rule == "delivery_pullback":
-        return base & (del_pct >= 40) & (close > df["sma50"]) & (chg >= -5.0) & (chg <= 1.5)
+        return base & (del_pct >= 55) & (close > df["sma50"]) & (chg >= -5.0) & (chg <= 1.5)
 
     # Multi-Factor Short-Term & Long-Term Strategies (Fundamental + News + Sector)
     breadth_ok = df["breadth50"].fillna(0) >= 0.42
@@ -507,7 +507,7 @@ RULE_LABELS: Dict[str, str] = {
     "delivery_accumulation": "delivery ≥ 45%, |change| ≤ 2.5%, above 0.97×50DMA",
     "delivery_breakout": "delivery ≥ 45%, change ≥ 2%, at 20D high",
     "delivery_exhaustion": "delivery ≥ 50%, below 20DMA, non-negative close, above 0.9×200DMA",
-    "delivery_pullback": "delivery ≥ 40%, above 50DMA, change -5%..+1.5%",
+    "delivery_pullback": "delivery ≥ 55%, above 50DMA, change -5%..+1.5%",
     "st_sector_pullback_quality": "Short-Term: Top-5 Sector + Stage 2 pullback to 20DMA + Deliv ≥ 50% + FundScore ≥ 60",
     "st_catalyst_sector_pead": "Short-Term: Material News Catalyst (5D) + Sector Alpha > 0 + Deliv ≥ 40% + FundScore ≥ 50",
     "st_sector_leader_breakout": "Short-Term: Top-4 Sector Breakout + RVOL ≥ 1.4x + Deliv ≥ 48% + FundScore ≥ 60",

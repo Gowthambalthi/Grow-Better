@@ -1,0 +1,152 @@
+{
+  "generatedAt": "2026-11-19 14:34:57 IST",
+  "totalSessionsAnalyzed": 2923,
+  "datasetYears": "2015-2026 (11 Years)",
+  "regimes": {
+    "flat": {
+      "days": 833,
+      "sharePct": 28.5,
+      "avgRangePts": 147.3,
+      "winRate10": {
+        "point": 79.8,
+        "ci95": [
+          77.0,
+          82.4
+        ]
+      },
+      "winRate15": {
+        "point": 93.2,
+        "ci95": [
+          91.2,
+          94.7
+        ]
+      },
+      "winRateAsym": {
+        "point": 92.2,
+        "ci95": [
+          90.2,
+          93.8
+        ]
+      }
+    },
+    "small": {
+      "days": 1103,
+      "sharePct": 37.7,
+      "avgRangePts": 150.2,
+      "winRate10": {
+        "point": 76.1,
+        "ci95": [
+          73.5,
+          78.5
+        ]
+      },
+      "winRate15": {
+        "point": 92.8,
+        "ci95": [
+          91.2,
+          94.2
+        ]
+      },
+      "winRateAsym": {
+        "point": 88.8,
+        "ci95": [
+          86.8,
+          90.5
+        ]
+      }
+    },
+    "moderate": {
+      "days": 569,
+      "sharePct": 19.5,
+      "avgRangePts": 158.0,
+      "winRate10": {
+        "point": 68.4,
+        "ci95": [
+          64.4,
+          72.1
+        ]
+      },
+      "winRate15": {
+        "point": 88.4,
+        "ci95": [
+          85.5,
+          90.8
+        ]
+      },
+      "winRateAsym": {
+        "point": 86.5,
+        "ci95": [
+          83.4,
+          89.0
+        ]
+      }
+    },
+    "large": {
+      "days": 286,
+      "sharePct": 9.8,
+      "avgRangePts": 185.9,
+      "winRate10": {
+        "point": 61.2,
+        "ci95": [
+          55.4,
+          66.7
+        ]
+      },
+      "winRate15": {
+        "point": 81.1,
+        "ci95": [
+          76.2,
+          85.2
+        ]
+      },
+      "winRateAsym": {
+        "point": 79.4,
+        "ci95": [
+          74.3,
+          83.7
+        ]
+      }
+    },
+    "shock": {
+      "days": 132,
+      "sharePct": 4.5,
+      "avgRangePts": 273.2,
+      "winRate10": {
+        "point": 35.6,
+        "ci95": [
+          28.0,
+          44.1
+        ]
+      },
+      "winRate15": {
+        "point": 60.6,
+        "ci95": [
+          52.1,
+          68.5
+        ]
+      },
+      "winRateAsym": {
+        "point": 59.1,
+        "ci95": [
+          50.6,
+          67.1
+        ]
+      }
+    }
+  },
+  "openingMomentumRule": {
+    "description": "09:15 to 09:19 opening candle velocity vs overnight gap",
+    "runawayExpansion": {
+      "criteria": "Gap > 0.10% AND 09:15-09:19 candle extends in same direction",
+      "silenceProbabilityAdjustment": -25,
+      "status": "DIRECTIONAL_EXPANSION",
+      "skewRecommendation": "Shift Short Leg outward to 1.8%-2.0% OTM, or Bullish Put Credit Spread"
+    },
+    "fadeConsolidation": {
+      "criteria": "Gap opens, but 09:15-09:19 candle stalls, shrinks, or reverses",
+      "silenceProbabilityAdjustment": 15,
+      "status": "SILENT_CONSOLIDATION",
+      "skewRecommendation": "Symmetric 1.5% OTM Strangle (Optimal Theta Decay)"
+    }
+  }
+}

@@ -1,0 +1,443 @@
+{
+  "generatedAt": "2026-10-04T08:08:41.738Z",
+  "label": "S2 0.5% CANDIDATE — ROBUSTNESS ANALYSIS (READ-ONLY, NO RULE CHANGE)",
+  "readOnly": true,
+  "ruleChanged": false,
+  "frozenConclusion": "FROZEN RESEARCH HYPOTHESIS — NOT VALIDATED — NOT DEPLOYED",
+  "reusedFrozenImplementation": "S2 EXHAUSTION/FADE — FROZEN VALIDATION HARNESS (READ-ONLY)",
+  "preRegistration": {
+    "EXT_MIN": 0.3,
+    "MEANINGFUL_EXT": 0.5,
+    "COOLDOWN_MS": 15000,
+    "IMP_MS": 60000,
+    "SHORT_MS": 10000,
+    "EXT_MS": 20000,
+    "HIST_MS": 180000,
+    "EXT_LOOK_MS": 60000
+  },
+  "outcome": {
+    "horizonsMs": [
+      30000,
+      60000,
+      120000,
+      300000
+    ],
+    "primaryHorizonMs": 60000,
+    "riskPct": 0.2,
+    "costPct": 0.05,
+    "maxHoldMs": 300000,
+    "targetR": 1
+  },
+  "status": "SESSION_HELD_OUT (in-sample) — NOT out-of-sample validation: no unseen session tape exists",
+  "evidence": "four discovery tapes only · in-sample · 4 sessions",
+  "funnel": {
+    "ticks": 16134718,
+    "episodes": 51954,
+    "fired": 10519,
+    "cooldownBlocked": 619
+  },
+  "treatments": {
+    "raw": {
+      "n": 10519,
+      "winRate": 0.5013784580283297,
+      "grossPF": 2.1887897582737654,
+      "netPF": 1.6241202037089766,
+      "expectancyR": 0.6972481007512483,
+      "netExpectancyR": 0.4472481007512475,
+      "sumNetR": 4704.602771802372
+    },
+    "without_top_1pct": {
+      "n": 10414,
+      "winRate": 0.49635106587286343,
+      "grossPF": 1.7831913691993049,
+      "netPF": 1.2956330262095581,
+      "expectancyR": 0.46398833234269976,
+      "netExpectancyR": 0.21398833234269876,
+      "sumNetR": 2228.474493016865
+    },
+    "without_top_2pct": {
+      "n": 10309,
+      "winRate": 0.4912212629741003,
+      "grossPF": 1.5938572171394343,
+      "netPF": 1.14415133560258,
+      "expectancyR": 0.3554039410695859,
+      "netExpectancyR": 0.10540394106958945,
+      "sumNetR": 1086.6092284863976
+    },
+    "without_top_5pct": {
+      "n": 9994,
+      "winRate": 0.47518511106663996,
+      "grossPF": 1.2429397078601705,
+      "netPF": 0.8673834759436491,
+      "expectancyR": 0.14997397415846753,
+      "netExpectancyR": -0.10002602584153311,
+      "sumNetR": -999.6601022602819
+    },
+    "without_top_10pct": {
+      "n": 9468,
+      "winRate": 0.44602872834811996,
+      "grossPF": 0.8722452356631156,
+      "netPF": 0.581426693384796,
+      "expectancyR": -0.08324834265048793,
+      "netExpectancyR": -0.33324834265048603,
+      "sumNetR": -3155.1953082148016
+    }
+  },
+  "dedup": {
+    "one_per_60s": {
+      "n": 1232,
+      "winRate": 0.48295454545454547,
+      "grossPF": 2.0170539517004125,
+      "netPF": 1.477935001517671,
+      "expectancyR": 0.5931748963702859,
+      "netExpectancyR": 0.34317489637028586,
+      "sumNetR": 422.7914723281922
+    },
+    "one_per_300s": {
+      "n": 274,
+      "winRate": 0.4562043795620438,
+      "grossPF": 1.5758824331667718,
+      "netPF": 1.1923598388646939,
+      "expectancyR": 0.41633212542355347,
+      "netExpectancyR": 0.16633212542355325,
+      "sumNetR": 45.57500236605359
+    },
+    "one_per_symbol_session": {
+      "n": 2369,
+      "winRate": 0.5204727733220769,
+      "grossPF": 1.7230253128573902,
+      "netPF": 1.2151601576631361,
+      "expectancyR": 0.39504652689653014,
+      "netExpectancyR": 0.14504652689653033,
+      "sumNetR": 343.61522221788033
+    }
+  },
+  "clusterMean60s": {
+    "buckets": 1232,
+    "meanOfMeans": 0.36272353547048314
+  },
+  "clusterMean300s": {
+    "buckets": 274,
+    "meanOfMeans": 0.3065439079013886
+  },
+  "overlap": {
+    "entries": 10519,
+    "buckets5s": 5915,
+    "buckets60s": 1232,
+    "buckets300s": 274,
+    "symbolSessions": 2369,
+    "symbols": 1183,
+    "sessions": 4,
+    "meanCluster60s": 8.53814935064935,
+    "medianCluster60s": 5,
+    "p90Cluster60s": 17,
+    "maxCluster60s": 188,
+    "overlapRate60s_gt5": 0.8292613366289572,
+    "inflation60s": 8.53814935064935,
+    "inflation300s": 38.39051094890511,
+    "effectiveIndependentEvents": {
+      "onePer60s": 1232,
+      "onePer300s": 274,
+      "onePerSymbolSession": 2369
+    }
+  },
+  "concentration": {
+    "totalNetR": 4704.602771802372,
+    "share_top1": 0.5263203715362361,
+    "share_top2": 0.7690327364088754,
+    "share_top5": 1.2124855488866846,
+    "share_top10": 1.6706613631922032,
+    "largestSingleTradeNetR": 99.74999999999999,
+    "largestSingleTradeShareOfTotal": 0.02120264023093812,
+    "top100NetR": 2408.616641748375,
+    "top100ShareOfTotal": 0.5119702467091848
+  },
+  "perSession": {
+    "2026-09-28": {
+      "raw": {
+        "n": 1281,
+        "winRate": 0.546448087431694,
+        "grossPF": 1.2856045594340104,
+        "netPF": 0.9126488586888116,
+        "expectancyR": 0.18343223241526446,
+        "netExpectancyR": -0.0665677675847356,
+        "sumNetR": -85.2733102760463
+      },
+      "one_per_60s": {
+        "n": 314,
+        "winRate": 0.5191082802547771,
+        "grossPF": 0.9936560882692544,
+        "netPF": 0.7012968017598807,
+        "expectancyR": -0.004608354137347413,
+        "netExpectancyR": -0.2546083541373475,
+        "sumNetR": -79.94702319912712
+      },
+      "one_per_symbol_session": {
+        "n": 438,
+        "winRate": 0.5319634703196348,
+        "grossPF": 1.1929589052841254,
+        "netPF": 0.7998737668723637,
+        "expectancyR": 0.11052183076775773,
+        "netExpectancyR": -0.13947816923224218,
+        "sumNetR": -61.09143812372208
+      }
+    },
+    "2026-09-29": {
+      "raw": {
+        "n": 1669,
+        "winRate": 0.5949670461354104,
+        "grossPF": 2.105337218914465,
+        "netPF": 1.4185641030749403,
+        "expectancyR": 0.475502053894776,
+        "netExpectancyR": 0.22550205389477643,
+        "sumNetR": 376.36292795038185
+      },
+      "one_per_60s": {
+        "n": 352,
+        "winRate": 0.5653409090909091,
+        "grossPF": 1.4910420412897465,
+        "netPF": 0.9854167465712307,
+        "expectancyR": 0.24115603282301068,
+        "netExpectancyR": -0.008843967176989194,
+        "sumNetR": -3.113076446300196
+      },
+      "one_per_symbol_session": {
+        "n": 517,
+        "winRate": 0.5880077369439072,
+        "grossPF": 2.005561453691647,
+        "netPF": 1.2858880824200563,
+        "expectancyR": 0.393322061276447,
+        "netExpectancyR": 0.14332206127644678,
+        "sumNetR": 74.09750567992299
+      }
+    },
+    "2026-09-30": {
+      "raw": {
+        "n": 5477,
+        "winRate": 0.48493700931166694,
+        "grossPF": 2.159931199181783,
+        "netPF": 1.6577119044350332,
+        "expectancyR": 0.7803718880880205,
+        "netExpectancyR": 0.5303718880880199,
+        "sumNetR": 2904.846831058085
+      },
+      "one_per_60s": {
+        "n": 290,
+        "winRate": 0.4413793103448276,
+        "grossPF": 3.512432146843792,
+        "netPF": 2.6380848140075313,
+        "expectancyR": 1.3912536690632529,
+        "netExpectancyR": 1.1412536690632529,
+        "sumNetR": 330.96356402834334
+      },
+      "one_per_symbol_session": {
+        "n": 943,
+        "winRate": 0.49522799575821846,
+        "grossPF": 1.687488837154364,
+        "netPF": 1.246586040835487,
+        "expectancyR": 0.4412179327573991,
+        "netExpectancyR": 0.19121793275739954,
+        "sumNetR": 180.31851059022776
+      }
+    },
+    "2026-10-01": {
+      "raw": {
+        "n": 2092,
+        "winRate": 0.4421606118546845,
+        "grossPF": 3.151973698822383,
+        "netPF": 2.210815745445975,
+        "expectancyR": 0.9711598102628827,
+        "netExpectancyR": 0.721159810262882,
+        "sumNetR": 1508.6663230699492
+      },
+      "one_per_60s": {
+        "n": 276,
+        "winRate": 0.3804347826086957,
+        "grossPF": 2.553591423330401,
+        "netPF": 1.868094330455178,
+        "expectancyR": 0.883652202700277,
+        "netExpectancyR": 0.6336522027002766,
+        "sumNetR": 174.88800794527634
+      },
+      "one_per_symbol_session": {
+        "n": 471,
+        "winRate": 0.4861995753715499,
+        "grossPF": 2.1354004995067917,
+        "netPF": 1.4987865475457,
+        "expectancyR": 0.5690884162875828,
+        "netExpectancyR": 0.3190884162875822,
+        "sumNetR": 150.29064407145123
+      }
+    }
+  },
+  "sessionsPositive": {
+    "raw": 3,
+    "one_per_60s": 2,
+    "of": 4
+  },
+  "direction": {
+    "long": {
+      "n": 4837,
+      "winRate": 0.5224312590448625,
+      "grossPF": 2.6298064471425953,
+      "netPF": 1.9606526559105442,
+      "expectancyR": 0.8998727539166507,
+      "netExpectancyR": 0.6498727539166492,
+      "sumNetR": 3143.434510694832
+    },
+    "short": {
+      "n": 5682,
+      "winRate": 0.4834565293910595,
+      "grossPF": 1.852168056609476,
+      "netPF": 1.3659740851149706,
+      "expectancyR": 0.5247568217366285,
+      "netExpectancyR": 0.2747568217366298,
+      "sumNetR": 1561.1682611075305
+    }
+  },
+  "byHour": {
+    "9": {
+      "n": 3641,
+      "winRate": 0.5146937654490524,
+      "grossPF": 1.8236942761344417,
+      "netPF": 1.3938223254745832,
+      "expectancyR": 0.5740176793500055,
+      "netExpectancyR": 0.32401767935000636,
+      "sumNetR": 1179.7483705133732
+    },
+    "10": {
+      "n": 1682,
+      "winRate": 0.525564803804994,
+      "grossPF": 2.039144620559203,
+      "netPF": 1.510682801644678,
+      "expectancyR": 0.6168462678205953,
+      "netExpectancyR": 0.36684626782059515,
+      "sumNetR": 617.035422474241
+    },
+    "11": {
+      "n": 1070,
+      "winRate": 0.5121495327102804,
+      "grossPF": 2.2401143507528873,
+      "netPF": 1.534826883039663,
+      "expectancyR": 0.5604700696343875,
+      "netExpectancyR": 0.3104700696343877,
+      "sumNetR": 332.20297450879485
+    },
+    "12": {
+      "n": 1194,
+      "winRate": 0.4455611390284757,
+      "grossPF": 2.227079564851128,
+      "netPF": 1.6496009618534377,
+      "expectancyR": 0.7284710537891756,
+      "netExpectancyR": 0.47847105378917604,
+      "sumNetR": 571.2944382242762
+    },
+    "13": {
+      "n": 1178,
+      "winRate": 0.45076400679117146,
+      "grossPF": 2.323578539868536,
+      "netPF": 1.6536672082782935,
+      "expectancyR": 0.6779638756672758,
+      "netExpectancyR": 0.42796387566727506,
+      "sumNetR": 504.14144553605
+    },
+    "14": {
+      "n": 1256,
+      "winRate": 0.49522292993630573,
+      "grossPF": 2.8524991482006676,
+      "netPF": 2.0978937793149943,
+      "expectancyR": 0.9715495122964738,
+      "netExpectancyR": 0.7215495122964735,
+      "sumNetR": 906.2661874443706
+    },
+    "15": {
+      "n": 498,
+      "winRate": 0.5682730923694779,
+      "grossPF": 5.007470018836952,
+      "netPF": 3.508312940135758,
+      "expectancyR": 1.4425982592394864,
+      "netExpectancyR": 1.1925982592394866,
+      "sumNetR": 593.9139331012643
+    }
+  },
+  "withoutBestHour": {
+    "hour": 15,
+    "stat": {
+      "n": 10021,
+      "winRate": 0.4980540864185211,
+      "grossPF": 2.1044369176546724,
+      "netPF": 1.5630157252444863,
+      "expectancyR": 0.6602074482288312,
+      "netExpectancyR": 0.4102074482288289,
+      "sumNetR": 4110.688838701094
+    }
+  },
+  "withoutBestDay": {
+    "day": "2026-10-01",
+    "stat": {
+      "n": 8427,
+      "winRate": 0.5160792690162572,
+      "grossPF": 2.014770764036298,
+      "netPF": 1.5079378074915832,
+      "expectancyR": 0.6292496082511475,
+      "netExpectancyR": 0.37924960825114723,
+      "sumNetR": 3195.936448732418
+    }
+  },
+  "costSensitivity": [
+    {
+      "costPct": 0,
+      "netExpectancyR": 0.6972481007512483
+    },
+    {
+      "costPct": 0.02,
+      "netExpectancyR": 0.5972481007512291
+    },
+    {
+      "costPct": 0.05,
+      "netExpectancyR": 0.4472481007512475
+    },
+    {
+      "costPct": 0.1,
+      "netExpectancyR": 0.1972481007512471
+    },
+    {
+      "costPct": 0.2,
+      "netExpectancyR": -0.30275189924875356
+    }
+  ],
+  "slippageSensitivity": [
+    {
+      "slippagePct": 0,
+      "totalCostPct": 0.05,
+      "netExpectancyR": 0.4472481007512475
+    },
+    {
+      "slippagePct": 0.02,
+      "totalCostPct": 0.07,
+      "netExpectancyR": 0.3472481007512579
+    },
+    {
+      "slippagePct": 0.05,
+      "totalCostPct": 0.1,
+      "netExpectancyR": 0.1972481007512471
+    },
+    {
+      "slippagePct": 0.1,
+      "totalCostPct": 0.15000000000000002,
+      "netExpectancyR": -0.05275189924875251
+    }
+  ],
+  "verdict": {
+    "positiveAfterCost": true,
+    "positiveAcrossAllSessionsRaw": false,
+    "positiveAcrossMostSessionsRaw": true,
+    "positiveAcrossMostSessionsDedup": true,
+    "dominatedByHandfulOfWinners": true,
+    "dependsOnOneSession": false,
+    "dependsOnOneHour": false,
+    "survivesAtDoubleCost": true,
+    "positiveAtEveryIndependenceLevel": true,
+    "effectiveIndependentEvents": 1232
+  }
+}

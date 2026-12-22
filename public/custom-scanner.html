@@ -781,7 +781,7 @@
             </td>
             <td>
               <div class="action-btn-group">
-                <a href="/chart/${s.symbol}" class="btn-action" title="Open Candlestick & Footprint Chart">
+                <a href="/smart.html?sym=${encodeURIComponent(s.symbol)}&chartonly=1" class="btn-action" title="Open Candlestick & Footprint Chart">
                   <span>📈</span> Chart
                 </a>
                 <button class="btn-action btn-mentor" onclick="window.openAIMentor('${s.symbol}')" title="AI Mentor Order Flow Explanation">

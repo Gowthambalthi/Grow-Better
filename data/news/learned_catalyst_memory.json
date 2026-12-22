@@ -1,0 +1,4248 @@
+{
+  "non_movers": {
+    "MMRUBBR-B": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": -5.64,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DIVSHKT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": 3.46,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BAMBINO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": 8.87,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VAMSHIRU": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": -4.59,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EMPIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": 7.62,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "POLYSPIN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": 5.24,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VIRINCHI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": -1.59,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CHMBBRW": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": -2.71,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RIBATEX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": -1.96,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AMBIKCO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T13:10:22.884340+05:30",
+      "day_chg": 5.55,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BAJAJHIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": -2.76,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MAGNAELQ": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": 11.89,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LAKSHMIEW": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": 15.65,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JMDVL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": 2.09,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EDELALTS": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-11T15:16:44.779869+05:30",
+      "day_chg": 0.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HALEOSLABS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T14:59:18.958172+05:30",
+      "day_chg": -1.59,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "COMPUPN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:07:32.133477+05:30",
+      "day_chg": -1.89,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "POWERMECH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T14:19:44.201231+05:30",
+      "day_chg": -2.29,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EMMFORCE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T14:27:44.632281+05:30",
+      "day_chg": -1.74,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "THEJO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": 6.16,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AVTNPL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": -4.12,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VELJAN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": -1.94,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GRSE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.74,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SOUTLAT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-11T15:29:47.053148+05:30",
+      "day_chg": 4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RATHIBAR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -2.24,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TALBROAUTO": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-11T15:16:44.779869+05:30",
+      "day_chg": 0.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TCFCFINQ": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T10:35:18.536427+05:30",
+      "day_chg": -1.9,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BAFNAPH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 1.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EIHAHOTELS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T10:34:47.766030+05:30",
+      "day_chg": 2.17,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PSITINFRA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -1.82,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GODAVARI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T10:39:48.777343+05:30",
+      "day_chg": 2.67,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ABIRAFN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BNRUDY": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MISHDESIGN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T10:35:18.536427+05:30",
+      "day_chg": 1.84,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NPST": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:25:44.568017+05:30",
+      "day_chg": -1.52,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SHAMFOAM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 4.44,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PIONEEREMB": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:20:14.224741+05:30",
+      "day_chg": -2.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KOVAI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T10:34:47.766030+05:30",
+      "day_chg": 2.02,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KARANWO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T10:35:18.536427+05:30",
+      "day_chg": 4.89,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PFL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T14:55:07.145333+05:30",
+      "day_chg": -1.7,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LOTUSEYE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -3.76,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NAPEROL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T10:35:18.536427+05:30",
+      "day_chg": 4.75,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NPL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NOVELIX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 4.3,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PHARMAID": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 2.64,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PPARIVAH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -10.64,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "STAL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GULFPETRO": {
+      "pattern": "STRATEGIC_MA",
+      "last_seen": "2026-11-12T10:34:47.766030+05:30",
+      "day_chg": 4.36,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ZELIO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AFSL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -1.6,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SRGHFL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:15.370729+05:30",
+      "day_chg": -1.89,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ORTINGLOBE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:23:14.275973+05:30",
+      "day_chg": -3.36,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INTENTECH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -2.98,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LALITHAA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T11:57:56.158559+05:30",
+      "day_chg": -1.97,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SICALLOG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -2.96,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SEPC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -5.56,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TSFINV": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:24:14.302797+05:30",
+      "day_chg": -1.55,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KJMCFIN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 9.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NFL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -2.63,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BALPHARMA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GAUDIUMIVF": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.52,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GLOTTIS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -6.59,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INSPIRISYS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.27,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DELPHIFX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T14:24:15.473252+05:30",
+      "day_chg": 2.49,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "FLEXFO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -16.64,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TULSYAN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -4.98,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LGBFORGE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SWATIPRO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T13:50:46.796293+05:30",
+      "day_chg": 4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CELLA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SAMSRITA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -2.13,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RAJPUTANA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -3.09,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PECOS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 13.41,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PVSL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -2.14,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SECURKLOUD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:28:45.076219+05:30",
+      "day_chg": -2.46,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TRITURBINE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:20:14.224741+05:30",
+      "day_chg": -1.82,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BURNPUR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 2.56,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SICAPIT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T13:50:46.796293+05:30",
+      "day_chg": 4.76,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ICDSLTD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:26:44.605815+05:30",
+      "day_chg": -1.98,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DEVIT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T11:38:18.188945+05:30",
+      "day_chg": 1.63,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RANEHOLDIN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.35,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MURUDCERA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:15.370729+05:30",
+      "day_chg": -1.62,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VHLTD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T14:15:15.046576+05:30",
+      "day_chg": 2.63,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TAJGVK": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -6.69,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CURAA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -1.79,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "WIPL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 2.26,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ALBERTDAVD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -3.66,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CAPLIPOINT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -5.61,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HDFIRE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T13:20:11.989496+05:30",
+      "day_chg": -2.68,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INDOTECH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -1.53,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RUBFILA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T13:51:48.085291+05:30",
+      "day_chg": -1.58,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HARSHDEEP": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 3.77,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HAL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -2.13,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LOKESHMACH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -8.89,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DECCANCE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -1.78,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PGHH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T14:16:45.062358+05:30",
+      "day_chg": -1.57,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ASAHISONG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -2.73,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DPABHUSHAN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 4.07,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SHIVATEX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -3.46,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AROGRANITE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -1.75,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TARSONS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -4.41,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MUKANDLTD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -5.43,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ARCL": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 0.13,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BDL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -4.08,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SKM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:28:15.070772+05:30",
+      "day_chg": -2.05,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ENNATURE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T14:03:59.629822+05:30",
+      "day_chg": 2.72,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SAINIK": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 4.25,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SRINACHA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:20:14.224741+05:30",
+      "day_chg": 4.52,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "UNITINT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 2.77,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SLSTLQ": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 4.98,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SUNILAGR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PRIMIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -3.97,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RDBIPL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T14:58:07.157588+05:30",
+      "day_chg": -1.78,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SKCIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -3.24,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SHESHAINDS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 4.71,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ANNAINFRA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 4.61,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ALKEM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -2.68,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MIVENMACH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BALAXI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T14:07:14.917677+05:30",
+      "day_chg": 2.96,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GAYATRI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:23:44.298827+05:30",
+      "day_chg": -2.37,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BLKASHYAP": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -4.4,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PANINDIAC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:15.370729+05:30",
+      "day_chg": -2.11,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KRISHNA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:20:14.224741+05:30",
+      "day_chg": 1.84,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "COCHINM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T14:15:45.056343+05:30",
+      "day_chg": 12.85,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NSL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T14:30:15.669264+05:30",
+      "day_chg": 7.11,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ADCINDIA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.71,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LAKSHMIMIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 5.77,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "WEL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -2.29,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SUMEDHA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 2.41,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ARYACAPM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:20:14.224741+05:30",
+      "day_chg": -3.32,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PAGEIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -12.91,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DOLFIN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:24:14.302797+05:30",
+      "day_chg": -2.04,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VISAKAIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T14:58:37.180148+05:30",
+      "day_chg": 4.74,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BANKA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VRL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -12.14,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ALPHAGEO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 3.15,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DHATRE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 2.52,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KESORAMIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:02:07.612451+05:30",
+      "day_chg": -1.51,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BENCHMARK": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 4.98,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NIPPOBATRY": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:23:14.275973+05:30",
+      "day_chg": -2.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SHAWGELTIN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -1.9,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ESSEX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -5.66,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "OMNITEX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:26:44.605815+05:30",
+      "day_chg": -3.21,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PFLINFOTC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 4.48,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "WILLIMFI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 4.88,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GTNINDS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 1.7,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PRIMAGR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 4.63,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GEMSPIN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 4.86,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KPL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:27:14.908178+05:30",
+      "day_chg": -1.6,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EVERESTO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": 5.69,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PANCM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 1.5,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INDTERRAIN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T15:29:45.375596+05:30",
+      "day_chg": -1.7,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "STLSTRINF": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TDSL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 3.35,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BONDADA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.65,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MANAPPURAM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.84,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PRECISIO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 4.97,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RTFL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.74,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MVELECTRO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T09:53:23.937128+05:30",
+      "day_chg": -1.72,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SHIVAMILLS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 9.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SIDDHA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.98,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SURYALAXMI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 4.81,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ACSTECH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T09:22:46.349606+05:30",
+      "day_chg": 1.77,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GUJRAFFIA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T12:45:13.797201+05:30",
+      "day_chg": -2.4,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BKV": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 4.57,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KCPSUGIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T09:28:25.355168+05:30",
+      "day_chg": -1.79,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EUROLED": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 1.76,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "POWERINDIA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T09:22:46.349606+05:30",
+      "day_chg": -1.91,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RFSL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 7.24,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SPML": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 5.59,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DHINDIA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 1.52,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GOLCA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PRIMAIN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 8.53,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "OIL": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-13T09:26:52.099721+05:30",
+      "day_chg": -0.36,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ACEINTEG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -5.45,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SAB": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ASHAI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.98,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JLL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KIRANPR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 4.97,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EMERGENT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 3.96,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ACKNIT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 2.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JAYCH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 2.83,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PARNAXLAB": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T13:06:23.933964+05:30",
+      "day_chg": 1.84,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "OLPCL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.23,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CRSL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T09:28:57.373727+05:30",
+      "day_chg": -4.81,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PRAGBOS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -6.15,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HBGHOTELS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 1.87,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HAVISHA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T10:27:02.437561+05:30",
+      "day_chg": 1.53,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ARDEE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -5.18,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NIRAJISPAT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MCPL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -6.56,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "IGLSPIRITS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.07,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KTIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 2.29,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PREVEST": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 0.48,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SHANMUGA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.24,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EMAMIREAL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.37,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "COMCL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.12,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SELECTRIC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 2.5,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VISACHROME": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -8.71,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SHREENATH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 1.56,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BAMPSL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.94,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LOYALTEX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T11:38:48.445619+05:30",
+      "day_chg": 1.68,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "APL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 3.61,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GOGIACAPGL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SALZERELEC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T09:22:46.349606+05:30",
+      "day_chg": -4.64,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "FOCUS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T13:05:23.890566+05:30",
+      "day_chg": 3.4,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LAL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T13:20:25.544916+05:30",
+      "day_chg": -1.67,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RAMINFO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.8,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GOLDTECH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.68,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "APCL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.72,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GETALONG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 5.26,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PREMCAP": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.83,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PML": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.47,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PASUFIN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 2.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SHREESHAY": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SALEM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 5.93,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CHIRAHARIT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.8,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RVNL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": -2.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DSKULKARNI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 1.98,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GREENCREST": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.69,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CEINSYS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -5.45,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DHANSAFAL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.19,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GCMCOMM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.82,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SYSTMTXC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.13,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MUKATPIP": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -8.44,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CSURGSU": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 2.89,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EY": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.82,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RGRL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.67,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JKIPL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.39,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MBECL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.98,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "REGENCERAM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 2.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DISHTV": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T09:22:46.349606+05:30",
+      "day_chg": -2.38,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TARC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.98,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "APOLSINHOT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T13:01:53.545089+05:30",
+      "day_chg": -2.76,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RESPONSINF": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 3.3,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VBIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.73,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LONGSPUR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 1.76,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AKCAPIT": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.37,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PPL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T12:28:41.971399+05:30",
+      "day_chg": -1.55,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SRICC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -7.86,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MAMATA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T11:38:48.445619+05:30",
+      "day_chg": 1.82,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TDPOWERSYS": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-12T21:47:48.675175+05:30",
+      "day_chg": 0.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KSCL": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-13T12:55:18.847447+05:30",
+      "day_chg": -0.03,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AMBER": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-12T22:24:56.108701+05:30",
+      "day_chg": -1.95,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PICCADIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -6.31,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ASALCBR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.07,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AVALON": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.34,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "WAKEFIT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.4,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LASERPOWER": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -5.02,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.89,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "STANLEY": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -5.37,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KSE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.11,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "THOMASCOTT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.44,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "FMGOETZE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.8,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NMDC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.59,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ITDC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T09:25:03.653730+05:30",
+      "day_chg": -1.62,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "IIRM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.96,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RPOWER": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.32,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MANAKALUCO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MOMSBELIEF": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.15,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PRAKASH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.73,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ADVANIHOTR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.34,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INDNIPPON": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -7.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ETHOSLTD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MANINDS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.85,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LANDMARK": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.97,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "IDEA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.78,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "WSI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.7,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HGS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.26,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VIPIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.61,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RADIANTCMS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.39,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "OLAELEC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.55,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DDEVPLSTIK": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.05,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GAYAHWS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T09:26:52.099721+05:30",
+      "day_chg": 2.7,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PRIMESECU": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T10:08:57.523653+05:30",
+      "day_chg": 1.67,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SPMLINFRA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.54,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "IRCTC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.86,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "OSWALPUMPS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -6.52,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SPAL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T12:34:42.896441+05:30",
+      "day_chg": -1.63,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GKB": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -5.41,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KLBRENG-B": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T09:25:03.653730+05:30",
+      "day_chg": 1.6,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "APEX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.08,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TECILCHEM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T11:46:19.169450+05:30",
+      "day_chg": 2.42,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CROWN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -6.07,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DBL": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-20T11:18:30.427068+05:30",
+      "day_chg": 0.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "POCL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -6.96,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "IFCI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.63,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KARMAENG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 2.8,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ISTLTD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.54,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ASTRAMICRO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -2.92,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ALICON": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T09:25:03.653730+05:30",
+      "day_chg": 5.21,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HAWKINCOOK": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 3.82,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SRIT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T09:45:26.828080+05:30",
+      "day_chg": -4.57,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ELEVATE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T12:52:17.964753+05:30",
+      "day_chg": -1.65,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ZUARIIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T09:57:28.107792+05:30",
+      "day_chg": 3.45,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GANGESSECU": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NRL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T12:38:13.178802+05:30",
+      "day_chg": -1.61,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MANORAMA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.59,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JPOLYINVST": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T13:12:55.068989+05:30",
+      "day_chg": -1.54,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MBLINFRA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T10:08:57.523653+05:30",
+      "day_chg": 4.27,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PREMEXPLN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.97,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "UFLEX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T13:09:54.533824+05:30",
+      "day_chg": -1.52,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RKDL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.52,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ANDREWYU": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T11:23:44.434741+05:30",
+      "day_chg": 1.96,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GLOBAL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T11:38:48.445619+05:30",
+      "day_chg": 1.61,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DAVANGERE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T13:20:55.514556+05:30",
+      "day_chg": -1.97,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RKSWAMY": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.94,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NOIDATOLL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T11:23:44.434741+05:30",
+      "day_chg": 1.89,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "COUNCODOS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T12:10:34.411565+05:30",
+      "day_chg": 1.59,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RADAAN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 1.9,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CTE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TRAVELFOOD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T10:27:02.437561+05:30",
+      "day_chg": 1.54,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PRAENG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T12:48:14.525523+05:30",
+      "day_chg": -1.69,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NCLIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.79,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CCHHL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T12:47:14.485485+05:30",
+      "day_chg": 2.19,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SUNSHINE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T11:38:48.445619+05:30",
+      "day_chg": -2.44,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VARDMNPOLY": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T13:19:55.523710+05:30",
+      "day_chg": -1.79,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LIBERTSHOE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T11:39:18.525494+05:30",
+      "day_chg": 1.54,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "OLECTRA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.58,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KMCSHIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.26,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PARKHOSPS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.52,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HGM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.96,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RUBYMILLS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.7,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "YATRA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -4.05,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "XELPMOC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T13:20:55.514556+05:30",
+      "day_chg": -1.75,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BFINVEST": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-13T11:58:14.456798+05:30",
+      "day_chg": 1.36,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MALLCOM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -5.67,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "XTGLOBAL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T12:33:12.295726+05:30",
+      "day_chg": -1.87,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SUNDRMBRAK": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 5.25,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VENKEYS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.4,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SSPDL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.98,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MVGJL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T12:40:13.165676+05:30",
+      "day_chg": -1.77,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ADL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T13:42:35.310482+05:30",
+      "day_chg": -4.35,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CELEBRITY": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T13:20:25.544916+05:30",
+      "day_chg": -3.02,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RELIGARE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T13:12:55.068989+05:30",
+      "day_chg": -1.57,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MODIRUBBER": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T13:20:25.544916+05:30",
+      "day_chg": -1.64,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TRABI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -6.06,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PRECOT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 18.41,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GILLETTE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.5,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SMLT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.75,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GILLANDERS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": 4.86,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RUCHIRA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -3.81,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LAXMIINDIA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-13T15:01:43.259623+05:30",
+      "day_chg": -1.68,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TEAM24": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -2.55,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "REGAAL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T10:07:53.199574+05:30",
+      "day_chg": -2.58,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DCAL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T10:07:53.199574+05:30",
+      "day_chg": -2.7,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SUPREMEINF": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.33,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KDDL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -6.3,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "POLYPLEX": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-16T14:00:36.650907+05:30",
+      "day_chg": -0.13,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DPSCLTD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T10:07:53.199574+05:30",
+      "day_chg": -1.91,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NATCAPSUQ": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T10:07:53.199574+05:30",
+      "day_chg": 2.8,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TEXMOPIPES": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T10:07:53.199574+05:30",
+      "day_chg": -2.46,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TAKE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T10:07:53.199574+05:30",
+      "day_chg": -2.62,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "STEELCAS": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -6.23,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SUPREME": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T10:07:53.199574+05:30",
+      "day_chg": 9.6,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GTECJAINX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RAJSREESUG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T10:07:53.199574+05:30",
+      "day_chg": -4.17,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INDIAGLYCO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T10:07:53.199574+05:30",
+      "day_chg": -5.34,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SPCENET": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -7.51,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BCPL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T10:07:53.199574+05:30",
+      "day_chg": -1.51,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ZENITHEXPO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T10:07:53.199574+05:30",
+      "day_chg": -4.6,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MARSONS": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -1.38,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SOLARWORLD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.14,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TMPV": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -8.86,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LPDC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T12:03:53.362751+05:30",
+      "day_chg": -2.08,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SHRIRAMPPS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.34,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CANTABIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.38,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PFOCUS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T14:49:40.339167+05:30",
+      "day_chg": -1.52,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MADHUCON": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.71,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DJML": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.44,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "IMAGICAA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -3.26,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VLSFINANCE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.62,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CONFIPET": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.34,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.09,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "S&SPOWER": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 6.5,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GENESYS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.82,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BLUECHIP": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 1.92,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GATECHDVR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T15:28:58.413681+05:30",
+      "day_chg": -2.13,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "OMFREIGHT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PENIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T14:00:36.650907+05:30",
+      "day_chg": -5.15,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JUBLPHARMA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T14:00:36.650907+05:30",
+      "day_chg": -1.92,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SREEL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.83,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PVP": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.98,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BALAJEE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.66,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "UNIVPHOTO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TNPL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.54,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RANASUG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.42,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INNOVISION": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.44,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MTNL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.73,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MCLOUD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.04,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JAICORPLTD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.53,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RPPINFRA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.87,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DCM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.63,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INOXWIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.63,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TOUCHWOOD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.72,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KNRCON": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.97,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TEAMGTY": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.18,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ABMINTLLTD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.98,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BOHRAIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.32,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RELAXO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.69,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AGARIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.32,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CENTRUM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.95,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GVPIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -10.01,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SUNDARAM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.8,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RACE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.03,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INCREDIBLE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.86,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CREATIVEYE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.74,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MKPL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.27,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KEYFINSERV": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.93,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "IZMO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -7.91,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MEDICAMEQ": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.45,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RACLGEAR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T14:00:36.650907+05:30",
+      "day_chg": -1.73,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PALREDTEC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SEMAC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.34,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "IFGLEXPOR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.1,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SKIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.5,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NAGAFERT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.51,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KALYANI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T15:28:58.413681+05:30",
+      "day_chg": -1.5,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ANMOL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T15:28:58.413681+05:30",
+      "day_chg": -3.86,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ARIES": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T15:28:58.413681+05:30",
+      "day_chg": -1.94,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RITCO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.61,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NDGL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T11:48:21.682670+05:30",
+      "day_chg": -1.65,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BHARATRAS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T12:03:53.362751+05:30",
+      "day_chg": 1.86,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "WALLFORT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.93,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EKC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -1.89,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PEARLPOLY": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T15:28:58.413681+05:30",
+      "day_chg": -1.65,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DEEDEV": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T14:00:36.650907+05:30",
+      "day_chg": -4.16,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DANLAW": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EASTBUILD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.57,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BHASKAGR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 3.97,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CMLL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T13:30:30.653655+05:30",
+      "day_chg": -1.82,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HEXAGON": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PSPL": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 0.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VGCL": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.11,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "FEDDERSHOL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.84,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VIKASECO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.92,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KANCHI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.37,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "WCIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.55,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ADHHATA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.01,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SPARKLEGR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 1.54,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RASANDIK": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -7.63,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ROYAL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.83,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TIRUSTA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 5.13,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DESHRAK": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.08,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GARWSYN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 5.54,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "YORKEXP": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.62,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HEALTHX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T16:03:58.323971+05:30",
+      "day_chg": -1.72,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AJANTSOY": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.27,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BGRENERGY": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T16:29:35.869450+05:30",
+      "day_chg": -2.38,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GOKUL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T16:29:35.869450+05:30",
+      "day_chg": -4.09,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RECODE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-20T15:29:23.514153+05:30",
+      "day_chg": -5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SALASAR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.94,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HSIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-14T16:29:35.869450+05:30",
+      "day_chg": 2.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GARNET": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 3.71,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VVIPIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 1.92,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "FIRSTCRY": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.12,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TNSTLTU": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "STALLION": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T14:00:36.650907+05:30",
+      "day_chg": -5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BOMTALKIES": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.83,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AGL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.63,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SAMTEX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 5.79,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ICSL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 9.71,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KELENRG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.2,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GENCON": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T11:14:26.929360+05:30",
+      "day_chg": -2.07,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LTELEVATOR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.75,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MEGAMONT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.54,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KAYNES": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -13.38,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "FISCHER": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.74,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RAJESHEXPO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.79,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GOLKUNDIA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-19T11:54:18.561914+05:30",
+      "day_chg": -3.9,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CALSOFT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.33,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ADITYA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.24,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KVTOYS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 5.53,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RAJTUBE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.14,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AVROIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.85,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SOLARIUM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -5.81,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "REMAGNET": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.57,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ONELIFECAP": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.49,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RMC": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-19T11:13:53.126155+05:30",
+      "day_chg": 2.48,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "POPEES": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ANG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 8.83,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JONJUA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.61,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GALACTICO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.08,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GSS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.05,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INFONATIVE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 1.5,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JSLL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -9.89,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VPRPL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.12,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ZR2": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ASMS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.08,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PANACEABIO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:13.984911+05:30",
+      "day_chg": -1.96,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GUFICBIO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -6.67,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ASHOKLEY": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.06,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LAXMICOT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.14,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BRIGHTOUTD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.85,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SHANTI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.32,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "OMINFRAL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.85,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LANCORHOL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.79,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AHLADA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.96,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EASTSILK": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.24,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GUJAPOLLO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.96,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "URAVIDEF": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.29,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KELLTONTEC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.56,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AFFORDABLE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.27,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SHRADHA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.48,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VRAJ": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -0.24,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SIGIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.08,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ANIKINDS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.91,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SAHLIBHFI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.48,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AARTISURF": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.42,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TVSELECT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.09,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BNALTD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.47,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RTSPOWR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.89,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PHYTO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.3,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KANSHST": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.9,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CINDHO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.94,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ACCORDTS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.29,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NAM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 1.65,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "REGANTO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.12,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SRUSTEELS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -5.26,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CONSTRONIC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -7.23,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MSLGLOBAL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.42,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "OMKARPH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": 4.83,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NDLVENTURE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.17,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AAPLUSTRAD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.55,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GKCONS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.58,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NEXUSSURGL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.97,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TAKYON": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.38,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KUWERIN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -6.6,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HIMATSEIDE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.2,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CALCOM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.93,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VISVEN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.34,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MCLEODRUSS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.51,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INLCM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DUROPACK": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.13,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KATIPATANG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.37,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CAPTRUST": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.68,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NEWLIGHT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.4,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LASTMILE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.7,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SHRISTI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": 2.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MAANALU": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.73,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ATENPAPERS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "QTFOODS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 3.57,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "OPTIFIN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.15,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KALYANCAP": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-27T13:03:25.373183+05:30",
+      "day_chg": -3.23,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "STANCAP": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -8.11,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ARISE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 6.05,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DECIPHER": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.91,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ACME": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.97,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TPROJECT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 12.4,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SOLVEX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JAYUSH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.13,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PASUSPG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ANSALBU": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.12,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RANJITSE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ASIAN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.1,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AQYLON": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.6,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PREMSYN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.32,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NEXXUS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.58,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SRHHYPOLTD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.24,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MODTHREAD": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.58,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SOURCENTRL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.33,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ICON": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.82,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "THAKDEV": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.94,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CHOTHANI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.92,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HISARSP": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.98,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SAMRATPH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.12,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MODINSU": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SUBSM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 3.37,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MANSIFIN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.81,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SUPERHOUSE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.18,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MISQUITA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -11.58,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CJGEL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.17,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ARYAMAN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 7.83,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RELIABVEN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.83,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DIDL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.76,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EUROBOND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.23,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NEELKANTH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -5.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SOURCEIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 1.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NDASEC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -11.95,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TARINI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.77,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AMFORG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 3.32,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ENVAIREL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SGL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 1.73,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AIKPIPES": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ADINATH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 1.93,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PATANJALI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.96,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PUNJCOMMU": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -8.83,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "COASTCORP": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -5.41,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VIJSOLX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 10.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PHOTOQUP": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 3.5,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "UNISON": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.86,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SARTHAKIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.86,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PGFOILQ": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 3.08,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RESTILE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.85,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SAKUMA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.57,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RETINA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.38,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ZMULTIPU": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.71,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SELMC": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 3.85,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AIRAN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.04,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GLOBECIVIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.4,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VSTL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T14:10:54.423093+05:30",
+      "day_chg": 1.57,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VERTOZ": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.72,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SENCO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -8.05,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JAYKAY": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -8.44,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "YUKEN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T10:12:01.383616+05:30",
+      "day_chg": -1.52,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SARVESHWAR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.48,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INDOMIM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.25,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CNINFOTECH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -8.22,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NATHBIOGEN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.19,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LASA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.74,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RISHABH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.53,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CSM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.21,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PARKHOTELS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": -2.33,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TPINDIA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 1.75,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "FRUTION": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.58,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PTCIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.05,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TVVISION": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.74,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SCDL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T12:18:44.008526+05:30",
+      "day_chg": -6.6,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RUNWALENTR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.2,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "FRASER": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.41,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BALUFORGE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -5.78,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "WINSOMBR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.39,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BTML": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.78,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JAMNAAUTO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.31,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KRIDHANINF": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.45,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DHAMPURSUG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T14:53:16.829307+05:30",
+      "day_chg": -1.54,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "YAANENT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RHIM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -9.75,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SHVFL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.92,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ETIL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 2.35,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ACTIVE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 3.3,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VIKRAMSOLR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.59,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GENUSPOWER": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:30:22.108524+05:30",
+      "day_chg": -6.06,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NIBE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -7.85,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GUJTHEM": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -8.03,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KRISHANA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.52,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SHIVALIK": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.96,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AXISCADES": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -3.1,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INNOVACAP": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -14.25,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ABB": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.54,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SUNFLAG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.89,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GODREJIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -2.28,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MOTOGENFIN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T14:10:54.423093+05:30",
+      "day_chg": 2.69,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MARINE": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.04,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KPIL": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -0.17,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TEXRAIL": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -0.5,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BEL": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -0.27,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JSWINFRA": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -1.28,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KESARENT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": 4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KEEPLEARN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -7.3,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LACTOSE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -16.72,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DSFCL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -4.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SSDL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-16T15:29:58.927474+05:30",
+      "day_chg": -6.36,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "NISMGMT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -9.99,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BONLON": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -9.58,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EDVENSWA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -5.09,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PANCHSHEEL": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": 0.34,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "UDAYJEW": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": 4.84,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ARSSINFRA": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": 0.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MONOT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -6.67,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GLOBALVECT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -5.56,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SEYAIND": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": 1.95,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "RATHIST": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -1.96,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DBOL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -3.84,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "UNIDT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": -3.05,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MUL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": 4.24,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LELAVOIR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -3.95,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MANIKA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -3.48,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GLANCE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-17T14:45:43.801316+05:30",
+      "day_chg": -4.53,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ARMEE": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-18T14:15:10.803342+05:30",
+      "day_chg": -0.03,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ADVAIT": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": -1.47,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LIBAS": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": -3.33,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GANGAFORGE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": -2.59,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "INTLCONV": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-18T15:11:45.024709+05:30",
+      "day_chg": 1.5,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PACEDIGITK": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": -0.16,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HINDCON": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-18T11:48:35.877316+05:30",
+      "day_chg": -2.68,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GINNIFILA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": -2.62,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GATEWAY": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": -0.53,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PROTEAN": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": -1.52,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MARBLE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": 3.66,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JKLAKSHMI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": -2.04,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SEAMECLTD": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": -2.0,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ALUFLUOR": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": 3.72,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "FUSION": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-18T15:29:38.565645+05:30",
+      "day_chg": -3.32,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "TIPCO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-19T09:20:06.400361+05:30",
+      "day_chg": -1.84,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "KACL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-19T15:29:47.886281+05:30",
+      "day_chg": -2.24,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SAMYAKINT": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-19T15:29:47.886281+05:30",
+      "day_chg": -1.9,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "LTFOODS": {
+      "pattern": "STRATEGIC_MA",
+      "last_seen": "2026-11-19T09:16:36.610724+05:30",
+      "day_chg": 3.18,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ACCEL": {
+      "pattern": "STRATEGIC_MA",
+      "last_seen": "2026-11-19T15:29:47.886281+05:30",
+      "day_chg": 2.06,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "SYRMA": {
+      "pattern": "STRATEGIC_MA",
+      "last_seen": "2026-11-19T09:16:36.610724+05:30",
+      "day_chg": 0.77,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "MRTX": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-19T15:29:47.886281+05:30",
+      "day_chg": -3.78,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "AVG": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-19T09:18:01.761779+05:30",
+      "day_chg": -1.54,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VISHNU": {
+      "pattern": "STRATEGIC_MA",
+      "last_seen": "2026-11-19T15:29:47.886281+05:30",
+      "day_chg": 1.22,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GLEN": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-19T15:08:46.851462+05:30",
+      "day_chg": 3.11,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BALAJITELE": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-19T13:04:03.341201+05:30",
+      "day_chg": -8.29,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GENSOL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-19T13:19:07.966563+05:30",
+      "day_chg": 2.04,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ASARFI": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-19T15:29:47.886281+05:30",
+      "day_chg": -1.58,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "CHTR": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-20T15:29:23.514153+05:30",
+      "day_chg": 6.47,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "PARSVNATH": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-20T15:29:23.514153+05:30",
+      "day_chg": -1.62,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "GKSL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-20T15:29:23.514153+05:30",
+      "day_chg": -1.61,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "JWL": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-20T12:53:31.772779+05:30",
+      "day_chg": -2.11,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "VMSTMT": {
+      "pattern": "STRATEGIC_MA",
+      "last_seen": "2026-11-20T09:19:42.784488+05:30",
+      "day_chg": 1.15,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "DIACABS": {
+      "pattern": "MAJOR_ORDER_WIN",
+      "last_seen": "2026-11-20T12:53:31.772779+05:30",
+      "day_chg": -1.13,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "BESTAGRO": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-20T12:54:20.964970+05:30",
+      "day_chg": -1.5,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "ARSHIYA": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-24T14:58:05.410384+05:30",
+      "day_chg": -4.46,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "HITECHGEAR": {
+      "pattern": "STRATEGIC_MA",
+      "last_seen": "2026-11-24T14:47:02.581353+05:30",
+      "day_chg": 0.68,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "EXPLEOSOL": {
+      "pattern": "QUARTERLY_RESULTS",
+      "last_seen": "2026-11-27T09:51:39.653193+05:30",
+      "day_chg": -6.92,
+      "reason": "Zero volume thrust or negative tape reaction"
+    },
+    "STEELCITY": {
+      "pattern": "DIVIDEND_DECLARATION",
+      "last_seen": "2026-11-27T13:15:19.057019+05:30",
+      "day_chg": 2.5,
+      "reason": "Zero volume thrust or negative tape reaction"
+    }
+  },
+  "sell_the_news": {},
+  "last_updated": "2026-12-19T15:16:06.250427+05:30"
+}

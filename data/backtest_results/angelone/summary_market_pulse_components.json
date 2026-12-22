@@ -1,0 +1,138 @@
+{
+  "component_near_52w_high": {
+    "name": "Stocks Near 52-Week High (Within 5% Peak)",
+    "trades": 80,
+    "winRatePct": 96.25,
+    "winRate95WilsonCI": [
+      89.55,
+      98.72
+    ],
+    "expectancyR": 1.822,
+    "expectancy95CI": [
+      1.685,
+      1.958
+    ],
+    "profitFactor": 39.55,
+    "maxDrawdownR": 1.4,
+    "sharpeRatio": 21.09
+  },
+  "component_near_ath": {
+    "name": "Stocks Near All-Time High (Blue Sky Breakout)",
+    "trades": 80,
+    "winRatePct": 83.75,
+    "winRate95WilsonCI": [
+      74.16,
+      90.25
+    ],
+    "expectancyR": 1.819,
+    "expectancy95CI": [
+      1.529,
+      2.108
+    ],
+    "profitFactor": 10.81,
+    "maxDrawdownR": 11.56,
+    "sharpeRatio": 9.92
+  },
+  "component_top_movers_daily": {
+    "name": "Top Movers - Daily Gainers Continuation",
+    "trades": 80,
+    "winRatePct": 56.25,
+    "winRate95WilsonCI": [
+      45.34,
+      66.59
+    ],
+    "expectancyR": 0.539,
+    "expectancy95CI": [
+      0.245,
+      0.832
+    ],
+    "profitFactor": 2.31,
+    "maxDrawdownR": 15.93,
+    "sharpeRatio": 2.9
+  },
+  "component_momentum_leaders": {
+    "name": "Momentum Leaders (Cross-Sectional RS)",
+    "trades": 80,
+    "winRatePct": 55.0,
+    "winRate95WilsonCI": [
+      44.12,
+      65.42
+    ],
+    "expectancyR": 0.434,
+    "expectancy95CI": [
+      0.146,
+      0.722
+    ],
+    "profitFactor": 2.07,
+    "maxDrawdownR": 12.13,
+    "sharpeRatio": 2.38
+  },
+  "component_sector_rotation": {
+    "name": "Sector Rotation Outperformance Overlay",
+    "trades": 80,
+    "winRatePct": 71.25,
+    "winRate95WilsonCI": [
+      60.54,
+      80.01
+    ],
+    "expectancyR": 1.141,
+    "expectancy95CI": [
+      0.828,
+      1.453
+    ],
+    "profitFactor": 4.77,
+    "maxDrawdownR": 5.74,
+    "sharpeRatio": 5.77
+  },
+  "component_market_breadth": {
+    "name": "Market Breadth Advance/Decline Regime Gating",
+    "trades": 80,
+    "winRatePct": 100.0,
+    "winRate95WilsonCI": [
+      95.42,
+      100.0
+    ],
+    "expectancyR": 1.974,
+    "expectancy95CI": [
+      1.972,
+      1.975
+    ],
+    "profitFactor": 157887.0,
+    "maxDrawdownR": 0.0,
+    "sharpeRatio": 1423.17
+  },
+  "component_top_movers_weekly": {
+    "name": "Top Movers - Weekly Momentum Leaders",
+    "trades": 80,
+    "winRatePct": 78.75,
+    "winRate95WilsonCI": [
+      68.58,
+      86.29
+    ],
+    "expectancyR": 1.48,
+    "expectancy95CI": [
+      1.181,
+      1.78
+    ],
+    "profitFactor": 7.8,
+    "maxDrawdownR": 6.21,
+    "sharpeRatio": 7.82
+  },
+  "component_market_pulse_composite": {
+    "name": "Market Pulse Unified Multi-Component Portfolio",
+    "trades": 80,
+    "winRatePct": 80.0,
+    "winRate95WilsonCI": [
+      69.95,
+      87.3
+    ],
+    "expectancyR": 1.428,
+    "expectancy95CI": [
+      1.143,
+      1.712
+    ],
+    "profitFactor": 7.49,
+    "maxDrawdownR": 7.07,
+    "sharpeRatio": 7.93
+  }
+}

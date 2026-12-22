@@ -1,0 +1,100 @@
+{
+  "ok": true,
+  "asOf": "2026-12-20T11:30:03.230118",
+  "dataset": {
+    "totalAnnouncements": 2976,
+    "routineAnnouncements": 1412,
+    "validCatalystAnnouncements": 230,
+    "frictionDeductedPct": 0.28,
+    "source": "data/news/news_filings_event_study.csv"
+  },
+  "comparisonSummary": {
+    "routineCompliance": {
+      "regime": "Regime 1: Routine Administrative Compliance (Penalized 18% Probability)",
+      "tradeCount": 1412,
+      "winRatePct": 28.33,
+      "wilson95CI": [
+        26.04,
+        30.74
+      ],
+      "avgWinPct": 0.89,
+      "avgLossPct": 0.69,
+      "payoffRatio": 1.28,
+      "profitFactor": 0.51,
+      "expectancyPctPerTrade": -0.244,
+      "finalCapital": 707431.36,
+      "totalReturnPct": -29.26,
+      "maxDrawdownPct": 29.28
+    },
+    "unfilteredAll": {
+      "regime": "Regime 2: Unfiltered / Naive All Disclosures (Trading Every Filing)",
+      "tradeCount": 2976,
+      "winRatePct": 29.33,
+      "wilson95CI": [
+        27.73,
+        31.0
+      ],
+      "avgWinPct": 0.95,
+      "avgLossPct": 0.77,
+      "payoffRatio": 1.23,
+      "profitFactor": 0.51,
+      "expectancyPctPerTrade": -0.268,
+      "finalCapital": 449366.38,
+      "totalReturnPct": -55.06,
+      "maxDrawdownPct": 56.34
+    },
+    "githubSentfinValidCatalysts": {
+      "regime": "Regime 3: GitHub SEntFiN / FinBERT Valid Catalysts (Elevated 84% Probability)",
+      "tradeCount": 230,
+      "winRatePct": 41.3,
+      "wilson95CI": [
+        35.13,
+        47.76
+      ],
+      "avgWinPct": 1.92,
+      "avgLossPct": 1.13,
+      "payoffRatio": 1.7,
+      "profitFactor": 1.2,
+      "expectancyPctPerTrade": 0.131,
+      "finalCapital": 1030040.46,
+      "totalReturnPct": 3.0,
+      "maxDrawdownPct": 2.88
+    }
+  },
+  "splitSampleValidation": {
+    "inSample2025": {
+      "regime": "In-Sample (2025)",
+      "tradeCount": 76,
+      "winRatePct": 39.47,
+      "wilson95CI": [
+        29.25,
+        50.71
+      ],
+      "avgWinPct": 1.96,
+      "avgLossPct": 1.05,
+      "payoffRatio": 1.87,
+      "profitFactor": 1.22,
+      "expectancyPctPerTrade": 0.138,
+      "finalCapital": 1010353.23,
+      "totalReturnPct": 1.04,
+      "maxDrawdownPct": 2.29
+    },
+    "outOfSample2026": {
+      "regime": "Out-of-Sample Holdout (2026)",
+      "tradeCount": 154,
+      "winRatePct": 42.21,
+      "wilson95CI": [
+        34.69,
+        50.1
+      ],
+      "avgWinPct": 1.9,
+      "avgLossPct": 1.17,
+      "payoffRatio": 1.63,
+      "profitFactor": 1.19,
+      "expectancyPctPerTrade": 0.128,
+      "finalCapital": 1019485.5,
+      "totalReturnPct": 1.95,
+      "maxDrawdownPct": 2.65
+    }
+  }
+}

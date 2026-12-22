@@ -1,679 +1,486 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>News — Grow Better</title>
-<link rel="icon" href="/logo.png">
-<link rel="stylesheet" href="/css/style.css">
-<style>
-  body { background: var(--bg-void); color: var(--text-primary); font-family: var(--font-sans); margin: 0; }
-  .page { padding: 16px 20px 70px; max-width: 1800px; margin: 0 auto; width: 100%; }
-  h1 { font-size: 20px; font-weight: 800; margin: 0 0 2px; letter-spacing: -0.01em; }
-  h2 { font-size: 15px; font-weight: 700; margin: 0; }
-  h3 { font-size: 12.5px; font-weight: 700; margin: 0; }
-  .sub { font-size: 12px; color: var(--text-muted); }
-  .row { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-  .chip { display:inline-flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700;
-          padding:3px 10px; border-radius:12px; border:1px solid var(--line-bright); color: var(--text-muted); }
-  .chip.ok { color: var(--gain); border-color: rgba(0,230,153,.35); }
-  .chip.warn { color: var(--warn); border-color: rgba(255,184,107,.35); }
-  .chip.bad { color: var(--loss); border-color: rgba(255,77,109,.35); }
-  .card { background: var(--bg-panel); border:1px solid var(--line); border-radius:12px; padding:12px 14px; margin-bottom:14px; }
-  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; }
-  .stat { background: var(--bg-raised); border:1px solid var(--line); border-radius:10px; padding:9px 12px; }
-  .stat .k { font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color: var(--text-dim); font-weight:700; }
-  .stat .v { font-size:19px; font-weight:800; margin-top:2px; font-variant-numeric: tabular-nums; }
-  .stat .n { font-size:10.5px; color: var(--text-dim); margin-top:1px; }
-  .cats { display:flex; gap:8px; flex-wrap:wrap; }
-  .pill { background: var(--bg-raised); border:1px solid var(--line-bright); border-radius:9px; padding:5px 11px;
-          font-size:12px; font-weight:700; color: var(--text-muted); cursor:pointer; font-family:inherit; }
-  .pill.on { border-color: var(--accent); color: var(--gain); background: var(--bg-raised-hover); }
-  .pill .c { opacity:.6; font-variant-numeric: tabular-nums; margin-left:5px; }
-  .grid2 { display:grid; grid-template-columns: minmax(0,1.55fr) minmax(0,1fr); gap:14px; align-items:start; }
-  @media (max-width: 1100px) { .grid2 { grid-template-columns: 1fr; } }
-  .scroll { overflow:auto; max-height:66vh; border:1px solid var(--line); border-radius:10px; }
-  table { width:100%; border-collapse: collapse; font-size:12px; }
-  thead th { position:sticky; top:0; background: var(--bg-header); color: var(--text-muted);
-             font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; text-align:right;
-             padding:7px 8px; border-bottom:1px solid var(--line-bright); white-space:nowrap; z-index:2; }
-  thead th.l { text-align:left; }
-  tbody td { padding:7px 8px; border-bottom:1px solid var(--line); text-align:right;
-             font-variant-numeric: tabular-nums; vertical-align:top; }
-  tbody td.l { text-align:left; }
-  tbody tr:hover { background: rgba(74,158,255,.07); }
-  .pos { color: var(--gain); } .neg { color: var(--loss); } .mut { color: var(--text-dim); }
-  .tag { font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:6px; letter-spacing:.04em; white-space:nowrap; }
-  .tag.promoter { background: rgba(74,158,255,.16); color: #34d399; }
-  .tag.results  { background: rgba(0,230,153,.14); color: var(--gain); }
-  .tag.deals    { background: rgba(178,132,255,.16); color: #c4a4ff; }
-  .tag.bulk     { background: rgba(255,184,107,.15); color: var(--warn); }
-  .tag.oil      { background: rgba(255,140,80,.15); color: #ffa060; }
-  .tag.war      { background: rgba(255,77,109,.15); color: var(--loss); }
-  .tag.fed      { background: rgba(120,220,232,.15); color: #34d399; }
-  .tag.ceo      { background: rgba(255,214,102,.15); color: #ffd666; }
-  .tag.ai       { background: rgba(0,230,153,.10); color: #37d6c0; }
-  .tag.other    { background: rgba(148,163,184,.12); color: var(--text-dim); }
-  .hl { color: var(--text-primary); text-decoration:none; }
-  .hl:hover { color: var(--accent); text-decoration:underline; }
-  .src { font-size:10.5px; color: var(--text-dim); }
-  .symBtn { font-size:10px; font-weight:800; padding:2px 6px; border-radius:5px; border:1px solid var(--line-bright);
-            background: var(--bg-raised); color: var(--text-muted); cursor:pointer; font-family:inherit; margin-left:4px; }
-  .symBtn:hover { color: var(--gain); border-color: var(--accent); }
-  .dir { font-weight:800; font-size:12px; }
-  .empty { padding:26px 14px; text-align:center; color: var(--text-dim); font-size:12.5px; }
-  input[type=search] { background: var(--bg-raised); border:1px solid var(--line-bright); color: var(--text-primary);
-                       border-radius:8px; padding:6px 10px; font-size:12px; font-family:inherit; min-width:220px; }
-  .seg { display:inline-flex; border:1px solid var(--line-bright); border-radius:10px; overflow:hidden; }
-  .seg button { background: var(--bg-raised); color: var(--text-muted); border:0; padding:5px 11px;
-                font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; }
-  .seg button + button { border-left:1px solid var(--line-bright); }
-  .seg button.on { background: var(--bg-raised-hover); color: var(--text-primary); }
-  .foot { font-size:11px; color: var(--text-dim); margin-top:14px; line-height:1.75; }
-  .ctl { background: rgba(255,184,107,.07); }
-  code { font-family: var(--font-mono); font-size:11px; background: var(--bg-raised); padding:1px 5px; border-radius:4px; }
-  .note { font-size:11.5px; color: var(--text-muted); line-height:1.7; }
-  .bar { display:inline-block; height:7px; border-radius:3px; vertical-align:middle; }
-  .bar.up { background: var(--gain); } .bar.dn { background: var(--loss); }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrowBetter · News &amp; Upcoming Events Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #00a86b;
+      --accent-soft: rgba(0, 168, 107, 0.1);
+      --blue: #2563eb;
+      --purple: #7c3aed;
+      --amber: #d97706;
+      --red: #dc2626;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+    .wrap { max-width: 1380px; margin: 0 auto; padding: 18px 20px 40px; }
+    .hdr { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .hdr h1 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .hdr-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .hdr-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 13px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .btn:hover { border-color: #cbd5e1; background: #f1f5f9; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-primary:hover { background: #059669; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .kpi-label { font-size: 11px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-val { font-size: 22px; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 14px; }
+    .panel-pad { padding: 14px 16px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .tabs, .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .tab, .pill {
+      background: var(--card); border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .pill.active { background: var(--accent-soft); border-color: var(--accent); color: #059669; }
+    .search {
+      border: 1px solid var(--border); border-radius: 8px; padding: 7px 11px;
+      font-size: 12px; min-width: 220px; background: var(--card); color: var(--text);
+    }
+    .toggle-lbl {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700;
+      padding: 6px 11px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); cursor: pointer;
+    }
+    .badge {
+      display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 700;
+      background: #f1f5f9; color: #334155;
+    }
+    .b-green { background: rgba(0, 168, 107, 0.12); color: #059669; }
+    .b-blue { background: rgba(37, 99, 235, 0.1); color: var(--blue); }
+    .b-purple { background: rgba(124, 58, 237, 0.1); color: var(--purple); }
+    .b-amber { background: rgba(217, 119, 6, 0.12); color: var(--amber); }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .list-item { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 6px; }
+    .list-item:last-child { border-bottom: none; }
+    /* Read state: a row you already read dims and keeps a small "read" chip. */
+    .list-item { cursor: pointer; }
+    .list-item.read { opacity: .55; }
+    .read-chip { display: none; }
+    .list-item.read .read-chip { display: inline-block; }
+    .item-top { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .item-title { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.4; }
+    .item-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11px; color: var(--muted); }
+    .links-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 2px; }
+    .ext-link {
+      display: inline-flex; align-items: center; gap: 4px; text-decoration: none;
+      padding: 4px 9px; border-radius: 6px; font-size: 11px; font-weight: 700; border: 1px solid var(--border);
+      background: #f8fafc; color: var(--text);
+    }
+    .ext-link:hover { border-color: var(--accent); color: #059669; }
+    .ext-ssrn { background: rgba(124, 58, 237, 0.07); border-color: rgba(124, 58, 237, 0.25); color: #6d28d9; }
+    .ext-gh { background: rgba(15, 23, 42, 0.06); border-color: rgba(15, 23, 42, 0.2); color: #0f172a; }
+    .ext-google { background: rgba(37, 99, 235, 0.07); border-color: rgba(37, 99, 235, 0.25); color: #1d4ed8; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+    .verify-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-top: 10px; font-size: 12px; }
+    .empty { padding: 24px; text-align: center; color: var(--muted); font-size: 13px; }
+  </style>
 </head>
 <body>
-<div class="page">
-  <div class="row" style="justify-content:space-between; align-items:flex-start;">
-    <div>
-      <h1>News</h1>
-      <div class="sub">Every headline the harvester found — promoters, results, deals, bulk deals, oil, war, the Fed, CEOs, AI capex — and beside each category, what the stock actually did next.</div>
-    </div>
-    <div class="row" id="chips"></div>
-  </div>
-
-  <!-- ------------------------------------------------------------------
-       FLASH LANE. Deliberately ABOVE the archive, because the two answer
-       different questions and used to be confused for one: everything below
-       this card is a Google-News search ranked by relevance (measured: a
-       current-month query's newest item was 129 minutes old, median 94 HOURS),
-       which is why the page could look empty while the market was on fire. This
-       card is the exchange's own filing feed, timestamped to the second.
-       ------------------------------------------------------------------ -->
-  <div class="card">
-    <div class="row" style="justify-content:space-between; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+  <div class="wrap">
+    <div class="hdr">
       <div>
-        <h2 style="display:inline;">Flash</h2>
-        <span class="sub" id="flashSrc">exchange filings — loading…</span>
-        <span class="sub" id="flashPoll" style="margin-left:8px;"></span>
+        <h1>News &amp; Upcoming Events Hub</h1>
+        <div class="hdr-sub" id="subTitle">Aggregating NSE, BSE, Google News, Brave Search, ET, Moneycontrol, LiveMint, NDTV Profit, Fintech Markets, X/Twitter, Reddit, SSRN &amp; GitHub</div>
       </div>
-      <div class="row" style="gap:6px;">
-        <div class="seg" id="flashSeg">
-          <button data-f="material" class="on">Can move a stock</button>
-          <button data-f="all">Everything</button>
-        </div>
+      <div class="hdr-actions">
+        <button class="btn btn-primary" onclick="loadHub()">Refresh All Sources</button>
       </div>
     </div>
-    <div id="flashHost"><div class="empty">loading…</div></div>
-    <div class="note" id="flashNote" style="margin-top:8px;"></div>
-  </div>
 
-  <div class="card">
-    <div class="stats" id="stats"></div>
-  </div>
-
-  <div class="card">
-    <div class="row" style="justify-content:space-between;">
-      <div class="cats" id="cats"></div>
-      <div class="row">
-        <div class="seg" id="winSeg">
-          <button data-w="close" class="on">Since last close</button>
-          <button data-w="1">Today</button>
-          <button data-w="7">7 days</button>
-          <button data-w="30">30 days</button>
-          <button data-w="90">90 days</button>
-          <button data-w="0">All stored</button>
-        </div>
-        <input type="search" id="q" placeholder="search headline or ticker…">
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">All News Items</div>
+        <div class="kpi-val" id="kNews">-</div>
+        <div class="kpi-sub" id="kSources">9 integrated sources</div>
       </div>
+      <div class="kpi">
+        <div class="kpi-label">Upcoming Events</div>
+        <div class="kpi-val" id="kUpcoming">-</div>
+        <div class="kpi-sub">Calendar + SSRN / GitHub links</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">SSRN + GitHub Fast Feed</div>
+        <div class="kpi-val" id="kResearch">-</div>
+        <div class="kpi-sub" id="kLatency">Parallel RSS + API</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Google Verification</div>
+        <div class="kpi-val" id="kVerifyStatus">Ready</div>
+        <div class="kpi-sub">Cross-check live Google RSS &amp; NSE</div>
+      </div>
+    </div>
+
+    <div class="panel panel-pad">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between">
+        <div style="font-size:13px;font-weight:800">Verify Headline or Symbol on Google + NSE + SSRN/GitHub</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+          <input class="search" id="verifySymbol" placeholder="Symbol (e.g. RELIANCE, CROMPTON)" style="min-width:170px" />
+          <input class="search" id="verifyQuery" placeholder="Headline / topic keywords..." style="min-width:220px" />
+          <button class="btn btn-primary" onclick="runGoogleVerify()">Verify on Google</button>
+        </div>
+      </div>
+      <div id="verifyResult" class="verify-box" style="display:none"></div>
+    </div>
+
+    <div class="bar">
+      <div class="tabs">
+        <button class="tab active" data-tab="all" onclick="setTab('all')">All News Sources</button>
+        <button class="tab" data-tab="upcoming" onclick="setTab('upcoming')">Upcoming Events (SSRN &amp; GitHub)</button>
+        <button class="tab" data-tab="research" onclick="setTab('research')">Fast SSRN &amp; GitHub Feed</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <label class="toggle-lbl" id="onlyUpcomingWrap">
+          <input type="checkbox" id="onlyUpcomingChk" onchange="render()" />
+          <span>News Only With Upcoming Events</span>
+        </label>
+        <input class="search" id="searchBox" placeholder="Filter symbol, headline, source..." oninput="render()" />
+      </div>
+    </div>
+
+    <div class="bar" id="subFilterBar">
+      <div class="pills" id="sourcePills">
+        <button class="pill active" data-src="ALL" onclick="setSource('ALL')">All Sources</button>
+        <button class="pill" data-src="NSE" onclick="setSource('NSE')">NSE</button>
+        <button class="pill" data-src="BSE" onclick="setSource('BSE')">BSE</button>
+        <button class="pill" data-src="GOOGLE" onclick="setSource('GOOGLE')">Google News</button>
+        <button class="pill" data-src="ET" onclick="setSource('ET')">Economic Times</button>
+        <button class="pill" data-src="NDTV" onclick="setSource('NDTV')">NDTV Profit</button>
+        <button class="pill" data-src="FINTECH" onclick="setSource('FINTECH')">Fintech &amp; Markets</button>
+        <button class="pill" data-src="MONEYCONTROL" onclick="setSource('MONEYCONTROL')">Moneycontrol</button>
+        <button class="pill" data-src="LIVEMINT" onclick="setSource('LIVEMINT')">LiveMint</button>
+        <button class="pill" data-src="TWITTER" onclick="setSource('TWITTER')">Twitter / X</button>
+        <button class="pill" data-src="REDDIT" onclick="setSource('REDDIT')">Reddit</button>
+      </div>
+      <div class="pills" id="linkTypePills" style="display:none">
+        <span style="font-size:11px;font-weight:700;color:var(--muted)">Choose Links:</span>
+        <button class="pill active" data-lt="ALL" onclick="setLinkType('ALL')">SSRN + GitHub</button>
+        <button class="pill" data-lt="SSRN" onclick="setLinkType('SSRN')">SSRN Only</button>
+        <button class="pill" data-lt="GITHUB" onclick="setLinkType('GITHUB')">GitHub Only</button>
+      </div>
+    </div>
+
+    <div id="mainContent">
+      <div class="panel"><div class="empty">Loading all news sources, upcoming events, SSRN papers, and GitHub links...</div></div>
     </div>
   </div>
 
-  <div class="grid2">
-    <div>
-      <div class="card" style="padding:8px 10px;">
-        <div class="row" style="justify-content:space-between; margin-bottom:6px;">
-          <h2 id="feedHead">The feed</h2>
-          <span class="sub" id="feedCount"></span>
+  <script>
+    let HUB = null;
+    let ACTIVE_TAB = 'all';
+    // Read state shared with strategy-history: same localStorage key and same key format.
+    const NEWS_READ_KEY = 'oal_news_read_v1';
+    let NEWS_READ = {};
+    try { NEWS_READ = JSON.parse(localStorage.getItem(NEWS_READ_KEY) || '{}') || {}; } catch (_) { NEWS_READ = {}; }
+    let HUB_ROWS = [];
+    function newsReadKey(n) {
+      const sym = String(n.symbol || '').toUpperCase();
+      const title = String(n.headline || n.title || n.subject || n.summary || '').slice(0, 80).toLowerCase();
+      return `${sym}|${title}|${String(n.time || '').slice(0, 16)}`;
+    }
+    function saveNewsRead() {
+      const now = Date.now();
+      const keep = Object.entries(NEWS_READ).filter(([, t]) => now - Number(t || 0) < 7 * 864e5).slice(-2000);
+      NEWS_READ = Object.fromEntries(keep);
+      try { localStorage.setItem(NEWS_READ_KEY, JSON.stringify(NEWS_READ)); } catch (_) {}
+    }
+    function unreadCount(rows) { return (rows || []).filter(n => !NEWS_READ[newsReadKey(n)]).length; }
+    function updateHubKpis() {
+      const all = (HUB && HUB.news) || [];
+      const u = unreadCount(all);
+      const el = document.getElementById('kNews');
+      if (el) el.textContent = `${all.length || (HUB && HUB.news_count) || 0}${u ? ` (${u} unread)` : ' · all read'}`;
+    }
+    function markNewsRead(idx, el) {
+      const it = HUB_ROWS[idx];
+      if (!it) return;
+      NEWS_READ[newsReadKey(it)] = Date.now();
+      saveNewsRead();
+      if (el) el.classList.add('read');
+      updateHubKpis();
+    }
+    function onNewsRowClick(ev, idx, el) {
+      // The source link must open the filing, not also mark the row read.
+      if (ev && ev.target && ev.target.closest && ev.target.closest('a')) return;
+      markNewsRead(idx, el);
+    }
+    let SOURCE_FILTER = 'ALL';
+    let LINK_TYPE = 'ALL';
+
+    function esc(s) {
+      return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function setTab(t) {
+      ACTIVE_TAB = t;
+      document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+      document.getElementById('sourcePills').style.display = (t === 'all') ? 'flex' : 'none';
+      document.getElementById('onlyUpcomingWrap').style.display = (t === 'all') ? 'inline-flex' : 'none';
+      document.getElementById('linkTypePills').style.display = (t === 'upcoming') ? 'flex' : 'none';
+      render();
+    }
+
+    function setSource(s) {
+      SOURCE_FILTER = s;
+      document.querySelectorAll('#sourcePills .pill').forEach(b => b.classList.toggle('active', b.dataset.src === s));
+      render();
+    }
+
+    function setLinkType(lt) {
+      LINK_TYPE = lt;
+      document.querySelectorAll('#linkTypePills .pill').forEach(b => b.classList.toggle('active', b.dataset.lt === lt));
+      render();
+    }
+
+    async function runGoogleVerify(symOverride, qOverride) {
+      const sym = (symOverride !== undefined ? symOverride : document.getElementById('verifySymbol').value).trim();
+      const q = (qOverride !== undefined ? qOverride : document.getElementById('verifyQuery').value).trim();
+      if (symOverride !== undefined) document.getElementById('verifySymbol').value = sym;
+      if (qOverride !== undefined) document.getElementById('verifyQuery').value = q;
+      const box = document.getElementById('verifyResult');
+      box.style.display = 'block';
+      box.innerHTML = 'Verifying live against Google News RSS &amp; NSE filings...';
+      document.getElementById('kVerifyStatus').textContent = 'Checking...';
+      try {
+        const res = await fetch(`/api/news/verify-google?symbol=${encodeURIComponent(sym)}&q=${encodeURIComponent(q)}`, { cache: 'no-store' });
+        const d = await res.json();
+        document.getElementById('kVerifyStatus').textContent = d.google_verified ? `${d.google_count} Hits` : 'Checked';
+        const itemsHtml = (d.google_items || []).map(it =>
+          `<div style="padding:5px 0;border-bottom:1px solid var(--border)">
+            <span class="badge b-blue">${esc(it.source || 'Google News')}</span>
+            <span class="mono" style="font-size:11px;color:var(--muted)">${esc(it.time)}</span>
+            <a href="${esc(it.link)}" target="_blank" rel="noopener noreferrer" style="color:var(--text);font-weight:600;text-decoration:none;margin-left:6px">${esc(it.title)} ↗</a>
+          </div>`
+        ).join('') || '<div style="color:var(--muted)">No live RSS hits in the last 14 days for this query.</div>';
+        box.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px">
+            <span class="badge ${d.google_verified ? 'b-green' : 'b-amber'}">Google RSS: ${d.google_verified ? 'VERIFIED' : 'NO RECENT HIT'} (${d.google_count})</span>
+            <span class="badge ${d.nse_verified ? 'b-green' : ''}">NSE Filings: ${d.nse_verified ? 'CONFIRMED' : 'NONE'} (${d.nse_count})</span>
+            <span class="mono" style="font-size:11px;color:var(--muted)">${d.elapsed_ms} ms</span>
+            <a class="ext-link ext-google" href="${esc(d.google_search_url)}" target="_blank" rel="noopener noreferrer">Open Google News ↗</a>
+          </div>
+          ${itemsHtml}
+        `;
+      } catch (e) {
+        box.innerHTML = `<span style="color:var(--red)">Verification error: ${esc(e)}</span>`;
+      }
+    }
+
+    function renderLinks(ssrnLinks, githubLinks, googleUrl, sym, title) {
+      const showSsrn = LINK_TYPE === 'ALL' || LINK_TYPE === 'SSRN' || ACTIVE_TAB !== 'upcoming';
+      const showGh = LINK_TYPE === 'ALL' || LINK_TYPE === 'GITHUB' || ACTIVE_TAB !== 'upcoming';
+      let html = '';
+      if (showSsrn && ssrnLinks && ssrnLinks.length) {
+        html += ssrnLinks.map(l =>
+          `<a class="ext-link ext-ssrn" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">SSRN: ${esc(l.topic || l.title)} ↗</a>`
+        ).join('');
+      }
+      if (showGh && githubLinks && githubLinks.length) {
+        html += githubLinks.map(l =>
+          `<a class="ext-link ext-gh" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">GitHub: ${esc(l.topic || l.name)} ↗</a>`
+        ).join('');
+      }
+      if (googleUrl) {
+        html += `<a class="ext-link ext-google" href="${esc(googleUrl)}" target="_blank" rel="noopener noreferrer">Google</a>`;
+        const braveQ = encodeURIComponent(((sym || '') + ' ' + (title || '').slice(0, 50) + ' NSE BSE').trim());
+        html += `<a class="ext-link" href="https://search.brave.com/news?q=${braveQ}" target="_blank" rel="noopener noreferrer">Brave</a>`;
+      }
+      if (sym || title) {
+        const safeSym = esc(sym || '').replace(/'/g, "\\'");
+        const safeTitle = esc((title || '').slice(0, 50)).replace(/'/g, "\\'");
+        html += `<button class="btn" style="padding:3px 8px;font-size:11px" onclick="runGoogleVerify('${safeSym}','${safeTitle}')">Verify Live</button>`;
+      }
+      return html ? `<div class="links-row">${html}</div>` : '';
+    }
+
+    function render() {
+      if (!HUB) return;
+      const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+      const onlyUp = document.getElementById('onlyUpcomingChk').checked;
+      const container = document.getElementById('mainContent');
+
+      if (ACTIVE_TAB === 'all') {
+        let rows = HUB.news || [];
+        if (onlyUp) rows = rows.filter(n => n.has_upcoming_event);
+        if (SOURCE_FILTER !== 'ALL') {
+          rows = rows.filter(n => {
+            const s = (String(n.source || '') + ' ' + String(n.channel || '')).toUpperCase();
+            if (SOURCE_FILTER === 'NSE') return s.includes('NSE');
+            if (SOURCE_FILTER === 'BSE') return s.includes('BSE');
+            if (SOURCE_FILTER === 'GOOGLE') return s.includes('GOOGLE') || s.includes('GNEWS');
+            if (SOURCE_FILTER === 'ET') return s.includes('ET') || s.includes('ECONOMIC');
+            if (SOURCE_FILTER === 'NDTV') return s.includes('NDTV');
+            if (SOURCE_FILTER === 'FINTECH') return s.includes('FINTECH') || s.includes('BUSINESS STANDARD') || s.includes('FINANCIAL EXPRESS') || s.includes('CNBC');
+            if (SOURCE_FILTER === 'MONEYCONTROL') return s.includes('MONEYCONTROL') || s.includes('MC_');
+            if (SOURCE_FILTER === 'LIVEMINT') return s.includes('MINT');
+            if (SOURCE_FILTER === 'TWITTER') return s.includes('TWITTER') || s.includes('X.COM');
+            if (SOURCE_FILTER === 'REDDIT') return s.includes('REDDIT');
+            return true;
+          });
+        }
+        if (q) {
+          rows = rows.filter(n =>
+            String(n.symbol || '').toLowerCase().includes(q) ||
+            String(n.title || '').toLowerCase().includes(q) ||
+            String(n.source || '').toLowerCase().includes(q)
+          );
+        }
+        if (!rows.length) {
+          container.innerHTML = '<div class="panel"><div class="empty">No news items match the selected filter.</div></div>';
+          return;
+        }
+        HUB_ROWS = rows;
+        container.innerHTML = `<div class="panel">${rows.map((n, i) => `
+          <div class="list-item${NEWS_READ[newsReadKey(n)] ? ' read' : ''}" onclick="onNewsRowClick(event, ${i}, this)" title="Tap to mark read">
+            <div class="item-top">
+              <div class="item-meta">
+                ${n.symbol ? `<span class="badge b-green">${esc(n.symbol)}</span>` : ''}
+                <span class="badge b-blue">${esc(n.source || 'WIRE')}</span>
+                <span class="badge">${esc(n.kind || n.tag || 'NEWS')}</span>
+                ${n.has_upcoming_event ? `<span class="badge b-amber">Upcoming: ${esc(n.upcoming_date || 'Scheduled')}</span>` : ''}
+                ${n.time ? `<span class="mono">${esc(n.time)}</span>` : ''}
+                ${n.alert_sent ? `<span class="badge b-blue" title="Sent to Telegram: important news and moving up">TG</span>` : ''}
+                <span class="badge read-chip">read</span>
+              </div>
+              ${n.link ? `<a class="ext-link" href="${esc(n.link)}" target="_blank" rel="noopener noreferrer">Source ↗</a>` : ''}
+            </div>
+            <div class="item-title">${esc(n.title)}</div>
+            ${(n.ltp || n.post_news_move_pct != null) ? `<div style="font-size:11.5px;font-weight:700;margin-top:2px">${n.ltp ? `₹${n.ltp}` : ''}${n.changePct != null ? ` <span style="color:${n.changePct >= 0 ? 'var(--gain)' : 'var(--loss)'}">${n.changePct >= 0 ? '+' : ''}${n.changePct}% day</span>` : ''}${n.pre_news_move_pct != null ? ` · pre <span style="color:${Math.abs(n.pre_news_move_pct) < 0.005 ? 'var(--muted)' : (n.pre_news_move_pct > 0 ? 'var(--gain)' : 'var(--loss)')}">${Math.abs(n.pre_news_move_pct) < 0.005 ? 'flat' : `${n.pre_news_move_pct >= 0 ? '+' : ''}${n.pre_news_move_pct}%`}</span>` : ''}${n.post_news_move_pct != null ? ` · after <span style="color:${Math.abs(n.post_news_move_pct) < 0.005 ? 'var(--muted)' : (n.post_news_move_pct > 0 ? 'var(--gain)' : 'var(--loss)')}">${Math.abs(n.post_news_move_pct) < 0.005 ? 'flat' : `${n.post_news_move_pct >= 0 ? '+' : ''}${n.post_news_move_pct}%`}</span>${n.reaction_age_label ? ` <span style="color:var(--muted);font-weight:600">· ${n.reaction_age_label} tracked</span>` : ''}` : ''}${n.reaction_bias ? ` <span style="padding:0 6px;border-radius:5px;font-weight:900;color:${n.reaction_bias === 'BUY' ? 'var(--gain)' : 'var(--loss)'};background:${n.reaction_bias === 'BUY' ? 'rgba(22,163,74,.10)' : 'rgba(220,38,38,.10)'}">${n.reaction_bias}</span>` : (n.entry_completed ? ` <span title="move since the headline already exceeded ${n.entry_done_pct || 2}% - entry is gone" style="padding:0 6px;border-radius:5px;font-weight:800;color:var(--muted);background:rgba(120,120,120,.12)">entry done</span>` : '')}</div>` : ''}
+            ${n.upcoming_event ? `<div style="font-size:11.5px;color:var(--amber);font-weight:600">Upcoming Event: ${esc(n.upcoming_event)}</div>` : ''}
+            ${renderLinks(n.ssrn_links, n.github_links, n.google_verify_url, n.symbol, n.title)}
+          </div>
+        `).join('')}</div>`;
+        return;
+      }
+
+      if (ACTIVE_TAB === 'upcoming') {
+        let evs = HUB.upcoming_events || [];
+        if (q) {
+          evs = evs.filter(e =>
+            String(e.symbol || '').toLowerCase().includes(q) ||
+            String(e.title || '').toLowerCase().includes(q) ||
+            String(e.kind || '').toLowerCase().includes(q)
+          );
+        }
+        if (!evs.length) {
+          container.innerHTML = '<div class="panel"><div class="empty">No upcoming events match this query.</div></div>';
+          return;
+        }
+        container.innerHTML = `<div class="panel">${evs.map(e => `
+          <div class="list-item">
+            <div class="item-top">
+              <div class="item-meta">
+                <span class="badge b-green">${esc(e.symbol)}</span>
+                <span class="badge b-amber">${esc(e.eventDateStr || e.isoDate || 'Scheduled')}</span>
+                <span class="badge b-purple">${esc(e.kind)}</span>
+                <span class="badge">${esc(e.source)}</span>
+                ${e.historical_up_rate != null ? `<span class="badge b-blue">Historical Up-Rate: ${e.historical_up_rate}% (${e.mentions || 0} events)</span>` : ''}
+                ${e.ltp ? `<span class="mono">LTP ${e.ltp}</span>` : ''}
+              </div>
+            </div>
+            <div class="item-title">${esc(e.title)}</div>
+            ${e.description ? `<div style="font-size:12px;color:var(--muted)">${esc(e.description)}</div>` : ''}
+            ${renderLinks(e.ssrn_links, e.github_links, e.google_verify_url, e.symbol, e.title)}
+          </div>
+        `).join('')}</div>`;
+        return;
+      }
+
+      // Fast SSRN & GitHub Feed tab
+      const res = HUB.research || {};
+      const ssrnAll = [...(res.ssrn_live || []), ...(res.ssrn_curated || [])];
+      const ghAll = [...(res.github_live || []), ...(res.github_curated || [])];
+      container.innerHTML = `
+        <div class="grid-2">
+          <div class="panel">
+            <div class="panel-pad" style="border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+              <div style="font-size:14px;font-weight:800;color:#6d28d9">SSRN Fast Research Feed</div>
+              <span class="badge b-purple">${ssrnAll.length} papers</span>
+            </div>
+            ${ssrnAll.map(p => `
+              <div class="list-item">
+                <div class="item-meta">
+                  <span class="badge b-purple">${esc(p.source || p.topic || 'SSRN')}</span>
+                  ${p.published ? `<span class="mono">${esc(p.published)}</span>` : ''}
+                </div>
+                <div class="item-title">${esc(p.title)}</div>
+                <div class="links-row"><a class="ext-link ext-ssrn" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Open SSRN Paper ↗</a></div>
+              </div>
+            `).join('') || '<div class="empty">No SSRN results.</div>'}
+          </div>
+          <div class="panel">
+            <div class="panel-pad" style="border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center">
+              <div style="font-size:14px;font-weight:800">GitHub Quant &amp; Event Repositories</div>
+              <span class="badge">${ghAll.length} repos</span>
+            </div>
+            ${ghAll.map(g => `
+              <div class="list-item">
+                <div class="item-meta">
+                  <span class="badge">${esc(g.language || g.topic || 'GitHub')}</span>
+                  ${g.stars != null ? `<span class="badge b-amber">★ ${g.stars}</span>` : ''}
+                  ${g.updated_at ? `<span class="mono">${esc(g.updated_at)}</span>` : ''}
+                </div>
+                <div class="item-title">${esc(g.name)}</div>
+                ${g.description ? `<div style="font-size:12px;color:var(--muted)">${esc(g.description)}</div>` : ''}
+                <div class="links-row"><a class="ext-link ext-gh" href="${esc(g.url)}" target="_blank" rel="noopener noreferrer">Open GitHub Repo ↗</a></div>
+              </div>
+            `).join('') || '<div class="empty">No GitHub repositories found.</div>'}
+          </div>
         </div>
-        <div class="scroll" id="feedHost"><div class="empty">loading…</div></div>
-      </div>
-    </div>
-    <div>
-      <div class="card">
-        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-          <h2>What happened after</h2>
-          <span class="sub" id="reactWhen">—</span>
-        </div>
-        <div id="reactHost"><div class="empty">loading…</div></div>
-      </div>
-      <div class="card">
-        <div class="row" style="justify-content:space-between; margin-bottom:8px;">
-          <h2>Stocks whose news moved them most</h2>
-          <span class="sub">median, &ge;3 headlines</span>
-        </div>
-        <div class="scroll" style="max-height:38vh;" id="symHost"><div class="empty">loading…</div></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="foot" id="foot"></div>
-</div>
-
-<script>
-'use strict';
-/* eslint-disable no-undef */
-const $ = (id) => document.getElementById(id);
-const CAT_LABEL = {};   // id -> {label, blurb}
-let SUMMARY = null;
-let REACT = null;
-let state = { cat: 'all', window: 'close', q: '' };
-let feedTimer = null;
-
-function pct(x, digits) {
-  if (x === null || x === undefined || !isFinite(x)) return '—';
-  const d = digits === undefined ? 2 : digits;
-  return (x * 100).toFixed(d) + '%';
-}
-function cls(x) { return x === null || x === undefined ? 'mut' : (x > 0 ? 'pos' : (x < 0 ? 'neg' : 'mut')); }
-function esc(s) {
-  return String(s === null || s === undefined ? '' : s)
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-function fmtDate(d) {
-  if (!d) return '—';
-  const dt = new Date(d + 'T00:00:00Z');
-  return dt.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: '2-digit', timeZone: 'UTC' });
-}
-
-function chips() {
-  const t = (SUMMARY && SUMMARY.totals) || {};
-  const h = (SUMMARY && SUMMARY.harvest) || {};
-  const out = [];
-  out.push('<span class="chip">' + (t.total || 0).toLocaleString() + ' headlines</span>');
-  out.push('<span class="chip">' + (t.taggged || t.tagged || 0).toLocaleString() + ' name a stock</span>');
-  out.push('<span class="chip">' + (t.days || 0).toLocaleString() + ' days stored</span>');
-  out.push('<span class="chip ' + (h.chunksDone > 500 ? 'ok' : 'warn') + '">harvest ' + (h.chunksDone || 0) + ' chunks</span>');
-  out.push('<span class="chip warn">date-only timestamps</span>');
-  $('chips').innerHTML = out.join('');
-}
-
-function stats() {
-  const t = (SUMMARY && SUMMARY.totals) || {};
-  const r = SUMMARY && SUMMARY.reaction;
-  const cells = [
-    ['Headlines stored', (t.total || 0).toLocaleString(), 'from Google News RSS'],
-    ['Naming a stock', (t.tagged || 0).toLocaleString(), 'the rest are market-wide'],
-    ['Days covered', (t.days || 0).toLocaleString(), (t.from || '—') + ' → ' + (t.to || '—')],
-    ['Events measured', r && r.overall ? (r.overall.n || 0).toLocaleString() : '—', r && r.counts ? r.counts.symbols.toLocaleString() + ' stocks, ' + r.counts.droppedNoSession.toLocaleString() + ' had no session near the date' : 'news with price around it'],
-    ['Control (no news)', r && r.control ? pct(r.control.h0c2c.mean, 3) : '—', r && r.control ? r.control.h0c2c.n.toLocaleString() + ' ordinary symbol-days' : ''],
-    ['Last harvest', SUMMARY && SUMMARY.harvest && SUMMARY.harvest.lastRun ? new Date(SUMMARY.harvest.lastRun).toLocaleString() : '—', (SUMMARY && SUMMARY.harvest ? SUMMARY.harvest.runs : 0) + ' run(s)'],
-  ];
-  $('stats').innerHTML = cells.map((c) =>
-    '<div class="stat"><div class="k">' + esc(c[0]) + '</div><div class="v">' + esc(c[1]) + '</div><div class="n">' + esc(c[2]) + '</div></div>'
-  ).join('');
-}
-
-function cats() {
-  const t = (SUMMARY && SUMMARY.totals) || { byCategory: {} };
-  const list = [{ id: 'all', label: 'All' }].concat(
-    (SUMMARY && SUMMARY.categories ? SUMMARY.categories : []).map((c) => ({ id: c.id, label: c.label })));
-  list.push({ id: 'other', label: 'Other' });
-  $('cats').innerHTML = list.map((c) => {
-    const n = c.id === 'all' ? (t.total || 0) : ((t.byCategory || {})[c.id] || 0);
-    return '<button class="pill ' + (state.cat === c.id ? 'on' : '') + '" data-cat="' + esc(c.id) + '">' +
-      esc(c.label) + '<span class="c">' + n.toLocaleString() + '</span></button>';
-  }).join('');
-  Array.prototype.forEach.call($('cats').querySelectorAll('button'), (b) => {
-    b.onclick = () => { state.cat = b.getAttribute('data-cat'); cats(); loadFeed(); };
-  });
-}
-
-function feedRows(items) {
-  if (!items.length) return '<div class="empty">nothing stored for this filter yet — the harvester runs month by month, so widen the window</div>';
-  const rows = items.map((it) => {
-    // THE COMPANY CHIP CARRIES THAT COMPANY'S OWN MOVE on the session after the
-    // headline (server sends `moves`, measured from the daily bars). A company
-    // with no finished session yet is left plain — never a 0.00% it was not
-    // measured at.
-    const mv = {};
-    (it.moves || []).forEach((m) => { mv[m.symbol] = m; });
-    const syms = (it.symbols || []).map((s) => {
-      const m = mv[s];
-      if (!m) return '<button class="symBtn" data-sym="' + esc(s) + '" title="no finished session for this headline yet — it is measured after the close">' + esc(s) + '</button>';
-      const pctTxt = (m.pct >= 0 ? '+' : '') + Number(m.pct).toFixed(2) + '%';
-      const tip = s + ' moved ' + pctTxt + ' on ' + m.session + ' — the session after this headline, from the close before it' +
-        (m.adj === null || m.adj === undefined ? '' : '; ' + (m.adj >= 0 ? '+' : '') + Number(m.adj).toFixed(2) + '% vs the market');
-      return '<button class="symBtn ' + (m.pct > 0 ? 'pos' : (m.pct < 0 ? 'neg' : '')) + '" data-sym="' + esc(s) + '" title="' + esc(tip) + '">' +
-        esc(s) + ' ' + pctTxt + '</button>';
-    }).join('');
-    // THE MEASURED DIRECTION IS THE PREDICTION. THE FEED LABEL IS JUST A READING OF THE WORDS.
-    // The label used to own the big arrow, so "Q2 Profit Rises 12%" printed ▲ and the stock
-    // sold off the other way — the label was doing the talking and it has no measured edge.
-    // `predict` is what this category has ACTUALLY done on 1-minute candles (built by
-    // common/news/newsReaction.js), so it carries the arrow now, and the headline's own read
-    // is demoted to a small note that is struck through when it disagrees with the measurement.
-    const p = it.predict;
-    // HOW OLD the headline is, in MINUTES — the unit a trader actually acts on. A 4-hour-old
-    // "result" is already in the price; the same words 6 minutes old are not.
-    const ageMin = it.ts ? Math.max(0, Math.round((Date.now() - it.ts) / 60000)) : null;
-    const ageTxt = ageMin == null ? '—' : (ageMin < 60 ? ageMin + 'm' : (ageMin / 60).toFixed(1) + 'h');
-    const ageTip = it.ts
-      ? 'filed ' + new Date(it.ts + 330 * 60000).toISOString().slice(0, 16).replace('T', ' ') + ' IST'
-      : 'stamp not stored for this row';
-    const predTip = p
-      ? 'MEASURED on 1-minute candles: ' + p.n + ' similar headlines moved ' + (p.pct >= 0 ? '+' : '') +
-        Number(p.pct).toFixed(2) + '% over ' + p.minutes + ' minutes' +
-        (p.t == null ? '' : ', t=' + p.t) +
-        (p.agrees ? '; the feed label agrees' : '; the feed label points the OTHER way — trust this one')
-      : 'not measured for this category yet, so no direction is invented — the label column is all there is';
-    const predArrow = p
-      ? '<span class="dir ' + (p.dir === 'UP' ? 'pos' : 'neg') + '" title="' + esc(predTip) + '">' + (p.dir === 'UP' ? '▲' : '▼') + '</span>'
-      : '<span class="dir mut" title="' + esc(predTip) + '">·</span>';
-    const predTxt = p
-      ? '<span class="' + (p.pct >= 0 ? 'pos' : 'neg') + '" style="font-size:11px; font-weight:700; white-space:nowrap;" title="' + esc(predTip) + '">' +
-        (p.pct >= 0 ? '+' : '') + Number(p.pct).toFixed(2) + '% / ' + p.minutes + 'm</span>'
-      : '<span class="src" style="white-space:nowrap;">not measured</span>';
-    const labelArrow = it.direction === 'UP' ? '▲' : (it.direction === 'DOWN' ? '▼' : (it.direction === 'MIXED' ? '◆' : '·'));
-    const labelTxt = '<span class="src" style="white-space:nowrap;' + (p && !p.agrees ? ' opacity:.45; text-decoration:line-through;' : '') +
-      '" title="' + esc('keyword read of the headline, NOT a prediction: ' + (it.direction || 'none') +
-        (p ? (p.agrees ? ' (the measurement agrees)' : ' (the measurement says ' + p.dir + ')') : '')) + '">' +
-      labelArrow + ' ' + esc(it.direction || '—') + '</span>';
-    let finHtml = '';
-    const fc = it.financialComparison;
-    if (fc && Array.isArray(fc.metricsList) && fc.metricsList.length > 0) {
-      const gradeBg = fc.strengthGrade === 'BLOWOUT_BEAT' ? 'rgba(0, 230, 153, 0.18)' : (fc.strengthGrade === 'SEVERE_MISS' ? 'rgba(255, 77, 109, 0.18)' : 'rgba(74, 158, 255, 0.15)');
-      const gradeColor = fc.strengthGrade === 'BLOWOUT_BEAT' ? 'var(--gain)' : (fc.strengthGrade === 'SEVERE_MISS' ? 'var(--loss)' : '#34d399');
-      const gradeLabel = fc.strengthGrade ? fc.strengthGrade.replace(/_/g, ' ') : '';
-      const chips = fc.metricsList.map(m => {
-        const col = (m.status === 'BEAT' || m.status === 'BLOWOUT') ? 'var(--gain)' : ((m.status === 'MISS' || m.status === 'SEVERE_MISS') ? 'var(--loss)' : 'var(--text-muted)');
-        const valTxt = (m.current && m.current !== '—' && m.prior && m.prior !== '—')
-          ? esc(m.current) + ' vs ' + esc(m.prior) + ' (' + esc(m.change) + ')'
-          : esc(m.change);
-        return '<span style="display:inline-block; font-size:10px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.08); border-radius:4px; padding:2px 6px; margin:2px 3px 2px 0;">' +
-          '<b style="color:var(--text-dim);">' + esc(m.name) + ':</b> <span style="color:' + col + '; font-weight:700;">' + valTxt + '</span>' +
-          '</span>';
-      }).join('');
-      finHtml = '<div style="margin-top:4px; display:flex; flex-wrap:wrap; align-items:center; gap:3px;">' +
-        '<span style="font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:4px; background:' + gradeBg + '; color:' + gradeColor + '; margin-right:4px;">' + esc(gradeLabel) + '</span>' +
-        chips +
-        '</div>';
-    }
-    return '<tr>' +
-      '<td class="l" style="white-space:nowrap;">' + fmtDate(it.date) + '</td>' +
-      '<td class="l" style="white-space:nowrap;" title="' + esc(ageTip) + '">' + ageTxt + '</td>' +
-      '<td class="l"><span class="tag ' + esc(it.category) + '">' + esc(it.category) + '</span></td>' +
-      '<td class="l">' + (it.url ? '<a class="hl" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(it.title) + '</a>'
-        : esc(it.title)) + ' <span class="src">· ' + esc(it.source) + '</span>' + syms + finHtml + '</td>' +
-      '<td style="width:34px; white-space:nowrap;" title="' + esc(predTip) + '">' + predArrow + '</td>' +
-      '<td class="l" style="width:92px; white-space:nowrap;">' + predTxt + '</td>' +
-      '<td class="l" style="width:82px; white-space:nowrap;">' + labelTxt + '</td>' +
-      '</tr>';
-  }).join('');
-  return '<table><thead><tr><th class="l">Date</th><th class="l">Age</th><th class="l">Category</th><th class="l">Headline</th><th title="what this category has actually done on 1-minute candles">Pred.</th><th class="l">Move</th><th class="l" title="keyword read of the headline — not a prediction">Label</th></tr></thead><tbody>' + rows + '</tbody></table>';
-}
-
-function wireSymButtons(host) {
-  Array.prototype.forEach.call(host.querySelectorAll('.symBtn'), (b) => {
-    b.onclick = () => { state.q = b.getAttribute('data-sym'); $('q').value = state.q; loadFeed(); };
-  });
-}
-
-// THE FEED REFRESHES ITSELF. Before this, loadFeed() only ran on a filter click, a search or a
-// page reload — so the main tab kept showing whatever it fetched when the page opened, while the
-// flash tab beside it polled every 25 s. That is the "news is not coming fast" the owner saw: the
-// server had the story, the open page simply never asked again. A background pass re-renders ONLY
-// when the newest row changed, so it cannot pull the list out from under a reader mid-scroll.
-let feedAutoTimer = null;
-let feedTopId = null;
-let feedBusy = false;
-
-async function loadFeed(opts) {
-  const quiet = !!(opts && opts.quiet);
-  if (feedBusy) return;
-  feedBusy = true;
-  const host = $('feedHost');
-  const params = new URLSearchParams();
-  if (state.cat !== 'all') params.set('category', state.cat);
-  if (state.q) params.set('q', state.q);
-  if (state.window === 'close') {
-    // THE DEFAULT VIEW: news at or after the last 15:30 IST close. Older news
-    // already moved the market — it is one click away (All stored), not here.
-    params.set('sinceClose', '1');
-  } else if (state.window > 0) {
-    const d = new Date(Date.now() - state.window * 86400000).toISOString().slice(0, 10);
-    params.set('from', d);
-  }
-  params.set('limit', '400');
-  try {
-    const r = await fetch('/api/news?' + params.toString());
-    const j = await r.json();
-    const top = (j.items && j.items[0] && j.items[0].id) || null;
-    const changed = top !== feedTopId;
-    if (changed || !quiet) {
-      host.innerHTML = feedRows(j.items || []);
-      wireSymButtons(host);
-      feedTopId = top;
-    }
-    $('feedHead').textContent = state.cat === 'all' ? 'The feed' : (CAT_LABEL[state.cat] ? CAT_LABEL[state.cat].label : state.cat);
-    $('feedCount').textContent = (j.count || 0).toLocaleString() + ' of ' + (j.total || 0).toLocaleString() +
-      (state.q ? ' matching “' + state.q + '”' : '') +
-      (j.sinceClose && state.window === 'close' ? ' · since last close ' + esc(j.sinceClose.label) + ' (older already moved — All stored for history)' : '') +
-      (j.total > (j.count || 0) && state.window !== 'close' ? ' · newest first' : '');
-  } catch (e) {
-    if (!quiet) host.innerHTML = '<div class="empty">the news API did not answer: ' + esc(e.message) + '</div>';
-  } finally {
-    feedBusy = false;
-    // 8s matches the fast wire poll; an active search query stays quiet for 30s
-    if (feedAutoTimer) clearTimeout(feedAutoTimer);
-    feedAutoTimer = setTimeout(() => loadFeed({ quiet: true }), state.q ? 30000 : 8000);
-  }
-}
-
-function reactTable() {
-  const r = SUMMARY && SUMMARY.reaction;
-  if (!r || r.available === false || !r.byCategory) {
-    return '<div class="note">Not measured yet. <code>node scripts/newsEventStudy.js</code> walks the stored headlines against the 1-minute corpus and writes the distribution. Until it has run, this panel shows nothing rather than a guess.</div>';
-  }
-  const H = r.horizons || [0, 1, 5, 20];
-  const show = [0, 1, 5, 20].filter((h) => H.indexOf(h) >= 0);
-  const head = '<tr><th class="l">Category</th><th>n</th>' +
-    show.map((h) => '<th>d+' + h + '</th>').join('') + '<th>%&uarr; d0</th><th>t</th><th>vol&times;</th></tr>';
-  const rows = Object.keys(r.byCategory).map((cat) => {
-    const s = r.byCategory[cat];
-    if (!s || !s.n) return '';
-    const h = s.horizons || {};
-    const dirs = s.byDirection || {};
-    const up = dirs.UP && dirs.UP.horizons ? dirs.UP.horizons[0] : null;
-    const dn = dirs.DOWN && dirs.DOWN.horizons ? dirs.DOWN.horizons[0] : null;
-    const label = CAT_LABEL[cat] ? CAT_LABEL[cat].label : cat;
-    return '<tr>' +
-      '<td class="l"><span class="tag ' + esc(cat) + '">' + esc(cat) + '</span> <span class="src">' + esc(label) + '</span>' +
-      (up || dn ? '<div class="src" style="margin-top:3px;">up-news ' + pct(up ? up.mean : null) + ' · down-news ' + pct(dn ? dn.mean : null) + '</div>' : '') +
-      '</td>' +
-      '<td>' + s.n + '</td>' +
-      show.map((hh) => '<td class="' + cls(h[hh] ? h[hh].mean : null) + '">' + pct(h[hh] ? h[hh].mean : null) + '</td>').join('') +
-      '<td>' + (h[0] && h[0].posRate !== undefined ? (h[0].posRate * 100).toFixed(0) + '%' : '—') + '</td>' +
-      '<td>' + (h[0] && h[0].t !== null && h[0].t !== undefined ? h[0].t.toFixed(2) : '—') + '</td>' +
-      '<td>' + (s.volume ? s.volume.median.toFixed(2) : '—') + '</td>' +
-      '</tr>';
-  }).join('');
-  const c = r.control;
-  const ctlRow = c && c.h0c2c ? '<tr class="ctl"><td class="l"><b>NO NEWS AT ALL</b><div class="src">every symbol-day in the corpus</div></td>' +
-    '<td>' + c.h0c2c.n.toLocaleString() + '</td>' +
-    show.map((hh) => '<td>' + (hh === 0 ? pct(c.h0c2c.mean) : '—') + '</td>').join('') +
-    '<td>' + (c.h0c2c.posRate * 100).toFixed(0) + '%</td><td>—</td><td>—</td></tr>' : '';
-  return '<div class="scroll" style="max-height:none;"><table><thead>' + head + '</thead><tbody>' + rows + ctlRow + '</tbody></table></div>' +
-    '<div class="note" style="margin-top:8px;">Market-adjusted: the equal-weighted corpus return over the same sessions is subtracted, so a green market is not scored as a news win. The amber row is the control — what an ORDINARY day looks like. If a category row is no better than the control, the news did not move the stock.</div>' +
-    '<div class="note" style="margin-top:6px;"><b>Window:</b> ' + esc((r.window && r.window.mode) || '?') + (r.window && r.window.to ? ' (≤ ' + esc(r.window.to) + ')' : '') +
-    ' · ' + (r.counts ? r.counts.events.toLocaleString() + ' events over ' + r.counts.symbols.toLocaleString() + ' stocks' : '') + '</div>';
-}
-
-function symTable() {
-  const r = SUMMARY && SUMMARY.reaction;
-  const list = (r && r.perSymbol) || [];
-  if (!list.length) return '<div class="empty">no per-stock rows yet — a stock needs at least three headlines with price around them</div>';
-  const rows = list.slice(0, 60).map((s) => {
-    const width = Math.min(60, Math.abs(s.h0 || 0) * 400);
-    const bar = s.h0 === null || s.h0 === undefined ? '' :
-      '<span class="bar ' + (s.h0 > 0 ? 'up' : 'dn') + '" style="width:' + width.toFixed(0) + 'px;"></span>';
-    return '<tr><td class="l"><button class="symBtn" data-sym="' + esc(s.symbol) + '">' + esc(s.symbol) + '</button></td>' +
-      '<td>' + s.n + '</td>' +
-      '<td class="' + cls(s.h0) + '">' + pct(s.h0) + '</td>' +
-      '<td class="' + cls(s.h1) + '">' + pct(s.h1) + '</td>' +
-      '<td class="' + cls(s.h5) + '">' + pct(s.h5) + '</td>' +
-      '<td style="width:70px;">' + bar + '</td></tr>';
-  }).join('');
-  return '<table><thead><tr><th class="l">Stock</th><th>news</th><th>d0</th><th>d1</th><th>d5</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>';
-}
-
-// ---------------------------------------------------------------------------
-// FLASH LANE
-//
-// The chips here are MATERIALITY, an ordering, not a prediction: RESULTS / ORDER /
-// RISK filings lead because they are the ones that have moved prices before, and
-// ROUTINE (investor decks, trading-window notices) stays visible but last. Nothing
-// on this card is a signal, and the study in docs/measurements/scratch/flash_study.js measured the
-// after-effect rather than assuming one.
-// ---------------------------------------------------------------------------
-let FLASH = null;
-let flashFilter = 'material';
-// A WHITELIST, not `!== ROUTINE`. Most NSE filings arrive under a GENERIC subject
-// ("General Updates"), which is classified OTHER because the subject alone says
-// nothing — a blacklist would put all 83,000 of those on the "can move a stock"
-// list. This is the opposite: the buckets that have actually moved prices.
-const MATERIAL_BUCKETS = new Set(['RESULTS', 'ORDER', 'RISK', 'CORPORATE_ACTION', 'RATING', 'CAPITAL', 'BOARD', 'MANAGEMENT']);
-let flashTimer = null;
-let flashFetchedAt = 0;
-
-function istTime(ts) {
-  if (!ts) return '—';
-  const d = new Date(ts + 330 * 60000);
-  return d.toISOString().slice(11, 19);
-}
-function ago(ms) {
-  if (ms === null || ms === undefined) return '';
-  const s = Math.max(0, Math.round(ms / 1000));
-  if (s < 60) return s + 's ago';
-  if (s < 3600) return Math.round(s / 60) + 'm ago';
-  return (s / 3600).toFixed(1) + 'h ago';
-}
-
-function flashRender() {
-  if (!FLASH || !FLASH.ok) {
-    $('flashHost').innerHTML = '<div class="empty">the flash endpoint did not answer</div>';
-    return;
-  }
-  const allRaw = FLASH.items || [];
-  // User rule: "from that remove before 3 30 news i said daily but u not removing"
-  // When market is closed (post-3:30 PM, overnight, morning before 09:15), remove all news filed before 15:30 IST!
-  const dNow = new Date(Date.now() + 330 * 60000);
-  const tNum = dNow.getUTCHours() * 100 + dNow.getUTCMinutes();
-  const day = dNow.getUTCDay();
-  const isPostClose = (tNum >= 1530 || tNum < 915 || day === 0 || day === 6);
-
-  let closeDate = new Date(dNow.getTime());
-  if (tNum < 1530) closeDate.setUTCDate(closeDate.getUTCDate() - 1);
-  while (closeDate.getUTCDay() === 0 || closeDate.getUTCDay() === 6) closeDate.setUTCDate(closeDate.getUTCDate() - 1);
-  const closeCutoffTs = Date.UTC(closeDate.getUTCFullYear(), closeDate.getUTCMonth(), closeDate.getUTCDate(), 10, 0, 0); // 15:30 IST
-
-  const all = isPostClose ? allRaw.filter(i => (Number(i.ts) || 0) >= closeCutoffTs) : allRaw;
-  const items = flashFilter === 'all' ? all : all.filter((i) => MATERIAL_BUCKETS.has(i.materiality));
-  const lat = FLASH.latency || {};
-  const poll = FLASH.poll || {};
-
-  // Display clearly that all rows shown are strictly AFTER 3:30 PM close
-  $('flashSrc').textContent = FLASH.source + ' · ' + (isPostClose ? all.length + ' filed after 3:30 PM close' : all.length + ' in the last ' + Math.round(FLASH.minutes / 60) + 'h') +
-    (flashFilter === 'material' ? ' · ' + items.length + ' can move a stock' : '');
-  $('flashPoll').textContent = poll.lastPollAt
-    ? (poll.lastOk ? '✓ polling every ' + (poll.intervalSec || 20) + 's' : '⚠ last poll failed: ' + (poll.lastError || '?'))
-    : '';
-
-  if (!all.length) {
-    $('flashHost').innerHTML = '<div class="empty">no filings stored yet — the poller runs every 20s during the session; the first rows appear within a minute</div>';
-    $('flashNote').innerHTML = '';
-    return;
-  }
-
-  const rows = items.slice(0, 40).map((i) => {
-    const t = istTime(i.ts);
-    const mat = i.materiality || 'OTHER';
-    const matCls = mat === 'ROUTINE' ? 'mut' : (mat === 'RISK' ? 'neg' : 'pos');
-    // AGE IN MINUTES beside the filing time: the timestamp says WHEN, the age says whether it
-    // is still news or already in the price — which is the question this table is actually for.
-    const fa = i.ts ? Math.max(0, Math.round((Date.now() - i.ts) / 60000)) : null;
-    const faTxt = fa == null ? '' : (fa < 60 ? fa + 'm ago' : (fa / 60).toFixed(1) + 'h ago');
-    // Same rule as the feed above: a measured after-effect beats a keyword read, and when there
-    // is no measurement the arrow is labelled as a label so nobody reads it as a forecast.
-    const fp = i.predict;
-    const drift = fp
-      ? '<span class="' + (fp.dir === 'UP' ? 'pos' : 'neg') + '" title="' + esc('measured on 1-minute candles: ' + fp.n +
-          ' similar filings, ' + (fp.pct >= 0 ? '+' : '') + Number(fp.pct).toFixed(2) + '% over ' + fp.minutes + ' min') + '">' +
-        (fp.dir === 'UP' ? '▲' : '▼') + ' ' + fp.minutes + 'm</span>'
-      : (i.direction === 'UP' ? '<span class="pos" title="keyword read of the subject only — this filing type has no measured after-effect yet">▲</span>'
-        : (i.direction === 'DOWN' ? '<span class="neg" title="keyword read of the subject only — this filing type has no measured after-effect yet">▼</span>' : ''));
-    const link = i.url ? '<a href="' + esc(i.url) + '" target="_blank" rel="noopener" class="sub">filing</a>' : '';
-
-    // INSTANT QUANTITATIVE ACTION IN SECONDS
-    const isBull = i.bias === 'BULLISH';
-    const isBear = i.bias === 'BEARISH';
-    const prob = i.probability || 50;
-    const rec = i.recommendation || (isBull ? 'BUY' : (isBear ? 'SELL / FADE' : 'WATCH'));
-    
-    let actionBadge = '';
-    if (i.tradeStatus === 'ALREADY_MOVED' || rec.includes('ALREADY MOVED')) {
-      actionBadge = '<span style="font-size:10px; font-weight:800; padding:2px 7px; border-radius:5px; background:rgba(255,184,107,0.18); color:var(--warn); border:1px solid rgba(255,184,107,0.35); white-space:nowrap;">🚫 DO NOT CHASE</span>';
-    } else if (i.tradeStatus === 'FLAT_DISAPPOINTING') {
-      actionBadge = '<span style="font-size:10px; font-weight:800; padding:2px 7px; border-radius:5px; background:rgba(148,163,184,0.15); color:var(--text-dim); border:1px solid rgba(148,163,184,0.3); white-space:nowrap;">⏳ FLAT / AVOID (' + prob + '%)</span>';
-    } else if (isBull) {
-      actionBadge = '<span style="font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:5px; background:rgba(0,230,153,0.18); color:var(--gain); border:1px solid rgba(0,230,153,0.4); white-space:nowrap;">🟢 ' + esc(rec) + ' (' + prob + '%)</span>';
-    } else if (isBear) {
-      actionBadge = '<span style="font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:5px; background:rgba(255,77,109,0.18); color:var(--loss); border:1px solid rgba(255,77,109,0.4); white-space:nowrap;">🔴 ' + esc(rec) + ' (' + prob + '%)</span>';
-    } else {
-      actionBadge = '<span style="font-size:10px; font-weight:700; padding:2px 7px; border-radius:5px; background:rgba(148,163,184,0.15); color:var(--text-muted); border:1px solid rgba(148,163,184,0.25); white-space:nowrap;">⚪ WATCH</span>';
+      `;
     }
 
-    let targetSlHtml = '—';
-    if (i.targetPrice && i.stopLossPrice) {
-      targetSlHtml = '<div style="font-size:10.5px; white-space:nowrap; line-height:1.4;">' +
-        '<span style="color:var(--gain); font-weight:700;">T: ₹' + Number(i.targetPrice).toFixed(2) + ' (' + (i.targetPct > 0 ? '+' : '') + i.targetPct + '%)</span><br>' +
-        '<span style="color:var(--loss); font-weight:600;">SL: ₹' + Number(i.stopLossPrice).toFixed(2) + ' (' + i.stopLossPct + '%)</span>' +
-        '<span class="src" style="margin-left:4px;">' + esc(i.rrRatio || '1:3.0') + '</span>' +
-        '</div>';
+    async function loadHub() {
+      try {
+        const res = await fetch('/api/news/hub', { cache: 'no-store' });
+        HUB = await res.json();
+        updateHubKpis();
+        document.getElementById('kUpcoming').textContent = HUB.upcoming_count ?? 0;
+        const r = HUB.research || {};
+        const rCount = (r.ssrn_live?.length || 0) + (r.ssrn_curated?.length || 0) + (r.github_live?.length || 0) + (r.github_curated?.length || 0);
+        document.getElementById('kResearch').textContent = rCount;
+        document.getElementById('kLatency').textContent = `Loaded in ${HUB.elapsed_ms ?? '-'} ms`;
+        document.getElementById('kSources').textContent = `${(HUB.sources_active || []).length} active sources`;
+        render();
+      } catch (e) {
+        document.getElementById('mainContent').innerHTML = `<div class="panel"><div class="empty">Error loading news hub: ${esc(e)}</div></div>`;
+      }
     }
 
-    let finHtml = '';
-    const fc = i.financialComparison;
-    if (fc && Array.isArray(fc.metricsList) && fc.metricsList.length > 0) {
-      const gradeBg = fc.strengthGrade === 'BLOWOUT_BEAT' ? 'rgba(0, 230, 153, 0.18)' : (fc.strengthGrade === 'SEVERE_MISS' ? 'rgba(255, 77, 109, 0.18)' : 'rgba(74, 158, 255, 0.15)');
-      const gradeColor = fc.strengthGrade === 'BLOWOUT_BEAT' ? 'var(--gain)' : (fc.strengthGrade === 'SEVERE_MISS' ? 'var(--loss)' : '#34d399');
-      const gradeLabel = fc.strengthGrade ? fc.strengthGrade.replace(/_/g, ' ') : '';
-      const chips = fc.metricsList.map(m => {
-        const col = (m.status === 'BEAT' || m.status === 'BLOWOUT') ? 'var(--gain)' : ((m.status === 'MISS' || m.status === 'SEVERE_MISS') ? 'var(--loss)' : 'var(--text-muted)');
-        const valTxt = (m.current && m.current !== '—' && m.prior && m.prior !== '—')
-          ? esc(m.current) + ' vs ' + esc(m.prior) + ' (' + esc(m.change) + ')'
-          : esc(m.change);
-        return '<span style="display:inline-block; font-size:10px; background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.08); border-radius:4px; padding:2px 6px; margin:2px 3px 2px 0;">' +
-          '<b style="color:var(--text-dim);">' + esc(m.name) + ':</b> <span style="color:' + col + '; font-weight:700;">' + valTxt + '</span>' +
-          '</span>';
-      }).join('');
-      finHtml = '<div style="margin-top:4px; display:flex; flex-wrap:wrap; align-items:center; gap:3px;">' +
-        '<span style="font-size:9.5px; font-weight:800; padding:1px 6px; border-radius:4px; background:' + gradeBg + '; color:' + gradeColor + '; margin-right:4px;">' + esc(gradeLabel) + '</span>' +
-        chips +
-        '</div>';
+    loadHub();
+    // The wire is cached for 8 s server-side while the exchange is open; polling is what turns
+    // that into a page that shows a filing seconds after it lands, not minutes.
+    setInterval(() => {
+      if (!document.hidden && ACTIVE_TAB === 'all') loadHub();
+    }, 15000);
+  </script>
+  <script>
+    if (!new URLSearchParams(location.search).has('embed')) {
+      var s = document.createElement('script');
+      s.src = '/gb-shell.js';
+      document.body.appendChild(s);
     }
-
-    const fiveCandleHtml = i.fiveCandleVerdict
-      ? '<div class="src" style="margin-top:3px; font-style:italic; font-size:10px;">🕯️ ' + esc(i.fiveCandleVerdict) + '</div>'
-      : '';
-
-    const ltpDisp = i.ltp > 0 ? '<div class="src" style="font-size:10.5px; font-weight:700; color:var(--text-primary); margin-top:2px;">₹' + Number(i.ltp).toFixed(2) + '</div>' : '';
-
-    return '<tr>' +
-      '<td class="l" style="white-space:nowrap; font-variant-numeric:tabular-nums;">' + esc(t) +
-        (faTxt ? '<div class="src" style="font-size:10px;">' + esc(faTxt) + '</div>' : '') + '</td>' +
-      '<td class="l"><span class="sub" style="font-size:9px; font-weight:700; padding:1px 4px; border-radius:3px; background:rgba(255,255,255,0.08); margin-right:5px; color:' + (i.source === 'BSE' ? '#f59e0b' : '#34d399') + ';">' + esc(i.source || 'NSE') + '</span><button class="symBtn" data-sym="' + esc(i.symbol) + '">' + esc(i.symbol) + '</button>' + ltpDisp + '</td>' +
-      '<td class="l" style="white-space:nowrap;">' + actionBadge + '</td>' +
-      '<td class="l" style="white-space:nowrap;">' + targetSlHtml + '</td>' +
-      '<td class="l" style="max-width:580px;">' +
-        '<div style="font-weight:600;">' + esc((i.title || '').slice(0, 160)) + '</div>' +
-        finHtml +
-        fiveCandleHtml +
-      '</td>' +
-      '<td class="l" style="white-space:nowrap;">' + link + '</td>' +
-      '</tr>';
-  }).join('');
-
-  // Math.MAX — the newest stamp. Math.min here reported the age of the OLDEST row
-  // in the window as if it were the newest, so a live feed read "6870s old".
-  const hold = items.length ? Math.round((Date.now() - Math.max.apply(null, items.map((i) => i.ts))) / 1000) : null;
-  $('flashHost').innerHTML = '<div class="scroll" style="max-height:48vh;"><table><thead><tr>' +
-    '<th class="l">Filed (IST)</th><th class="l">Ticker</th><th class="l">⚡ Instant Action</th><th class="l">🎯 Target & SL</th><th class="l">Disclosure & Quantitative Financials (Old vs New)</th><th></th>' +
-    '</tr></thead><tbody>' + rows + '</tbody></table></div>';
-  wireSymButtons($('flashHost'));
-
-  // THE ONE NUMBER THAT SEPARATES A WIRE FROM A CRAWL: measured, not claimed.
-  const latTxt = lat.medianSec == null
-    ? esc(lat.note || '')
-    : 'measured lag: median <b>' + lat.medianSec + 's</b>, p95 ' + lat.p95Sec + 's over ' + lat.n + ' filing(s)' +
-      (lat.backlogN ? ' (' + lat.backlogN + ' backlog rows excluded)' : '');
-  $('flashNote').innerHTML = latTxt +
-    (hold != null ? ' · newest filing on screen is ' + hold + 's old.' : '') +
-    '<br><b>Read this before trading it.</b> ' + esc(FLASH.note || '');
-}
-
-async function loadFlash() {
-  try {
-    const r = await fetch('/api/news/flash?minutes=360');
-    FLASH = await r.json();
-    flashFetchedAt = Date.now();
-  } catch (e) {
-    $('flashHost').innerHTML = '<div class="empty">flash request failed: ' + esc(e.message) + '</div>';
-    return;
-  }
-  flashRender();
-  // Live high-speed refresh: 2s during session / 3s outside for instant BUY/SELL calculation
-  const nextIntervalMs = (FLASH && FLASH.poll && FLASH.poll.intervalSec) ? FLASH.poll.intervalSec * 1000 : 2500;
-  if (flashTimer) clearTimeout(flashTimer);
-  flashTimer = setTimeout(loadFlash, Math.min(nextIntervalMs, 2500));
-}
-
-Array.prototype.forEach.call($('flashSeg').querySelectorAll('button'), (b) => {
-  b.onclick = () => {
-    Array.prototype.forEach.call($('flashSeg').querySelectorAll('button'), (x) => x.classList.remove('on'));
-    b.classList.add('on');
-    flashFilter = b.getAttribute('data-f');
-    flashRender();
-  };
-});
-
-async function load() {
-  loadFlash();
-  try {
-    const r = await fetch('/api/news/summary');
-    SUMMARY = await r.json();
-  } catch (e) {
-    $('feedHost').innerHTML = '<div class="empty">the news API did not answer: ' + esc(e.message) + '</div>';
-    return;
-  }
-  (SUMMARY.categories || []).forEach((c) => { CAT_LABEL[c.id] = c; });
-  chips(); stats(); cats();
-  const r = SUMMARY.reaction;
-  $('reactWhen').textContent = r && r.generatedAt ? 'measured ' + new Date(r.generatedAt).toLocaleString() : 'not measured yet';
-  $('reactHost').innerHTML = reactTable();
-  $('symHost').innerHTML = symTable();
-  wireSymButtons($('symHost'));
-  loadFeed();
-
-  $('foot').innerHTML =
-    '<b>Where this comes from.</b> ' + esc(SUMMARY.source || '') + '. Category and direction are keyword reads of the headline by <code>common/news/newsStore.js</code>; a ticker is tagged only when it is in the 1-minute corpus, so a stock with no price file cannot appear as an event. ' +
-    '<b>The honest limit.</b> ' + esc(SUMMARY.limitNote || '') + ' A headline is not a signal, direction is not a decision, and none of this bypasses a gate.' +
-    '<br><b>Nothing here is tuned.</b> The study runs once over the LEARNING window; VALIDATION and FINAL sessions are never read by it.';
-}
-
-Array.prototype.forEach.call($('winSeg').querySelectorAll('button'), (b) => {
-  b.onclick = () => {
-    Array.prototype.forEach.call($('winSeg').querySelectorAll('button'), (x) => x.classList.remove('on'));
-    b.classList.add('on');
-    const w = b.getAttribute('data-w');
-    state.window = w === 'close' ? 'close' : Number(w);
-    loadFeed();
-  };
-});
-$('q').addEventListener('input', (e) => {
-  state.q = e.target.value.trim();
-  if (feedTimer) clearTimeout(feedTimer);
-  feedTimer = setTimeout(loadFeed, 250);
-});
-
-load();
-</script>
-  <script src="/gb-shell.js" data-title="News"></script>
-
+  </script>
 </body>
 </html>

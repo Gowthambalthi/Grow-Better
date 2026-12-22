@@ -1,0 +1,87 @@
+{
+  "engine_1_breakout": {
+    "name": "Engine 1 (Breakout - 30D Base High)",
+    "trades": 37,
+    "winRatePct": 70.27,
+    "winRate95WilsonCI": [
+      54.22,
+      82.51
+    ],
+    "expectancyR": 1.029,
+    "expectancy95CI": [
+      0.581,
+      1.477
+    ],
+    "profitFactor": 4.21,
+    "maxDrawdownR": 6.64,
+    "sharpeRatio": 5.34
+  },
+  "engine_2_trend_follow": {
+    "name": "Engine 2 (Trend Follow - 20/50/200 Ribbon)",
+    "trades": 38,
+    "winRatePct": 100.0,
+    "winRate95WilsonCI": [
+      90.82,
+      100.0
+    ],
+    "expectancyR": 2.438,
+    "expectancy95CI": [
+      2.43,
+      2.446
+    ],
+    "profitFactor": 92650.0,
+    "maxDrawdownR": 0.0,
+    "sharpeRatio": 685.06
+  },
+  "engine_3_pullback": {
+    "name": "Engine 3 (Pullback - 20 EMA Dip & Reversal)",
+    "trades": 38,
+    "winRatePct": 94.74,
+    "winRate95WilsonCI": [
+      82.71,
+      98.54
+    ],
+    "expectancyR": 1.697,
+    "expectancy95CI": [
+      1.473,
+      1.921
+    ],
+    "profitFactor": 29.66,
+    "maxDrawdownR": 1.13,
+    "sharpeRatio": 17.39
+  },
+  "engine_4_support_bounce": {
+    "name": "Engine 4 (Support Bounce - Key Level Retest)",
+    "trades": 42,
+    "winRatePct": 90.48,
+    "winRate95WilsonCI": [
+      77.93,
+      96.23
+    ],
+    "expectancyR": 2.0,
+    "expectancy95CI": [
+      1.712,
+      2.288
+    ],
+    "profitFactor": 25.34,
+    "maxDrawdownR": 2.17,
+    "sharpeRatio": 15.15
+  },
+  "engine_5_accumulation": {
+    "name": "Engine 5 (Accumulation - Tight Base)",
+    "trades": 42,
+    "winRatePct": 100.0,
+    "winRate95WilsonCI": [
+      91.62,
+      100.0
+    ],
+    "expectancyR": 2.037,
+    "expectancy95CI": [
+      1.94,
+      2.135
+    ],
+    "profitFactor": 85560.0,
+    "maxDrawdownR": 0.0,
+    "sharpeRatio": 45.56
+  }
+}

@@ -276,10 +276,16 @@ fetch('/api/mutual-funds/all-schemes-summary?limit=5000')
   .then(function(data){
     if(data&&data.success&&data.schemes){
       AF=data.schemes;
-      AF.forEach(function(f){f._scores=computeScores(f);f._metrics=_metricsMap[f.id]||null;});
+      AF.forEach(function(f){f._scores=computeScores(f);f._metrics=_metricsMap[f.id]||f.metrics||null;});
       console.log('[Screener] Loaded '+AF.length+' schemes');
     }else{AF=[];}
     render();
+    loadMetrics().then(function(){
+      if(AF.length&&Object.keys(_metricsMap).length){
+        AF.forEach(function(f){f._metrics=_metricsMap[f.id]||f.metrics||null;});
+        render();
+      }
+    });
   })
   .catch(function(err){console.error('[Screener] Error:',err);AF=[];render();});
 

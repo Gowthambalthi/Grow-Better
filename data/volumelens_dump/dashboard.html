@@ -4370,5 +4370,140 @@ button.bg-sky-600:hover {
        the pages this rail is missing, so one list drives every sidebar. -->
   <script src="/gb-shell.js" data-sync-only></script>
   <script src="/gb-nav-sync.js"></script>
+<!-- gb-fetch-cache -->
+<script>
+(function () {
+  var HOT = /\/api\/(instruments\/watchlist|portfolio|notifications|notifications\/promo-banners|coins\/balance|coins\/packages|feature-flags|onboarding\/missions|market\/market-status|broker\/settings\/status)(\?|$)/;
+  var CHECK = /\/api\/watchlist\/check\/([A-Za-z0-9&._-]+)$/;
+  var TTL = 2500;
+  if (window.__gbFetchCache) return;
+  window.__gbFetchCache = true;
+  var orig = window.fetch.bind(window);
+  var cache = new Map();
+  var wl = { at: 0, set: new Set() };
+
+  function loadWatchlist() {
+    var now = Date.now();
+    if (now - wl.at < 30000) return Promise.resolve(wl.set);
+    wl.at = now;
+    return orig('/api/watchlist', { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var list = (j && j.watchlist) || [];
+        var set = new Set();
+        list.forEach(function (item) { if (item && item.symbol) set.add(String(item.symbol).toUpperCase()); });
+        wl.set = set;
+        return set;
+      })
+      .catch(function () { return wl.set; });
+  }
+
+  function jsonResponse(obj) {
+    return new Response(JSON.stringify(obj), {
+      status: 200, headers: { 'Content-Type': 'application/json' }
+    });
+  }
+
+  window.fetch = function (input, init) {
+    var url = typeof input === 'string' ? input : (input && input.url) || '';
+    var method = (init && init.method ? String(init.method) : 'GET').toUpperCase();
+    if (method !== 'GET') return orig(input, init);
+
+    var m = url.match(CHECK);
+    if (m) {
+      var sym = m[1].toUpperCase();
+      return loadWatchlist().then(function (set) {
+        var watched = set.has(sym);
+        return jsonResponse({ success: true, symbol: sym, isWatched: watched, inWatchlist: watched });
+      });
+    }
+
+    if (HOT.test(url)) {
+      var now = Date.now();
+      var hit = cache.get(url);
+      if (hit && (now - hit.t) < TTL) {
+        return Promise.resolve(new Response(hit.body, {
+          status: hit.status, statusText: hit.statusText, headers: hit.headers
+        }));
+      }
+      return orig(input, init).then(function (res) {
+        res.clone().text().then(function (body) {
+          cache.set(url, {
+            t: Date.now(), body: body, status: res.status,
+            statusText: res.statusText, headers: res.headers
+          });
+          if (cache.size > 60) cache.clear();
+        }).catch(function () {});
+        return res;
+      });
+    }
+    return orig(input, init);
+  };
+})();
+</script>
+<!-- gb-xhr-cache -->
+<script>
+(function () {
+  if (window.__gbXhrCache) return;
+  window.__gbXhrCache = true;
+  var CHECK = /\/api\/watchlist\/check\/([A-Za-z0-9&._-]+)$/;
+  var wl = { at: 0, set: new Set() };
+  var origFetch = window.fetch.bind(window);
+
+  function loadWatchlist() {
+    var now = Date.now();
+    if (now - wl.at < 30000) return Promise.resolve(wl.set);
+    wl.at = now;
+    return origFetch('/api/watchlist', { headers: { Accept: 'application/json' } })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var out = new Set();
+        ((j && j.watchlist) || []).forEach(function (it) {
+          if (it && it.symbol) out.add(String(it.symbol).toUpperCase());
+        });
+        wl.set = out;
+        return out;
+      })
+      .catch(function () { return wl.set; });
+  }
+
+  var XO = XMLHttpRequest.prototype.open;
+  var XS = XMLHttpRequest.prototype.send;
+  XMLHttpRequest.prototype.open = function (method, url) {
+    this.__gbUrl = url;
+    this.__gbMethod = method;
+    return XO.apply(this, arguments);
+  };
+  XMLHttpRequest.prototype.send = function () {
+    var url = String(this.__gbUrl || '');
+    var m = url.match(CHECK);
+    var method = String(this.__gbMethod || 'GET').toUpperCase();
+    if (!m || method !== 'GET') return XS.apply(this, arguments);
+
+    var xhr = this;
+    var sym = String(m[1]).toUpperCase();
+    loadWatchlist().then(function (set) {
+      var body = JSON.stringify({
+        success: true, symbol: sym, isWatched: set.has(sym), inWatchlist: set.has(sym)
+      });
+      Object.defineProperty(xhr, 'readyState', { value: 4, configurable: true });
+      Object.defineProperty(xhr, 'status', { value: 200, configurable: true });
+      Object.defineProperty(xhr, 'statusText', { value: 'OK', configurable: true });
+      Object.defineProperty(xhr, 'responseText', { value: body, configurable: true });
+      Object.defineProperty(xhr, 'response', {
+        value: (xhr.responseType === 'json') ? JSON.parse(body) : body, configurable: true
+      });
+      xhr.getResponseHeader = function (name) {
+        return String(name).toLowerCase() === 'content-type' ? 'application/json' : null;
+      };
+      xhr.getAllResponseHeaders = function () { return 'content-type: application/json\r\n'; };
+      try { if (typeof xhr.onreadystatechange === 'function') xhr.onreadystatechange(); } catch (e) {}
+      try { xhr.dispatchEvent(new Event('readystatechange')); } catch (e) {}
+      try { xhr.dispatchEvent(new Event('load')); } catch (e) {}
+      try { xhr.dispatchEvent(new Event('loadend')); } catch (e) {}
+    }).catch(function () { try { XS.apply(xhr, arguments); } catch (e) {} });
+  };
+})();
+</script>
 </body>
 </html>

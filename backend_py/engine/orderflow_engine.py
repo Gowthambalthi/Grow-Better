@@ -13,6 +13,26 @@ import statistics
 from typing import Any, Dict, List, Optional
 
 
+def _ts_ms(value: Any) -> int:
+    """Milliseconds from a candle stamp that may be a number or an ISO string.
+
+    The session candle list is cached and shared, so a caller (the live-candle patch) can
+    put an ISO string into it. `int()` on that string raised ValueError inside the chart
+    endpoint and the chart got HTTP 500.
+    """
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        pass
+    try:
+        d = datetime.datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+        return int(d.timestamp() * 1000)
+    except Exception:
+        return 0
+
+
 class OrderFlowEngine:
     _instance = None
 
@@ -80,7 +100,7 @@ class OrderFlowEngine:
         url = f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(ys)}?interval={yv}&range={rg}"
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=5) as resp:
+            with urllib.request.urlopen(req, timeout=3) as resp:
                 data = json.loads(resp.read().decode("utf-8"))
             res = data["chart"]["result"][0]
             ts_list = res.get("timestamp") or []
@@ -128,7 +148,9 @@ class OrderFlowEngine:
             self._broker_cache = cache
         ckey = f"{clean}_{interval}_{date_str or ''}"
         now_t = time.time()
-        if ckey in cache and (now_t - cache[ckey][0]) < 20.0:
+        _ist = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+        _open = _ist.weekday() < 5 and (9 * 60 + 15) <= (_ist.hour * 60 + _ist.minute) <= (15 * 60 + 30)
+        if ckey in cache and (now_t - cache[ckey][0]) < (6.0 if _open else 20.0):
             return cache[ckey][1]
         try:
             from backend_py.engine.angel_engine import angel_engine
@@ -257,61 +279,73 @@ class OrderFlowEngine:
         at all, it is split by where it closed inside its own high-low range instead of
         being called wholly a buy or wholly a sell.
         """
-        m1_map: Dict[int, Dict[str, Any]] = {}
-        # The candles above are the broker's, so the sub-bars must be the broker's too:
-        # mixing a Yahoo 1m close into a broker bar makes the delta disagree with the
-        # OHLC that is actually drawn (measured: 125 of 1,770 bars flipped sign). Yahoo
-        # is only used for minutes the broker feed does not cover.
-        sub: List[Dict[str, Any]] = []
-        try:
-            sub = self._fetch_broker_candles(clean, "1m") or []
-        except Exception:
-            sub = []
-        try:
-            yahoo_sub = self._fetch_yahoo_candles(clean, "1m") or []
+        m1_cache = getattr(self, "_m1_cache", None)
+        if m1_cache is None:
+            m1_cache = {}
+            self._m1_cache = m1_cache
+
+        ist_now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+        mkt_open = ist_now.weekday() < 5 and (9 * 60 + 15) <= (ist_now.hour * 60 + ist_now.minute) <= (15 * 60 + 30)
+        m1_ttl = 30.0 if mkt_open else 600.0
+        now_m1 = time.time()
+        cached_m1 = m1_cache.get(clean)
+        if cached_m1 and (now_m1 - cached_m1[0]) < m1_ttl:
+            m1_map = cached_m1[1]
+        else:
+            m1_map = {}
+            sub: List[Dict[str, Any]] = []
+            yahoo_sub: List[Dict[str, Any]] = []
+            from concurrent.futures import ThreadPoolExecutor
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                f_yahoo = pool.submit(self._fetch_yahoo_candles, clean, "1m")
+                f_broker = pool.submit(self._fetch_broker_candles, clean, "1m")
+                try:
+                    yahoo_sub = f_yahoo.result(timeout=2.5) or []
+                except Exception:
+                    yahoo_sub = []
+                try:
+                    # Don't block 10s+ on Angel One 1m if Yahoo 1m already succeeded
+                    sub = f_broker.result(timeout=1.5 if yahoo_sub else 3.5) or []
+                except Exception:
+                    sub = []
             if yahoo_sub:
                 seen_ts = {int(x["timestamp"]) for x in sub if x.get("timestamp")}
                 for yx in yahoo_sub:
                     yts = int(yx.get("timestamp") or 0)
                     if yts and yts not in seen_ts:
                         sub.append(yx)
-        except Exception:
-            pass
-        prev_c = None
-        last_sign = 1
-        for b in sorted(sub or [], key=lambda x: x["timestamp"]):
-            o, h, l, c = float(b["open"]), float(b["high"]), float(b["low"]), float(b["close"])
-            v = int(b.get("volume") or 0)
-            if v <= 0:
-                continue
-            # Tick rule first: a 1-minute bar is buyers' if it closes above the previous
-            # minute's close, sellers' if below. Bar direction is only the tie-break for
-            # the session's first minute, and a minute that truly does not move is split
-            # evenly instead of being handed to whoever traded last (that inflated the
-            # delta of every quiet minute and made the histogram just mirror the candles).
-            if prev_c is not None and c > prev_c:
-                last_sign = 1
-                buy, sell = v, 0
-            elif prev_c is not None and c < prev_c:
-                last_sign = -1
-                buy, sell = 0, v
-            elif c > o:
-                last_sign = 1
-                buy, sell = v, 0
-            elif c < o:
-                last_sign = -1
-                buy, sell = 0, v
-            elif last_sign > 0:
-                buy, sell = v, 0
-            elif last_sign < 0:
-                buy, sell = 0, v
-            else:
-                buy, sell = v // 2, v - v // 2
-            m1_map[int(b["timestamp"])] = {
-                "buy": buy, "sell": sell, "delta": buy - sell, "vol": v,
-                "high": h, "low": l, "close": c,
-            }
-            prev_c = c
+            prev_c = None
+            last_sign = 1
+            for b in sorted(sub or [], key=lambda x: x["timestamp"]):
+                o, h, l, c = float(b["open"]), float(b["high"]), float(b["low"]), float(b["close"])
+                v = int(b.get("volume") or 0)
+                if v <= 0:
+                    continue
+                if prev_c is not None and c > prev_c:
+                    last_sign = 1
+                    buy, sell = v, 0
+                elif prev_c is not None and c < prev_c:
+                    last_sign = -1
+                    buy, sell = 0, v
+                elif c > o:
+                    last_sign = 1
+                    buy, sell = v, 0
+                elif c < o:
+                    last_sign = -1
+                    buy, sell = 0, v
+                elif last_sign > 0:
+                    buy, sell = v, 0
+                elif last_sign < 0:
+                    buy, sell = 0, v
+                else:
+                    buy, sell = v // 2, v - v // 2
+                m1_map[int(b["timestamp"])] = {
+                    "buy": buy, "sell": sell, "delta": buy - sell, "vol": v,
+                    "high": h, "low": l, "close": c,
+                }
+                prev_c = c
+            if m1_map:
+                m1_cache[clean] = (now_m1, m1_map)
 
         def split_ratio(lo: float, hi: float, cl: float) -> float:
             if hi > lo:
@@ -326,10 +360,30 @@ class OrderFlowEngine:
 
         running_cvd = 0
         cur_session = None
+        genuine_bars = {}
+        try:
+            from backend_py.engine.angel_snap_recorder import angel_snap_recorder
+            genuine_bars = angel_snap_recorder.get_genuine_bars(clean)
+        except Exception:
+            genuine_bars = {}
+        if genuine_bars:
+            for gts, gbar in genuine_bars.items():
+                if int(gbar.get("volume") or 0) > 0:
+                    m1_map[int(gts)] = {
+                        "buy": int(gbar.get("buyVolume") or 0),
+                        "sell": int(gbar.get("sellVolume") or 0),
+                        "delta": int(gbar.get("delta") or 0),
+                        "vol": int(gbar.get("volume") or 0),
+                        "high": float(gbar.get("high") or 0.0),
+                        "low": float(gbar.get("low") or 0.0),
+                        "close": float(gbar.get("close") or 0.0),
+                        "levels": gbar.get("levels") or {},
+                        "genuine": True,
+                    }
         for idx_c, c in enumerate(candles):
-            if "timestamp" not in c:
-                c["timestamp"] = c.get("time")
-            c_start = int(c.get("timestamp") or 0)
+            if c.get("timestamp") in (None, ""):
+                c["timestamp"] = _ts_ms(c.get("time"))
+            c_start = _ts_ms(c.get("timestamp"))
             # Cumulative delta is a within-session measure: it starts at 0 at the 09:15
             # open and is carried to the close, then reset. Carrying it across days made
             # the line a running total of the whole cached window (a bar on 26 Nov opened
@@ -340,7 +394,7 @@ class OrderFlowEngine:
                 running_cvd = 0
                 c["sessionStart"] = True
             if idx_c + 1 < len(candles) and candles[idx_c + 1].get("timestamp"):
-                c_end = int(candles[idx_c + 1]["timestamp"])
+                c_end = _ts_ms(candles[idx_c + 1]["timestamp"])
             else:
                 c_end = c_start + 300000
 
@@ -387,19 +441,49 @@ class OrderFlowEngine:
             level = {p: [0, 0] for p in price_levels}          # [bid, ask]
 
             if sub_bars:
-                for m in sub_bars:
-                    touched = [p for p in price_levels
-                               if (m["low"] - step * 0.49) <= p <= (m["high"] + step * 0.49)]
-                    if not touched:
-                        touched = [min(price_levels, key=lambda p: abs(p - m["close"]))]
-                    sigma = max(step * 1.1, (m["high"] - m["low"]) * 0.45, 0.05)
-                    ws = [math.exp(-((p - m["close"]) ** 2) / (2 * sigma * sigma)) for p in touched]
-                    w_tot = sum(ws) or 1.0
-                    for p, w in zip(touched, ws):
-                        frac = w / w_tot
-                        level[p][1] += int(round(m["buy"] * frac))
-                        level[p][0] += int(round(m["sell"] * frac))
+                # A trader's footprint prints volume at the price that traded. Today's
+                # session has genuine SNAP_QUOTE bid/ask prints (every traded price with
+                # its buy/sell split), so use those rows as they are instead of spreading
+                # each minute over a synthetic grid. Days with no depth go on the grid.
+                gen_cov = sum(m["vol"] for m in sub_bars if m.get("levels"))
+                gen_levels: Dict[float, List[int]] = {}
+                if gen_cov >= 0.6 * cov:
+                    for m in sub_bars:
+                        lv = m.get("levels") or {}
+                        if lv:
+                            for pstr, cell in lv.items():
+                                try:
+                                    p = round(float(pstr), 2)
+                                except Exception:
+                                    continue
+                                if p <= 0 or p < c_low - step or p > c_high + step:
+                                    continue
+                                g = gen_levels.setdefault(p, [0, 0])
+                                g[0] += int(cell.get("bidVol") or 0)
+                                g[1] += int(cell.get("askVol") or 0)
+                        elif gen_levels:
+                            near = min(gen_levels.keys(), key=lambda q: abs(q - m["close"]))
+                            gen_levels[near][0] += int(m["sell"])
+                            gen_levels[near][1] += int(m["buy"])
+                if gen_levels:
+                    level = gen_levels
+                    c["footprintBasis"] = "genuine_bid_ask_prints"
+                else:
+                    c["footprintBasis"] = "1m_tick_rule_spread"
+                    for m in sub_bars:
+                        touched = [p for p in price_levels
+                                   if (m["low"] - step * 0.49) <= p <= (m["high"] + step * 0.49)]
+                        if not touched:
+                            touched = [min(price_levels, key=lambda p: abs(p - m["close"]))]
+                        sigma = max(step * 1.1, (m["high"] - m["low"]) * 0.45, 0.05)
+                        ws = [math.exp(-((p - m["close"]) ** 2) / (2 * sigma * sigma)) for p in touched]
+                        w_tot = sum(ws) or 1.0
+                        for p, w in zip(touched, ws):
+                            frac = w / w_tot
+                            level[p][1] += int(round(m["buy"] * frac))
+                            level[p][0] += int(round(m["sell"] * frac))
             else:
+                c["footprintBasis"] = "close_position_estimate"
                 poc_target = c_close if delta >= 0 else c_low + (c_high - c_low) * 0.35
                 sigma = max(step * 1.6, span * 0.28)
                 ws = [math.exp(-((p - poc_target) ** 2) / (2 * sigma * sigma)) for p in price_levels]
@@ -424,7 +508,7 @@ class OrderFlowEngine:
             rows = []
             max_row_vol = -1
             poc = price_levels[0]
-            for p in price_levels:
+            for p in sorted(level.keys()):
                 b_ = int(round(level[p][0] * fb))
                 a_ = int(round(level[p][1] * fa))
                 tot = b_ + a_
@@ -512,7 +596,12 @@ class OrderFlowEngine:
             self._session_cache = sc_cache
         skey = f"{clean}_{date_str or ''}_{interval}"
         now_t = time.time()
-        if skey in sc_cache and (now_t - sc_cache[skey][0]) < 20.0:
+        ist_now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+        mkt_open = ist_now.weekday() < 5 and (9 * 60 + 15) <= (ist_now.hour * 60 + ist_now.minute) <= (15 * 60 + 30)
+        # 10 s while the exchange is open: the chart is an intraday view, and a 25 s
+        # cached session kept the newest 1-minute bar behind the tape
+        sc_ttl = 4.0 if mkt_open else 600.0
+        if skey in sc_cache and (now_t - sc_cache[skey][0]) < sc_ttl:
             return sc_cache[skey][1]
 
         from backend_py.engine.angel_engine import angel_engine
@@ -520,34 +609,31 @@ class OrderFlowEngine:
         target_date = date_str[:10] if date_str else today_str
 
         # 1. Yahoo Finance NSE consolidated intraday feed first for live/recent sessions:
-        #    matches TradingView NSE OHLCV to the exact paisa & volume and avoids
-        #    broker 15:20/15:25 auction spikes and rate-limits.
+        #    matches TradingView NSE OHLCV to the exact paisa & volume, preserving full
+        #    09:15 - 15:30 IST session bars (including 15:15, 15:20, 15:25).
         if not date_str:
-            y_candles = self._fetch_yahoo_candles(clean, interval=interval)
-            if y_candles and len(y_candles) >= 5:
-                nonzero_vols = sorted([int(x.get("volume") or 0) for x in y_candles if int(x.get("volume") or 0) > 0])
-                med_v = nonzero_vols[len(nonzero_vols) // 2] if nonzero_vols else 0
-                clean_y = [
-                    c for c in y_candles
-                    if not (c["open"] == c["high"] == c["low"] == c["close"] and (c["volume"] > 50000 or "15:15" in c["date"] or "15:25" in c["date"]))
-                    and not ("15:15" in str(c.get("date", "")) and med_v > 0 and int(c.get("volume") or 0) > 4.0 * med_v)
-                    and "15:20" not in str(c.get("date", ""))
-                    and "15:25" not in str(c.get("date", ""))
-                ]
-                if clean_y:
-                    res = self._enrich_candles_with_orderflow(clean, clean_y)
+            # While the exchange is open the broker's own bars win over Yahoo. Yahoo's NSE
+            # intraday copy is delayed, so the chart sat behind the tape and its newest bar
+            # carried less volume than the real one. The broker bars are the same prints the
+            # user sees in Angel One: same open/high/low/close and same volume.
+            if mkt_open:
+                broker_now = self._fetch_broker_candles(clean, interval, None)
+                if broker_now and len(broker_now) >= 5:
+                    res = self._enrich_candles_with_orderflow(clean, broker_now)
                     if res:
                         sc_cache[skey] = (now_t, res)
-                    return res
+                        return res
+            y_candles = self._fetch_yahoo_candles(clean, interval=interval)
+            if y_candles and len(y_candles) >= 5:
+                res = self._enrich_candles_with_orderflow(clean, y_candles)
+                if res:
+                    sc_cache[skey] = (now_t, res)
+                return res
 
         # 2. Broker intraday feed fallback (or when a specific historical date_str is requested)
         broker = self._fetch_broker_candles(clean, interval, date_str)
         if broker and len(broker) >= 5:
-            clean_b = [
-                c for c in broker
-                if "15:20" not in str(c.get("date", "")) and "15:25" not in str(c.get("date", ""))
-            ] or broker
-            res = self._enrich_candles_with_orderflow(clean, clean_b)
+            res = self._enrich_candles_with_orderflow(clean, broker)
             if res:
                 sc_cache[skey] = (now_t, res)
             return res
@@ -876,6 +962,36 @@ class OrderFlowEngine:
         clean = self._normalize_symbol(symbol)
         eff_ratio = max(1.1, float(min_ratio or 2.0))
         eff_min_vol = max(0, int(min_vol or 0))
+
+        # Size threshold per holding horizon. A 1-minute print and a daily bar are not
+        # "big" at the same number, so one rule cannot serve scalp, intraday and swing.
+        # Ratios are bar volume vs the recent median; the floor is in traded value (₹),
+        # because 50,000 shares of a ₹40 stock is ₹20 L and of a ₹3,000 stock is ₹15 Cr.
+        ladder = {
+            "scalp":      {"ratio": 4.0, "window": 30, "minNotionalLakh": 25.0,
+                           "label": "scalping (1m bars)"},
+            "intraday":   {"ratio": 3.0, "window": 50, "minNotionalLakh": 50.0,
+                           "label": "intraday (5m bars)"},
+            "intraday15": {"ratio": 2.5, "window": 50, "minNotionalLakh": 100.0,
+                           "label": "intraday (15m bars)"},
+            "swing":      {"ratio": 2.0, "window": 20, "minNotionalLakh": 200.0,
+                           "label": "swing (daily bars)"},
+        }
+        iv = str(interval or "").lower()
+        if iv.startswith(("1minute", "1m")):
+            horizon = "scalp"
+        elif iv.startswith(("5minute", "5m")):
+            horizon = "intraday"
+        elif iv.startswith(("1day", "day", "1d", "1week", "1month")):
+            horizon = "swing"
+        else:
+            horizon = "intraday15"
+        rung = ladder[horizon]
+        use_ladder = float(min_ratio or 2.0) <= 2.0 and int(min_vol or 0) == 0
+        base_window = int(rung["window"])
+        base_ratio = float(rung["ratio"]) if use_ladder else eff_ratio
+        min_notional = float(rung["minNotionalLakh"]) * 100000.0 if use_ladder else 0.0
+
         empty = {
             "success": True,
             "symbol": symbol,
@@ -883,6 +999,9 @@ class OrderFlowEngine:
             "derived": True,
             "minRatio": eff_ratio,
             "minVol": eff_min_vol,
+            "horizon": horizon,
+            "horizonLabel": rung["label"],
+            "minNotionalLakh": rung["minNotionalLakh"] if use_ladder else None,
             "basis": "bar_burst",
             "note": ("Bars that traded far above their recent average, not individual "
                      "block trades: this feed has no trade-by-trade tape."),
@@ -902,6 +1021,8 @@ class OrderFlowEngine:
         for bars in per_session.values():
             for c in sorted(bars, key=lambda x: int(x.get("volume") or 0), reverse=True)[:3]:
                 top_ids.add(int(c.get("timestamp") or 0))
+        session_vol = {k: max(1, sum(int(c.get("volume") or 0) for c in v))
+                       for k, v in per_session.items()}
 
         vols = [int(c.get("volume") or 0) for c in candles]
         highs = [float(c.get("high") or 0) for c in candles]
@@ -922,13 +1043,19 @@ class OrderFlowEngine:
             dt_str = str(c.get("date") or c.get("time") or "")
             if "15:20" in dt_str or "15:25" in dt_str or "15:30" in dt_str:
                 continue
-            window = [v for v in vols[max(0, i - 50):i] if v > 0]
+            window = [v for v in vols[max(0, i - base_window):i] if v > 0]
             base = float(statistics.median(window)) if len(window) >= 10 else 0.0
             ratio = (vol / base) if base > 0 else 0.0
             if ratio > 25.0:
                 continue
             is_top = ts in top_ids
-            if eff_min_vol > 0:
+            notional = vol * float(c["close"])
+            if notional < min_notional:
+                continue
+            if use_ladder:
+                if not (ratio >= base_ratio or is_top):
+                    continue
+            elif eff_min_vol > 0:
                 if vol < eff_min_vol:
                     continue
                 if ratio < eff_ratio and not is_top:
@@ -952,6 +1079,12 @@ class OrderFlowEngine:
                 "timestamp": ts,
                 "quantity": vol,
                 "volume": vol,
+                "notional": int(round(notional)),
+                "notionalLakh": round(notional / 100000.0, 2),
+                "pctOfSessionVolume": round(vol / session_vol.get(session_of(c), vol) * 100.0, 2),
+                "horizon": horizon,
+                "sizeClass": ("large" if min_notional > 0 and notional >= 2.0 * min_notional
+                              else ("medium" if min_notional > 0 else "n/a")),
                 "delta": delta,
                 "deltaShare": round(share, 3),
                 "side": "buy" if delta > 0 else ("sell" if delta < 0 else "flat"),
@@ -974,7 +1107,12 @@ class OrderFlowEngine:
             "trades": trades,
             "derived": True,
             "basis": "bar_burst",
-            "rule": "volume >= 2x median of prior 50 bars, or top 3 volume bars of the session",
+            "horizon": horizon,
+            "horizonLabel": rung["label"],
+            "minNotionalLakh": rung["minNotionalLakh"] if use_ladder else None,
+            "rule": (f"{rung['label']}: bar volume >= {base_ratio:g}x median of prior "
+                     f"{base_window} bars, or a top-3 volume bar of the session, and traded "
+                     f"value >= ₹{(min_notional / 100000.0):g} L"),
             "note": empty["note"],
         }
 

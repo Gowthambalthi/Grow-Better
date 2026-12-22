@@ -35,9 +35,10 @@
       min-height: 100vh;
     }
     .wrap {
-      max-width: 1460px;
-      margin: 0 auto;
-      padding: 20px 24px 48px;
+      width: 100%;
+      max-width: 100%;
+      margin: 0;
+      padding: 12px 14px 32px;
     }
     .hero {
       display: flex;
@@ -233,6 +234,49 @@
       color: var(--muted);
       font-size: 12px;
     }
+    /* A company name is a thing you retype into a broker or a chat; one tap copies it. */
+    .sym-copy { cursor: pointer; text-decoration: none; border-bottom: 1px dashed rgba(100,116,139,.45); }
+    .sym-copy:hover { color: var(--accent); border-bottom-color: var(--accent); }
+    /* Read state: a row you already read dims and keeps a small "read" chip. */
+    .news-row { cursor: pointer; }
+    .news-row.read { opacity: .5; }
+    .news-row.read .read-chip { display: inline-block; }
+    .read-chip { display: none; padding: 0 6px; border-radius: 5px; color: var(--muted);
+      background: rgba(100,116,139,.12); font-weight: 700; }
+    .sym-chart { font-size: 10px; color: var(--muted); text-decoration: none; margin-left: 4px; }
+    .sym-chart:hover { color: var(--accent); }
+    #copyToast {
+      position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 12px);
+      background: #0f172a; color: #fff; font-size: 12px; font-weight: 700;
+      padding: 8px 14px; border-radius: 9px; opacity: 0; pointer-events: none;
+      transition: opacity .16s ease, transform .16s ease; z-index: 9999;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, .28);
+    }
+    #copyToast.show { opacity: 1; transform: translate(-50%, 0); }
+    /* Live strip above the Pre-Open table: says the column is fed by a tick, and when. */
+    .livebar {
+      display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+      padding: 6px 10px; margin-bottom: 8px; font-size: 11.5px; font-weight: 700;
+      border: 1px solid var(--card-border); border-radius: 8px; background: var(--card);
+      color: var(--muted);
+    }
+    .livebar b { color: var(--accent); letter-spacing: .04em; }
+    .ldot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 0 0 rgba(5,150,105,.5); animation: lpulse 1.6s infinite; }
+    @keyframes lpulse { 0% { box-shadow: 0 0 0 0 rgba(5,150,105,.5); }
+      70% { box-shadow: 0 0 0 6px rgba(5,150,105,0); } 100% { box-shadow: 0 0 0 0 rgba(5,150,105,0); } }
+    /* A number that moved since the last poll flashes once, so a live column looks live. */
+    td.mvu { animation: mvup .9s ease-out; }
+    td.mvd { animation: mvdn .9s ease-out; }
+    @keyframes mvup { 0% { background: rgba(5,150,105,.22); } 100% { background: transparent; } }
+    @keyframes mvdn { 0% { background: rgba(220,38,38,.20); } 100% { background: transparent; } }
+    td.mvstale { opacity: .5; }
+    /* Live 1m volume footprint under the reason text: real buy/sell volume per minute. */
+    .fpline { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 3px; }
+    .fpc { font-size: 9.5px; font-weight: 800; padding: 1px 4px; border-radius: 4px;
+      background: rgba(100,116,139,.10); color: var(--text); white-space: nowrap; }
+    .fpc.b { background: var(--green-bg); color: var(--green); }
+    .fpc.s { background: var(--red-bg); color: var(--red); }
   </style>
 </head>
 <body>
@@ -272,9 +316,9 @@
         <div class="kpi-sub">Target &ge; 1.15</div>
       </div>
       <div class="kpi">
-        <div class="kpi-label">Total Net PnL (₹1L/trade)</div>
+        <div class="kpi-label">Total Net PnL (₹1,000 / Trade)</div>
         <div class="kpi-val" id="kPnl">-</div>
-        <div class="kpi-sub">All tracked calls</div>
+        <div class="kpi-sub" id="kPnlSub">Closed: - · Open: -</div>
       </div>
       <div class="kpi">
         <div class="kpi-label">10-Day Evaluation</div>
@@ -283,16 +327,33 @@
       </div>
     </div>
 
+    <div id="takenTradesPanel" class="panel" style="margin-bottom:14px;border-left:4px solid var(--accent)">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--card-border)">
+        <div style="font-size:13px;font-weight:800;color:var(--text)">Taken Trades (Angel One) · VWAP Watch</div>
+        <span style="font-size:11px;color:var(--muted)" id="takenTradesMeta">Checking Angel One positions...</span>
+      </div>
+      <div class="table-wrap" id="takenTradesContainer">
+        <div class="empty" style="padding:18px">No open or today trades found in Angel One.</div>
+      </div>
+    </div>
+
+    <div id="summaryBoxes" class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px"></div>
+
     <div class="bar">
       <div class="tabs">
-        <button class="tab active" data-tab="leaderboard" onclick="setTab('leaderboard')">All 24 Strategies Leaderboard</button>
-        <button class="tab" data-tab="today" onclick="setTab('today')">Today's Calls</button>
         <button class="tab" data-tab="history" onclick="setTab('history')">All Calls History</button>
+        <button class="tab active" data-tab="today" onclick="setTab('today')">Today's Calls</button>
       </div>
       <div class="pills">
         <button class="pill active" data-filter="ALL" onclick="setFilter('ALL')">All Strategies</button>
-        <button class="pill" data-filter="intraday_15m_pdh_sweep_short" onclick="setFilter('intraday_15m_pdh_sweep_short')">Liquidity Sweep V1</button>
-        <button class="pill" data-filter="intraday_1h_big_trades_delta" onclick="setFilter('intraday_1h_big_trades_delta')">1 Hour Breakout V2</button>
+        <button class="pill" data-filter="CAT:Intraday" onclick="setFilter('CAT:Intraday')">Intraday</button>
+        <button class="pill" data-filter="intraday_pdh_pdl_sweep_v3" onclick="setFilter('intraday_pdh_pdl_sweep_v3')">Old Liquidity Sweep Base</button>
+        <button class="pill" data-filter="news_flash_rule_f" onclick="setFilter('news_flash_rule_f')">Flash News (Rule F)</button>
+        <button class="pill" data-filter="news_flash_30m" onclick="setFilter('news_flash_30m')">News Flash 30m</button>
+        <button class="pill" data-filter="ssrn_fake_breakout_v2" onclick="setFilter('ssrn_fake_breakout_v2')">Old Fake Breakout V2</button>
+        <button class="pill" data-filter="ssrn_fake_breakout_v2_new" onclick="setFilter('ssrn_fake_breakout_v2_new')">New Breakout V2</button>
+        <button class="pill" data-filter="intraday_preopen_dip_buy" onclick="setFilter('intraday_preopen_dip_buy')">Pre-Open 40 Scalping</button>
+        <button class="pill" data-filter="NEWS_GAP" onclick="setFilter('NEWS_GAP')">News-Driven Gap-Ups Only</button>
         <input class="search" id="searchBox" placeholder="Search symbol or strategy..." oninput="render()" />
       </div>
     </div>
@@ -302,12 +363,106 @@
         <div class="empty">Loading live strategy data...</div>
       </div>
     </div>
+
+    <div id="todayLiveSection" class="panel" style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)">
+        <div style="font-size:14px;font-weight:800;color:var(--text)">Today's Live Calls &amp; Live Stream</div>
+        <span style="font-size:11px;color:var(--muted)" id="todayLiveMeta">Live session</span>
+      </div>
+      <div class="table-wrap" id="todayTableContainer">
+        <div class="empty">Loading today's live stream...</div>
+      </div>
+    </div>
+
+    <div id="leaderboardSection" class="panel" style="margin-top:16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)">
+        <div style="font-size:14px;font-weight:800;color:var(--text)">Strategy Leaderboard &amp; Win Rates</div>
+        <span style="font-size:11px;color:var(--muted)">Live + Out-of-Sample Backtest</span>
+      </div>
+      <div class="table-wrap" id="leaderboardContainer">
+        <div class="empty">Loading strategy leaderboard...</div>
+      </div>
+    </div>
+
+    <div id="flashBuyBanner" class="panel" style="padding:12px 16px;margin-top:16px;border-left:4px solid var(--accent);background:linear-gradient(90deg, rgba(0,168,107,0.08), #ffffff)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="badge b-long" style="background:var(--accent);color:#fff;font-weight:800">FLASH NEWS · OPEN BUY WATCH</span>
+          <span style="font-size:12px;font-weight:700;color:var(--text)">Directional Catalysts Driving Sustained Open Moves (~75% of Top Movers)</span>
+        </div>
+        <span id="flashBuyMeta" style="font-size:11px;color:var(--muted)">Loading flash catalysts...</span>
+      </div>
+      <div id="flashBuyNote" style="font-size:11px;color:var(--muted);margin:0 0 8px"></div>
+      <div id="flashBuyList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:8px"></div>
+    </div>
+
+    <div class="panel" style="padding:14px 16px;margin-top:14px">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+          <div style="font-size:13px;font-weight:800;color:var(--text)">Live News &amp; Next-Day Market Flow</div>
+          <button class="pill active" id="newsModeAll" onclick="setNewsMode('all')" style="padding:4px 10px;font-size:11px">Live News (All)</button>
+          <button class="pill" id="newsModeNext" onclick="setNewsMode('nextday')" style="padding:4px 10px;font-size:11px">Next-Day Market Flow (Major)</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <span style="font-size:11px;color:var(--muted)" id="majorNewsMeta">60s live wire</span>
+          <a href="/news.html" style="font-size:11px;font-weight:700;color:var(--accent);text-decoration:none">All News Sources</a>
+        </div>
+      </div>
+      <div id="majorNewsBox" style="max-height:260px;overflow-y:auto;font-size:12px;color:var(--muted)">Loading live news...</div>
+    </div>
   </div>
 
   <script>
     let STATE = null;
-    let ACTIVE_TAB = 'leaderboard';
+    let ACTIVE_TAB = 'today';
     let ACTIVE_FILTER = 'ALL';
+    let SORT_COL = null;
+    let SORT_DIR = -1;
+    // The rank a strategy earned in the backtest is part of its name ("1st All Factor
+    // Confluence Alpha"). This page used to strip it off, which hid exactly the ranking the
+    // table is about. Older payloads still carry the "#3 " form, so both are turned into words.
+    function ord(n) {
+      n = Number(n);
+      const suffix = (n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+      return n + suffix;
+    }
+    function rankLabel(name) {
+      return String(name || '').replace(/^#(\d+)\s+/, (_, d) => ord(d) + ' ');
+    }
+    function stripRating(name) { return rankLabel(name); }
+
+    function toggleSort(col) {
+      if (SORT_COL === col) SORT_DIR = -SORT_DIR;
+      else { SORT_COL = col; SORT_DIR = -1; }
+      render();
+    }
+
+    function sortArrow(col) {
+      if (SORT_COL !== col) return '<span style="opacity:.45;font-size:10px;margin-left:3px">▲▼</span>';
+      return `<span style="color:var(--accent);font-size:10px;margin-left:3px">${SORT_DIR === 1 ? '▲' : '▼'}</span>`;
+    }
+
+    function sortRows(rows) {
+      if (!SORT_COL) return rows;
+      return [...rows].sort((a, b) => {
+        let va, vb;
+        if (SORT_COL === 'time') { va = `${a.date} ${a.time || ''}`; vb = `${b.date} ${b.time || ''}`; }
+        else if (SORT_COL === 'symbol') { va = a.symbol || ''; vb = b.symbol || ''; }
+        else if (SORT_COL === 'strategy') { va = a.strategy_name || ''; vb = b.strategy_name || ''; }
+        else if (SORT_COL === 'category') { va = a.category || ''; vb = b.category || ''; }
+        else if (SORT_COL === 'side') { va = a.side || ''; vb = b.side || ''; }
+        else if (SORT_COL === 'entry') { va = Number(a.entry_price || 0); vb = Number(b.entry_price || 0); }
+        else if (SORT_COL === 'gap') { va = Number(a.gap_pct ?? -9999); vb = Number(b.gap_pct ?? -9999); }
+        else if (SORT_COL === 'm15') { va = Number(a.m15_pct ?? -9999); vb = Number(b.m15_pct ?? -9999); }
+        else if (SORT_COL === 'mvnow') { va = Number(a.move_since_open_pct ?? -9999); vb = Number(b.move_since_open_pct ?? -9999); }
+        else if (SORT_COL === 'exit') { va = Number(a.exit_price || a.ltp || 0); vb = Number(b.exit_price || b.ltp || 0); }
+        else if (SORT_COL === 'delta') { va = Number(a.delta_pct ?? -9999); vb = Number(b.delta_pct ?? -9999); }
+        else if (SORT_COL === 'status') { va = a.status || ''; vb = b.status || ''; }
+        else if (SORT_COL === 'pnl') { va = Number(a.return_pct || 0); vb = Number(b.return_pct || 0); }
+        if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * SORT_DIR;
+        return String(va).localeCompare(String(vb)) * SORT_DIR;
+      });
+    }
 
     function fmtInr(v) {
       const n = Number(v || 0);
@@ -330,10 +485,20 @@
     function filterCalls(list) {
       const q = (document.getElementById('searchBox').value || '').trim().toUpperCase();
       return (list || []).filter(c => {
-        if (ACTIVE_FILTER === 'intraday_15m_pdh_sweep_short' && c.strategy_id !== 'intraday_15m_pdh_sweep_short') return false;
-        if (ACTIVE_FILTER === 'intraday_1h_big_trades_delta' && c.strategy_id !== 'intraday_1h_big_trades_delta') return false;
-        if (ACTIVE_FILTER.startsWith('CAT:') && c.category !== ACTIVE_FILTER.slice(4)) return false;
+        if (ACTIVE_FILTER === 'ALL') {
+          if (c.strategy_id === 'intraday_preopen_dip_buy') return false;
+        }
+        if (ACTIVE_FILTER === 'NEWS_GAP') {
+          const isNews = c.catalyst_tag === 'News' || String(c.reason || '').toUpperCase().includes('NEWS') || String(c.reason || '').toUpperCase().includes('CATALYST');
+          if (!isNews) return false;
+        }
+        if (ACTIVE_FILTER === 'CAT:Intraday' && (c.category !== 'Intraday' || c.strategy_id === 'flash_news_catalysts' || c.strategy_id === 'intraday_preopen_dip_buy')) return false;
+        if (ACTIVE_FILTER === 'CAT:Swing Trade' && (c.category === 'Intraday' || c.category === 'Scalping')) return false;
+        if (ACTIVE_FILTER === 'SWING_LAB' && !String(c.strategy_id || '').startsWith('swing_lab_')) return false;
+        if (ACTIVE_FILTER.startsWith('CAT:') && ACTIVE_FILTER !== 'CAT:Intraday' && ACTIVE_FILTER !== 'CAT:Swing Trade' && c.category !== ACTIVE_FILTER.slice(4)) return false;
         if (ACTIVE_FILTER.startsWith('SID:') && c.strategy_id !== ACTIVE_FILTER.slice(4)) return false;
+        if (ACTIVE_FILTER.startsWith('SIDE:') && String(c.side || '').toUpperCase() !== ACTIVE_FILTER.slice(5)) return false;
+        if (ACTIVE_FILTER && ACTIVE_FILTER !== 'ALL' && ACTIVE_FILTER !== 'NEWS_GAP' && ACTIVE_FILTER !== 'SWING_LAB' && !ACTIVE_FILTER.startsWith('CAT:') && !ACTIVE_FILTER.startsWith('SID:') && !ACTIVE_FILTER.startsWith('SIDE:') && c.strategy_id !== ACTIVE_FILTER) return false;
         if (q) {
           const hay = (c.symbol + ' ' + c.strategy_name + ' ' + (c.reason || '')).toUpperCase();
           if (!hay.includes(q)) return false;
@@ -342,45 +507,278 @@
       });
     }
 
+    // TAP A NAME, GET THE NAME. Symbol cells are retyped into brokers/chats constantly; the
+    // clipboard is the useful action, the chart is one small link beside it.
+    let _toastTimer = null;
+    function showToast(msg) {
+      let el = document.getElementById('copyToast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'copyToast';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(_toastTimer);
+      _toastTimer = setTimeout(() => el.classList.remove('show'), 1500);
+    }
+    function _fallbackCopy(txt, ok) {
+      const ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); ok(); } catch (e) {}
+      ta.remove();
+    }
+    function copySym(sym, ev) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      const txt = String(sym || '').trim();
+      if (!txt) return;
+      const ok = () => showToast('Copied ' + txt);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(ok).catch(() => _fallbackCopy(txt, ok));
+      } else {
+        _fallbackCopy(txt, ok);
+      }
+    }
+
     function statusBadge(st) {
       if (st === 'TARGET') return '<span class="badge b-target">TARGET</span>';
       if (st === 'SL') return '<span class="badge b-sl">SL HIT</span>';
+      if (st === 'TP_HIT') return '<span class="badge b-target">TARGET</span>';
+      if (st === 'CLOSED') return '<span class="badge b-eod">CLOSED</span>';
       if (st === 'EOD_1515') return '<span class="badge b-eod">EOD 15:15</span>';
+      if (st === 'TIME_0940') return '<span class="badge b-eod">09:40 EXIT</span>';
+      if (st === 'SL_HIT') return '<span class="badge b-sl">2% STOP</span>';
       return '<span class="badge b-open">OPEN</span>';
+    }
+
+    // The "9:15 -> Now %" column lives on the server's latest tick, so the page just has to
+    // show it. MVTICK keeps the last value drawn: a number that moved flashes once, and a row
+    // with no fresh tick dims instead of pretending to be live.
+    const MVTICK = {};
+    const TICK_FRESH_MS = 90000;
+    function tickAge(c) {
+      const t = c && c.last_ltp_at ? Date.parse(c.last_ltp_at) : NaN;
+      return isNaN(t) ? Infinity : (Date.now() - t);
+    }
+    function mvCell(c, fmtPct) {
+      const key = `${c.date}|${c.symbol}`;
+      const v = c.move_since_open_pct;
+      const prev = MVTICK[key];
+      if (v !== undefined && v !== null) MVTICK[key] = v;
+      const fresh = tickAge(c) < TICK_FRESH_MS;
+      let cls = 'mono';
+      if (prev !== undefined && prev !== null && v !== undefined && v !== null && Number(v) !== Number(prev)) {
+        cls += Number(v) > Number(prev) ? ' mvu' : ' mvd';
+      }
+      if (!fresh) cls += ' mvstale';
+      const from = c.day_open != null ? `from the ${c.day_open} open` : 'from the booked entry';
+      const tip = fresh
+        ? `${c.ltp ?? '-'} now, ${from} · tick at ${String(c.last_ltp_at).slice(11, 19)} IST`
+        : `No fresh tick — ${from}, number is the last price the server had`;
+      return `<td class="${cls}" title="${tip}">${fmtPct(v)}</td>`;
+    }
+    // "Live" is the price now. A closed call kept showing its 09:40 exit here, so the
+    // row looked frozen next to a "9:15 -> Now %" that kept moving. The exit price moved
+    // into the tooltip.
+    // Delta is two facts and the board must not mix them. The entry delta decided the trade and
+    // never moves. The live delta is what genuine bid/ask ticks printed in the last 15 minutes,
+    // and it moves every poll. A symbol with no genuine ticks shows "-", never the entry number.
+    function deltaTip(c) {
+      const fp = Array.isArray(c.fp_1m) ? c.fp_1m
+        .map(b => `${b.time} buy ${b.buy} / sell ${b.sell} (delta ${b.delta_pct > 0 ? '+' : ''}${b.delta_pct}%)`)
+        .join(' · ') : '';
+      return `Live from genuine bid/ask (${c.delta_live_src || 'SNAP_QUOTE'}) ${c.delta_live_from || '-'}-${c.delta_live_to || '-'} at ${c.delta_live_as_of || '-'} IST: `
+        + `buy ${c.delta_live_buy} / sell ${c.delta_live_sell} over ${c.delta_live_bars || 0} minute bar(s). `
+        + `Delta % = (buy - sell) / (buy + sell).` + (fp ? ` 1m footprint: ${fp}` : '');
+    }
+    function deltaCell(c, dVal, p1Val) {
+      const lv = c.delta_live_pct;
+      // A past or closed row has no live delta and does not need the empty line: it shows the
+      // entry pair only.
+      const isLiveRow = c.status === 'OPEN' && (!STATE || !STATE.today_date || c.date === STATE.today_date);
+      if (!isLiveRow) return `<td class="mono">${dVal} / ${p1Val}</td>`;
+      if (lv === undefined || lv === null) {
+        return `<td class="mono" title="No live delta for ${c.symbol} yet: the genuine bid/ask feed needs 3 one-minute bars and 50 traded shares in the last 15 minutes. The entry delta is the scan-time number.">${dVal} / ${p1Val}`
+          + `<div style="font-size:10px;color:var(--muted);font-weight:700">live \u2014</div></td>`;
+      }
+      const cls = lv > 0 ? 'pos' : (lv < 0 ? 'neg' : '');
+      // The minute-bar count is printed with the number: a delta from one 40-share bar and a
+      // delta from fifteen full bars are not the same claim.
+      const nb = Number(c.delta_live_bars || 0);
+      return `<td class="mono" title="${deltaTip(c).replace(/"/g, '&quot;')}">${dVal} / ${p1Val}`
+        + `<div class="${cls}" style="font-size:10px;font-weight:800">now ${lv > 0 ? '+' : ''}${lv}%`
+        + `<span style="font-weight:600;color:var(--muted)"> (${nb}m)</span></div></td>`;
+    }
+    // The last five 1m footprint bars: the side with the bigger volume and its delta %.
+    function fpStrip(c) {
+      const fp = Array.isArray(c.fp_1m) ? c.fp_1m : null;
+      if (!fp || !fp.length) return '';
+      const cells = fp.map(b => {
+        const buy = Number(b.buy || 0), sell = Number(b.sell || 0);
+        const cls = buy > sell ? 'b' : (sell > buy ? 's' : '');
+        const tip = `${b.time} IST \u00b7 buy ${buy} / sell ${sell} \u00b7 volume ${b.vol} \u00b7 delta ${b.delta_pct}%`;
+        return `<span class="fpc ${cls}" title="${tip}">${b.time} ${buy >= sell ? '\u25b2' : '\u25bc'}${Math.abs(Number(b.delta_pct) || 0)}%</span>`;
+      }).join('');
+      return `<div class="fpline" title="Live 1-minute volume footprint from genuine bid/ask ticks">${cells}</div>`;
+    }
+    function liveCell(c) {
+      const px = c.ltp || c.exit_price;
+      const fresh = tickAge(c) < TICK_FRESH_MS;
+      const note = c.exit_price
+        ? `Exit ${c.exit_price}${c.exit_time ? ' at ' + c.exit_time : ''} · live price now ${c.ltp ?? '-'}`
+        : 'Live price';
+      return `<td class="mono${fresh ? '' : ' mvstale'}" title="${note}">${px == null ? '-' : px}</td>`;
+    }
+    // One line above the table that proves the column is fed by live ticks.
+    function liveBar(rows) {
+      const today = STATE && STATE.today_date;
+      const live = (rows || []).filter(c => c.date === today);
+      if (!live.length) return '';
+      let newest = 0, freshN = 0;
+      live.forEach(c => {
+        const age = tickAge(c);
+        if (age < TICK_FRESH_MS) freshN += 1;
+        const t = Date.parse(c.last_ltp_at || '');
+        if (!isNaN(t) && t > newest) newest = t;
+      });
+      const hhmmss = newest ? new Date(newest).toLocaleTimeString('en-IN', { hour12: false, timeZone: 'Asia/Kolkata' }) : '-';
+      return `<div class="livebar"><span class="ldot"></span><b>LIVE</b>
+        <span>${freshN}/${live.length} rows ticking</span><span>·</span>
+        <span>last tick ${hhmmss} IST</span><span>·</span>
+        <span>auto-refresh every 1 s</span></div>`;
     }
 
     function renderCallsTable(rows, emptyMsg) {
       if (!rows.length) return `<div class="empty">${emptyMsg}</div>`;
-      const trs = rows.map(c => {
-        const pnl = Number(c.net_pnl || 0);
+      const sorted = sortRows(rows);
+      const isPre40 = ACTIVE_FILTER === 'intraday_preopen_dip_buy' || ACTIVE_FILTER === 'news_driven_gap_ups' || ACTIVE_FILTER === 'NEWS_GAP';
+      const isSingleLsv = ['intraday_15m_pdh_sweep_short', 'intraday_5m_pdh_sweep_short', 'intraday_pdh_pdl_sweep_v3', 'intraday_ssrn_orb_htf', 'ssrn_fake_gap_fade', 'ssrn_fake_volume_churn', 'ssrn_material_news_drive', 'ssrn_real_pdh_breakout', 'ssrn_fake_breakout_v2', 'ssrn_fake_breakout_v2_new'].includes(ACTIVE_FILTER);
+      const hideStratCols = isPre40 || isSingleLsv;
+      const th = (col, lbl) => `<th style="cursor:pointer;user-select:none;white-space:nowrap" onclick="toggleSort('${col}')">${lbl}${sortArrow(col)}</th>`;
+      const fmtPct = (v) => {
+        if (v === undefined || v === null || Number.isNaN(Number(v))) return '-';
+        const n = Number(v);
+        const cls = n > 0 ? 'pos' : (n < 0 ? 'neg' : '');
+        return `<span class="${cls}" style="font-weight:600">${n >= 0 ? '+' : ''}${n.toFixed(2)}%</span>`;
+      };
+
+      const trs = sorted.map(c => {
+        const pnl = (c.net_pnl != null && Number.isFinite(Number(c.net_pnl))) ? (Number(c.net_pnl) / 100) : (1000 * (Number(c.return_pct || 0) / 100));
         const cls = pnl > 0 ? 'pos' : (pnl < 0 ? 'neg' : '');
         const sideCls = c.side === 'SHORT' ? 'b-short' : 'b-long';
-        const isLsv = c.strategy_id === 'intraday_15m_pdh_sweep_short';
+        const isLsv = ['intraday_15m_pdh_sweep_short', 'intraday_5m_pdh_sweep_short', 'intraday_pdh_pdl_sweep_v3', 'intraday_ssrn_orb_htf', 'intraday_preopen_dip_buy', 'ssrn_fake_gap_fade', 'ssrn_fake_volume_churn', 'ssrn_material_news_drive', 'ssrn_real_pdh_breakout', 'ssrn_fake_breakout_v2', 'ssrn_fake_breakout_v2_new'].includes(c.strategy_id);
         const dVal = c.delta_pct !== undefined && c.delta_pct !== null ? `${c.delta_pct > 0 ? '+' : ''}${c.delta_pct}%` : '-';
         const p1Val = c.prev_delta_pct !== undefined && c.prev_delta_pct !== null ? `${c.prev_delta_pct > 0 ? '+' : ''}${c.prev_delta_pct}%` : '-';
-        const seqArr = Array.isArray(c.prev_deltas) && c.prev_deltas.length
-          ? `[${c.prev_deltas.slice(-3).map(x => (x > 0 ? '+' : '') + x + '%').join(', ')}] → ${dVal}`
-          : (c.reason || '');
+        const seqArr = (c.strategy_id === 'intraday_preopen_dip_buy' || !Array.isArray(c.prev_deltas) || !c.prev_deltas.length)
+          ? (c.reason || '')
+          : `[${c.prev_deltas.slice(-3).map(x => (x > 0 ? '+' : '') + x + '%').join(', ')}] → ${dVal}`;
+
+        const idxSub = c.index_tag ? `<div style="font-size:10px;color:var(--muted);font-weight:600;margin-top:1px">${c.index_tag}</div>` : '';
+        const catTag = c.catalyst_tag || (String(c.reason || '').includes('NEWS') ? 'News' : 'Technical');
+        const timeDisp = isPre40
+          ? `${c.time || ''} <span style="font-size:11px;color:var(--muted)">(${catTag})</span>`
+          : (isSingleLsv && ACTIVE_TAB === 'today' ? (c.time || '') : `${c.date} ${c.time || ''}`);
+        const _symSafe = String(c.symbol || '').replace(/[^A-Za-z0-9&-]/g, '');
+        const _cq = new URLSearchParams({ sym: c.symbol || '', chartonly: '1' });
+        if (c.entry_price != null && Number(c.entry_price) > 0 && c.stop_loss != null && Number(c.stop_loss) > 0) {
+          _cq.set('side', c.side || 'LONG');
+          _cq.set('entry', String(c.entry_price));
+          _cq.set('sl', String(c.stop_loss));
+          if (c.target_price != null && Number(c.target_price) > 0) _cq.set('target', String(c.target_price));
+          if (c.date) _cq.set('date', String(c.date));
+          if (c.time) _cq.set('time', String(c.time));
+          if (c.exit_price != null) _cq.set('exit', String(c.exit_price));
+          if (c.exit_time) _cq.set('exit_time', String(c.exit_time));
+          if (c.status) _cq.set('status', String(c.status));
+          if (c.strategy_label || c.strategy_id) _cq.set('strat', String(c.strategy_label || c.strategy_id));
+        }
+        const symCell = `<td><span class="sym-copy" role="button" tabindex="0" onclick="copySym('${_symSafe}')" onkeydown="if(event.key==='Enter'||event.key===' '){copySym('${_symSafe}');event.preventDefault();}" title="Tap to copy ${_symSafe}">${c.symbol}</span><a class="sym-chart" href="/smart.html?${_cq.toString()}" target="_blank" rel="noopener noreferrer" title="Open TradingView Chart (${c.symbol})" onclick="event.stopPropagation()">↗</a>${idxSub}</td>`;
+
+        if (isPre40) {
+          const predCls = c.pred_dir === 'DOWN' ? 'neg' : (c.pred_dir === 'UP' ? 'pos' : '');
+          const _setupMatch = String(c.setup_tag || '').trim() || (String(c.reason || '').match(/^\[([^\]]+)\]/) || [])[1] || '';
+          const setupSub = _setupMatch
+            ? `<div style="font-size:10px;font-weight:700;color:#475569;margin-top:2px;line-height:1.2">${_setupMatch}</div>`
+            : '';
+          const predCell = c.pred_dir
+            ? `<div style="font-size:10px;font-weight:800;margin-top:3px" class="${predCls}" title="${(c.pred_basis || '').replace(/"/g, '&quot;')} — rule, not a fitted model">${c.pred_dir} ${c.pred_conf}%</div>`
+            : '';
+          const _exShow = (c.exit_price != null && c.status !== 'OPEN') ? `<span style="font-size:10.5px;color:var(--muted);display:block">Exit ${c.exit_price} (${c.exit_time || ''})</span>` : '';
+          return `<tr>
+            <td class="mono">${timeDisp}</td>
+            ${symCell}
+            <td><span class="badge ${sideCls}">${c.side}</span>${setupSub}${predCell}</td>
+            <td class="mono">${fmtPct(c.gap_pct)}</td>
+            <td class="mono">${fmtPct(c.m15_pct)}</td>
+            <td class="mono">${dVal}</td>
+            ${liveCell(c).replace('</td>', _exShow + '</td>')}
+            <td class="mono ${cls}" style="font-weight:700">${fmtInr(pnl)} (${Number(c.return_pct || 0) >= 0 ? '+' : ''}${c.return_pct || 0}%)</td>
+            <td class="reason-cell" title="${(c.reason || '').replace(/"/g, '&quot;')}">${seqArr}</td>
+          </tr>`;
+        }
+
+        const baseStars = c.strategy_id === 'intraday_pdh_pdl_sweep_v3'
+          ? (c.rating_stars || (() => {
+              let st = 1;
+              const wm = String(c.reason || '').match(/Wick\s+(\d+)%/i);
+              if (wm && Number(wm[1]) >= 70) st++;
+              if (Number(c.rvol || 0) >= 2.5) st++;
+              const dv = Number(c.delta_pct || 0);
+              if ((c.side === 'SHORT' && dv <= -10) || (c.side === 'LONG' && dv >= 10)) st++;
+              return st;
+            })())
+          : 0;
+        const baseStarHtml = baseStars
+          ? `<div style="font-size:10px;font-weight:800;margin-top:2px;color:${baseStars >= 4 ? '#059669' : (baseStars === 3 ? '#d97706' : '#dc2626')}" title="Base Quality Rating ${baseStars}/5">${'★'.repeat(baseStars)}${'☆'.repeat(5 - baseStars)} ${baseStars}/5</div>`
+          : '';
+        const _hideLevels = (c.strategy_id === 'intraday_preopen_dip_buy' || c.strategy_id === 'news_driven_gap_ups');
         return `<tr>
-          <td class="mono">${c.date} ${c.time || ''}</td>
-          <td><a class="sym-link" href="https://www.tradingview.com/chart/?symbol=NSE:${encodeURIComponent(c.symbol)}" target="_blank" rel="noopener noreferrer">${c.symbol} ↗</a></td>
-          <td class="strat-name" style="font-weight:${isLsv ? '700' : '500'};color:${isLsv ? 'var(--accent)' : 'var(--text)'}">${c.strategy_name}</td>
-          <td>${c.category}</td>
-          <td><span class="badge ${sideCls}">${c.side}</span></td>
-          <td class="mono">${c.entry_price}</td>
-          <td class="mono">${c.stop_loss}</td>
-          <td class="mono">${c.target_price}</td>
-          <td class="mono">${c.exit_price || c.ltp || '-'}</td>
-          <td class="mono">${dVal} / ${p1Val}</td>
+          <td class="mono">${timeDisp}</td>
+          ${symCell}
+          ${hideStratCols ? '' : `<td class="strat-name" style="font-weight:${isLsv ? '700' : '500'};color:${isLsv ? 'var(--accent)' : 'var(--text)'}">${stripRating(c.strategy_name)}</td><td>${c.category}</td>`}
+          <td><span class="badge ${sideCls}">${c.side}</span>${baseStarHtml}</td>
+          <td class="mono">${_hideLevels ? '\u2014' : c.entry_price}</td>
+          <td class="mono">${_hideLevels ? '\u2014' : c.stop_loss}</td>
+          <td class="mono">${(_hideLevels || c.target_price == null) ? '\u2014' : c.target_price}</td>
+          <td class="mono">${_hideLevels ? `${c.ltp || '-'}${c.exit_price && c.status !== 'OPEN' ? ` <span style="font-size:10px;color:var(--muted)">(Exit ${c.exit_price})</span>` : ''}` : (c.exit_price || c.ltp || '-')}</td>
+          ${deltaCell(c, dVal, p1Val)}
           <td>${statusBadge(c.status)}</td>
           <td class="mono ${cls}" style="font-weight:700">${fmtInr(pnl)} (${Number(c.return_pct || 0) >= 0 ? '+' : ''}${c.return_pct || 0}%)</td>
-          <td class="reason-cell" title="${(c.reason || '').replace(/"/g, '&quot;')}">${seqArr}</td>
+          <td class="reason-cell" title="${(c.reason || '').replace(/"/g, '&quot;')}">${seqArr}${fpStrip(c)}</td>
         </tr>`;
       }).join('');
+
+      if (isPre40) {
+        const preds = sorted.filter(c => c.pred_dir);
+        const nUp = preds.filter(c => c.pred_dir === 'UP').length;
+        const nDn = preds.filter(c => c.pred_dir === 'DOWN').length;
+        const nFl = preds.filter(c => c.pred_dir === 'FLAT').length;
+        const predBar = preds.length
+          ? `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 10px;margin-bottom:8px;border:1px solid var(--card-border);border-radius:8px;background:var(--card);font-size:11.5px;font-weight:700">
+              <span style="color:var(--muted)">09:14 CALLS</span>
+              <span class="pos">${nUp} UP</span><span style="opacity:.5">·</span>
+              <span class="neg">${nDn} DOWN</span>${nFl ? `<span style="opacity:.5">·</span><span style="color:var(--muted)">${nFl} FLAT</span>` : ''}
+              <span style="font-weight:600;color:var(--muted)">of ${preds.length} · rule = gap + pre-open bid/offer book, not a fitted model</span>
+            </div>`
+          : '';
+        return `${predBar}${liveBar(sorted)}<table>
+          <thead><tr>
+            ${th('time', 'Time (Type)')}${th('symbol', 'Symbol')}${th('side', 'Side')}
+            ${th('gap', 'Gap Up %')}${th('m15', '9:15 %')}${th('delta', 'Delta')}${th('exit', 'Live')}
+            ${th('pnl', 'Chg % / PnL')}<th>10s Flow / Reason</th>
+          </tr></thead>
+          <tbody>${trs}</tbody>
+        </table>`;
+      }
+
       return `<table>
         <thead><tr>
-          <th>Date / Time</th><th>Symbol</th><th>Strategy</th><th>Category</th><th>Side</th>
-          <th>Entry</th><th>SL</th><th>Target</th><th>Live / Exit</th><th>Delta (S/P1)</th><th>Status</th><th>Net PnL</th><th>Order Flow (Prev3 → Sweep)</th>
+          ${th('time', 'Time')}${th('symbol', 'Symbol')}${hideStratCols ? '' : `${th('strategy', 'Strategy')}${th('category', 'Category')}`}${th('side', 'Side')}
+          ${th('entry', 'Entry')}<th>SL</th><th>Target</th>${th('exit', 'Live / Exit')}${th('delta', 'Delta Entry/Prev1 \u00b7 now')}${th('status', 'Status')}${th('pnl', 'Chg % / PnL')}<th>Order Flow / Reason</th>
         </tr></thead>
         <tbody>${trs}</tbody>
       </table>`;
@@ -388,16 +786,17 @@
 
     function renderLeaderboard(rows) {
       if (!rows || !rows.length) return '<div class="empty">No strategy leaderboard data yet.</div>';
-      const trs = rows.map(r => {
+      const sorted = [...rows].sort((a, b) => Number(a.rank || 999) - Number(b.rank || 999));
+      const trs = sorted.map(r => {
         const pnl = Number(r.total_net_pnl || 0);
         const cls = pnl > 0 ? 'pos' : (pnl < 0 ? 'neg' : '');
         const vCls = r.verdict === 'ACTING GOOD' ? 'b-good' : (r.verdict === 'UNDERPERFORMING' ? 'b-bad' : 'b-track');
-        const isLsv = r.strategy_id === 'intraday_15m_pdh_sweep_short';
-        const btStr = r.bt_return_pct != null
-          ? `<span class="${Number(r.bt_return_pct) >= 0 ? 'pos' : 'neg'}">${Number(r.bt_return_pct) >= 0 ? '+' : ''}${Number(r.bt_return_pct).toFixed(1)}%</span> · PF ${r.bt_profit_factor ?? '—'} (${r.bt_trades ?? 0})`
+        const isLsv = ['intraday_15m_pdh_sweep_short', 'intraday_5m_pdh_sweep_short', 'intraday_pdh_pdl_sweep_v3', 'intraday_ssrn_orb_htf', 'ssrn_fake_gap_fade', 'ssrn_fake_volume_churn', 'ssrn_material_news_drive', 'ssrn_real_pdh_breakout', 'ssrn_fake_breakout_v2', 'ssrn_fake_breakout_v2_new'].includes(r.strategy_id);
+        const btStr = (r.bt_return_pct != null || r.bt_win_rate != null)
+          ? `${r.bt_win_rate != null ? `<b>WR ${r.bt_win_rate}%</b> · ` : ''}<span class="${Number(r.bt_return_pct || 0) >= 0 ? 'pos' : 'neg'}">${Number(r.bt_return_pct || 0) >= 0 ? '+' : ''}${Number(r.bt_return_pct || 0).toFixed(1)}%</span> · PF ${r.bt_profit_factor ?? '—'} (${r.bt_trades ?? 0})`
           : '—';
         return `<tr style="cursor:pointer" onclick="ACTIVE_FILTER='SID:${r.strategy_id}';setTab('history');">
-          <td class="strat-name" style="font-weight:${isLsv ? '700' : '600'};color:${isLsv ? 'var(--accent)' : 'var(--text)'}">${r.strategy_name}</td>
+          <td class="strat-name" style="font-weight:${isLsv ? '700' : '600'};color:${isLsv ? 'var(--accent)' : 'var(--text)'}">${stripRating(r.strategy_name)}</td>
           <td>${r.category}</td>
           <td><span class="badge ${r.side === 'SHORT' ? 'b-short' : 'b-long'}">${r.side}</span></td>
           <td class="mono">${r.today_calls}</td>
@@ -420,34 +819,143 @@
       </table>`;
     }
 
+    function oneLotPnl(c) {
+      return (c.net_pnl != null && Number.isFinite(Number(c.net_pnl))) ? (Number(c.net_pnl) / 100) : (1000 * (Number(c.return_pct || 0) / 100));
+    }
+
     function computeSummary(list, todayList) {
       const total = list.length;
-      const openC = list.filter(c => c.status === 'OPEN').length;
+      const openList = list.filter(c => c.status === 'OPEN');
       const closedList = list.filter(c => c.status !== 'OPEN');
       const evalPool = list;
-      const wins = evalPool.filter(c => Number(c.net_pnl || 0) > 0);
-      const losses = evalPool.filter(c => Number(c.net_pnl || 0) < 0);
-      const gw = wins.reduce((a, c) => a + Number(c.net_pnl || 0), 0);
-      const gl = Math.abs(losses.reduce((a, c) => a + Number(c.net_pnl || 0), 0));
-      const netPnl = list.reduce((a, c) => a + Number(c.net_pnl || 0), 0);
+      const wins = evalPool.filter(c => Number(c.return_pct || 0) > 0.25);
+      const losses = evalPool.filter(c => Number(c.return_pct || 0) <= 0.25);
+      const gw = wins.reduce((a, c) => a + oneLotPnl(c), 0);
+      const gl = Math.abs(losses.reduce((a, c) => a + oneLotPnl(c), 0));
+      const closedPnl = closedList.reduce((a, c) => a + oneLotPnl(c), 0);
+      const openPnl = openList.reduce((a, c) => a + oneLotPnl(c), 0);
+      const netPnl = closedPnl + openPnl;
       return {
         today_calls: todayList.length,
         total_calls: total,
-        open_calls: openC,
+        open_calls: openList.length,
         closed_calls: closedList.length,
         win_rate_pct: evalPool.length ? (wins.length / evalPool.length * 100).toFixed(1) : '0.0',
         profit_factor: gl > 0 ? (gw / gl).toFixed(2) : (gw > 0 ? '99.0' : '0.0'),
         total_net_pnl: netPnl,
+        closed_net_pnl: closedPnl,
+        open_net_pnl: openPnl,
       };
+    }
+
+    // The server sends today's rows inside history_calls as well, and caps that list at 500.
+    // Summing the two lists double-counted today and dropped calls past the cap, so the KPI
+    // tiles disagreed with the server's own summary. Unfiltered views now use the server's
+    // numbers; a filtered view sums past + today once each, keyed by id.
+    function uniqueCalls(pastList, todayList) {
+      const seen = new Set();
+      const out = [];
+      [...(pastList || []), ...(todayList || [])].forEach(c => {
+        const k = c.id || `${c.date}|${c.strategy_id}|${c.symbol}`;
+        if (seen.has(k)) return;
+        seen.add(k);
+        out.push(c);
+      });
+      return out;
+    }
+    function summaryFor(pastList, todayList) {
+      if (ACTIVE_TAB === 'today') {
+        return computeSummary(todayList, todayList);
+      }
+      const allUnique = uniqueCalls(pastList, todayList);
+      const lotSum = computeSummary(allUnique, todayList);
+      const q = (document.getElementById('searchBox').value || '').trim();
+      const srv = STATE.summary || {};
+      if (ACTIVE_FILTER === 'ALL' && !q && srv.total_calls != null) {
+        return {
+          today_calls: todayList.length,
+          total_calls: srv.total_calls,
+          open_calls: srv.open_calls,
+          closed_calls: srv.closed_calls,
+          win_rate_pct: srv.win_rate_pct,
+          profit_factor: srv.profit_factor,
+          total_net_pnl: lotSum.total_net_pnl,
+          closed_net_pnl: lotSum.closed_net_pnl,
+          open_net_pnl: lotSum.open_net_pnl,
+        };
+      }
+      return lotSum;
+    }
+
+    let _VWAP_ALERTED_SYMS = new Set();
+    function renderTakenTrades() {
+      const box = document.getElementById('takenTradesContainer');
+      const meta = document.getElementById('takenTradesMeta');
+      if (!box) return;
+      const rows = (STATE && STATE.taken_trades) ? STATE.taken_trades : [];
+      const hitRows = rows.filter(r => r.vwap_touched);
+      if (meta) {
+        meta.textContent = rows.length ? `${rows.length} trade(s) · ${hitRows.length} hit VWAP` : 'Angel One synced (0 trades today)';
+      }
+      if (!rows.length) {
+        box.innerHTML = '<div class="empty" style="padding:16px">No trades taken in Angel One today yet.</div>';
+        return;
+      }
+      hitRows.forEach(r => {
+        if (!_VWAP_ALERTED_SYMS.has(r.symbol)) {
+          _VWAP_ALERTED_SYMS.add(r.symbol);
+        }
+      });
+      const alertBanner = hitRows.length ? `<div style="margin:10px 14px 4px;padding:10px 14px;border-radius:8px;background:#ecfdf5;border:1px solid #86efac;color:#166534;font-size:12.5px;font-weight:700;display:flex;flex-direction:column;gap:4px">
+        ${hitRows.map(r => `<div>🎯 VWAP WAS TOUCHED: <b>${r.symbol}</b> (${r.side}) · LTP ₹${Number(r.ltp || 0).toFixed(2)} hit VWAP ₹${r.vwap != null ? Number(r.vwap).toFixed(2) : '-'} at <b>${r.vwap_touch_time || 'HIT'} IST</b></div>`).join('')}
+      </div>` : '';
+      box.innerHTML = `${alertBanner}<table>
+        <thead><tr>
+          <th>Symbol</th><th>Side</th><th>Qty</th><th>Entry</th><th>LTP</th><th>VWAP</th><th>Hit VWAP?</th><th>PnL</th><th>Status</th>
+        </tr></thead>
+        <tbody>
+          ${rows.map(r => {
+            const sideCls = r.side === 'SHORT' ? 'b-short' : 'b-long';
+            const vwStr = r.vwap != null ? `₹${Number(r.vwap).toFixed(2)}` : '-';
+            let distStr = '';
+            if (!r.vwap_touched && r.vwap > 0 && r.ltp > 0) {
+              const distPct = ((r.ltp - r.vwap) / r.vwap) * 100;
+              distStr = ` <span style="font-size:10px;color:var(--muted)">(${distPct >= 0 ? '+' : ''}${distPct.toFixed(2)}%)</span>`;
+            }
+            const hitBadge = r.vwap_touched
+              ? `<span class="badge b-target">YES · ${r.vwap_touch_time || 'HIT'}</span>`
+              : `<span class="badge b-track">NO (WAIT)</span>${distStr}`;
+            const pnlVal = Number(r.pnl || 0);
+            const pnlCls = pnlVal >= 0 ? 'pos' : 'neg';
+            const _cq = new URLSearchParams({ sym: r.symbol || '', chartonly: '1' });
+            if (r.entry_price > 0) {
+              _cq.set('side', r.side || 'LONG');
+              _cq.set('entry', String(r.entry_price));
+              _cq.set('status', String(r.status || 'OPEN'));
+              _cq.set('strat', 'Angel One');
+            }
+            return `<tr>
+              <td><span class="sym-link sym-copy" onclick="copySym('${r.symbol}', event)">${r.symbol}</span><a class="sym-chart" href="/smart.html?${_cq.toString()}" target="_blank" rel="noopener noreferrer" title="Open Chart (${r.symbol})" onclick="event.stopPropagation()">↗</a></td>
+              <td><span class="badge ${sideCls}">${r.side}</span></td>
+              <td class="mono">${r.qty}</td>
+              <td class="mono">₹${Number(r.entry_price || 0).toFixed(2)}</td>
+              <td class="mono">₹${Number(r.ltp || 0).toFixed(2)}</td>
+              <td class="mono">${vwStr}</td>
+              <td>${hitBadge}</td>
+              <td class="mono ${pnlCls}">${fmtInr(pnlVal)}</td>
+              <td>${statusBadge(r.status)}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>`;
     }
 
     function render() {
       if (!STATE) return;
       const filteredToday = filterCalls(STATE.today_calls);
       const filteredHist = filterCalls(STATE.history_calls);
-      const s = (ACTIVE_FILTER === 'ALL' && !(document.getElementById('searchBox').value || '').trim())
-        ? (STATE.summary || {})
-        : computeSummary(filteredHist, filteredToday);
+      const pastHist = filteredHist.filter(c => c.date !== STATE.today_date);
+      const s = summaryFor(pastHist, filteredToday);
 
       document.getElementById('subtitle').textContent =
         `Live 09:15–15:15 IST | 09:30 & 15:30 Telegram Reports | Tracking Liquidity Sweep V1 + ${(STATE.leaderboard || []).length} Strategies`;
@@ -467,24 +975,382 @@
       const pnlEl = document.getElementById('kPnl');
       pnlEl.textContent = fmtInr(s.total_net_pnl);
       pnlEl.className = 'kpi-val ' + (Number(s.total_net_pnl || 0) >= 0 ? 'pos' : 'neg');
+      const pnlSubEl = document.getElementById('kPnlSub');
+      if (pnlSubEl) pnlSubEl.textContent = `Closed: ${fmtInr(s.closed_net_pnl || 0)} · Open: ${fmtInr(s.open_net_pnl || 0)}`;
       document.getElementById('kWindow').textContent = `Day ${STATE.days_elapsed || 1} / ${STATE.evaluation_window_days || 10}`;
       document.getElementById('kStartDate').textContent = `Started: ${STATE.tracking_start_date}`;
 
       const box = document.getElementById('tableContainer');
-      if (ACTIVE_TAB === 'today') {
-        box.innerHTML = renderCallsTable(filteredToday, 'No calls triggered today for this filter yet. Click "Run Live Scan Now" to scan live data.');
-      } else if (ACTIVE_TAB === 'history') {
-        box.innerHTML = renderCallsTable(filteredHist, 'No historical calls found for this filter.');
+      const todaySec = document.getElementById('todayLiveSection');
+      if (ACTIVE_TAB === 'history') {
+        box.innerHTML = renderCallsTable(pastHist, 'No past historical calls found for this filter.');
+        if (todaySec) todaySec.style.display = 'block';
       } else {
-        box.innerHTML = renderLeaderboard(STATE.leaderboard);
+        box.innerHTML = renderCallsTable(filteredToday, 'No calls triggered today for this filter yet. Click "Run Live Scan Now" to scan live data.');
+        if (todaySec) todaySec.style.display = 'none';
+      }
+      const todayBox = document.getElementById('todayTableContainer');
+      if (todayBox) {
+        todayBox.innerHTML = renderCallsTable(filteredToday, 'No calls triggered today for this filter yet. Click "Run Live Scan Now" to scan live data.');
+        const tm = document.getElementById('todayLiveMeta');
+        if (tm) tm.textContent = `${filteredToday.length} live call(s) today`;
+      }
+      const lbBox = document.getElementById('leaderboardContainer');
+      if (lbBox) {
+        lbBox.innerHTML = renderLeaderboard(STATE.leaderboard || []);
+      }
+      renderTakenTrades();
+      renderSummaryBoxes();
+    }
+
+    const SUMMARY_BOX_DEFS = [
+      { id: 'CAT:Intraday', label: 'Intraday (All)', match: c => c.category === 'Intraday' && c.strategy_id !== 'flash_news_catalysts' && c.strategy_id !== 'intraday_preopen_dip_buy' },
+      { id: 'intraday_15m_pdh_sweep_short', label: 'Old Sweep V1', match: c => c.strategy_id === 'intraday_15m_pdh_sweep_short' },
+      { id: 'intraday_pdh_pdl_sweep_v3', label: 'Sweep Base', match: c => c.strategy_id === 'intraday_pdh_pdl_sweep_v3' },
+      { id: 'intraday_15m_sweep_v4', label: 'Sweep V4 (NF)', match: c => c.strategy_id === 'intraday_15m_sweep_v4' },
+      { id: 'intraday_15m_sweep_v5', label: 'Sweep V5', match: c => c.strategy_id === 'intraday_15m_sweep_v5' },
+      { id: 'intraday_15m_sweep_v6', label: 'Sweep V6 (NF)', match: c => c.strategy_id === 'intraday_15m_sweep_v6' },
+      { id: 'intraday_5m_sweep_v7', label: 'Sweep V7 (5m NF)', match: c => c.strategy_id === 'intraday_5m_sweep_v7' },
+      { id: 'intraday_15m_sweep_v8', label: 'Sweep V8 (Conf)', match: c => c.strategy_id === 'intraday_15m_sweep_v8' },
+      { id: 'intraday_15m_sweep_v9', label: 'Sweep V9 (3D)', match: c => c.strategy_id === 'intraday_15m_sweep_v9' },
+      { id: 'intraday_15m_sweep_v9_nf', label: 'Sweep V9 (3D NF)', match: c => c.strategy_id === 'intraday_15m_sweep_v9_nf' },
+      { id: 'intraday_5m_sweep_v10', label: 'Sweep V10 (5m)', match: c => c.strategy_id === 'intraday_5m_sweep_v10' },
+      { id: 'intraday_5m_sweep_v10_nf', label: 'Sweep V10 (5m NF)', match: c => c.strategy_id === 'intraday_5m_sweep_v10_nf' },
+      { id: 'news_flash_rule_f', label: 'Flash News (Rule F)', match: c => c.strategy_id === 'news_flash_rule_f' },
+      { id: 'news_flash_30m', label: 'News Flash 30m', match: c => c.strategy_id === 'news_flash_30m' },
+      { id: 'ssrn_fake_breakout_v2', label: 'Old Fake Breakout V2', match: c => c.strategy_id === 'ssrn_fake_breakout_v2' },
+      { id: 'ssrn_fake_breakout_v2_new', label: 'New Breakout V2', match: c => c.strategy_id === 'ssrn_fake_breakout_v2_new' },
+      { id: 'intraday_gap_go_aligned', label: 'Gap', match: c => c.strategy_id === 'intraday_gap_go_aligned' },
+      { id: 'news_driven_gap_ups', label: 'News Gap-Ups (Rev)', match: c => c.strategy_id === 'news_driven_gap_ups' }
+    ];
+
+    function toggleSummaryBox(fid) {
+      setFilter(ACTIVE_FILTER === fid ? 'ALL' : fid);
+    }
+
+    function renderSummaryBoxes() {
+      const box = document.getElementById('summaryBoxes');
+      if (!box || !STATE) return;
+      const todayCalls = STATE.today_calls || [];
+      box.innerHTML = SUMMARY_BOX_DEFS.map(d => {
+        const calls = todayCalls.filter(d.match);
+        const pnl = calls.reduce((acc, c) => acc + oneLotPnl(c), 0);
+        const wins = calls.filter(c => Number(c.return_pct || 0) > 0).length;
+        const losses = calls.filter(c => Number(c.return_pct || 0) < 0).length;
+        const active = ACTIVE_FILTER === d.id;
+        const cls = pnl > 0 ? 'pos' : (pnl < 0 ? 'neg' : '');
+        const border = active ? 'border-color:var(--accent);box-shadow:0 0 0 2px rgba(0,168,107,0.18);' : '';
+        return `<div class="kpi" style="cursor:pointer;${border}" onclick="toggleSummaryBox('${d.id}')">
+          <div class="kpi-label" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${d.label}">${d.label}</div>
+          <div class="kpi-val ${cls}" style="font-size:17px;">${calls.length} <span style="font-size:11px;font-weight:700;color:var(--muted)">today</span></div>
+          <div class="kpi-sub">${wins}W / ${losses}L · <span class="${cls}" style="font-weight:700">${fmtInr(pnl)}</span></div>
+        </div>`;
+      }).join('');
+    }
+
+    let NEWS_MODE = 'all';
+    // Read state, keyed on symbol + headline + filed time (stable across polls) and kept in the
+    // browser, so a reload does not turn the whole list unread again.
+    const NEWS_READ_KEY = 'oal_news_read_v1';
+    let NEWS_READ = {};
+    try { NEWS_READ = JSON.parse(localStorage.getItem(NEWS_READ_KEY) || '{}') || {}; } catch (_) { NEWS_READ = {}; }
+    let NEWS_ROWS = [];
+    let LAST_NEWS_META_BASE = '';
+    function newsReadKey(it) {
+      const sym = String(it.symbol || it.ticker || '').toUpperCase();
+      const title = String(it.headline || it.title || it.subject || it.summary || '').slice(0, 80).toLowerCase();
+      return `${sym}|${title}|${String(it.time || '').slice(0, 16)}`;
+    }
+    function saveNewsRead() {
+      const now = Date.now();
+      const keep = Object.entries(NEWS_READ).filter(([, t]) => now - Number(t || 0) < 7 * 864e5).slice(-2000);
+      NEWS_READ = Object.fromEntries(keep);
+      try { localStorage.setItem(NEWS_READ_KEY, JSON.stringify(NEWS_READ)); } catch (_) {}
+    }
+    function unreadNewsCount() { return NEWS_ROWS.filter(it => !NEWS_READ[newsReadKey(it)]).length; }
+    function updateNewsMeta() {
+      const meta = document.getElementById('majorNewsMeta');
+      if (!meta || !LAST_NEWS_META_BASE) return;
+      const u = unreadNewsCount();
+      meta.textContent = `${LAST_NEWS_META_BASE} · ${u ? u + ' unread' : 'all read'}`;
+    }
+    function markNewsRead(idx, el) {
+      const it = NEWS_ROWS[idx];
+      if (!it) return;
+      NEWS_READ[newsReadKey(it)] = Date.now();
+      saveNewsRead();
+      if (el) el.classList.add('read');
+      updateNewsMeta();
+    }
+    function onNewsRowClick(ev, idx, el) {
+      // The symbol pill copies and the Read link opens the source; neither should also mark read.
+      if (ev && ev.target && ev.target.closest && ev.target.closest('.sym-copy, a')) return;
+      markNewsRead(idx, el);
+    }
+    function setNewsMode(mode) {
+      NEWS_MODE = mode;
+      const bAll = document.getElementById('newsModeAll');
+      const bNext = document.getElementById('newsModeNext');
+      if (bAll) bAll.classList.toggle('active', mode === 'all');
+      if (bNext) bNext.classList.toggle('active', mode === 'nextday');
+      loadLiveNewsAndEvents();
+    }
+
+    async function loadLiveNewsAndEvents() {
+      try {
+        const onlyMat = (NEWS_MODE === 'nextday') ? 'true' : 'false';
+        let res = await fetch(`/api/catalysts/live-wire?only_material=${onlyMat}&limit=50`, { cache: 'no-store' });
+        let d = await res.json();
+        let items = d.items || d.catalysts || d.events || (Array.isArray(d) ? d : []);
+        if (NEWS_MODE === 'nextday') {
+          try {
+            const ovRes = await fetch('/api/catalysts/overnight', { cache: 'no-store' });
+            const ov = await ovRes.json();
+            const ovTop = (ov.top5DirectionalCatalysts || []).map(x => ({
+              symbol: x.symbol,
+              title: `${x.title}${x.description ? ' — ' + x.description : ''}`,
+              kind: x.category || 'NEXT_DAY_CATALYST',
+              source: 'GOLDEN_WINDOW (Next Open)',
+              time: x.timestamp ? String(x.timestamp).replace('T', ' ').slice(0, 16) : '15:10-09:15 IST',
+              takeTrade: x.takeTrade,
+              confidence: x.confidence,
+            }));
+            items = [...ovTop, ...items];
+          } catch (_) {}
+        }
+        // A wire sorted only by time leads with "Analysts/Institutional Investor Meet" notices while
+        // the order wins and results sit below the fold. Material catalysts first, routine
+        // compliance last, the wire's own order inside each group.
+        const wireRank = it => {
+          const k = String(it.kind || it.tag || it.category || '').toUpperCase();
+          if (it.takeTrade) return 0;
+          if (k.includes('ROUTINE') || k.includes('ADMINISTRATIVE')) return 2;
+          return 1;
+        };
+        // "Live News (All)" is newest-first: the material-first order put a Friday result filing
+        // above this morning's filing and the panel read as stale. "Next-Day Market Flow" keeps
+        // material-first, which is what that tab is for.
+        items = [...items].sort((a, b) => {
+          if (NEWS_MODE === 'nextday') return wireRank(a) - wireRank(b);
+          return (Number(b.pub_ts) || 0) - (Number(a.pub_ts) || 0);
+        });
+        NEWS_ROWS = items;
+        const materialCount = items.filter(it => wireRank(it) === 0).length;
+        const box = document.getElementById('majorNewsBox');
+        const meta = document.getElementById('majorNewsMeta');
+        const wireMs = d.elapsed_sec != null ? Math.round(Number(d.elapsed_sec) * 1000)
+          : (d.age_sec != null ? Math.round(Number(d.age_sec) * 1000) : 0);
+        const msLabel = d.elapsed_sec != null ? `${wireMs} ms`
+          : (d.age_sec != null
+            ? (wireMs > 120000 ? `last good ${(wireMs / 60000).toFixed(1)}m ago` : `cached ${(wireMs / 1000).toFixed(1)}s ago`)
+            : '');
+        const stateLabel = d.market_closed === undefined ? '' : (d.market_closed ? 'CLOSED · ' : 'LIVE · ');
+        // The real "news gap": age of the newest headline on the wire, plus whether the NSE
+        // filings came back at all. A LIVE panel whose newest row is hours old is a broken feed,
+        // not quiet news, and it has to say so.
+        const ageMin = (d.newest_item_age_min === undefined || d.newest_item_age_min === null) ? null : Number(d.newest_item_age_min);
+        const ageStr = (ageMin === null || !isFinite(ageMin)) ? ''
+          : ` · newest ${ageMin < 90 ? Math.round(ageMin) + 'm' : (ageMin / 60).toFixed(1) + 'h'} old`;
+        const feedWarn = (d.nse_ok === false) ? ' · \u26a0 NSE feed stale' : '';
+        LAST_NEWS_META_BASE = stateLabel + `${items.length} ${NEWS_MODE === 'nextday' ? 'next-day flow' : 'live news'} item(s)` + (materialCount ? ` · ${materialCount} material` : ' · none material right now') + ageStr + feedWarn + (msLabel ? ` · ${msLabel}` : '');
+        if (meta) meta.textContent = LAST_NEWS_META_BASE + ` · ${unreadNewsCount() ? unreadNewsCount() + ' unread' : 'all read'}`;
+        // Kind colours - as filed, every row wore the same green "b-long" badge, so an
+        // "Analysts Meet" notice and an acquisition looked identical.
+        const KIND_STYLE = {
+          'M&A': ['#6d28d9', 'rgba(109,40,217,.10)', 'rgba(109,40,217,.25)'],
+          'M_AND_A': ['#6d28d9', 'rgba(109,40,217,.10)', 'rgba(109,40,217,.25)'],
+          'ORDER_WIN': ['#047857', 'rgba(4,120,87,.10)', 'rgba(4,120,87,.25)'],
+          'EARNINGS': ['#0369a1', 'rgba(3,105,161,.10)', 'rgba(3,105,161,.25)'],
+          'RESULTS': ['#0369a1', 'rgba(3,105,161,.10)', 'rgba(3,105,161,.25)'],
+          'DIVIDEND': ['#b45309', 'rgba(180,83,9,.10)', 'rgba(180,83,9,.25)'],
+          'CORPORATE_ACTION': ['#b45309', 'rgba(180,83,9,.10)', 'rgba(180,83,9,.25)'],
+          'ROUTINE_DISCLOSURE': ['#64748b', 'rgba(100,116,139,.09)', 'rgba(100,116,139,.22)'],
+        };
+        const KIND_LABEL = { 'M_AND_A': 'M&A', 'MATERIAL_CATALYST': 'CATALYST' };
+        const SRC_LABEL = { 'NSE_EXCHANGE': 'NSE', 'BSE_EXCHANGE': 'BSE' };
+        if (box) {
+          box.innerHTML = items.length
+            ? items.map((it, idx) => {
+                const sym = it.symbol || it.ticker || 'MARKET';
+                const rawKind = String(it.kind || it.tag || it.category || 'NEWS').toUpperCase();
+                const typ = KIND_LABEL[rawKind] || rawKind.replace(/_/g, ' ');
+                const ks = KIND_STYLE[rawKind] || ['#0f766e', 'rgba(15,118,110,.09)', 'rgba(15,118,110,.22)'];
+                const headline = it.headline || it.title || it.subject || it.summary || '';
+                const tm = it.time || '';
+                const src = SRC_LABEL[it.source] || (it.source || '');
+                const ltpStr = it.ltp ? `₹${it.ltp}` : '';
+                const chgVal = it.changePct;
+                const chgStr = (chgVal !== undefined && chgVal !== null) ? `${chgVal >= 0 ? '+' : ''}${chgVal}%` : '';
+                const chgCls = (chgVal !== undefined && chgVal !== null) ? (chgVal >= 0 ? 'pos' : 'neg') : '';
+                // Reaction since the headline was first seen, not the session change. Flat reads
+                // grey: a green "+0.00%" on a closed market looked like a result.
+                const rv = it.post_news_move_pct;
+                let reactStr = '';
+                if (rv !== undefined && rv !== null) {
+                  const flat = Math.abs(Number(rv)) < 0.005;
+                  const col = flat ? 'var(--muted)' : (rv >= 0 ? 'var(--green)' : 'var(--red)');
+                  const bg = flat ? 'rgba(100,116,139,.10)' : (rv >= 0 ? 'var(--green-bg)' : 'var(--red-bg)');
+                  // Before the news (previous close -> first-seen price) then after it (first-seen
+                  // price -> now), so the row shows both halves of the move.
+                  const pre = it.pre_news_move_pct;
+                  const preStr = (pre === undefined || pre === null) ? ''
+                    : `<span style="color:var(--muted);font-weight:700" title="move from the previous close up to the price when the headline was first seen">pre ${pre >= 0 ? '+' : ''}${Number(pre).toFixed(2)}% → </span>`;
+                  const tip = `${(pre === undefined || pre === null) ? '' : 'before/after the headline, '}measured from ₹${it.news_ref_price} when this headline was first seen (${it.reaction_since_iso || ''})`;
+                  reactStr = `<span style="background:${bg};color:${col};font-weight:800;padding:1px 7px;border-radius:6px;white-space:nowrap" title="${tip}">${preStr}${flat ? 'flat' : `${rv >= 0 ? '+' : ''}${Number(rv).toFixed(2)}%`}${it.reaction_age_label ? ` · ${it.reaction_age_label}` : ''}</span>`;
+                }
+                // The BUY/SELL read is a rule, and neutral prints nothing at all.
+                const biasStr = (it.reaction_bias === 'BUY' || it.reaction_bias === 'SELL')
+                  ? `<span style="background:${it.reaction_bias === 'BUY' ? 'var(--green-bg)' : 'var(--red-bg)'};color:${it.reaction_bias === 'BUY' ? 'var(--green)' : 'var(--red)'};font-weight:900;padding:1px 7px;border-radius:6px;white-space:nowrap" title="rule: direction of the measured move since the headline (≥${it.reaction_bias_threshold_pct || 0.2}%)">${it.reaction_bias}</span>`
+                  : '';
+                const lnk = it.link ? `<a href="${it.link}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);font-size:10.5px;font-weight:700;text-decoration:none;white-space:nowrap">Read ↗</a>` : '';
+                const isRead = !!NEWS_READ[newsReadKey(it)];
+                return `<div class="news-row${isRead ? ' read' : ''}" onclick="onNewsRowClick(event, ${idx}, this)" title="Tap to mark read" style="padding:9px 2px;border-bottom:1px solid var(--border);display:flex;gap:10px;align-items:flex-start">
+                  <span class="sym-copy" role="button" onclick="copySym('${String(sym).replace(/[^A-Za-z0-9&-]/g, '')}')" title="Tap to copy ${sym}" style="flex-shrink:0;min-width:74px;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:6px;background:${ks[1]};color:${ks[0]};border:1px solid ${ks[2]}">${sym}</span>
+                  <div style="min-width:0;flex:1">
+                    <div style="display:flex;gap:8px;align-items:flex-start;justify-content:space-between">
+                      <span style="font-size:12px;font-weight:600;color:var(--text);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${headline}</span>
+                      ${lnk}
+                    </div>
+                    <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:10.5px;color:var(--muted)">
+                      <span style="font-weight:800;letter-spacing:.01em;color:${ks[0]}">${typ}</span>
+                      ${src ? `<span style="opacity:.6">·</span><span>${src}</span>` : ''}
+                      ${tm ? `<span class="mono" style="font-weight:600">${tm}</span>` : ''}
+                      ${ltpStr ? `<span class="mono" style="color:var(--text);font-weight:700">${ltpStr} <span class="${chgCls}">${chgStr}</span></span>` : ''}
+                      ${reactStr}
+                      ${biasStr}
+                      ${it.alert_sent ? `<span title="Sent to Telegram: important news and moving up" style="background:rgba(3,105,161,.10);color:#0369a1;font-weight:900;padding:1px 6px;border-radius:5px">TG</span>` : ''}
+                      <span class="read-chip">read</span>
+                    </div>
+                  </div>
+                </div>`;
+              }).join('')
+            : '<div class="empty">No news in the current live wire window.</div>';
+        }
+      } catch (e) {
+        const box = document.getElementById('majorNewsBox');
+        if (box) box.innerHTML = `<div class="empty">Unable to load live news: ${e}</div>`;
+      }
+    }
+
+    // The exchange clock changes state twice a day; when it does, the wire is refreshed once so
+    // the first post-close filing and the first pre-open filing are not waiting on the 60 s cache.
+    let LAST_MKT_CLOSED = null;
+    async function loadFlashBuyNews(force) {
+      try {
+        const res = await fetch('/api/news/flash-buy?limit=12' + (force ? '&refresh=1' : ''), { cache: 'no-store' });
+        const d = await res.json();
+        if (LAST_MKT_CLOSED !== null && LAST_MKT_CLOSED !== !!d.market_closed) {
+          LAST_MKT_CLOSED = !!d.market_closed;
+          loadFlashBuyNews(true);
+          loadLiveNewsAndEvents();
+          return;
+        }
+        LAST_MKT_CLOSED = !!d.market_closed;
+        const items = d.items || [];
+        const meta = document.getElementById('flashBuyMeta');
+        const list = document.getElementById('flashBuyList');
+        if (meta) meta.textContent = `${d.market_closed ? 'CLOSED' : 'LIVE'} · ${items.length} directional catalyst(s) of ${d.wire_total ?? 0} wire item(s) · ${d.name_resolved ?? 0} name-resolved · ${d.routine_filtered ?? 0} routine/compliance filtered · ${d.skipped_no_symbol ?? 0} market-wide (no stock tag) · ${d.skipped_no_quote ?? 0} no live quote · ${d.removed_already_moved ?? 0} already moved (≥${d.already_moved_threshold_pct ?? 3}%) · ${d.elapsed_ms ?? '-'} ms`;
+        const note = document.getElementById('flashBuyNote');
+        if (note) note.textContent = d.market_note || '';
+        if (list) {
+          list.innerHTML = items.length ? items.map(it => {
+            // Reaction measured from the price when the headline was first seen, never from
+            // the previous close: an after-hours filing has not reacted yet, and the card
+            // must say so instead of printing the day's move.
+            const mvPct = it.post_news_move_pct;
+            const mvInr = it.post_news_move_inr;
+            const flat = mvPct !== null && mvPct !== undefined && Math.abs(Number(mvPct)) < 0.005;
+            const mvCls = (mvPct === null || mvPct === undefined) ? '' : (flat ? '' : (mvPct >= 0 ? 'pos' : 'neg'));
+            const mvStr = (mvPct === null || mvPct === undefined)
+              ? '—'
+              : (flat ? 'flat' : `${mvPct >= 0 ? '+' : ''}${Number(mvPct).toFixed(2)}%${mvInr != null ? ` (${mvInr >= 0 ? '+' : '-'}₹${Math.abs(mvInr).toFixed(2)})` : ''}`);
+            const pxFlow = (it.news_ref_price && it.ltp && Number(it.news_ref_price) !== Number(it.ltp))
+              ? `₹${it.news_ref_price} → ₹${it.ltp}` : (it.ltp ? `₹${it.ltp}` : '—');
+            const kindLabel = it.kind === 'M_AND_A' ? 'M&A' : (it.kind === 'MATERIAL_CATALYST' ? 'CATALYST' : (it.kind || 'CATALYST'));
+            const ageStr = it.reaction_age_label ? `${it.reaction_age_label} tracked (from ₹${it.news_ref_price} at ${it.reaction_since_iso || '—'})` : '';
+            // Before/after halves and the rule-based read; neutral leaves the header clean.
+            const prePct = it.pre_news_move_pct;
+            const preStr = (prePct === null || prePct === undefined) ? ''
+              : `Before: <span class="mono ${prePct >= 0 ? 'pos' : 'neg'}"${Math.abs(Number(prePct)) < 0.005 ? ' style="color:var(--muted)"' : ''}>${Math.abs(Number(prePct)) < 0.005 ? 'flat' : `${prePct >= 0 ? '+' : ''}${Number(prePct).toFixed(2)}%`}</span> → `;
+            const biasBadge = it.reaction_bias === 'BUY'
+              ? `<span class="badge b-long" style="font-weight:900" title="rule: move since the headline is ≥${it.reaction_bias_threshold_pct || 0.2}%">BUY</span>`
+              : (it.reaction_bias === 'SELL'
+                ? `<span class="badge b-short" style="font-weight:900" title="rule: move since the headline is ≤-${it.reaction_bias_threshold_pct || 0.2}%">SELL</span>`
+                : (it.entry_completed
+                  ? `<span class="badge" style="font-weight:800;color:var(--muted);background:rgba(120,120,120,.12)" title="move since the headline already exceeded ${it.entry_done_pct || 2}% - entry is gone">ENTRY DONE</span>`
+                  : ''));
+            const hlStr = (it.day_low && it.day_high) ? `L ${it.day_low} / H ${it.day_high}` : '';
+            const rvolStr = it.rvol ? `RVOL ${it.rvol}x` : '';
+            const upStr = it.historical_up_rate != null ? `Hist Up ${it.historical_up_rate}%` : '';
+            return `<div style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:#fff">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                  <span class="badge b-long sym-copy" role="button" onclick="copySym('${String(it.symbol || '').replace(/[^A-Za-z0-9&-]/g, '')}')" title="Tap to copy ${it.symbol}" style="font-weight:800">${it.symbol}</span>
+                  <span class="badge b-track">${kindLabel}</span>
+                  ${biasBadge}
+                  <span class="mono" style="font-size:11px;font-weight:700;color:var(--text)">${pxFlow}</span>
+                </div>
+                <span class="mono" style="font-size:10.5px;color:var(--muted)">${it.time || ''}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11px;font-weight:700;margin-bottom:4px;background:#f8fafc;padding:4px 7px;border-radius:6px">
+                <span>${preStr}After: <span class="mono ${mvCls}"${flat ? ' style="color:var(--muted)"' : ''}>${mvStr}</span></span>
+                ${ageStr ? `<span class="mono" style="color:var(--muted);font-weight:600">${ageStr}</span>` : ''}
+                ${hlStr ? `<span class="mono" style="color:var(--muted);font-weight:600">${hlStr}</span>` : ''}
+                ${rvolStr ? `<span class="mono" style="color:var(--accent)">${rvolStr}</span>` : ''}
+              </div>
+              <div style="font-size:11.5px;color:var(--text);line-height:1.35">${it.title || ''}</div>
+              ${(upStr || it.confidence) ? `<div style="font-size:10.5px;color:var(--accent);font-weight:700;margin-top:4px">${[upStr, it.confidence ? 'Conf ' + it.confidence + '%' : ''].filter(Boolean).join(' · ')}</div>` : ''}
+            </div>`;
+          }).join('') : '<div class="empty">No un-moved directional news catalysts right now — the counts above say what the wire held.</div>';
+        }
+      } catch (e) {
+        const list = document.getElementById('flashBuyList');
+        if (list) list.innerHTML = `<div class="empty">Flash news error: ${e}</div>`;
+      }
+    }
+
+    // Rebuilding the table costs more than the fetch. A poll that carries no new tick
+    // finger (newest last_ltp_at, count, last scan, PnL) is skipped, so the 2 s timer
+    // does not repaint the page for nothing.
+    let LAST_SIG = '';
+    function dataSig(s) {
+      const rows = s.today_calls || [];
+      let newest = '';
+      rows.forEach(c => { if (c.last_ltp_at && c.last_ltp_at > newest) newest = c.last_ltp_at; });
+      const tt = s.taken_trades || [];
+      const ttSig = tt.map(x => `${x.symbol}:${x.ltp}:${x.vwap_touched ? 1 : 0}`).join(',');
+      return [s.last_scan_at, rows.length, newest, s.summary && s.summary.total_net_pnl, ttSig].join('|');
+    }
+    // The fast path: today's rows + summary only, a few KB. The full report (500 history
+    // rows, ~700 KB) is fetched on load and every 30th tick, not every second.
+    async function loadTicks() {
+      if (!STATE) return loadData();
+      const res = await fetch('/api/strategies/live-history?lite=1', { cache: 'no-store' });
+      if (!res.ok) return;
+      const d = await res.json();
+      if (!d || !d.success) return;
+      STATE.today_calls = d.today_calls || STATE.today_calls;
+      STATE.taken_trades = d.taken_trades || STATE.taken_trades;
+      STATE.summary = d.summary || STATE.summary;
+      if (d.last_scan_at) STATE.last_scan_at = d.last_scan_at;
+      const sig = dataSig(STATE);
+      if (sig !== LAST_SIG) {
+        LAST_SIG = sig;
+        render();
       }
     }
 
     async function loadData() {
+      loadFlashBuyNews();
+      loadLiveNewsAndEvents();
       try {
-        const res = await fetch('/api/strategies/live-history');
+        const res = await fetch('/api/strategies/live-history', { cache: 'no-store' });
         STATE = await res.json();
-        render();
+        const sig = dataSig(STATE);
+        if (sig !== LAST_SIG) {
+          LAST_SIG = sig;
+          render();
+        }
       } catch (e) {
         document.getElementById('tableContainer').innerHTML = `<div class="empty">Error loading live history: ${e}</div>`;
       }
@@ -520,7 +1386,23 @@
     }
 
     loadData();
-    setInterval(loadData, 10000);
+    // 1 s while the page is on screen: the server re-reads the broker quote at most every
+    // 1.5 s, so the column follows the tape within a poll. A hidden tab drops to 15 s.
+    let TICK_N = 0;
+    (function poll() {
+      setTimeout(async () => {
+        try {
+          TICK_N += 1;
+          if (!STATE || TICK_N % 10 === 0) await loadData();
+          else await loadTicks();
+        } catch (e) {}
+        poll();
+      }, document.hidden ? 5000 : 1000);
+    })();
+    // The live-news panel had no timer at all: it was fetched once when the page opened and then
+    // never again, so a wire that was 1 minute old at 09:30 still showed 09:30 rows at 11:00.
+    // 20 s matches the wire's own refresh (8 s server cache while the exchange is open).
+    setInterval(() => { if (!document.hidden) loadLiveNewsAndEvents(); }, 20000);
   </script>
   <script src="/gb-shell.js"></script>
 </body>

@@ -1,0 +1,184 @@
+{
+  "generatedAt": "2026-10-03T05:52:45.638Z",
+  "sessionIndexGates": false,
+  "corpus": {
+    "symbols": 30,
+    "sessions": 0
+  },
+  "classRules": {
+    "noRoomRr1": 1.2,
+    "lateMinute": 840,
+    "lateTriggerBars": 5,
+    "deepPiercePct": 0.25,
+    "slowReclaimBars": 2,
+    "shallowPiercePct": 0.06
+  },
+  "overall": {
+    "trades": 0
+  },
+  "byVariant": {},
+  "byClass": {},
+  "fields": [
+    {
+      "field": "sweepDepthPct",
+      "label": "sweep depth %",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "levelAgeBars",
+      "label": "level age (bars)",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "reclaimBars",
+      "label": "reclaim (bars)",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "triggerBars",
+      "label": "trigger (bars)",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "sweepCandleRangePct",
+      "label": "sweep candle range %",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "reclaimDistancePct",
+      "label": "reclaim distance %",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "volumeRatio",
+      "label": "volume vs floor",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "atrPct",
+      "label": "ATR %",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "vwapDistPct",
+      "label": "VWAP distance %",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "rangePosPct",
+      "label": "position in range %",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "roc3m",
+      "label": "3m ROC %",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "rr1",
+      "label": "R:R to T1",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "riskPct",
+      "label": "risk %",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "t1DistPct",
+      "label": "T1 distance %",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "timeMin",
+      "label": "minutes into the day",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    },
+    {
+      "field": "barsHeld",
+      "label": "bars held",
+      "winMedian": null,
+      "winQ1": null,
+      "winQ3": null,
+      "lossMedian": null,
+      "lossQ1": null,
+      "lossQ3": null
+    }
+  ],
+  "trades": []
+}

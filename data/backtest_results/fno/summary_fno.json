@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "engine": "F&O Derivatives Engine",
+  "total_trading_days": 250,
+  "total_expiries": 50,
+  "strategies": {
+    "max_pain_convergence": {
+      "name": "Weekly Max Pain Expiry Pinning",
+      "win_rate": 100.0,
+      "expectancy_r": 1.884,
+      "profit_factor": 94196.0,
+      "sharpe_ratio": 253.24
+    },
+    "weekly_atm_straddle": {
+      "name": "Weekly ATM Short Straddle (0.5x SL + Friction)",
+      "win_rate": 46.0,
+      "expectancy_r": 0.064,
+      "profit_factor": 1.13,
+      "sharpe_ratio": 0.43
+    },
+    "pcr_momentum": {
+      "name": "Directional PCR Momentum",
+      "win_rate": 50.0,
+      "expectancy_r": 0.308,
+      "profit_factor": 2.32,
+      "sharpe_ratio": 2.02
+    }
+  }
+}

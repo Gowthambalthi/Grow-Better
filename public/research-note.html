@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Note</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+html,body{margin:0;background:#edf0f3;font-family:Inter,system-ui,sans-serif}
+.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 22px;background:#fff;border-bottom:1px solid #d9dee6}
+.topbar h2{margin:0;font:700 15px Inter,system-ui,sans-serif;color:#141a26;letter-spacing:.01em}
+.topbar .sub{font:12px Inter,system-ui,sans-serif;color:#6b7487}
+.topbar .sp{flex:1}
+.topbar input{height:32px;padding:0 10px;border:1px solid #cfd6e0;border-radius:6px;font:600 12px "JetBrains Mono",monospace;text-transform:uppercase;width:150px;outline:none}
+.topbar input:focus{border-color:#2563eb}
+.topbar button{height:32px;padding:0 12px;border:0;border-radius:6px;background:#2563eb;color:#fff;font:600 12px Inter,system-ui,sans-serif;cursor:pointer}
+.topbar button:hover{background:#1d4ed8}
+.topbar .qbtn{background:#eef2ff;color:#1e40af;border:1px solid #c7d2fe}
+.topbar .qbtn:hover{background:#e0e7ff}
+.topbar a.ghost{height:32px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid #cfd6e0;border-radius:6px;color:#28313f;font:600 12px Inter,system-ui,sans-serif;text-decoration:none;background:#fff}
+.topbar a.ghost:hover{background:#f1f4f8}
+#sheet{max-width:1180px;margin:0 auto;padding:16px 22px 70px}
+#notehost{display:block}
+#boot{font:13px Inter,system-ui,sans-serif;color:#6b7487;padding:40px;text-align:center}
+#boot .spin{display:inline-block;width:12px;height:12px;border:2px solid #c9d2e0;border-top-color:#2563eb;border-radius:50%;animation:sp .8s linear infinite;margin-right:6px;vertical-align:-2px}
+@keyframes sp{to{transform:rotate(360deg)}}
+#err{font:13px Inter,system-ui,sans-serif;color:#b42318;background:#fdecef;border:1px solid #f5c2cd;border-radius:8px;padding:14px 16px}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h2>Research Note</h2>
+  <span class="sub">One stock, in plain words &mdash; from the NSE filings it has actually filed</span>
+  <span class="sp"></span>
+  <button class="qbtn" onclick="openNote('HAL')">HAL</button>
+  <button class="qbtn" onclick="openNote('RELIANCE')">RELIANCE</button>
+  <button class="qbtn" onclick="openNote('INFY')">INFY</button>
+  <button class="qbtn" onclick="openNote('TCS')">TCS</button>
+  <input id="symInput" type="text" placeholder="SYMBOL (e.g. HAL)" onkeydown="if(event.key==='Enter')openFromInput()">
+  <button onclick="openFromInput()">Read note</button>
+  <a class="ghost" id="chartLink" href="/swing-chart.html" target="_top">Chart &rarr;</a>
+</div>
+<div id="sheet">
+  <div id="boot">Loading the research note engine&hellip;</div>
+  <div id="notehost"></div>
+</div>
+<script>
+// The note renderer already lives inside smart.html (it is what draws the note under the chart
+// modal). Rather than keep a second copy that drifts, this page mounts smart.html into a shadow
+// root, promotes its #rpt element to be the host's only visible child, and in its own style hides
+// everything else. Same code, same numbers, same CSS as the note on the chart.
+async function mountNoteHost() {
+  const html = await (await fetch("/smart.html", {cache: "no-store"})).text();
+  const doc = new DOMParser().parseFromString(html, "text/html");
+  const host = document.getElementById("notehost");
+  const root = host.attachShadow({mode: "open"});
+  const css = [...doc.querySelectorAll("style")].map(s => s.textContent).join("\n")
+    .replace(/:root/g, ":host").replace(/html,body\{/g, ":host{display:block;");
+  const extra = "\n:host > *:not(#rpt):not(style){display:none!important}"
+    + "\n:host{display:block}"
+    + "\n#rpt{display:block!important;margin:0!important}";
+  const code = [...doc.querySelectorAll("script:not([src])")].map(s => s.textContent);
+  doc.querySelectorAll("script").forEach(s => s.remove());
+  root.innerHTML = "<style>" + css + extra + "</style>" + doc.body.innerHTML;
+  const scoped = new Proxy(document, {get(t, p) {
+    if (p === "getElementById") return id => root.getElementById(id);
+    if (p === "querySelector") return s => root.querySelector(s);
+    if (p === "querySelectorAll") return s => root.querySelectorAll(s);
+    const v = t[p]; return typeof v === "function" ? v.bind(t) : v;
+  }});
+  code.forEach(c => new Function("document", c)(scoped));
+  const rpt = root.getElementById("rpt");
+  if (rpt) root.appendChild(rpt);   // now the only visible thing in the shadow root
+  return {host, root, rpt};
+}
+
+let ENG = null;
+
+function boot(msg, err) {
+  const b = document.getElementById("boot");
+  if (!b) return;
+  b.innerHTML = err ? `<div id="err">${msg}</div>` : `<span class="spin"></span>${msg}`;
+}
+
+async function openNote(sym) {
+  const s = String(sym || "").trim().toUpperCase();
+  if (!s) return;
+  document.getElementById("symInput").value = s;
+  document.getElementById("chartLink").href = "/swing-chart.html?sym=" + encodeURIComponent(s);
+  history.replaceState(null, "", "?sym=" + encodeURIComponent(s));
+  if (!ENG) ENG = await mountNoteHost();
+  if (!window.labShow) { boot("The note engine did not start. Reload the page.", true); return; }
+  boot("Building the research note for <b>" + s + "</b> from NSE filings&hellip; (first time takes up to 20 s)");
+  try {
+    window.labShow(s, "candidate", "1d");
+  } catch (e) {
+    boot("Could not open " + s + " for the note.", true); return;
+  }
+  // labShow opens the chart and the note loads with it; wait for the note, not the chart.
+  const t0 = Date.now();
+  while (Date.now() - t0 < 45000) {
+    const txt = (ENG.rpt && ENG.rpt.textContent || "").trim();
+    if (txt.length > 40) { document.getElementById("boot")?.remove(); markReady(); return; }
+    await new Promise(r => setTimeout(r, 400));
+  }
+  boot("No note came back for " + s + ". It may not be an F&amp;O name, or the filing fetch is slow &mdash; try again in a moment.", true);
+}
+
+// Tell the embedder the note is on screen, so the board can stop showing its spinner.
+function markReady() {
+  try { parent && parent !== window && parent.postMessage({type: "note-ready"}, "*"); } catch (e) { }
+}
+
+function openFromInput() {
+  const inp = document.getElementById("symInput");
+  if (inp && inp.value.trim()) openNote(inp.value.trim());
+}
+
+(async () => {
+  const qs = new URLSearchParams(location.search);
+  let sym = qs.get("sym");
+  if (!sym) {
+    // A note about something is better than an empty page: today's first triggered swing call.
+    try {
+      const d = await (await fetch("/api/lab/swing")).json();
+      const lv = d.live || {};
+      const first = (lv.signals || [])[0] || (lv.forming || [])[0];
+      if (first && first.sym) sym = first.sym;
+    } catch (e) { }
+  }
+  openNote(sym || "HAL");
+})();
+</script>
+</body>
+</html>

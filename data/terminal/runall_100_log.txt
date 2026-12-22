@@ -1,0 +1,42 @@
+
+=== THREE ENGINES — shared rules, shared corpus ===
+corpus : 100 symbols · 1,71,22,433 one-minute bars
+span   : 2023-12-04 → 2026-10-06  (705 sessions)
+window : entries only on decision bars inside 09:20–15:00 IST
+hold   : FVG 180b · ORDERFLOW 90b  (rule 5 ends every hold at its session close)
+costs  : 0.00% / 0.02% / 0.05% / 0.10%
+
+--- FVG / Gap Retest (FVG) ---
+  signals fired : 139  · 41.2s
+  refusals      : {"EXTENSION":126379,"VOLUME":184,"RR":614,"OUTSIDE_ENTRY_WINDOW":24,"STOP_TOO_WIDE":415}
+  fill-vetoed   : {"REFILL_RR":19,"FILL_INVERTED":5}
+  cost 0.00%  : 109 trades · win 39.4% · grossPF 1.893 · netPF 1.893 · NET R 58.9 · exp 0.5405R · T1 28%/T2 10%/stop 60%/exp 3% · hold 10.6b · sessEnd 1% · maxDD 8.9R
+  cost 0.02%  : 109 trades · win 39.4% · grossPF 1.893 · netPF 1.754 · NET R 52.7 · exp 0.4831R · T1 28%/T2 10%/stop 60%/exp 3% · hold 10.6b · sessEnd 1% · maxDD 9.9R
+  cost 0.05%  : 109 trades · win 39.4% · grossPF 1.893 · netPF 1.572 · NET R 43.3 · exp 0.3971R · T1 28%/T2 10%/stop 60%/exp 3% · hold 10.6b · sessEnd 1% · maxDD 11.3R
+  cost 0.10%  : 109 trades · win 38.5% · grossPF 1.893 · netPF 1.323 · NET R 27.7 · exp 0.2538R · T1 28%/T2 10%/stop 60%/exp 3% · hold 10.6b · sessEnd 1% · maxDD 13.7R
+  LONG          : 81 trades · win 38.3% · grossPF 1.731 · netPF 1.731 · NET R 36.6 · exp 0.4514R · T1 23%/T2 14%/stop 62%/exp 1% · hold 10.2b · sessEnd 0% · maxDD 6.9R
+  SHORT         : 28 trades · win 42.9% · grossPF 2.402 · netPF 2.402 · NET R 22.3 · exp 0.7981R · T1 39%/T2 0%/stop 54%/exp 7% · hold 11.5b · sessEnd 4% · maxDD 4.9R
+  FG01           : 100 trades · win 38.0% · grossPF 1.871 · netPF 1.871 · NET R 54.0 · exp 0.5398R · T1 25%/T2 11%/stop 62%/exp 2% · hold 10.5b · sessEnd 0% · maxDD 10.7R
+  FG02           : 9 trades · win 55.6% · grossPF 2.254 · netPF 2.254 · NET R 4.9 · exp 0.5483R · T1 56%/T2 0%/stop 33%/exp 11% · hold 11.0b · sessEnd 11% · maxDD 1.9R
+  days traded   : 96 distinct sessions
+  sessions      : 09:20-10:00 29t · 10:00-12:00 39t · 12:00-14:00 25t · 14:00-15:00 16t
+  6 TRADES IS NOT A SAMPLE — read trade count before any rate above.
+
+--- Order Flow (OHLCV proxy) (ORDERFLOW) ---
+  signals fired : 163  · 45.2s
+  refusals      : {"RR":4255,"EXTENSION":204,"STOP_TOO_WIDE":386,"OUTSIDE_ENTRY_WINDOW":21}
+  fill-vetoed   : {"REFILL_RR":49,"FILL_INVERTED":1}
+  cost 0.00%  : 111 trades · win 45.0% · grossPF 1.583 · netPF 1.583 · NET R 35.6 · exp 0.3205R · T1 29%/T2 16%/stop 55%/exp 0% · hold 6.6b · sessEnd 0% · maxDD 12.5R
+  cost 0.02%  : 111 trades · win 45.0% · grossPF 1.583 · netPF 1.443 · NET R 28.7 · exp 0.2590R · T1 29%/T2 16%/stop 55%/exp 0% · hold 6.6b · sessEnd 0% · maxDD 14.3R
+  cost 0.05%  : 111 trades · win 45.0% · grossPF 1.583 · netPF 1.262 · NET R 18.5 · exp 0.1666R · T1 29%/T2 16%/stop 55%/exp 0% · hold 6.6b · sessEnd 0% · maxDD 16.8R
+  cost 0.10%  : 111 trades · win 45.0% · grossPF 1.583 · netPF 1.018 · NET R 1.4 · exp 0.0128R · T1 29%/T2 16%/stop 55%/exp 0% · hold 6.6b · sessEnd 0% · maxDD 21.1R
+  LONG          : 42 trades · win 54.8% · grossPF 2.098 · netPF 2.098 · NET R 20.9 · exp 0.4968R · T1 29%/T2 26%/stop 45%/exp 0% · hold 6.3b · sessEnd 0% · maxDD 5.0R
+  SHORT         : 69 trades · win 39.1% · grossPF 1.350 · netPF 1.350 · NET R 14.7 · exp 0.2132R · T1 29%/T2 10%/stop 61%/exp 0% · hold 6.8b · sessEnd 0% · maxDD 8.9R
+  OF03           : 64 trades · win 50.0% · grossPF 1.980 · netPF 1.980 · NET R 31.4 · exp 0.4900R · T1 28%/T2 22%/stop 50%/exp 0% · hold 5.7b · sessEnd 0% · maxDD 7.2R
+  OF01           : 47 trades · win 38.3% · grossPF 1.145 · netPF 1.145 · NET R 4.2 · exp 0.0898R · T1 30%/T2 9%/stop 62%/exp 0% · hold 7.8b · sessEnd 0% · maxDD 5.8R
+  days traded   : 107 distinct sessions
+  sessions      : 09:20-10:00 67t · 10:00-12:00 24t · 12:00-14:00 7t · 14:00-15:00 13t
+  6 TRADES IS NOT A SAMPLE — read trade count before any rate above.
+
+written: data\terminal\backtest_runall_100.json
+(trade-by-trade detail is NOT written — only the measurements.)

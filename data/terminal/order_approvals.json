@@ -1,0 +1,28 @@
+[
+  {
+    "id": "MO52WK0",
+    "key": "MOMSBELIEF-EQ|SELL|265.24|268|259|1",
+    "status": "CANCELLED",
+    "proposal": {
+      "symbol": "MOMSBELIEF-EQ",
+      "plainSymbol": "MOMSBELIEF",
+      "broker": "angelone",
+      "exchange": "NSE",
+      "side": "SELL",
+      "entry": 265.24,
+      "stop": 268,
+      "target": 259,
+      "productType": "INTRADAY",
+      "orderType": "LIMIT",
+      "quantity": 1,
+      "capital": -99.4885,
+      "capitalSource": "rms",
+      "sizingNote": null
+    },
+    "createdAt": "2026-10-19T05:21:56.390Z",
+    "expiresAt": 1792387616390,
+    "decidedAt": "2026-10-19T05:22:13.530Z",
+    "channel": "api",
+    "result": null
+  }
+]

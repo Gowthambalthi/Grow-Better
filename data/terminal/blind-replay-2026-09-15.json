@@ -1,0 +1,54 @@
+{
+  "generatedAt": "2026-10-03T18:19:40.458Z",
+  "mode": "BLIND POINT-IN-TIME REPLAY (single session)",
+  "evidence": "EXPLORATORY / NOT VALIDATION EVIDENCE — a single-session run is post-selected if the date was chosen after observing signal activity; use --dataset for the predeclared set",
+  "note": "validation tool — no thresholds changed, no optimization",
+  "session": "2026-09-15",
+  "costPct": 0.05,
+  "holdBars": 90,
+  "corpusSymbols": 400,
+  "boundaryRule": "availableDataEndTs <= decisionTs AND futureDataStartTs > decisionTs",
+  "counts": {
+    "signals": 0,
+    "filled": 0,
+    "rejectedFills": 0,
+    "noFill": 0,
+    "refusedPlanner": 0,
+    "inputBarsChecked": 0
+  },
+  "boundaryViolations": [],
+  "metrics": {
+    "trades": 0,
+    "wins": 0,
+    "losses": 0,
+    "avgMFE": null,
+    "avgMAE": null
+  },
+  "costSensitivity": {
+    "0.00": {
+      "trades": 0,
+      "netPF": null,
+      "netR": null,
+      "expectancyR": null
+    },
+    "0.05": {
+      "trades": 0,
+      "netPF": null,
+      "netR": null,
+      "expectancyR": null
+    },
+    "0.10": {
+      "trades": 0,
+      "netPF": null,
+      "netR": null,
+      "expectancyR": null
+    },
+    "0.15": {
+      "trades": 0,
+      "netPF": null,
+      "netR": null,
+      "expectancyR": null
+    }
+  },
+  "signals": []
+}

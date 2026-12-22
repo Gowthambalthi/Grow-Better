@@ -8981,6 +8981,51 @@ const ScalpCard = React.memo(function ScalpCard({
 
 
 
+
+  function liveHistoryStats(closed) {
+    const list = closed || [];
+    const total = list.length;
+    const wins = list.filter((c) => {
+      const pts = Number(c.points != null ? c.points : c.returnPct != null ? c.returnPct : 0);
+      return pts > 0;
+    });
+    const totalR = list.reduce((acc, c) => {
+      const r = parseFloat(String(c.rMultiple || "").replace("R", ""));
+      return acc + (isNaN(r) ? 0 : r);
+    }, 0);
+    return {
+      total,
+      wins: wins.length,
+      winRate: total > 0 ? wins.length / total * 100 : null,
+      totalR
+    };
+  }
+  function liveSideRows(sides) {
+    return ["LONG", "SHORT"].map((side) => {
+      const s = (sides || {})[side] || {};
+      const n = Number(s.trades || 0);
+      const wr = s.win_rate_pct;
+      const avg = s.avg_return_pct;
+      const text = n > 0 ? `${n} trades · WR ${wr != null ? wr + "%" : "-"} · Avg ${avg != null ? (avg >= 0 ? "+" : "") + avg + "%" : "-"} · PF ${s.profit_factor != null ? s.profit_factor : "-"}` : "no closed trades yet";
+      return { side, text, color: side === "SHORT" ? "#dc2626" : "#059669" };
+    });
+  }
+  function liveOverall(board) {
+    const b = board || {};
+    const closed = b.closedCalls || [];
+    const sides = b.liveSides || {};
+    const hasSides = !!(sides.LONG || sides.SHORT);
+    const total = Number(b.closedCallsTotal) || closed.length;
+    if (hasSides) {
+      const all = ["LONG", "SHORT"].map((k) => sides[k] || {});
+      const wins = all.reduce((a, s) => a + Number(s.wins || 0), 0);
+      const totalR = all.reduce((a, s) => a + Number(s.r_sum || 0), 0);
+      return { total, winRate: total > 0 ? (wins / total * 100).toFixed(1) : null, totalR };
+    }
+    const hs = liveHistoryStats(closed);
+    return { total: total || hs.total, winRate: hs.winRate != null ? hs.winRate.toFixed(1) : null, totalR: hs.totalR };
+  }
+
 function HistoryTable({
 
 
@@ -9097,7 +9142,7 @@ function HistoryTable({
 
 
 
-    const hold = c.holdDays ? `${c.holdDays}d` : '5d';
+    const hold = c.holdDays === 0 ? "Intraday" : (c.holdDays ? `${c.holdDays}d` : "-");
 
 
 
@@ -10553,6 +10598,72 @@ function getCatalystProbability(c) {
 
 
 
+function FlashRuleFStrip() {
+  const [data, setData] = React.useState(null);
+  React.useEffect(() => {
+    let dead = false;
+    const load = async () => {
+      try {
+        const r = await fetch('/api/news/flash-calls?_t=' + Date.now());
+        if (!r.ok) return;
+        const d = await r.json();
+        if (!dead) setData(d);
+      } catch (e) {}
+    };
+    load();
+    const id = setInterval(load, 2000);
+    return () => { dead = true; clearInterval(id); };
+  }, []);
+  if (!data) return null;
+  const calls = data.calls || [];
+  const market = data.market || {};
+  const today = (data.live && data.live.today) || {};
+  const bt = data.backtest || {};
+  const fmt = (v) => (v == null ? '—' : ((v >= 0 ? '+' : '') + Number(v).toFixed(2) + '%'));
+  return React.createElement('div', {
+    style: { marginBottom: '8px', border: '1px solid #fca5a5', borderRadius: '8px', background: 'rgba(239,68,68,0.05)', padding: '8px 10px' }
+  },
+  React.createElement('div', { style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' } },
+    React.createElement('div', { style: { fontSize: '12px', fontWeight: 800, color: '#b91c1c' } },
+      '⚡ Flash News — Rule F (SHORT) ',
+      React.createElement('span', { style: { fontWeight: 700, color: market.open ? '#15803d' : '#64748b', marginLeft: '4px' } }, market.open ? '● LIVE' : '○ market closed'),
+      React.createElement('span', { style: { fontWeight: 500, color: '#64748b', marginLeft: '6px' } }, '09:15–14:45 IST · TP +0.75% · exit 30m · cost 0.06%')
+    ),
+    React.createElement('div', { style: { fontSize: '11px', color: '#475569', fontWeight: 600 } },
+      'Today: ' + (today.open || 0) + ' open · ' + (today.closed || 0) + ' closed · WR ' + (today.winRate != null ? today.winRate + '%' : '—') + ' · avg ' + fmt(today.avgNetPct)
+    )
+  ),
+  React.createElement('div', { style: { fontSize: '10.5px', color: '#64748b', marginTop: '3px' } },
+    'Backtest OOS: ' + (bt.trades || '—') + ' trades · WR ' + (bt.win_rate || '—') + '% · avg ' + (bt.avg_net_pct != null ? '+' + bt.avg_net_pct + '%' : '—') + '/trade · PF ' + (bt.profit_factor || '—') + '. Live scores use saved models on live quotes + 1-min bars (missing features = 0), so live scores can differ a little.'
+  ),
+  calls.length === 0
+    ? React.createElement('div', { style: { fontSize: '11px', color: '#64748b', marginTop: '5px' } },
+        (market.scanning ? 'No Rule F live call yet today. Scans fresh NSE filings every 1s in the entry window.' : 'Rule F scanner is not started yet — restart the server to start live scanning.'))
+    : React.createElement('div', { style: { display: 'flex', flexDirection: 'column', gap: '4px', marginTop: '6px' } },
+        calls.slice(0, 4).map((c, i) => {
+          const isOpen = c.status === 'OPEN';
+          const win = (c.returnPct || 0) > 0;
+          const col = isOpen ? '#b91c1c' : (win ? '#15803d' : '#dc2626');
+          const statusTxt = isOpen ? ('OPEN ' + fmt(c.returnPct)) : ((c.exitReason || c.status) + ' ' + fmt(c.returnPct));
+          return React.createElement('div', { key: c.id || i, style: { display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', background: 'var(--card-bg, #fff)', border: '1px solid var(--card-border, #e2e8f0)', borderRadius: '6px', padding: '5px 8px', fontSize: '11.5px' } },
+            React.createElement('div', { style: { minWidth: 0, display: 'flex', alignItems: 'center', gap: '6px', flexWrap: 'wrap' } },
+              React.createElement('span', { style: { fontWeight: 800, color: '#0f172a' } }, '⚡ ' + c.symbol),
+              React.createElement('span', { style: { fontWeight: 800, color: '#dc2626', background: 'rgba(239,68,68,0.12)', borderRadius: '4px', padding: '1px 5px' } }, 'SHORT'),
+              React.createElement('span', { style: { color: '#334155' } }, 'Entry ₹' + c.entry),
+              React.createElement('span', { style: { color: '#334155' } }, 'TP ₹' + c.target),
+              React.createElement('span', { style: { color: '#64748b' } }, (c.time || '') + ' IST'),
+              React.createElement('span', { title: c.title || '', style: { color: '#64748b', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '240px', display: 'inline-block' } }, c.title || '')
+            ),
+            React.createElement('div', { style: { display: 'flex', alignItems: 'center', gap: '8px', whiteSpace: 'nowrap' } },
+              React.createElement('span', { style: { fontWeight: 800, color: col } }, statusTxt),
+              React.createElement('span', { style: { color: '#64748b' } }, 'pMove ' + c.pMove + ' · bear ' + c.bear + ' · big ' + c.pBig + ' · RVOL ' + c.rvol + ' · day ' + c.dayRet + '%')
+            )
+          );
+        })
+      )
+  );
+}
+
 function TopNewsSquareBox({
 
 
@@ -11207,7 +11318,7 @@ function TopNewsSquareBox({
 
     title: (sortMode === 'company' || sortMode === 'index') ? "Active. Click again to return to Normal Live News" : "Priority by Company: NIFTY 50 blue chips first, then Next 50, Midcaps, and Smallcaps"
 
-  }, "Company"))), /*#__PURE__*/React.createElement("div", {
+  }, "Company"))), /*#__PURE__*/React.createElement(FlashRuleFStrip, null), /*#__PURE__*/React.createElement("div", {
 
 
 
@@ -23441,30 +23552,10 @@ function ScalpingApp() {
         (() => {
 
           const closed = boardData.closedCalls || [];
-
-          const totalClosed = closed.length;
-
-          const wins = closed.filter(c => {
-
-            const pts = Number(c.points != null ? c.points : (Number(c.exitPrice || 0) - Number(c.entryPrice || 0)));
-
-            const out = String(c.verdict || c.outcome || '');
-
-            return pts > 0.01 || out.includes('TARGET') || out.includes('WON') || out.includes('HIT (+') || (out.includes('PROFIT') && pts > 0.01) || out.includes('TRAILING');
-
-          });
-
-          const winRate = totalClosed > 0 ? ((wins.length / totalClosed) * 100).toFixed(1) : '75.0';
-
-          const totalR = closed.reduce((acc, c) => {
-
-            const r = parseFloat(String(c.rMultiple || '').replace('R', ''));
-
-            return acc + (isNaN(r) ? 0 : r);
-
-          }, 0);
-
-          const rStr = totalR >= 0 ? `+${totalR.toFixed(2)}R` : `${totalR.toFixed(2)}R`;
+              const ov = liveOverall(boardData);
+              const totalClosed = ov.total;
+              const winRate = ov.winRate != null ? ov.winRate : "-";
+              const rStr = totalClosed > 0 ? (ov.totalR >= 0 ? `+${ov.totalR.toFixed(2)}R` : `${ov.totalR.toFixed(2)}R`) : "-";
 
 
 
@@ -23563,8 +23654,13 @@ function ScalpingApp() {
               /*#__PURE__*/React.createElement("span", { style: { fontWeight: 800, color: '#2563eb' } }, rStr)
 
             ),
-
-            /* Action Link to Full Table */
+                ...liveSideRows(boardData.liveSides).map((row) => /* @__PURE__ */ React.createElement(
+                  "div",
+                  { key: row.side, style: { display: "flex", alignItems: "center", justifyContent: "space-between", padding: "6px 10px", borderRadius: "6px", background: "rgba(15, 23, 42, 0.03)", fontSize: "11px", gap: "6px" } },
+                  /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 800, color: row.color } }, row.side),
+                  /* @__PURE__ */ React.createElement("span", { style: { fontWeight: 600, color: "var(--text-muted, #64748b)", fontSize: "10.5px", textAlign: "right" } }, row.text)
+                )),
+                /* Action Link to Full Table */
 
             /*#__PURE__*/React.createElement("div", {
 
@@ -24246,7 +24342,7 @@ function ScalpingApp() {
 
             }
 
-          }, `(${boardData.closedCalls?.length || 13} Closed Trades)`),
+          }, `(${Number(boardData.closedCallsTotal || (boardData.closedCalls || []).length)} Closed Trades)`),
 
           /*#__PURE__*/React.createElement("span", {
 
@@ -24346,7 +24442,7 @@ function ScalpingApp() {
 
           /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)' } }, "Total Closed: "),
 
-          /*#__PURE__*/React.createElement("b", null, `${boardData.closedCalls?.length || 13} Trades`)
+          /*#__PURE__*/React.createElement("b", null, `${Number(boardData.closedCallsTotal || (boardData.closedCalls || []).length)} Trades`)
 
         ),
 
@@ -24354,7 +24450,7 @@ function ScalpingApp() {
 
           /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)' } }, "Verified Win Rate: "),
 
-          /*#__PURE__*/React.createElement("b", { style: { color: '#059669' } }, "61.5%")
+          /*#__PURE__*/React.createElement("b", { style: { color: '#059669' } }, (liveOverall(boardData).winRate != null ? liveOverall(boardData).winRate + "%" : "-"))
 
         ),
 
@@ -24362,11 +24458,18 @@ function ScalpingApp() {
 
           /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)' } }, "Cumulative Expectancy: "),
 
-          /*#__PURE__*/React.createElement("b", { style: { color: '#2563eb' } }, "+11.92R")
+          /*#__PURE__*/React.createElement("b", { style: { color: '#2563eb' } }, (liveOverall(boardData).total > 0 ? (liveOverall(boardData).totalR >= 0 ? "+" : "") + liveOverall(boardData).totalR.toFixed(2) + "R" : "-"))
 
         ),
 
-        /*#__PURE__*/React.createElement("div", null,
+        
+            ...liveSideRows(boardData.liveSides).map((row) => /* @__PURE__ */ React.createElement(
+              "div",
+              { key: row.side },
+              /* @__PURE__ */ React.createElement("span", { style: { color: "var(--text-muted)" } }, row.side + ": "),
+              /* @__PURE__ */ React.createElement("b", { style: { color: row.color, fontSize: "11px" } }, row.text)
+            )),
+            /*#__PURE__*/React.createElement("div", null,
 
           /*#__PURE__*/React.createElement("span", { style: { color: 'var(--text-muted)' } }, "Friction Accounting: "),
 

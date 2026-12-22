@@ -1,0 +1,688 @@
+{
+  "phase": "PHASE 5A INDEPENDENT VALIDATION",
+  "generatedAt": "2026-10-03T16:05:23.778Z",
+  "mode": "discovery-diagnostic",
+  "costPct": 0.05,
+  "holdBars": 90,
+  "discoveryWindow": {
+    "from": "2026-09-28",
+    "to": "2026-10-01"
+  },
+  "discoverySessionsExcluded": [
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01"
+  ],
+  "allTapeSessions": [
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01"
+  ],
+  "validationSessions": [],
+  "corpusSymbols": 1028,
+  "frozenHashes": {
+    "engine": "90471e9ae616cd62",
+    "plannerConfig": "7a311fe0bc97b1d7",
+    "follow": "e4753e0fe896dd02"
+  },
+  "sessions": [
+    {
+      "day": "2026-09-28",
+      "characteristics": {
+        "date": "2026-09-28",
+        "volatilityRegime": "0.30-0.60%",
+        "medianEventAtrPct": 0.3986,
+        "capturedSymbols": 938,
+        "tapeQuality": {
+          "status": "clean",
+          "rawTickCount": 3623040,
+          "gaps": 5775,
+          "orderingViolations": 0,
+          "duplicateCandidates": 25737,
+          "malformedRows": 0,
+          "foreignDayTicks": 0
+        }
+      },
+      "alignment": {
+        "pass": true,
+        "blocker": null,
+        "gates": {
+          "A": true,
+          "G": true,
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true,
+          "F": true
+        }
+      },
+      "population": {
+        "armedEvents": 227,
+        "eventsWithUsableTape": 65,
+        "missingInsufficientTapeWindows": 162,
+        "inWindowSignals": 1,
+        "eligibleBaseline": 1,
+        "eligibleChange30": 0,
+        "baselineFills": 1,
+        "change30Fills": 0,
+        "rejectedByFollow": {
+          "baseline": 0,
+          "change30": 0
+        },
+        "baselineRefusedByPlanner": 2348,
+        "joinMisses": {
+          "baseline": 0,
+          "change30": 0
+        },
+        "triggerNotMet": {
+          "MICRO_NO_DATA": 1
+        },
+        "branchDisagreementInstances": 1,
+        "samePopulation": true,
+        "note": "branches differ only in the change30 trigger condition; eligible counts can differ by design"
+      },
+      "baseline": {
+        "metrics": {
+          "trades": 1,
+          "winPct": 0,
+          "sessionEndPct": 0,
+          "sessions": 1,
+          "grossPF": 0,
+          "netPF": 0,
+          "netR": -1.325887453846265,
+          "expectancyR": -1.325887453846265,
+          "medianR": -1.325887453846265,
+          "avgWinR": null,
+          "avgLossR": -1.325887453846265,
+          "t1Pct": 0,
+          "t2Pct": 0,
+          "stopPct": 100,
+          "expiredPct": 0,
+          "avgHoldBars": 1,
+          "maxDDR": 1.325887453846265,
+          "long": {
+            "trades": 1,
+            "winPct": 0,
+            "sessionEndPct": 0,
+            "sessions": 1,
+            "grossPF": 0,
+            "netPF": 0,
+            "netR": -1.325887453846265,
+            "expectancyR": -1.325887453846265,
+            "medianR": -1.325887453846265,
+            "avgWinR": null,
+            "avgLossR": -1.325887453846265,
+            "t1Pct": 0,
+            "t2Pct": 0,
+            "stopPct": 100,
+            "expiredPct": 0,
+            "avgHoldBars": 1,
+            "maxDDR": 1.325887453846265
+          },
+          "short": {
+            "trades": 0
+          },
+          "wins": 0,
+          "losses": 1,
+          "grossProfitR": 0,
+          "grossLossR": 1,
+          "avgRiskPct": 0.15342720135395918,
+          "avgRR1": 2.4346844037058237,
+          "avgRR2": 3.2479968132860866
+        },
+        "funnel": {
+          "armedEventsOnScopeDays": 227,
+          "signalsOnScopeDays": 1,
+          "signalsOutOfScope": 33,
+          "refusedByPlanner": {
+            "RR": 1872,
+            "STOP_TOO_WIDE": 370,
+            "EXTENSION": 106
+          },
+          "outsideEntryWindow": 0,
+          "joinMisses": 0,
+          "triggerNotMet": {},
+          "dedupSkipped": 0,
+          "fillVetoed": {},
+          "filled": 1,
+          "nullFollows": 0,
+          "eligible": 1
+        }
+      },
+      "change30": {
+        "metrics": {
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "grossProfitR": 0,
+          "grossLossR": 0,
+          "avgRiskPct": null,
+          "avgRR1": null,
+          "avgRR2": null
+        },
+        "funnel": {
+          "armedEventsOnScopeDays": 227,
+          "signalsOnScopeDays": 1,
+          "signalsOutOfScope": 33,
+          "refusedByPlanner": {
+            "RR": 1872,
+            "STOP_TOO_WIDE": 370,
+            "EXTENSION": 106
+          },
+          "outsideEntryWindow": 0,
+          "joinMisses": 0,
+          "triggerNotMet": {
+            "MICRO_NO_DATA": 1
+          },
+          "dedupSkipped": 0,
+          "fillVetoed": {},
+          "filled": 0,
+          "nullFollows": 0,
+          "eligible": 0
+        }
+      },
+      "trades": {
+        "baseline": [
+          {
+            "symbol": "HDFCSILVER",
+            "day": "2026-09-28",
+            "setup": "OF01",
+            "side": "LONG",
+            "time": "2026-09-28 09:23",
+            "eventTime": "2026-09-28 09:21",
+            "eventKey": "HDFCSILVER|2026-09-28|2026-09-28 09:21|OF01|LONG",
+            "change30": false,
+            "microMeasured": false,
+            "r": -1,
+            "outcome": "STOP",
+            "exitReason": "STOP",
+            "sessionEnded": false,
+            "barsHeld": 1,
+            "entry": 212.71,
+            "stop": 212.383645,
+            "t1": 213.50457142857144,
+            "t2": 213.77,
+            "rr1": 2.4346844037058237,
+            "rr2": 3.2479968132860866,
+            "riskPct": 0.15342720135395918,
+            "mfeR": 0.27577331433562097,
+            "maeR": 1.5933569272724477,
+            "entryDelayBars": 3,
+            "barsToTrigger": 2,
+            "locationType": "POC",
+            "volumeRatio": 2.137455275981438,
+            "atrPct": 0.31004783403202946,
+            "vwapDistPct": -0.05836057926439375,
+            "rangePosPct": 17.187499999999897
+          }
+        ],
+        "change30": []
+      }
+    },
+    {
+      "day": "2026-09-29",
+      "characteristics": {
+        "date": "2026-09-29",
+        "volatilityRegime": "0.30-0.60%",
+        "medianEventAtrPct": 0.4084,
+        "capturedSymbols": 967,
+        "tapeQuality": {
+          "status": "clean",
+          "rawTickCount": 4466164,
+          "gaps": 3773,
+          "orderingViolations": 0,
+          "duplicateCandidates": 23467,
+          "malformedRows": 0,
+          "foreignDayTicks": 0
+        }
+      },
+      "alignment": {
+        "pass": true,
+        "blocker": null,
+        "gates": {
+          "A": true,
+          "G": true,
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true,
+          "F": true
+        }
+      },
+      "population": {
+        "armedEvents": 368,
+        "eventsWithUsableTape": 130,
+        "missingInsufficientTapeWindows": 238,
+        "inWindowSignals": 3,
+        "eligibleBaseline": 3,
+        "eligibleChange30": 0,
+        "baselineFills": 2,
+        "change30Fills": 0,
+        "rejectedByFollow": {
+          "baseline": 1,
+          "change30": 0
+        },
+        "baselineRefusedByPlanner": 2348,
+        "joinMisses": {
+          "baseline": 0,
+          "change30": 0
+        },
+        "triggerNotMet": {
+          "MICRO_NO_DATA": 3
+        },
+        "branchDisagreementInstances": 2,
+        "samePopulation": true,
+        "note": "branches differ only in the change30 trigger condition; eligible counts can differ by design"
+      },
+      "baseline": {
+        "metrics": {
+          "trades": 2,
+          "winPct": 0,
+          "sessionEndPct": 0,
+          "sessions": 1,
+          "grossPF": 0,
+          "netPF": 0,
+          "netR": -2.4788566824729092,
+          "expectancyR": -1.2394283412364546,
+          "medianR": -1.2394283412364546,
+          "avgWinR": null,
+          "avgLossR": -1.2394283412364546,
+          "t1Pct": 0,
+          "t2Pct": 0,
+          "stopPct": 100,
+          "expiredPct": 0,
+          "avgHoldBars": 1.5,
+          "maxDDR": 2.4788566824729092,
+          "long": {
+            "trades": 2,
+            "winPct": 0,
+            "sessionEndPct": 0,
+            "sessions": 1,
+            "grossPF": 0,
+            "netPF": 0,
+            "netR": -2.4788566824729092,
+            "expectancyR": -1.2394283412364546,
+            "medianR": -1.2394283412364546,
+            "avgWinR": null,
+            "avgLossR": -1.2394283412364546,
+            "t1Pct": 0,
+            "t2Pct": 0,
+            "stopPct": 100,
+            "expiredPct": 0,
+            "avgHoldBars": 1.5,
+            "maxDDR": 2.4788566824729092
+          },
+          "short": {
+            "trades": 0
+          },
+          "wins": 0,
+          "losses": 2,
+          "grossProfitR": 0,
+          "grossLossR": 2,
+          "avgRiskPct": 0.2437565589054666,
+          "avgRR1": 2.7001082256601157,
+          "avgRR2": 2.8212168115228446
+        },
+        "funnel": {
+          "armedEventsOnScopeDays": 368,
+          "signalsOnScopeDays": 3,
+          "signalsOutOfScope": 31,
+          "refusedByPlanner": {
+            "RR": 1872,
+            "STOP_TOO_WIDE": 370,
+            "EXTENSION": 106
+          },
+          "outsideEntryWindow": 0,
+          "joinMisses": 0,
+          "triggerNotMet": {},
+          "dedupSkipped": 0,
+          "fillVetoed": {
+            "REFILL_RR": 1
+          },
+          "filled": 2,
+          "nullFollows": 0,
+          "eligible": 3
+        }
+      },
+      "change30": {
+        "metrics": {
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "grossProfitR": 0,
+          "grossLossR": 0,
+          "avgRiskPct": null,
+          "avgRR1": null,
+          "avgRR2": null
+        },
+        "funnel": {
+          "armedEventsOnScopeDays": 368,
+          "signalsOnScopeDays": 3,
+          "signalsOutOfScope": 31,
+          "refusedByPlanner": {
+            "RR": 1872,
+            "STOP_TOO_WIDE": 370,
+            "EXTENSION": 106
+          },
+          "outsideEntryWindow": 0,
+          "joinMisses": 0,
+          "triggerNotMet": {
+            "MICRO_NO_DATA": 3
+          },
+          "dedupSkipped": 0,
+          "fillVetoed": {},
+          "filled": 0,
+          "nullFollows": 0,
+          "eligible": 0
+        }
+      },
+      "trades": {
+        "baseline": [
+          {
+            "symbol": "HNDFDS",
+            "day": "2026-09-29",
+            "setup": "OF01",
+            "side": "LONG",
+            "time": "2026-09-29 09:30",
+            "eventTime": "2026-09-29 09:29",
+            "eventKey": "HNDFDS|2026-09-29|2026-09-29 09:29|OF01|LONG",
+            "change30": false,
+            "microMeasured": false,
+            "r": -1,
+            "outcome": "STOP",
+            "exitReason": "STOP",
+            "sessionEnded": false,
+            "barsHeld": 1,
+            "entry": 591.2,
+            "stop": 590.3044,
+            "t1": 594.0971428571428,
+            "t2": 594.2393078014185,
+            "rr1": 3.234862502392307,
+            "rr2": 3.3935995996183927,
+            "riskPct": 0.15148849797023992,
+            "mfeR": 2.009825815095843,
+            "maeR": 1.1165698972754965,
+            "entryDelayBars": 2,
+            "barsToTrigger": 1,
+            "locationType": "POC",
+            "volumeRatio": 1.9251187482537022,
+            "atrPct": 0.43864949126326025,
+            "vwapDistPct": -0.4357348575607545,
+            "rangePosPct": 9.090909090908733
+          },
+          {
+            "symbol": "SKFINDUS",
+            "day": "2026-09-29",
+            "setup": "OF03",
+            "side": "LONG",
+            "time": "2026-09-29 09:25",
+            "eventTime": "2026-09-29 09:24",
+            "eventKey": "SKFINDUS|2026-09-29|2026-09-29 09:24|OF03|LONG",
+            "change30": false,
+            "microMeasured": false,
+            "r": -1,
+            "outcome": "STOP",
+            "exitReason": "STOP",
+            "sessionEnded": false,
+            "barsHeld": 2,
+            "entry": 2762,
+            "stop": 2752.719,
+            "t1": 2782.09665,
+            "t2": 2782.8714285714286,
+            "rr1": 2.1653539489279243,
+            "rr2": 2.2488340234272965,
+            "riskPct": 0.3360246198406933,
+            "mfeR": 0.5387350501023627,
+            "maeR": 1.0882448012067627,
+            "entryDelayBars": 2,
+            "barsToTrigger": 1,
+            "locationType": "none",
+            "volumeRatio": 1.5736967823521146,
+            "atrPct": 0.6066741929135925,
+            "vwapDistPct": -0.7977555725657504,
+            "rangePosPct": 6.225374310480761
+          }
+        ],
+        "change30": []
+      }
+    },
+    {
+      "day": "2026-09-30",
+      "characteristics": {
+        "date": "2026-09-30",
+        "volatilityRegime": "0.30-0.60%",
+        "medianEventAtrPct": 0.4045,
+        "capturedSymbols": 1404,
+        "tapeQuality": {
+          "status": "reported-anomalies",
+          "rawTickCount": 5522980,
+          "gaps": 24647,
+          "orderingViolations": 0,
+          "duplicateCandidates": 19347,
+          "malformedRows": 0,
+          "foreignDayTicks": 7
+        }
+      },
+      "alignment": {
+        "pass": true,
+        "blocker": null,
+        "gates": {
+          "A": true,
+          "G": true,
+          "B": true,
+          "C": true,
+          "D": true,
+          "E": true,
+          "F": true
+        }
+      },
+      "population": {
+        "armedEvents": 190,
+        "eventsWithUsableTape": 146,
+        "missingInsufficientTapeWindows": 44,
+        "inWindowSignals": 0,
+        "eligibleBaseline": 0,
+        "eligibleChange30": 0,
+        "baselineFills": 0,
+        "change30Fills": 0,
+        "rejectedByFollow": {
+          "baseline": 0,
+          "change30": 0
+        },
+        "baselineRefusedByPlanner": 2348,
+        "joinMisses": {
+          "baseline": 0,
+          "change30": 0
+        },
+        "triggerNotMet": {},
+        "branchDisagreementInstances": 0,
+        "samePopulation": true,
+        "note": "branches differ only in the change30 trigger condition; eligible counts can differ by design"
+      },
+      "baseline": {
+        "metrics": {
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "grossProfitR": 0,
+          "grossLossR": 0,
+          "avgRiskPct": null,
+          "avgRR1": null,
+          "avgRR2": null
+        },
+        "funnel": {
+          "armedEventsOnScopeDays": 190,
+          "signalsOnScopeDays": 2,
+          "signalsOutOfScope": 32,
+          "refusedByPlanner": {
+            "RR": 1872,
+            "STOP_TOO_WIDE": 370,
+            "EXTENSION": 106
+          },
+          "outsideEntryWindow": 2,
+          "joinMisses": 0,
+          "triggerNotMet": {},
+          "dedupSkipped": 0,
+          "fillVetoed": {},
+          "filled": 0,
+          "nullFollows": 0,
+          "eligible": 0
+        }
+      },
+      "change30": {
+        "metrics": {
+          "trades": 0,
+          "wins": 0,
+          "losses": 0,
+          "grossProfitR": 0,
+          "grossLossR": 0,
+          "avgRiskPct": null,
+          "avgRR1": null,
+          "avgRR2": null
+        },
+        "funnel": {
+          "armedEventsOnScopeDays": 190,
+          "signalsOnScopeDays": 2,
+          "signalsOutOfScope": 32,
+          "refusedByPlanner": {
+            "RR": 1872,
+            "STOP_TOO_WIDE": 370,
+            "EXTENSION": 106
+          },
+          "outsideEntryWindow": 2,
+          "joinMisses": 0,
+          "triggerNotMet": {},
+          "dedupSkipped": 0,
+          "fillVetoed": {},
+          "filled": 0,
+          "nullFollows": 0,
+          "eligible": 0
+        }
+      },
+      "trades": {
+        "baseline": [],
+        "change30": []
+      }
+    }
+  ],
+  "aggregate": {
+    "baseline": {
+      "trades": 3,
+      "winPct": 0,
+      "sessionEndPct": 0,
+      "sessions": 2,
+      "grossPF": 0,
+      "netPF": 0,
+      "netR": -3.804744136319174,
+      "expectancyR": -1.2682480454397247,
+      "medianR": -1.325887453846265,
+      "avgWinR": null,
+      "avgLossR": -1.2682480454397247,
+      "t1Pct": 0,
+      "t2Pct": 0,
+      "stopPct": 100,
+      "expiredPct": 0,
+      "avgHoldBars": 1.3333333333333333,
+      "maxDDR": 3.804744136319174,
+      "long": {
+        "trades": 3,
+        "winPct": 0,
+        "sessionEndPct": 0,
+        "sessions": 2,
+        "grossPF": 0,
+        "netPF": 0,
+        "netR": -3.804744136319174,
+        "expectancyR": -1.2682480454397247,
+        "medianR": -1.325887453846265,
+        "avgWinR": null,
+        "avgLossR": -1.2682480454397247,
+        "t1Pct": 0,
+        "t2Pct": 0,
+        "stopPct": 100,
+        "expiredPct": 0,
+        "avgHoldBars": 1.3333333333333333,
+        "maxDDR": 3.804744136319174
+      },
+      "short": {
+        "trades": 0
+      },
+      "wins": 0,
+      "losses": 3,
+      "grossProfitR": 0,
+      "grossLossR": 3,
+      "avgRiskPct": 0.21364677305496413,
+      "avgRR1": 2.6116336183420183,
+      "avgRR2": 2.963476812110592
+    },
+    "change30": {
+      "trades": 0,
+      "wins": 0,
+      "losses": 0,
+      "grossProfitR": 0,
+      "grossLossR": 0,
+      "avgRiskPct": null,
+      "avgRR1": null,
+      "avgRR2": null
+    },
+    "sessionsBaselineBetter": 0,
+    "sessionsChange30Better": 0,
+    "sessionsTied": 3,
+    "tapeQualityFailures": 0,
+    "populationMismatches": 0
+  },
+  "acceptance": {
+    "perSession": [
+      {
+        "day": "2026-09-28",
+        "baselineNetPF": 0,
+        "baselineExpectancy": -1.325887453846265
+      },
+      {
+        "day": "2026-09-29",
+        "baselineNetPF": 0,
+        "baselineExpectancy": -1.2394283412364546
+      },
+      {
+        "day": "2026-09-30"
+      }
+    ],
+    "change30BetterSessions": 0,
+    "baselineBetterSessions": 0,
+    "tiedSessions": 3,
+    "conditions": {
+      "netPFImproves": false,
+      "expectancyImproves": false,
+      "multipleSessions": false,
+      "noPopulationMismatch": true,
+      "survivesCosts": true,
+      "walkForwardPending": true
+    },
+    "signReversal": false,
+    "reasons": [
+      "net PF does not improve over baseline",
+      "expectancy does not improve over baseline",
+      "improvement is not visible across multiple independent sessions",
+      "sample too small to decide (trades < 30)"
+    ]
+  },
+  "verdict": "DIAGNOSTIC-ONLY",
+  "phase6Allowed": false,
+  "diagnostic": true,
+  "sessionsRun": [
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01"
+  ],
+  "sessionsWithCorpus": [
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30"
+  ],
+  "sessionsWithoutCorpus": [
+    "2026-10-01"
+  ],
+  "reason": "Discovery sessions cannot validate change30 — this run only proves the machinery."
+}

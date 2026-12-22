@@ -1,0 +1,502 @@
+{
+  "generatedAt": "2026-10-03T11:18:44.901Z",
+  "costPct": 0.05,
+  "holdBars": 90,
+  "scope": {
+    "tapeDays": [
+      "2026-09-28",
+      "2026-09-29",
+      "2026-09-30",
+      "2026-10-01"
+    ],
+    "span": "2026-09-28..2026-10-01 (4 tape sessions)",
+    "symbols": 1028,
+    "entryWindow": "09:20–15:00 IST"
+  },
+  "authority": "backtest/follow.js — the only fill rules; no branch-specific execution anywhere",
+  "candidateDefinition": "change30 = backtest/eventMicro.js measure().triggers.change30, read from tape, never recomputed",
+  "tapeCoverage": {
+    "eventsMeasured": 341,
+    "eventsUnmeasured": 444
+  },
+  "branches": {
+    "baseline": {
+      "funnel": {
+        "armedEventsOnScopeDays": 785,
+        "signalsOnScopeDays": 6,
+        "signalsOutOfScope": 28,
+        "refusedByPlanner": {
+          "RR": 1872,
+          "STOP_TOO_WIDE": 370,
+          "EXTENSION": 106
+        },
+        "outsideEntryWindow": 2,
+        "joinMisses": 0,
+        "triggerNotMet": {},
+        "dedupSkipped": 0,
+        "fillVetoed": {
+          "REFILL_RR": 1
+        },
+        "filled": 3,
+        "nullFollows": 0,
+        "eligible": 4
+      },
+      "summary": {
+        "pooled": {
+          "trades": 3,
+          "winPct": 0,
+          "sessionEndPct": 0,
+          "sessions": 2,
+          "grossPF": 0,
+          "netPF": 0,
+          "netR": -3.804744136319174,
+          "expectancyR": -1.2682480454397247,
+          "medianR": -1.325887453846265,
+          "avgWinR": null,
+          "avgLossR": -1.2682480454397247,
+          "t1Pct": 0,
+          "t2Pct": 0,
+          "stopPct": 100,
+          "expiredPct": 0,
+          "avgHoldBars": 1.3333333333333333,
+          "maxDDR": 3.804744136319174,
+          "long": {
+            "trades": 3,
+            "winPct": 0,
+            "sessionEndPct": 0,
+            "sessions": 2,
+            "grossPF": 0,
+            "netPF": 0,
+            "netR": -3.804744136319174,
+            "expectancyR": -1.2682480454397247,
+            "medianR": -1.325887453846265,
+            "avgWinR": null,
+            "avgLossR": -1.2682480454397247,
+            "t1Pct": 0,
+            "t2Pct": 0,
+            "stopPct": 100,
+            "expiredPct": 0,
+            "avgHoldBars": 1.3333333333333333,
+            "maxDDR": 3.804744136319174
+          },
+          "short": {
+            "trades": 0
+          }
+        },
+        "medians": {
+          "mfeR": 0.5387350501023627,
+          "maeR": 1.1165698972754965,
+          "entryDelayBars": 2,
+          "riskPct": 0.15342720135395918,
+          "rr1": 2.4346844037058237,
+          "rr2": 3.2479968132860866,
+          "holdBars": 1
+        },
+        "bySession": {
+          "2026-09-28": {
+            "trades": 1,
+            "winPct": 0,
+            "sessionEndPct": 0,
+            "sessions": 1,
+            "grossPF": 0,
+            "netPF": 0,
+            "netR": -1.325887453846265,
+            "expectancyR": -1.325887453846265,
+            "medianR": -1.325887453846265,
+            "avgWinR": null,
+            "avgLossR": -1.325887453846265,
+            "t1Pct": 0,
+            "t2Pct": 0,
+            "stopPct": 100,
+            "expiredPct": 0,
+            "avgHoldBars": 1,
+            "maxDDR": 1.325887453846265,
+            "long": {
+              "trades": 1,
+              "winPct": 0,
+              "sessionEndPct": 0,
+              "sessions": 1,
+              "grossPF": 0,
+              "netPF": 0,
+              "netR": -1.325887453846265,
+              "expectancyR": -1.325887453846265,
+              "medianR": -1.325887453846265,
+              "avgWinR": null,
+              "avgLossR": -1.325887453846265,
+              "t1Pct": 0,
+              "t2Pct": 0,
+              "stopPct": 100,
+              "expiredPct": 0,
+              "avgHoldBars": 1,
+              "maxDDR": 1.325887453846265
+            },
+            "short": {
+              "trades": 0
+            }
+          },
+          "2026-09-29": {
+            "trades": 2,
+            "winPct": 0,
+            "sessionEndPct": 0,
+            "sessions": 1,
+            "grossPF": 0,
+            "netPF": 0,
+            "netR": -2.4788566824729092,
+            "expectancyR": -1.2394283412364546,
+            "medianR": -1.2394283412364546,
+            "avgWinR": null,
+            "avgLossR": -1.2394283412364546,
+            "t1Pct": 0,
+            "t2Pct": 0,
+            "stopPct": 100,
+            "expiredPct": 0,
+            "avgHoldBars": 1.5,
+            "maxDDR": 2.4788566824729092,
+            "long": {
+              "trades": 2,
+              "winPct": 0,
+              "sessionEndPct": 0,
+              "sessions": 1,
+              "grossPF": 0,
+              "netPF": 0,
+              "netR": -2.4788566824729092,
+              "expectancyR": -1.2394283412364546,
+              "medianR": -1.2394283412364546,
+              "avgWinR": null,
+              "avgLossR": -1.2394283412364546,
+              "t1Pct": 0,
+              "t2Pct": 0,
+              "stopPct": 100,
+              "expiredPct": 0,
+              "avgHoldBars": 1.5,
+              "maxDDR": 2.4788566824729092
+            },
+            "short": {
+              "trades": 0
+            }
+          }
+        },
+        "bySetup": {
+          "OF01": {
+            "trades": 2,
+            "winPct": 0,
+            "sessionEndPct": 0,
+            "sessions": 2,
+            "grossPF": 0,
+            "netPF": 0,
+            "netR": -2.6559455154809015,
+            "expectancyR": -1.3279727577404508,
+            "medianR": -1.3279727577404508,
+            "avgWinR": null,
+            "avgLossR": -1.3279727577404508,
+            "t1Pct": 0,
+            "t2Pct": 0,
+            "stopPct": 100,
+            "expiredPct": 0,
+            "avgHoldBars": 1,
+            "maxDDR": 2.6559455154809015,
+            "long": {
+              "trades": 2,
+              "winPct": 0,
+              "sessionEndPct": 0,
+              "sessions": 2,
+              "grossPF": 0,
+              "netPF": 0,
+              "netR": -2.6559455154809015,
+              "expectancyR": -1.3279727577404508,
+              "medianR": -1.3279727577404508,
+              "avgWinR": null,
+              "avgLossR": -1.3279727577404508,
+              "t1Pct": 0,
+              "t2Pct": 0,
+              "stopPct": 100,
+              "expiredPct": 0,
+              "avgHoldBars": 1,
+              "maxDDR": 2.6559455154809015
+            },
+            "short": {
+              "trades": 0
+            }
+          },
+          "OF03": {
+            "trades": 1,
+            "winPct": 0,
+            "sessionEndPct": 0,
+            "sessions": 1,
+            "grossPF": 0,
+            "netPF": 0,
+            "netR": -1.1487986208382726,
+            "expectancyR": -1.1487986208382726,
+            "medianR": -1.1487986208382726,
+            "avgWinR": null,
+            "avgLossR": -1.1487986208382726,
+            "t1Pct": 0,
+            "t2Pct": 0,
+            "stopPct": 100,
+            "expiredPct": 0,
+            "avgHoldBars": 2,
+            "maxDDR": 1.1487986208382726,
+            "long": {
+              "trades": 1,
+              "winPct": 0,
+              "sessionEndPct": 0,
+              "sessions": 1,
+              "grossPF": 0,
+              "netPF": 0,
+              "netR": -1.1487986208382726,
+              "expectancyR": -1.1487986208382726,
+              "medianR": -1.1487986208382726,
+              "avgWinR": null,
+              "avgLossR": -1.1487986208382726,
+              "t1Pct": 0,
+              "t2Pct": 0,
+              "stopPct": 100,
+              "expiredPct": 0,
+              "avgHoldBars": 2,
+              "maxDDR": 1.1487986208382726
+            },
+            "short": {
+              "trades": 0
+            }
+          }
+        },
+        "bySetupSide": {
+          "OF01 LONG": {
+            "trades": 2,
+            "winPct": 0,
+            "sessionEndPct": 0,
+            "sessions": 2,
+            "grossPF": 0,
+            "netPF": 0,
+            "netR": -2.6559455154809015,
+            "expectancyR": -1.3279727577404508,
+            "medianR": -1.3279727577404508,
+            "avgWinR": null,
+            "avgLossR": -1.3279727577404508,
+            "t1Pct": 0,
+            "t2Pct": 0,
+            "stopPct": 100,
+            "expiredPct": 0,
+            "avgHoldBars": 1,
+            "maxDDR": 2.6559455154809015,
+            "long": {
+              "trades": 2,
+              "winPct": 0,
+              "sessionEndPct": 0,
+              "sessions": 2,
+              "grossPF": 0,
+              "netPF": 0,
+              "netR": -2.6559455154809015,
+              "expectancyR": -1.3279727577404508,
+              "medianR": -1.3279727577404508,
+              "avgWinR": null,
+              "avgLossR": -1.3279727577404508,
+              "t1Pct": 0,
+              "t2Pct": 0,
+              "stopPct": 100,
+              "expiredPct": 0,
+              "avgHoldBars": 1,
+              "maxDDR": 2.6559455154809015
+            },
+            "short": {
+              "trades": 0
+            }
+          },
+          "OF01 SHORT": {
+            "trades": 0
+          },
+          "OF03 LONG": {
+            "trades": 1,
+            "winPct": 0,
+            "sessionEndPct": 0,
+            "sessions": 1,
+            "grossPF": 0,
+            "netPF": 0,
+            "netR": -1.1487986208382726,
+            "expectancyR": -1.1487986208382726,
+            "medianR": -1.1487986208382726,
+            "avgWinR": null,
+            "avgLossR": -1.1487986208382726,
+            "t1Pct": 0,
+            "t2Pct": 0,
+            "stopPct": 100,
+            "expiredPct": 0,
+            "avgHoldBars": 2,
+            "maxDDR": 1.1487986208382726,
+            "long": {
+              "trades": 1,
+              "winPct": 0,
+              "sessionEndPct": 0,
+              "sessions": 1,
+              "grossPF": 0,
+              "netPF": 0,
+              "netR": -1.1487986208382726,
+              "expectancyR": -1.1487986208382726,
+              "medianR": -1.1487986208382726,
+              "avgWinR": null,
+              "avgLossR": -1.1487986208382726,
+              "t1Pct": 0,
+              "t2Pct": 0,
+              "stopPct": 100,
+              "expiredPct": 0,
+              "avgHoldBars": 2,
+              "maxDDR": 1.1487986208382726
+            },
+            "short": {
+              "trades": 0
+            }
+          },
+          "OF03 SHORT": {
+            "trades": 0
+          }
+        }
+      },
+      "trades": [
+        {
+          "symbol": "HDFCSILVER",
+          "day": "2026-09-28",
+          "setup": "OF01",
+          "side": "LONG",
+          "time": "2026-09-28 09:23",
+          "eventTime": "2026-09-28 09:21",
+          "eventKey": "HDFCSILVER|2026-09-28|2026-09-28 09:21|OF01|LONG",
+          "change30": false,
+          "microMeasured": false,
+          "r": -1,
+          "outcome": "STOP",
+          "exitReason": "STOP",
+          "sessionEnded": false,
+          "barsHeld": 1,
+          "entry": 212.71,
+          "stop": 212.383645,
+          "t1": 213.50457142857144,
+          "t2": 213.77,
+          "rr1": 2.4346844037058237,
+          "rr2": 3.2479968132860866,
+          "riskPct": 0.15342720135395918,
+          "mfeR": 0.27577331433562097,
+          "maeR": 1.5933569272724477,
+          "entryDelayBars": 3,
+          "barsToTrigger": 2,
+          "locationType": "POC",
+          "volumeRatio": 2.137455275981438,
+          "atrPct": 0.31004783403202946,
+          "vwapDistPct": -0.05836057926439375,
+          "rangePosPct": 17.187499999999897
+        },
+        {
+          "symbol": "HNDFDS",
+          "day": "2026-09-29",
+          "setup": "OF01",
+          "side": "LONG",
+          "time": "2026-09-29 09:30",
+          "eventTime": "2026-09-29 09:29",
+          "eventKey": "HNDFDS|2026-09-29|2026-09-29 09:29|OF01|LONG",
+          "change30": false,
+          "microMeasured": false,
+          "r": -1,
+          "outcome": "STOP",
+          "exitReason": "STOP",
+          "sessionEnded": false,
+          "barsHeld": 1,
+          "entry": 591.2,
+          "stop": 590.3044,
+          "t1": 594.0971428571428,
+          "t2": 594.2393078014185,
+          "rr1": 3.234862502392307,
+          "rr2": 3.3935995996183927,
+          "riskPct": 0.15148849797023992,
+          "mfeR": 2.009825815095843,
+          "maeR": 1.1165698972754965,
+          "entryDelayBars": 2,
+          "barsToTrigger": 1,
+          "locationType": "POC",
+          "volumeRatio": 1.9251187482537022,
+          "atrPct": 0.43864949126326025,
+          "vwapDistPct": -0.4357348575607545,
+          "rangePosPct": 9.090909090908733
+        },
+        {
+          "symbol": "SKFINDUS",
+          "day": "2026-09-29",
+          "setup": "OF03",
+          "side": "LONG",
+          "time": "2026-09-29 09:25",
+          "eventTime": "2026-09-29 09:24",
+          "eventKey": "SKFINDUS|2026-09-29|2026-09-29 09:24|OF03|LONG",
+          "change30": false,
+          "microMeasured": false,
+          "r": -1,
+          "outcome": "STOP",
+          "exitReason": "STOP",
+          "sessionEnded": false,
+          "barsHeld": 2,
+          "entry": 2762,
+          "stop": 2752.719,
+          "t1": 2782.09665,
+          "t2": 2782.8714285714286,
+          "rr1": 2.1653539489279243,
+          "rr2": 2.2488340234272965,
+          "riskPct": 0.3360246198406933,
+          "mfeR": 0.5387350501023627,
+          "maeR": 1.0882448012067627,
+          "entryDelayBars": 2,
+          "barsToTrigger": 1,
+          "locationType": "none",
+          "volumeRatio": 1.5736967823521146,
+          "atrPct": 0.6066741929135925,
+          "vwapDistPct": -0.7977555725657504,
+          "rangePosPct": 6.225374310480761
+        }
+      ]
+    },
+    "change30": {
+      "funnel": {
+        "armedEventsOnScopeDays": 785,
+        "signalsOnScopeDays": 6,
+        "signalsOutOfScope": 28,
+        "refusedByPlanner": {
+          "RR": 1872,
+          "STOP_TOO_WIDE": 370,
+          "EXTENSION": 106
+        },
+        "outsideEntryWindow": 2,
+        "joinMisses": 0,
+        "triggerNotMet": {
+          "MICRO_NO_DATA": 4
+        },
+        "dedupSkipped": 0,
+        "fillVetoed": {},
+        "filled": 0,
+        "nullFollows": 0,
+        "eligible": 0
+      },
+      "summary": {
+        "pooled": {
+          "trades": 0
+        },
+        "medians": {
+          "mfeR": null,
+          "maeR": null,
+          "entryDelayBars": null,
+          "riskPct": null,
+          "rr1": null,
+          "rr2": null,
+          "holdBars": null
+        },
+        "bySession": {},
+        "bySetup": {},
+        "bySetupSide": {}
+      },
+      "trades": []
+    }
+  },
+  "overlap": {
+    "identicalTradeInstances": 0,
+    "daysBoth": 0,
+    "daysBaselineOnly": 2,
+    "daysChange30Only": 0
+  },
+  "determinismCheck": true,
+  "caveat": "discovery sessions — bookkeeping, not validation; change30 remains a RESEARCH CANDIDATE"
+}

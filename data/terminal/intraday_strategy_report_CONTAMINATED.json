@@ -1,0 +1,531 @@
+{
+ "generatedAt": "2026-10-05T17:28:59.886Z",
+ "history": {
+  "symbols": 1028,
+  "broadSessions": 22,
+  "from": "2026-08-31",
+  "to": "2026-09-30",
+  "split": {
+   "build": 13,
+   "validate": 4,
+   "final": 5
+  }
+ },
+ "costPct": 0.07,
+ "minTrades": 200,
+ "minFinalPF": 1.2,
+ "results": [
+  {
+   "key": "gap_and_go",
+   "name": "Gap-and-go",
+   "logic": "Open gap 0.5-1.5% above prev close, holds above VWAP; break of the first 15m high with 1.5x volume; 2R target.",
+   "trades": 16178,
+   "build": {
+    "trades": 8570,
+    "winPct": 40,
+    "avgWinPct": 1.461,
+    "avgLossPct": -0.929,
+    "expectancyPct": 0.0278,
+    "netPct": 238.2,
+    "profitFactor": 1.05,
+    "maxDayShare": 0.207,
+    "maxSymbolShare": 0.066
+   },
+   "validate": {
+    "trades": 5404,
+    "winPct": 41.8,
+    "avgWinPct": 1.114,
+    "avgLossPct": -0.797,
+    "expectancyPct": 0.0012,
+    "netPct": 6.7,
+    "profitFactor": 1.003,
+    "maxDayShare": 0.325,
+    "maxSymbolShare": 0.071
+   },
+   "final": {
+    "trades": 2204,
+    "winPct": 36.5,
+    "avgWinPct": 1.245,
+    "avgLossPct": -1.111,
+    "expectancyPct": -0.2503,
+    "netPct": -551.6,
+    "profitFactor": 0.645,
+    "maxDayShare": 0.521,
+    "maxSymbolShare": 0.105
+   },
+   "overall": {
+    "trades": 16178,
+    "winPct": 40.1,
+    "avgWinPct": 1.314,
+    "avgLossPct": -0.913,
+    "expectancyPct": -0.019,
+    "netPct": -306.7,
+    "profitFactor": 0.965,
+    "maxDayShare": 0.122,
+    "maxSymbolShare": 0.039
+   },
+   "costSensitivity": {
+    "0.03": 0.021,
+    "0.07": -0.019,
+    "0.1": -0.049
+   },
+   "passed": false
+  },
+  {
+   "key": "vwap_mean_reversion",
+   "name": "VWAP mean reversion",
+   "logic": "Price stretched >1 ATR from VWAP, RSI(14) extreme, then a reversal candle back toward VWAP; target VWAP.",
+   "trades": 515806,
+   "build": {
+    "trades": 301406,
+    "winPct": 54.4,
+    "avgWinPct": 0.581,
+    "avgLossPct": -0.781,
+    "expectancyPct": -0.0398,
+    "netPct": -11999.7,
+    "profitFactor": 0.888,
+    "maxDayShare": 0.12,
+    "maxSymbolShare": 0.036
+   },
+   "validate": {
+    "trades": 88794,
+    "winPct": 54,
+    "avgWinPct": 0.514,
+    "avgLossPct": -0.712,
+    "expectancyPct": -0.05,
+    "netPct": -4439.2,
+    "profitFactor": 0.847,
+    "maxDayShare": 0.275,
+    "maxSymbolShare": 0.005
+   },
+   "final": {
+    "trades": 125606,
+    "winPct": 56.6,
+    "avgWinPct": 0.561,
+    "avgLossPct": -0.745,
+    "expectancyPct": -0.0055,
+    "netPct": -688.7,
+    "profitFactor": 0.983,
+    "maxDayShare": 0.264,
+    "maxSymbolShare": 0.007
+   },
+   "overall": {
+    "trades": 515806,
+    "winPct": 54.9,
+    "avgWinPct": 0.565,
+    "avgLossPct": -0.76,
+    "expectancyPct": -0.0332,
+    "netPct": -17127.6,
+    "profitFactor": 0.903,
+    "maxDayShare": 0.072,
+    "maxSymbolShare": 0.023
+   },
+   "costSensitivity": {
+    "0.03": 0.0068,
+    "0.07": -0.0332,
+    "0.1": -0.0632
+   },
+   "passed": false
+  },
+  {
+   "key": "bollinger_rsi_reversal",
+   "name": "Bollinger + RSI reversal",
+   "logic": "Close pierces a 2SD Bollinger band with RSI>70 (short) or RSI<30 (long); exit at the middle band.",
+   "trades": 268090,
+   "build": {
+    "trades": 156310,
+    "winPct": 53.8,
+    "avgWinPct": 0.319,
+    "avgLossPct": -0.488,
+    "expectancyPct": -0.0539,
+    "netPct": -8421.9,
+    "profitFactor": 0.761,
+    "maxDayShare": 0.091,
+    "maxSymbolShare": 0.006
+   },
+   "validate": {
+    "trades": 47733,
+    "winPct": 54.6,
+    "avgWinPct": 0.316,
+    "avgLossPct": -0.474,
+    "expectancyPct": -0.043,
+    "netPct": -2051.8,
+    "profitFactor": 0.801,
+    "maxDayShare": 0.296,
+    "maxSymbolShare": 0.005
+   },
+   "final": {
+    "trades": 64047,
+    "winPct": 52.3,
+    "avgWinPct": 0.325,
+    "avgLossPct": -0.46,
+    "expectancyPct": -0.0489,
+    "netPct": -3129.7,
+    "profitFactor": 0.777,
+    "maxDayShare": 0.22,
+    "maxSymbolShare": 0.006
+   },
+   "overall": {
+    "trades": 268090,
+    "winPct": 53.6,
+    "avgWinPct": 0.32,
+    "avgLossPct": -0.479,
+    "expectancyPct": -0.0507,
+    "netPct": -13603.3,
+    "profitFactor": 0.772,
+    "maxDayShare": 0.053,
+    "maxSymbolShare": 0.004
+   },
+   "costSensitivity": {
+    "0.03": -0.0107,
+    "0.07": -0.0507,
+    "0.1": -0.0807
+   },
+   "passed": false
+  },
+  {
+   "key": "50_ema_overextension_reversal",
+   "name": "50 EMA overextension reversal",
+   "logic": "ADX<18, price >2 ATR from EMA50, RSI>75 (short) / <25 (long), reversal candle; exit at EMA20.",
+   "trades": 8290,
+   "build": {
+    "trades": 4734,
+    "winPct": 56.3,
+    "avgWinPct": 0.365,
+    "avgLossPct": -0.61,
+    "expectancyPct": -0.0616,
+    "netPct": -291.8,
+    "profitFactor": 0.769,
+    "maxDayShare": 0.105,
+    "maxSymbolShare": 0.012
+   },
+   "validate": {
+    "trades": 1498,
+    "winPct": 57.9,
+    "avgWinPct": 0.348,
+    "avgLossPct": -0.57,
+    "expectancyPct": -0.0383,
+    "netPct": -57.4,
+    "profitFactor": 0.84,
+    "maxDayShare": 0.343,
+    "maxSymbolShare": 0.028
+   },
+   "final": {
+    "trades": 2058,
+    "winPct": 52.8,
+    "avgWinPct": 0.375,
+    "avgLossPct": -0.533,
+    "expectancyPct": -0.0536,
+    "netPct": -110.4,
+    "profitFactor": 0.787,
+    "maxDayShare": 0.229,
+    "maxSymbolShare": 0.014
+   },
+   "overall": {
+    "trades": 8290,
+    "winPct": 55.7,
+    "avgWinPct": 0.364,
+    "avgLossPct": -0.583,
+    "expectancyPct": -0.0554,
+    "netPct": -459.6,
+    "profitFactor": 0.785,
+    "maxDayShare": 0.062,
+    "maxSymbolShare": 0.007
+   },
+   "costSensitivity": {
+    "0.03": -0.0154,
+    "0.07": -0.0554,
+    "0.1": -0.0854
+   },
+   "passed": false
+  },
+  {
+   "key": "gap_fade_to_vwap",
+   "name": "Gap fade to VWAP",
+   "logic": "Gap up >1% fails below prev-day high, 3m candle closes below VWAP; short to VWAP.",
+   "trades": 130158,
+   "build": {
+    "trades": 77740,
+    "winPct": 21.1,
+    "avgWinPct": 0.115,
+    "avgLossPct": -0.113,
+    "expectancyPct": -0.0647,
+    "netPct": -5032.2,
+    "profitFactor": 0.273,
+    "maxDayShare": 0.191,
+    "maxSymbolShare": 0.017
+   },
+   "validate": {
+    "trades": 27491,
+    "winPct": 19.1,
+    "avgWinPct": 0.1,
+    "avgLossPct": -0.104,
+    "expectancyPct": -0.0654,
+    "netPct": -1798,
+    "profitFactor": 0.226,
+    "maxDayShare": 0.302,
+    "maxSymbolShare": 0.025
+   },
+   "final": {
+    "trades": 24927,
+    "winPct": 21.2,
+    "avgWinPct": 0.115,
+    "avgLossPct": -0.112,
+    "expectancyPct": -0.0637,
+    "netPct": -1588.5,
+    "profitFactor": 0.277,
+    "maxDayShare": 0.307,
+    "maxSymbolShare": 0.04
+   },
+   "overall": {
+    "trades": 130158,
+    "winPct": 20.7,
+    "avgWinPct": 0.112,
+    "avgLossPct": -0.111,
+    "expectancyPct": -0.0647,
+    "netPct": -8418.8,
+    "profitFactor": 0.264,
+    "maxDayShare": 0.119,
+    "maxSymbolShare": 0.014
+   },
+   "costSensitivity": {
+    "0.03": -0.0247,
+    "0.07": -0.0647,
+    "0.1": -0.0947
+   },
+   "passed": false
+  },
+  {
+   "key": "bollinger_squeeze_breakout",
+   "name": "Bollinger squeeze breakout",
+   "logic": "Band width in the lowest decile of the last 50 bars (squeeze), then close outside the band with volume.",
+   "trades": 32997,
+   "build": {
+    "trades": 19412,
+    "winPct": 29.7,
+    "avgWinPct": 0.367,
+    "avgLossPct": -0.257,
+    "expectancyPct": -0.0712,
+    "netPct": -1381.8,
+    "profitFactor": 0.605,
+    "maxDayShare": 0.122,
+    "maxSymbolShare": 0.007
+   },
+   "validate": {
+    "trades": 6201,
+    "winPct": 28.2,
+    "avgWinPct": 0.328,
+    "avgLossPct": -0.242,
+    "expectancyPct": -0.0812,
+    "netPct": -503.3,
+    "profitFactor": 0.533,
+    "maxDayShare": 0.289,
+    "maxSymbolShare": 0.013
+   },
+   "final": {
+    "trades": 7384,
+    "winPct": 30.1,
+    "avgWinPct": 0.359,
+    "avgLossPct": -0.263,
+    "expectancyPct": -0.0754,
+    "netPct": -556.8,
+    "profitFactor": 0.59,
+    "maxDayShare": 0.218,
+    "maxSymbolShare": 0.01
+   },
+   "overall": {
+    "trades": 32997,
+    "winPct": 29.5,
+    "avgWinPct": 0.359,
+    "avgLossPct": -0.255,
+    "expectancyPct": -0.074,
+    "netPct": -2441.8,
+    "profitFactor": 0.589,
+    "maxDayShare": 0.074,
+    "maxSymbolShare": 0.005
+   },
+   "costSensitivity": {
+    "0.03": -0.034,
+    "0.07": -0.074,
+    "0.1": -0.104
+   },
+   "passed": false
+  },
+  {
+   "key": "rsi_pullback_continuation",
+   "name": "RSI pullback continuation",
+   "logic": "Trend up (EMA20>EMA50), pullback RSI(7) crosses back above 45 with price above VWAP; target 1.5R.",
+   "trades": 428946,
+   "build": {
+    "trades": 256030,
+    "winPct": 35.3,
+    "avgWinPct": 0.246,
+    "avgLossPct": -0.253,
+    "expectancyPct": -0.0767,
+    "netPct": -19624.8,
+    "profitFactor": 0.531,
+    "maxDayShare": 0.12,
+    "maxSymbolShare": 0.003
+   },
+   "validate": {
+    "trades": 79032,
+    "winPct": 34.5,
+    "avgWinPct": 0.23,
+    "avgLossPct": -0.239,
+    "expectancyPct": -0.0773,
+    "netPct": -6107.3,
+    "profitFactor": 0.506,
+    "maxDayShare": 0.255,
+    "maxSymbolShare": 0.006
+   },
+   "final": {
+    "trades": 93884,
+    "winPct": 36,
+    "avgWinPct": 0.249,
+    "avgLossPct": -0.255,
+    "expectancyPct": -0.0737,
+    "netPct": -6919.8,
+    "profitFactor": 0.549,
+    "maxDayShare": 0.226,
+    "maxSymbolShare": 0.005
+   },
+   "overall": {
+    "trades": 428946,
+    "winPct": 35.3,
+    "avgWinPct": 0.244,
+    "avgLossPct": -0.251,
+    "expectancyPct": -0.0761,
+    "netPct": -32651.9,
+    "profitFactor": 0.531,
+    "maxDayShare": 0.072,
+    "maxSymbolShare": 0.003
+   },
+   "costSensitivity": {
+    "0.03": -0.0361,
+    "0.07": -0.0761,
+    "0.1": -0.1061
+   },
+   "passed": false
+  },
+  {
+   "key": "opening_range_breakout",
+   "name": "Opening-range breakout",
+   "logic": "First 15m high/low breaks with volume 1.5x normal; target 2R from the opening-range width.",
+   "trades": 70614,
+   "build": {
+    "trades": 42702,
+    "winPct": 43,
+    "avgWinPct": 0.946,
+    "avgLossPct": -0.86,
+    "expectancyPct": -0.0841,
+    "netPct": -3591.4,
+    "profitFactor": 0.829,
+    "maxDayShare": 0.11,
+    "maxSymbolShare": 0.013
+   },
+   "validate": {
+    "trades": 12832,
+    "winPct": 43.6,
+    "avgWinPct": 0.873,
+    "avgLossPct": -0.78,
+    "expectancyPct": -0.0597,
+    "netPct": -765.8,
+    "profitFactor": 0.864,
+    "maxDayShare": 0.274,
+    "maxSymbolShare": 0.025
+   },
+   "final": {
+    "trades": 15080,
+    "winPct": 43.2,
+    "avgWinPct": 0.917,
+    "avgLossPct": -0.866,
+    "expectancyPct": -0.0962,
+    "netPct": -1450.8,
+    "profitFactor": 0.804,
+    "maxDayShare": 0.332,
+    "maxSymbolShare": 0.013
+   },
+   "overall": {
+    "trades": 70614,
+    "winPct": 43.1,
+    "avgWinPct": 0.926,
+    "avgLossPct": -0.847,
+    "expectancyPct": -0.0823,
+    "netPct": -5808,
+    "profitFactor": 0.829,
+    "maxDayShare": 0.07,
+    "maxSymbolShare": 0.008
+   },
+   "costSensitivity": {
+    "0.03": -0.0423,
+    "0.07": -0.0823,
+    "0.1": -0.1123
+   },
+   "passed": false
+  },
+  {
+   "key": "prior_day_high_low_breakout",
+   "name": "Prior-day high/low breakout",
+   "logic": "Break of the previous day high (long) / low (short) with 1.5x volume; stop at the level, 2R target.",
+   "trades": 391448,
+   "build": {
+    "trades": 235606,
+    "winPct": 32.7,
+    "avgWinPct": 0.771,
+    "avgLossPct": -0.659,
+    "expectancyPct": -0.1913,
+    "netPct": -45067.3,
+    "profitFactor": 0.569,
+    "maxDayShare": 0.208,
+    "maxSymbolShare": 0.006
+   },
+   "validate": {
+    "trades": 62828,
+    "winPct": 35.6,
+    "avgWinPct": 0.788,
+    "avgLossPct": -0.612,
+    "expectancyPct": -0.1136,
+    "netPct": -7139.3,
+    "profitFactor": 0.712,
+    "maxDayShare": 0.348,
+    "maxSymbolShare": 0.015
+   },
+   "final": {
+    "trades": 93014,
+    "winPct": 36.1,
+    "avgWinPct": 0.716,
+    "avgLossPct": -0.621,
+    "expectancyPct": -0.1373,
+    "netPct": -12770.2,
+    "profitFactor": 0.654,
+    "maxDayShare": 0.271,
+    "maxSymbolShare": 0.016
+   },
+   "overall": {
+    "trades": 391448,
+    "winPct": 34,
+    "avgWinPct": 0.76,
+    "avgLossPct": -0.643,
+    "expectancyPct": -0.166,
+    "netPct": -64976.8,
+    "profitFactor": 0.609,
+    "maxDayShare": 0.122,
+    "maxSymbolShare": 0.005
+   },
+   "costSensitivity": {
+    "0.03": -0.126,
+    "0.07": -0.166,
+    "0.1": -0.196
+   },
+   "passed": false
+  }
+ ],
+ "contamination": {
+  "finalRead": true,
+  "validationOrFinalSessionsRead": true,
+  "sessionsRead": "2026-08-31..2026-09-30 (includes all five SEALED dates and the whole FINAL period)",
+  "why": "Session selection used \"every 1m session with >=800 symbols\", which on this corpus is exactly the FINAL month. No DataGate was consulted, so a LEARNING sweep read burned test data.",
+  "status": "DESCRIPTIVE ONLY \u2014 not a valid validation/final result. Superseded by the gate-compliant LEARNING-only run in intraday_strategy_report.json.",
+  "markedAt": "2026-10-05"
+ }
+}

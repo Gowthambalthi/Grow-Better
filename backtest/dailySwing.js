@@ -13,17 +13,32 @@ const ROOT = path.resolve(__dirname, '..');
 const { T } = require('../strategy-core/indicators');
 const daily = require('../strategy-core/dailyBars');
 
-const ENGINES = [
-  // The active catalogue lives in strategies/mine/archive/ after the Strategy Blueprint
-  // reorganisation; the harness keeps running them from there so the historical numbers
-  // stay reproducible.
-  { key: 'GROW', mod: require('../strategies/mine/archive/consolidatedSwingBreakout') },
-  { key: 'CODEX', mod: require('../strategies/mine/archive/institutionalSwingBreakout') },
-  { key: 'SWING', mod: require('../strategies/mine/archive/gbUltraStrictSwing') },
-  { key: 'SWPT', mod: require('../strategies/ai/swingPullbackInTrend') },
-  { key: 'GROW_IMPROVED', mod: require('../strategies/mine/archive/growSwingBreakoutImproved') },
-  { key: 'GROW_BREAKOUT_RETEST', mod: require('../strategies/mine/archive/growBreakoutRetest') },
+// The catalogue this harness knows about. `strategies/mine/archive/` was emptied when the
+// Grow18 artefacts were deleted on 2026-11-01, and a hard `require` of a file that is no longer
+// there crashed the whole harness before it could measure the engines that DO exist - which is
+// why nothing on the daily side had been re-run since. A missing module is now named and skipped,
+// never silently, and the run still produces the numbers for what is present.
+const CANDIDATES = [
+  { key: 'GROW', file: '../strategies/mine/archive/consolidatedSwingBreakout' },
+  { key: 'CODEX', file: '../strategies/mine/archive/institutionalSwingBreakout' },
+  { key: 'SWING', file: '../strategies/mine/archive/gbUltraStrictSwing' },
+  { key: 'SWPT', file: '../strategies/ai/swingPullbackInTrend' },
+  { key: 'GROW_IMPROVED', file: '../strategies/mine/archive/growSwingBreakoutImproved' },
+  { key: 'GROW_BREAKOUT_RETEST', file: '../strategies/mine/archive/growBreakoutRetest' },
 ];
+const ENGINES = [];
+const MISSING_ENGINES = [];
+for (const c of CANDIDATES) {
+  try { ENGINES.push({ key: c.key, mod: require(c.file) }); }
+  catch (_) { MISSING_ENGINES.push(c.key + ' (' + c.file + ')'); }
+}
+if (MISSING_ENGINES.length) {
+  console.log('not measured - strategy module no longer exists: ' + MISSING_ENGINES.join(', '));
+}
+if (!ENGINES.length) {
+  console.error('no strategy module on the daily catalogue could be loaded - nothing to measure');
+  process.exit(2);
+}
 
 const argv = process.argv.slice(2);
 const arg = (name, dflt) => {

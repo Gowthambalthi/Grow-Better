@@ -34,9 +34,9 @@
    * Analyze / F&O / Trade. The satellite pages carry this rail, so clicking one
    * of these opens that section of the app. */
   var PAGES = [
-    { id: "home", label: "Dashboard", href: "/dashboard", icon: "grid" },
     { id: "core-strategies", label: "3 Core Strategies", href: "/board.html", icon: "bolt" },
     { id: "strategy-history", label: "Strategy History", href: "/strategy-history.html", icon: "history" },
+    { id: "news", label: "News & Events", href: "/news.html", icon: "news" },
     { id: "portfolio-board", label: "Portfolio (GrowBetter)", href: "/board.html#portfolio", icon: "arrows" },
     { id: "orders-board", label: "Orders", href: "/board.html#orders", icon: "list" },
     { id: "positions-board", label: "Positions", href: "/board.html#positions", icon: "candles" },

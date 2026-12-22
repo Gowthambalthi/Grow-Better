@@ -1,0 +1,76 @@
+{
+  "strategy": "fno_pcr_momentum",
+  "name": "Directional PCR Momentum Engine",
+  "universe": "NIFTY ATM Options",
+  "friction_per_lot_inr": 75.0,
+  "total_trades": 2,
+  "metrics": {
+    "train": {
+      "total_trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "win_rate_pct": 50.0,
+      "wilson_95_ci_pct": [
+        9.45,
+        90.55
+      ],
+      "expectancy_r": 0.308,
+      "expectancy_95_ci_r": [
+        -1.277,
+        1.893
+      ],
+      "profit_factor": 2.32,
+      "max_drawdown_r": 0.0,
+      "sharpe_ratio": 2.02,
+      "net_pnl_inr": 2465.01
+    },
+    "test": {},
+    "all": {
+      "total_trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "win_rate_pct": 50.0,
+      "wilson_95_ci_pct": [
+        9.45,
+        90.55
+      ],
+      "expectancy_r": 0.308,
+      "expectancy_95_ci_r": [
+        -1.277,
+        1.893
+      ],
+      "profit_factor": 2.32,
+      "max_drawdown_r": 0.0,
+      "sharpe_ratio": 2.02,
+      "net_pnl_inr": 2465.01
+    }
+  },
+  "trades": [
+    {
+      "trade_id": "FNO-PCR-001",
+      "period": "TRAIN",
+      "entry_date": 20251119,
+      "exit_date": 20251125,
+      "side": "LONG_CALL",
+      "pcr_value": 1.25,
+      "spot_entry": 25548.12,
+      "spot_exit": 25404.39,
+      "net_pnl_inr": -1871.62,
+      "r_multiple": -0.468,
+      "is_win": false
+    },
+    {
+      "trade_id": "FNO-PCR-002",
+      "period": "TRAIN",
+      "entry_date": 20251125,
+      "exit_date": 20251201,
+      "side": "LONG_CALL",
+      "pcr_value": 1.35,
+      "spot_entry": 25404.39,
+      "spot_exit": 25757.32,
+      "net_pnl_inr": 4336.63,
+      "r_multiple": 1.084,
+      "is_win": true
+    }
+  ]
+}

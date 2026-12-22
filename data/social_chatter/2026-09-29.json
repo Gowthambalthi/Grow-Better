@@ -1,0 +1,275 @@
+{
+ "at": "2026-09-30T03:55:03.884Z",
+ "day": "2026-09-29",
+ "window": {
+  "from": "2026-09-28 15:30",
+  "to": "2026-09-29 09:15"
+ },
+ "sources": [
+  "news",
+  "telegram",
+  "reddit",
+  "stocktwits",
+  "finnhub",
+  "youtube"
+ ],
+ "posts": 18,
+ "symbols": [
+  {
+   "symbol": "IRFC",
+   "mentions": 3,
+   "distinctAuthors": 2,
+   "sources": {
+    "news-rss": 3
+   },
+   "newsMentions": 3,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-28 20:00",
+   "lastAt": "2026-09-29 08:25",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-28 20:00",
+     "text": "Top stocks in focus today: Investors must watch HCL Tech, NCC, IRFC, Power Mech shares on Tue, 29 Sept | Triggers"
+    },
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-28 20:00",
+     "text": "Top stocks in focus today: Investors must watch HCL Tech, NCC, IRFC, Power Mech shares on Tue, 29 Sept | Triggers"
+    },
+    {
+     "source": "news-rss",
+     "author": "Business Today",
+     "at": "2026-09-29 08:25",
+     "text": "IRFC shares in focus after Rs 4,200 cr term loan agreement with DVC; stock down 38% in YTD"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "DCI",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-29 06:24",
+   "lastAt": "2026-09-29 06:24",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "simplywall.st",
+     "at": "2026-09-29 06:24",
+     "text": "Do DC Infotech and Communication's (NSE:DCI) Earnings Warrant Your Attention?"
+    }
+   ],
+   "move": {
+    "symbol": "DCI",
+    "day": "2026-09-29",
+    "open": 328.1,
+    "m5": 1.554,
+    "adj5": 1.761,
+    "m15": 1.859,
+    "adj15": 2.254,
+    "m30": 1.661,
+    "adj30": 2.153,
+    "m60": -0.168,
+    "adj60": 0.44,
+    "close": -0.335,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "NIACL",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-28 16:41",
+   "lastAt": "2026-09-28 16:41",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "BW Businessworld",
+     "at": "2026-09-28 16:41",
+     "text": "NSE Slips Below IPO Price, IFCI And NIACL Shares Fall Up To 4.5%"
+    }
+   ],
+   "move": {
+    "symbol": "NIACL",
+    "day": "2026-09-29",
+    "open": 168.69,
+    "m5": 0.29,
+    "adj5": 0.497,
+    "m15": -0.913,
+    "adj15": -0.518,
+    "m30": -1.061,
+    "adj30": -0.569,
+    "m60": -1.666,
+    "adj60": -1.058,
+    "close": -0.468,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "HONASA",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-29 06:30",
+   "lastAt": "2026-09-29 06:30",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Moneycontrol.com",
+     "at": "2026-09-29 06:30",
+     "text": "Stocks to Watch Today: Honasa Consumer, HCL Tech, Varmora Granito, Ellenbarrie, NCC, Vikram Solar, Prasol..."
+    }
+   ],
+   "move": {
+    "symbol": "HONASA",
+    "day": "2026-09-29",
+    "open": 452.9,
+    "m5": -0.353,
+    "adj5": -0.146,
+    "m15": 0.199,
+    "adj15": 0.594,
+    "m30": 0.806,
+    "adj30": 1.298,
+    "m60": 0.155,
+    "adj60": 0.763,
+    "close": -2.738,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "VIKRAMSOLR",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-29 06:30",
+   "lastAt": "2026-09-29 06:30",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Moneycontrol.com",
+     "at": "2026-09-29 06:30",
+     "text": "Stocks to Watch Today: Honasa Consumer, HCL Tech, Varmora Granito, Ellenbarrie, NCC, Vikram Solar, Prasol..."
+    }
+   ],
+   "move": {
+    "symbol": "VIKRAMSOLR",
+    "day": "2026-09-29",
+    "open": 163.6,
+    "m5": -0.88,
+    "adj5": -0.673,
+    "m15": -1.479,
+    "adj15": -1.084,
+    "m30": -1.779,
+    "adj30": -1.287,
+    "m60": -2.127,
+    "adj60": -1.519,
+    "close": -2.194,
+    "nextOpen": null
+   }
+  }
+ ],
+ "chatterMean": {
+  "n": 4,
+  "m5": 0.153,
+  "m15": -0.084,
+  "m30": -0.093,
+  "m60": -0.951,
+  "close": -1.434,
+  "nextOpen": null,
+  "adj15": 0.311
+ },
+ "universeMean": {
+  "n": 1004,
+  "m5": 0.09,
+  "m15": -0.277,
+  "m30": -0.24,
+  "m60": -0.616,
+  "close": 0.192,
+  "nextOpen": null
+ },
+ "leanSummary": {
+  "buy": 0,
+  "sell": 0,
+  "mixed": 0,
+  "none": 5
+ },
+ "notMeasured": 1,
+ "notes": [
+  "et-markets: fetch failed",
+  "mc-buzzing: reachable but nothing published inside the window (that is not the same as nobody talking)",
+  "market feeds: 0 item(s) inside the window",
+  "news-rss: 18 headline(s) inside the window",
+  "telegram: no --channels given (web previews exist only for channels that enable them)",
+  "telegram: 0 message(s)",
+  "reddit/IndianStreetBets/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStreetBets/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndiaInvestments/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndiaInvestments/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStockMarket/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStockMarket/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStocks/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStocks/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit: 0 posts inside the window (keyless)",
+  "stocktwits/DCI: HTTP 403",
+  "stocktwits/NIACL: HTTP 404",
+  "stocktwits/IRFC: HTTP 404",
+  "stocktwits/HONASA: HTTP 404",
+  "stocktwits/VIKRAMSOLR: HTTP 404",
+  "stocktwits: 0 posts",
+  "finnhub: FINNHUB_KEY not set (free key required — this is the closest free read of X mentions)",
+  "finnhub: 0 posts",
+  "youtube: YOUTUBE_API_KEY not set (free key, 10k units/day)",
+  "youtube: 0 posts"
+ ],
+ "method": {
+  "tradeability": "a post in this window cannot be traded when it is written; the entry this measures is the NEXT session's open, which is the first moment the chatter is actionable",
+  "adjustment": "adj15 = the symbol's 15-minute move minus NIFTY's over the same span; the universe mean beside it is the same statistic over every symbol with tape that day",
+  "rule": "chatter is CONTEXT, never a BUY: nothing in this file emits a signal, a direction or an order, and mention counts do not gate anything",
+  "honesty": "if the chatter names do not beat the universe baseline, this file says so — a source that fails to answer is reported in `notes`, never as an empty list that looks like \"nobody talked\"",
+  "lean": "the BUY-lean / SELL-lean label is a KEYWORD TALLY over the post text (LEAN_BULL / LEAN_BEAR in social/index.js), not a model: it counts posts, it cannot see irony, sarcasm or questions, and its word list is English finance slang. It is shown WITH its counts and it emits nothing.",
+  "sourcesHonesty": "source names are kept on every post, so a newspaper headline can never be read as a punter's post: news-rss is NEWS, and the board shows the source mix per symbol",
+  "paste": "the paste route is the only ingest that cannot be taken away by a 403; pasted posts have no timestamp and keep `at: null` rather than inventing one"
+ },
+ "file": null
+}

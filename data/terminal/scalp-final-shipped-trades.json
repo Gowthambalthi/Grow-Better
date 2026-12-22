@@ -1,0 +1,10464 @@
+{
+ "generatedAt": "2026-10-28T10:32:35.526Z",
+ "symbols": 50,
+ "days": 20,
+ "discoveryDays": 10,
+ "validationDays": 10,
+ "trades": [
+  {
+   "symbol": "ADANIGREEN",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-04",
+   "time": "2026-09-04 09:37",
+   "entry": 1289.2,
+   "stop": 1284.69,
+   "t1": 1297.58,
+   "t2": 1297.58,
+   "exitPrice": 1286.7,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.55,
+   "barsHeld": 6,
+   "mfeR": 1.22,
+   "maeR": 0.71,
+   "path": [
+    [
+     1.22,
+     -0.044,
+     0.976
+    ],
+    [
+     1.02,
+     0.554,
+     0.665
+    ],
+    [
+     0.621,
+     0.177,
+     0.532
+    ],
+    [
+     0.532,
+     -0.266,
+     -0.133
+    ],
+    [
+     -0.111,
+     -0.532,
+     -0.488
+    ],
+    [
+     -0.488,
+     -0.71,
+     -0.554
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 937,
+   "ev": {
+    "roc3m": 0.41,
+    "rvol1m": 2.99,
+    "atrPct1m": 0.16,
+    "bodyRatio": 1,
+    "turnoverCr": 8.07
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "TRENT",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-04",
+   "time": "2026-09-04 09:43",
+   "entry": 2860.4,
+   "stop": 2850.39,
+   "t1": 2878.99,
+   "t2": 2878.99,
+   "exitPrice": 2878.99,
+   "outcome": "T1",
+   "exitReason": "TARGET",
+   "r": 1.86,
+   "barsHeld": 4,
+   "mfeR": 1.858,
+   "maeR": 0.15,
+   "path": [
+    [
+     1.299,
+     -0.15,
+     1.059
+    ],
+    [
+     1.259,
+     0.959,
+     0.979
+    ],
+    [
+     1.608,
+     0.979,
+     1.588
+    ],
+    [
+     1.858,
+     1.459,
+     1.818
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 943,
+   "ev": {
+    "roc3m": 0.6,
+    "rvol1m": 2.73,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.86,
+    "turnoverCr": 17.86
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIENT",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-04",
+   "time": "2026-09-04 09:47",
+   "entry": 2921.2,
+   "stop": 2910.98,
+   "t1": 2940.19,
+   "t2": 2940.19,
+   "exitPrice": 2918,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.31,
+   "barsHeld": 6,
+   "mfeR": 0.039,
+   "maeR": 0.382,
+   "path": [
+    [
+     0.039,
+     -0.225,
+     -0.225
+    ],
+    [
+     -0.108,
+     -0.235,
+     -0.117
+    ],
+    [
+     -0.117,
+     -0.362,
+     -0.274
+    ],
+    [
+     -0.137,
+     -0.333,
+     -0.205
+    ],
+    [
+     -0.117,
+     -0.382,
+     -0.382
+    ],
+    [
+     -0.215,
+     -0.382,
+     -0.313
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 947,
+   "ev": {
+    "roc3m": 0.4,
+    "rvol1m": 5.78,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.92,
+    "turnoverCr": 45.17
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-04",
+   "time": "2026-09-04 09:51",
+   "entry": 14262,
+   "stop": 14311.92,
+   "t1": 14169.3,
+   "t2": 14169.3,
+   "exitPrice": 14257,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.1,
+   "barsHeld": 6,
+   "mfeR": 0.821,
+   "maeR": 0.561,
+   "path": [
+    [
+     -0.12,
+     0.06,
+     -0.06
+    ],
+    [
+     -0.24,
+     0.22,
+     0.14
+    ],
+    [
+     -0.04,
+     0.821,
+     -0.04
+    ],
+    [
+     -0.561,
+     0.04,
+     -0.561
+    ],
+    [
+     -0.561,
+     -0.1,
+     -0.1
+    ],
+    [
+     -0.3,
+     0.22,
+     0.1
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 951,
+   "ev": {
+    "roc3m": -0.54,
+    "rvol1m": 4.75,
+    "atrPct1m": 0.18,
+    "bodyRatio": 0.75,
+    "turnoverCr": 52.76
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DLF",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-04",
+   "time": "2026-09-04 10:00",
+   "entry": 687.35,
+   "stop": 684.94,
+   "t1": 691.82,
+   "t2": 691.82,
+   "exitPrice": 687.8,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.19,
+   "barsHeld": 6,
+   "mfeR": 0.539,
+   "maeR": 0.207,
+   "path": [
+    [
+     0.062,
+     -0.207,
+     -0.145
+    ],
+    [
+     0.249,
+     -0.145,
+     -0.104
+    ],
+    [
+     0.436,
+     -0.124,
+     0.104
+    ],
+    [
+     0.145,
+     0,
+     0
+    ],
+    [
+     0.539,
+     -0.062,
+     0.373
+    ],
+    [
+     0.436,
+     -0.083,
+     0.187
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1000,
+   "ev": {
+    "roc3m": 0.56,
+    "rvol1m": 10.31,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.97,
+    "turnoverCr": 20.64
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIENT",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-04",
+   "time": "2026-09-04 10:19",
+   "entry": 2942,
+   "stop": 2931.7,
+   "t1": 2961.12,
+   "t2": 2961.12,
+   "exitPrice": 2935.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.63,
+   "barsHeld": 6,
+   "mfeR": 0.379,
+   "maeR": 0.767,
+   "path": [
+    [
+     0.194,
+     -0.233,
+     -0.165
+    ],
+    [
+     0.126,
+     -0.291,
+     0
+    ],
+    [
+     0,
+     -0.184,
+     -0.097
+    ],
+    [
+     0,
+     -0.184,
+     -0.049
+    ],
+    [
+     0.379,
+     -0.369,
+     -0.282
+    ],
+    [
+     -0.243,
+     -0.767,
+     -0.631
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1019,
+   "ev": {
+    "roc3m": 0.38,
+    "rvol1m": 3.48,
+    "atrPct1m": 0.16,
+    "bodyRatio": 1,
+    "turnoverCr": 88.79
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIGREEN",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-04",
+   "time": "2026-09-04 10:19",
+   "entry": 1294.5,
+   "stop": 1289.97,
+   "t1": 1302.91,
+   "t2": 1302.91,
+   "exitPrice": 1293.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.22,
+   "barsHeld": 6,
+   "mfeR": 0.11,
+   "maeR": 0.552,
+   "path": [
+    [
+     0.044,
+     -0.397,
+     -0.375
+    ],
+    [
+     -0.199,
+     -0.486,
+     -0.419
+    ],
+    [
+     -0.331,
+     -0.552,
+     -0.353
+    ],
+    [
+     -0.331,
+     -0.464,
+     -0.331
+    ],
+    [
+     0.11,
+     -0.397,
+     -0.155
+    ],
+    [
+     -0.066,
+     -0.309,
+     -0.221
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1019,
+   "ev": {
+    "roc3m": 0.5,
+    "rvol1m": 8.84,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.95,
+    "turnoverCr": 21.15
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ASHOKLEY",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-04",
+   "time": "2026-09-04 10:38",
+   "entry": 173,
+   "stop": 172.42,
+   "t1": 174.14,
+   "t2": 174.14,
+   "exitPrice": 172.42,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 2,
+   "mfeR": 0.103,
+   "maeR": 1.466,
+   "path": [
+    [
+     0.103,
+     -0.638,
+     -0.276
+    ],
+    [
+     -0.345,
+     -1.466,
+     -1.138
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1038,
+   "ev": {
+    "fastUpPct": 0.9,
+    "dipRetracementPct": 47.4,
+    "dipLow": 172.56,
+    "rvol1m": 0.61,
+    "turnoverCr": 101.52
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-04",
+   "time": "2026-09-04 10:41",
+   "entry": 2191.9,
+   "stop": 2184.23,
+   "t1": 2206.15,
+   "t2": 2206.15,
+   "exitPrice": 2193.3,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.18,
+   "barsHeld": 6,
+   "mfeR": 0.665,
+   "maeR": 0.13,
+   "path": [
+    [
+     0.665,
+     -0.13,
+     0.508
+    ],
+    [
+     0.404,
+     0.091,
+     0.404
+    ],
+    [
+     0.3,
+     0.183,
+     0.196
+    ],
+    [
+     0.169,
+     -0.052,
+     0.026
+    ],
+    [
+     0.326,
+     0.026,
+     0.209
+    ],
+    [
+     0.274,
+     0.065,
+     0.183
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1041,
+   "ev": {
+    "roc3m": 0.57,
+    "rvol1m": 2.72,
+    "atrPct1m": 0.13,
+    "bodyRatio": 0.78,
+    "turnoverCr": 19.47
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ANGELONE",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-04",
+   "time": "2026-09-04 10:57",
+   "entry": 298.75,
+   "stop": 299.8,
+   "t1": 296.81,
+   "t2": 296.81,
+   "exitPrice": 299.8,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 4,
+   "mfeR": 0.095,
+   "maeR": 1.571,
+   "path": [
+    [
+     -0.714,
+     0.095,
+     -0.333
+    ],
+    [
+     -0.476,
+     -0.333,
+     -0.476
+    ],
+    [
+     -0.857,
+     -0.238,
+     -0.714
+    ],
+    [
+     -1.571,
+     -0.667,
+     -1.095
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1057,
+   "ev": {
+    "roc3m": -0.38,
+    "rvol1m": 4.67,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.92,
+    "turnoverCr": 637.59
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ANGELONE",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-07",
+   "time": "2026-09-07 09:38",
+   "entry": 305.3,
+   "stop": 304.23,
+   "t1": 307.28,
+   "t2": 307.28,
+   "exitPrice": 305,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.28,
+   "barsHeld": 6,
+   "mfeR": 0.561,
+   "maeR": 0.28,
+   "path": [
+    [
+     0.327,
+     -0.28,
+     0.187
+    ],
+    [
+     0.467,
+     -0.093,
+     0.187
+    ],
+    [
+     0.561,
+     0.047,
+     0.467
+    ],
+    [
+     0.374,
+     -0.047,
+     0.234
+    ],
+    [
+     0.234,
+     -0.093,
+     0.093
+    ],
+    [
+     0.093,
+     -0.28,
+     -0.28
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 938,
+   "ev": {
+    "roc3m": 0.83,
+    "rvol1m": 4.09,
+    "atrPct1m": 0.32,
+    "bodyRatio": 0.79,
+    "turnoverCr": 40.23
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "HAL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-07",
+   "time": "2026-09-07 09:48",
+   "entry": 4885.7,
+   "stop": 4868.6,
+   "t1": 4917.46,
+   "t2": 4917.46,
+   "exitPrice": 4894,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.49,
+   "barsHeld": 6,
+   "mfeR": 0.643,
+   "maeR": 0.421,
+   "path": [
+    [
+     0.456,
+     -0.421,
+     0.287
+    ],
+    [
+     0.62,
+     0.257,
+     0.544
+    ],
+    [
+     0.643,
+     0.14,
+     0.24
+    ],
+    [
+     0.409,
+     0.123,
+     0.398
+    ],
+    [
+     0.404,
+     0.205,
+     0.304
+    ],
+    [
+     0.485,
+     0.251,
+     0.485
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 948,
+   "ev": {
+    "roc3m": 0.36,
+    "rvol1m": 4.37,
+    "atrPct1m": 0.13,
+    "bodyRatio": 0.81,
+    "turnoverCr": 48.93
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIENT",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-07",
+   "time": "2026-09-07 10:04",
+   "entry": 2959.4,
+   "stop": 2950.73,
+   "t1": 2977.59,
+   "t2": 2977.59,
+   "exitPrice": 2954.7,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.54,
+   "barsHeld": 10,
+   "mfeR": 0.392,
+   "maeR": 0.877,
+   "path": [
+    [
+     0.392,
+     -0.058,
+     0.069
+    ],
+    [
+     0.254,
+     -0.254,
+     -0.115
+    ],
+    [
+     0.069,
+     -0.381,
+     -0.196
+    ],
+    [
+     -0.092,
+     -0.507,
+     -0.288
+    ],
+    [
+     -0.15,
+     -0.427,
+     -0.277
+    ],
+    [
+     -0.254,
+     -0.461,
+     -0.461
+    ],
+    [
+     -0.254,
+     -0.484,
+     -0.45
+    ],
+    [
+     -0.438,
+     -0.854,
+     -0.819
+    ],
+    [
+     -0.554,
+     -0.877,
+     -0.669
+    ],
+    [
+     -0.438,
+     -0.657,
+     -0.542
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1004,
+   "ev": {
+    "fastUpPct": 0.82,
+    "dipRetracementPct": 46.9,
+    "dipLow": 2953.1,
+    "rvol1m": 0.61,
+    "turnoverCr": 60.88
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-07",
+   "time": "2026-09-07 10:11",
+   "entry": 14424,
+   "stop": 14373.52,
+   "t1": 14517.76,
+   "t2": 14517.76,
+   "exitPrice": 14373.52,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 2,
+   "mfeR": 0,
+   "maeR": 1.03,
+   "path": [
+    [
+     0,
+     -0.475,
+     -0.357
+    ],
+    [
+     -0.277,
+     -1.03,
+     -0.951
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1011,
+   "ev": {
+    "roc3m": 0.42,
+    "rvol1m": 3.08,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.66,
+    "turnoverCr": 90.79
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "POWERGRID",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-07",
+   "time": "2026-09-07 10:26",
+   "entry": 268.05,
+   "stop": 266.99,
+   "t1": 269.79,
+   "t2": 269.79,
+   "exitPrice": 267.75,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.28,
+   "barsHeld": 10,
+   "mfeR": 0.236,
+   "maeR": 0.33,
+   "path": [
+    [
+     0.094,
+     -0.047,
+     0.047
+    ],
+    [
+     0.236,
+     -0.047,
+     0.094
+    ],
+    [
+     0.236,
+     0,
+     0.142
+    ],
+    [
+     0.189,
+     0.047,
+     0.047
+    ],
+    [
+     0.189,
+     0.047,
+     0.142
+    ],
+    [
+     0.189,
+     0,
+     0.189
+    ],
+    [
+     0.142,
+     -0.047,
+     0.047
+    ],
+    [
+     0.047,
+     -0.236,
+     -0.047
+    ],
+    [
+     -0.047,
+     -0.189,
+     -0.094
+    ],
+    [
+     -0.094,
+     -0.33,
+     -0.283
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1026,
+   "ev": {
+    "fastUpPct": 0.98,
+    "dipRetracementPct": 26.9,
+    "dipLow": 267.2,
+    "rvol1m": 2.19,
+    "turnoverCr": 30.8
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIENT",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-07",
+   "time": "2026-09-07 10:27",
+   "entry": 2928.7,
+   "stop": 2938.95,
+   "t1": 2909.66,
+   "t2": 2909.66,
+   "exitPrice": 2934.1,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.53,
+   "barsHeld": 6,
+   "mfeR": 0.478,
+   "maeR": 0.878,
+   "path": [
+    [
+     -0.098,
+     0.478,
+     0.312
+    ],
+    [
+     -0.605,
+     0.41,
+     -0.517
+    ],
+    [
+     -0.859,
+     -0.185,
+     -0.341
+    ],
+    [
+     -0.517,
+     -0.137,
+     -0.234
+    ],
+    [
+     -0.8,
+     -0.127,
+     -0.683
+    ],
+    [
+     -0.878,
+     -0.361,
+     -0.527
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1027,
+   "ev": {
+    "roc3m": -0.47,
+    "rvol1m": 2.78,
+    "atrPct1m": 0.12,
+    "bodyRatio": 0.85,
+    "turnoverCr": 85.73
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "CHOLAFIN",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-07",
+   "time": "2026-09-07 11:20",
+   "entry": 1827.1,
+   "stop": 1820.04,
+   "t1": 1838.74,
+   "t2": 1838.74,
+   "exitPrice": 1820.04,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 6,
+   "mfeR": 0.354,
+   "maeR": 1.246,
+   "path": [
+    [
+     0.184,
+     -0.368,
+     -0.297
+    ],
+    [
+     0.354,
+     -0.382,
+     0.014
+    ],
+    [
+     0.071,
+     -0.099,
+     -0.057
+    ],
+    [
+     -0.014,
+     -0.538,
+     -0.439
+    ],
+    [
+     -0.439,
+     -0.68,
+     -0.595
+    ],
+    [
+     -0.34,
+     -1.246,
+     -1.147
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1120,
+   "ev": {
+    "fastUpPct": 1.73,
+    "dipRetracementPct": 25.4,
+    "dipLow": 1821.5,
+    "rvol1m": 1.41,
+    "turnoverCr": 46.65
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "VEDL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-08",
+   "time": "2026-09-08 09:38",
+   "entry": 272.8,
+   "stop": 271.85,
+   "t1": 274.57,
+   "t2": 274.57,
+   "exitPrice": 271.85,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 6,
+   "mfeR": 0,
+   "maeR": 1.105,
+   "path": [
+    [
+     0,
+     -0.789,
+     -0.316
+    ],
+    [
+     -0.158,
+     -0.632,
+     -0.316
+    ],
+    [
+     -0.316,
+     -0.632,
+     -0.474
+    ],
+    [
+     -0.368,
+     -0.684,
+     -0.579
+    ],
+    [
+     -0.421,
+     -0.737,
+     -0.579
+    ],
+    [
+     -0.526,
+     -1.105,
+     -0.947
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 938,
+   "ev": {
+    "roc3m": 0.57,
+    "rvol1m": 4.76,
+    "atrPct1m": 0.18,
+    "bodyRatio": 0.84,
+    "turnoverCr": 35.7
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ANGELONE",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-08",
+   "time": "2026-09-08 09:43",
+   "entry": 299.55,
+   "stop": 300.6,
+   "t1": 297.6,
+   "t2": 297.6,
+   "exitPrice": 299.75,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.19,
+   "barsHeld": 6,
+   "mfeR": 0.333,
+   "maeR": 0.333,
+   "path": [
+    [
+     -0.19,
+     0.19,
+     -0.19
+    ],
+    [
+     -0.19,
+     0.048,
+     0
+    ],
+    [
+     -0.048,
+     0.333,
+     0.095
+    ],
+    [
+     -0.333,
+     0.238,
+     -0.048
+    ],
+    [
+     -0.095,
+     0.19,
+     -0.048
+    ],
+    [
+     -0.19,
+     0.143,
+     -0.19
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 943,
+   "ev": {
+    "roc3m": -0.37,
+    "rvol1m": 4.79,
+    "atrPct1m": 0.12,
+    "bodyRatio": 0.69,
+    "turnoverCr": 12.98
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "VBL",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-08",
+   "time": "2026-09-08 10:16",
+   "entry": 406.2,
+   "stop": 404.76,
+   "t1": 408.67,
+   "t2": 408.67,
+   "exitPrice": 405.8,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.28,
+   "barsHeld": 10,
+   "mfeR": 0.208,
+   "maeR": 0.556,
+   "path": [
+    [
+     0.139,
+     -0.139,
+     -0.139
+    ],
+    [
+     0.208,
+     -0.243,
+     0.035
+    ],
+    [
+     0.035,
+     -0.035,
+     0.035
+    ],
+    [
+     0.104,
+     -0.139,
+     0.035
+    ],
+    [
+     0.104,
+     -0.104,
+     0.035
+    ],
+    [
+     0.104,
+     -0.312,
+     0.035
+    ],
+    [
+     0.035,
+     -0.104,
+     -0.035
+    ],
+    [
+     -0.069,
+     -0.208,
+     -0.208
+    ],
+    [
+     -0.174,
+     -0.312,
+     -0.312
+    ],
+    [
+     -0.243,
+     -0.556,
+     -0.278
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1016,
+   "ev": {
+    "fastUpPct": 0.8,
+    "dipRetracementPct": 40,
+    "dipLow": 405.7,
+    "rvol1m": 0.5,
+    "turnoverCr": 37.75
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ABB",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-08",
+   "time": "2026-09-08 10:29",
+   "entry": 7453,
+   "stop": 7426.91,
+   "t1": 7501.44,
+   "t2": 7501.44,
+   "exitPrice": 7430.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.86,
+   "barsHeld": 6,
+   "mfeR": 0.115,
+   "maeR": 0.958,
+   "path": [
+    [
+     0.115,
+     -0.287,
+     -0.287
+    ],
+    [
+     -0.172,
+     -0.709,
+     -0.575
+    ],
+    [
+     -0.498,
+     -0.709,
+     -0.69
+    ],
+    [
+     -0.613,
+     -0.882,
+     -0.805
+    ],
+    [
+     -0.671,
+     -0.958,
+     -0.747
+    ],
+    [
+     -0.709,
+     -0.882,
+     -0.862
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1029,
+   "ev": {
+    "roc3m": 0.52,
+    "rvol1m": 3.36,
+    "atrPct1m": 0.13,
+    "bodyRatio": 0.87,
+    "turnoverCr": 25.33
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIPOWER",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-08",
+   "time": "2026-09-08 11:19",
+   "entry": 208.22,
+   "stop": 207.56,
+   "t1": 209.66,
+   "t2": 209.66,
+   "exitPrice": 208.02,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.3,
+   "barsHeld": 10,
+   "mfeR": 1.788,
+   "maeR": 0.773,
+   "path": [
+    [
+     0.015,
+     -0.242,
+     -0.121
+    ],
+    [
+     0.879,
+     -0.212,
+     0.515
+    ],
+    [
+     1.409,
+     0.5,
+     1.409
+    ],
+    [
+     1.788,
+     0.712,
+     0.894
+    ],
+    [
+     0.955,
+     0.273,
+     0.379
+    ],
+    [
+     0.409,
+     0,
+     0.045
+    ],
+    [
+     0.318,
+     0.045,
+     0.121
+    ],
+    [
+     0.227,
+     -0.545,
+     -0.455
+    ],
+    [
+     -0.333,
+     -0.773,
+     -0.485
+    ],
+    [
+     -0.182,
+     -0.485,
+     -0.303
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1119,
+   "ev": {
+    "fastUpPct": 1.19,
+    "dipRetracementPct": 27.2,
+    "dipLow": 207.73,
+    "rvol1m": 1.26,
+    "turnoverCr": 135.09
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIPOWER",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-09",
+   "time": "2026-09-09 09:40",
+   "entry": 210.3,
+   "stop": 209.56,
+   "t1": 211.67,
+   "t2": 211.67,
+   "exitPrice": 211.67,
+   "outcome": "T1",
+   "exitReason": "TARGET",
+   "r": 1.85,
+   "barsHeld": 2,
+   "mfeR": 1.892,
+   "maeR": 0.068,
+   "path": [
+    [
+     1.446,
+     -0.068,
+     0.946
+    ],
+    [
+     1.892,
+     0.824,
+     1.473
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 940,
+   "ev": {
+    "roc3m": 0.43,
+    "rvol1m": 3.23,
+    "atrPct1m": 0.24,
+    "bodyRatio": 0.66,
+    "turnoverCr": 56.69
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIENT",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-09",
+   "time": "2026-09-09 09:44",
+   "entry": 3052.5,
+   "stop": 3041.82,
+   "t1": 3072.34,
+   "t2": 3072.34,
+   "exitPrice": 3072.34,
+   "outcome": "T1",
+   "exitReason": "TARGET",
+   "r": 1.86,
+   "barsHeld": 1,
+   "mfeR": 2.303,
+   "maeR": 0.009,
+   "path": [
+    [
+     2.303,
+     -0.009,
+     1.47
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 944,
+   "ev": {
+    "roc3m": 0.7,
+    "rvol1m": 3.78,
+    "atrPct1m": 0.26,
+    "bodyRatio": 0.81,
+    "turnoverCr": 221.82
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "TATASTEEL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-09",
+   "time": "2026-09-09 09:44",
+   "entry": 185.47,
+   "stop": 184.82,
+   "t1": 186.68,
+   "t2": 186.68,
+   "exitPrice": 185.79,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.49,
+   "barsHeld": 6,
+   "mfeR": 1.415,
+   "maeR": 0.4,
+   "path": [
+    [
+     0.815,
+     -0.4,
+     0.369
+    ],
+    [
+     1.154,
+     0.277,
+     0.6
+    ],
+    [
+     1.415,
+     0.523,
+     0.754
+    ],
+    [
+     1.138,
+     0.508,
+     0.538
+    ],
+    [
+     0.785,
+     0.323,
+     0.662
+    ],
+    [
+     0.815,
+     0.4,
+     0.492
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 944,
+   "ev": {
+    "roc3m": 0.58,
+    "rvol1m": 11.48,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.84,
+    "turnoverCr": 34.52
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "VBL",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-09",
+   "time": "2026-09-09 09:51",
+   "entry": 399.75,
+   "stop": 401.15,
+   "t1": 397.15,
+   "t2": 397.15,
+   "exitPrice": 401.15,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 2,
+   "mfeR": 0.071,
+   "maeR": 1.464,
+   "path": [
+    [
+     -0.143,
+     0.071,
+     -0.143
+    ],
+    [
+     -1.464,
+     -0.143,
+     -0.857
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 951,
+   "ev": {
+    "roc3m": -0.55,
+    "rvol1m": 3.79,
+    "atrPct1m": 0.13,
+    "bodyRatio": 1,
+    "turnoverCr": 97.7
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "TATASTEEL",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-09",
+   "time": "2026-09-09 10:05",
+   "entry": 183.92,
+   "stop": 184.56,
+   "t1": 182.72,
+   "t2": 182.72,
+   "exitPrice": 184.33,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.64,
+   "barsHeld": 6,
+   "mfeR": 0.125,
+   "maeR": 0.812,
+   "path": [
+    [
+     -0.047,
+     0.125,
+     0.031
+    ],
+    [
+     -0.313,
+     0.109,
+     -0.281
+    ],
+    [
+     -0.437,
+     -0.094,
+     -0.266
+    ],
+    [
+     -0.391,
+     -0.109,
+     -0.297
+    ],
+    [
+     -0.812,
+     -0.359,
+     -0.688
+    ],
+    [
+     -0.75,
+     -0.594,
+     -0.641
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1005,
+   "ev": {
+    "roc3m": -0.35,
+    "rvol1m": 5.86,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.78,
+    "turnoverCr": 136.85
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIPOWER",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-09",
+   "time": "2026-09-09 10:09",
+   "entry": 211.47,
+   "stop": 210.58,
+   "t1": 212.93,
+   "t2": 212.93,
+   "exitPrice": 212.7,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 1.38,
+   "barsHeld": 10,
+   "mfeR": 1.382,
+   "maeR": 0.506,
+   "path": [
+    [
+     0,
+     -0.506,
+     -0.213
+    ],
+    [
+     0.258,
+     -0.427,
+     0.079
+    ],
+    [
+     0.146,
+     -0.18,
+     0.045
+    ],
+    [
+     0.101,
+     -0.056,
+     0
+    ],
+    [
+     0.562,
+     -0.056,
+     0.449
+    ],
+    [
+     0.562,
+     0.27,
+     0.315
+    ],
+    [
+     0.809,
+     0.371,
+     0.685
+    ],
+    [
+     0.685,
+     0.27,
+     0.494
+    ],
+    [
+     0.876,
+     0.528,
+     0.708
+    ],
+    [
+     1.382,
+     0.483,
+     1.382
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1009,
+   "ev": {
+    "fastUpPct": 0.92,
+    "dipRetracementPct": 44,
+    "dipLow": 210.75,
+    "rvol1m": 5.02,
+    "turnoverCr": 167.89
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIENT",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-09",
+   "time": "2026-09-09 10:10",
+   "entry": 3074,
+   "stop": 3063.64,
+   "t1": 3095.65,
+   "t2": 3095.65,
+   "exitPrice": 3090,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 1.54,
+   "barsHeld": 10,
+   "mfeR": 1.737,
+   "maeR": 0.241,
+   "path": [
+    [
+     0.483,
+     -0.241,
+     0.222
+    ],
+    [
+     0.29,
+     -0.183,
+     -0.097
+    ],
+    [
+     0.077,
+     -0.174,
+     -0.164
+    ],
+    [
+     0.579,
+     -0.125,
+     0.434
+    ],
+    [
+     0.579,
+     0.077,
+     0.135
+    ],
+    [
+     1.149,
+     0.145,
+     1.023
+    ],
+    [
+     1.023,
+     0.492,
+     0.714
+    ],
+    [
+     0.869,
+     0.502,
+     0.666
+    ],
+    [
+     1.332,
+     0.579,
+     1.1
+    ],
+    [
+     1.737,
+     0.975,
+     1.544
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1010,
+   "ev": {
+    "fastUpPct": 1.01,
+    "dipRetracementPct": 25.2,
+    "dipLow": 3066.1,
+    "rvol1m": 1.05,
+    "turnoverCr": 509.47
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIGREEN",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-09",
+   "time": "2026-09-09 10:10",
+   "entry": 1326.3,
+   "stop": 1320.04,
+   "t1": 1336.65,
+   "t2": 1336.65,
+   "exitPrice": 1331.6,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.85,
+   "barsHeld": 10,
+   "mfeR": 1.118,
+   "maeR": 0.208,
+   "path": [
+    [
+     0.367,
+     -0.16,
+     0.208
+    ],
+    [
+     0.208,
+     -0.208,
+     -0.112
+    ],
+    [
+     0.096,
+     -0.144,
+     0.032
+    ],
+    [
+     0.495,
+     0.032,
+     0.383
+    ],
+    [
+     0.511,
+     0.304,
+     0.431
+    ],
+    [
+     0.751,
+     0.208,
+     0.735
+    ],
+    [
+     0.703,
+     0.351,
+     0.431
+    ],
+    [
+     0.591,
+     0.367,
+     0.367
+    ],
+    [
+     0.863,
+     0.351,
+     0.751
+    ],
+    [
+     1.118,
+     0.591,
+     0.847
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1010,
+   "ev": {
+    "fastUpPct": 1.03,
+    "dipRetracementPct": 47.4,
+    "dipLow": 1321.1,
+    "rvol1m": 1.09,
+    "turnoverCr": 150.43
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIPORTS",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-09",
+   "time": "2026-09-09 10:14",
+   "entry": 1739.5,
+   "stop": 1733.41,
+   "t1": 1750.81,
+   "t2": 1750.81,
+   "exitPrice": 1743.8,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.71,
+   "barsHeld": 6,
+   "mfeR": 0.87,
+   "maeR": 0.246,
+   "path": [
+    [
+     0.246,
+     -0.246,
+     -0.049
+    ],
+    [
+     0.246,
+     -0.049,
+     0.213
+    ],
+    [
+     0.246,
+     -0.082,
+     0.197
+    ],
+    [
+     0.246,
+     -0.049,
+     0.082
+    ],
+    [
+     0.411,
+     0,
+     0.328
+    ],
+    [
+     0.87,
+     0.296,
+     0.706
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1014,
+   "ev": {
+    "roc3m": 0.56,
+    "rvol1m": 3.46,
+    "atrPct1m": 0.2,
+    "bodyRatio": 0.69,
+    "turnoverCr": 186.85
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "TATASTEEL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-09",
+   "time": "2026-09-09 10:23",
+   "entry": 186.49,
+   "stop": 185.84,
+   "t1": 187.7,
+   "t2": 187.7,
+   "exitPrice": 187.02,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.82,
+   "barsHeld": 6,
+   "mfeR": 1.092,
+   "maeR": 0.077,
+   "path": [
+    [
+     0.615,
+     -0.077,
+     0.492
+    ],
+    [
+     1.062,
+     0.338,
+     0.646
+    ],
+    [
+     0.938,
+     0.369,
+     0.8
+    ],
+    [
+     1.092,
+     0.6,
+     0.708
+    ],
+    [
+     1.062,
+     0.538,
+     0.862
+    ],
+    [
+     1.015,
+     0.785,
+     0.815
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1023,
+   "ev": {
+    "roc3m": 0.51,
+    "rvol1m": 4.23,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.85,
+    "turnoverCr": 182.97
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIENT",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-09",
+   "time": "2026-09-09 10:29",
+   "entry": 3135.5,
+   "stop": 3115.29,
+   "t1": 3168.71,
+   "t2": 3168.71,
+   "exitPrice": 3130.9,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.23,
+   "barsHeld": 10,
+   "mfeR": 0.025,
+   "maeR": 0.866,
+   "path": [
+    [
+     0.025,
+     -0.445,
+     -0.252
+    ],
+    [
+     -0.134,
+     -0.717,
+     -0.638
+    ],
+    [
+     -0.272,
+     -0.688,
+     -0.534
+    ],
+    [
+     -0.52,
+     -0.866,
+     -0.633
+    ],
+    [
+     -0.524,
+     -0.861,
+     -0.643
+    ],
+    [
+     -0.569,
+     -0.816,
+     -0.668
+    ],
+    [
+     -0.421,
+     -0.688,
+     -0.569
+    ],
+    [
+     -0.381,
+     -0.574,
+     -0.47
+    ],
+    [
+     -0.069,
+     -0.52,
+     -0.262
+    ],
+    [
+     -0.173,
+     -0.371,
+     -0.228
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1029,
+   "ev": {
+    "fastUpPct": 1.47,
+    "dipRetracementPct": 37.1,
+    "dipLow": 3117.8,
+    "rvol1m": 1.41,
+    "turnoverCr": 819.39
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIPORTS",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-09",
+   "time": "2026-09-09 10:29",
+   "entry": 1757.2,
+   "stop": 1750.09,
+   "t1": 1770.28,
+   "t2": 1770.28,
+   "exitPrice": 1750.09,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 2,
+   "mfeR": 0,
+   "maeR": 1.153,
+   "path": [
+    [
+     0,
+     -0.52,
+     -0.38
+    ],
+    [
+     -0.408,
+     -1.153,
+     -1.111
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1029,
+   "ev": {
+    "fastUpPct": 1.23,
+    "dipRetracementPct": 52.6,
+    "dipLow": 1751.5,
+    "rvol1m": 0.58,
+    "turnoverCr": 254.99
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "TATASTEEL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-09",
+   "time": "2026-09-09 10:44",
+   "entry": 188.2,
+   "stop": 187.54,
+   "t1": 189.42,
+   "t2": 189.42,
+   "exitPrice": 187.95,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.38,
+   "barsHeld": 6,
+   "mfeR": 1.742,
+   "maeR": 0.606,
+   "path": [
+    [
+     0.303,
+     -0.424,
+     0.212
+    ],
+    [
+     1.742,
+     0.152,
+     1.47
+    ],
+    [
+     1.652,
+     0.652,
+     0.727
+    ],
+    [
+     0.742,
+     0.121,
+     0.303
+    ],
+    [
+     0.424,
+     -0.561,
+     -0.561
+    ],
+    [
+     -0.152,
+     -0.606,
+     -0.379
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1044,
+   "ev": {
+    "roc3m": 0.5,
+    "rvol1m": 4.69,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.66,
+    "turnoverCr": 268.45
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "VEDL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-09",
+   "time": "2026-09-09 10:56",
+   "entry": 274.3,
+   "stop": 273.34,
+   "t1": 276.08,
+   "t2": 276.08,
+   "exitPrice": 274.3,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0,
+   "barsHeld": 6,
+   "mfeR": 0.208,
+   "maeR": 0.729,
+   "path": [
+    [
+     0.208,
+     -0.573,
+     -0.521
+    ],
+    [
+     -0.104,
+     -0.521,
+     -0.365
+    ],
+    [
+     -0.104,
+     -0.521,
+     -0.469
+    ],
+    [
+     -0.365,
+     -0.521,
+     -0.417
+    ],
+    [
+     0,
+     -0.729,
+     -0.156
+    ],
+    [
+     0.104,
+     -0.521,
+     0
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1056,
+   "ev": {
+    "roc3m": 0.49,
+    "rvol1m": 9.42,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.9,
+    "turnoverCr": 72.21
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-09",
+   "time": "2026-09-09 10:57",
+   "entry": 5257.5,
+   "stop": 5237.79,
+   "t1": 5291.67,
+   "t2": 5291.67,
+   "exitPrice": 5255,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.13,
+   "barsHeld": 10,
+   "mfeR": 0.228,
+   "maeR": 0.406,
+   "path": [
+    [
+     0.152,
+     -0.203,
+     -0.051
+    ],
+    [
+     0.101,
+     -0.279,
+     0.101
+    ],
+    [
+     0.051,
+     -0.127,
+     0.025
+    ],
+    [
+     0.025,
+     -0.127,
+     -0.025
+    ],
+    [
+     0.178,
+     -0.127,
+     0.178
+    ],
+    [
+     0.228,
+     0.025,
+     0.051
+    ],
+    [
+     0.051,
+     -0.406,
+     -0.178
+    ],
+    [
+     0.228,
+     -0.279,
+     0.203
+    ],
+    [
+     0.152,
+     -0.228,
+     0
+    ],
+    [
+     -0.025,
+     -0.228,
+     -0.127
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1057,
+   "ev": {
+    "fastUpPct": 0.81,
+    "dipRetracementPct": 50.6,
+    "dipLow": 5242,
+    "rvol1m": 0.42,
+    "turnoverCr": 115.47
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "HAL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-09",
+   "time": "2026-09-09 11:05",
+   "entry": 5054.8,
+   "stop": 5037.11,
+   "t1": 5087.66,
+   "t2": 5087.66,
+   "exitPrice": 5069.1,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.81,
+   "barsHeld": 6,
+   "mfeR": 0.848,
+   "maeR": 0.373,
+   "path": [
+    [
+     0.011,
+     -0.254,
+     -0.062
+    ],
+    [
+     0.011,
+     -0.215,
+     -0.158
+    ],
+    [
+     -0.158,
+     -0.367,
+     -0.232
+    ],
+    [
+     -0.158,
+     -0.373,
+     -0.158
+    ],
+    [
+     0.571,
+     -0.334,
+     0.52
+    ],
+    [
+     0.848,
+     -0.028,
+     0.808
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1105,
+   "ev": {
+    "roc3m": 0.36,
+    "rvol1m": 2.75,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.81,
+    "turnoverCr": 386.59
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-09",
+   "time": "2026-09-09 11:26",
+   "entry": 13975,
+   "stop": 14023.91,
+   "t1": 13884.16,
+   "t2": 13884.16,
+   "exitPrice": 13969,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.12,
+   "barsHeld": 6,
+   "mfeR": 0.204,
+   "maeR": 0.756,
+   "path": [
+    [
+     -0.266,
+     0.204,
+     -0.123
+    ],
+    [
+     -0.613,
+     -0.102,
+     -0.572
+    ],
+    [
+     -0.675,
+     -0.491,
+     -0.675
+    ],
+    [
+     -0.756,
+     -0.613,
+     -0.716
+    ],
+    [
+     -0.756,
+     -0.307,
+     -0.307
+    ],
+    [
+     -0.327,
+     0.143,
+     0.123
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1126,
+   "ev": {
+    "roc3m": -0.5,
+    "rvol1m": 7.83,
+    "atrPct1m": 0.13,
+    "bodyRatio": 0.8,
+    "turnoverCr": 166.72
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-10",
+   "time": "2026-09-10 09:39",
+   "entry": 5189,
+   "stop": 5207.16,
+   "t1": 5155.27,
+   "t2": 5155.27,
+   "exitPrice": 5193,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.22,
+   "barsHeld": 6,
+   "mfeR": 0.22,
+   "maeR": 0.578,
+   "path": [
+    [
+     -0.193,
+     0.22,
+     -0.165
+    ],
+    [
+     -0.33,
+     0.028,
+     -0.33
+    ],
+    [
+     -0.578,
+     -0.083,
+     -0.33
+    ],
+    [
+     -0.385,
+     0,
+     -0.165
+    ],
+    [
+     -0.523,
+     -0.083,
+     -0.33
+    ],
+    [
+     -0.441,
+     -0.083,
+     -0.22
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 939,
+   "ev": {
+    "roc3m": -0.63,
+    "rvol1m": 11.35,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.95,
+    "turnoverCr": 12.31
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "EICHERMOT",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-10",
+   "time": "2026-09-10 09:39",
+   "entry": 7650,
+   "stop": 7676.78,
+   "t1": 7600.28,
+   "t2": 7600.28,
+   "exitPrice": 7653.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.13,
+   "barsHeld": 6,
+   "mfeR": 0.467,
+   "maeR": 0.336,
+   "path": [
+    [
+     0,
+     0.467,
+     0.075
+    ],
+    [
+     0.037,
+     0.28,
+     0.168
+    ],
+    [
+     0.056,
+     0.299,
+     0.131
+    ],
+    [
+     0.037,
+     0.187,
+     0.168
+    ],
+    [
+     -0.112,
+     0.149,
+     0
+    ],
+    [
+     -0.336,
+     0.037,
+     -0.131
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 939,
+   "ev": {
+    "roc3m": -0.41,
+    "rvol1m": 3.09,
+    "atrPct1m": 0.12,
+    "bodyRatio": 0.79,
+    "turnoverCr": 20.3
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "HCLTECH",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-10",
+   "time": "2026-09-10 09:41",
+   "entry": 1236.8,
+   "stop": 1232.11,
+   "t1": 1245.2,
+   "t2": 1245.2,
+   "exitPrice": 1232.11,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 5,
+   "mfeR": 0.043,
+   "maeR": 1.023,
+   "path": [
+    [
+     0.043,
+     -0.171,
+     -0.107
+    ],
+    [
+     0.043,
+     -0.384,
+     -0.299
+    ],
+    [
+     -0.192,
+     -0.64,
+     -0.576
+    ],
+    [
+     -0.405,
+     -0.81,
+     -0.746
+    ],
+    [
+     -0.682,
+     -1.023,
+     -0.896
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 941,
+   "ev": {
+    "fastUpPct": 1.14,
+    "dipRetracementPct": 25.9,
+    "dipLow": 1233.1,
+    "rvol1m": 1.13,
+    "turnoverCr": 44.22
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "CHOLAFIN",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-10",
+   "time": "2026-09-10 09:50",
+   "entry": 1838.6,
+   "stop": 1832.16,
+   "t1": 1850.55,
+   "t2": 1850.55,
+   "exitPrice": 1834.8,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.59,
+   "barsHeld": 6,
+   "mfeR": 0.388,
+   "maeR": 0.73,
+   "path": [
+    [
+     0.388,
+     -0.093,
+     0.217
+    ],
+    [
+     0.217,
+     -0.311,
+     -0.295
+    ],
+    [
+     -0.078,
+     -0.342,
+     -0.264
+    ],
+    [
+     -0.155,
+     -0.621,
+     -0.528
+    ],
+    [
+     -0.388,
+     -0.699,
+     -0.512
+    ],
+    [
+     -0.419,
+     -0.73,
+     -0.59
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 950,
+   "ev": {
+    "roc3m": 0.55,
+    "rvol1m": 4.27,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.8,
+    "turnoverCr": 45.06
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "HCLTECH",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-10",
+   "time": "2026-09-10 09:58",
+   "entry": 1218,
+   "stop": 1222.26,
+   "t1": 1210.08,
+   "t2": 1210.08,
+   "exitPrice": 1215.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.59,
+   "barsHeld": 6,
+   "mfeR": 0.704,
+   "maeR": 0.235,
+   "path": [
+    [
+     -0.235,
+     0.117,
+     0
+    ],
+    [
+     -0.141,
+     0.235,
+     0.023
+    ],
+    [
+     0,
+     0.399,
+     0.211
+    ],
+    [
+     0.211,
+     0.587,
+     0.587
+    ],
+    [
+     0.399,
+     0.704,
+     0.657
+    ],
+    [
+     0.305,
+     0.704,
+     0.587
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 958,
+   "ev": {
+    "roc3m": -0.41,
+    "rvol1m": 2.76,
+    "atrPct1m": 0.2,
+    "bodyRatio": 0.88,
+    "turnoverCr": 71.21
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-10",
+   "time": "2026-09-10 10:47",
+   "entry": 13601,
+   "stop": 13648.6,
+   "t1": 13512.59,
+   "t2": 13512.59,
+   "exitPrice": 13512.59,
+   "outcome": "T1",
+   "exitReason": "TARGET",
+   "r": 1.86,
+   "barsHeld": 1,
+   "mfeR": 2.122,
+   "maeR": 0,
+   "path": [
+    [
+     0,
+     2.122,
+     1.597
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1047,
+   "ev": {
+    "roc3m": -0.54,
+    "rvol1m": 11.08,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.79,
+    "turnoverCr": 138.66
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "TECHM",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-11",
+   "time": "2026-09-11 09:36",
+   "entry": 1544.8,
+   "stop": 1538.56,
+   "t1": 1555.15,
+   "t2": 1555.15,
+   "exitPrice": 1544.6,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.03,
+   "barsHeld": 10,
+   "mfeR": 0.401,
+   "maeR": 0.337,
+   "path": [
+    [
+     0,
+     -0.337,
+     -0.096
+    ],
+    [
+     0.304,
+     -0.096,
+     0
+    ],
+    [
+     0.401,
+     0,
+     0.288
+    ],
+    [
+     0.401,
+     -0.128,
+     0
+    ],
+    [
+     0.128,
+     -0.016,
+     -0.016
+    ],
+    [
+     0,
+     -0.224,
+     0
+    ],
+    [
+     0.112,
+     -0.208,
+     0.016
+    ],
+    [
+     0,
+     -0.288,
+     -0.064
+    ],
+    [
+     0.032,
+     -0.256,
+     -0.048
+    ],
+    [
+     0.192,
+     -0.208,
+     -0.032
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 936,
+   "ev": {
+    "fastUpPct": 0.99,
+    "dipRetracementPct": 53.9,
+    "dipLow": 1539.8,
+    "rvol1m": 0.72,
+    "turnoverCr": 51.42
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "POLYCAB",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-11",
+   "time": "2026-09-11 09:40",
+   "entry": 8148,
+   "stop": 8176.52,
+   "t1": 8095.04,
+   "t2": 8095.04,
+   "exitPrice": 8147.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.02,
+   "barsHeld": 6,
+   "mfeR": 1.052,
+   "maeR": 0.07,
+   "path": [
+    [
+     0,
+     0.579,
+     0.351
+    ],
+    [
+     0.193,
+     1.052,
+     0.736
+    ],
+    [
+     0.526,
+     0.964,
+     0.736
+    ],
+    [
+     -0.053,
+     0.736,
+     0.07
+    ],
+    [
+     -0.07,
+     0.333,
+     0.158
+    ],
+    [
+     0,
+     0.596,
+     0.018
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 940,
+   "ev": {
+    "roc3m": -0.4,
+    "rvol1m": 5.12,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.77,
+    "turnoverCr": 50.43
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-11",
+   "time": "2026-09-11 09:42",
+   "entry": 12986,
+   "stop": 13031.45,
+   "t1": 12901.59,
+   "t2": 12901.59,
+   "exitPrice": 13031.45,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 2,
+   "mfeR": 0.088,
+   "maeR": 1.54,
+   "path": [
+    [
+     -0.902,
+     0.088,
+     -0.638
+    ],
+    [
+     -1.54,
+     -0.638,
+     -1.452
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 942,
+   "ev": {
+    "roc3m": -0.74,
+    "rvol1m": 3.87,
+    "atrPct1m": 0.21,
+    "bodyRatio": 0.86,
+    "turnoverCr": 124.62
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "JINDALSTEL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-11",
+   "time": "2026-09-11 09:48",
+   "entry": 1110.4,
+   "stop": 1106.51,
+   "t1": 1117.62,
+   "t2": 1117.62,
+   "exitPrice": 1112,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.41,
+   "barsHeld": 6,
+   "mfeR": 1.491,
+   "maeR": 0.308,
+   "path": [
+    [
+     0.411,
+     -0.077,
+     0.154
+    ],
+    [
+     1.054,
+     -0.308,
+     0.9
+    ],
+    [
+     1.157,
+     0.925,
+     1.131
+    ],
+    [
+     1.491,
+     0.925,
+     1.337
+    ],
+    [
+     1.183,
+     0.771,
+     0.797
+    ],
+    [
+     0.823,
+     0.386,
+     0.411
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 948,
+   "ev": {
+    "roc3m": 0.69,
+    "rvol1m": 5.21,
+    "atrPct1m": 0.18,
+    "bodyRatio": 0.84,
+    "turnoverCr": 13.98
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "CHOLAFIN",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-11",
+   "time": "2026-09-11 09:53",
+   "entry": 1808,
+   "stop": 1801.67,
+   "t1": 1819.75,
+   "t2": 1819.75,
+   "exitPrice": 1815,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 1.11,
+   "barsHeld": 6,
+   "mfeR": 1.264,
+   "maeR": 0.427,
+   "path": [
+    [
+     0.016,
+     -0.427,
+     -0.253
+    ],
+    [
+     1.106,
+     -0.316,
+     0.995
+    ],
+    [
+     1.185,
+     0.758,
+     1.106
+    ],
+    [
+     1.264,
+     0.885,
+     0.885
+    ],
+    [
+     0.916,
+     0.648,
+     0.758
+    ],
+    [
+     1.169,
+     0.616,
+     1.106
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 953,
+   "ev": {
+    "roc3m": 0.4,
+    "rvol1m": 7.21,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.77,
+    "turnoverCr": 63.05
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ABB",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-11",
+   "time": "2026-09-11 09:56",
+   "entry": 7238,
+   "stop": 7218.71,
+   "t1": 7286.29,
+   "t2": 7286.29,
+   "exitPrice": 7272,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 1.76,
+   "barsHeld": 10,
+   "mfeR": 2.1,
+   "maeR": 0.13,
+   "path": [
+    [
+     0.7,
+     -0.13,
+     0.052
+    ],
+    [
+     0.518,
+     0.052,
+     0.492
+    ],
+    [
+     0.622,
+     0.389,
+     0.622
+    ],
+    [
+     0.7,
+     0.518,
+     0.648
+    ],
+    [
+     0.933,
+     0.648,
+     0.881
+    ],
+    [
+     1.244,
+     0.881,
+     0.933
+    ],
+    [
+     1.426,
+     0.933,
+     1.426
+    ],
+    [
+     1.892,
+     1.555,
+     1.892
+    ],
+    [
+     2.1,
+     1.581,
+     1.944
+    ],
+    [
+     1.944,
+     1.555,
+     1.763
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 956,
+   "ev": {
+    "fastUpPct": 1,
+    "dipRetracementPct": 28,
+    "dipLow": 7224.5,
+    "rvol1m": 0.25,
+    "turnoverCr": 22.82
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-11",
+   "time": "2026-09-11 10:07",
+   "entry": 13178,
+   "stop": 13122.46,
+   "t1": 13269.58,
+   "t2": 13269.58,
+   "exitPrice": 13202,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.43,
+   "barsHeld": 10,
+   "mfeR": 0.936,
+   "maeR": 0.09,
+   "path": [
+    [
+     0.756,
+     -0.072,
+     0.486
+    ],
+    [
+     0.576,
+     0.036,
+     0.504
+    ],
+    [
+     0.576,
+     0.216,
+     0.432
+    ],
+    [
+     0.936,
+     0.396,
+     0.396
+    ],
+    [
+     0.756,
+     0.144,
+     0.27
+    ],
+    [
+     0.468,
+     -0.09,
+     0.378
+    ],
+    [
+     0.378,
+     0.072,
+     0.324
+    ],
+    [
+     0.486,
+     0.306,
+     0.396
+    ],
+    [
+     0.702,
+     0.396,
+     0.63
+    ],
+    [
+     0.702,
+     0.432,
+     0.432
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1007,
+   "ev": {
+    "fastUpPct": 0.82,
+    "dipRetracementPct": 41.1,
+    "dipLow": 13133,
+    "rvol1m": 2.2,
+    "turnoverCr": 198.26
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ANGELONE",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-11",
+   "time": "2026-09-11 10:16",
+   "entry": 292.55,
+   "stop": 291.53,
+   "t1": 294.45,
+   "t2": 294.45,
+   "exitPrice": 293.7,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 1.13,
+   "barsHeld": 6,
+   "mfeR": 1.422,
+   "maeR": 0.147,
+   "path": [
+    [
+     0.392,
+     -0.147,
+     0.343
+    ],
+    [
+     0.98,
+     0.245,
+     0.735
+    ],
+    [
+     1.176,
+     0.637,
+     0.931
+    ],
+    [
+     1.078,
+     0.735,
+     0.833
+    ],
+    [
+     1.225,
+     0.637,
+     1.127
+    ],
+    [
+     1.422,
+     1.029,
+     1.127
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1016,
+   "ev": {
+    "roc3m": 0.55,
+    "rvol1m": 6.95,
+    "atrPct1m": 0.17,
+    "bodyRatio": 1,
+    "turnoverCr": 34.53
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "VBL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-11",
+   "time": "2026-09-11 10:22",
+   "entry": 410.85,
+   "stop": 409.41,
+   "t1": 413.52,
+   "t2": 413.52,
+   "exitPrice": 409.41,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 6,
+   "mfeR": 0.104,
+   "maeR": 1.076,
+   "path": [
+    [
+     0.104,
+     -0.382,
+     -0.382
+    ],
+    [
+     -0.035,
+     -0.59,
+     -0.556
+    ],
+    [
+     -0.243,
+     -0.66,
+     -0.486
+    ],
+    [
+     -0.347,
+     -0.521,
+     -0.451
+    ],
+    [
+     -0.451,
+     -0.59,
+     -0.59
+    ],
+    [
+     -0.59,
+     -1.076,
+     -1.042
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1022,
+   "ev": {
+    "roc3m": 0.58,
+    "rvol1m": 3.59,
+    "atrPct1m": 0.18,
+    "bodyRatio": 1,
+    "turnoverCr": 35.21
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-11",
+   "time": "2026-09-11 10:22",
+   "entry": 2157.7,
+   "stop": 2150.15,
+   "t1": 2171.73,
+   "t2": 2171.73,
+   "exitPrice": 2152.2,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.73,
+   "barsHeld": 6,
+   "mfeR": 0.265,
+   "maeR": 0.728,
+   "path": [
+    [
+     0.225,
+     -0.318,
+     -0.318
+    ],
+    [
+     -0.199,
+     -0.583,
+     -0.503
+    ],
+    [
+     0.265,
+     -0.503,
+     -0.04
+    ],
+    [
+     -0.106,
+     -0.623,
+     -0.477
+    ],
+    [
+     -0.225,
+     -0.662,
+     -0.344
+    ],
+    [
+     -0.477,
+     -0.728,
+     -0.728
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1022,
+   "ev": {
+    "roc3m": 0.48,
+    "rvol1m": 6.09,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.75,
+    "turnoverCr": 29.5
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIENT",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-11",
+   "time": "2026-09-11 10:27",
+   "entry": 3004.5,
+   "stop": 3015.02,
+   "t1": 2984.97,
+   "t2": 2984.97,
+   "exitPrice": 3015.02,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 5,
+   "mfeR": 0.523,
+   "maeR": 1.141,
+   "path": [
+    [
+     -0.361,
+     0.523,
+     -0.323
+    ],
+    [
+     -0.808,
+     -0.105,
+     -0.494
+    ],
+    [
+     -0.837,
+     -0.456,
+     -0.76
+    ],
+    [
+     -0.846,
+     -0.475,
+     -0.713
+    ],
+    [
+     -1.141,
+     -0.713,
+     -0.951
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1027,
+   "ev": {
+    "roc3m": -0.7,
+    "rvol1m": 7.06,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.89,
+    "turnoverCr": 139.14
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-11",
+   "time": "2026-09-11 10:53",
+   "entry": 13222,
+   "stop": 13175.72,
+   "t1": 13307.94,
+   "t2": 13307.94,
+   "exitPrice": 13247,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.54,
+   "barsHeld": 6,
+   "mfeR": 1.253,
+   "maeR": 0.475,
+   "path": [
+    [
+     0.324,
+     -0.259,
+     -0.259
+    ],
+    [
+     0.627,
+     -0.475,
+     0.216
+    ],
+    [
+     0.519,
+     0.086,
+     0.497
+    ],
+    [
+     1.253,
+     0.367,
+     1.232
+    ],
+    [
+     1.232,
+     0.519,
+     0.519
+    ],
+    [
+     0.67,
+     0.216,
+     0.54
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1053,
+   "ev": {
+    "roc3m": 0.53,
+    "rvol1m": 4.15,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.91,
+    "turnoverCr": 298
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ANGELONE",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-11",
+   "time": "2026-09-11 11:03",
+   "entry": 294,
+   "stop": 292.97,
+   "t1": 295.91,
+   "t2": 295.91,
+   "exitPrice": 293.6,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.39,
+   "barsHeld": 6,
+   "mfeR": 0.146,
+   "maeR": 0.534,
+   "path": [
+    [
+     0.146,
+     -0.291,
+     -0.097
+    ],
+    [
+     0,
+     -0.291,
+     -0.097
+    ],
+    [
+     0,
+     -0.243,
+     0
+    ],
+    [
+     0,
+     -0.194,
+     -0.097
+    ],
+    [
+     0,
+     -0.243,
+     -0.049
+    ],
+    [
+     -0.049,
+     -0.534,
+     -0.388
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1103,
+   "ev": {
+    "roc3m": 0.43,
+    "rvol1m": 5.82,
+    "atrPct1m": 0.13,
+    "bodyRatio": 0.86,
+    "turnoverCr": 50.09
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-11",
+   "time": "2026-09-11 11:14",
+   "entry": 13295,
+   "stop": 13248.47,
+   "t1": 13381.42,
+   "t2": 13381.42,
+   "exitPrice": 13304,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.19,
+   "barsHeld": 6,
+   "mfeR": 0.731,
+   "maeR": 0.408,
+   "path": [
+    [
+     0.731,
+     0,
+     0.623
+    ],
+    [
+     0.602,
+     -0.408,
+     -0.215
+    ],
+    [
+     0.086,
+     -0.215,
+     -0.043
+    ],
+    [
+     0.344,
+     -0.086,
+     0.258
+    ],
+    [
+     0.408,
+     0,
+     0.129
+    ],
+    [
+     0.236,
+     0.043,
+     0.193
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1114,
+   "ev": {
+    "roc3m": 0.38,
+    "rvol1m": 3.08,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.96,
+    "turnoverCr": 355.78
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "BEL",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-15",
+   "time": "2026-09-15 10:50",
+   "entry": 389.8,
+   "stop": 391.16,
+   "t1": 387.27,
+   "t2": 387.27,
+   "exitPrice": 389.15,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.48,
+   "barsHeld": 6,
+   "mfeR": 0.919,
+   "maeR": 0,
+   "path": [
+    [
+     0,
+     0.515,
+     0.404
+    ],
+    [
+     0.221,
+     0.919,
+     0.735
+    ],
+    [
+     0.551,
+     0.882,
+     0.735
+    ],
+    [
+     0.588,
+     0.772,
+     0.699
+    ],
+    [
+     0.625,
+     0.735,
+     0.625
+    ],
+    [
+     0.478,
+     0.699,
+     0.478
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1050,
+   "ev": {
+    "roc3m": -0.52,
+    "rvol1m": 6.22,
+    "atrPct1m": 0.12,
+    "bodyRatio": 0.67,
+    "turnoverCr": 212.03
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-15",
+   "time": "2026-09-15 11:15",
+   "entry": 13295,
+   "stop": 13341.53,
+   "t1": 13208.58,
+   "t2": 13208.58,
+   "exitPrice": 13302,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.15,
+   "barsHeld": 6,
+   "mfeR": 0.172,
+   "maeR": 0.516,
+   "path": [
+    [
+     -0.43,
+     0.172,
+     -0.387
+    ],
+    [
+     -0.408,
+     -0.043,
+     -0.15
+    ],
+    [
+     -0.193,
+     -0.107,
+     -0.129
+    ],
+    [
+     -0.258,
+     -0.043,
+     -0.215
+    ],
+    [
+     -0.387,
+     -0.107,
+     -0.344
+    ],
+    [
+     -0.516,
+     -0.107,
+     -0.15
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1115,
+   "ev": {
+    "roc3m": -0.35,
+    "rvol1m": 6.49,
+    "atrPct1m": 0.13,
+    "bodyRatio": 0.8,
+    "turnoverCr": 140.66
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "CHOLAFIN",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-15",
+   "time": "2026-09-15 11:17",
+   "entry": 1790.4,
+   "stop": 1796.67,
+   "t1": 1778.76,
+   "t2": 1778.76,
+   "exitPrice": 1792.2,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.29,
+   "barsHeld": 6,
+   "mfeR": 0.989,
+   "maeR": 0.303,
+   "path": [
+    [
+     -0.239,
+     0.813,
+     -0.064
+    ],
+    [
+     -0.207,
+     0.399,
+     0.064
+    ],
+    [
+     -0.032,
+     0.319,
+     0.191
+    ],
+    [
+     0.191,
+     0.877,
+     0.734
+    ],
+    [
+     0.351,
+     0.989,
+     0.351
+    ],
+    [
+     -0.303,
+     0.351,
+     -0.287
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1117,
+   "ev": {
+    "roc3m": -0.87,
+    "rvol1m": 15.74,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.91,
+    "turnoverCr": 107.12
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ASHOKLEY",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-15",
+   "time": "2026-09-15 11:20",
+   "entry": 158.54,
+   "stop": 159.09,
+   "t1": 157.51,
+   "t2": 157.51,
+   "exitPrice": 158.7,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.29,
+   "barsHeld": 6,
+   "mfeR": 0.255,
+   "maeR": 0.873,
+   "path": [
+    [
+     -0.236,
+     0.073,
+     -0.164
+    ],
+    [
+     -0.473,
+     -0.109,
+     -0.327
+    ],
+    [
+     -0.364,
+     0.255,
+     -0.2
+    ],
+    [
+     -0.818,
+     -0.218,
+     -0.782
+    ],
+    [
+     -0.873,
+     -0.655,
+     -0.709
+    ],
+    [
+     -0.727,
+     -0.291,
+     -0.291
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1120,
+   "ev": {
+    "roc3m": -0.65,
+    "rvol1m": 9.18,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.75,
+    "turnoverCr": 93.12
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ABB",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-16",
+   "time": "2026-09-16 09:38",
+   "entry": 6943,
+   "stop": 6967.3,
+   "t1": 6897.87,
+   "t2": 6897.87,
+   "exitPrice": 6919.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.97,
+   "barsHeld": 6,
+   "mfeR": 1.235,
+   "maeR": 0.144,
+   "path": [
+    [
+     -0.144,
+     0.926,
+     0.864
+    ],
+    [
+     0.473,
+     0.947,
+     0.947
+    ],
+    [
+     -0.062,
+     0.823,
+     0.391
+    ],
+    [
+     0.144,
+     1.111,
+     1.029
+    ],
+    [
+     0.926,
+     1.235,
+     1.111
+    ],
+    [
+     0.761,
+     0.988,
+     0.967
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 938,
+   "ev": {
+    "roc3m": -0.58,
+    "rvol1m": 3.36,
+    "atrPct1m": 0.21,
+    "bodyRatio": 0.9,
+    "turnoverCr": 12.48
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DLF",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-16",
+   "time": "2026-09-16 09:40",
+   "entry": 615,
+   "stop": 617.15,
+   "t1": 611,
+   "t2": 611,
+   "exitPrice": 613.7,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.6,
+   "barsHeld": 6,
+   "mfeR": 0.907,
+   "maeR": 0.256,
+   "path": [
+    [
+     -0.256,
+     0.326,
+     0.023
+    ],
+    [
+     0,
+     0.326,
+     0.186
+    ],
+    [
+     0.186,
+     0.465,
+     0.419
+    ],
+    [
+     0.186,
+     0.465,
+     0.326
+    ],
+    [
+     -0.023,
+     0.721,
+     0.442
+    ],
+    [
+     0.395,
+     0.907,
+     0.605
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 940,
+   "ev": {
+    "roc3m": -0.55,
+    "rvol1m": 3.17,
+    "atrPct1m": 0.21,
+    "bodyRatio": 0.72,
+    "turnoverCr": 16.68
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "POLYCAB",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-16",
+   "time": "2026-09-16 09:55",
+   "entry": 8142.5,
+   "stop": 8116.98,
+   "t1": 8190.72,
+   "t2": 8190.72,
+   "exitPrice": 8166,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.92,
+   "barsHeld": 10,
+   "mfeR": 1.548,
+   "maeR": 0.235,
+   "path": [
+    [
+     0.666,
+     -0.059,
+     0.647
+    ],
+    [
+     0.882,
+     0.118,
+     0.235
+    ],
+    [
+     0.588,
+     -0.02,
+     0.059
+    ],
+    [
+     0.137,
+     -0.235,
+     -0.235
+    ],
+    [
+     0.999,
+     -0.176,
+     0.94
+    ],
+    [
+     1.274,
+     0.686,
+     0.882
+    ],
+    [
+     1.548,
+     0.764,
+     0.98
+    ],
+    [
+     1.215,
+     0.764,
+     1.215
+    ],
+    [
+     1.391,
+     0.999,
+     1.058
+    ],
+    [
+     1.274,
+     0.882,
+     0.921
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 955,
+   "ev": {
+    "fastUpPct": 0.84,
+    "dipRetracementPct": 31.9,
+    "dipLow": 8123.5,
+    "rvol1m": 0.86,
+    "turnoverCr": 45.85
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "TATASTEEL",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-16",
+   "time": "2026-09-16 10:05",
+   "entry": 180.7,
+   "stop": 181.33,
+   "t1": 179.53,
+   "t2": 179.53,
+   "exitPrice": 180.48,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.35,
+   "barsHeld": 6,
+   "mfeR": 0.667,
+   "maeR": 0.095,
+   "path": [
+    [
+     -0.095,
+     0.54,
+     0.476
+    ],
+    [
+     0.429,
+     0.667,
+     0.46
+    ],
+    [
+     0.175,
+     0.635,
+     0.286
+    ],
+    [
+     0.111,
+     0.603,
+     0.54
+    ],
+    [
+     0.19,
+     0.603,
+     0.317
+    ],
+    [
+     0.206,
+     0.46,
+     0.349
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1005,
+   "ev": {
+    "roc3m": -0.45,
+    "rvol1m": 6.28,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.95,
+    "turnoverCr": 98.8
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ABB",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-16",
+   "time": "2026-09-16 10:09",
+   "entry": 6932,
+   "stop": 6956.26,
+   "t1": 6886.94,
+   "t2": 6886.94,
+   "exitPrice": 6925.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.27,
+   "barsHeld": 6,
+   "mfeR": 0.412,
+   "maeR": 0.907,
+   "path": [
+    [
+     -0.185,
+     0.206,
+     -0.021
+    ],
+    [
+     -0.124,
+     0.082,
+     0
+    ],
+    [
+     -0.577,
+     0.082,
+     -0.412
+    ],
+    [
+     -0.907,
+     -0.536,
+     -0.742
+    ],
+    [
+     -0.577,
+     0.289,
+     0.144
+    ],
+    [
+     -0.144,
+     0.412,
+     0.268
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1009,
+   "ev": {
+    "roc3m": -0.39,
+    "rvol1m": 2.86,
+    "atrPct1m": 0.18,
+    "bodyRatio": 0.65,
+    "turnoverCr": 26.83
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-16",
+   "time": "2026-09-16 10:18",
+   "entry": 13170,
+   "stop": 13123.91,
+   "t1": 13255.6,
+   "t2": 13255.6,
+   "exitPrice": 13159,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.24,
+   "barsHeld": 6,
+   "mfeR": 0.174,
+   "maeR": 0.781,
+   "path": [
+    [
+     0.174,
+     -0.456,
+     -0.217
+    ],
+    [
+     0,
+     -0.781,
+     -0.629
+    ],
+    [
+     -0.022,
+     -0.738,
+     -0.673
+    ],
+    [
+     -0.325,
+     -0.673,
+     -0.412
+    ],
+    [
+     0.087,
+     -0.412,
+     -0.152
+    ],
+    [
+     0,
+     -0.26,
+     -0.239
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1018,
+   "ev": {
+    "roc3m": 0.66,
+    "rvol1m": 3.21,
+    "atrPct1m": 0.24,
+    "bodyRatio": 0.77,
+    "turnoverCr": 258.14
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "HCLTECH",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-16",
+   "time": "2026-09-16 10:25",
+   "entry": 1284,
+   "stop": 1279.51,
+   "t1": 1292.35,
+   "t2": 1292.35,
+   "exitPrice": 1279.51,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 6,
+   "mfeR": 0,
+   "maeR": 1.203,
+   "path": [
+    [
+     0,
+     -0.646,
+     -0.445
+    ],
+    [
+     -0.401,
+     -0.601,
+     -0.579
+    ],
+    [
+     -0.379,
+     -0.646,
+     -0.401
+    ],
+    [
+     -0.379,
+     -0.535,
+     -0.535
+    ],
+    [
+     -0.379,
+     -0.958,
+     -0.535
+    ],
+    [
+     -0.423,
+     -1.203,
+     -0.935
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1025,
+   "ev": {
+    "roc3m": 0.45,
+    "rvol1m": 3.11,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.77,
+    "turnoverCr": 138.92
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "JINDALSTEL",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-16",
+   "time": "2026-09-16 10:40",
+   "entry": 1103,
+   "stop": 1099.21,
+   "t1": 1109.49,
+   "t2": 1109.49,
+   "exitPrice": 1106.6,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.95,
+   "barsHeld": 10,
+   "mfeR": 1.135,
+   "maeR": 0.158,
+   "path": [
+    [
+     0.053,
+     -0.053,
+     -0.053
+    ],
+    [
+     0.053,
+     -0.106,
+     -0.106
+    ],
+    [
+     0.026,
+     -0.132,
+     0
+    ],
+    [
+     -0.106,
+     -0.158,
+     -0.158
+    ],
+    [
+     0,
+     -0.132,
+     -0.132
+    ],
+    [
+     0,
+     -0.132,
+     0
+    ],
+    [
+     0.053,
+     -0.079,
+     -0.079
+    ],
+    [
+     0,
+     -0.106,
+     -0.079
+    ],
+    [
+     0.369,
+     -0.106,
+     0.106
+    ],
+    [
+     1.135,
+     0.475,
+     0.95
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1040,
+   "ev": {
+    "fastUpPct": 0.95,
+    "dipRetracementPct": 42.3,
+    "dipLow": 1102,
+    "rvol1m": 1.24,
+    "turnoverCr": 18.76
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ASHOKLEY",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-16",
+   "time": "2026-09-16 10:43",
+   "entry": 156.58,
+   "stop": 156.03,
+   "t1": 157.6,
+   "t2": 157.6,
+   "exitPrice": 157,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.76,
+   "barsHeld": 6,
+   "mfeR": 1.073,
+   "maeR": 0.273,
+   "path": [
+    [
+     0.218,
+     -0.109,
+     0.091
+    ],
+    [
+     0.2,
+     -0.273,
+     0.2
+    ],
+    [
+     0.982,
+     0.2,
+     0.727
+    ],
+    [
+     1.073,
+     0.509,
+     0.855
+    ],
+    [
+     0.891,
+     0.582,
+     0.636
+    ],
+    [
+     0.764,
+     0.509,
+     0.764
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1043,
+   "ev": {
+    "roc3m": 0.47,
+    "rvol1m": 81.55,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.76,
+    "turnoverCr": 70.32
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "TRENT",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-16",
+   "time": "2026-09-16 10:53",
+   "entry": 2772,
+   "stop": 2760.68,
+   "t1": 2790.8,
+   "t2": 2790.8,
+   "exitPrice": 2772,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0,
+   "barsHeld": 10,
+   "mfeR": 0.256,
+   "maeR": 0.442,
+   "path": [
+    [
+     0.062,
+     -0.256,
+     -0.256
+    ],
+    [
+     0.256,
+     -0.265,
+     0.035
+    ],
+    [
+     -0.053,
+     -0.353,
+     -0.283
+    ],
+    [
+     0.009,
+     -0.442,
+     -0.08
+    ],
+    [
+     0.088,
+     -0.177,
+     -0.159
+    ],
+    [
+     0.08,
+     -0.177,
+     -0.133
+    ],
+    [
+     0,
+     -0.133,
+     0
+    ],
+    [
+     0.08,
+     -0.168,
+     -0.053
+    ],
+    [
+     0.035,
+     -0.141,
+     -0.133
+    ],
+    [
+     0.08,
+     -0.177,
+     0
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1053,
+   "ev": {
+    "fastUpPct": 1.15,
+    "dipRetracementPct": 36.2,
+    "dipLow": 2762.9,
+    "rvol1m": 0.58,
+    "turnoverCr": 66.41
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-16",
+   "time": "2026-09-16 10:58",
+   "entry": 2078.1,
+   "stop": 2070.83,
+   "t1": 2091.61,
+   "t2": 2091.61,
+   "exitPrice": 2078.8,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.1,
+   "barsHeld": 6,
+   "mfeR": 0.812,
+   "maeR": 0.509,
+   "path": [
+    [
+     0.124,
+     -0.509,
+     -0.069
+    ],
+    [
+     0.22,
+     -0.069,
+     0.055
+    ],
+    [
+     0.275,
+     -0.014,
+     0.22
+    ],
+    [
+     0.646,
+     -0.151,
+     0.399
+    ],
+    [
+     0.812,
+     0.413,
+     0.702
+    ],
+    [
+     0.591,
+     -0.041,
+     0.096
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1058,
+   "ev": {
+    "roc3m": 0.43,
+    "rvol1m": 8.45,
+    "atrPct1m": 0.28,
+    "bodyRatio": 0.88,
+    "turnoverCr": 79.32
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DLF",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-16",
+   "time": "2026-09-16 10:59",
+   "entry": 622.6,
+   "stop": 620.42,
+   "t1": 626.65,
+   "t2": 626.65,
+   "exitPrice": 621.55,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.48,
+   "barsHeld": 6,
+   "mfeR": 0.206,
+   "maeR": 0.711,
+   "path": [
+    [
+     0.046,
+     -0.183,
+     -0.183
+    ],
+    [
+     0.161,
+     -0.115,
+     0.138
+    ],
+    [
+     0.183,
+     -0.046,
+     0.092
+    ],
+    [
+     0.206,
+     -0.229,
+     -0.046
+    ],
+    [
+     -0.092,
+     -0.619,
+     -0.275
+    ],
+    [
+     -0.321,
+     -0.711,
+     -0.482
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1059,
+   "ev": {
+    "roc3m": 0.67,
+    "rvol1m": 5.32,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.81,
+    "turnoverCr": 65.71
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "JINDALSTEL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-16",
+   "time": "2026-09-16 11:02",
+   "entry": 1109.8,
+   "stop": 1105.92,
+   "t1": 1117.01,
+   "t2": 1117.01,
+   "exitPrice": 1105.92,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 6,
+   "mfeR": 0.026,
+   "maeR": 1.16,
+   "path": [
+    [
+     0.026,
+     -0.155,
+     -0.129
+    ],
+    [
+     0,
+     -0.438,
+     -0.309
+    ],
+    [
+     -0.258,
+     -0.438,
+     -0.438
+    ],
+    [
+     -0.361,
+     -0.722,
+     -0.67
+    ],
+    [
+     -0.747,
+     -0.902,
+     -0.902
+    ],
+    [
+     -0.825,
+     -1.16,
+     -1.005
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1102,
+   "ev": {
+    "roc3m": 0.46,
+    "rvol1m": 5.08,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.88,
+    "turnoverCr": 21.33
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "TATASTEEL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-16",
+   "time": "2026-09-16 11:09",
+   "entry": 184.18,
+   "stop": 183.54,
+   "t1": 185.38,
+   "t2": 185.38,
+   "exitPrice": 184.15,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.05,
+   "barsHeld": 6,
+   "mfeR": 0.266,
+   "maeR": 0.687,
+   "path": [
+    [
+     0.266,
+     -0.531,
+     -0.531
+    ],
+    [
+     0.188,
+     -0.687,
+     0.172
+    ],
+    [
+     0.188,
+     -0.281,
+     -0.281
+    ],
+    [
+     0.109,
+     -0.469,
+     -0.109
+    ],
+    [
+     -0.031,
+     -0.344,
+     -0.203
+    ],
+    [
+     0.047,
+     -0.297,
+     -0.047
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1109,
+   "ev": {
+    "roc3m": 0.43,
+    "rvol1m": 11.55,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.75,
+    "turnoverCr": 192.52
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "SIEMENS",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-16",
+   "time": "2026-09-16 11:24",
+   "entry": 3768.2,
+   "stop": 3755.01,
+   "t1": 3792.69,
+   "t2": 3792.69,
+   "exitPrice": 3769.6,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.11,
+   "barsHeld": 6,
+   "mfeR": 0.516,
+   "maeR": 0.235,
+   "path": [
+    [
+     0.341,
+     0,
+     0.296
+    ],
+    [
+     0.258,
+     0.182,
+     0.182
+    ],
+    [
+     0.311,
+     -0.106,
+     -0.068
+    ],
+    [
+     0.129,
+     -0.235,
+     -0.235
+    ],
+    [
+     0.516,
+     0.008,
+     0.273
+    ],
+    [
+     0.402,
+     -0.008,
+     0.106
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1124,
+   "ev": {
+    "roc3m": 0.45,
+    "rvol1m": 3.13,
+    "atrPct1m": 0.15,
+    "bodyRatio": 1,
+    "turnoverCr": 25.96
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-16",
+   "time": "2026-09-16 11:26",
+   "entry": 2087.6,
+   "stop": 2080.29,
+   "t1": 2101.17,
+   "t2": 2101.17,
+   "exitPrice": 2086.9,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.1,
+   "barsHeld": 6,
+   "mfeR": 0.315,
+   "maeR": 0.246,
+   "path": [
+    [
+     0,
+     -0.246,
+     -0.15
+    ],
+    [
+     0.096,
+     -0.109,
+     -0.041
+    ],
+    [
+     0.315,
+     -0.068,
+     -0.068
+    ],
+    [
+     0.068,
+     -0.137,
+     0.055
+    ],
+    [
+     0.082,
+     -0.082,
+     -0.082
+    ],
+    [
+     0.192,
+     -0.123,
+     -0.096
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1126,
+   "ev": {
+    "roc3m": 0.4,
+    "rvol1m": 6.33,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.83,
+    "turnoverCr": 92.75
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "SIEMENS",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-17",
+   "time": "2026-09-17 09:36",
+   "entry": 3801,
+   "stop": 3787.7,
+   "t1": 3825.71,
+   "t2": 3825.71,
+   "exitPrice": 3787.7,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 6,
+   "mfeR": 1.233,
+   "maeR": 1.053,
+   "path": [
+    [
+     1.233,
+     0,
+     0.842
+    ],
+    [
+     0.962,
+     0.308,
+     0.481
+    ],
+    [
+     0.376,
+     -0.414,
+     -0.338
+    ],
+    [
+     -0.075,
+     -0.707,
+     -0.692
+    ],
+    [
+     -0.308,
+     -0.805,
+     -0.602
+    ],
+    [
+     -0.376,
+     -1.053,
+     -0.88
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 936,
+   "ev": {
+    "roc3m": 0.8,
+    "rvol1m": 3.9,
+    "atrPct1m": 0.25,
+    "bodyRatio": 0.82,
+    "turnoverCr": 9.4
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "CHOLAFIN",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-17",
+   "time": "2026-09-17 09:36",
+   "entry": 1790.4,
+   "stop": 1782.57,
+   "t1": 1803.36,
+   "t2": 1803.36,
+   "exitPrice": 1782.57,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 7,
+   "mfeR": 0.358,
+   "maeR": 1.201,
+   "path": [
+    [
+     0.332,
+     -0.051,
+     0.281
+    ],
+    [
+     0.358,
+     0.013,
+     0.013
+    ],
+    [
+     0.128,
+     -0.128,
+     -0.128
+    ],
+    [
+     -0.14,
+     -0.498,
+     -0.434
+    ],
+    [
+     -0.077,
+     -0.434,
+     -0.281
+    ],
+    [
+     -0.255,
+     -0.805,
+     -0.792
+    ],
+    [
+     -0.792,
+     -1.201,
+     -1.137
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 936,
+   "ev": {
+    "fastUpPct": 1.28,
+    "dipRetracementPct": 20.4,
+    "dipLow": 1784,
+    "rvol1m": 0.54,
+    "turnoverCr": 33.1
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-17",
+   "time": "2026-09-17 09:46",
+   "entry": 13378,
+   "stop": 13331.18,
+   "t1": 13464.96,
+   "t2": 13464.96,
+   "exitPrice": 13418,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.85,
+   "barsHeld": 6,
+   "mfeR": 0.918,
+   "maeR": 0.043,
+   "path": [
+    [
+     0.79,
+     -0.043,
+     0.214
+    ],
+    [
+     0.406,
+     0.043,
+     0.256
+    ],
+    [
+     0.662,
+     0.32,
+     0.47
+    ],
+    [
+     0.769,
+     0.427,
+     0.427
+    ],
+    [
+     0.47,
+     0.064,
+     0.406
+    ],
+    [
+     0.918,
+     0.256,
+     0.854
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 946,
+   "ev": {
+    "roc3m": 0.49,
+    "rvol1m": 6.92,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.68,
+    "turnoverCr": 82.82
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "JINDALSTEL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-17",
+   "time": "2026-09-17 10:08",
+   "entry": 1128,
+   "stop": 1124.05,
+   "t1": 1135.33,
+   "t2": 1135.33,
+   "exitPrice": 1131.8,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.96,
+   "barsHeld": 6,
+   "mfeR": 1.443,
+   "maeR": 0.101,
+   "path": [
+    [
+     0.329,
+     -0.101,
+     0.152
+    ],
+    [
+     0.43,
+     0.076,
+     0.43
+    ],
+    [
+     1.418,
+     0.253,
+     1.266
+    ],
+    [
+     1.443,
+     0.81,
+     1.139
+    ],
+    [
+     1.139,
+     0.81,
+     0.911
+    ],
+    [
+     1.013,
+     0.608,
+     0.962
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1008,
+   "ev": {
+    "roc3m": 0.37,
+    "rvol1m": 5.05,
+    "atrPct1m": 0.13,
+    "bodyRatio": 0.95,
+    "turnoverCr": 15.35
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ADANIENT",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-17",
+   "time": "2026-09-17 10:34",
+   "entry": 2916,
+   "stop": 2926.21,
+   "t1": 2897.05,
+   "t2": 2897.05,
+   "exitPrice": 2926.21,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 3,
+   "mfeR": 0.127,
+   "maeR": 1.028,
+   "path": [
+    [
+     -0.206,
+     0.127,
+     0
+    ],
+    [
+     -0.676,
+     0,
+     -0.646
+    ],
+    [
+     -1.028,
+     -0.588,
+     -0.823
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1034,
+   "ev": {
+    "roc3m": -0.53,
+    "rvol1m": 4.91,
+    "atrPct1m": 0.12,
+    "bodyRatio": 0.95,
+    "turnoverCr": 62.5
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "HAL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-17",
+   "time": "2026-09-17 11:27",
+   "entry": 4763,
+   "stop": 4746.33,
+   "t1": 4793.96,
+   "t2": 4793.96,
+   "exitPrice": 4752,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.66,
+   "barsHeld": 6,
+   "mfeR": 0.336,
+   "maeR": 0.672,
+   "path": [
+    [
+     0.336,
+     -0.114,
+     0.024
+    ],
+    [
+     0.024,
+     -0.09,
+     -0.054
+    ],
+    [
+     0,
+     -0.27,
+     -0.12
+    ],
+    [
+     -0.06,
+     -0.414,
+     -0.414
+    ],
+    [
+     -0.282,
+     -0.618,
+     -0.618
+    ],
+    [
+     -0.486,
+     -0.672,
+     -0.66
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1127,
+   "ev": {
+    "roc3m": 0.35,
+    "rvol1m": 5.89,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.76,
+    "turnoverCr": 108.63
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DLF",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-18",
+   "time": "2026-09-18 09:49",
+   "entry": 651.55,
+   "stop": 649.27,
+   "t1": 655.79,
+   "t2": 655.79,
+   "exitPrice": 651.7,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.07,
+   "barsHeld": 6,
+   "mfeR": 0.439,
+   "maeR": 0.877,
+   "path": [
+    [
+     0.439,
+     0,
+     0.088
+    ],
+    [
+     0.132,
+     -0.877,
+     -0.548
+    ],
+    [
+     -0.395,
+     -0.658,
+     -0.526
+    ],
+    [
+     -0.241,
+     -0.68,
+     -0.241
+    ],
+    [
+     -0.154,
+     -0.329,
+     -0.307
+    ],
+    [
+     0.066,
+     -0.351,
+     0.066
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 949,
+   "ev": {
+    "roc3m": 0.39,
+    "rvol1m": 6.06,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.75,
+    "turnoverCr": 29
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "AMBUJACEM",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-18",
+   "time": "2026-09-18 09:55",
+   "entry": 389.8,
+   "stop": 388.74,
+   "t1": 391.93,
+   "t2": 391.93,
+   "exitPrice": 391.93,
+   "outcome": "T1",
+   "exitReason": "TARGET",
+   "r": 2.01,
+   "barsHeld": 5,
+   "mfeR": 2.453,
+   "maeR": 0.047,
+   "path": [
+    [
+     1.509,
+     -0.047,
+     1.179
+    ],
+    [
+     1.368,
+     0.283,
+     0.613
+    ],
+    [
+     1.604,
+     0.66,
+     1.368
+    ],
+    [
+     1.887,
+     1.368,
+     1.887
+    ],
+    [
+     2.453,
+     1.887,
+     2.358
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 955,
+   "ev": {
+    "fastUpPct": 0.93,
+    "dipRetracementPct": 23.6,
+    "dipLow": 389.05,
+    "rvol1m": 2.13,
+    "turnoverCr": 13.06
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ULTRACEMCO",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-18",
+   "time": "2026-09-18 10:00",
+   "entry": 11003,
+   "stop": 10964.49,
+   "t1": 11074.52,
+   "t2": 11074.52,
+   "exitPrice": 11025,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.57,
+   "barsHeld": 6,
+   "mfeR": 0.571,
+   "maeR": 0.831,
+   "path": [
+    [
+     0.104,
+     -0.649,
+     -0.078
+    ],
+    [
+     0.026,
+     -0.467,
+     -0.467
+    ],
+    [
+     -0.39,
+     -0.753,
+     -0.649
+    ],
+    [
+     0,
+     -0.831,
+     -0.078
+    ],
+    [
+     0.182,
+     -0.156,
+     0.078
+    ],
+    [
+     0.571,
+     -0.078,
+     0.571
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1000,
+   "ev": {
+    "roc3m": 0.36,
+    "rvol1m": 3.58,
+    "atrPct1m": 0.16,
+    "bodyRatio": 1,
+    "turnoverCr": 35.11
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-18",
+   "time": "2026-09-18 10:16",
+   "entry": 2173.8,
+   "stop": 2166.19,
+   "t1": 2187.93,
+   "t2": 2187.93,
+   "exitPrice": 2187.93,
+   "outcome": "T1",
+   "exitReason": "TARGET",
+   "r": 1.86,
+   "barsHeld": 1,
+   "mfeR": 2.549,
+   "maeR": 0.145,
+   "path": [
+    [
+     2.549,
+     -0.145,
+     2.234
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1016,
+   "ev": {
+    "roc3m": 1.05,
+    "rvol1m": 6.97,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.88,
+    "turnoverCr": 14.83
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-18",
+   "time": "2026-09-18 10:23",
+   "entry": 13179,
+   "stop": 13225.13,
+   "t1": 13093.34,
+   "t2": 13093.34,
+   "exitPrice": 13093.34,
+   "outcome": "T1",
+   "exitReason": "TARGET",
+   "r": 1.86,
+   "barsHeld": 4,
+   "mfeR": 2.45,
+   "maeR": 0.173,
+   "path": [
+    [
+     -0.173,
+     0.195,
+     0.087
+    ],
+    [
+     0.065,
+     0.824,
+     0.217
+    ],
+    [
+     0.152,
+     1.171,
+     1.106
+    ],
+    [
+     1.041,
+     2.45,
+     1.973
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1023,
+   "ev": {
+    "roc3m": -0.78,
+    "rvol1m": 30.51,
+    "atrPct1m": 0.18,
+    "bodyRatio": 0.94,
+    "turnoverCr": 78.26
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "ANGELONE",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-18",
+   "time": "2026-09-18 10:49",
+   "entry": 300,
+   "stop": 299.01,
+   "t1": 301.69,
+   "t2": 301.69,
+   "exitPrice": 300.3,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.3,
+   "barsHeld": 10,
+   "mfeR": 0.657,
+   "maeR": 0.303,
+   "path": [
+    [
+     0.101,
+     -0.303,
+     -0.101
+    ],
+    [
+     0,
+     -0.202,
+     0
+    ],
+    [
+     0.152,
+     -0.051,
+     -0.051
+    ],
+    [
+     0.051,
+     -0.202,
+     -0.202
+    ],
+    [
+     -0.051,
+     -0.202,
+     -0.101
+    ],
+    [
+     -0.051,
+     -0.202,
+     -0.051
+    ],
+    [
+     0.253,
+     -0.051,
+     0.202
+    ],
+    [
+     0.152,
+     0,
+     0
+    ],
+    [
+     0.101,
+     0,
+     0.101
+    ],
+    [
+     0.657,
+     0.152,
+     0.303
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1049,
+   "ev": {
+    "fastUpPct": 1.01,
+    "dipRetracementPct": 36.7,
+    "dipLow": 299.65,
+    "rvol1m": 0.44,
+    "turnoverCr": 41.93
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "CHOLAFIN",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-18",
+   "time": "2026-09-18 11:21",
+   "entry": 1787.5,
+   "stop": 1782.47,
+   "t1": 1798.26,
+   "t2": 1798.26,
+   "exitPrice": 1786.4,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.22,
+   "barsHeld": 10,
+   "mfeR": 0.199,
+   "maeR": 0.954,
+   "path": [
+    [
+     0.08,
+     -0.239,
+     -0.04
+    ],
+    [
+     0.199,
+     -0.358,
+     -0.358
+    ],
+    [
+     -0.02,
+     -0.338,
+     -0.099
+    ],
+    [
+     0.159,
+     -0.199,
+     -0.199
+    ],
+    [
+     0.099,
+     -0.258,
+     -0.099
+    ],
+    [
+     -0.04,
+     -0.298,
+     -0.298
+    ],
+    [
+     -0.298,
+     -0.954,
+     -0.636
+    ],
+    [
+     -0.457,
+     -0.736,
+     -0.736
+    ],
+    [
+     -0.437,
+     -0.815,
+     -0.497
+    ],
+    [
+     -0.099,
+     -0.477,
+     -0.219
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1121,
+   "ev": {
+    "fastUpPct": 1.02,
+    "dipRetracementPct": 32.6,
+    "dipLow": 1783.9,
+    "rvol1m": 0.33,
+    "turnoverCr": 85.65
+   },
+   "slot": "discovery"
+  },
+  {
+   "symbol": "TRENT",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-21",
+   "time": "2026-09-21 10:01",
+   "entry": 2807.7,
+   "stop": 2817.53,
+   "t1": 2789.45,
+   "t2": 2789.45,
+   "exitPrice": 2808.9,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.12,
+   "barsHeld": 6,
+   "mfeR": 0.214,
+   "maeR": 0.305,
+   "path": [
+    [
+     -0.183,
+     0.214,
+     -0.031
+    ],
+    [
+     -0.295,
+     0.061,
+     -0.295
+    ],
+    [
+     -0.305,
+     -0.153,
+     -0.153
+    ],
+    [
+     -0.224,
+     -0.02,
+     -0.071
+    ],
+    [
+     -0.112,
+     0.173,
+     -0.102
+    ],
+    [
+     -0.122,
+     0.031,
+     -0.122
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1001,
+   "ev": {
+    "roc3m": -0.37,
+    "rvol1m": 14.11,
+    "atrPct1m": 0.12,
+    "bodyRatio": 0.71,
+    "turnoverCr": 21.12
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "TATASTEEL",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-21",
+   "time": "2026-09-21 10:20",
+   "entry": 184.14,
+   "stop": 184.78,
+   "t1": 182.94,
+   "t2": 182.94,
+   "exitPrice": 184.78,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 2,
+   "mfeR": 0.187,
+   "maeR": 1.031,
+   "path": [
+    [
+     -0.781,
+     0.187,
+     -0.703
+    ],
+    [
+     -1.031,
+     -0.578,
+     -0.844
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1020,
+   "ev": {
+    "roc3m": -0.54,
+    "rvol1m": 4.79,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.82,
+    "turnoverCr": 58.95
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ABB",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-21",
+   "time": "2026-09-21 10:39",
+   "entry": 7312.5,
+   "stop": 7286.91,
+   "t1": 7360.03,
+   "t2": 7360.03,
+   "exitPrice": 7313,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.02,
+   "barsHeld": 6,
+   "mfeR": 0.488,
+   "maeR": 0.234,
+   "path": [
+    [
+     0.488,
+     0,
+     0.254
+    ],
+    [
+     0.449,
+     -0.098,
+     0.098
+    ],
+    [
+     0.156,
+     -0.234,
+     -0.176
+    ],
+    [
+     0.137,
+     -0.156,
+     0.137
+    ],
+    [
+     0.293,
+     0.059,
+     0.059
+    ],
+    [
+     0.137,
+     -0.137,
+     0.02
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1039,
+   "ev": {
+    "roc3m": 0.51,
+    "rvol1m": 8.77,
+    "atrPct1m": 0.13,
+    "bodyRatio": 0.84,
+    "turnoverCr": 27.72
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "SIEMENS",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-21",
+   "time": "2026-09-21 10:40",
+   "entry": 3907.5,
+   "stop": 3893.82,
+   "t1": 3932.9,
+   "t2": 3932.9,
+   "exitPrice": 3900,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.55,
+   "barsHeld": 6,
+   "mfeR": 0.088,
+   "maeR": 0.775,
+   "path": [
+    [
+     0.088,
+     -0.775,
+     -0.724
+    ],
+    [
+     -0.402,
+     -0.738,
+     -0.563
+    ],
+    [
+     -0.183,
+     -0.563,
+     -0.183
+    ],
+    [
+     0.029,
+     -0.263,
+     -0.044
+    ],
+    [
+     -0.139,
+     -0.431,
+     -0.241
+    ],
+    [
+     -0.3,
+     -0.548,
+     -0.548
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1040,
+   "ev": {
+    "roc3m": 0.61,
+    "rvol1m": 10.31,
+    "atrPct1m": 0.13,
+    "bodyRatio": 0.98,
+    "turnoverCr": 21.71
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-22",
+   "time": "2026-09-22 09:36",
+   "entry": 13066,
+   "stop": 13111.73,
+   "t1": 12981.07,
+   "t2": 12981.07,
+   "exitPrice": 13111.73,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 2,
+   "mfeR": 0.656,
+   "maeR": 1.137,
+   "path": [
+    [
+     -0.503,
+     0.656,
+     0.415
+    ],
+    [
+     -1.137,
+     0.503,
+     -0.59
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 936,
+   "ev": {
+    "roc3m": -0.69,
+    "rvol1m": 3.61,
+    "atrPct1m": 0.36,
+    "bodyRatio": 0.88,
+    "turnoverCr": 67.13
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "IOC",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-22",
+   "time": "2026-09-22 09:43",
+   "entry": 138.29,
+   "stop": 137.81,
+   "t1": 139.19,
+   "t2": 139.19,
+   "exitPrice": 137.81,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 1,
+   "mfeR": 0.125,
+   "maeR": 1.042,
+   "path": [
+    [
+     0.125,
+     -1.042,
+     -0.937
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 943,
+   "ev": {
+    "roc3m": 0.45,
+    "rvol1m": 3.25,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.74,
+    "turnoverCr": 19.6
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "SIEMENS",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-22",
+   "time": "2026-09-22 09:46",
+   "entry": 3911.9,
+   "stop": 3925.59,
+   "t1": 3886.47,
+   "t2": 3886.47,
+   "exitPrice": 3925.59,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 3,
+   "mfeR": 0,
+   "maeR": 1.11,
+   "path": [
+    [
+     -0.942,
+     0,
+     -0.942
+    ],
+    [
+     -0.979,
+     -0.745,
+     -0.833
+    ],
+    [
+     -1.11,
+     -0.796,
+     -1.037
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 946,
+   "ev": {
+    "roc3m": -0.47,
+    "rvol1m": 2.75,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.82,
+    "turnoverCr": 15.02
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "IOC",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-22",
+   "time": "2026-09-22 10:01",
+   "entry": 138.95,
+   "stop": 138.46,
+   "t1": 139.85,
+   "t2": 139.85,
+   "exitPrice": 138.97,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.04,
+   "barsHeld": 6,
+   "mfeR": 0.714,
+   "maeR": 0.592,
+   "path": [
+    [
+     0,
+     -0.551,
+     -0.51
+    ],
+    [
+     -0.265,
+     -0.551,
+     -0.531
+    ],
+    [
+     -0.367,
+     -0.592,
+     -0.531
+    ],
+    [
+     -0.061,
+     -0.571,
+     -0.224
+    ],
+    [
+     0.041,
+     -0.367,
+     0.041
+    ],
+    [
+     0.714,
+     -0.143,
+     0.041
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1001,
+   "ev": {
+    "roc3m": 0.54,
+    "rvol1m": 7.09,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.88,
+    "turnoverCr": 40.61
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "HCLTECH",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-22",
+   "time": "2026-09-22 10:48",
+   "entry": 1242.6,
+   "stop": 1246.95,
+   "t1": 1234.52,
+   "t2": 1234.52,
+   "exitPrice": 1246.95,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 5,
+   "mfeR": 0.529,
+   "maeR": 1.103,
+   "path": [
+    [
+     -0.23,
+     0.529,
+     -0.092
+    ],
+    [
+     -0.552,
+     0.023,
+     -0.414
+    ],
+    [
+     -0.552,
+     -0.322,
+     -0.345
+    ],
+    [
+     -0.759,
+     -0.46,
+     -0.736
+    ],
+    [
+     -1.103,
+     -0.667,
+     -0.759
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1048,
+   "ev": {
+    "roc3m": -0.53,
+    "rvol1m": 3.04,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.84,
+    "turnoverCr": 102.7
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "HCLTECH",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-22",
+   "time": "2026-09-22 11:21",
+   "entry": 1260.5,
+   "stop": 1256.09,
+   "t1": 1268.69,
+   "t2": 1268.69,
+   "exitPrice": 1268.69,
+   "outcome": "T1",
+   "exitReason": "TARGET",
+   "r": 1.86,
+   "barsHeld": 1,
+   "mfeR": 3.061,
+   "maeR": 0.113,
+   "path": [
+    [
+     3.061,
+     -0.113,
+     2.63
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1121,
+   "ev": {
+    "roc3m": 0.71,
+    "rvol1m": 6.31,
+    "atrPct1m": 0.18,
+    "bodyRatio": 0.94,
+    "turnoverCr": 125.8
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-22",
+   "time": "2026-09-22 11:21",
+   "entry": 2186.1,
+   "stop": 2177.25,
+   "t1": 2200.75,
+   "t2": 2200.75,
+   "exitPrice": 2178.6,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.85,
+   "barsHeld": 10,
+   "mfeR": 0.102,
+   "maeR": 0.859,
+   "path": [
+    [
+     0.056,
+     0,
+     0
+    ],
+    [
+     0.056,
+     0,
+     0.023
+    ],
+    [
+     0.079,
+     0.011,
+     0.079
+    ],
+    [
+     0.102,
+     -0.102,
+     0.045
+    ],
+    [
+     0.045,
+     -0.102,
+     -0.102
+    ],
+    [
+     -0.102,
+     -0.802,
+     -0.802
+    ],
+    [
+     -0.689,
+     -0.768,
+     -0.746
+    ],
+    [
+     -0.689,
+     -0.746,
+     -0.746
+    ],
+    [
+     -0.588,
+     -0.746,
+     -0.746
+    ],
+    [
+     -0.689,
+     -0.859,
+     -0.847
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1121,
+   "ev": {
+    "fastUpPct": 0.82,
+    "dipRetracementPct": 41.2,
+    "dipLow": 2179,
+    "rvol1m": 0.83,
+    "turnoverCr": 28.02
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "VBL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-22",
+   "time": "2026-09-22 11:29",
+   "entry": 432.6,
+   "stop": 431.09,
+   "t1": 435.41,
+   "t2": 435.41,
+   "exitPrice": 431.35,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.83,
+   "barsHeld": 6,
+   "mfeR": 0.265,
+   "maeR": 0.993,
+   "path": [
+    [
+     0.265,
+     -0.166,
+     0.166
+    ],
+    [
+     0.166,
+     -0.199,
+     -0.033
+    ],
+    [
+     0.099,
+     -0.132,
+     0.099
+    ],
+    [
+     0.099,
+     -0.563,
+     -0.464
+    ],
+    [
+     -0.43,
+     -0.861,
+     -0.728
+    ],
+    [
+     -0.728,
+     -0.993,
+     -0.828
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1129,
+   "ev": {
+    "roc3m": 0.51,
+    "rvol1m": 6.06,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.86,
+    "turnoverCr": 64.36
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "COALINDIA",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-23",
+   "time": "2026-09-23 09:36",
+   "entry": 425,
+   "stop": 426.49,
+   "t1": 422.24,
+   "t2": 422.24,
+   "exitPrice": 424.85,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.1,
+   "barsHeld": 6,
+   "mfeR": 0.436,
+   "maeR": 0.235,
+   "path": [
+    [
+     -0.235,
+     0.067,
+     0.034
+    ],
+    [
+     -0.201,
+     0.034,
+     0
+    ],
+    [
+     -0.168,
+     0.302,
+     -0.034
+    ],
+    [
+     -0.168,
+     0.302,
+     0.168
+    ],
+    [
+     0.134,
+     0.436,
+     0.201
+    ],
+    [
+     0.034,
+     0.235,
+     0.101
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 936,
+   "ev": {
+    "roc3m": -0.77,
+    "rvol1m": 17.88,
+    "atrPct1m": 0.19,
+    "bodyRatio": 0.88,
+    "turnoverCr": 44.73
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ANGELONE",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-23",
+   "time": "2026-09-23 09:37",
+   "entry": 297.9,
+   "stop": 296.86,
+   "t1": 299.84,
+   "t2": 299.84,
+   "exitPrice": 297.75,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.14,
+   "barsHeld": 6,
+   "mfeR": 0.481,
+   "maeR": 0.24,
+   "path": [
+    [
+     0.481,
+     0,
+     0.481
+    ],
+    [
+     0.481,
+     0.048,
+     0.048
+    ],
+    [
+     0.096,
+     -0.192,
+     -0.144
+    ],
+    [
+     0.048,
+     -0.096,
+     0.048
+    ],
+    [
+     0,
+     -0.24,
+     -0.096
+    ],
+    [
+     0,
+     -0.24,
+     -0.144
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 937,
+   "ev": {
+    "roc3m": 0.35,
+    "rvol1m": 3.4,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.82,
+    "turnoverCr": 5.63
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ADANIENT",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-23",
+   "time": "2026-09-23 10:09",
+   "entry": 2990.2,
+   "stop": 3000.67,
+   "t1": 2970.76,
+   "t2": 2970.76,
+   "exitPrice": 2991.4,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.11,
+   "barsHeld": 6,
+   "mfeR": 0.21,
+   "maeR": 0.497,
+   "path": [
+    [
+     -0.325,
+     0.181,
+     -0.248
+    ],
+    [
+     -0.497,
+     -0.191,
+     -0.363
+    ],
+    [
+     -0.42,
+     -0.086,
+     -0.201
+    ],
+    [
+     -0.392,
+     0.21,
+     -0.124
+    ],
+    [
+     -0.191,
+     0,
+     -0.076
+    ],
+    [
+     -0.143,
+     -0.076,
+     -0.115
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1009,
+   "ev": {
+    "roc3m": -0.4,
+    "rvol1m": 2.62,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.79,
+    "turnoverCr": 98.32
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ADANIPOWER",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-23",
+   "time": "2026-09-23 10:14",
+   "entry": 204.29,
+   "stop": 205.01,
+   "t1": 202.96,
+   "t2": 202.96,
+   "exitPrice": 204.66,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.51,
+   "barsHeld": 6,
+   "mfeR": 0.125,
+   "maeR": 0.833,
+   "path": [
+    [
+     -0.181,
+     0.125,
+     -0.014
+    ],
+    [
+     -0.472,
+     0.014,
+     -0.278
+    ],
+    [
+     -0.833,
+     -0.083,
+     -0.486
+    ],
+    [
+     -0.639,
+     -0.472,
+     -0.639
+    ],
+    [
+     -0.639,
+     -0.222,
+     -0.556
+    ],
+    [
+     -0.569,
+     -0.431,
+     -0.514
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1014,
+   "ev": {
+    "roc3m": -0.41,
+    "rvol1m": 3.1,
+    "atrPct1m": 0.18,
+    "bodyRatio": 0.7,
+    "turnoverCr": 129.02
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "POLYCAB",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-24",
+   "time": "2026-09-24 09:36",
+   "entry": 8411.5,
+   "stop": 8382.06,
+   "t1": 8466.17,
+   "t2": 8466.17,
+   "exitPrice": 8382.06,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 5,
+   "mfeR": 0.289,
+   "maeR": 1.376,
+   "path": [
+    [
+     0.289,
+     -0.34,
+     -0.34
+    ],
+    [
+     -0.204,
+     -0.493,
+     -0.493
+    ],
+    [
+     -0.408,
+     -0.594,
+     -0.51
+    ],
+    [
+     -0.391,
+     -0.73,
+     -0.493
+    ],
+    [
+     -0.662,
+     -1.376,
+     -0.883
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 936,
+   "ev": {
+    "roc3m": 0.38,
+    "rvol1m": 5.68,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.79,
+    "turnoverCr": 21.97
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "DLF",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-24",
+   "time": "2026-09-24 09:42",
+   "entry": 672.5,
+   "stop": 670.56,
+   "t1": 676.87,
+   "t2": 676.87,
+   "exitPrice": 670.56,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 3,
+   "mfeR": 0.387,
+   "maeR": 1.572,
+   "path": [
+    [
+     0.387,
+     -0.335,
+     0.206
+    ],
+    [
+     0.284,
+     -0.747,
+     -0.567
+    ],
+    [
+     -0.361,
+     -1.572,
+     -0.773
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 942,
+   "ev": {
+    "fastUpPct": 0.85,
+    "dipRetracementPct": 46,
+    "dipLow": 671.1,
+    "rvol1m": 0.61,
+    "turnoverCr": 24.95
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "DLF",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-24",
+   "time": "2026-09-24 10:10",
+   "entry": 680,
+   "stop": 677.62,
+   "t1": 684.42,
+   "t2": 684.42,
+   "exitPrice": 678.9,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.46,
+   "barsHeld": 6,
+   "mfeR": 0.273,
+   "maeR": 0.966,
+   "path": [
+    [
+     0.189,
+     -0.336,
+     -0.147
+    ],
+    [
+     0.273,
+     -0.273,
+     -0.231
+    ],
+    [
+     -0.063,
+     -0.756,
+     -0.756
+    ],
+    [
+     -0.567,
+     -0.966,
+     -0.882
+    ],
+    [
+     -0.546,
+     -0.966,
+     -0.567
+    ],
+    [
+     -0.462,
+     -0.819,
+     -0.462
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1010,
+   "ev": {
+    "roc3m": 0.49,
+    "rvol1m": 11.1,
+    "atrPct1m": 0.19,
+    "bodyRatio": 0.78,
+    "turnoverCr": 64.31
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "VBL",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-24",
+   "time": "2026-09-24 10:25",
+   "entry": 435.1,
+   "stop": 433.85,
+   "t1": 438.18,
+   "t2": 438.18,
+   "exitPrice": 433.85,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 4,
+   "mfeR": 0.04,
+   "maeR": 1,
+   "path": [
+    [
+     0.04,
+     -0.48,
+     -0.36
+    ],
+    [
+     -0.12,
+     -0.6,
+     -0.6
+    ],
+    [
+     -0.16,
+     -0.56,
+     -0.52
+    ],
+    [
+     -0.28,
+     -1,
+     -0.68
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1025,
+   "ev": {
+    "fastUpPct": 0.95,
+    "dipRetracementPct": 31.7,
+    "dipLow": 434.2,
+    "rvol1m": 1.15,
+    "turnoverCr": 36.79
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ADANIGREEN",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-24",
+   "time": "2026-09-24 10:34",
+   "entry": 1300.9,
+   "stop": 1296.35,
+   "t1": 1309.36,
+   "t2": 1309.36,
+   "exitPrice": 1298.3,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.57,
+   "barsHeld": 6,
+   "mfeR": 0.132,
+   "maeR": 0.791,
+   "path": [
+    [
+     0.132,
+     -0.396,
+     -0.198
+    ],
+    [
+     -0.132,
+     -0.527,
+     -0.308
+    ],
+    [
+     -0.066,
+     -0.352,
+     -0.308
+    ],
+    [
+     -0.22,
+     -0.418,
+     -0.418
+    ],
+    [
+     -0.374,
+     -0.484,
+     -0.44
+    ],
+    [
+     -0.44,
+     -0.791,
+     -0.571
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1034,
+   "ev": {
+    "roc3m": 0.52,
+    "rvol1m": 6.76,
+    "atrPct1m": 0.13,
+    "bodyRatio": 0.69,
+    "turnoverCr": 39.9
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "BAJAJFINSV",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-25",
+   "time": "2026-09-25 09:36",
+   "entry": 1766.3,
+   "stop": 1772.48,
+   "t1": 1754.82,
+   "t2": 1754.82,
+   "exitPrice": 1760.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.94,
+   "barsHeld": 6,
+   "mfeR": 1.117,
+   "maeR": 0.081,
+   "path": [
+    [
+     -0.081,
+     0.469,
+     0.259
+    ],
+    [
+     0.162,
+     0.712,
+     0.68
+    ],
+    [
+     0.372,
+     0.858,
+     0.712
+    ],
+    [
+     0.469,
+     0.761,
+     0.761
+    ],
+    [
+     0.583,
+     1.117,
+     0.987
+    ],
+    [
+     0.874,
+     1.052,
+     0.939
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 936,
+   "ev": {
+    "roc3m": -0.4,
+    "rvol1m": 6.22,
+    "atrPct1m": 0.18,
+    "bodyRatio": 0.78,
+    "turnoverCr": 12.67
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "TRENT",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-25",
+   "time": "2026-09-25 09:47",
+   "entry": 2685.6,
+   "stop": 2695,
+   "t1": 2668.14,
+   "t2": 2668.14,
+   "exitPrice": 2680,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.6,
+   "barsHeld": 6,
+   "mfeR": 0.84,
+   "maeR": 0.372,
+   "path": [
+    [
+     -0.372,
+     0.043,
+     -0.351
+    ],
+    [
+     -0.362,
+     0.277,
+     0.17
+    ],
+    [
+     0.117,
+     0.84,
+     0.66
+    ],
+    [
+     0.309,
+     0.713,
+     0.511
+    ],
+    [
+     -0.053,
+     0.66,
+     0.255
+    ],
+    [
+     -0.138,
+     0.596,
+     0.596
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 947,
+   "ev": {
+    "roc3m": -0.35,
+    "rvol1m": 4.33,
+    "atrPct1m": 0.14,
+    "bodyRatio": 1,
+    "turnoverCr": 13.32
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ADANIPOWER",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-25",
+   "time": "2026-09-25 09:51",
+   "entry": 196.63,
+   "stop": 197.32,
+   "t1": 195.35,
+   "t2": 195.35,
+   "exitPrice": 196.7,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.1,
+   "barsHeld": 6,
+   "mfeR": 0.768,
+   "maeR": 0.217,
+   "path": [
+    [
+     -0.029,
+     0.333,
+     0.13
+    ],
+    [
+     0.116,
+     0.623,
+     0.623
+    ],
+    [
+     0.551,
+     0.768,
+     0.623
+    ],
+    [
+     0.29,
+     0.725,
+     0.696
+    ],
+    [
+     0.043,
+     0.681,
+     0.203
+    ],
+    [
+     -0.217,
+     0.319,
+     -0.101
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 951,
+   "ev": {
+    "roc3m": -0.39,
+    "rvol1m": 4.2,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.72,
+    "turnoverCr": 68.43
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "VBL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-25",
+   "time": "2026-09-25 10:02",
+   "entry": 431.7,
+   "stop": 430.19,
+   "t1": 434.51,
+   "t2": 434.51,
+   "exitPrice": 431.85,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.1,
+   "barsHeld": 6,
+   "mfeR": 0.43,
+   "maeR": 0.199,
+   "path": [
+    [
+     0.199,
+     -0.066,
+     0.166
+    ],
+    [
+     0.265,
+     0.099,
+     0.199
+    ],
+    [
+     0.43,
+     -0.033,
+     0.298
+    ],
+    [
+     0.331,
+     -0.199,
+     -0.066
+    ],
+    [
+     0.132,
+     0.033,
+     0.132
+    ],
+    [
+     0.199,
+     -0.132,
+     0.099
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1002,
+   "ev": {
+    "roc3m": 0.37,
+    "rvol1m": 11.68,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.86,
+    "turnoverCr": 27.04
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ADANIGREEN",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-25",
+   "time": "2026-09-25 10:04",
+   "entry": 1284.3,
+   "stop": 1279.8,
+   "t1": 1292.65,
+   "t2": 1292.65,
+   "exitPrice": 1289.9,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 1.24,
+   "barsHeld": 6,
+   "mfeR": 1.467,
+   "maeR": 0.333,
+   "path": [
+    [
+     0.533,
+     -0.333,
+     0.378
+    ],
+    [
+     0.711,
+     0.089,
+     0.4
+    ],
+    [
+     0.8,
+     0.311,
+     0.8
+    ],
+    [
+     1.044,
+     0.622,
+     0.778
+    ],
+    [
+     1.467,
+     0.867,
+     1.333
+    ],
+    [
+     1.356,
+     1.067,
+     1.244
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1004,
+   "ev": {
+    "roc3m": 0.56,
+    "rvol1m": 7.31,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.8,
+    "turnoverCr": 24.84
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "JINDALSTEL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-25",
+   "time": "2026-09-25 10:11",
+   "entry": 1166.1,
+   "stop": 1162.02,
+   "t1": 1173.68,
+   "t2": 1173.68,
+   "exitPrice": 1164.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.39,
+   "barsHeld": 6,
+   "mfeR": 0.686,
+   "maeR": 0.441,
+   "path": [
+    [
+     0.466,
+     -0.025,
+     0.466
+    ],
+    [
+     0.686,
+     0.368,
+     0.368
+    ],
+    [
+     0.637,
+     0.098,
+     0.123
+    ],
+    [
+     0.294,
+     0.098,
+     0.196
+    ],
+    [
+     0.196,
+     0.098,
+     0.098
+    ],
+    [
+     0.098,
+     -0.441,
+     -0.392
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1011,
+   "ev": {
+    "roc3m": 0.52,
+    "rvol1m": 5.82,
+    "atrPct1m": 0.13,
+    "bodyRatio": 0.79,
+    "turnoverCr": 12.01
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ADANIPOWER",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-25",
+   "time": "2026-09-25 10:12",
+   "entry": 199.38,
+   "stop": 198.38,
+   "t1": 201.03,
+   "t2": 201.03,
+   "exitPrice": 201.03,
+   "outcome": "T1",
+   "exitReason": "TARGET",
+   "r": 1.65,
+   "barsHeld": 7,
+   "mfeR": 1.68,
+   "maeR": 0.09,
+   "path": [
+    [
+     0.54,
+     -0.09,
+     0.34
+    ],
+    [
+     0.57,
+     0.27,
+     0.57
+    ],
+    [
+     1.12,
+     0.52,
+     0.72
+    ],
+    [
+     0.87,
+     0.66,
+     0.73
+    ],
+    [
+     1.1,
+     0.69,
+     1.02
+    ],
+    [
+     1.1,
+     0.87,
+     1.03
+    ],
+    [
+     1.68,
+     0.82,
+     1.54
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1012,
+   "ev": {
+    "fastUpPct": 0.9,
+    "dipRetracementPct": 47.8,
+    "dipLow": 198.54,
+    "rvol1m": 1.72,
+    "turnoverCr": 95.95
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-25",
+   "time": "2026-09-25 10:13",
+   "entry": 13446,
+   "stop": 13398.94,
+   "t1": 13533.4,
+   "t2": 13533.4,
+   "exitPrice": 13420,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.55,
+   "barsHeld": 6,
+   "mfeR": 0,
+   "maeR": 0.722,
+   "path": [
+    [
+     0,
+     -0.531,
+     -0.51
+    ],
+    [
+     -0.276,
+     -0.595,
+     -0.34
+    ],
+    [
+     -0.34,
+     -0.552,
+     -0.51
+    ],
+    [
+     -0.467,
+     -0.722,
+     -0.467
+    ],
+    [
+     -0.34,
+     -0.489,
+     -0.382
+    ],
+    [
+     -0.404,
+     -0.574,
+     -0.552
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1013,
+   "ev": {
+    "roc3m": 0.37,
+    "rvol1m": 4.32,
+    "atrPct1m": 0.13,
+    "bodyRatio": 0.79,
+    "turnoverCr": 96.63
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ULTRACEMCO",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-25",
+   "time": "2026-09-25 10:15",
+   "entry": 11168,
+   "stop": 11128.91,
+   "t1": 11240.59,
+   "t2": 11240.59,
+   "exitPrice": 11144,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.61,
+   "barsHeld": 6,
+   "mfeR": 0.409,
+   "maeR": 0.921,
+   "path": [
+    [
+     0.409,
+     -0.026,
+     0.205
+    ],
+    [
+     0.256,
+     -0.281,
+     -0.153
+    ],
+    [
+     -0.102,
+     -0.614,
+     -0.333
+    ],
+    [
+     -0.307,
+     -0.614,
+     -0.512
+    ],
+    [
+     -0.384,
+     -0.691,
+     -0.563
+    ],
+    [
+     -0.588,
+     -0.921,
+     -0.614
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1015,
+   "ev": {
+    "roc3m": 0.39,
+    "rvol1m": 8.43,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.85,
+    "turnoverCr": 30.42
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "TRENT",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-28",
+   "time": "2026-09-28 09:39",
+   "entry": 2633.7,
+   "stop": 2642.92,
+   "t1": 2616.58,
+   "t2": 2616.58,
+   "exitPrice": 2627.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.67,
+   "barsHeld": 6,
+   "mfeR": 1.497,
+   "maeR": 0,
+   "path": [
+    [
+     0,
+     0.748,
+     0.651
+    ],
+    [
+     0.521,
+     0.922,
+     0.521
+    ],
+    [
+     0.553,
+     1.497,
+     1.334
+    ],
+    [
+     0.77,
+     1.334,
+     0.944
+    ],
+    [
+     0.586,
+     1.052,
+     0.586
+    ],
+    [
+     0.586,
+     0.792,
+     0.672
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 939,
+   "ev": {
+    "roc3m": -0.35,
+    "rvol1m": 5.56,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.76,
+    "turnoverCr": 11.25
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "TATASTEEL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-28",
+   "time": "2026-09-28 09:48",
+   "entry": 188.22,
+   "stop": 187.56,
+   "t1": 189.44,
+   "t2": 189.44,
+   "exitPrice": 188.3,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.12,
+   "barsHeld": 6,
+   "mfeR": 0.182,
+   "maeR": 0.636,
+   "path": [
+    [
+     0,
+     -0.485,
+     -0.379
+    ],
+    [
+     -0.106,
+     -0.636,
+     -0.273
+    ],
+    [
+     -0.273,
+     -0.606,
+     -0.364
+    ],
+    [
+     -0.212,
+     -0.545,
+     -0.348
+    ],
+    [
+     -0.182,
+     -0.5,
+     -0.258
+    ],
+    [
+     0.182,
+     -0.333,
+     0.121
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 948,
+   "ev": {
+    "roc3m": 0.71,
+    "rvol1m": 3.87,
+    "atrPct1m": 0.18,
+    "bodyRatio": 0.92,
+    "turnoverCr": 42.94
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ADANIGREEN",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-28",
+   "time": "2026-09-28 10:20",
+   "entry": 1267.8,
+   "stop": 1272.24,
+   "t1": 1259.56,
+   "t2": 1259.56,
+   "exitPrice": 1259.56,
+   "outcome": "T1",
+   "exitReason": "TARGET",
+   "r": 1.86,
+   "barsHeld": 4,
+   "mfeR": 1.937,
+   "maeR": 0.18,
+   "path": [
+    [
+     -0.18,
+     0.18,
+     0
+    ],
+    [
+     -0.158,
+     0.405,
+     0.27
+    ],
+    [
+     0.068,
+     0.946,
+     0.856
+    ],
+    [
+     0.631,
+     1.937,
+     1.802
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1020,
+   "ev": {
+    "roc3m": -0.64,
+    "rvol1m": 2.74,
+    "atrPct1m": 0.19,
+    "bodyRatio": 0.78,
+    "turnoverCr": 48
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ADANIENT",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-28",
+   "time": "2026-09-28 10:25",
+   "entry": 2846.2,
+   "stop": 2856.16,
+   "t1": 2827.7,
+   "t2": 2827.7,
+   "exitPrice": 2850.9,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.47,
+   "barsHeld": 6,
+   "mfeR": 0.522,
+   "maeR": 0.612,
+   "path": [
+    [
+     -0.271,
+     0.432,
+     0.321
+    ],
+    [
+     0.12,
+     0.522,
+     0.291
+    ],
+    [
+     -0.141,
+     0.331,
+     0.05
+    ],
+    [
+     -0.07,
+     0.221,
+     0.141
+    ],
+    [
+     -0.141,
+     0.141,
+     -0.131
+    ],
+    [
+     -0.612,
+     0.01,
+     -0.472
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1025,
+   "ev": {
+    "roc3m": -0.41,
+    "rvol1m": 9.36,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.88,
+    "turnoverCr": 102.58
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "DIXON",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-28",
+   "time": "2026-09-28 11:16",
+   "entry": 13516,
+   "stop": 13470.19,
+   "t1": 13603.85,
+   "t2": 13603.85,
+   "exitPrice": 13511,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.11,
+   "barsHeld": 10,
+   "mfeR": 1.681,
+   "maeR": 0.196,
+   "path": [
+    [
+     0.742,
+     -0.022,
+     0.306
+    ],
+    [
+     1.179,
+     0.109,
+     1.091
+    ],
+    [
+     1.31,
+     0.502,
+     1.244
+    ],
+    [
+     1.397,
+     0.917,
+     0.982
+    ],
+    [
+     1.681,
+     1.157,
+     1.31
+    ],
+    [
+     1.441,
+     0.306,
+     0.415
+    ],
+    [
+     0.742,
+     0.131,
+     0.72
+    ],
+    [
+     0.589,
+     0.218,
+     0.218
+    ],
+    [
+     0.415,
+     -0.065,
+     0.306
+    ],
+    [
+     0.437,
+     -0.196,
+     -0.109
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1116,
+   "ev": {
+    "fastUpPct": 0.84,
+    "dipRetracementPct": 21.2,
+    "dipLow": 13481,
+    "rvol1m": 0.56,
+    "turnoverCr": 192.84
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ADANIPOWER",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-29",
+   "time": "2026-09-29 09:37",
+   "entry": 193.91,
+   "stop": 194.59,
+   "t1": 192.65,
+   "t2": 192.65,
+   "exitPrice": 194.59,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 5,
+   "mfeR": 0.206,
+   "maeR": 1.676,
+   "path": [
+    [
+     -0.632,
+     0.206,
+     -0.206
+    ],
+    [
+     -0.544,
+     0.044,
+     -0.235
+    ],
+    [
+     -0.456,
+     0.088,
+     -0.147
+    ],
+    [
+     -0.588,
+     0.059,
+     -0.5
+    ],
+    [
+     -1.676,
+     -0.309,
+     -1.353
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 937,
+   "ev": {
+    "roc3m": -0.67,
+    "rvol1m": 2.71,
+    "atrPct1m": 0.22,
+    "bodyRatio": 0.95,
+    "turnoverCr": 51.41
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "JINDALSTEL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-29",
+   "time": "2026-09-29 09:43",
+   "entry": 1133.2,
+   "stop": 1129.23,
+   "t1": 1140.57,
+   "t2": 1140.57,
+   "exitPrice": 1134,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.2,
+   "barsHeld": 6,
+   "mfeR": 0.479,
+   "maeR": 0.202,
+   "path": [
+    [
+     0.202,
+     -0.202,
+     0.025
+    ],
+    [
+     0.378,
+     0.05,
+     0.277
+    ],
+    [
+     0.479,
+     0.277,
+     0.327
+    ],
+    [
+     0.327,
+     0.176,
+     0.327
+    ],
+    [
+     0.327,
+     0.252,
+     0.277
+    ],
+    [
+     0.277,
+     0.101,
+     0.202
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 943,
+   "ev": {
+    "roc3m": 0.36,
+    "rvol1m": 2.59,
+    "atrPct1m": 0.12,
+    "bodyRatio": 0.77,
+    "turnoverCr": 7.03
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ANGELONE",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-29",
+   "time": "2026-09-29 10:07",
+   "entry": 275.05,
+   "stop": 276.01,
+   "t1": 273.26,
+   "t2": 273.26,
+   "exitPrice": 274.3,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.78,
+   "barsHeld": 6,
+   "mfeR": 0.938,
+   "maeR": 0.156,
+   "path": [
+    [
+     0,
+     0.417,
+     0.313
+    ],
+    [
+     -0.156,
+     0.26,
+     0.208
+    ],
+    [
+     -0.104,
+     0.417,
+     0.313
+    ],
+    [
+     0.104,
+     0.365,
+     0.365
+    ],
+    [
+     0.26,
+     0.573,
+     0.573
+    ],
+    [
+     0.313,
+     0.938,
+     0.781
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1007,
+   "ev": {
+    "roc3m": -0.38,
+    "rvol1m": 5.02,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.83,
+    "turnoverCr": 23.55
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "TRENT",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-29",
+   "time": "2026-09-29 10:24",
+   "entry": 2582,
+   "stop": 2591.04,
+   "t1": 2565.22,
+   "t2": 2565.22,
+   "exitPrice": 2585.2,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.35,
+   "barsHeld": 6,
+   "mfeR": 0.177,
+   "maeR": 0.653,
+   "path": [
+    [
+     -0.332,
+     0.111,
+     -0.177
+    ],
+    [
+     -0.166,
+     0.177,
+     0.111
+    ],
+    [
+     -0.354,
+     0.111,
+     -0.321
+    ],
+    [
+     -0.653,
+     -0.044,
+     -0.332
+    ],
+    [
+     -0.332,
+     -0.21,
+     -0.221
+    ],
+    [
+     -0.553,
+     -0.21,
+     -0.354
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1024,
+   "ev": {
+    "roc3m": -0.49,
+    "rvol1m": 2.91,
+    "atrPct1m": 0.15,
+    "bodyRatio": 1,
+    "turnoverCr": 97.46
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "SIEMENS",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-29",
+   "time": "2026-09-29 11:03",
+   "entry": 3753.6,
+   "stop": 3740.46,
+   "t1": 3778,
+   "t2": 3778,
+   "exitPrice": 3763.3,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.74,
+   "barsHeld": 6,
+   "mfeR": 0.746,
+   "maeR": 0.068,
+   "path": [
+    [
+     0.145,
+     -0.068,
+     0.03
+    ],
+    [
+     0.609,
+     0,
+     0.563
+    ],
+    [
+     0.571,
+     0.434,
+     0.563
+    ],
+    [
+     0.586,
+     0.137,
+     0.563
+    ],
+    [
+     0.746,
+     0.563,
+     0.746
+    ],
+    [
+     0.746,
+     0.609,
+     0.738
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1103,
+   "ev": {
+    "roc3m": 0.51,
+    "rvol1m": 12.44,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.86,
+    "turnoverCr": 17.13
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "APOLLOHOSP",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-29",
+   "time": "2026-09-29 11:09",
+   "entry": 8677.5,
+   "stop": 8707.87,
+   "t1": 8621.1,
+   "t2": 8621.1,
+   "exitPrice": 8707.87,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 2,
+   "mfeR": 0.329,
+   "maeR": 1.35,
+   "path": [
+    [
+     -0.659,
+     0.329,
+     -0.412
+    ],
+    [
+     -1.35,
+     -0.412,
+     -1.185
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1109,
+   "ev": {
+    "roc3m": -0.58,
+    "rvol1m": 2.56,
+    "atrPct1m": 0.12,
+    "bodyRatio": 0.92,
+    "turnoverCr": 126.22
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "LT",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-29",
+   "time": "2026-09-29 11:15",
+   "entry": 3785.5,
+   "stop": 3772.25,
+   "t1": 3810.11,
+   "t2": 3810.11,
+   "exitPrice": 3784,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.11,
+   "barsHeld": 6,
+   "mfeR": 0.475,
+   "maeR": 0.483,
+   "path": [
+    [
+     0.415,
+     -0.023,
+     0.347
+    ],
+    [
+     0.43,
+     0.03,
+     0.34
+    ],
+    [
+     0.475,
+     0.219,
+     0.4
+    ],
+    [
+     0.415,
+     0.083,
+     0.362
+    ],
+    [
+     0.385,
+     0.189,
+     0.34
+    ],
+    [
+     0.347,
+     -0.483,
+     -0.113
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1115,
+   "ev": {
+    "roc3m": 0.58,
+    "rvol1m": 6.14,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.8,
+    "turnoverCr": 197.64
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ANGELONE",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-30",
+   "time": "2026-09-30 09:39",
+   "entry": 275.95,
+   "stop": 276.92,
+   "t1": 274.16,
+   "t2": 274.16,
+   "exitPrice": 276.85,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.93,
+   "barsHeld": 6,
+   "mfeR": 0.206,
+   "maeR": 0.928,
+   "path": [
+    [
+     -0.155,
+     0.206,
+     0.052
+    ],
+    [
+     -0.412,
+     0.155,
+     -0.258
+    ],
+    [
+     -0.361,
+     -0.206,
+     -0.361
+    ],
+    [
+     -0.464,
+     -0.155,
+     -0.361
+    ],
+    [
+     -0.567,
+     -0.361,
+     -0.567
+    ],
+    [
+     -0.928,
+     -0.309,
+     -0.928
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 939,
+   "ev": {
+    "roc3m": -0.43,
+    "rvol1m": 2.57,
+    "atrPct1m": 0.19,
+    "bodyRatio": 0.8,
+    "turnoverCr": 12.88
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ASHOKLEY",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-30",
+   "time": "2026-09-30 09:53",
+   "entry": 154.35,
+   "stop": 154.89,
+   "t1": 153.35,
+   "t2": 153.35,
+   "exitPrice": 154.44,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.17,
+   "barsHeld": 6,
+   "mfeR": 0.13,
+   "maeR": 0.648,
+   "path": [
+    [
+     -0.185,
+     0.13,
+     -0.093
+    ],
+    [
+     -0.519,
+     0.056,
+     -0.278
+    ],
+    [
+     -0.648,
+     -0.167,
+     -0.167
+    ],
+    [
+     -0.463,
+     -0.167,
+     -0.296
+    ],
+    [
+     -0.315,
+     -0.019,
+     -0.093
+    ],
+    [
+     -0.333,
+     -0.037,
+     -0.167
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 953,
+   "ev": {
+    "roc3m": -0.41,
+    "rvol1m": 2.88,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.83,
+    "turnoverCr": 60.63
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ADANIPOWER",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-30",
+   "time": "2026-09-30 10:02",
+   "entry": 201.33,
+   "stop": 200.56,
+   "t1": 202.64,
+   "t2": 202.64,
+   "exitPrice": 202.64,
+   "outcome": "T1",
+   "exitReason": "TARGET",
+   "r": 1.7,
+   "barsHeld": 9,
+   "mfeR": 2.545,
+   "maeR": 0.234,
+   "path": [
+    [
+     0.481,
+     -0.052,
+     0.468
+    ],
+    [
+     0.558,
+     0.182,
+     0.351
+    ],
+    [
+     0.416,
+     -0.039,
+     0.117
+    ],
+    [
+     0.429,
+     0.091,
+     0.182
+    ],
+    [
+     0.455,
+     -0.234,
+     0.325
+    ],
+    [
+     1.221,
+     0.325,
+     1.195
+    ],
+    [
+     1.299,
+     1.013,
+     1.13
+    ],
+    [
+     1.519,
+     1.052,
+     1.299
+    ],
+    [
+     2.545,
+     1.364,
+     2.545
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1002,
+   "ev": {
+    "fastUpPct": 0.85,
+    "dipRetracementPct": 21.2,
+    "dipLow": 201.14,
+    "rvol1m": 1.31,
+    "turnoverCr": 95.59
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "TECHM",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-30",
+   "time": "2026-09-30 10:10",
+   "entry": 1553.8,
+   "stop": 1548.36,
+   "t1": 1563.9,
+   "t2": 1563.9,
+   "exitPrice": 1555.2,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.26,
+   "barsHeld": 6,
+   "mfeR": 0.846,
+   "maeR": 0.037,
+   "path": [
+    [
+     0.46,
+     -0.018,
+     0.202
+    ],
+    [
+     0.404,
+     -0.037,
+     0.129
+    ],
+    [
+     0.846,
+     -0.018,
+     0.643
+    ],
+    [
+     0.772,
+     0.441,
+     0.57
+    ],
+    [
+     0.772,
+     0.533,
+     0.533
+    ],
+    [
+     0.588,
+     0.257,
+     0.257
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1010,
+   "ev": {
+    "roc3m": 0.36,
+    "rvol1m": 2.76,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.75,
+    "turnoverCr": 74.7
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "HAL",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-30",
+   "time": "2026-09-30 10:15",
+   "entry": 4664.4,
+   "stop": 4651.97,
+   "t1": 4695.47,
+   "t2": 4695.47,
+   "exitPrice": 4671.9,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.6,
+   "barsHeld": 10,
+   "mfeR": 1.175,
+   "maeR": 0.29,
+   "path": [
+    [
+     0.217,
+     -0.105,
+     -0.105
+    ],
+    [
+     0.209,
+     -0.29,
+     -0.29
+    ],
+    [
+     0.209,
+     -0.185,
+     0.129
+    ],
+    [
+     0.451,
+     -0.032,
+     0.426
+    ],
+    [
+     0.619,
+     0.282,
+     0.499
+    ],
+    [
+     0.628,
+     0.105,
+     0.306
+    ],
+    [
+     0.853,
+     0.354,
+     0.853
+    ],
+    [
+     1.175,
+     0.716,
+     0.877
+    ],
+    [
+     0.933,
+     -0.113,
+     -0.008
+    ],
+    [
+     0.644,
+     -0.04,
+     0.603
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1015,
+   "ev": {
+    "fastUpPct": 0.83,
+    "dipRetracementPct": 44.6,
+    "dipLow": 4655.7,
+    "rvol1m": 0.18,
+    "turnoverCr": 216.52
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ADANIPOWER",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-09-30",
+   "time": "2026-09-30 10:17",
+   "entry": 204.1,
+   "stop": 202.84,
+   "t1": 206.17,
+   "t2": 206.17,
+   "exitPrice": 203.61,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.39,
+   "barsHeld": 10,
+   "mfeR": 0,
+   "maeR": 0.508,
+   "path": [
+    [
+     0,
+     -0.238,
+     -0.222
+    ],
+    [
+     -0.167,
+     -0.341,
+     -0.238
+    ],
+    [
+     -0.238,
+     -0.444,
+     -0.397
+    ],
+    [
+     -0.317,
+     -0.437,
+     -0.373
+    ],
+    [
+     -0.159,
+     -0.476,
+     -0.167
+    ],
+    [
+     -0.159,
+     -0.317,
+     -0.278
+    ],
+    [
+     -0.27,
+     -0.476,
+     -0.405
+    ],
+    [
+     -0.095,
+     -0.452,
+     -0.206
+    ],
+    [
+     -0.198,
+     -0.437,
+     -0.325
+    ],
+    [
+     -0.198,
+     -0.508,
+     -0.389
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1017,
+   "ev": {
+    "fastUpPct": 1.39,
+    "dipRetracementPct": 33.9,
+    "dipLow": 203,
+    "rvol1m": 1.69,
+    "turnoverCr": 148.32
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "HCLTECH",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-09-30",
+   "time": "2026-09-30 10:21",
+   "entry": 1252.3,
+   "stop": 1247.92,
+   "t1": 1260.44,
+   "t2": 1260.44,
+   "exitPrice": 1253.2,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.21,
+   "barsHeld": 6,
+   "mfeR": 0.936,
+   "maeR": 0.114,
+   "path": [
+    [
+     0.228,
+     -0.023,
+     0.137
+    ],
+    [
+     0.16,
+     -0.114,
+     0.091
+    ],
+    [
+     0.548,
+     0.091,
+     0.502
+    ],
+    [
+     0.845,
+     0.411,
+     0.845
+    ],
+    [
+     0.936,
+     0.228,
+     0.251
+    ],
+    [
+     0.365,
+     0.046,
+     0.205
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1021,
+   "ev": {
+    "roc3m": 0.48,
+    "rvol1m": 2.77,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.91,
+    "turnoverCr": 94.94
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "SUNPHARMA",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-30",
+   "time": "2026-09-30 10:42",
+   "entry": 1818.4,
+   "stop": 1824.76,
+   "t1": 1806.58,
+   "t2": 1806.58,
+   "exitPrice": 1814.9,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.55,
+   "barsHeld": 6,
+   "mfeR": 0.66,
+   "maeR": 0.204,
+   "path": [
+    [
+     -0.063,
+     0.314,
+     0.079
+    ],
+    [
+     -0.031,
+     0.346,
+     0.063
+    ],
+    [
+     -0.173,
+     0.189,
+     -0.142
+    ],
+    [
+     -0.204,
+     0.189,
+     0.016
+    ],
+    [
+     0.016,
+     0.629,
+     0.409
+    ],
+    [
+     0.362,
+     0.66,
+     0.55
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1042,
+   "ev": {
+    "roc3m": -0.53,
+    "rvol1m": 3.51,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.84,
+    "turnoverCr": 89.16
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "APOLLOHOSP",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-09-30",
+   "time": "2026-09-30 10:59",
+   "entry": 8212.5,
+   "stop": 8241.24,
+   "t1": 8159.12,
+   "t2": 8159.12,
+   "exitPrice": 8216.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.14,
+   "barsHeld": 6,
+   "mfeR": 0.087,
+   "maeR": 0.731,
+   "path": [
+    [
+     -0.522,
+     0.087,
+     -0.4
+    ],
+    [
+     -0.574,
+     -0.261,
+     -0.539
+    ],
+    [
+     -0.539,
+     -0.4,
+     -0.505
+    ],
+    [
+     -0.731,
+     -0.418,
+     -0.47
+    ],
+    [
+     -0.731,
+     -0.104,
+     -0.365
+    ],
+    [
+     -0.452,
+     -0.052,
+     -0.139
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1059,
+   "ev": {
+    "roc3m": -0.36,
+    "rvol1m": 4.09,
+    "atrPct1m": 0.12,
+    "bodyRatio": 0.87,
+    "turnoverCr": 815.46
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "DLF",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 09:36",
+   "entry": 663.15,
+   "stop": 660.07,
+   "t1": 668.22,
+   "t2": 668.22,
+   "exitPrice": 662.8,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.11,
+   "barsHeld": 10,
+   "mfeR": 0.779,
+   "maeR": 0.536,
+   "path": [
+    [
+     0,
+     -0.455,
+     -0.081
+    ],
+    [
+     0.049,
+     -0.162,
+     0.049
+    ],
+    [
+     0.114,
+     -0.26,
+     -0.097
+    ],
+    [
+     0.779,
+     -0.081,
+     0.682
+    ],
+    [
+     0.714,
+     0.276,
+     0.406
+    ],
+    [
+     0.341,
+     0.065,
+     0.211
+    ],
+    [
+     0.373,
+     0.114,
+     0.292
+    ],
+    [
+     0.244,
+     -0.032,
+     0.032
+    ],
+    [
+     0.065,
+     -0.211,
+     -0.13
+    ],
+    [
+     -0.114,
+     -0.536,
+     -0.114
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 936,
+   "ev": {
+    "fastUpPct": 0.91,
+    "dipRetracementPct": 51.7,
+    "dipLow": 660.6,
+    "rvol1m": 1.56,
+    "turnoverCr": 24.11
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ADANIGREEN",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 09:37",
+   "entry": 1283.9,
+   "stop": 1276.27,
+   "t1": 1296.55,
+   "t2": 1296.55,
+   "exitPrice": 1296.55,
+   "outcome": "T1",
+   "exitReason": "TARGET",
+   "r": 1.66,
+   "barsHeld": 9,
+   "mfeR": 1.678,
+   "maeR": 0.157,
+   "path": [
+    [
+     0.144,
+     -0.131,
+     0.013
+    ],
+    [
+     0.668,
+     -0.157,
+     0.433
+    ],
+    [
+     0.813,
+     0.406,
+     0.799
+    ],
+    [
+     1.075,
+     0.629,
+     0.957
+    ],
+    [
+     1.193,
+     0.668,
+     1.035
+    ],
+    [
+     1.429,
+     0.865,
+     1.114
+    ],
+    [
+     1.35,
+     1.009,
+     1.245
+    ],
+    [
+     1.638,
+     1.127,
+     1.455
+    ],
+    [
+     1.678,
+     1.18,
+     1.337
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 937,
+   "ev": {
+    "fastUpPct": 1.17,
+    "dipRetracementPct": 51.4,
+    "dipLow": 1277.3,
+    "rvol1m": 1.56,
+    "turnoverCr": 18.82
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "HAL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 09:38",
+   "entry": 4686,
+   "stop": 4669.6,
+   "t1": 4716.46,
+   "t2": 4716.46,
+   "exitPrice": 4689.1,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.19,
+   "barsHeld": 6,
+   "mfeR": 0.488,
+   "maeR": 0.287,
+   "path": [
+    [
+     0.207,
+     -0.152,
+     -0.104
+    ],
+    [
+     0.183,
+     -0.134,
+     0
+    ],
+    [
+     0.47,
+     -0.287,
+     0.366
+    ],
+    [
+     0.488,
+     0.213,
+     0.305
+    ],
+    [
+     0.305,
+     0,
+     0.244
+    ],
+    [
+     0.323,
+     0.073,
+     0.189
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 938,
+   "ev": {
+    "roc3m": 0.42,
+    "rvol1m": 2.79,
+    "atrPct1m": 0.17,
+    "bodyRatio": 0.97,
+    "turnoverCr": 33.45
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "POLYCAB",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 09:38",
+   "entry": 8117,
+   "stop": 8083.51,
+   "t1": 8172.2,
+   "t2": 8172.2,
+   "exitPrice": 8096,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.63,
+   "barsHeld": 10,
+   "mfeR": 0.418,
+   "maeR": 0.746,
+   "path": [
+    [
+     0.06,
+     -0.239,
+     -0.209
+    ],
+    [
+     0.06,
+     -0.239,
+     -0.075
+    ],
+    [
+     -0.075,
+     -0.448,
+     -0.209
+    ],
+    [
+     -0.06,
+     -0.358,
+     -0.105
+    ],
+    [
+     0.388,
+     -0.164,
+     0.134
+    ],
+    [
+     0.418,
+     -0.254,
+     -0.224
+    ],
+    [
+     -0.06,
+     -0.478,
+     -0.478
+    ],
+    [
+     -0.358,
+     -0.746,
+     -0.433
+    ],
+    [
+     -0.314,
+     -0.552,
+     -0.537
+    ],
+    [
+     -0.179,
+     -0.627,
+     -0.627
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 938,
+   "ev": {
+    "fastUpPct": 1.11,
+    "dipRetracementPct": 36.3,
+    "dipLow": 8090,
+    "rvol1m": 0.82,
+    "turnoverCr": 39.38
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "SIEMENS",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 09:38",
+   "entry": 3780,
+   "stop": 3769.97,
+   "t1": 3796.62,
+   "t2": 3796.62,
+   "exitPrice": 3769.97,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 7,
+   "mfeR": 0.379,
+   "maeR": 1.386,
+   "path": [
+    [
+     0.239,
+     -0.768,
+     -0.11
+    ],
+    [
+     0.199,
+     -0.339,
+     -0.07
+    ],
+    [
+     0,
+     -0.489,
+     -0.15
+    ],
+    [
+     -0.12,
+     -0.449,
+     -0.219
+    ],
+    [
+     0.379,
+     -0.369,
+     0.199
+    ],
+    [
+     0.179,
+     -0.449,
+     -0.259
+    ],
+    [
+     -0.11,
+     -1.386,
+     -0.379
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 938,
+   "ev": {
+    "fastUpPct": 1.71,
+    "dipRetracementPct": 31,
+    "dipLow": 3773,
+    "rvol1m": 0.46,
+    "turnoverCr": 7.7
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ANGELONE",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 09:38",
+   "entry": 275.25,
+   "stop": 274.58,
+   "t1": 276.81,
+   "t2": 276.81,
+   "exitPrice": 274.58,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 8,
+   "mfeR": 0.746,
+   "maeR": 1.045,
+   "path": [
+    [
+     0.672,
+     -0.149,
+     0.224
+    ],
+    [
+     0.746,
+     -0.075,
+     0.672
+    ],
+    [
+     0.672,
+     0.373,
+     0.522
+    ],
+    [
+     0.522,
+     0,
+     0.522
+    ],
+    [
+     0.522,
+     0.149,
+     0.522
+    ],
+    [
+     0.672,
+     0.299,
+     0.672
+    ],
+    [
+     0.522,
+     -0.672,
+     0.075
+    ],
+    [
+     0,
+     -1.045,
+     -0.299
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 938,
+   "ev": {
+    "fastUpPct": 0.82,
+    "dipRetracementPct": 48.9,
+    "dipLow": 274.8,
+    "rvol1m": 0.17,
+    "turnoverCr": 16.43
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 09:40",
+   "entry": 5149,
+   "stop": 5122.38,
+   "t1": 5192.74,
+   "t2": 5192.74,
+   "exitPrice": 5131.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.66,
+   "barsHeld": 10,
+   "mfeR": 0.357,
+   "maeR": 0.92,
+   "path": [
+    [
+     0.225,
+     -0.263,
+     0.056
+    ],
+    [
+     0.225,
+     -0.15,
+     -0.15
+    ],
+    [
+     0.357,
+     -0.15,
+     0
+    ],
+    [
+     -0.019,
+     -0.376,
+     -0.338
+    ],
+    [
+     -0.338,
+     -0.864,
+     -0.695
+    ],
+    [
+     -0.376,
+     -0.92,
+     -0.526
+    ],
+    [
+     -0.282,
+     -0.563,
+     -0.394
+    ],
+    [
+     -0.169,
+     -0.357,
+     -0.282
+    ],
+    [
+     -0.113,
+     -0.582,
+     -0.15
+    ],
+    [
+     -0.15,
+     -0.695,
+     -0.657
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 940,
+   "ev": {
+    "fastUpPct": 1.2,
+    "dipRetracementPct": 22.1,
+    "dipLow": 5126.5,
+    "rvol1m": 0.39,
+    "turnoverCr": 68.68
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "EICHERMOT",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 09:40",
+   "entry": 7016.5,
+   "stop": 6994.39,
+   "t1": 7062.11,
+   "t2": 7062.11,
+   "exitPrice": 6994.39,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 9,
+   "mfeR": 0.339,
+   "maeR": 1.018,
+   "path": [
+    [
+     0.339,
+     -0.068,
+     0.226
+    ],
+    [
+     0.249,
+     -0.045,
+     0.023
+    ],
+    [
+     0.204,
+     -0.181,
+     -0.181
+    ],
+    [
+     -0.023,
+     -0.52,
+     -0.498
+    ],
+    [
+     -0.43,
+     -0.972,
+     -0.746
+    ],
+    [
+     -0.362,
+     -0.814,
+     -0.565
+    ],
+    [
+     -0.384,
+     -0.724,
+     -0.452
+    ],
+    [
+     -0.362,
+     -0.905,
+     -0.656
+    ],
+    [
+     -0.656,
+     -1.018,
+     -0.837
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 940,
+   "ev": {
+    "fastUpPct": 0.91,
+    "dipRetracementPct": 38.6,
+    "dipLow": 7000,
+    "rvol1m": 0.68,
+    "turnoverCr": 32.01
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "APOLLOHOSP",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 09:40",
+   "entry": 8044,
+   "stop": 8015.85,
+   "t1": 8096.29,
+   "t2": 8096.29,
+   "exitPrice": 8015.85,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 2,
+   "mfeR": 0,
+   "maeR": 1.066,
+   "path": [
+    [
+     0,
+     -0.657,
+     -0.249
+    ],
+    [
+     -0.213,
+     -1.066,
+     -0.799
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 940,
+   "ev": {
+    "roc3m": 0.75,
+    "rvol1m": 3.82,
+    "atrPct1m": 0.23,
+    "bodyRatio": 0.72,
+    "turnoverCr": 156.6
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "APOLLOHOSP",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 09:56",
+   "entry": 8027.5,
+   "stop": 7999.4,
+   "t1": 8079.68,
+   "t2": 8079.68,
+   "exitPrice": 8037.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.36,
+   "barsHeld": 6,
+   "mfeR": 0.445,
+   "maeR": 0.338,
+   "path": [
+    [
+     0.356,
+     -0.125,
+     0.356
+    ],
+    [
+     0.445,
+     -0.249,
+     -0.142
+    ],
+    [
+     -0.018,
+     -0.338,
+     -0.071
+    ],
+    [
+     0.071,
+     -0.302,
+     0.071
+    ],
+    [
+     0.053,
+     -0.178,
+     -0.178
+    ],
+    [
+     0.374,
+     -0.267,
+     0.356
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 956,
+   "ev": {
+    "roc3m": 0.36,
+    "rvol1m": 3.58,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.69,
+    "turnoverCr": 196.84
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "APLAPOLLO",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-10-01",
+   "time": "2026-10-01 09:56",
+   "entry": 2168.6,
+   "stop": 2176.19,
+   "t1": 2154.5,
+   "t2": 2154.5,
+   "exitPrice": 2172.3,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.49,
+   "barsHeld": 6,
+   "mfeR": 0.527,
+   "maeR": 0.646,
+   "path": [
+    [
+     -0.171,
+     0.092,
+     0
+    ],
+    [
+     -0.224,
+     0.079,
+     -0.105
+    ],
+    [
+     -0.343,
+     0.527,
+     0
+    ],
+    [
+     -0.158,
+     0.237,
+     0.171
+    ],
+    [
+     -0.184,
+     0.422,
+     0.026
+    ],
+    [
+     -0.646,
+     0.013,
+     -0.487
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 956,
+   "ev": {
+    "roc3m": -0.45,
+    "rvol1m": 6.12,
+    "atrPct1m": 0.18,
+    "bodyRatio": 0.8,
+    "turnoverCr": 12.19
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "DLF",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 09:57",
+   "entry": 667.3,
+   "stop": 664.96,
+   "t1": 671.64,
+   "t2": 671.64,
+   "exitPrice": 664.96,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 1,
+   "mfeR": 0.064,
+   "maeR": 1.303,
+   "path": [
+    [
+     0.064,
+     -1.303,
+     0
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 957,
+   "ev": {
+    "roc3m": 0.4,
+    "rvol1m": 3.21,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.92,
+    "turnoverCr": 47.62
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "TECHM",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 09:59",
+   "entry": 1538.7,
+   "stop": 1533.31,
+   "t1": 1548.7,
+   "t2": 1548.7,
+   "exitPrice": 1542.1,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.63,
+   "barsHeld": 6,
+   "mfeR": 0.891,
+   "maeR": 0.297,
+   "path": [
+    [
+     0.278,
+     -0.278,
+     -0.148
+    ],
+    [
+     0.315,
+     -0.297,
+     -0.148
+    ],
+    [
+     0.612,
+     -0.278,
+     0.501
+    ],
+    [
+     0.742,
+     0.408,
+     0.612
+    ],
+    [
+     0.891,
+     0.482,
+     0.649
+    ],
+    [
+     0.761,
+     0.575,
+     0.631
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 959,
+   "ev": {
+    "roc3m": 0.5,
+    "rvol1m": 4.9,
+    "atrPct1m": 0.16,
+    "bodyRatio": 0.9,
+    "turnoverCr": 81.87
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ANGELONE",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 09:59",
+   "entry": 277.25,
+   "stop": 276.13,
+   "t1": 279.13,
+   "t2": 279.13,
+   "exitPrice": 279.13,
+   "outcome": "T1",
+   "exitReason": "TARGET",
+   "r": 1.68,
+   "barsHeld": 3,
+   "mfeR": 2.187,
+   "maeR": 0,
+   "path": [
+    [
+     0.223,
+     0,
+     0.223
+    ],
+    [
+     0.759,
+     0.179,
+     0.491
+    ],
+    [
+     2.187,
+     0.625,
+     2.009
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 959,
+   "ev": {
+    "fastUpPct": 1.15,
+    "dipRetracementPct": 41.3,
+    "dipLow": 276.35,
+    "rvol1m": 0.57,
+    "turnoverCr": 34.36
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "CHOLAFIN",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 10:02",
+   "entry": 1614.3,
+   "stop": 1608.65,
+   "t1": 1624.79,
+   "t2": 1624.79,
+   "exitPrice": 1615,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.12,
+   "barsHeld": 6,
+   "mfeR": 0.407,
+   "maeR": 0.106,
+   "path": [
+    [
+     0.124,
+     -0.106,
+     0.124
+    ],
+    [
+     0.124,
+     -0.071,
+     0.053
+    ],
+    [
+     0.407,
+     0.035,
+     0.265
+    ],
+    [
+     0.301,
+     0.018,
+     0.265
+    ],
+    [
+     0.389,
+     -0.053,
+     -0.053
+    ],
+    [
+     0.23,
+     -0.035,
+     0.124
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1002,
+   "ev": {
+    "roc3m": 0.77,
+    "rvol1m": 2.85,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.95,
+    "turnoverCr": 24.45
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "WIPRO",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 10:07",
+   "entry": 160.4,
+   "stop": 159.84,
+   "t1": 161.44,
+   "t2": 161.44,
+   "exitPrice": 160.28,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.21,
+   "barsHeld": 6,
+   "mfeR": 0.179,
+   "maeR": 0.714,
+   "path": [
+    [
+     0.125,
+     -0.161,
+     -0.107
+    ],
+    [
+     0,
+     -0.625,
+     -0.625
+    ],
+    [
+     -0.268,
+     -0.696,
+     -0.625
+    ],
+    [
+     -0.286,
+     -0.714,
+     -0.339
+    ],
+    [
+     0.179,
+     -0.375,
+     -0.161
+    ],
+    [
+     -0.179,
+     -0.393,
+     -0.214
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1007,
+   "ev": {
+    "roc3m": 0.36,
+    "rvol1m": 2.8,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.75,
+    "turnoverCr": 69.29
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "IOC",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 10:29",
+   "entry": 133.98,
+   "stop": 133.51,
+   "t1": 134.85,
+   "t2": 134.85,
+   "exitPrice": 133.94,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.09,
+   "barsHeld": 6,
+   "mfeR": 0.17,
+   "maeR": 0.234,
+   "path": [
+    [
+     0,
+     -0.17,
+     -0.085
+    ],
+    [
+     -0.064,
+     -0.234,
+     -0.234
+    ],
+    [
+     0,
+     -0.234,
+     -0.085
+    ],
+    [
+     0.021,
+     -0.106,
+     0
+    ],
+    [
+     0.17,
+     -0.191,
+     -0.043
+    ],
+    [
+     -0.043,
+     -0.234,
+     -0.085
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1029,
+   "ev": {
+    "roc3m": 0.46,
+    "rvol1m": 28.63,
+    "atrPct1m": 0.14,
+    "bodyRatio": 0.8,
+    "turnoverCr": 44.85
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "TATASTEEL",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 10:39",
+   "entry": 184.09,
+   "stop": 183.39,
+   "t1": 185.24,
+   "t2": 185.24,
+   "exitPrice": 183.39,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 4,
+   "mfeR": 0.071,
+   "maeR": 1.129,
+   "path": [
+    [
+     0.071,
+     -0.129,
+     -0.1
+    ],
+    [
+     -0.1,
+     -0.571,
+     -0.314
+    ],
+    [
+     -0.243,
+     -0.629,
+     -0.557
+    ],
+    [
+     -0.414,
+     -1.129,
+     -1.129
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1039,
+   "ev": {
+    "fastUpPct": 1.15,
+    "dipRetracementPct": 26.3,
+    "dipLow": 183.54,
+    "rvol1m": 1.38,
+    "turnoverCr": 223.95
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "EICHERMOT",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-10-01",
+   "time": "2026-10-01 11:25",
+   "entry": 6938.5,
+   "stop": 6919.45,
+   "t1": 6980.32,
+   "t2": 6980.32,
+   "exitPrice": 6971,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 1.71,
+   "barsHeld": 10,
+   "mfeR": 1.864,
+   "maeR": 0.289,
+   "path": [
+    [
+     1.207,
+     -0.289,
+     0.761
+    ],
+    [
+     1.076,
+     0.63,
+     0.761
+    ],
+    [
+     0.997,
+     -0.026,
+     0.262
+    ],
+    [
+     0.604,
+     0,
+     0.236
+    ],
+    [
+     0.499,
+     -0.21,
+     0.472
+    ],
+    [
+     0.866,
+     0.289,
+     0.709
+    ],
+    [
+     0.971,
+     0.367,
+     0.499
+    ],
+    [
+     1.759,
+     0.367,
+     1.286
+    ],
+    [
+     1.444,
+     1.024,
+     1.312
+    ],
+    [
+     1.864,
+     0.315,
+     1.706
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1125,
+   "ev": {
+    "fastUpPct": 1.28,
+    "dipRetracementPct": 26.1,
+    "dipLow": 6925,
+    "rvol1m": 1.22,
+    "turnoverCr": 189.9
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "HCLTECH",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-10-05",
+   "time": "2026-10-05 09:37",
+   "entry": 1238.3,
+   "stop": 1234.51,
+   "t1": 1246.8,
+   "t2": 1246.8,
+   "exitPrice": 1234.51,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 2,
+   "mfeR": 0.95,
+   "maeR": 1.003,
+   "path": [
+    [
+     0.29,
+     -0.264,
+     -0.079
+    ],
+    [
+     0.95,
+     -1.003,
+     0.053
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 937,
+   "ev": {
+    "fastUpPct": 0.85,
+    "dipRetracementPct": 31.7,
+    "dipLow": 1235.5,
+    "rvol1m": 0.39,
+    "turnoverCr": 88.9
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "TECHM",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-10-05",
+   "time": "2026-10-05 09:46",
+   "entry": 1552.8,
+   "stop": 1544.76,
+   "t1": 1566.05,
+   "t2": 1566.05,
+   "exitPrice": 1547.8,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.62,
+   "barsHeld": 10,
+   "mfeR": 1.02,
+   "maeR": 0.734,
+   "path": [
+    [
+     0.236,
+     -0.162,
+     0.149
+    ],
+    [
+     0.423,
+     -0.037,
+     0.012
+    ],
+    [
+     0.274,
+     -0.012,
+     0.149
+    ],
+    [
+     0.386,
+     0.025,
+     0.386
+    ],
+    [
+     0.92,
+     0.323,
+     0.647
+    ],
+    [
+     1.02,
+     0.647,
+     0.746
+    ],
+    [
+     0.883,
+     0.174,
+     0.311
+    ],
+    [
+     0.386,
+     0.025,
+     0.087
+    ],
+    [
+     0.1,
+     -0.622,
+     -0.51
+    ],
+    [
+     -0.473,
+     -0.734,
+     -0.622
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 946,
+   "ev": {
+    "fastUpPct": 1.04,
+    "dipRetracementPct": 45.6,
+    "dipLow": 1546,
+    "rvol1m": 1.65,
+    "turnoverCr": 78.34
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "CHOLAFIN",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-10-05",
+   "time": "2026-10-05 09:51",
+   "entry": 1607.4,
+   "stop": 1601.77,
+   "t1": 1617.85,
+   "t2": 1617.85,
+   "exitPrice": 1601.77,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 3,
+   "mfeR": 0.462,
+   "maeR": 1.723,
+   "path": [
+    [
+     0.195,
+     -0.249,
+     -0.107
+    ],
+    [
+     0.462,
+     -0.32,
+     0
+    ],
+    [
+     0.018,
+     -1.723,
+     -1.634
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 951,
+   "ev": {
+    "roc3m": 0.83,
+    "rvol1m": 6.86,
+    "atrPct1m": 0.23,
+    "bodyRatio": 0.73,
+    "turnoverCr": 23.66
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "VBL",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-10-05",
+   "time": "2026-10-05 09:52",
+   "entry": 432.95,
+   "stop": 431.43,
+   "t1": 435.76,
+   "t2": 435.76,
+   "exitPrice": 434.65,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 1.12,
+   "barsHeld": 6,
+   "mfeR": 1.645,
+   "maeR": 0.23,
+   "path": [
+    [
+     0.493,
+     -0.23,
+     0.296
+    ],
+    [
+     0.789,
+     0.296,
+     0.789
+    ],
+    [
+     1.086,
+     0.658,
+     0.724
+    ],
+    [
+     0.888,
+     0.724,
+     0.757
+    ],
+    [
+     1.217,
+     0.724,
+     1.053
+    ],
+    [
+     1.645,
+     1.02,
+     1.118
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 952,
+   "ev": {
+    "roc3m": 0.42,
+    "rvol1m": 4.3,
+    "atrPct1m": 0.14,
+    "bodyRatio": 1,
+    "turnoverCr": 18.88
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-10-05",
+   "time": "2026-10-05 09:53",
+   "entry": 5090.5,
+   "stop": 5057.43,
+   "t1": 5144.87,
+   "t2": 5144.87,
+   "exitPrice": 5086,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.14,
+   "barsHeld": 10,
+   "mfeR": 0.514,
+   "maeR": 0.363,
+   "path": [
+    [
+     0.514,
+     0,
+     0.363
+    ],
+    [
+     0.423,
+     0.03,
+     0.106
+    ],
+    [
+     0.484,
+     -0.015,
+     0.257
+    ],
+    [
+     0.499,
+     0.181,
+     0.363
+    ],
+    [
+     0.484,
+     0.181,
+     0.197
+    ],
+    [
+     0.348,
+     0.106,
+     0.166
+    ],
+    [
+     0.166,
+     -0.363,
+     -0.136
+    ],
+    [
+     0.136,
+     -0.272,
+     -0.076
+    ],
+    [
+     0.151,
+     -0.212,
+     0.015
+    ],
+    [
+     0.121,
+     -0.318,
+     -0.136
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 953,
+   "ev": {
+    "fastUpPct": 1.52,
+    "dipRetracementPct": 22.4,
+    "dipLow": 5061.5,
+    "rvol1m": 1.05,
+    "turnoverCr": 214.62
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ANGELONE",
+   "setup": "GS05",
+   "side": "LONG",
+   "day": "2026-10-05",
+   "time": "2026-10-05 10:01",
+   "entry": 281.85,
+   "stop": 280.87,
+   "t1": 284.15,
+   "t2": 284.15,
+   "exitPrice": 282.15,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.31,
+   "barsHeld": 10,
+   "mfeR": 1.327,
+   "maeR": 0.612,
+   "path": [
+    [
+     0.255,
+     -0.204,
+     0.153
+    ],
+    [
+     0.153,
+     -0.255,
+     -0.051
+    ],
+    [
+     -0.051,
+     -0.408,
+     -0.153
+    ],
+    [
+     -0.153,
+     -0.561,
+     -0.51
+    ],
+    [
+     -0.102,
+     -0.612,
+     -0.612
+    ],
+    [
+     -0.051,
+     -0.561,
+     -0.357
+    ],
+    [
+     0.051,
+     -0.204,
+     -0.102
+    ],
+    [
+     0.051,
+     -0.255,
+     0.051
+    ],
+    [
+     1.327,
+     0.051,
+     0.867
+    ],
+    [
+     1.071,
+     0.306,
+     0.306
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1001,
+   "ev": {
+    "fastUpPct": 0.8,
+    "dipRetracementPct": 48.9,
+    "dipLow": 281.1,
+    "rvol1m": 1.26,
+    "turnoverCr": 26.13
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ABB",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-10-05",
+   "time": "2026-10-05 10:15",
+   "entry": 6965,
+   "stop": 6940.62,
+   "t1": 7010.27,
+   "t2": 7010.27,
+   "exitPrice": 6952.5,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": -0.51,
+   "barsHeld": 6,
+   "mfeR": 0.656,
+   "maeR": 0.533,
+   "path": [
+    [
+     0.185,
+     -0.103,
+     0
+    ],
+    [
+     0.595,
+     0.021,
+     0.021
+    ],
+    [
+     0.451,
+     -0.062,
+     0.349
+    ],
+    [
+     0.656,
+     0.246,
+     0.246
+    ],
+    [
+     0.164,
+     -0.123,
+     -0.123
+    ],
+    [
+     -0.123,
+     -0.533,
+     -0.513
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1015,
+   "ev": {
+    "roc3m": 0.5,
+    "rvol1m": 8.21,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.96,
+    "turnoverCr": 25.63
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "HCLTECH",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-10-05",
+   "time": "2026-10-05 10:25",
+   "entry": 1216.6,
+   "stop": 1220.86,
+   "t1": 1208.69,
+   "t2": 1208.69,
+   "exitPrice": 1216,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.14,
+   "barsHeld": 6,
+   "mfeR": 0.704,
+   "maeR": 0,
+   "path": [
+    [
+     0,
+     0.446,
+     0.258
+    ],
+    [
+     0.211,
+     0.704,
+     0.469
+    ],
+    [
+     0.094,
+     0.704,
+     0.094
+    ],
+    [
+     0.023,
+     0.399,
+     0.164
+    ],
+    [
+     0.164,
+     0.493,
+     0.399
+    ],
+    [
+     0.094,
+     0.352,
+     0.141
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1025,
+   "ev": {
+    "roc3m": -0.69,
+    "rvol1m": 2.56,
+    "atrPct1m": 0.19,
+    "bodyRatio": 0.87,
+    "turnoverCr": 170.89
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "IOC",
+   "setup": "GS01",
+   "side": "SHORT",
+   "day": "2026-10-05",
+   "time": "2026-10-05 10:39",
+   "entry": 131.97,
+   "stop": 132.43,
+   "t1": 131.11,
+   "t2": 131.11,
+   "exitPrice": 131.88,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0.2,
+   "barsHeld": 6,
+   "mfeR": 0.261,
+   "maeR": 0.174,
+   "path": [
+    [
+     0,
+     0.239,
+     0.065
+    ],
+    [
+     -0.174,
+     0.087,
+     0.087
+    ],
+    [
+     -0.174,
+     0.109,
+     -0.13
+    ],
+    [
+     -0.174,
+     0.065,
+     -0.043
+    ],
+    [
+     -0.043,
+     0.109,
+     0.043
+    ],
+    [
+     0.043,
+     0.261,
+     0.196
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1039,
+   "ev": {
+    "roc3m": -0.38,
+    "rvol1m": 2.59,
+    "atrPct1m": 0.15,
+    "bodyRatio": 0.78,
+    "turnoverCr": 39.8
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "ADANIPOWER",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-10-05",
+   "time": "2026-10-05 10:59",
+   "entry": 199.4,
+   "stop": 198.7,
+   "t1": 200.7,
+   "t2": 200.7,
+   "exitPrice": 198.7,
+   "outcome": "STOP",
+   "exitReason": "STOP",
+   "r": -1,
+   "barsHeld": 2,
+   "mfeR": 0.343,
+   "maeR": 1.014,
+   "path": [
+    [
+     0.343,
+     -0.357,
+     0.143
+    ],
+    [
+     0.143,
+     -1.014,
+     -0.929
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1059,
+   "ev": {
+    "roc3m": 0.47,
+    "rvol1m": 3.34,
+    "atrPct1m": 0.13,
+    "bodyRatio": 0.81,
+    "turnoverCr": 134.46
+   },
+   "slot": "validation"
+  },
+  {
+   "symbol": "HEROMOTOCO",
+   "setup": "GS01",
+   "side": "LONG",
+   "day": "2026-10-05",
+   "time": "2026-10-05 11:30",
+   "entry": 5118,
+   "stop": 5100.09,
+   "t1": 5151.27,
+   "t2": 5151.27,
+   "exitPrice": 5118,
+   "outcome": "EXPIRED",
+   "exitReason": "MAX_HOLD",
+   "r": 0,
+   "barsHeld": 6,
+   "mfeR": 0.614,
+   "maeR": 0.112,
+   "path": [
+    [
+     0.168,
+     -0.112,
+     0.084
+    ],
+    [
+     0.307,
+     -0.028,
+     0.056
+    ],
+    [
+     0.335,
+     -0.028,
+     0.307
+    ],
+    [
+     0.335,
+     0.028,
+     0.112
+    ],
+    [
+     0.614,
+     0.056,
+     0.279
+    ],
+    [
+     0.363,
+     0,
+     0
+    ]
+   ],
+   "sessionEnded": false,
+   "timeNum": 1130,
+   "ev": {
+    "roc3m": 0.38,
+    "rvol1m": 2.98,
+    "atrPct1m": 0.13,
+    "bodyRatio": 0.92,
+    "turnoverCr": 328.13
+   },
+   "slot": "validation"
+  }
+ ]
+}

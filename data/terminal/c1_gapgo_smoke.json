@@ -1,0 +1,152 @@
+{
+ "candidate": "C1 gap-and-go",
+ "manifest": {
+  "path": "C:\\Users\\goutham\\openalgo\\research\\framework\\manifests\\learning_1m.json",
+  "gates": "a9c0889157cd434ba8c6f0a7d8370fcea963a42b02dc1b65ea230252a0ff6b0b",
+  "sessions": 8,
+  "from": "2025-09-16",
+  "to": "2025-09-25"
+ },
+ "cost_bp": 7.0,
+ "nifty": {
+  "zero_volume": true,
+  "days": 8,
+  "note": "index volume is zero; VWAP is an equal-weighted mean of typical prices"
+ },
+ "universe": {
+  "lookback": 20,
+  "min_prior": 5,
+  "turnover_floor_cr": 5.0
+ },
+ "variants": {
+  "v1_baseline": {
+   "gap": [
+    0.0075,
+    0.015
+   ],
+   "or_max_pct": 1.0,
+   "index_confirm": true,
+   "require_retest": true,
+   "retest_tol": 0.001,
+   "atr_filter": true,
+   "overhead_R": 1.5
+  },
+  "v2_wide_gap": {
+   "gap": [
+    0.01,
+    0.02
+   ],
+   "or_max_pct": 1.2,
+   "index_confirm": true,
+   "require_retest": true,
+   "retest_tol": 0.001,
+   "atr_filter": true,
+   "overhead_R": 1.5
+  },
+  "v3_tight_or": {
+   "gap": [
+    0.0075,
+    0.015
+   ],
+   "or_max_pct": 0.7,
+   "index_confirm": true,
+   "require_retest": true,
+   "retest_tol": 0.001,
+   "atr_filter": true,
+   "overhead_R": 1.5
+  },
+  "v4_no_index": {
+   "gap": [
+    0.0075,
+    0.015
+   ],
+   "or_max_pct": 1.0,
+   "index_confirm": false,
+   "require_retest": true,
+   "retest_tol": 0.001,
+   "atr_filter": true,
+   "overhead_R": 1.5
+  },
+  "v5_no_retest": {
+   "gap": [
+    0.0075,
+    0.015
+   ],
+   "or_max_pct": 1.0,
+   "index_confirm": true,
+   "require_retest": false,
+   "retest_tol": 0.001,
+   "atr_filter": true,
+   "overhead_R": 1.5
+  }
+ },
+ "results": {
+  "v1_baseline": {
+   "trades": 1,
+   "sessions": 1,
+   "symbols": 1,
+   "win_rate": 0.0,
+   "net_expectancy_pct": -0.0351,
+   "gross_expectancy_pct": 0.0349,
+   "profit_factor": 0.0,
+   "trades_per_session": 1.0,
+   "session_median_pnl_pct": -0.035,
+   "positive_session_pct": 0.0,
+   "max_day_profit_share": null,
+   "max_symbol_profit_share": null,
+   "stop_pct": 0.0,
+   "target_pct": 100.0,
+   "mfe_bp": {
+    "p25": 8.52,
+    "p50": 8.52,
+    "p75": 8.52,
+    "p90": 8.52
+   },
+   "mae_bp": {
+    "p25": 0.0,
+    "p50": 0.0,
+    "p75": 0.0,
+    "p10": 0.0
+   },
+   "cost_bp": 7.0
+  },
+  "v2_wide_gap": {
+   "trades": 0
+  },
+  "v3_tight_or": {
+   "trades": 0
+  },
+  "v4_no_index": {
+   "trades": 2,
+   "sessions": 2,
+   "symbols": 2,
+   "win_rate": 0.0,
+   "net_expectancy_pct": -0.0525,
+   "gross_expectancy_pct": 0.0175,
+   "profit_factor": 0.0,
+   "trades_per_session": 1.0,
+   "session_median_pnl_pct": -0.07,
+   "positive_session_pct": 0.0,
+   "max_day_profit_share": null,
+   "max_symbol_profit_share": null,
+   "stop_pct": 50.0,
+   "target_pct": 50.0,
+   "mfe_bp": {
+    "p25": 8.52,
+    "p50": 8.52,
+    "p75": 37.53,
+    "p90": 37.53
+   },
+   "mae_bp": {
+    "p25": -46.23,
+    "p50": -46.23,
+    "p75": 0.0,
+    "p10": -46.23
+   },
+   "cost_bp": 7.0
+  },
+  "v5_no_retest": {
+   "trades": 0
+  }
+ }
+}

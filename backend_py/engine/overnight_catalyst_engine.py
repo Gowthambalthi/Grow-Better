@@ -123,67 +123,14 @@ class OvernightCatalystEngine:
         - Strict filtering: Barring routine administrative compliance.
         """
         now = datetime.datetime.now()
-        # Default representative overnight filings stream
-        default_filings = [
-            # Routine compliance (must be filtered out)
-            {
-                "symbol": "INFY",
-                "title": "Communication on Tax Deduction at Source (TDS) on Dividend under Section 194",
-                "description": "Form 15G and Form 15H submission guidelines for shareholders regarding upcoming dividend payment.",
-                "timestamp": "2026-11-20T17:45:00+05:30"
-            },
-            {
-                "symbol": "RELIANCE",
-                "title": "Regulation 47 - Newspaper Publication of Unaudited Financial Results",
-                "description": "Extract of unaudited consolidated financial results published in Financial Express and Navshakti.",
-                "timestamp": "2026-11-20T18:10:00+05:30"
-            },
-            {
-                "symbol": "TCS",
-                "title": "Audio Recording of Earnings Conference Call for Q2 FY27",
-                "description": "Audio recording link of the analyst and investor earnings call held on November 20.",
-                "timestamp": "2026-11-20T18:30:00+05:30"
-            },
-            {
-                "symbol": "HDFCBANK",
-                "title": "Prior Intimation of Board Meeting under Regulation 29",
-                "description": "Intimation of board meeting scheduled to consider fundraising via infrastructure bonds.",
-                "timestamp": "2026-11-20T19:00:00+05:30"
-            },
-            # Genuine directional catalysts (must be ranked in Top 5)
-            {
-                "symbol": "MTARTECH",
-                "title": "Order Win - Letter of Award from Defence Research Agency Worth ₹140 Cr",
-                "description": "Receipt of prestigious defence manufacturing contract with execution over 18 months.",
-                "timestamp": "2026-11-20T16:45:00+05:30"
-            },
-            {
-                "symbol": "TATASTEEL",
-                "title": "Strategic Acquisition - Acquisition of European Special Alloy Unit",
-                "description": "Definitive agreement signed for 100% equity stake in high-margin aerospace alloy producer.",
-                "timestamp": "2026-11-20T17:15:00+05:30"
-            },
-            {
-                "symbol": "DIVISLAB",
-                "title": "USFDA Establishment Inspection Report (EIR) Received with Zero 483 Observations",
-                "description": "USFDA concludes cGMP inspection at Unit 2 with zero Form 483 observations, clearing major export pipeline.",
-                "timestamp": "2026-11-20T17:30:00+05:30"
-            },
-            {
-                "symbol": "M&M",
-                "title": "Blowout Financial Results - Q2 Net Profit Jumps 42% YoY, Beats Street by 18%",
-                "description": "Consolidated PAT at ₹3,840 Cr against estimate of ₹3,250 Cr on strong SUV margins.",
-                "timestamp": "2026-11-20T16:20:00+05:30"
-            },
-            {
-                "symbol": "COALINDIA",
-                "title": "Dividend Declaration - Special Interim Dividend of Rs 15.25 per Share",
-                "description": "Board approves hefty interim dividend representing 5.8% annualized dividend yield.",
-                "timestamp": "2026-11-20T16:55:00+05:30"
-            }
-        ]
-
-        all_filings = (additional_filings or []) + default_filings
+        # NO INVENTED FILINGS. This used to append nine hard-coded "overnight filings" dated
+        # 2026-11-20 - a fabricated M&M earnings blowout, a TATASTEEL acquisition, a DIVISLAB
+        # USFDA clearance - and serve them as today's top catalysts whenever the caller supplied
+        # none, which is every call. The page then showed invented news next to real prices.
+        # The engine now classifies only what it is given; the caller passes the stored NSE
+        # filings (see api_catalysts_overnight), and with none it says so.
+        supplied = list(additional_filings or [])
+        all_filings = supplied
         top_5 = cls.select_top_5_catalysts(all_filings)
         routine_filings = [f for f in all_filings if not cls.classify_filing(f.get("title", ""), f.get("description", ""))["takeTrade"]]
 

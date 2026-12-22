@@ -1,0 +1,38 @@
+{
+  "phase": "PHASE 5A INDEPENDENT VALIDATION",
+  "generatedAt": "2026-10-03T16:13:02.178Z",
+  "mode": "validation",
+  "costPct": 0.05,
+  "holdBars": 90,
+  "discoveryWindow": {
+    "from": "2026-09-28",
+    "to": "2026-10-01"
+  },
+  "discoverySessionsExcluded": [
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01"
+  ],
+  "allTapeSessions": [
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01"
+  ],
+  "validationSessions": [],
+  "corpusSymbols": 400,
+  "frozenHashes": {
+    "engine": "90471e9ae616cd62",
+    "plannerConfig": "7a311fe0bc97b1d7",
+    "follow": "e4753e0fe896dd02"
+  },
+  "sessions": [],
+  "aggregate": null,
+  "acceptance": null,
+  "verdict": "INCONCLUSIVE",
+  "phase6Allowed": false,
+  "diagnostic": false,
+  "sessionsRun": [],
+  "reason": "No independent sessions exist. The only captured tape (2026-09-28, 2026-09-29, 2026-09-30, 2026-10-01) is entirely inside the documented discovery window, so using it would violate the out-of-sample rule. Capture must run on fresh sessions before Phase 5A can decide."
+}

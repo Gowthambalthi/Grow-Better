@@ -1,0 +1,1357 @@
+<div id="view-strategies" class="app-view">
+
+  <!-- WHERE EVERY NUMBER COMES FROM. Angel One's own connection state, the tick
+       capture's freshness, and the strategy scan's feed mode — so "is this live?"
+       is answered on the page instead of argued about. -->
+  <div id="liveSources" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;font-size:11.5px;"></div>
+
+
+
+  <!-- LIVE NEWS PANEL — headlines pulled FROM the feed now, beside what the stock
+       did after similar headlines (measured, with the no-news control). -->
+  <div class="section-title" style="justify-content:space-between;flex-wrap:wrap;margin-top:28px;">
+    <span>📰 LIVE NEWS — WORLD &amp; MARKET HEADLINES, AND WHAT THE STOCK DID NEXT</span>
+    <span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <span id="newsStatus" style="font-size:12px;color:var(--text-muted);">loading news…</span>
+      <button class="btn-history" id="newsPullBtn" onclick="pullNewsNow()">🔄 Pull live headlines</button>
+    </span>
+  </div>
+  <div class="card" style="margin-bottom:8px;">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;" id="newsCats"></div>
+    <div style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start;">
+      <div style="max-height:340px;overflow:auto;border:1px solid var(--card-border);border-radius:10px;" id="newsFeed">
+        <div style="padding:20px;text-align:center;color:var(--text-muted);font-size:12.5px;">loading headlines…</div>
+      </div>
+      <div id="newsReact"></div>
+    </div>
+    <div id="newsLeans" style="margin-top:10px;"></div>
+    <div id="newsFoot" style="font-size:11px;color:var(--text-muted);margin-top:8px;line-height:1.7;"></div>
+  </div>
+
+  <!-- ONE TABLE, BECAUSE THERE IS ONE TIER.
+       This page carried three numbered tiers — TIER 1 SWING, TIER 2 INTRADAY, TIER 3 SCALPING —
+       and two of them could only ever be empty: every engine this application registers declares
+       the INTRADAY tier, so the SWING and SCALPING tables were furniture that made the board look
+       bigger than it is. They were removed on 2026-10-18 with GB02/SWING/CODEX. What is left is
+       the one tier that actually trades, and its heading no longer claims a number. -->
+  <div class="section-title" style="justify-content:space-between;flex-wrap:wrap;margin-top:28px;">
+    <span>📈 LIVE SIGNALS &amp; TRACKER — the one armed tier (intraday, entry window 09:20 – 12:30 IST)</span>
+    <span style="display:flex;align-items:center;gap:12px;">
+      <span style="font-size:12px;color:#4a9eff;font-weight:700;">2 measured engines — GB01 (5m FVG retest) · GB03a (OF03 exhaustion, SHORT side only)</span>
+      <div class="view-toggle-wrap">
+        <button type="button" class="view-toggle-btn active" id="idToggleCards" onclick="toggleIdView('cards')">📇 Cards View</button>
+        <button type="button" class="view-toggle-btn" id="idToggleTable" onclick="toggleIdView('table')">📋 Table View</button>
+      </div>
+      <button id="expand_intraday" class="tier-expand" type="button" onclick="openTierModal('intraday')">⤢ Today's calls</button>
+    </span>
+  </div>
+  <div id="intradayBoardCards" class="calls-card-grid" style="margin-top:12px;"></div>
+  <div id="intradayBoardTableWrap" style="display:none;overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>Entry Time</th>
+          <th>Symbol &amp; Strategy</th>
+          <th>Action</th>
+          <th>Price Levels (SL | Entry | T1)</th>
+          <th>Live Visual Trade Track (SL ↔ Entry ↔ Target)</th>
+          <th>Direction &amp; PnL Status</th>
+        </tr>
+      </thead>
+      <tbody id="intradayBoardTbody">
+        <tr><td colspan="6" style="color:var(--text-muted);">loading intraday trade signals…</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- LAST SECTION: MASTER 9-STRATEGY NET PNL TABLE & DAILY HISTORY -->
+  <div class="section-title" style="justify-content:space-between;flex-wrap:wrap;margin-top:36px;">
+    <span>🏆 Master Strategy Portfolio Net P&L Summary — measured live from today's own calls</span>
+    <button class="btn-history" onclick="openHistoryModal()">📜 View Daily P&L Session History</button>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Tier / Category</th>
+        <th>Strategy Name</th>
+        <th>Target Return & Holding Period</th>
+        <th>Logic / Setup Parameters</th>
+        <th>Win Rate</th>
+        <th>Net PF</th>
+        <th>Net PnL (After Groww Charges)</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <!-- Painted by renderMasterStrategyTable() from the payload's measured
+         per-strategy rows. This markup used to BE the content: nine hardcoded rows naming strategies the
+         live engines do not run (Donchian breakout, Golden Cross, ...) with invented
+         percentages (+5,120.40%). Those nine rows were removed on 2026-10-18 — two
+         strategies are registered, so the table has two rows and no placeholder can
+         claim more. The 3s poll replaces this line with the real records. -->
+    <tbody id="strategiesTbody">
+      <tr><td colspan="8" style="color:var(--text-muted);text-align:center;">loading the armed strategies…</td></tr>
+    </tbody>
+  </table>
+
+  <!-- TIER MODAL: the ⤢ button on each tier header opens that tier's calls for
+       TODAY in a full-width panel, in time order, with a search box so a symbol,
+       strategy or verdict can be found without scrolling. -->
+  <div class="modal-overlay" id="tierModal" onclick="if (event.target === this) closeTierModal()">
+    <div class="modal-content" style="max-width:1400px;padding:18px 22px;">
+      <div class="modal-header" style="gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+        <h2 id="tierModalTitle" style="font-size:16.5px;font-weight:800;white-space:nowrap;">TODAY'S CALLS</h2>
+        <input id="tierSearch" class="tier-search" type="search" oninput="renderTierModalRows()"
+               placeholder="🔍 Search symbol, strategy, side, verdict or time…" aria-label="Search today's calls">
+        <span class="tb-chip" id="tierModalCount">0 calls</span>
+        <button class="modal-close" onclick="closeTierModal()" title="Close (Esc)">&times;</button>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Entry Time</th>
+            <th>Symbol &amp; Strategy</th>
+            <th>Action</th>
+            <th>Price Levels (SL | Entry | T1)</th>
+            <th>Live Visual Trade Track (SL ↔ Entry ↔ Target)</th>
+            <th>Direction &amp; PnL Status</th>
+          </tr>
+        </thead>
+        <tbody id="tierModalTbody">
+          <tr><td colspan="6" style="color:var(--text-muted);">loading…</td></tr>
+        </tbody>
+      </table>
+      <div id="tierModalFoot" style="font-size:11.5px;color:var(--text-muted);margin-top:10px;"></div>
+    </div>
+  </div>
+  <!-- ANGEL ONE ORDER CONFIRMATION MODAL (1-CLICK OK) -->
+  <div class="modal-overlay" id="orderConfirmModal" onclick="if (event.target === this) closeOrderModal()">
+    <div class="modal-content" style="max-width:460px;padding:24px;border-radius:18px;">
+      <div class="modal-header" style="margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
+        <h2 style="font-size:17px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:8px;">
+          <span id="orderModalBadge" class="pill pill-long" style="font-size:12px;padding:3px 9px;">BUY</span>
+          <span id="orderModalTitle">Confirm Angel One Order</span>
+        </h2>
+        <button class="modal-close" onclick="closeOrderModal()" style="font-size:24px;background:none;border:none;cursor:pointer;color:var(--text-muted);">&times;</button>
+      </div>
+
+      <div style="background:rgba(15,23,42,0.03);border:1px solid var(--card-border);border-radius:12px;padding:16px;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span style="color:var(--text-muted);font-size:13px;">Stock Symbol:</span>
+          <b id="orderModalSymbol" style="font-size:15px;color:var(--text);font-family:'JetBrains Mono',monospace;">—</b>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span style="color:var(--text-muted);font-size:13px;">Product / Type:</span>
+          <b style="font-size:13px;color:var(--accent);">INTRADAY (MIS) · LIMIT</b>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span style="color:var(--text-muted);font-size:13px;">Stop Loss:</span>
+          <span id="orderModalSL" style="color:var(--loss);font-weight:700;font-family:'JetBrains Mono',monospace;">—</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+          <span style="color:var(--text-muted);font-size:13px;">Target (T1):</span>
+          <span id="orderModalTarget" style="color:var(--gain);font-weight:700;font-family:'JetBrains Mono',monospace;">—</span>
+        </div>
+        <hr style="border:none;border-top:1px solid var(--card-border);margin:10px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <label for="orderModalPriceInput" style="color:var(--text-muted);font-size:13px;">Order Price (₹):</label>
+          <input id="orderModalPriceInput" type="number" step="0.05" style="width:110px;padding:6px 10px;border-radius:8px;border:1px solid var(--card-border);font-family:'JetBrains Mono',monospace;font-weight:700;text-align:right;" oninput="updateOrderNotional()">
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <label for="orderModalQtyInput" style="color:var(--text-muted);font-size:13px;">Quantity (Shares):</label>
+          <input id="orderModalQtyInput" type="number" min="1" value="1" style="width:110px;padding:6px 10px;border-radius:8px;border:1px solid var(--card-border);font-family:'JetBrains Mono',monospace;font-weight:700;text-align:right;" oninput="updateOrderNotional()">
+        </div>
+      </div>
+
+      <!-- WHAT THE MONEY ACTUALLY BUYS. The server sizes this trade from the live Angel One
+           balance the same way the order itself will be sized, so the number in the qty box is
+           the broker-bound answer, not a guess made on the page. Under ₹3,000 the whole balance
+           is the position; above it the per-trade risk budget binds. -->
+      <div id="orderModalSizing" style="display:none;background:rgba(37,99,235,0.05);border:1px solid rgba(37,99,235,0.2);border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:12.5px;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+          <span style="color:var(--text-muted);">Money available:</span>
+          <b id="orderModalCapital" style="font-family:'JetBrains Mono',monospace;color:var(--text);">—</b>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-bottom:5px;">
+          <span style="color:var(--text-muted);">Auto size (this trade):</span>
+          <b id="orderModalAutoQty" style="font-family:'JetBrains Mono',monospace;color:var(--accent);">—</b>
+        </div>
+        <div id="orderModalSizingNote" style="color:var(--text-muted);font-size:11.5px;line-height:1.45;"></div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;margin-bottom:14px;font-size:13px;padding:0 4px;">
+        <span style="color:var(--text-muted);">Est. Order Value:</span>
+        <b id="orderModalNotional" style="color:var(--text);font-family:'JetBrains Mono',monospace;">₹0.00</b>
+      </div>
+
+      <div id="orderModalStatus" style="display:none;padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:13px;font-weight:600;"></div>
+
+      <div style="display:flex;gap:12px;">
+        <button type="button" id="orderModalConfirmBtn" onclick="confirmSendAngelOneOrder()" style="flex:1;padding:12px;border:none;border-radius:10px;font-weight:800;font-size:14px;cursor:pointer;background:#10b981;color:#fff;display:flex;justify-content:center;align-items:center;gap:6px;">
+          ✅ Buy + attach SL &amp; Target
+        </button>
+        <button type="button" onclick="closeOrderModal()" style="padding:12px 18px;border:1px solid var(--card-border);background:none;border-radius:10px;color:var(--text-muted);font-weight:600;cursor:pointer;">
+          Cancel
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY MODAL -->
+  <div class="modal-overlay" id="historyModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 style="font-size:18px;font-weight:700;">📜 Performance History — today by strategy, and past sessions</h2>
+        <button class="modal-close" onclick="closeHistoryModal()">&times;</button>
+      </div>
+      <!-- THE BIG TABLE: today + the last 3 sessions, three numbers per row — calls,
+           how many won, and how much net came (sum of every call's net-of-cost %).
+           A session with no book renders dashes plus the reason under it, never zeros.
+           Served by the same /api/final/daily payload as the by-tier table below. -->
+      <div style="font-weight:800;font-size:15px;margin:6px 0 10px;color:var(--text);letter-spacing:.4px;">
+        📅 TODAY + LAST 3 DAYS — CALLS, WINS &amp; NET
+      </div>
+      <table style="margin-bottom:6px;">
+        <thead>
+          <tr>
+            <th style="font-size:12.5px;">Session</th>
+            <th class="n" style="font-size:12.5px;">Calls</th>
+            <th class="n" style="font-size:12.5px;">Wins</th>
+            <th class="n" style="font-size:12.5px;">Win rate</th>
+            <th class="n" style="font-size:12.5px;">Net came</th>
+            <th style="font-size:12.5px;">Basis / why empty</th>
+          </tr>
+        </thead>
+        <tbody id="dailyBigTbody">
+          <!-- populated by renderDailyHistory() -->
+        </tbody>
+      </table>
+      <!-- TODAY + THE LAST 3 SESSIONS, BY TIER. Served by /api/final/daily, which merges
+           the current session's closed-call book with the older date-keyed archive. A
+           session with no book comes back hasBook:false WITH A NOTE SAYING WHY and is
+           rendered as an empty row — never as zeros, which would read as "no losses".
+           Win rate and Net % are net of cost and cover only the rows measured net; a day
+           where net could not be measured shows a dash, not a number. -->
+      <div style="font-weight:700;font-size:13px;margin:4px 0 8px;color:var(--text-dim);">
+        TODAY + LAST 3 SESSIONS — HOW THE CALLS WENT, IN THE ARMED TIER
+      </div>
+      <table style="margin-bottom:6px;">
+        <thead>
+          <tr>
+            <th>Session</th>
+            <th class="n">Calls</th>
+            <th class="n">Closed</th>
+            <th class="n">Wins</th>
+            <th class="n">Net win rate</th>
+            <th class="n">Net %</th>
+            <!-- ONE TIER COLUMN. This table had SCALPING / INTRADAY / SWING columns beside the
+                 board's three tier tables; with one armed tier those two could only ever print
+                 dashes, and a dash column reads as "measured nothing" rather than "not a tier". -->
+            <th class="n">INTRADAY</th>
+            <th>Status / source</th>
+          </tr>
+        </thead>
+        <tbody id="dailyHistoryTbody">
+          <!-- populated by renderDailyHistory() -->
+        </tbody>
+      </table>
+      <div id="dailyHistoryBasis" style="font-size:11.5px;color:var(--text-muted);margin:-2px 0 18px;"></div>
+      <!-- LAST SESSION, EVERY STRATEGY, NET. Served by /api/final/daily `byStrategy`,
+           which measures each strategy's net-of-cost % from the same books as the
+           summary above, so the two can never disagree. Best net first; a strategy
+           with nothing measured shows a dash, never a zero. -->
+      <div style="font-weight:700;font-size:13px;margin:4px 0 8px;color:var(--text-dim);">
+        LAST SESSION BY STRATEGY — NET % (all strategies)
+      </div>
+      <div id="byStrategyTitle" style="font-size:11.5px;color:var(--text-muted);margin:-2px 0 6px;"></div>
+      <table style="margin-bottom:16px;">
+        <thead>
+          <tr>
+            <th>Strategy</th>
+            <th>Tier</th>
+            <th class="n">Calls</th>
+            <th class="n">Closed</th>
+            <th class="n">Wins</th>
+            <th class="n">Net win rate</th>
+            <th class="n">Net %</th>
+          </tr>
+        </thead>
+        <tbody id="byStrategyTbody">
+          <!-- populated by renderByStrategy() -->
+        </tbody>
+      </table>
+      <!-- EVERY CALL, EVERY STRATEGY, AND WHICH WAY IT CAME OUT.
+           The two tables above answer "how did the session go" and "how did each strategy go";
+           neither shows the calls themselves. This one does: one row per call from the last
+           sessions, whichever engine wrote it, with the verdict that decides it — NET of cost,
+           because the engine's own WON/LOST is on gross points and a +0.2% close can fail the
+           round trip and flip. A call that never became a position says NOT TAKEN rather than
+           being counted as a loss. -->
+      <div style="font-weight:700;font-size:13px;margin:4px 0 8px;color:var(--text-dim);">
+        EVERY CALL BY STRATEGY — POSITIVE OR NEGATIVE (last sessions, newest first)
+      </div>
+      <div id="callRowsHead" style="font-size:11.5px;color:var(--text-muted);margin:-2px 0 6px;"></div>
+      <table style="margin-bottom:16px;">
+        <thead>
+          <tr>
+            <th>Session</th>
+            <th>Strategy</th>
+            <th>Symbol</th>
+            <th>Side</th>
+            <th>Entry → Exit</th>
+            <th class="n">Net %</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody id="callRowsTbody">
+          <!-- populated by renderCallRows() -->
+        </tbody>
+      </table>
+      <!-- LAST SESSION, STRATEGY BY STRATEGY: did the call reach T1, reach the engine's
+           second target T2 (1.5x the T1 distance — the geometry the engine books), or
+           hit its stop? Every count is derived from the closed book's own recorded
+           levels and each call's maximum favourable excursion. A call that ran nowhere
+           and was closed by a rule flip is OTHER, never a win. Best-first by the
+           measured T1/T2 hit rate. -->
+      <div style="font-weight:700;font-size:13px;margin:4px 0 8px;color:var(--text-dim);">
+        LAST SESSION BY STRATEGY — T1 / T2 / SL ACHIEVED (best first)
+      </div>
+      <table style="margin-bottom:16px;">
+        <thead>
+          <tr>
+            <th>Strategy</th>
+            <th class="n">Calls</th>
+            <th class="n">T1 hit</th>
+            <th class="n">T2 hit</th>
+            <th class="n">SL hit</th>
+            <th class="n">Other</th>
+            <th class="n">Win rate</th>
+            <th class="n">Net %</th>
+          </tr>
+        </thead>
+        <tbody id="t1t2slTbody">
+          <!-- populated by renderT1T2SL() -->
+        </tbody>
+      </table>
+      <!-- STRATEGY SHOWDOWN — CANDIDATE RULE SETS, MEASURED ON OUR OWN SESSIONS.
+           Source: scratch/strategy_showdown.js -> data/orderflow/strategy_showdown.json ->
+           /api/strategy-showdown. It exists so a research claim cannot become a strategy by
+           being repeated: every row is a rule set run causally over the same sessions with
+           stop-first resolution and cost friction, scored on the past five sessions (primary)
+           and the older five (check). THE DISPLAYED RULE SET ONLY EVER MOVES UP — the artifact
+           is rewritten only when a run's best net beats the stored best, so a worse run cannot
+           replace a better one. A rule set that has not cleared the stated acceptance test is
+           labelled UNCONFIRMED rather than dressed up as a result. -->
+      <div style="font-weight:700;font-size:13px;margin:4px 0 8px;color:var(--text-dim);">
+        STRATEGY SHOWDOWN — MEASURED ON OUR SESSIONS (best net first)
+      </div>
+      <div id="showdownHead" style="font-size:11.5px;color:var(--text-muted);margin:-2px 0 6px;"></div>
+      <table style="margin-bottom:16px;">
+        <thead>
+          <tr>
+            <th>Rule set</th>
+            <th class="n">Trades</th>
+            <th class="n">Win rate</th>
+            <th class="n">Mean bps</th>
+            <th class="n">Net bps</th>
+            <th class="n">PF</th>
+            <th class="n">+ days</th>
+          </tr>
+        </thead>
+        <tbody id="showdownTbody">
+          <!-- populated by renderStrategyShowdown() -->
+        </tbody>
+      </table>
+      <div id="showdownNote" style="font-size:11.5px;color:var(--text-muted);margin:-2px 0 18px;"></div>
+      <!-- TODAY, STRATEGY BY STRATEGY. The nine live strategies' own scorecard,
+           read from the payload the engine publishes (never recomputed here). -->
+      <div style="font-weight:700;font-size:13px;margin:4px 0 8px;color:var(--text-dim);">
+        TODAY BY STRATEGY — OUR NINE LIVE STRATEGIES
+      </div>
+      <table style="margin-bottom:16px;">
+        <thead>
+          <tr>
+            <th>Strategy</th>
+            <th>Tier</th>
+            <th class="n">Open</th>
+            <th class="n">Closed</th>
+            <th class="n">T1 hit</th>
+            <th class="n">SL hit</th>
+            <th class="n">Win rate</th>
+            <th class="n">Net R</th>
+          </tr>
+        </thead>
+        <tbody id="strategyPerfTbody">
+          <!-- populated by renderStrategyPerformance() -->
+        </tbody>
+      </table>
+      <!-- THE CLOSED CALLS, verdict first: every target hit and every stop loss is
+           listed with the prices it actually traded at. -->
+      <div style="font-weight:700;font-size:13px;margin:4px 0 8px;color:var(--text-dim);">
+        TODAY'S CLOSED CALLS — TARGET HIT / STOP LOSS / OTHER
+      </div>
+      <table style="margin-bottom:16px;">
+        <thead>
+          <tr>
+            <th>Closed (IST)</th>
+            <th>Symbol / strategy</th>
+            <th>Side</th>
+            <th>Entry → Exit</th>
+            <th class="n">Result</th>
+            <th>Verdict</th>
+          </tr>
+        </thead>
+        <tbody id="engineHistoryTbody">
+          <!-- populated by renderStrategyPerformance() -->
+        </tbody>
+      </table>
+      <div style="font-weight:700;font-size:13px;margin:4px 0 8px;color:var(--text-dim);">
+        PAST SESSIONS (LEDGER)
+      </div>
+      <table style="margin-bottom:0;">
+        <thead>
+          <tr>
+            <th>Date / Session</th>
+            <th>Total Calls</th>
+            <th>Win Rate</th>
+            <th>Net R Total</th>
+            <th>Net PF</th>
+            <th>Session Verdict</th>
+          </tr>
+        </thead>
+        <tbody id="historyTbody">
+          <!-- Populated by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+      </div><!-- /#view-strategies -->
+
+      <!-- PORTFOLIO VIEW -->
+      <section class="view" id="view-portfolio" style="display:none;width:100%;">
+        <!-- Groww Terminal Dark Hero Banner -->
+        <div class="groww-hero-card" id="heroSummaryBanner">
+          <div class="gh-left">
+            <span class="gh-sub-lbl">CURRENT VALUE</span>
+            <span class="gh-main-price" id="heroCurrentValue">₹0.00</span>
+            <span class="gh-sub-info">
+              Invested <strong id="heroInvestedValue" style="color:#FFF;">₹0.00</strong> · 
+              Overall <strong id="heroOverallValue">₹0.00 (+0.00%)</strong>
+            </span>
+          </div>
+          <div class="gh-right">
+            <div class="gh-metric">
+              <span class="gh-lbl">TODAY'S P&amp;L</span>
+              <span class="gh-val" id="heroTodayPl">₹0.00</span>
+            </div>
+            <div class="gh-metric">
+              <span class="gh-lbl">XIRR</span>
+              <span class="gh-val" id="portSumXirr">+0.00%</span>
+            </div>
+            <div class="gh-metric">
+              <span class="gh-lbl">ACCOUNT RETURN</span>
+              <span class="gh-val" id="portSumCagr">+0.00%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: 4 Stat Cards -->
+        <div class="groww-cards-grid" id="portfolioSummaryGrid">
+          <!-- Card 1: Net P&L (After Taxes & MTF) -->
+          <div class="groww-stat-box">
+            <span class="gs-lbl">Net P&amp;L (After Taxes &amp; MTF)</span>
+            <span class="gs-val" id="portSumNetPl">₹0.00</span>
+            <span class="gs-sub">Net after all charges</span>
+          </div>
+
+          <!-- Card 2: Account Profit & Loss -->
+          <div class="groww-stat-box">
+            <span class="gs-lbl">Account Profit &amp; Loss</span>
+            <span class="gs-val" id="portSumAccountPl">₹0.00</span>
+            <span class="gs-sub">Estimated</span>
+          </div>
+
+          <!-- Card 3: Charges & Fees -->
+          <div class="groww-stat-box">
+            <span class="gs-lbl">Charges &amp; Fees</span>
+            <span class="gs-val" id="portSumAdjAccountPl">₹0.00</span>
+            <span class="gs-sub">Total to date</span>
+          </div>
+
+          <!-- Card 4: Cash Invested -->
+          <div class="groww-stat-box">
+            <span class="gs-lbl">Cash Invested</span>
+            <span class="gs-val" id="portSumCashInvested">₹0.00</span>
+            <span class="gs-sub">Across brokers</span>
+          </div>
+        </div>
+
+        <!-- Clean Action Bar -->
+        <div class="view-head-actions" style="width:100%;display:flex;align-items:center;justify-content:space-between;margin-top:16px;margin-bottom:12px;">
+          <div class="view-toggle-btns broker-tabs" style="display:flex;gap:8px;">
+            <button class="toggle-btn broker-tab active" data-view-mode="all" style="padding:6px 14px;border-radius:8px;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text);font-weight:600;cursor:pointer;">All Brokers</button>
+            <button class="toggle-btn broker-tab" data-view-mode="angelone" style="padding:6px 14px;border-radius:8px;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text-muted);font-weight:600;cursor:pointer;">Angel One</button>
+            <button class="toggle-btn broker-tab" data-view-mode="groww" style="padding:6px 14px;border-radius:8px;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text-muted);font-weight:600;cursor:pointer;">Groww</button>
+          </div>
+
+          <div class="portfolio-actions" style="display:flex;align-items:center;gap:10px;margin-left:auto;">
+            <button class="refresh-btn" id="refreshBtn" title="Refresh Portfolio" style="padding:6px 12px;border-radius:8px;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text);cursor:pointer;font-weight:600;">⟳ Refresh</button>
+          </div>
+        </div>
+
+        <!-- Portfolio Holdings Cards Stack -->
+        <div class="broker-panels" id="portfolioPanels" style="display:flex;flex-direction:column;width:100%;gap:20px;">
+          
+          <!-- Angel One Holdings Card -->
+          <div class="holdings-card broker-panel angel-panel card" id="panelPortfolioAngelone" style="width:100%;display:flex;flex-direction:column;padding:0;overflow:hidden;">
+            <div class="holdings-card-header" style="height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--card-border);background:var(--card-bg);">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="broker-dot angel" style="width:8px;height:8px;border-radius:50%;background:#3B82F6;display:inline-block;"></span>
+                <h2 style="font-size:15px;font-weight:700;margin:0;">Angel One Holdings</h2>
+              </div>
+              <span class="panel-count" id="countPortfolioAngelone" style="font-size:13px;color:var(--text-muted);">0 holdings</span>
+            </div>
+            <div class="table-wrap" style="overflow-x:auto;">
+              <table class="holdings-table" style="width:100%;">
+                <thead>
+                  <tr>
+                    <th style="padding:10px 14px;text-align:left;">SYMBOL</th>
+                    <th style="padding:10px 14px;text-align:right;">QTY</th>
+                    <th style="padding:10px 14px;text-align:right;">AVG</th>
+                    <th style="padding:10px 14px;text-align:right;">LTP</th>
+                    <th style="padding:10px 14px;text-align:right;">INVESTED</th>
+                    <th style="padding:10px 14px;text-align:right;">CURRENT</th>
+                    <th style="padding:10px 14px;text-align:right;">OVERALL G/L</th>
+                    <th style="padding:10px 14px;text-align:right;">NET P&amp;L</th>
+                    <th style="padding:10px 14px;text-align:right;">DAY'S G/L</th>
+                    <th style="padding:10px 14px;text-align:right;padding-right:20px !important;">DAYS HOLD</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyPortfolioAngelone"><tr class="empty-row"><td colspan="10" style="padding:20px;text-align:center;color:var(--text-muted);">Loading holdings...</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Groww Holdings Card -->
+          <div class="holdings-card broker-panel groww-panel card" id="panelPortfolioGroww" style="width:100%;display:flex;flex-direction:column;padding:0;overflow:hidden;">
+            <div class="holdings-card-header" style="height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid var(--card-border);background:var(--card-bg);">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="broker-dot groww" style="width:8px;height:8px;border-radius:50%;background:#00D09C;display:inline-block;"></span>
+                <h2 style="font-size:15px;font-weight:700;margin:0;">Groww Holdings</h2>
+              </div>
+              <span class="panel-count" id="countPortfolioGroww" style="font-size:13px;color:var(--text-muted);">0 holdings</span>
+            </div>
+            <div class="table-wrap" style="overflow-x:auto;">
+              <table class="holdings-table" style="width:100%;">
+                <thead>
+                  <tr>
+                    <th style="padding:10px 14px;text-align:left;">SYMBOL</th>
+                    <th style="padding:10px 14px;text-align:right;">QTY</th>
+                    <th style="padding:10px 14px;text-align:right;">AVG</th>
+                    <th style="padding:10px 14px;text-align:right;">LTP</th>
+                    <th style="padding:10px 14px;text-align:right;">INVESTED</th>
+                    <th style="padding:10px 14px;text-align:right;">CURRENT</th>
+                    <th style="padding:10px 14px;text-align:right;">OVERALL G/L</th>
+                    <th style="padding:10px 14px;text-align:right;">NET P&amp;L</th>
+                    <th style="padding:10px 14px;text-align:right;">DAY'S G/L</th>
+                    <th style="padding:10px 14px;text-align:right;padding-right:20px !important;">DAYS HOLD</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyPortfolioGroww"><tr class="empty-row"><td colspan="10" style="padding:20px;text-align:center;color:var(--text-muted);">Groww not connected — no holdings reported</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORDERS VIEW -->
+      <section class="view" id="view-orders" style="display:none;width:100%;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+          <div>
+            <h1 class="view-title" style="font-size:18px;font-weight:800;letter-spacing:-0.01em;color:var(--text-primary);margin:0;">ORDERS</h1>
+            <div class="view-subtitle" style="font-size:12px;color:var(--text-muted);margin-top:4px;">Real-Time Today's Orders &amp; Historical Trades</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:18px;width:100%;">
+          <!-- 1. TODAY'S ORDERS TABLE -->
+          <div class="card" style="padding:18px;width:100%;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h3 style="font-size:13px;font-weight:800;color:var(--text-primary);margin:0;letter-spacing:0.04em;display:flex;align-items:center;gap:8px;">
+                <span>TODAY'S ORDERS</span>
+                <span style="background:rgba(249,115,22,0.18);color:#F97316;border:1px solid rgba(249,115,22,0.35);font-size:10px;padding:2px 7px;border-radius:12px;font-weight:800;" id="todaysOrdersCount">0</span>
+              </h3>
+              <span style="font-size:11px;color:var(--text-muted);">Real-Time Execution Filter</span>
+            </div>
+            <div id="todaysOrdersContainer">
+              <table class="holdings-table" style="width:100%;">
+                <thead>
+                  <tr>
+                    <th style="padding:10px 14px;text-align:left;">TIME</th>
+                    <th style="padding:10px 14px;text-align:left;">BROKER</th>
+                    <th style="padding:10px 14px;text-align:left;">SYMBOL</th>
+                    <th style="padding:10px 14px;text-align:left;">SIDE</th>
+                    <th style="padding:10px 14px;text-align:right;">QTY</th>
+                    <th style="padding:10px 14px;text-align:right;">PRICE</th>
+                    <th style="padding:10px 14px;text-align:right;">LTP</th>
+                    <th style="padding:10px 14px;text-align:center;">STATUS</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyTodaysOrders">
+                  <tr class="empty-row"><td colspan="8" style="padding:20px;text-align:center;color:var(--text-muted);">No orders placed today</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2. TRADE HISTORY TABLE -->
+          <div class="card" style="padding:18px;width:100%;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+              <h3 style="font-size:13px;font-weight:800;color:var(--text-primary);margin:0;letter-spacing:0.04em;">TRADE HISTORY</h3>
+              <span style="font-size:11px;color:var(--text-muted);">Historical Executed Trades &amp; Settlement</span>
+            </div>
+            <div id="tradeHistoryContainer">
+              <table class="holdings-table" style="width:100%;">
+                <thead>
+                  <tr>
+                    <th style="padding:10px 14px;text-align:left;">DATE</th>
+                    <th style="padding:10px 14px;text-align:left;">BROKER</th>
+                    <th style="padding:10px 14px;text-align:left;">SYMBOL</th>
+                    <th style="padding:10px 14px;text-align:left;">SIDE</th>
+                    <th style="padding:10px 14px;text-align:right;">QTY</th>
+                    <th style="padding:10px 14px;text-align:right;">PRICE</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyTradeHistory">
+                  <tr class="empty-row"><td colspan="6" style="padding:20px;text-align:center;color:var(--text-muted);">Loading trade history...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- POSITIONS VIEW -->
+      <section class="view" id="view-positions" style="display:none;width:100%;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:12px;">
+          <div>
+            <h1 class="view-title" style="font-size:18px;font-weight:800;margin:0;color:var(--text-primary);">POSITIONS &amp; ORDERS</h1>
+            <div class="view-subtitle" style="font-size:12px;color:var(--text-muted);margin-top:4px;">Open Margin Trading &amp; Order History</div>
+          </div>
+
+          <!-- 2 Sub-Tabs Navigation -->
+          <div class="broker-toggle" style="display:flex;gap:8px;" id="posSubtabsNav">
+            <button class="toggle-btn active" id="tabPosOpen" data-tab="open" style="padding:6px 14px;border-radius:8px;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text);font-weight:600;cursor:pointer;">📊 Open Positions</button>
+            <button class="toggle-btn" id="tabPosOrders" data-tab="orders" style="padding:6px 14px;border-radius:8px;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text-muted);font-weight:600;cursor:pointer;">📜 Order History</button>
+          </div>
+        </div>
+
+        <!-- TAB 1: OPEN POSITIONS -->
+        <div id="subviewPosOpen" class="positions-subtab-view">
+          <div class="broker-panels" style="display:flex;flex-direction:column;gap:18px;">
+            <div class="card" style="padding:0;overflow:hidden;">
+              <div class="holdings-card-header" style="height:48px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--card-border);background:var(--card-bg);">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="broker-dot angel" style="width:8px;height:8px;border-radius:50%;background:#3B82F6;display:inline-block;"></span>
+                  <h2 style="font-size:14px;font-weight:700;margin:0;">Angel One Open MTF Positions</h2>
+                </div>
+              </div>
+              <div class="table-wrap" style="overflow-x:auto;">
+                <table class="holdings-table" style="width:100%;">
+                  <thead><tr><th style="padding:10px 14px;text-align:left;">Symbol</th><th style="padding:10px 14px;text-align:right;">Qty</th><th style="padding:10px 14px;text-align:right;">Price</th><th style="padding:10px 14px;text-align:right;">Borrowed</th><th style="padding:10px 14px;text-align:right;">Interest Accrued</th><th style="padding:10px 14px;text-align:right;padding-right:20px;">Days Held</th></tr></thead>
+                  <tbody id="tbodyMtfAngelone"><tr class="empty-row"><td colspan="6" style="padding:20px;text-align:center;color:var(--text-muted);">No open MTF positions</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card" style="padding:0;overflow:hidden;">
+              <div class="holdings-card-header" style="height:48px;display:flex;align-items:center;padding:0 20px;border-bottom:1px solid var(--card-border);background:var(--card-bg);">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="broker-dot groww" style="width:8px;height:8px;border-radius:50%;background:#00D09C;display:inline-block;"></span>
+                  <h2 style="font-size:14px;font-weight:700;margin:0;">Groww Open MTF Positions</h2>
+                </div>
+              </div>
+              <div class="table-wrap" style="overflow-x:auto;">
+                <table class="holdings-table" style="width:100%;">
+                  <thead><tr><th style="padding:10px 14px;text-align:left;">Symbol</th><th style="padding:10px 14px;text-align:right;">Qty</th><th style="padding:10px 14px;text-align:right;">Price</th><th style="padding:10px 14px;text-align:right;">Borrowed</th><th style="padding:10px 14px;text-align:right;">Interest Accrued</th><th style="padding:10px 14px;text-align:right;padding-right:20px;">Days Held</th></tr></thead>
+                  <tbody id="tbodyMtfGroww"><tr class="empty-row"><td colspan="6" style="padding:20px;text-align:center;color:var(--text-muted);">No open MTF positions</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: ORDER HISTORY -->
+        <div id="subviewPosOrders" class="positions-subtab-view" style="display:none;">
+          <div class="card" style="padding:16px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <h3 style="margin:0;font-size:14px;color:var(--accent);">Order Execution Log</h3>
+              <button id="refreshPosOrdersBtn" class="edit-icon-btn" style="color:var(--accent);font-size:11px;font-weight:700;background:transparent;border:1px solid var(--card-border);padding:4px 10px;border-radius:6px;cursor:pointer;">⟳ Refresh Orders</button>
+            </div>
+            <div class="table-wrap" style="overflow-x:auto;">
+              <table class="holdings-table" style="width:100%;">
+                <thead>
+                  <tr>
+                    <th style="padding:10px 14px;text-align:left;">Time</th>
+                    <th style="padding:10px 14px;text-align:left;">Broker</th>
+                    <th style="padding:10px 14px;text-align:left;">Symbol</th>
+                    <th style="padding:10px 14px;text-align:left;">Type</th>
+                    <th style="padding:10px 14px;text-align:left;">Side</th>
+                    <th style="padding:10px 14px;text-align:right;">Qty</th>
+                    <th style="padding:10px 14px;text-align:right;">Price</th>
+                    <th style="padding:10px 14px;text-align:center;">Status</th>
+                    <th style="padding:10px 14px;text-align:right;padding-right:20px;">Order ID</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyPosOrders">
+                  <tr class="empty-row"><td colspan="9" style="padding:20px;text-align:center;color:var(--text-muted);">Loading order history...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    
+<!-- ================= STOCK HOLDINGS VIEW ================= -->
+<section class="view" id="view-stock-holdings">
+          <!-- Header -->
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:14px;">
+            <div>
+              <h1 class="view-title" style="margin:0;">Stock Holdings Across All MFs</h1>
+              <p style="font-size:11px;color:var(--text-muted);margin:4px 0 0 0;">Which stocks do Indian mutual funds hold? Aggregated from <span id="shTotalFunds">0</span> funds across <span id="shTotalStocks">0</span> unique stocks</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+              <div style="position:relative;width:260px;">
+                <input id="stockSearchInput" type="text" placeholder="Search stock name, ISIN, sector..." oninput="searchStockHoldings(this.value)" style="width:100%;font-size:12px;padding:8px 12px 8px 32px;border-radius:8px;background:var(--bg-input);border:1px solid var(--line);color:var(--text-primary);outline:none;" />
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);pointer-events:none;"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sector Filter Tabs -->
+          <div id="shSectorTabs" style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap;"></div>
+
+          <!-- Summary Cards -->
+          <div id="shSummaryCards" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;"></div>
+
+          <!-- Table -->
+          <div style="background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                <thead>
+                  <tr style="background:var(--bg-header);border-bottom:2px solid var(--line);">
+                    <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;cursor:pointer;" onclick="sortStockTable('name')">Stock Name <span id="shSortName"></span></th>
+                    <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Sector</th>
+                    <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;cursor:pointer;" onclick="sortStockTable('funds')"># Funds <span id="shSortFunds"></span></th>
+                    <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;cursor:pointer;" onclick="sortStockTable('weight')">Total Weight % <span id="shSortWeight"></span></th>
+                    <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;cursor:pointer;" onclick="sortStockTable('value')">Total Mkt Value <span id="shSortValue"></span></th>
+                    <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:center;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="shTableBody">
+                  <tr><td colspan="6" style="padding:24px;text-align:center;color:var(--text-muted);">Loading stock holdings...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Detail Modal -->
+          <div id="shDetailModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;background:rgba(0,0,0,0.85);z-index:99999;align-items:center;justify-content:center;">
+            <div style="max-width:900px;width:92%;background:var(--bg-panel);border:1px solid var(--accent);border-radius:12px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,0.8);z-index:100000;max-height:85vh;overflow-y:auto;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px;">
+                <div>
+                  <h3 id="shModalTitle" style="margin:0;color:var(--accent);font-size:16px;font-weight:800;"></h3>
+                  <p id="shModalSubtitle" style="margin:2px 0 0 0;font-size:11px;color:var(--text-muted);"></p>
+                </div>
+                <button onclick="closeStockModal()" style="background:none;border:none;color:var(--text-muted);font-size:18px;font-weight:800;cursor:pointer;">✕</button>
+              </div>
+              <div id="shModalSummary" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;"></div>
+              <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                  <thead>
+                    <tr style="background:var(--bg-header);border-bottom:2px solid var(--line);">
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Fund Name</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">AMC</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Category</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Weight %</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Mkt Value</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Fund AUM</th>
+                    </tr>
+                  </thead>
+                  <tbody id="shModalBody">
+                    <tr><td colspan="6" style="padding:16px;text-align:center;color:var(--text-muted);">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---- Smart Money: Mutual Funds ---- -->
+        
+
+<!-- ================= SMART MONEY VIEW (MUTUAL FUNDS + INDIVIDUAL/FAMILY + FOREIGN FUNDS) ================= -->
+<section class="view" id="view-smart-money">
+
+          <!-- Smart Money Header -->
+          <div style="margin-bottom:18px;">
+            <h1 style="font-size:20px;font-weight:800;color:var(--text-primary);margin:0;">🧠 Smart Money</h1>
+            <p style="font-size:12px;color:var(--text-muted);margin:4px 0 0 0;">Track where major institutional and individual money is invested in Indian stocks</p>
+          </div>
+
+          <!-- Summary Cards -->
+          <div id="smartMoneySummary" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px;"></div>
+
+          <!-- Mutual Funds Content -->
+          <div id="smContentMf" style="display:block;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:12px;">
+              <div>
+                <span id="mfSubtitleCount" style="font-size:12px;color:var(--text-muted);">Loading schemes...</span>
+                <span id="mfServerTag" style="background:rgba(0,179,134,0.15);color:#00B386;border:1px solid rgba(0,179,134,0.3);font-size:10px;padding:2px 8px;border-radius:12px;font-weight:700;margin-left:8px;">47 AMCs · 739 Official Data</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+                <input type="text" id="mfSearchInput" placeholder="Search schemes, AMCs, stocks..." style="background:var(--bg-input);border:1px solid var(--line);color:var(--text-primary);padding:7px 12px;border-radius:6px;font-size:12px;width:240px;">
+                <div style="display:flex;gap:4px;background:var(--bg-input);padding:3px;border-radius:6px;border:1px solid var(--line);">
+                  <button class="mf-tf-btn active" data-tf="1M" style="padding:4px 12px;font-size:11px;font-weight:700;border:none;border-radius:4px;background:var(--accent);color:#fff;cursor:pointer;">1M</button>
+                  <button class="mf-tf-btn" data-tf="3M" style="padding:4px 12px;font-size:11px;font-weight:700;border:none;border-radius:4px;background:transparent;color:var(--text-muted);cursor:pointer;">3M</button>
+                  <button class="mf-tf-btn" data-tf="6M" style="padding:4px 12px;font-size:11px;font-weight:700;border:none;border-radius:4px;background:transparent;color:var(--text-muted);cursor:pointer;">6M</button>
+                  <button class="mf-tf-btn" data-tf="1Y" style="padding:4px 12px;font-size:11px;font-weight:700;border:none;border-radius:4px;background:transparent;color:var(--text-muted);cursor:pointer;">1Y</button>
+                </div>
+              </div>
+            </div>
+            <div id="mfSchemesGrid" style="display:block;width:100%;">
+              <div style="padding:20px;text-align:center;color:var(--text-muted);background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;">Loading Mutual Fund Schemes...</div>
+            </div>
+          </div>
+
+          <!-- ═══ TAB: INDIVIDUAL / FAMILY ═══ -->
+          <div id="smContentIndividual" style="display:none;">
+  <div style="margin-bottom:16px;">
+    <h2 style="font-size:16px;font-weight:800;color:var(--text-primary);margin:0 0 4px 0;">India Smart Money Investors</h2>
+    <p style="font-size:11px;color:var(--text-muted);margin:0;">Top individual, institutional & FII investors by disclosed Indian equity holdings</p>
+  </div>
+  <div id="smIndivGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+    <div style="background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+      <div style="background:linear-gradient(135deg,rgba(0,179,134,0.12),rgba(0,179,134,0.04));padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;">
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(0,179,134,0.2);display:flex;align-items:center;justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B386" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-7 8-7s8 3 8 7"/></svg>
+        </div>
+        <div><div style="font-size:12px;font-weight:800;color:var(--text-primary);">INDIVIDUAL INVESTORS</div></div>
+      </div>
+      <div style="padding:4px 0;">
+        <div style="display:grid;grid-template-columns:1fr auto;padding:8px 16px;border-bottom:1px solid var(--line);"><span style="font-size:10px;color:var(--text-muted);font-weight:600;">Name</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">Networth (Cr.)</span></div>
+        <div id="smIndivIndividualBody"></div>
+      </div>
+    </div>
+    <div style="background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+      <div style="background:linear-gradient(135deg,rgba(74,158,255,0.12),rgba(74,158,255,0.04));padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;">
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(74,158,255,0.2);display:flex;align-items:center;justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4A9EFF" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <div><div style="font-size:12px;font-weight:800;color:var(--text-primary);">INSTITUTIONAL INVESTORS</div></div>
+      </div>
+      <div style="padding:4px 0;">
+        <div style="display:grid;grid-template-columns:1fr auto;padding:8px 16px;border-bottom:1px solid var(--line);"><span style="font-size:10px;color:var(--text-muted);font-weight:600;">Name</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">Networth (Cr.)</span></div>
+        <div id="smIndivInstitutionalBody"></div>
+      </div>
+    </div>
+    <div style="background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+      <div style="background:linear-gradient(135deg,rgba(245,158,11,0.12),rgba(245,158,11,0.04));padding:14px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;">
+        <div style="width:32px;height:32px;border-radius:50%;background:rgba(245,158,11,0.2);display:flex;align-items:center;justify-content:center;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 014 10 15 15 0 01-4 10 15 15 0 01-4-10A15 15 0 0112 2z"/></svg>
+        </div>
+        <div><div style="font-size:12px;font-weight:800;color:var(--text-primary);">FII INVESTORS</div></div>
+      </div>
+      <div style="padding:4px 0;">
+        <div style="display:grid;grid-template-columns:1fr auto;padding:8px 16px;border-bottom:1px solid var(--line);"><span style="font-size:10px;color:var(--text-muted);font-weight:600;">Name</span><span style="font-size:10px;color:var(--text-muted);font-weight:600;">Networth (Cr.)</span></div>
+        <div id="smIndivFiiBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ TAB: FOREIGN FUNDS ═══ -->
+          <div id="smContentForeign" style="display:none;">
+            <div style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+              <div style="display:flex;gap:4px;background:var(--bg-input);padding:3px;border-radius:6px;border:1px solid var(--line);">
+                <button class="sm-foreign-filter active" data-filter="all" style="padding:5px 14px;font-size:11px;font-weight:700;border:none;border-radius:4px;background:var(--accent);color:#fff;cursor:pointer;">All</button>
+                <button class="sm-foreign-filter" data-filter="amc" style="padding:5px 14px;font-size:11px;font-weight:600;border:none;border-radius:4px;background:transparent;color:var(--text-muted);cursor:pointer;">International AMC</button>
+                <button class="sm-foreign-filter" data-filter="fund" style="padding:5px 14px;font-size:11px;font-weight:600;border:none;border-radius:4px;background:transparent;color:var(--text-muted);cursor:pointer;">Foreign Fund</button>
+                <button class="sm-foreign-filter" data-filter="etf" style="padding:5px 14px;font-size:11px;font-weight:600;border:none;border-radius:4px;background:transparent;color:var(--text-muted);cursor:pointer;">ETF</button>
+              </div>
+              <div style="display:flex;gap:4px;background:var(--bg-input);padding:3px;border-radius:6px;border:1px solid var(--line);">
+                <button class="sm-focus-filter active" data-filter="all" style="padding:5px 14px;font-size:11px;font-weight:700;border:none;border-radius:4px;background:var(--accent);color:#fff;cursor:pointer;">All</button>
+                <button class="sm-focus-filter" data-filter="india" style="padding:5px 14px;font-size:11px;font-weight:600;border:none;border-radius:4px;background:transparent;color:var(--text-muted);cursor:pointer;">India Focused</button>
+                <button class="sm-focus-filter" data-filter="emerging" style="padding:5px 14px;font-size:11px;font-weight:600;border:none;border-radius:4px;background:transparent;color:var(--text-muted);cursor:pointer;">Emerging Market</button>
+                <button class="sm-focus-filter" data-filter="global" style="padding:5px 14px;font-size:11px;font-weight:600;border:none;border-radius:4px;background:transparent;color:var(--text-muted);cursor:pointer;">Global</button>
+              </div>
+            </div>
+            <div style="background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+              <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                  <thead>
+                    <tr style="background:var(--bg-header);border-bottom:2px solid var(--line);">
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Name</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">AMC</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Type</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Country</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Fund AUM</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Indian AUM</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">AUM Change</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Holdings</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Indian Holdings</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:center;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="smForeignTableBody">
+                    <tr><td colspan="10" style="padding:24px;text-align:center;color:var(--text-muted);">Loading international funds &amp; AMCs...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Investor / Fund Detail Modal -->
+          <div id="smDetailModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;background:rgba(0,0,0,0.85);z-index:99999;align-items:center;justify-content:center;">
+            <div style="max-width:920px;width:94%;background:var(--bg-panel);border:1px solid var(--accent);border-radius:12px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,0.8);z-index:100000;max-height:88vh;overflow-y:auto;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px;">
+                <div>
+                  <h3 id="smModalTitle" style="margin:0;color:var(--accent);font-size:16px;font-weight:800;"></h3>
+                  <p id="smModalSubtitle" style="margin:2px 0 0 0;font-size:11px;color:var(--text-muted);"></p>
+                </div>
+                <button onclick="closeSmModal()" style="background:none;border:none;color:var(--text-muted);font-size:18px;font-weight:800;cursor:pointer;">✕</button>
+              </div>
+              <div id="smModalSummary" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;"></div>
+              <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                  <thead>
+                    <tr style="background:var(--bg-header);border-bottom:2px solid var(--line);">
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Company / Stock</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Shares</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Holding %</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Value</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Change</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Report Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="smModalBody">
+                    <tr><td colspan="6" style="padding:16px;text-align:center;color:var(--text-muted);">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- FII/DII Activity Tab -->
+          <div id="fiiTabContentFii" style="display:none;">
+            <div style="background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+              <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                  <thead>
+                    <tr style="background:var(--bg-header);border-bottom:2px solid var(--line);">
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Date</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Category</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Buy (₹ Cr)</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Sell (₹ Cr)</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Net (₹ Cr)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fiiDiiTableBody">
+                    <tr><td colspan="5" style="padding:24px;text-align:center;color:var(--text-muted);">Loading FII/DII data...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Company Shareholding Tab -->
+          <div id="fiiTabContentShareholding" style="display:none;">
+            <div style="background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+              <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                  <thead>
+                    <tr style="background:var(--bg-header);border-bottom:2px solid var(--line);">
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Company</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Symbol</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Promoter %</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">FII %</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">DII %</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Public %</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Report Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="shareholdingTableBody">
+                    <tr><td colspan="7" style="padding:24px;text-align:center;color:var(--text-muted);">Loading shareholding data...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Individual Investors Tab -->
+          <div id="fiiTabContentInvestors" style="display:none;">
+            <div style="background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+              <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                  <thead>
+                    <tr style="background:var(--bg-header);border-bottom:2px solid var(--line);">
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Investor</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Type</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Portfolio Value</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;"># Holdings</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:center;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="investorsTableBody">
+                    <tr><td colspan="5" style="padding:24px;text-align:center;color:var(--text-muted);">Loading investor data...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- International AMCs Tab -->
+          <div id="fiiTabContentIntlAmcs" style="display:none;">
+            <div style="background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+              <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                  <thead>
+                    <tr style="background:var(--bg-header);border-bottom:2px solid var(--line);">
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">AMC Name</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Country</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">AUM (USD Bn)</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Website</th>
+                    </tr>
+                  </thead>
+                  <tbody id="intlAmcsTableBody">
+                    <tr><td colspan="4" style="padding:24px;text-align:center;color:var(--text-muted);">Loading international AMCs...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- International Funds / ETFs Tab -->
+          <div id="fiiTabContentIntlFunds" style="display:none;">
+            <div style="background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+              <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                  <thead>
+                    <tr style="background:var(--bg-header);border-bottom:2px solid var(--line);">
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Fund Name</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">AMC</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Type</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">AUM (USD)</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">India %</th>
+                    </tr>
+                  </thead>
+                  <tbody id="intlFundsTableBody">
+                    <tr><td colspan="5" style="padding:24px;text-align:center;color:var(--text-muted);">Loading international funds...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Key Investors Tab -->
+          <div id="fiiTabContentKeyInvestors" style="display:none;">
+            <div style="background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+              <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                  <thead>
+                    <tr style="background:var(--bg-header);border-bottom:2px solid var(--line);">
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Investor</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Type</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Portfolio Value</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;"># Holdings</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Avg Holding %</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:center;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="keyInvestorsTableBody">
+                    <tr><td colspan="6" style="padding:24px;text-align:center;color:var(--text-muted);">Loading key investors...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Promoters Tab -->
+          <div id="fiiTabContentPromoters" style="display:none;">
+            <div style="background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;">
+              <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                  <thead>
+                    <tr style="background:var(--bg-header);border-bottom:2px solid var(--line);">
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Promoter / Group</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Type</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;"># Companies</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Total Shares</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Total Value</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:center;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="promotersTableBody">
+                    <tr><td colspan="6" style="padding:24px;text-align:center;color:var(--text-muted);">Loading promoters...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Investor Detail Modal -->
+          <div id="fiiInvestorModal" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;width:100vw;height:100vh;background:rgba(0,0,0,0.85);z-index:99999;align-items:center;justify-content:center;">
+            <div style="max-width:900px;width:92%;background:var(--bg-panel);border:1px solid var(--accent);border-radius:12px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,0.8);z-index:100000;max-height:85vh;overflow-y:auto;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;border-bottom:1px solid var(--line);padding-bottom:10px;">
+                <div>
+                  <h3 id="fiiModalTitle" style="margin:0;color:var(--accent);font-size:16px;font-weight:800;"></h3>
+                  <p id="fiiModalSubtitle" style="margin:2px 0 0 0;font-size:11px;color:var(--text-muted);"></p>
+                </div>
+                <button onclick="closeFiiModal()" style="background:none;border:none;color:var(--text-muted);font-size:18px;font-weight:800;cursor:pointer;">\u2715</button>
+              </div>
+              <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                  <thead>
+                    <tr style="background:var(--bg-header);border-bottom:2px solid var(--line);">
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Company</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Symbol</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Shares</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Holding %</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:right;">Value</th>
+                      <th style="padding:10px 12px;font-size:10px;color:var(--text-muted);font-weight:700;text-align:left;">Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="fiiModalBody">
+                    <tr><td colspan="6" style="padding:16px;text-align:center;color:var(--text-muted);">Loading...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ---- Terminal ---- -->
+        
+
+<!-- ================= MUTUAL FUND SCHEME DETAIL MODAL ================= -->
+<div id="modalMfDetail" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.65);z-index:99999;align-items:center;justify-content:center;padding:20px;">
+          <div style="background:var(--bg-panel);border:1px solid var(--line);border-radius:14px;width:100%;max-width:820px;max-height:90vh;overflow-y:auto;padding:24px;box-shadow:0 25px 30px -5px rgba(0,0,0,0.5);">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px;">
+              <div>
+                <h2 id="modalMfTitle" style="font-size:18px;font-weight:800;color:var(--text-primary);margin:0;">HDFC Top 100 Fund - Direct Plan</h2>
+                <div id="modalMfSub" style="font-size:12px;color:var(--text-muted);margin-top:4px;">HDFC Mutual Fund · Equity: Large Cap · AUM: ₹34,850.20 Cr</div>
+              </div>
+              <button id="closeModalMfDetail" style="background:transparent;border:none;color:var(--text-muted);font-size:22px;cursor:pointer;">✕</button>
+            </div>
+            
+            <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(140px, 1fr));gap:10px;margin-bottom:20px;background:var(--bg-input);padding:12px;border-radius:8px;border:1px solid var(--line);">
+              <div><div style="font-size:10px;color:var(--text-muted);">TER / FEE (CRR)</div><div id="modalMfTer" style="font-size:15px;font-weight:800;color:var(--text-primary);">Not available</div></div>
+              <div><div style="font-size:10px;color:var(--text-muted);">1M RETURN</div><div id="modalMfRet1m" style="font-size:15px;font-weight:800;color:var(--profit);">+2.45%</div></div>
+              <div><div style="font-size:10px;color:var(--text-muted);">3M RETURN</div><div id="modalMfRet3m" style="font-size:15px;font-weight:800;color:var(--profit);">+8.90%</div></div>
+              <div><div style="font-size:10px;color:var(--text-muted);">1Y RETURN</div><div id="modalMfRet1y" style="font-size:15px;font-weight:800;color:var(--profit);">+28.50%</div></div>
+            </div>
+
+            <!-- NAV Movement After Portfolio Date (HDFC schemes only) -->
+            <div id="navChartContainer" style="display:none;margin-bottom:20px;background:var(--bg-input);padding:16px;border-radius:8px;border:1px solid var(--line);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+                <h3 id="navChartTitle" style="font-size:13px;font-weight:800;color:var(--text-primary);margin:0;letter-spacing:0.04em;">NAV MOVEMENT (AFTER PORTFOLIO DATE)</h3>
+                <div id="navChartRange" style="font-size:11px;color:var(--text-muted);"></div>
+              </div>
+              <div id="navChartSubtitle" style="font-size:11px;color:var(--text-muted);margin-bottom:10px;">How this fund moved after the last published portfolio</div>
+              <canvas id="navChartCanvas" width="800" height="200" style="width:100%;height:200px;"></canvas>
+            </div>
+
+            <!-- Available Plan Variants Table -->
+            <div style="margin-bottom:20px;">
+              <h3 style="font-size:13px;font-weight:800;color:var(--text-primary);margin:0 0 8px 0;letter-spacing:0.04em;">AVAILABLE SCHEME VARIANTS (DIRECT / REGULAR / GROWTH / IDCW)</h3>
+              <div style="overflow-x:auto;">
+                <table style="width:100%;border-collapse:collapse;font-size:12px;background:var(--bg-panel);border:1px solid var(--line);border-radius:8px;">
+                  <thead>
+                    <tr style="background:var(--bg-header);border-bottom:1px solid var(--line);color:var(--text-muted);font-size:11px;text-align:left;">
+                      <th style="padding:8px 10px;">VARIANT / PLAN</th>
+                      <th style="padding:8px 10px;">SCHEME CODE</th>
+                      <th style="padding:8px 10px;text-align:right;">LIVE NAV</th>
+                      <th style="padding:8px 10px;text-align:right;">1M RETURN</th>
+                      <th style="padding:8px 10px;text-align:right;">1Y RETURN</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbodyModalMfVariants">
+                    <tr class="empty-row"><td colspan="5" style="text-align:center;padding:12px;color:var(--text-muted);">Loading plan variants...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:12px;flex-wrap:wrap;">
+              <div>
+                <h3 id="holdingsSectionTitle" style="font-size:13px;font-weight:800;color:var(--text-primary);margin:0;letter-spacing:0.04em;">PORTFOLIO HOLDINGS</h3>
+                <div id="modalMfHoldingsCount" style="font-size:11px;color:var(--text-muted);margin-top:2px;">Showing all stock holdings & sector weightages</div>
+              </div>
+              <input type="text" id="modalHoldingSearchInput" placeholder="Search stock or sector..." style="background:var(--bg-input);border:1px solid var(--line);color:var(--text-primary);padding:6px 12px;border-radius:6px;font-size:12px;width:220px;" />
+            </div>
+
+            <div style="overflow-x:auto;">
+              <table style="width:100%;border-collapse:collapse;font-size:12px;">
+                <thead>
+                  <tr style="background:var(--bg-header);border-bottom:1px solid var(--line);color:var(--text-muted);font-size:11px;text-align:left;">
+                    <th style="padding:10px;">STOCK SYMBOL</th>
+                    <th style="padding:10px;">COMPANY NAME</th>
+                    <th style="padding:10px;">SECTOR</th>
+                    <th style="padding:10px;text-align:right;">% TO NAV</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyModalMfHoldings">
+                  <tr class="empty-row"><td colspan="4" style="text-align:center;padding:16px;color:var(--text-muted);">Loading stock holdings...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+<!-- ================= ALERTS VIEW ================= -->
+<section class="view" id="view-alerts">
+          <h1 class="view-title">Price Alerts</h1>
+          <div class="empty-state" style="margin-top:16px;">Price &amp; indicator alert triggers view.</div>
+        </section>
+
+        <!-- ---- Settings ---- -->
+        
+
+<!-- ================= SETTINGS VIEW ================= -->
+<section class="view" id="view-settings">
+          <h1 class="view-title">System Settings &amp; Funds</h1>
+          <div style="margin-top:16px;display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <!-- Funds Ledger Card -->
+            <div class="card funds-ledger">
+              <h3>Funds Ledger (Deposits &amp; Withdrawals)</h3>
+              <form id="fundsForm">
+                <div class="field-row">
+                  <select id="fundsBroker"><option value="angelone">Angel One</option><option value="groww">Groww</option></select>
+                  <select id="fundsType"><option value="ADD">ADD CAPITAL</option><option value="WITHDRAW">WITHDRAW CAPITAL</option></select>
+                </div>
+                <div class="field-row">
+                  <input id="fundsAmount" type="number" step="0.01" placeholder="Amount (₹)" required />
+                  <input id="fundsDate" type="date" required />
+                </div>
+                <button type="submit" class="submit-btn submit-btn--secondary">RECORD CAPITAL</button>
+              </form>
+              <div class="funds-totals" id="fundsTotals" style="margin-top:12px;">
+                <span>Angel — Net Capital: <b id="fundsNetAngel">—</b></span>
+                <span>Groww — Net Capital: <b id="fundsNetGroww">—</b></span>
+              </div>
+            </div>
+
+            <!-- GLOBAL STOCK MTF RATIO MANAGER CARD -->
+            <div class="card stock-mtf-manager" style="overflow:visible !important;position:relative;z-index:10;">
+              <h3 style="margin-top:0;margin-bottom:6px;font-size:14px;color:var(--accent);">Global Stock MTF Leverage Ratios</h3>
+              <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px;">Set MTF leverage ratios per stock symbol (e.g. EMMVEE = 2.9x, HDFCBANK = 4.4x). Saved ratios are used across Order Tickets &amp; Portfolio calculations!</p>
+
+              <form id="globalMtfRatioForm" style="display:grid;grid-template-columns:1fr 100px 100px;gap:8px;align-items:flex-end;margin-bottom:8px;position:relative;z-index:20;">
+                <div style="position:relative;">
+                  <label class="form-lbl">SEARCH STOCK SYMBOL</label>
+                  <input id="globalMtfSymbolInput" placeholder="Type stock name e.g. VEDL or Emmvee..." class="form-input" style="text-transform:uppercase;" autocomplete="off" required />
+                  <div id="globalMtfSuggestions" class="search-suggestions-dropdown" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg-panel);border:1px solid var(--accent);border-radius:6px;max-height:220px;overflow-y:auto;z-index:9999;box-shadow:0 12px 36px rgba(0,0,0,0.8);margin-top:2px;"></div>
+                </div>
+                <div>
+                  <label class="form-lbl">LEVERAGE (x)</label>
+                  <input type="number" step="0.1" id="globalMtfRatioInput" placeholder="e.g. 2.9" class="form-input" value="2.9" required />
+                </div>
+                <button type="submit" class="submit-btn" style="height:34px;font-size:11px;">SAVE RATIO</button>
+              </form>
+
+              <!-- Auto Recommendation Badge -->
+              <div id="mtfRecInfoBox" style="display:none;margin-bottom:12px;padding:6px 10px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.3);border-radius:6px;font-size:11px;color:#38bdf8;cursor:pointer;" title="Click to apply recommended ratio">
+                ⚡ Auto-Recommended MTF Leverage: <b id="mtfRecVal">2.9x</b> (<span id="mtfRecCash">34.5% Cash</span>)
+              </div>
+
+              <!-- Table of Configured MTF Ratios -->
+              <div class="table-wrap" style="max-height:220px;overflow-y:auto;position:relative;z-index:1;">
+                <table class="holdings-table" style="table-layout:fixed;width:100%;">
+                  <thead>
+                    <tr>
+                      <th style="width:35%;">Stock Symbol</th>
+                      <th style="width:25%;text-align:right;">MTF Leverage</th>
+                      <th style="width:30%;text-align:right;">Self-Funded Cash %</th>
+                      <th style="width:10%;text-align:center;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tbodyGlobalMtfRatios">
+                    <!-- Populated dynamically by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- MOBILE & WHATSAPP NOTIFICATION SETTINGS CARD -->
+            <div class="card notification-settings-card" style="grid-column:1 / -1;margin-top:16px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <h3 style="margin:0;font-size:14px;color:var(--accent);display:flex;align-items:center;gap:8px;">
+                  📱 Mobile Phone, WhatsApp &amp; Telegram Notification Settings
+                </h3>
+                <span class="signal-badge active" style="background:rgba(16,185,129,0.15);color:#10B981;border:1px solid rgba(16,185,129,0.3);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;">● Connected: +91 9390219001</span>
+              </div>
+
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                <!-- Column 1: WhatsApp Configuration -->
+                <div style="background:var(--bg-raised);border:1px solid var(--line);padding:14px;border-radius:8px;">
+                  <h4 style="margin:0 0 8px 0;font-size:12.5px;color:var(--text-primary);display:flex;align-items:center;gap:6px;">
+                    💬 WhatsApp Mobile Alerts (+91 9390219001)
+                  </h4>
+                  <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px;line-height:1.4;">
+                    Get instant WhatsApp trade execution, order rejection, and price alert messages sent directly to <b>+91 9390219001</b>!
+                  </p>
+                  
+                  <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);padding:8px 10px;border-radius:6px;font-size:10.5px;margin-bottom:10px;">
+                    <b>30-Sec Free WhatsApp Activation Step:</b><br/>
+                    1. Open WhatsApp on phone <b>9390219001</b><br/>
+                    2. Send <code>I allow callmebot to send me messages</code> to <b>+34 644 51 95 23</b><br/>
+                    3. Paste your CallMeBot WhatsApp API key below:
+                  </div>
+
+                  <form id="settingsWaForm">
+                    <div style="margin-bottom:10px;">
+                      <label class="form-lbl">CALLMEBOT WHATSAPP API KEY</label>
+                      <input id="settingsWaKeyInput" type="password" autocomplete="new-password" placeholder="e.g. 123456" class="form-input" style="font-family:var(--font-mono);font-size:11px;" />
+                    </div>
+                    <button type="submit" class="submit-btn" style="width:100%;padding:8px;font-size:11px;">SAVE WHATSAPP SETTINGS</button>
+                  </form>
+                </div>
+
+                <!-- Column 2: Telegram Bot Configuration -->
+                <div style="background:var(--bg-raised);border:1px solid var(--line);padding:14px;border-radius:8px;">
+                  <h4 style="margin:0 0 8px 0;font-size:12.5px;color:var(--text-primary);display:flex;align-items:center;gap:6px;">
+                    🤖 Telegram Bot Alerts (@GBTerminalAlertsBot)
+                  </h4>
+                  <p style="font-size:11px;color:var(--text-muted);margin-bottom:12px;line-height:1.4;">
+                    Active Bot: <b>@GBTerminalAlertsBot</b> | Chat ID: <b>5443969190</b> (Connected to +91 9390219001)
+                  </p>
+
+                  <form id="settingsTgForm">
+                    <div style="margin-bottom:8px;">
+                      <label class="form-lbl">BOT TOKEN</label>
+                      <input id="settingsTgTokenInput" type="password" autocomplete="new-password" value="8886769745:AAFE2sx7vv-peheZJBxxjlyMfG-rVv5c0nA" class="form-input" style="font-family:var(--font-mono);font-size:11px;" />
+                    </div>
+                    <div style="margin-bottom:10px;">
+                      <label class="form-lbl">CHAT ID</label>
+                      <input id="settingsTgChatIdInput" type="text" autocomplete="off" value="5443969190" class="form-input" style="font-family:var(--font-mono);font-size:11px;" />
+                    </div>
+                    <div style="display:flex;gap:8px;">
+                      <button type="submit" class="submit-btn" style="flex:1;padding:8px;font-size:11px;">SAVE TELEGRAM SETTINGS</button>
+                      <button type="button" id="settingsTestAllBtn" class="submit-btn submit-btn--secondary" style="padding:8px 12px;font-size:11px;">SEND TEST ALERT 📲</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+
+              <div id="settingsNotificationAlert" style="display:none;margin-top:12px;padding:8px 12px;border-radius:6px;font-size:11px;font-family:var(--font-mono);"></div>
+            </div>
+
+          </div>
+        </section>
+
+      
+
+    </div><!-- /.page -->
+  </div><!-- /.main-col -->
+</div><!-- /.app-shell -->
+
+  

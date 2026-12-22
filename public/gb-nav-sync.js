@@ -125,7 +125,7 @@
   document.addEventListener("gb:pages", function () { mount(); });
 
   function mountTopbarIndices() {
-    if (location.search.indexOf("embed=1") !== -1) return;
+    if (location.search.indexOf("embed=1") !== -1 || location.pathname.indexOf("/order-flow") !== -1) return;
     var hdr = document.querySelector("header");
     if (!hdr) {
       var brand = document.querySelector("a[href='/dashboard']");
@@ -181,6 +181,8 @@
         "aside, nav.nav-sections, .gb-rail, .gb-top, [data-gb-hide-embed='1'], div.w-20.shrink-0 { display: none !important; width: 0 !important; min-width: 0 !important; }",
         "html, body, #root, #root > div, #root > div > div, main, .fnob, .fnob-page { padding-left: 0 !important; padding-top: 0 !important; margin-left: 0 !important; margin-top: 0 !important; left: 0 !important; max-width: 100% !important; }",
         "main { flex: 1 1 auto !important; width: 100% !important; min-width: 0 !important; }",
+        "main .main-content-inner { padding: 12px 16px 32px !important; max-width: 100% !important; width: 100% !important; margin: 0 !important; }",
+        "main .max-w-7xl, main .mx-auto { max-width: 100% !important; width: 100% !important; margin-left: 0 !important; margin-right: 0 !important; }",
         "body { padding: 0 !important; margin: 0 !important; overflow-x: hidden !important; }"
       ].join("\n");
       (document.head || document.documentElement).appendChild(st);

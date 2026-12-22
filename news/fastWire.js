@@ -100,8 +100,6 @@ const SOURCES = [
     url: 'https://news.google.com/rss/search?q=order+OR+contract+OR+stake+OR+acquisition+NSE+when:2h&hl=en-IN&gl=IN&ceid=IN:en' },
   { id: 'ndtvprofit', label: 'NDTV Profit', kind: 'feed',
     url: 'https://feeds.feedburner.com/ndtvprofit-latest' },
-  { id: 'etmarkets', label: 'Economic Times', kind: 'feed',
-    url: 'https://economictimes.indiatimes.com/markets/rssfeeds/1977021501.cms' },
   { id: 'livemint', label: 'LiveMint', kind: 'feed',
     url: 'https://www.livemint.com/rss/markets' },
 ];

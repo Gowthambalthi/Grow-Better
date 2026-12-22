@@ -1,0 +1,6191 @@
+{
+  "date": "2026-10-30T15:49:46.211Z",
+  "from": "2026-10-01 09:15",
+  "to": "2026-10-30 15:30",
+  "interval": "ONE_DAY",
+  "total": 1030,
+  "success": 225,
+  "failed": 805,
+  "results": [
+    {
+      "symbol": "360ONE",
+      "token": "13061",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "3MINDIA",
+      "token": "474",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "63MOONS",
+      "token": "11868",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AADHARHFC",
+      "token": "23729",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AARTIDRUGS",
+      "token": "4481",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "AARTIIND",
+      "token": "7",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AARTIPHARM",
+      "token": "13868",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AAVAS",
+      "token": "5385",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ABB",
+      "token": "13",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "ABBOTINDIA",
+      "token": "17903",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ABCAPITAL",
+      "token": "21614",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ABDL",
+      "token": "24308",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ABREL",
+      "token": "625",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "ABSLAMC",
+      "token": "6018",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ACC",
+      "token": "22",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ACE",
+      "token": "13587",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ACI",
+      "token": "12024",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "ACMESOLAR",
+      "token": "27061",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ACUTAAS",
+      "token": "5578",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ADANIENSOL",
+      "token": "10217",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ADANIENT",
+      "token": "25",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ADANIGREEN",
+      "token": "3563",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "token": "15083",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "token": "17388",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ADOR",
+      "token": "34",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ADSL",
+      "token": "14813",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "ADVENZYMES",
+      "token": "18039",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AEGISLOG",
+      "token": "40",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AEGISVOPAK",
+      "token": "757336",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AEROENTER",
+      "token": "12015",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AEROFLEX",
+      "token": "18268",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AETHER",
+      "token": "9810",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AFCONS",
+      "token": "25977",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AFFLE",
+      "token": "11343",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AGARWALEYE",
+      "token": "29452",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AGI",
+      "token": "1412",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AGIIL",
+      "token": "24445",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AIAENG",
+      "token": "13086",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AIIL",
+      "token": "23553",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AJANTPHARM",
+      "token": "8124",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AJAXENGG",
+      "token": "29624",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AKUMS",
+      "token": "24715",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ALEMBICLTD",
+      "token": "79",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ALIVUS",
+      "token": "5265",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ALKALI",
+      "token": "1267",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ALKEM",
+      "token": "11703",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ALKYLAMINE",
+      "token": "4487",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AMBER",
+      "token": "1185",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AMBUJACEM",
+      "token": "1270",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ANANDRATHI",
+      "token": "7145",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ANANTRAJ",
+      "token": "13620",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ANGELONE",
+      "token": "324",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ANTELOPUS",
+      "token": "13598",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ANTHEM",
+      "token": "757885",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ANURAS",
+      "token": "2829",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "APARINDS",
+      "token": "11491",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "APCOTEXIND",
+      "token": "154",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "APLAPOLLO",
+      "token": "25780",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "APLLTD",
+      "token": "25328",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "APOLLO",
+      "token": "1134",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "token": "157",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "APOLLOPIPE",
+      "token": "14361",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "APOLLOTYRE",
+      "token": "163",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "APTUS",
+      "token": "5435",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ARE&M",
+      "token": "100",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ARIES",
+      "token": "15208",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ARIS",
+      "token": "757614",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ARMANFIN",
+      "token": "17263",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ARROWGREEN",
+      "token": "9260",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ARSSBL",
+      "token": "759956",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ARTEMISMED",
+      "token": "16913",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ARVIND",
+      "token": "193",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ARVINDFASN",
+      "token": "9111",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ARVSMART",
+      "token": "10457",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ASAHIINDIA",
+      "token": "5378",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ASHAPURMIN",
+      "token": "203",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ASHOKA",
+      "token": "20182",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ASHOKLEY",
+      "token": "212",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ASIANENE",
+      "token": "7030",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ASIANPAINT",
+      "token": "236",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ASKAUTOLTD",
+      "token": "20152",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ASTEC",
+      "token": "17728",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ASTERDM",
+      "token": "1508",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ASTRAL",
+      "token": "14418",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ASTRAMICRO",
+      "token": "11618",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ATGL",
+      "token": "6066",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ATHERENERG",
+      "token": "757645",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ATLANTAELE",
+      "token": "759007",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ATUL",
+      "token": "263",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AUBANK",
+      "token": "21238",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AURIONPRO",
+      "token": "12022",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AUROPHARMA",
+      "token": "275",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AUTOBEES",
+      "token": "7880",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AVADHSUGAR",
+      "token": "21406",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AVALON",
+      "token": "15058",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AVANTEL",
+      "token": "24610",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AVANTIFEED",
+      "token": "7936",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "AVL",
+      "token": "25984",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AWFIS",
+      "token": "23864",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AWHCL",
+      "token": "1797",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AWL",
+      "token": "8110",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "AXISBANK",
+      "token": "5900",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AXISCADES",
+      "token": "9436",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AYMSYNTEX",
+      "token": "10285",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "AZAD",
+      "token": "20905",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "token": "16669",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BAJAJCON",
+      "token": "19531",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BAJAJFINSV",
+      "token": "16675",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BAJAJHLDNG",
+      "token": "305",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "token": "317",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BALAMINES",
+      "token": "14501",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BALKRISIND",
+      "token": "335",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BALRAMCHIN",
+      "token": "341",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BALUFORGE",
+      "token": "23607",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BANCOINDIA",
+      "token": "13880",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BANDHANBNK",
+      "token": "2263",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BANKBARODA",
+      "token": "4668",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BANKINDIA",
+      "token": "4745",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BASF",
+      "token": "368",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BATAINDIA",
+      "token": "371",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BAYERCROP",
+      "token": "17927",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BBOX",
+      "token": "3435",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BBTC",
+      "token": "380",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BDL",
+      "token": "2144",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BECTORFOOD",
+      "token": "1628",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BEL",
+      "token": "383",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BELRISE",
+      "token": "757102",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BEML",
+      "token": "395",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BEPL",
+      "token": "419",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BERGEPAINT",
+      "token": "404",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BFUTILITIE",
+      "token": "14567",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BHAGERIA",
+      "token": "13400",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BHAGYANGR",
+      "token": "20776",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BHARATFORG",
+      "token": "422",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "token": "10604",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BHARTIHEXA",
+      "token": "23489",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BHEL",
+      "token": "438",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BIKAJI",
+      "token": "11966",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BIOCON",
+      "token": "11373",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BLACKBUCK",
+      "token": "27144",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BLISSGVS",
+      "token": "19269",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BLS",
+      "token": "17279",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BLSE",
+      "token": "22566",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BLUEDART",
+      "token": "495",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BLUEJET",
+      "token": "19686",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BLUESTARCO",
+      "token": "8311",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BLUESTONE",
+      "token": "759291",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BLUSPRING",
+      "token": "757520",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BODALCHEM",
+      "token": "25021",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BOMDYEING",
+      "token": "513",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BOROLTD",
+      "token": "19401",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BORORENEW",
+      "token": "3149",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BOSCH-HCIL",
+      "token": "4491",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "BOSCHLTD",
+      "token": "2181",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BPCL",
+      "token": "526",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BRIGADE",
+      "token": "15184",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BRITANNIA",
+      "token": "547",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BSE",
+      "token": "19585",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BSLGOLDETF",
+      "token": "23804",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "BSOFT",
+      "token": "6994",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CAMPUS",
+      "token": "9362",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CAMS",
+      "token": "342",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CANBK",
+      "token": "10794",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CANFINHOME",
+      "token": "583",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CANHLIFE",
+      "token": "759477",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CAPACITE",
+      "token": "21749",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CAPILLARY",
+      "token": "759867",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CAPLIPOINT",
+      "token": "3906",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CARBORUNIV",
+      "token": "595",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CARERATING",
+      "token": "29113",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CARRARO",
+      "token": "28879",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CARTRADE",
+      "token": "5407",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CARYSIL",
+      "token": "1879",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CASTROLIND",
+      "token": "1250",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CCL",
+      "token": "11452",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CDSL",
+      "token": "21174",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CEATLTD",
+      "token": "15254",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CEIGALL",
+      "token": "24742",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CELLO",
+      "token": "19795",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CEMPRO",
+      "token": "5622",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CENTENKA",
+      "token": "619",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CENTUM",
+      "token": "14982",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CENTURYPLY",
+      "token": "13305",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CESC",
+      "token": "628",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CGCL",
+      "token": "20329",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CGPOWER",
+      "token": "760",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CHALET",
+      "token": "8546",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CHAMBLFERT",
+      "token": "637",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CHEMPLASTS",
+      "token": "5449",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CHENNPETRO",
+      "token": "2049",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CHOICEIN",
+      "token": "8866",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CHOLAFIN",
+      "token": "685",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CHOLAHLDNG",
+      "token": "21740",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CIEINDIA",
+      "token": "14937",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CIPLA",
+      "token": "694",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CLEAN",
+      "token": "5049",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CMSINFO",
+      "token": "7603",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "COALINDIA",
+      "token": "20374",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "COCHINSHIP",
+      "token": "21508",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "COFORGE",
+      "token": "11543",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "COHANCE",
+      "token": "17945",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "COLPAL",
+      "token": "15141",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "COMSYN",
+      "token": "21578",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CONCOR",
+      "token": "4749",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CONCORDBIO",
+      "token": "18060",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "COROMANDEL",
+      "token": "739",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "COSMOFIRST",
+      "token": "742",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CPPLUS",
+      "token": "758858",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CRAFTSMAN",
+      "token": "2854",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CRAMC",
+      "token": "759311",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CREDITACC",
+      "token": "4421",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CRISIL",
+      "token": "757",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CRIZAC",
+      "token": "757850",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CROMPTON",
+      "token": "17094",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CSBBANK",
+      "token": "14966",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CUB",
+      "token": "5701",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CUBEXTUB",
+      "token": "9881",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CUMMINSIND",
+      "token": "1901",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CUPID",
+      "token": "18520",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "CYIENT",
+      "token": "5748",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "CYIENTDLM",
+      "token": "17187",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DABUR",
+      "token": "772",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DALBHARAT",
+      "token": "8075",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DALMIASUG",
+      "token": "781",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DAMCAPITAL",
+      "token": "28662",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DATAMATICS",
+      "token": "11423",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DATAPATTNS",
+      "token": "7358",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DBL",
+      "token": "18086",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DBREALTY",
+      "token": "18124",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DCBBANK",
+      "token": "13725",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DCI",
+      "token": "11566",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DCMSHRIRAM",
+      "token": "811",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DCXINDIA",
+      "token": "11895",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DEEDEV",
+      "token": "24154",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DEEPAKFERT",
+      "token": "827",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DEEPAKNTR",
+      "token": "19943",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DEEPINDS",
+      "token": "3292",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DELHIVERY",
+      "token": "9599",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DEVYANI",
+      "token": "5373",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DHAMPURSUG",
+      "token": "857",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DIACABS",
+      "token": "18545",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DIFFNKG",
+      "token": "25672",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DIVGIITTS",
+      "token": "14479",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DIVISLAB",
+      "token": "10940",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DIXON",
+      "token": "21690",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DLF",
+      "token": "14732",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DMART",
+      "token": "19913",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DOLPHIN",
+      "token": "18139",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DOMS",
+      "token": "20551",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DPABHUSHAN",
+      "token": "936",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DREDGECORP",
+      "token": "11271",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DRREDDY",
+      "token": "881",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DYCL",
+      "token": "10417",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "DYNAMATECH",
+      "token": "4525",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "E2E",
+      "token": "8940",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EBGNG",
+      "token": "757862",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ECLERX",
+      "token": "15179",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EDELWEISS",
+      "token": "15119",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EFCIL",
+      "token": "758675",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EICHERMOT",
+      "token": "910",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EIDPARRY",
+      "token": "916",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EIEL",
+      "token": "27213",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EIHOTEL",
+      "token": "919",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EIMCOELECO",
+      "token": "4040",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EKC",
+      "token": "13091",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ELECON",
+      "token": "13643",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ELGIEQUIP",
+      "token": "937",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ELLEN",
+      "token": "758563",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EMAMILTD",
+      "token": "13517",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EMCURE",
+      "token": "24398",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EMIL",
+      "token": "11530",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EMMVEE",
+      "token": "759728",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EMSLIMITED",
+      "token": "18593",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EMUDHRA",
+      "token": "9756",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ENDURANCE",
+      "token": "18822",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ENGINERSIN",
+      "token": "4907",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ENRIN",
+      "token": "756871",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ENTERO",
+      "token": "22717",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EPACK",
+      "token": "22463",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EPACKPEB",
+      "token": "759251",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EPL",
+      "token": "981",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ERIS",
+      "token": "21154",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ESCORTS",
+      "token": "958",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ETERNAL",
+      "token": "5097",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ETHOSLTD",
+      "token": "9750",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EUREKAFORB",
+      "token": "25162",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EVEREADY",
+      "token": "11782",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EXICOM",
+      "token": "22947",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "EXIDEIND",
+      "token": "676",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "FACT",
+      "token": "1008",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "FDC",
+      "token": "4898",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "FEDERALBNK",
+      "token": "1023",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "FEDFINA",
+      "token": "20322",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "FIEMIND",
+      "token": "13710",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "FILATEX",
+      "token": "24532",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "FINCABLES",
+      "token": "1038",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "FINEORG",
+      "token": "3744",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "FINPIPE",
+      "token": "1041",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "FIRSTCRY",
+      "token": "24814",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "FIVESTAR",
+      "token": "12032",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "FLUOROCHEM",
+      "token": "13750",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "FMGOETZE",
+      "token": "1190",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "FORCEMOT",
+      "token": "11573",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "FORTIS",
+      "token": "14592",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "FSL",
+      "token": "14304",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "FUSION",
+      "token": "11932",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GABRIEL",
+      "token": "1085",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GAEL",
+      "token": "8828",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GAIL",
+      "token": "4717",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GALAXYSURF",
+      "token": "1315",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GALLANTT",
+      "token": "13337",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GANDHAR",
+      "token": "20303",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GANECOS",
+      "token": "6944",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GARUDA",
+      "token": "25800",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GCSL",
+      "token": "758986",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GENESYS",
+      "token": "10905",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GENUSPOWER",
+      "token": "11905",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GESHIP",
+      "token": "13776",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GHCLTEXTIL",
+      "token": "16696",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GICRE",
+      "token": "277",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GILLETTE",
+      "token": "1576",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GIPCL",
+      "token": "1145",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GKENERGY",
+      "token": "759048",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GLAND",
+      "token": "1186",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GLAXO",
+      "token": "1153",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GLENMARK",
+      "token": "7406",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GLOBUSSPR",
+      "token": "17424",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GMDCLTD",
+      "token": "5204",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GMMPFAUDLR",
+      "token": "1570",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GMRP&UI",
+      "token": "8529",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GNA",
+      "token": "18571",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GNFC",
+      "token": "1174",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GOACARBON",
+      "token": "14687",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GOCLCORP",
+      "token": "3963",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GODAVARIB",
+      "token": "25941",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GODFRYPHLP",
+      "token": "1181",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GODIGIT",
+      "token": "23799",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GODREJAGRO",
+      "token": "144",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GODREJCP",
+      "token": "10099",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GODREJIND",
+      "token": "10925",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GODREJPROP",
+      "token": "17875",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GOKEX",
+      "token": "11778",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GOKULAGRO",
+      "token": "14480",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GOLD1",
+      "token": "14858",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GOLDAXIS",
+      "token": "20532",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GOLDBEES",
+      "token": "14428",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GOLDBETA",
+      "token": "14535",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GOLDETF",
+      "token": "14286",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GOLDIAM",
+      "token": "11971",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GOLDIETF",
+      "token": "19679",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GOODLUCK",
+      "token": "6125",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GPIL",
+      "token": "13409",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GPPL",
+      "token": "19731",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GRANULES",
+      "token": "11872",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GRAPHITE",
+      "token": "592",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GRASIM",
+      "token": "1232",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GRAVITA",
+      "token": "20534",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GREAVESCOT",
+      "token": "1235",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GREENPANEL",
+      "token": "13810",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GREENPLY",
+      "token": "3987",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GROWW",
+      "token": "759806",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GRSE",
+      "token": "5475",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GRWRHITECH",
+      "token": "7982",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GSFC",
+      "token": "1247",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GUFICBIO",
+      "token": "11606",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GUJALKALI",
+      "token": "1267",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GUJENERGY",
+      "token": "10599",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GUJTHEM",
+      "token": "29731",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "GULFOILLUB",
+      "token": "4391",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GVPIL",
+      "token": "7862",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "GVT&D",
+      "token": "16783",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HAL",
+      "token": "2303",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "HAPPSTMNDS",
+      "token": "48",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HAPPYFORGE",
+      "token": "20854",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HARSHA",
+      "token": "11162",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HATSUN",
+      "token": "3892",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "HAVELLS",
+      "token": "9819",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HBLENGINE",
+      "token": "13966",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HCG",
+      "token": "15555",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HCLTECH",
+      "token": "7229",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HDBFS",
+      "token": "757772",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "HDFCAMC",
+      "token": "4244",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "token": "1333",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HDFCGOLD",
+      "token": "19543",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "token": "467",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "HDFCNIFTY",
+      "token": "11591",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "HDFCSILVER",
+      "token": "10876",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HDFCSML250",
+      "token": "14233",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HEG",
+      "token": "1336",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "HERITGFOOD",
+      "token": "4598",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "HEROMOTOCO",
+      "token": "1348",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HEXT",
+      "token": "29666",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HFCL",
+      "token": "21954",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "HGINFRA",
+      "token": "1672",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HIKAL",
+      "token": "9668",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HINDALCO",
+      "token": "1363",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HINDCOPPER",
+      "token": "17939",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "HINDOILEXP",
+      "token": "1403",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HINDPETRO",
+      "token": "1406",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "token": "1394",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HINDZINC",
+      "token": "1424",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "HIRECT",
+      "token": "13890",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HLEGLAS",
+      "token": "2289",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HNDFDS",
+      "token": "12173",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HOMEFIRST",
+      "token": "2056",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "HONASA",
+      "token": "19813",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HONAUT",
+      "token": "3417",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HSCL",
+      "token": "14334",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HUBTOWN",
+      "token": "14203",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "HUDCO",
+      "token": "20825",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HUHTAMAKI",
+      "token": "2562",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "HYUNDAI",
+      "token": "25844",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ICICIB22",
+      "token": "522",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ICICIBANK",
+      "token": "4963",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "ICICIGI",
+      "token": "21770",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ICICIPRULI",
+      "token": "18652",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ICIL",
+      "token": "11987",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ICRA",
+      "token": "14523",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "IDEAFORGE",
+      "token": "17140",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IEX",
+      "token": "220",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IGARASHI",
+      "token": "634",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IGIL",
+      "token": "28378",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "IGL",
+      "token": "11262",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IGPL",
+      "token": "14086",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IIFL",
+      "token": "11809",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IKIO",
+      "token": "16822",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "IKS",
+      "token": "28125",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IMFA",
+      "token": "19235",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INDGN",
+      "token": "23693",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INDHOTEL",
+      "token": "1512",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "INDIACEM",
+      "token": "1515",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INDIAMART",
+      "token": "10726",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INDIANB",
+      "token": "14309",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INDIASHLTR",
+      "token": "20556",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INDIGO",
+      "token": "11195",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "INDIGOPNTS",
+      "token": "2048",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "INDNIPPON",
+      "token": "4747",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INDOBORAX",
+      "token": "8614",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INDOCO",
+      "token": "11677",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "INDORAMA",
+      "token": "10993",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INDOTECH",
+      "token": "13275",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INDRAMEDCO",
+      "token": "4751",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INDSWFTLAB",
+      "token": "4870",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "token": "5258",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INDUSTOWER",
+      "token": "29135",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INFOBEAN",
+      "token": "11027",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INFY",
+      "token": "1594",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INGERRAND",
+      "token": "1597",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INNOVACAP",
+      "token": "21062",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INOXGREEN",
+      "token": "12188",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INOXINDIA",
+      "token": "20607",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INTELLECT",
+      "token": "5926",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "INTERARCH",
+      "token": "24909",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IOC",
+      "token": "1624",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IOLCP",
+      "token": "20413",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IONEXCHANG",
+      "token": "1630",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IPCALAB",
+      "token": "1633",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IPL",
+      "token": "4934",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IRCON",
+      "token": "4986",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IRCTC",
+      "token": "13611",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IREDA",
+      "token": "20261",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ISGEC",
+      "token": "3329",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ITC",
+      "token": "1660",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ITCHOTELS",
+      "token": "29251",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ITDC",
+      "token": "19299",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IXIGO",
+      "token": "24067",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "IZMO",
+      "token": "14174",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "J&KBANK",
+      "token": "5633",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JAGSNPHARM",
+      "token": "4410",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JAINREC",
+      "token": "759244",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JAMNAAUTO",
+      "token": "20778",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JARO",
+      "token": "759951",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JASH",
+      "token": "13982",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JAYKAY",
+      "token": "760073",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JBMA",
+      "token": "11655",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JGCHEM",
+      "token": "23056",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JINDALSAW",
+      "token": "3024",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JINDALSTEL",
+      "token": "6733",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JINDRILL",
+      "token": "13875",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JIOFIN",
+      "token": "18143",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JKCEMENT",
+      "token": "13270",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JKLAKSHMI",
+      "token": "13491",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JKPAPER",
+      "token": "11860",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JKTYRE",
+      "token": "14435",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JMFINANCIL",
+      "token": "13637",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JNKINDIA",
+      "token": "23621",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JSFB",
+      "token": "22663",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JSL",
+      "token": "11236",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JSLL",
+      "token": "758115",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JSWCEMENT",
+      "token": "758460",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JSWDULUX",
+      "token": "1467",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JSWENERGY",
+      "token": "17869",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JSWHL",
+      "token": "11880",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JSWINFRA",
+      "token": "19020",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "token": "11723",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JUBLFOOD",
+      "token": "18096",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JUBLINGREA",
+      "token": "2783",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JUBLPHARMA",
+      "token": "3637",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JUNIORBEES",
+      "token": "10939",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JUNIPER",
+      "token": "22824",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JUSTDIAL",
+      "token": "29962",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "JWL",
+      "token": "20224",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JYOTHYLAB",
+      "token": "15146",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "JYOTICNC",
+      "token": "21334",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KABRAEXTRU",
+      "token": "1805",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "KAJARIACER",
+      "token": "1808",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KALYANKJIL",
+      "token": "2955",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KANSAINER",
+      "token": "1196",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KAPSTON",
+      "token": "18967",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "KARURVYSYA",
+      "token": "1838",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KAYNES",
+      "token": "12092",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KDDL",
+      "token": "14908",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KEC",
+      "token": "13260",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KEI",
+      "token": "13310",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "KERNEX",
+      "token": "13121",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KFINTECH",
+      "token": "13359",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KIMS",
+      "token": "4847",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KINGFA",
+      "token": "18944",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "KIRIINDUS",
+      "token": "16639",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KIRLOSBROS",
+      "token": "18581",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KIRLOSENG",
+      "token": "20936",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KIRLOSIND",
+      "token": "19025",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "KIRLPNU",
+      "token": "15180",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KMEW",
+      "token": "27084",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KNRCON",
+      "token": "15283",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KOLTEPATIL",
+      "token": "15124",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "KOPRAN",
+      "token": "1919",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "token": "1922",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KPEL",
+      "token": "27079",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KPIGREEN",
+      "token": "5108",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "KPIL",
+      "token": "1814",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KPITTECH",
+      "token": "9683",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KPRMILL",
+      "token": "14912",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KRBL",
+      "token": "10577",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "KRISHANA",
+      "token": "12847",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "KRISHNADEF",
+      "token": "761192",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KRN",
+      "token": "25643",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KROSS",
+      "token": "25252",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "KRSNAA",
+      "token": "5359",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "KSB",
+      "token": "1949",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KSCL",
+      "token": "14972",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "KSL",
+      "token": "18889",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "KTKBANK",
+      "token": "8054",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LALPATHLAB",
+      "token": "11654",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LANDMARK",
+      "token": "13276",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LATENTVIEW",
+      "token": "6818",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "LAURUSLABS",
+      "token": "19234",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LEMONTREE",
+      "token": "2606",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LENSKART",
+      "token": "759605",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LGEINDIA",
+      "token": "760213",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LICHSGFIN",
+      "token": "1997",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LICI",
+      "token": "9480",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LINDEINDIA",
+      "token": "1627",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LLOYDSENGG",
+      "token": "17801",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "LLOYDSME",
+      "token": "17313",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LMW",
+      "token": "1979",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LODHA",
+      "token": "3220",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LOTUSDEV",
+      "token": "758147",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "LT",
+      "token": "11483",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LTF",
+      "token": "24948",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LTFOODS",
+      "token": "13816",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LTM",
+      "token": "17818",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "LTTS",
+      "token": "18564",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LUMAXIND",
+      "token": "2018",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LUMAXTECH",
+      "token": "14014",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LUPIN",
+      "token": "10440",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "LUXIND",
+      "token": "11301",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "LXCHEM",
+      "token": "2841",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "M&M",
+      "token": "2031",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "M&MFIN",
+      "token": "13285",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "MACPOWER",
+      "token": "22347",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MAHLOG",
+      "token": "385",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MAHSCOOTER",
+      "token": "2085",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MAHSEAMLES",
+      "token": "2088",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MAITHANALL",
+      "token": "24538",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MANAKCOAT",
+      "token": "7413",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MANAPPURAM",
+      "token": "19061",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MANGLMCEM",
+      "token": "2106",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "MANINDS",
+      "token": "11884",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MANINFRA",
+      "token": "18226",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MANKIND",
+      "token": "15380",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MANORAMA",
+      "token": "10227",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MANYAVAR",
+      "token": "8167",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "MAPMYINDIA",
+      "token": "7227",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "MARATHON",
+      "token": "18659",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MARICO",
+      "token": "4067",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MARINE",
+      "token": "1328",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "MARKSANS",
+      "token": "10579",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "MARUTI",
+      "token": "10999",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MASFIN",
+      "token": "199",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MASTEK",
+      "token": "2124",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "MAWANASUG",
+      "token": "17022",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MAXESTATES",
+      "token": "19646",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MAXHEALTH",
+      "token": "22377",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MAYURUNIQ",
+      "token": "28906",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "MAZDOCK",
+      "token": "509",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MBAPL",
+      "token": "12686",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MCX",
+      "token": "31181",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MEDANTA",
+      "token": "11956",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "MEDIASSIST",
+      "token": "21705",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MEDPLUS",
+      "token": "7254",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MEESHO",
+      "token": "760229",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "METROBRAND",
+      "token": "7242",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "METROPOLIS",
+      "token": "9581",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MFSL",
+      "token": "2142",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MGL",
+      "token": "17534",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MID150BEES",
+      "token": "8506",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "MIDHANI",
+      "token": "2463",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MINDACORP",
+      "token": "25897",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MMFL",
+      "token": "13844",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MMP",
+      "token": "16395",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "MOBIKWIK",
+      "token": "28046",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MODEFENCE",
+      "token": "24944",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MODISONLTD",
+      "token": "3325",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MOIL",
+      "token": "20830",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "MOREPENLAB",
+      "token": "2259",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MOSCHIP",
+      "token": "29459",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MOTHERSON",
+      "token": "4204",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MOTILALOFS",
+      "token": "14947",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "MPHASIS",
+      "token": "4503",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MRF",
+      "token": "2277",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MRPL",
+      "token": "2283",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MSTCLTD",
+      "token": "9356",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "MUFIN",
+      "token": "19783",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MUKANDLTD",
+      "token": "11325",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MUTHOOTFIN",
+      "token": "23650",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "MVGJL",
+      "token": "19015",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NACLIND",
+      "token": "20425",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "NAM-INDIA",
+      "token": "357",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NATCOPHARM",
+      "token": "3918",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NATIONALUM",
+      "token": "6364",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NAUKRI",
+      "token": "13751",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "NAVA",
+      "token": "4014",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "NAVINFLUOR",
+      "token": "14672",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NAZARA",
+      "token": "2987",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NCC",
+      "token": "2319",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "NELCO",
+      "token": "2388",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "NEOGEN",
+      "token": "9917",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NESCO",
+      "token": "15409",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NESTLEIND",
+      "token": "17963",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "NETWEB",
+      "token": "17433",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NEULANDLAB",
+      "token": "2406",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NEWGEN",
+      "token": "1164",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NH",
+      "token": "11840",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NIACL",
+      "token": "399",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "NIBE",
+      "token": "29487",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NIFTY",
+      "token": "99926000",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NIFTY1",
+      "token": "18102",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NIFTYBEES",
+      "token": "10576",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "NIFTYIETF",
+      "token": "29553",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NILKAMAL",
+      "token": "2421",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NITINSPIN",
+      "token": "13175",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NLCINDIA",
+      "token": "8585",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NOCIL",
+      "token": "2442",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NORTHARC",
+      "token": "25426",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NPST",
+      "token": "756324",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NRBBEARING",
+      "token": "7553",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NTPC",
+      "token": "11630",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NUVAMA",
+      "token": "18721",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NUVOCO",
+      "token": "5426",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "NYKAA",
+      "token": "6545",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "OAL",
+      "token": "10768",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "OBEROIRLTY",
+      "token": "20242",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "OFSS",
+      "token": "10738",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "OIL",
+      "token": "17438",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "OLECTRA",
+      "token": "10637",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "OMAXE",
+      "token": "14853",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ONESOURCE",
+      "token": "29224",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ONGC",
+      "token": "2475",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "OPTIEMUS",
+      "token": "21469",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ORCHPHARMA",
+      "token": "926",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ORIENTCEM",
+      "token": "30089",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ORIENTHOT",
+      "token": "2493",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ORIENTTECH",
+      "token": "24961",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ORKLAINDIA",
+      "token": "759569",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "OSWALPUMPS",
+      "token": "756802",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PACEDIGITK",
+      "token": "759342",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PAGEIND",
+      "token": "14413",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PANAMAPET",
+      "token": "25392",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PARADEEP",
+      "token": "9741",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PARAGMILK",
+      "token": "17130",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PARAS",
+      "token": "5911",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PATANJALI",
+      "token": "17029",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PAYTM",
+      "token": "6705",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PCBL",
+      "token": "2649",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PENIND",
+      "token": "20621",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PERSISTENT",
+      "token": "18365",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PETRONET",
+      "token": "11351",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PFC",
+      "token": "14299",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PFIZER",
+      "token": "2643",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PFOCUS",
+      "token": "13496",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PGEL",
+      "token": "25358",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PGHH",
+      "token": "2535",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PGHL",
+      "token": "940",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PGIL",
+      "token": "14260",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PHOENIXLTD",
+      "token": "14552",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PICCADIL",
+      "token": "757754",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PIDILITIND",
+      "token": "2664",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PIIND",
+      "token": "24184",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PINELABS",
+      "token": "759820",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PIRAMALFIN",
+      "token": "759551",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PITTIENG",
+      "token": "14134",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PNB",
+      "token": "10666",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PNBHOUSING",
+      "token": "18908",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PNCINFRA",
+      "token": "9385",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PNGJL",
+      "token": "25312",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "POCL",
+      "token": "14385",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "POKARNA",
+      "token": "17651",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "POLICYBZR",
+      "token": "6656",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "POLYCAB",
+      "token": "9590",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "POLYMED",
+      "token": "25718",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "POLYPLEX",
+      "token": "2687",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "POONAWALLA",
+      "token": "11403",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "POWERGRID",
+      "token": "14977",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "POWERINDIA",
+      "token": "18457",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "POWERMECH",
+      "token": "10473",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PPLPHARMA",
+      "token": "11571",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PRABHA",
+      "token": "30134",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PRAJIND",
+      "token": "2705",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "PRAKASH",
+      "token": "2708",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PRECWIRE",
+      "token": "2717",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PREMIERENE",
+      "token": "25049",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PRESTIGE",
+      "token": "20302",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "PRICOLLTD",
+      "token": "19631",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PRIVISCL",
+      "token": "8825",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PROTEAN",
+      "token": "29472",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PRUDENT",
+      "token": "9553",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PTC",
+      "token": "11355",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PTCIL",
+      "token": "16682",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PURVA",
+      "token": "14922",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PVRINOX",
+      "token": "13147",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "PWL",
+      "token": "759723",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "QPOWER",
+      "token": "29711",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "QUADFUTURE",
+      "token": "29087",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "QUESS",
+      "token": "17704",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RACLGEAR",
+      "token": "27171",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "RADICO",
+      "token": "10990",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "RAILTEL",
+      "token": "2431",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RAIN",
+      "token": "15337",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RAINBOW",
+      "token": "9408",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "RAJRATAN",
+      "token": "18962",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "RALLIS",
+      "token": "2816",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RAMCOCEM",
+      "token": "2043",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RAMRAT",
+      "token": "10485",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "RATEGAIN",
+      "token": "7177",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RATNAMANI",
+      "token": "13451",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RATNAVEER",
+      "token": "18423",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RAYMOND",
+      "token": "2859",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "RAYMONDLSL",
+      "token": "25073",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RAYMONDREL",
+      "token": "758551",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RBLBANK",
+      "token": "18391",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RBZJEWEL",
+      "token": "20893",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "RCF",
+      "token": "2866",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RECLTD",
+      "token": "15355",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "REDINGTON",
+      "token": "14255",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "REDTAPE",
+      "token": "17859",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "REFEX",
+      "token": "17764",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RELAXO",
+      "token": "24225",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RELIANCE",
+      "token": "2885",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RELIANCE_full",
+      "token": "2885",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "RELIANCE_full_backup",
+      "token": "2885",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RELIGARE",
+      "token": "15068",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "REMSONSIND",
+      "token": "3965",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "RESPONIND",
+      "token": "20323",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RGL",
+      "token": "15129",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RHIM",
+      "token": "31163",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RICOAUTO",
+      "token": "2909",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RISHABH",
+      "token": "18417",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "RITES",
+      "token": "3761",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RKFORGE",
+      "token": "11411",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RML",
+      "token": "11975",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ROLEXRINGS",
+      "token": "5279",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "ROSSTECH",
+      "token": "27353",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ROUTE",
+      "token": "128",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RPEL",
+      "token": "24735",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RPGLIFE",
+      "token": "16725",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "RPTECH",
+      "token": "22670",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RRKABEL",
+      "token": "18566",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RSYSTEMS",
+      "token": "13414",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "RUBICON",
+      "token": "759316",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "RVNL",
+      "token": "9552",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SAATVIKGL",
+      "token": "759057",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SAFARI",
+      "token": "13035",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SAIL",
+      "token": "2963",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SAILIFE",
+      "token": "27839",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SAKAR",
+      "token": "9539",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SAMBHV",
+      "token": "757767",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SAMHI",
+      "token": "18614",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SAMMAANCAP",
+      "token": "30125",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SANATHAN",
+      "token": "28805",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SANDHAR",
+      "token": "2397",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SANDUMA",
+      "token": "18359",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SANGHVIMOV",
+      "token": "14058",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SANOFI",
+      "token": "1442",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SANSERA",
+      "token": "5751",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SAPPHIRE",
+      "token": "6718",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SARDAEN",
+      "token": "17758",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SAREGAMA",
+      "token": "4892",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SBCL",
+      "token": "4656",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SBICARD",
+      "token": "17971",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SBILIFE",
+      "token": "21808",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SBIN",
+      "token": "3045",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SBISILVER",
+      "token": "24366",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SCHAEFFLER",
+      "token": "1011",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SCHNEIDER",
+      "token": "31234",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SCI",
+      "token": "3048",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SEAMECLTD",
+      "token": "2616",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SENCO",
+      "token": "17271",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SENORES",
+      "token": "28888",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SETFGOLD",
+      "token": "17272",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SETFNIF50",
+      "token": "10176",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SETL",
+      "token": "29075",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SFL",
+      "token": "19184",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SGFIN",
+      "token": "758853",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SGMART",
+      "token": "758889",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHAILY",
+      "token": "8727",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHAKTIPUMP",
+      "token": "25574",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHANTIGEAR",
+      "token": "3078",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SHANTIGOLD",
+      "token": "758002",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHARDACROP",
+      "token": "4992",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHARDAMOTR",
+      "token": "10530",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHAREINDIA",
+      "token": "104",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SHILCTECH",
+      "token": "759847",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHILPAMED",
+      "token": "17752",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHIVALIK",
+      "token": "7016",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHK",
+      "token": "11212",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SHOPERSTOP",
+      "token": "11813",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHREECEM",
+      "token": "3103",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHREEJISPG",
+      "token": "759448",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHREEPUSHK",
+      "token": "10588",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SHRINGARMS",
+      "token": "759093",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHRIPISTON",
+      "token": "17186",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "token": "4306",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SHYAMMETL",
+      "token": "4693",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SIEMENS",
+      "token": "3150",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SIGMAADV",
+      "token": "14797",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SIGNATURE",
+      "token": "18743",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SIGNPOST",
+      "token": "22656",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SILVER",
+      "token": "8003",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SILVERAG",
+      "token": "16777",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SILVERAXIS",
+      "token": "11193",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SILVERBEES",
+      "token": "8080",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SILVERBETA",
+      "token": "15085",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SILVERIETF",
+      "token": "7942",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SILVERTUC",
+      "token": "9422",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SIRCA",
+      "token": "11050",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SIS",
+      "token": "21501",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SJS",
+      "token": "6643",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SKFINDIA",
+      "token": "3186",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SKFINDUS",
+      "token": "760101",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SKIPPER",
+      "token": "9428",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SKYGOLD",
+      "token": "13631",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SMLMAH",
+      "token": "3387",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SMSPHARMA",
+      "token": "14329",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SOBHA",
+      "token": "13826",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SOLARA",
+      "token": "3672",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SOLARINDS",
+      "token": "13332",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SOLEX",
+      "token": "759397",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SOMANYCERA",
+      "token": "3880",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SONACOMS",
+      "token": "4684",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SONATSOFTW",
+      "token": "6596",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SOTL",
+      "token": "3021",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SOUTHWEST",
+      "token": "9678",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "SPAL",
+      "token": "18252",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SPARC",
+      "token": "14788",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SPLPETRO",
+      "token": "9617",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SPORTKING",
+      "token": "10733",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SRF",
+      "token": "3273",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SSWL",
+      "token": "11829",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "STALLION",
+      "token": "29205",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "STAR",
+      "token": "7374",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "STARCEMENT",
+      "token": "21091",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "STARHEALTH",
+      "token": "7083",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "STEELCAS",
+      "token": "6803",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "STLTECH",
+      "token": "9313",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "STOVEKRAFT",
+      "token": "2107",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "STYLAMIND",
+      "token": "5186",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "STYLEBAAZA",
+      "token": "25114",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "STYRENIX",
+      "token": "19",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SUDARSCHEM",
+      "token": "3327",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SUDEEPPHRM",
+      "token": "760039",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SULA",
+      "token": "13218",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SUMICHEM",
+      "token": "17105",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SUNDARMFIN",
+      "token": "3339",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SUNDRMFAST",
+      "token": "3345",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SUNFLAG",
+      "token": "3348",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "token": "3351",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SUNTV",
+      "token": "13404",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SUPREMEIND",
+      "token": "3363",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SUPRIYA",
+      "token": "7390",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SURAJEST",
+      "token": "20822",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SURYAROSNI",
+      "token": "3375",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SUVEN",
+      "token": "11233",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SWANCORP",
+      "token": "27095",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SWANDEF",
+      "token": "29164",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SWIGGY",
+      "token": "27066",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SWSOLAR",
+      "token": "12489",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SYMPHONY",
+      "token": "24190",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SYNGENE",
+      "token": "10243",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "SYRMA",
+      "token": "10793",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TALBROAUTO",
+      "token": "13648",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TANLA",
+      "token": "13976",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TARC",
+      "token": "1581",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TARIL",
+      "token": "15174",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TARSONS",
+      "token": "6943",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TATACAP",
+      "token": "759265",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TATACHEM",
+      "token": "3405",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TATACOMM",
+      "token": "3721",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TATACONSUM",
+      "token": "3432",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TATAELXSI",
+      "token": "3411",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TATAINVEST",
+      "token": "1621",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TATAPOWER",
+      "token": "3426",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TATASTEEL",
+      "token": "3499",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TATATECH",
+      "token": "20293",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TATVA",
+      "token": "5162",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TBOTEK",
+      "token": "23740",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TBZ",
+      "token": "27041",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TCI",
+      "token": "10580",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TCIEXP",
+      "token": "19223",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TCS",
+      "token": "11536",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TDPOWERSYS",
+      "token": "25178",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TECHM",
+      "token": "13538",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TECHNOE",
+      "token": "6445",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TEGA",
+      "token": "7105",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TEJASNET",
+      "token": "21131",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TENNIND",
+      "token": "759880",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "TEXRAIL",
+      "token": "21828",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "TFCILTD",
+      "token": "3466",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "THANGAMAYL",
+      "token": "18118",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "THELEELA",
+      "token": "757014",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "THERMAX",
+      "token": "3475",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "THOMASCOOK",
+      "token": "3481",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "THYROCARE",
+      "token": "17032",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TI",
+      "token": "19196",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "TIIL",
+      "token": "14223",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TIINDIA",
+      "token": "312",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TIMETECHNO",
+      "token": "14707",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "TIMKEN",
+      "token": "14198",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "TINNARUBR",
+      "token": "756020",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TIPSMUSIC",
+      "token": "9117",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TIRUMALCHM",
+      "token": "3496",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TITAGARH",
+      "token": "15414",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TITAN",
+      "token": "3506",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TMB",
+      "token": "10945",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TMCV",
+      "token": "759782",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "TMPV",
+      "token": "3456",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "TNPETRO",
+      "token": "3509",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TNPL",
+      "token": "3980",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TORNTPHARM",
+      "token": "3518",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TORNTPOWER",
+      "token": "13786",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TRANSRAILL",
+      "token": "28714",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "TRAVELFOOD",
+      "token": "757545",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "TRENT",
+      "token": "1964",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TRITURBINE",
+      "token": "25584",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "TRIVENI",
+      "token": "13081",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "TRUALT",
+      "token": "759210",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TTKHLTCARE",
+      "token": "11369",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TVSHLTD",
+      "token": "29008",
+      "candles": 18,
+      "error": null
+    },
+    {
+      "symbol": "TVSMOTOR",
+      "token": "8479",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "TVSSCS",
+      "token": "18151",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "TVSSRICHAK",
+      "token": "14245",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "UBL",
+      "token": "16713",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "UDS",
+      "token": "19113",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "UFLEX",
+      "token": "1053",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ULTRACEMCO",
+      "token": "11532",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "UNICHEMLAB",
+      "token": "3579",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "UNIMECH",
+      "token": "28960",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "UNIONBANK",
+      "token": "10753",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "UNIPARTS",
+      "token": "13057",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "UNITDSPR",
+      "token": "10447",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "UNIVCABLES",
+      "token": "3607",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "UNOMINDA",
+      "token": "14154",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "UPL",
+      "token": "11287",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "URBANCO",
+      "token": "759084",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "USHAMART",
+      "token": "8840",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "UTIAMC",
+      "token": "527",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "UTLSOLAR",
+      "token": "759876",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "UTTAMSUGAR",
+      "token": "13376",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "V2RETAIL",
+      "token": "14766",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "VADILALIND",
+      "token": "24196",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "VARROC",
+      "token": "3857",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "VBL",
+      "token": "18921",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "VEDL",
+      "token": "3063",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "VENKEYS",
+      "token": "3757",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "VENUSPIPES",
+      "token": "9592",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "VERANDA",
+      "token": "8890",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "VESUVIUS",
+      "token": "3676",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "VGUARD",
+      "token": "15362",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "VIJAYA",
+      "token": "5585",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "VIKRAMSOLR",
+      "token": "759453",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "VIMTALABS",
+      "token": "13101",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "VINATIORGA",
+      "token": "17364",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "VINCOFE",
+      "token": "25835",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "VINDHYATEL",
+      "token": "3694",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "VIPIND",
+      "token": "3703",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "VISHNU",
+      "token": "6908",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "VIYASH",
+      "token": "14296",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "VMART",
+      "token": "29284",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "VMM",
+      "token": "27969",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "VOLTAMP",
+      "token": "13577",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "VOLTAS",
+      "token": "3718",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "VSSL",
+      "token": "27067",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "VTL",
+      "token": "2073",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "WAAREEENER",
+      "token": "25907",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "WAAREERTL",
+      "token": "756038",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "WABAG",
+      "token": "20188",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "WALCHANNAG",
+      "token": "3736",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "WELCORP",
+      "token": "11821",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "WELENT",
+      "token": "11626",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "WELSPUNLIV",
+      "token": "11253",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "WENDT",
+      "token": "4235",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "WESTLIFE",
+      "token": "11580",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "WEWORK",
+      "token": "759434",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "WHEELS",
+      "token": "3766",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "WHIRLPOOL",
+      "token": "18011",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "WINDLAS",
+      "token": "5366",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "WIPRO",
+      "token": "3787",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "WOCKPHARMA",
+      "token": "7506",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "WSTCSTPAPR",
+      "token": "3799",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "XPROINDIA",
+      "token": "11407",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "YASHO",
+      "token": "18131",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "YATHARTH",
+      "token": "17738",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "YATRA",
+      "token": "18760",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ZAGGLE",
+      "token": "18608",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ZENSARTECH",
+      "token": "1076",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "ZENTEC",
+      "token": "7508",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "ZFCVINDIA",
+      "token": "16915",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    },
+    {
+      "symbol": "ZOTA",
+      "token": "11394",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "ZYDUSLIFE",
+      "token": "7929",
+      "candles": 19,
+      "error": null
+    },
+    {
+      "symbol": "ZYDUSWELL",
+      "token": "17635",
+      "candles": 0,
+      "error": "Request failed with status code 403"
+    }
+  ]
+}

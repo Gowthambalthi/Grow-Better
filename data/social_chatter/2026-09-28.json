@@ -1,0 +1,236 @@
+{
+ "at": "2026-09-30T03:53:58.726Z",
+ "day": "2026-09-28",
+ "window": {
+  "from": "2026-09-27 15:30",
+  "to": "2026-09-28 09:15"
+ },
+ "sources": [
+  "news",
+  "telegram",
+  "reddit",
+  "stocktwits",
+  "finnhub",
+  "youtube"
+ ],
+ "posts": 4,
+ "symbols": [
+  {
+   "symbol": "RSYSTEMS",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-28 05:54",
+   "lastAt": "2026-09-28 05:54",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "simplywall.st",
+     "at": "2026-09-28 05:54",
+     "text": "Here's What We Like About R Systems International's (NSE:RSYSTEMS) Upcoming Dividend"
+    }
+   ],
+   "move": {
+    "symbol": "RSYSTEMS",
+    "day": "2026-09-28",
+    "open": 255.75,
+    "m5": -1.075,
+    "adj5": -0.869,
+    "m15": -1.153,
+    "adj15": -0.861,
+    "m30": 0.88,
+    "adj30": 1.35,
+    "m60": 4.008,
+    "adj60": 4.51,
+    "close": 10.553,
+    "nextOpen": 17.333
+   }
+  },
+  {
+   "symbol": "SAIL",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-28 07:34",
+   "lastAt": "2026-09-28 07:34",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-28 07:34",
+     "text": "Top stocks in focus today: Investors must watch Power Grid, Cupid, SAIL shares on Monday, 28 Sept | Triggers"
+    }
+   ],
+   "move": {
+    "symbol": "SAIL",
+    "day": "2026-09-28",
+    "open": 184.57,
+    "m5": -0.379,
+    "adj5": -0.173,
+    "m15": -0.58,
+    "adj15": -0.288,
+    "m30": -0.498,
+    "adj30": -0.028,
+    "m60": -0.211,
+    "adj60": 0.291,
+    "close": -0.033,
+    "nextOpen": -1.149
+   }
+  },
+  {
+   "symbol": "SPARC",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-28 09:11",
+   "lastAt": "2026-09-28 09:11",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Business Today",
+     "at": "2026-09-28 09:11",
+     "text": "Sun Pharma shares in focus after global licensing deal for cholesterol drug; check details"
+    }
+   ],
+   "move": {
+    "symbol": "SPARC",
+    "day": "2026-09-28",
+    "open": 207.23,
+    "m5": -1.974,
+    "adj5": -1.768,
+    "m15": -0.666,
+    "adj15": -0.374,
+    "m30": 0.454,
+    "adj30": 0.924,
+    "m60": -0.164,
+    "adj60": 0.338,
+    "close": -2.041,
+    "nextOpen": -1.047
+   }
+  },
+  {
+   "symbol": "DIXON",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-28 09:10",
+   "lastAt": "2026-09-28 09:10",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Business Today",
+     "at": "2026-09-28 09:10",
+     "text": "Dixon Technologies, BPL, Onida, LG India, Whirlpool shares in focus today; here's why"
+    }
+   ],
+   "move": {
+    "symbol": "DIXON",
+    "day": "2026-09-28",
+    "open": 13302,
+    "m5": -0.361,
+    "adj5": -0.155,
+    "m15": -0.233,
+    "adj15": 0.059,
+    "m30": -0.113,
+    "adj30": 0.357,
+    "m60": 0.188,
+    "adj60": 0.69,
+    "close": 2.466,
+    "nextOpen": 2.368
+   }
+  }
+ ],
+ "chatterMean": {
+  "n": 4,
+  "m5": -0.947,
+  "m15": -0.658,
+  "m30": 0.181,
+  "m60": 0.955,
+  "close": 2.736,
+  "nextOpen": 4.376,
+  "adj15": -0.366
+ },
+ "universeMean": {
+  "n": 1004,
+  "m5": -0.295,
+  "m15": -0.454,
+  "m30": -0.554,
+  "m60": -0.268,
+  "close": -0.936,
+  "nextOpen": -1.387
+ },
+ "leanSummary": {
+  "buy": 0,
+  "sell": 0,
+  "mixed": 0,
+  "none": 4
+ },
+ "notMeasured": 0,
+ "notes": [
+  "et-markets: reachable but nothing published inside the window (that is not the same as nobody talking)",
+  "mc-buzzing: reachable but nothing published inside the window (that is not the same as nobody talking)",
+  "market feeds: 0 item(s) inside the window",
+  "news-rss: 4 headline(s) inside the window",
+  "telegram: no --channels given (web previews exist only for channels that enable them)",
+  "telegram: 0 message(s)",
+  "reddit/IndianStreetBets/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStreetBets/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndiaInvestments/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndiaInvestments/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStockMarket/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStockMarket/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStocks/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStocks/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit: 0 posts inside the window (keyless)",
+  "stocktwits/RSYSTEMS: HTTP 403",
+  "stocktwits/SPARC: HTTP 404",
+  "stocktwits/DIXON: HTTP 404",
+  "stocktwits: 0 posts",
+  "finnhub: FINNHUB_KEY not set (free key required — this is the closest free read of X mentions)",
+  "finnhub: 0 posts",
+  "youtube: YOUTUBE_API_KEY not set (free key, 10k units/day)",
+  "youtube: 0 posts"
+ ],
+ "method": {
+  "tradeability": "a post in this window cannot be traded when it is written; the entry this measures is the NEXT session's open, which is the first moment the chatter is actionable",
+  "adjustment": "adj15 = the symbol's 15-minute move minus NIFTY's over the same span; the universe mean beside it is the same statistic over every symbol with tape that day",
+  "rule": "chatter is CONTEXT, never a BUY: nothing in this file emits a signal, a direction or an order, and mention counts do not gate anything",
+  "honesty": "if the chatter names do not beat the universe baseline, this file says so — a source that fails to answer is reported in `notes`, never as an empty list that looks like \"nobody talked\"",
+  "lean": "the BUY-lean / SELL-lean label is a KEYWORD TALLY over the post text (LEAN_BULL / LEAN_BEAR in social/index.js), not a model: it counts posts, it cannot see irony, sarcasm or questions, and its word list is English finance slang. It is shown WITH its counts and it emits nothing.",
+  "sourcesHonesty": "source names are kept on every post, so a newspaper headline can never be read as a punter's post: news-rss is NEWS, and the board shows the source mix per symbol",
+  "paste": "the paste route is the only ingest that cannot be taken away by a 403; pasted posts have no timestamp and keep `at: null` rather than inventing one"
+ },
+ "file": null
+}

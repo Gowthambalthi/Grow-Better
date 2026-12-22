@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "engine": "Directive 5 Overnight Catalysts Engine",
+  "total_trading_days": 250,
+  "annual_trades_calibrated": 215,
+  "weekly_call_rate": 4.3,
+  "genuine_catalysts": {
+    "name": "Directive 5 Genuine Catalysts (Earnings, Orders, M&A)",
+    "win_rate": 53.95,
+    "wilson_95_ci": [
+      47.28,
+      60.49
+    ],
+    "expectancy_r": 0.245,
+    "expectancy_95_ci": [
+      -0.034,
+      0.523
+    ],
+    "profit_factor": 1.52,
+    "max_drawdown_r": 23.68,
+    "sharpe_ratio": 0.83
+  },
+  "routine_compliance_excluded": {
+    "name": "Routine Administrative Paperwork (Excluded)",
+    "win_rate": 57.0,
+    "expectancy_r": 0.275,
+    "profit_factor": 1.88,
+    "verdict": "NEGATIVE_EDGE_CONFIRMED_PERMANENTLY_EXCLUDED"
+  }
+}

@@ -1,0 +1,912 @@
+{
+  "generatedAt": "2026-10-04T07:50:58.547Z",
+  "label": "S2 EXHAUSTION/FADE — FROZEN VALIDATION HARNESS (READ-ONLY)",
+  "readOnly": true,
+  "status": "SESSION_HELD_OUT (in-sample) — NOT out-of-sample validation: no unseen session tape exists",
+  "frozenConclusion": "FROZEN RESEARCH HYPOTHESIS — NOT VALIDATED — NOT DEPLOYED",
+  "sessionClassification": {
+    "2026-09-28": {
+      "day": "2026-09-28",
+      "inDiscoveryDate": true,
+      "size": 304540169,
+      "replayPresent": true,
+      "klass": "IN_SAMPLE"
+    },
+    "2026-09-29": {
+      "day": "2026-09-29",
+      "inDiscoveryDate": true,
+      "size": 376764737,
+      "replayPresent": true,
+      "klass": "IN_SAMPLE"
+    },
+    "2026-09-30": {
+      "day": "2026-09-30",
+      "inDiscoveryDate": true,
+      "size": 466871653,
+      "replayPresent": true,
+      "klass": "IN_SAMPLE"
+    },
+    "2026-10-01": {
+      "day": "2026-10-01",
+      "inDiscoveryDate": true,
+      "size": 213003364,
+      "replayPresent": true,
+      "klass": "IN_SAMPLE"
+    }
+  },
+  "unseenSessions": [],
+  "duplicateSessions": [],
+  "discoverySessions": [
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01"
+  ],
+  "requestedSessions": [
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01"
+  ],
+  "replayWarning": [],
+  "preRegistration": {
+    "EXT_MIN": 0.3,
+    "MEANINGFUL_EXT": 0.5,
+    "COOLDOWN_MS": 15000,
+    "IMP_MS": 60000,
+    "SHORT_MS": 10000,
+    "EXT_MS": 20000,
+    "HIST_MS": 180000,
+    "EXT_LOOK_MS": 60000
+  },
+  "outcome": {
+    "horizonsMs": [
+      30000,
+      60000,
+      120000,
+      300000
+    ],
+    "primaryHorizonMs": 60000,
+    "riskPct": 0.2,
+    "costPct": 0.05,
+    "maxHoldMs": 300000,
+    "targetR": 1
+  },
+  "hypothesis": "exhaustion/fade of a meaningful extension, entered at the event; NOT continuation",
+  "aggregate": {
+    "ticks": 16134718,
+    "episodes": 51954,
+    "fired": 10519,
+    "blocked": 619,
+    "raw": {
+      "n": 10519,
+      "winRate": 0.5013784580283297,
+      "grossPF": 2.1887897582737654,
+      "netPF": 1.6241202037089766,
+      "expectancyR": 0.6972481007512483,
+      "netExpectancyR": 0.4472481007512475
+    },
+    "treatments": {
+      "raw": {
+        "n": 10519,
+        "winRate": 0.5013784580283297,
+        "grossPF": 2.1887897582737654,
+        "netPF": 1.6241202037089766,
+        "expectancyR": 0.6972481007512483,
+        "netExpectancyR": 0.4472481007512475
+      },
+      "one_per_60s": {
+        "n": 1232,
+        "winRate": 0.48295454545454547,
+        "grossPF": 2.0170539517004125,
+        "netPF": 1.477935001517671,
+        "expectancyR": 0.5931748963702859,
+        "netExpectancyR": 0.34317489637028586
+      },
+      "one_per_300s": {
+        "n": 274,
+        "winRate": 0.4562043795620438,
+        "grossPF": 1.5758824331667718,
+        "netPF": 1.1923598388646939,
+        "expectancyR": 0.41633212542355347,
+        "netExpectancyR": 0.16633212542355325
+      },
+      "one_per_symbol_session": {
+        "n": 2369,
+        "winRate": 0.5204727733220769,
+        "grossPF": 1.7230253128573902,
+        "netPF": 1.2151601576631361,
+        "expectancyR": 0.39504652689653014,
+        "netExpectancyR": 0.14504652689653033
+      },
+      "without_top_1": {
+        "n": 10414,
+        "winRate": 0.49635106587286343,
+        "grossPF": 1.7831913691993049,
+        "netPF": 1.2956330262095581,
+        "expectancyR": 0.46398833234269976,
+        "netExpectancyR": 0.21398833234269876
+      },
+      "without_top_5": {
+        "n": 9994,
+        "winRate": 0.47518511106663996,
+        "grossPF": 1.2429397078601705,
+        "netPF": 0.8673834759436491,
+        "expectancyR": 0.14997397415846753,
+        "netExpectancyR": -0.10002602584153311
+      },
+      "without_top_10": {
+        "n": 9468,
+        "winRate": 0.44602872834811996,
+        "grossPF": 0.8722452356631156,
+        "netPF": 0.581426693384796,
+        "expectancyR": -0.08324834265048793,
+        "netExpectancyR": -0.33324834265048603
+      }
+    },
+    "clusterMean60s": {
+      "buckets": 1232,
+      "meanOfMeans": 0.36272353547048314
+    },
+    "clusterMean300s": {
+      "buckets": 274,
+      "meanOfMeans": 0.3065439079013886
+    },
+    "top10PctShare": 1.6706613631922032,
+    "perDay": {
+      "2026-09-28": {
+        "n": 1281,
+        "winRate": 0.546448087431694,
+        "grossPF": 1.2856045594340104,
+        "netPF": 0.9126488586888116,
+        "expectancyR": 0.18343223241526446,
+        "netExpectancyR": -0.0665677675847356
+      },
+      "2026-09-29": {
+        "n": 1669,
+        "winRate": 0.5949670461354104,
+        "grossPF": 2.105337218914465,
+        "netPF": 1.4185641030749403,
+        "expectancyR": 0.475502053894776,
+        "netExpectancyR": 0.22550205389477643
+      },
+      "2026-09-30": {
+        "n": 5477,
+        "winRate": 0.48493700931166694,
+        "grossPF": 2.159931199181783,
+        "netPF": 1.6577119044350332,
+        "expectancyR": 0.7803718880880205,
+        "netExpectancyR": 0.5303718880880199
+      },
+      "2026-10-01": {
+        "n": 2092,
+        "winRate": 0.4421606118546845,
+        "grossPF": 3.151973698822383,
+        "netPF": 2.210815745445975,
+        "expectancyR": 0.9711598102628827,
+        "netExpectancyR": 0.721159810262882
+      }
+    },
+    "long": {
+      "n": 4837,
+      "winRate": 0.5224312590448625,
+      "grossPF": 2.6298064471425953,
+      "netPF": 1.9606526559105442,
+      "expectancyR": 0.8998727539166507,
+      "netExpectancyR": 0.6498727539166492
+    },
+    "short": {
+      "n": 5682,
+      "winRate": 0.4834565293910595,
+      "grossPF": 1.852168056609476,
+      "netPF": 1.3659740851149706,
+      "expectancyR": 0.5247568217366285,
+      "netExpectancyR": 0.2747568217366298
+    },
+    "costSensitivity": [
+      {
+        "costPct": 0,
+        "netExpectancyR": 0.6972481007512483
+      },
+      {
+        "costPct": 0.02,
+        "netExpectancyR": 0.5972481007512291
+      },
+      {
+        "costPct": 0.05,
+        "netExpectancyR": 0.4472481007512475
+      },
+      {
+        "costPct": 0.1,
+        "netExpectancyR": 0.1972481007512471
+      },
+      {
+        "costPct": 0.2,
+        "netExpectancyR": -0.30275189924875356
+      }
+    ],
+    "slippageSensitivity": [
+      {
+        "slippagePct": 0,
+        "totalCostPct": 0.05,
+        "netExpectancyR": 0.4472481007512475
+      },
+      {
+        "slippagePct": 0.02,
+        "totalCostPct": 0.07,
+        "netExpectancyR": 0.3472481007512579
+      },
+      {
+        "slippagePct": 0.05,
+        "totalCostPct": 0.1,
+        "netExpectancyR": 0.1972481007512471
+      },
+      {
+        "slippagePct": 0.1,
+        "totalCostPct": 0.15000000000000002,
+        "netExpectancyR": -0.05275189924875251
+      }
+    ],
+    "independent": {
+      "rawTrades": 10519,
+      "buckets60s": 1232,
+      "buckets300s": 274,
+      "symbolSessions": 2369,
+      "symbols": 1183,
+      "sessions": 4,
+      "meanCluster60s": 8.53814935064935,
+      "maxCluster60s": 188,
+      "inflationFactor": 8.53814935064935
+    }
+  },
+  "perSession": {
+    "2026-09-28": {
+      "ticks": 3623040,
+      "episodes": 8112,
+      "fired": 1281,
+      "blocked": 66,
+      "raw": {
+        "n": 1281,
+        "winRate": 0.546448087431694,
+        "grossPF": 1.2856045594340104,
+        "netPF": 0.9126488586888116,
+        "expectancyR": 0.18343223241526446,
+        "netExpectancyR": -0.0665677675847356
+      },
+      "treatments": {
+        "raw": {
+          "n": 1281,
+          "winRate": 0.546448087431694,
+          "grossPF": 1.2856045594340104,
+          "netPF": 0.9126488586888116,
+          "expectancyR": 0.18343223241526446,
+          "netExpectancyR": -0.0665677675847356
+        },
+        "one_per_60s": {
+          "n": 314,
+          "winRate": 0.5191082802547771,
+          "grossPF": 0.9936560882692544,
+          "netPF": 0.7012968017598807,
+          "expectancyR": -0.004608354137347413,
+          "netExpectancyR": -0.2546083541373475
+        },
+        "one_per_300s": {
+          "n": 75,
+          "winRate": 0.52,
+          "grossPF": 0.8913443021297747,
+          "netPF": 0.6527667514386605,
+          "expectancyR": -0.09327229581900504,
+          "netExpectancyR": -0.343272295819005
+        },
+        "one_per_symbol_session": {
+          "n": 438,
+          "winRate": 0.5319634703196348,
+          "grossPF": 1.1929589052841254,
+          "netPF": 0.7998737668723637,
+          "expectancyR": 0.11052183076775773,
+          "netExpectancyR": -0.13947816923224218
+        },
+        "without_top_1": {
+          "n": 1269,
+          "winRate": 0.5421591804570528,
+          "grossPF": 1.1587933206801786,
+          "netPF": 0.8088477651505344,
+          "expectancyR": 0.10295092514702539,
+          "netExpectancyR": -0.14704907485297483
+        },
+        "without_top_5": {
+          "n": 1217,
+          "winRate": 0.5225965488907148,
+          "grossPF": 0.8983248131491689,
+          "netPF": 0.6026464361801209,
+          "expectancyR": -0.06873596686125814,
+          "netExpectancyR": -0.3187359668612591
+        },
+        "without_top_10": {
+          "n": 1153,
+          "winRate": 0.49609713790112747,
+          "grossPF": 0.6849451846282296,
+          "netPF": 0.43920385374294707,
+          "expectancyR": -0.22481043169277115,
+          "netExpectancyR": -0.4748104316927711
+        }
+      },
+      "clusterMean60s": {
+        "buckets": 314,
+        "meanOfMeans": -0.04253994839878201
+      },
+      "clusterMean300s": {
+        "buckets": 75,
+        "meanOfMeans": -0.05781516705367031
+      },
+      "top10PctShare": -5.420020824447214,
+      "perDay": {
+        "2026-09-28": {
+          "n": 1281,
+          "winRate": 0.546448087431694,
+          "grossPF": 1.2856045594340104,
+          "netPF": 0.9126488586888116,
+          "expectancyR": 0.18343223241526446,
+          "netExpectancyR": -0.0665677675847356
+        }
+      },
+      "long": {
+        "n": 587,
+        "winRate": 0.5741056218057922,
+        "grossPF": 1.6593348438775404,
+        "netPF": 1.1744424695717908,
+        "expectancyR": 0.366506431970786,
+        "netExpectancyR": 0.11650643197078614
+      },
+      "short": {
+        "n": 694,
+        "winRate": 0.5230547550432276,
+        "grossPF": 1.0399595857045714,
+        "netPF": 0.7369548135841071,
+        "expectancyR": 0.028584170255190913,
+        "netExpectancyR": -0.2214158297448091
+      },
+      "costSensitivity": [
+        {
+          "costPct": 0,
+          "netExpectancyR": 0.18343223241526446
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": 0.08343223241526465
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": -0.0665677675847356
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.31656776758473504
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -0.8165677675847359
+        }
+      ],
+      "slippageSensitivity": [
+        {
+          "slippagePct": 0,
+          "totalCostPct": 0.05,
+          "netExpectancyR": -0.0665677675847356
+        },
+        {
+          "slippagePct": 0.02,
+          "totalCostPct": 0.07,
+          "netExpectancyR": -0.16656776758473546
+        },
+        {
+          "slippagePct": 0.05,
+          "totalCostPct": 0.1,
+          "netExpectancyR": -0.31656776758473504
+        },
+        {
+          "slippagePct": 0.1,
+          "totalCostPct": 0.15000000000000002,
+          "netExpectancyR": -0.5665677675847334
+        }
+      ],
+      "independent": {
+        "rawTrades": 1281,
+        "buckets60s": 314,
+        "buckets300s": 75,
+        "symbolSessions": 438,
+        "symbols": 438,
+        "sessions": 1,
+        "meanCluster60s": 4.079617834394904,
+        "maxCluster60s": 77,
+        "inflationFactor": 4.079617834394904
+      }
+    },
+    "2026-09-29": {
+      "ticks": 4466164,
+      "episodes": 10378,
+      "fired": 1669,
+      "blocked": 78,
+      "raw": {
+        "n": 1669,
+        "winRate": 0.5949670461354104,
+        "grossPF": 2.105337218914465,
+        "netPF": 1.4185641030749403,
+        "expectancyR": 0.475502053894776,
+        "netExpectancyR": 0.22550205389477643
+      },
+      "treatments": {
+        "raw": {
+          "n": 1669,
+          "winRate": 0.5949670461354104,
+          "grossPF": 2.105337218914465,
+          "netPF": 1.4185641030749403,
+          "expectancyR": 0.475502053894776,
+          "netExpectancyR": 0.22550205389477643
+        },
+        "one_per_60s": {
+          "n": 352,
+          "winRate": 0.5653409090909091,
+          "grossPF": 1.4910420412897465,
+          "netPF": 0.9854167465712307,
+          "expectancyR": 0.24115603282301068,
+          "netExpectancyR": -0.008843967176989194
+        },
+        "one_per_300s": {
+          "n": 76,
+          "winRate": 0.4868421052631579,
+          "grossPF": 1.045444769615887,
+          "netPF": 0.7152316416429568,
+          "expectancyR": 0.029311980653341927,
+          "netExpectancyR": -0.22068801934665808
+        },
+        "one_per_symbol_session": {
+          "n": 517,
+          "winRate": 0.5880077369439072,
+          "grossPF": 2.005561453691647,
+          "netPF": 1.2858880824200563,
+          "expectancyR": 0.393322061276447,
+          "netExpectancyR": 0.14332206127644678
+        },
+        "without_top_1": {
+          "n": 1653,
+          "winRate": 0.5910465819721719,
+          "grossPF": 1.890959907337882,
+          "netPF": 1.2518346371367362,
+          "expectancyR": 0.38698955904654114,
+          "netExpectancyR": 0.13698955904654106
+        },
+        "without_top_5": {
+          "n": 1586,
+          "winRate": 0.5737704918032787,
+          "grossPF": 1.493185386568927,
+          "netPF": 0.952844112605012,
+          "expectancyR": 0.22326515947290307,
+          "netExpectancyR": -0.026734840527093892
+        },
+        "without_top_10": {
+          "n": 1503,
+          "winRate": 0.550232867598137,
+          "grossPF": 1.1694503281932684,
+          "netPF": 0.7174218196376503,
+          "expectancyR": 0.08094636924613798,
+          "netExpectancyR": -0.1690536307538627
+        }
+      },
+      "clusterMean60s": {
+        "buckets": 352,
+        "meanOfMeans": 0.09419574379374968
+      },
+      "clusterMean300s": {
+        "buckets": 76,
+        "meanOfMeans": 0.1136905087977907
+      },
+      "top10PctShare": 1.6751132700736002,
+      "perDay": {
+        "2026-09-29": {
+          "n": 1669,
+          "winRate": 0.5949670461354104,
+          "grossPF": 2.105337218914465,
+          "netPF": 1.4185641030749403,
+          "expectancyR": 0.475502053894776,
+          "netExpectancyR": 0.22550205389477643
+        }
+      },
+      "long": {
+        "n": 656,
+        "winRate": 0.625,
+        "grossPF": 2.578971639036049,
+        "netPF": 1.752507913385464,
+        "expectancyR": 0.6234931527599381,
+        "netExpectancyR": 0.373493152759938
+      },
+      "short": {
+        "n": 1013,
+        "winRate": 0.5755182625863771,
+        "grossPF": 1.8380101903506925,
+        "netPF": 1.2290015710527988,
+        "expectancyR": 0.3796657647974951,
+        "netExpectancyR": 0.12966576479749525
+      },
+      "costSensitivity": [
+        {
+          "costPct": 0,
+          "netExpectancyR": 0.475502053894776
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": 0.37550205389477553
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": 0.22550205389477643
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.024497946105223527
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -0.5244979461052236
+        }
+      ],
+      "slippageSensitivity": [
+        {
+          "slippagePct": 0,
+          "totalCostPct": 0.05,
+          "netExpectancyR": 0.22550205389477643
+        },
+        {
+          "slippagePct": 0.02,
+          "totalCostPct": 0.07,
+          "netExpectancyR": 0.12550205389477645
+        },
+        {
+          "slippagePct": 0.05,
+          "totalCostPct": 0.1,
+          "netExpectancyR": -0.024497946105223527
+        },
+        {
+          "slippagePct": 0.1,
+          "totalCostPct": 0.15000000000000002,
+          "netExpectancyR": -0.27449794610522393
+        }
+      ],
+      "independent": {
+        "rawTrades": 1669,
+        "buckets60s": 352,
+        "buckets300s": 76,
+        "symbolSessions": 517,
+        "symbols": 517,
+        "sessions": 1,
+        "meanCluster60s": 4.7414772727272725,
+        "maxCluster60s": 50,
+        "inflationFactor": 4.7414772727272725
+      }
+    },
+    "2026-09-30": {
+      "ticks": 5522980,
+      "episodes": 24086,
+      "fired": 5477,
+      "blocked": 351,
+      "raw": {
+        "n": 5477,
+        "winRate": 0.48493700931166694,
+        "grossPF": 2.159931199181783,
+        "netPF": 1.6577119044350332,
+        "expectancyR": 0.7803718880880205,
+        "netExpectancyR": 0.5303718880880199
+      },
+      "treatments": {
+        "raw": {
+          "n": 5477,
+          "winRate": 0.48493700931166694,
+          "grossPF": 2.159931199181783,
+          "netPF": 1.6577119044350332,
+          "expectancyR": 0.7803718880880205,
+          "netExpectancyR": 0.5303718880880199
+        },
+        "one_per_60s": {
+          "n": 290,
+          "winRate": 0.4413793103448276,
+          "grossPF": 3.512432146843792,
+          "netPF": 2.6380848140075313,
+          "expectancyR": 1.3912536690632529,
+          "netExpectancyR": 1.1412536690632529
+        },
+        "one_per_300s": {
+          "n": 62,
+          "winRate": 0.45161290322580644,
+          "grossPF": 2.257735258936648,
+          "netPF": 1.8029204450416427,
+          "expectancyR": 1.0063697353495007,
+          "netExpectancyR": 0.7563697353495002
+        },
+        "one_per_symbol_session": {
+          "n": 943,
+          "winRate": 0.49522799575821846,
+          "grossPF": 1.687488837154364,
+          "netPF": 1.246586040835487,
+          "expectancyR": 0.4412179327573991,
+          "netExpectancyR": 0.19121793275739954
+        },
+        "without_top_1": {
+          "n": 5423,
+          "winRate": 0.4798082242301309,
+          "grossPF": 1.737852485487933,
+          "netPF": 1.3086263830392393,
+          "expectancyR": 0.5013512096588052,
+          "netExpectancyR": 0.2513512096588062
+        },
+        "without_top_5": {
+          "n": 5204,
+          "winRate": 0.4579169869331284,
+          "grossPF": 1.198247333947971,
+          "netPF": 0.8708277994080438,
+          "expectancyR": 0.1403725517349181,
+          "netExpectancyR": -0.1096274482650819
+        },
+        "without_top_10": {
+          "n": 4930,
+          "winRate": 0.427789046653144,
+          "grossPF": 0.8298212106103539,
+          "netPF": 0.5789579096487552,
+          "expectancyR": -0.12719517512851322,
+          "netExpectancyR": -0.37719517512851564
+        }
+      },
+      "clusterMean60s": {
+        "buckets": 290,
+        "meanOfMeans": 0.7768497550033592
+      },
+      "clusterMean300s": {
+        "buckets": 62,
+        "meanOfMeans": 0.6294016494058582
+      },
+      "top10PctShare": 1.6401618816873151,
+      "perDay": {
+        "2026-09-30": {
+          "n": 5477,
+          "winRate": 0.48493700931166694,
+          "grossPF": 2.159931199181783,
+          "netPF": 1.6577119044350332,
+          "expectancyR": 0.7803718880880205,
+          "netExpectancyR": 0.5303718880880199
+        }
+      },
+      "long": {
+        "n": 2510,
+        "winRate": 0.5127490039840638,
+        "grossPF": 2.4818562218859213,
+        "netPF": 1.9231711037346597,
+        "expectancyR": 0.9716422436984802,
+        "netExpectancyR": 0.7216422436984793
+      },
+      "short": {
+        "n": 2967,
+        "winRate": 0.4614088304684867,
+        "grossPF": 1.900087399891898,
+        "netPF": 1.4455130480362433,
+        "expectancyR": 0.6185624534462086,
+        "netExpectancyR": 0.36856245344620725
+      },
+      "costSensitivity": [
+        {
+          "costPct": 0,
+          "netExpectancyR": 0.7803718880880205
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": 0.6803718880880352
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": 0.5303718880880199
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": 0.28037188808801944
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -0.21962811191198062
+        }
+      ],
+      "slippageSensitivity": [
+        {
+          "slippagePct": 0,
+          "totalCostPct": 0.05,
+          "netExpectancyR": 0.5303718880880199
+        },
+        {
+          "slippagePct": 0.02,
+          "totalCostPct": 0.07,
+          "netExpectancyR": 0.4303718880880276
+        },
+        {
+          "slippagePct": 0.05,
+          "totalCostPct": 0.1,
+          "netExpectancyR": 0.28037188808801944
+        },
+        {
+          "slippagePct": 0.1,
+          "totalCostPct": 0.15000000000000002,
+          "netExpectancyR": 0.030371888088019564
+        }
+      ],
+      "independent": {
+        "rawTrades": 5477,
+        "buckets60s": 290,
+        "buckets300s": 62,
+        "symbolSessions": 943,
+        "symbols": 943,
+        "sessions": 1,
+        "meanCluster60s": 18.886206896551723,
+        "maxCluster60s": 188,
+        "inflationFactor": 18.886206896551723
+      }
+    },
+    "2026-10-01": {
+      "ticks": 2522534,
+      "episodes": 9378,
+      "fired": 2092,
+      "blocked": 124,
+      "raw": {
+        "n": 2092,
+        "winRate": 0.4421606118546845,
+        "grossPF": 3.151973698822383,
+        "netPF": 2.210815745445975,
+        "expectancyR": 0.9711598102628827,
+        "netExpectancyR": 0.721159810262882
+      },
+      "treatments": {
+        "raw": {
+          "n": 2092,
+          "winRate": 0.4421606118546845,
+          "grossPF": 3.151973698822383,
+          "netPF": 2.210815745445975,
+          "expectancyR": 0.9711598102628827,
+          "netExpectancyR": 0.721159810262882
+        },
+        "one_per_60s": {
+          "n": 276,
+          "winRate": 0.3804347826086957,
+          "grossPF": 2.553591423330401,
+          "netPF": 1.868094330455178,
+          "expectancyR": 0.883652202700277,
+          "netExpectancyR": 0.6336522027002766
+        },
+        "one_per_300s": {
+          "n": 61,
+          "winRate": 0.3442622950819672,
+          "grossPF": 2.609270248465061,
+          "netPF": 1.9058868610902753,
+          "expectancyR": 0.9253736136255081,
+          "netExpectancyR": 0.6753736136255077
+        },
+        "one_per_symbol_session": {
+          "n": 471,
+          "winRate": 0.4861995753715499,
+          "grossPF": 2.1354004995067917,
+          "netPF": 1.4987865475457,
+          "expectancyR": 0.5690884162875828,
+          "netExpectancyR": 0.3190884162875822
+        },
+        "without_top_1": {
+          "n": 2072,
+          "winRate": 0.43677606177606176,
+          "grossPF": 2.628075463585875,
+          "netPF": 1.8178681790912627,
+          "expectancyR": 0.7418228435233297,
+          "netExpectancyR": 0.4918228435233297
+        },
+        "without_top_5": {
+          "n": 1988,
+          "winRate": 0.41297786720321933,
+          "grossPF": 1.7701551163616545,
+          "netPF": 1.1846714880319307,
+          "expectancyR": 0.365744031338467,
+          "netExpectancyR": 0.11574403133846695
+        },
+        "without_top_10": {
+          "n": 1883,
+          "winRate": 0.38024429102496016,
+          "grossPF": 1.1302243605014042,
+          "netPF": 0.7208601623895926,
+          "expectancyR": 0.06529160371716798,
+          "netExpectancyR": -0.18470839628283267
+        }
+      },
+      "clusterMean60s": {
+        "buckets": 276,
+        "meanOfMeans": 0.7311217707626052
+      },
+      "clusterMean300s": {
+        "buckets": 61,
+        "meanOfMeans": 0.6666522518395156
+      },
+      "top10PctShare": 1.2305386584707672,
+      "perDay": {
+        "2026-10-01": {
+          "n": 2092,
+          "winRate": 0.4421606118546845,
+          "grossPF": 3.151973698822383,
+          "netPF": 2.210815745445975,
+          "expectancyR": 0.9711598102628827,
+          "netExpectancyR": 0.721159810262882
+        }
+      },
+      "long": {
+        "n": 1084,
+        "winRate": 0.4547970479704797,
+        "grossPF": 3.93414332058864,
+        "netPF": 2.7193943427625378,
+        "expectancyR": 1.189770936562992,
+        "netExpectancyR": 0.9397709365629917
+      },
+      "short": {
+        "n": 1008,
+        "winRate": 0.42857142857142855,
+        "grossPF": 2.4705527093068635,
+        "netPF": 1.7497292063701686,
+        "expectancyR": 0.7360660990433193,
+        "netExpectancyR": 0.4860660990433195
+      },
+      "costSensitivity": [
+        {
+          "costPct": 0,
+          "netExpectancyR": 0.9711598102628827
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": 0.8711598102628931
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": 0.721159810262882
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": 0.47115981026288195
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -0.028840189737118146
+        }
+      ],
+      "slippageSensitivity": [
+        {
+          "slippagePct": 0,
+          "totalCostPct": 0.05,
+          "netExpectancyR": 0.721159810262882
+        },
+        {
+          "slippagePct": 0.02,
+          "totalCostPct": 0.07,
+          "netExpectancyR": 0.6211598102628835
+        },
+        {
+          "slippagePct": 0.05,
+          "totalCostPct": 0.1,
+          "netExpectancyR": 0.47115981026288195
+        },
+        {
+          "slippagePct": 0.1,
+          "totalCostPct": 0.15000000000000002,
+          "netExpectancyR": 0.2211598102628817
+        }
+      ],
+      "independent": {
+        "rawTrades": 2092,
+        "buckets60s": 276,
+        "buckets300s": 61,
+        "symbolSessions": 471,
+        "symbols": 471,
+        "sessions": 1,
+        "meanCluster60s": 7.579710144927536,
+        "maxCluster60s": 31,
+        "inflationFactor": 7.579710144927536
+      }
+    }
+  }
+}

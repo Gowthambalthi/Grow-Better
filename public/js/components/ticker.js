@@ -129,7 +129,13 @@ export async function startTicker() {
   renderTickerUI();
   await updateTickerData();
   if (!tickerTimer) {
-    tickerTimer = setInterval(updateTickerData, 1000);
+    // The top bar drew its quotes once a second, in every tab and every embedded
+    // page at once. Index figures move on the feed's own cadence, so 3 s is
+    // enough, and a hidden tab stops polling altogether.
+    tickerTimer = setInterval(function () {
+      if (document.hidden) return;
+      updateTickerData();
+    }, 3000);
   }
 }
 

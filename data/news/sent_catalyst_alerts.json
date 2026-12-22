@@ -1,0 +1,5631 @@
+{
+  "NSE:106832381": {
+    "symbol": "SUDARSCHEM",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:20:47.143Z"
+  },
+  "NSE:106832371": {
+    "symbol": "CUB",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 85,
+    "at": "2026-10-28T11:20:47.508Z"
+  },
+  "NSE:106832367": {
+    "symbol": "SUBROS",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:20:47.862Z"
+  },
+  "NSE:106832412": {
+    "symbol": "PNBHOUSING",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:23:28.220Z"
+  },
+  "NSE:106832411": {
+    "symbol": "ENGINERSIN",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:23:28.620Z"
+  },
+  "NSE:106832423": {
+    "symbol": "GUJENERGY",
+    "materiality": "MANAGEMENT",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "at": "2026-10-28T11:26:24.147Z"
+  },
+  "NSE:106832422": {
+    "symbol": "AWFIS",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:26:24.544Z"
+  },
+  "NSE:106832434": {
+    "symbol": "BBTCL",
+    "materiality": "MANAGEMENT",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "at": "2026-10-28T11:27:54.394Z"
+  },
+  "NSE:106832435": {
+    "symbol": "VNL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:28:05.725Z"
+  },
+  "NSE:106832439": {
+    "symbol": "ORBTEXP",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:29:02.505Z"
+  },
+  "NSE:106832441": {
+    "symbol": "ENGINERSIN",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:32:25.087Z"
+  },
+  "NSE:106832442": {
+    "symbol": "DHAMPURSUG",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:32:58.902Z"
+  },
+  "NSE:106832448": {
+    "symbol": "FORCEMOT",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:33:44.050Z"
+  },
+  "NSE:106832455": {
+    "symbol": "MEESHO",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:36:10.552Z"
+  },
+  "NSE:106832456": {
+    "symbol": "ADROITIND",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:36:55.403Z"
+  },
+  "NSE:106832457": {
+    "symbol": "TVSHLTD",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:37:06.646Z"
+  },
+  "NSE:106832459": {
+    "symbol": "SATIN",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:37:40.525Z"
+  },
+  "NSE:106832460": {
+    "symbol": "MEESHO",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:38:03.222Z"
+  },
+  "NSE:106832461": {
+    "symbol": "MANAKCOAT",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:38:14.383Z"
+  },
+  "NSE:106832462": {
+    "symbol": "DHRUV",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:38:50.543Z"
+  },
+  "NSE:106832467": {
+    "symbol": "BBTCL",
+    "materiality": "MANAGEMENT",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "at": "2026-10-28T11:39:37.039Z"
+  },
+  "NSE:106832466": {
+    "symbol": "ADROITIND",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:39:37.393Z"
+  },
+  "NSE:106832468": {
+    "symbol": "MEESHO",
+    "materiality": "MANAGEMENT",
+    "prediction": "BUY / GO UP",
+    "confidence": 70,
+    "at": "2026-10-28T11:39:47.858Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/GANDHAROIL_28102026163213_Covering_Letter_Audio_recording_for_Investor_Meet.pdf": {
+    "symbol": "OIL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:40:10.286Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/PRIOR_INTIMATION_15771_WebXMLFile_20261028_170434247.xml": {
+    "symbol": "GALAXYSURF",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T11:41:11.876Z"
+  },
+  "NSE:106832473": {
+    "symbol": "ACCELYA",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 85,
+    "at": "2026-10-28T11:41:17.194Z"
+  },
+  "NSE:106832472": {
+    "symbol": "MANAKCOAT",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:41:17.580Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/MEESHO_28102026170916_Final_MLBMOutcome28102026_-_First_half.pdf": {
+    "symbol": "MEESHO",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:41:26.259Z"
+  },
+  "NSE:106832476": {
+    "symbol": "MEESHO",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:42:42.940Z"
+  },
+  "NSE:106832478": {
+    "symbol": "GOKULAGRO",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:43:04.287Z"
+  },
+  "NSE:106832479": {
+    "symbol": "NITYAS",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:43:25.968Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/CUB_28102026164709_PressReleaseQ2FY2027.pdf": {
+    "symbol": "CUB",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:44:06.495Z"
+  },
+  "NSE:106832484": {
+    "symbol": "BSOFT",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:45:08.075Z"
+  },
+  "NSE:106832485": {
+    "symbol": "BSOFT",
+    "materiality": "CAPITAL",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:45:08.520Z"
+  },
+  "NSE:106832486": {
+    "symbol": "BSOFT",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:45:08.991Z"
+  },
+  "NSE:106832480": {
+    "symbol": "PNBHOUSING",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 85,
+    "at": "2026-10-28T11:45:09.502Z"
+  },
+  "NSE:106832489": {
+    "symbol": "DHOOTTRANS",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:45:30.518Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/BSOFT_28102026170957_SEOutcome28102026.pdf": {
+    "symbol": "BSOFT",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T11:45:36.205Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/BSOFT_28102026171016_SEOutcome28102026.pdf": {
+    "symbol": "BSOFT",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T11:45:51.170Z"
+  },
+  "NSE:106832492": {
+    "symbol": "TIKONA",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:45:52.796Z"
+  },
+  "NSE:106832495": {
+    "symbol": "ARKADE",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:47:42.590Z"
+  },
+  "NSE:106832496": {
+    "symbol": "TIKONA",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:47:53.027Z"
+  },
+  "NSE:106832500": {
+    "symbol": "CGCL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 85,
+    "at": "2026-10-28T11:48:24.907Z"
+  },
+  "NSE:106832505": {
+    "symbol": "GOKULAGRO",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:48:35.510Z"
+  },
+  "NSE:106832504": {
+    "symbol": "KSL",
+    "materiality": "MANAGEMENT",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "at": "2026-10-28T11:48:35.870Z"
+  },
+  "NSE:106832509": {
+    "symbol": "KOTYARK",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:49:50.049Z"
+  },
+  "NSE:106832511": {
+    "symbol": "MEESHO",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:50:32.749Z"
+  },
+  "NSE:106832514": {
+    "symbol": "LANDMARK",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:51:04.616Z"
+  },
+  "NSE:106832513": {
+    "symbol": "PHOENIXLTD",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T11:51:05.002Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/KSL_ROID_102147_KMP_Doc.zip": {
+    "symbol": "KSL",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T11:51:06.309Z"
+  },
+  "NSE:106832516": {
+    "symbol": "SUDEEPPHRM",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:51:36.603Z"
+  },
+  "NSE:106832518": {
+    "symbol": "EIFFL",
+    "materiality": "RATING",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:52:08.465Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/PHOENIXLTD_28102026172042_ISML_capital_reduction_disclosure_sd.pdf": {
+    "symbol": "PHOENIXLTD",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:53:51.754Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_19865_WebXMLFile_20261028_172108958.xml": {
+    "symbol": "PRUDENT",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:54:06.707Z"
+  },
+  "NSE:106832530": {
+    "symbol": "MEESHO",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 85,
+    "at": "2026-10-28T11:54:16.577Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/MEESHO_28102026171517_MLshareholdersletter28102026.pdf": {
+    "symbol": "MEESHO",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:54:21.265Z"
+  },
+  "NSE:106832533": {
+    "symbol": "LATTEYS",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:54:27.190Z"
+  },
+  "NSE:106832532": {
+    "symbol": "AEQUS",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:54:27.536Z"
+  },
+  "NSE:106832531": {
+    "symbol": "ANURAS",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:54:27.890Z"
+  },
+  "NSE:106832538": {
+    "symbol": "ESCORTS",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:55:31.229Z"
+  },
+  "NSE:106832537": {
+    "symbol": "INGERRAND",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:55:31.605Z"
+  },
+  "NSE:106832551": {
+    "symbol": "TCI",
+    "materiality": "ROUTINE",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:58:10.686Z"
+  },
+  "NSE:106832553": {
+    "symbol": "ADROITIND",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T11:58:32.090Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_17417_WebXMLFile_20261028_172441054.xml": {
+    "symbol": "KPITTECH",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T11:58:36.439Z"
+  },
+  "NSE:106832567": {
+    "symbol": "ARSSBL",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:01:43.595Z"
+  },
+  "NSE:106832566": {
+    "symbol": "INFY",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:01:43.974Z"
+  },
+  "NSE:106832568": {
+    "symbol": "HEXAGON",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:02:04.844Z"
+  },
+  "NSE:106832543": {
+    "symbol": "SUYOG",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:03:19.841Z"
+  },
+  "NSE:106832576": {
+    "symbol": "MEESHO",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:03:51.193Z"
+  },
+  "NSE:106832579": {
+    "symbol": "MEDPLUS",
+    "materiality": "ROUTINE",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:04:33.628Z"
+  },
+  "NSE:106832584": {
+    "symbol": "SUPREME",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:06:55.286Z"
+  },
+  "NSE:106832589": {
+    "symbol": "TCIFINANCE",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:07:48.910Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_20023_WebXMLFile_20261028_173752357.xml": {
+    "symbol": "WAAREEENER",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:08:37.162Z"
+  },
+  "NSE:106832594": {
+    "symbol": "GAYAHWS",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:09:02.998Z"
+  },
+  "NSE:106832596": {
+    "symbol": "GULFOILLUB",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:09:13.989Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/GAYAHWS_28102026173732_GHL_CEO_Resignation_28102026.pdf": {
+    "symbol": "GAYAHWS",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:09:21.708Z"
+  },
+  "NSE:106832598": {
+    "symbol": "FDC",
+    "materiality": "CAPITAL",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:09:35.339Z"
+  },
+  "NSE:106832597": {
+    "symbol": "KAMDHENU",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:09:35.718Z"
+  },
+  "NSE:106832600": {
+    "symbol": "CUMMINSIND",
+    "materiality": "OTHER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:09:45.222Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/GULFOILLUB_28102026173245_OutcomeofBM28102026.pdf": {
+    "symbol": "GULFOILLUB",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:10:22.260Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/FDC_28102026173236_Board_Resolution_Signed.pdf": {
+    "symbol": "FDC",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:10:37.285Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_2579_WebXMLFile_20261028_174009269.xml": {
+    "symbol": "PHOENIXLTD",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:11:25.844Z"
+  },
+  "NSE:106832605": {
+    "symbol": "SAMMAANCAP",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:11:43.889Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/IHFL_28102026174105_SCL_Retail_Intimation_57_28102026_LU4.pdf": {
+    "symbol": "SAMMAANCAP",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:13:07.146Z"
+  },
+  "NSE:106832610": {
+    "symbol": "AIFL",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:13:50.673Z"
+  },
+  "NSE:106832614": {
+    "symbol": "YASHO",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:15:04.944Z"
+  },
+  "NSE:106832618": {
+    "symbol": "UNITDSPR",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:16:30.271Z"
+  },
+  "NSE:106832619": {
+    "symbol": "GAYAHWS",
+    "materiality": "MANAGEMENT",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "at": "2026-10-28T12:16:40.420Z"
+  },
+  "NSE:106832621": {
+    "symbol": "CGCL",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:16:51.255Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/8291904474_28102026174437_Press_release_Q2FY27.pdf": {
+    "symbol": "YASHO",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:16:51.906Z"
+  },
+  "NSE:106832624": {
+    "symbol": "ZOTA",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:18:05.625Z"
+  },
+  "NSE:106832636": {
+    "symbol": "ARKADE",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 85,
+    "at": "2026-10-28T12:20:14.014Z"
+  },
+  "NSE:106832637": {
+    "symbol": "VIDEOIND",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:20:17.637Z"
+  },
+  "NSE:106832642": {
+    "symbol": "SAMMAANCAP",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:20:48.433Z"
+  },
+  "NSE:106832650": {
+    "symbol": "KNACK",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:22:31.926Z"
+  },
+  "NSE:106832640": {
+    "symbol": "AFFLE",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:22:32.305Z"
+  },
+  "NSE:106832652": {
+    "symbol": "UNITDSPR",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:22:41.400Z"
+  },
+  "NSE:106832653": {
+    "symbol": "GANECOS",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:23:04.339Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/IHFL_28102026175008_SCL_Retail_Intimation_57_28102026_MK3.pdf": {
+    "symbol": "SAMMAANCAP",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:23:06.569Z"
+  },
+  "NSE:106832655": {
+    "symbol": "IIFLCAPS",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:23:26.999Z"
+  },
+  "NSE:106832658": {
+    "symbol": "NAVINFLUOR",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:24:45.880Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/NAVINFLUOR_28102026175417_ESOPIntimationOCTOBER_2026.pdf": {
+    "symbol": "NAVINFLUOR",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:24:51.781Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/BUYBACK_OPEN_MARKET_205_WebXMLFile_20261028_175354991.xml": {
+    "symbol": "ATUL",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:25:06.807Z"
+  },
+  "NSE:106832662": {
+    "symbol": "SAIL",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:25:41.987Z"
+  },
+  "NSE:106832664": {
+    "symbol": "AEROFLEX",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T12:25:56.101Z"
+  },
+  "NSE:106832665": {
+    "symbol": "IIFLCAPS",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:26:16.122Z"
+  },
+  "NSE:106832666": {
+    "symbol": "AADHARHFC",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:26:18.377Z"
+  },
+  "NSE:106832667": {
+    "symbol": "UNITDSPR",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 85,
+    "at": "2026-10-28T12:26:49.891Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/AEROFLEXINDIA_28102026175516_BMOutcomesigned.pdf": {
+    "symbol": "AEROFLEX",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:26:51.505Z"
+  },
+  "NSE:106832670": {
+    "symbol": "MEDPLUS",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:27:12.452Z"
+  },
+  "NSE:106832679": {
+    "symbol": "SAIL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:28:42.150Z"
+  },
+  "NSE:106832681": {
+    "symbol": "EMKAY",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:29:03.521Z"
+  },
+  "NSE:106832686": {
+    "symbol": "CENTENKA",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:29:35.607Z"
+  },
+  "NSE:106832692": {
+    "symbol": "BTML",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:31:34.857Z"
+  },
+  "NSE:106832691": {
+    "symbol": "ATUL",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:31:35.877Z"
+  },
+  "NSE:106832693": {
+    "symbol": "VALUEIND",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 85,
+    "at": "2026-10-28T12:31:44.000Z"
+  },
+  "NSE:106832694": {
+    "symbol": "LAL",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:31:44.396Z"
+  },
+  "NSE:106832688": {
+    "symbol": "SAIL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:31:44.796Z"
+  },
+  "NSE:106832696": {
+    "symbol": "UNITDSPR",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:31:55.389Z"
+  },
+  "NSE:106832695": {
+    "symbol": "SAMMAANCAP",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:31:55.753Z"
+  },
+  "NSE:106832697": {
+    "symbol": "KOLTEPATIL",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:32:43.051Z"
+  },
+  "NSE:106832698": {
+    "symbol": "EMKAY",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:33:03.253Z"
+  },
+  "NSE:106832701": {
+    "symbol": "UNITEDPOLY",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:33:25.727Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/IHFL_28102026180130_SCL_Exchange_intimation_57_28102026_NN5.pdf": {
+    "symbol": "SAMMAANCAP",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:33:39.246Z"
+  },
+  "NSE:106832707": {
+    "symbol": "CDSL",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:33:59.331Z"
+  },
+  "NSE:106832710": {
+    "symbol": "HAL",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:34:32.831Z"
+  },
+  "NSE:106832713": {
+    "symbol": "ARIS",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:34:42.365Z"
+  },
+  "NSE:106832715": {
+    "symbol": "BOROSCI",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:34:53.123Z"
+  },
+  "NSE:106832714": {
+    "symbol": "YASHO",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:34:53.511Z"
+  },
+  "NSE:106832719": {
+    "symbol": "NAUKRI",
+    "materiality": "MANAGEMENT",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "at": "2026-10-28T12:35:04.764Z"
+  },
+  "NSE:106832718": {
+    "symbol": "SHAREINDIA",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:35:05.131Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/8291904474_28102026180435_Press_release_Q2FY27.pdf": {
+    "symbol": "YASHO",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:36:37.453Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/CIM_28189_WebXMLFile_20261028_180530264.xml": {
+    "symbol": "SBIFUNDS",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:36:52.562Z"
+  },
+  "NSE:106832726": {
+    "symbol": "IIFLCAPS",
+    "materiality": "MANAGEMENT",
+    "prediction": "BUY / GO UP",
+    "confidence": 70,
+    "at": "2026-10-28T12:37:09.018Z"
+  },
+  "NSE:106832728": {
+    "symbol": "UNITDSPR",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:37:31.325Z"
+  },
+  "NSE:106832730": {
+    "symbol": "NILKAMAL",
+    "materiality": "MANAGEMENT",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "at": "2026-10-28T12:37:53.839Z"
+  },
+  "NSE:106832733": {
+    "symbol": "AEROFLEX",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:38:16.612Z"
+  },
+  "NSE:106832731": {
+    "symbol": "SHILCTECH",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:38:16.988Z"
+  },
+  "NSE:106832737": {
+    "symbol": "LLOYDSME",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:39:35.027Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/AEROFLEXINDIA_28102026180700_BMOutcomesigned.pdf": {
+    "symbol": "AEROFLEX",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:39:37.995Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/IIFLSEC_28102026180617_Appointment_Director.pdf": {
+    "symbol": "IIFLCAPS",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:39:53.059Z"
+  },
+  "NSE:106832743": {
+    "symbol": "ASIANENE",
+    "materiality": "RATING",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:41:04.485Z"
+  },
+  "NSE:106832742": {
+    "symbol": "BANSALWIRE",
+    "materiality": "ROUTINE",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:41:04.877Z"
+  },
+  "NSE:106832745": {
+    "symbol": "BOROSCI",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:41:27.179Z"
+  },
+  "NSE:106832751": {
+    "symbol": "KNACK",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:42:23.450Z"
+  },
+  "NSE:106832754": {
+    "symbol": "EMKAY",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:42:34.648Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/PRIOR_INTIMATION_330_WebXMLFile_20261028_181121123.xml": {
+    "symbol": "BALRAMCHIN",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:43:23.137Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/BANSALWIRE_28102026181036_BWILTranscriptofEarningsCall.pdf": {
+    "symbol": "BANSALWIRE",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:43:38.120Z"
+  },
+  "NSE:106832761": {
+    "symbol": "JAGSNPHARM",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:44:05.019Z"
+  },
+  "NSE:106832760": {
+    "symbol": "BOROSCI",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:44:05.535Z"
+  },
+  "NSE:106832763": {
+    "symbol": "AGI",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T12:44:15.656Z"
+  },
+  "NSE:106832764": {
+    "symbol": "GLFL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:44:27.660Z"
+  },
+  "NSE:106832766": {
+    "symbol": "APTECHT",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:44:38.128Z"
+  },
+  "NSE:106832767": {
+    "symbol": "VASCONEQ",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:44:49.733Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/APTECHT_28102026181420_DiscReg30LODR.pdf": {
+    "symbol": "APTECHT",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:45:08.532Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/VASCONEQ_28102026181417_28102026LetterofIntent_Raveshia_72_Sd.pdf": {
+    "symbol": "VASCONEQ",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:45:23.201Z"
+  },
+  "NSE:106832772": {
+    "symbol": "ZOTA",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:47:53.077Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/ZOTA_28102026181545_Pressrelease28102026.pdf": {
+    "symbol": "ZOTA",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:48:53.297Z"
+  },
+  "NSE:106832780": {
+    "symbol": "ROUTE",
+    "materiality": "CAPITAL",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:49:49.841Z"
+  },
+  "NSE:106830866": {
+    "symbol": "ABCOTS",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:50:21.898Z"
+  },
+  "NSE:106832786": {
+    "symbol": "VGUARD",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:50:53.516Z"
+  },
+  "NSE:106832788": {
+    "symbol": "PNCINFRA",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 85,
+    "at": "2026-10-28T12:51:04.848Z"
+  },
+  "NSE:106832787": {
+    "symbol": "AEROFLEX",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:51:05.311Z"
+  },
+  "NSE:106832791": {
+    "symbol": "CARBORUNIV",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:51:25.884Z"
+  },
+  "NSE:106832790": {
+    "symbol": "HEXAGON",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:51:26.244Z"
+  },
+  "NSE:106832793": {
+    "symbol": "UNITDSPR",
+    "materiality": "MANAGEMENT",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "at": "2026-10-28T12:51:58.356Z"
+  },
+  "NSE:106832797": {
+    "symbol": "HONASA",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:52:09.559Z"
+  },
+  "NSE:106832798": {
+    "symbol": "MANAKCOAT",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:52:19.522Z"
+  },
+  "NSE:106832807": {
+    "symbol": "VRAJ",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:53:45.775Z"
+  },
+  "NSE:106832808": {
+    "symbol": "VISL",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:53:56.629Z"
+  },
+  "NSE:106832810": {
+    "symbol": "GRPLTD",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T12:54:51.758Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_PARA_B_3064_WebXMLFile_20261028_182224397.xml": {
+    "symbol": "VASCONEQ",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:55:08.495Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/UNITDSPR_ROID_102195_KMP_Doc.zip": {
+    "symbol": "UNITDSPR",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T12:55:23.425Z"
+  },
+  "NSE:106832814": {
+    "symbol": "HSCL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:56:21.467Z"
+  },
+  "NSE:106832824": {
+    "symbol": "ROUTE",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:57:50.083Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_PARA_B_16788_WebXMLFile_20261028_182653986.xml": {
+    "symbol": "MARINE",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:57:53.837Z"
+  },
+  "NSE:106832829": {
+    "symbol": "RAYMOND",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T12:58:11.320Z"
+  },
+  "NSE:106832828": {
+    "symbol": "ARIS",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:58:11.681Z"
+  },
+  "NSE:106832830": {
+    "symbol": "ZOTA",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T12:58:21.068Z"
+  },
+  "NSE:106832839": {
+    "symbol": "SKYWAYS",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T13:00:29.135Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/SKYWAYS_28102026183000_Disclosure_under_Reg_30_-_28102026.pdf": {
+    "symbol": "SKYWAYS",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T13:00:38.540Z"
+  },
+  "NSE:106832840": {
+    "symbol": "ACI",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:01:01.299Z"
+  },
+  "NSE:106832845": {
+    "symbol": "NKIND",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T13:01:43.837Z"
+  },
+  "NSE:106832843": {
+    "symbol": "SNOWMAN",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:01:44.215Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_26444_WebXMLFile_20261028_183126870.xml": {
+    "symbol": "SKYWAYS",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T13:02:38.763Z"
+  },
+  "NSE:106832848": {
+    "symbol": "CARTRADE",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:03:19.228Z"
+  },
+  "NSE:106832849": {
+    "symbol": "CROMPTON",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:03:41.849Z"
+  },
+  "NSE:106832858": {
+    "symbol": "AEROFLEX",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T13:05:07.085Z"
+  },
+  "NSE:106832859": {
+    "symbol": "MEESHO",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:05:28.402Z"
+  },
+  "NSE:106832863": {
+    "symbol": "DRREDDY",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:07:03.960Z"
+  },
+  "NSE:106832867": {
+    "symbol": "SATIN",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:07:46.580Z"
+  },
+  "NSE:106832871": {
+    "symbol": "KARAMTARA",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:08:39.762Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_21481_WebXMLFile_20261028_183859923.xml": {
+    "symbol": "HONASA",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T13:09:55.186Z"
+  },
+  "NSE:106832877": {
+    "symbol": "SCILAL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T13:10:15.290Z"
+  },
+  "NSE:106832879": {
+    "symbol": "SHALBY",
+    "materiality": "OTHER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T13:10:36.469Z"
+  },
+  "NSE:106832881": {
+    "symbol": "VISL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:10:47.450Z"
+  },
+  "NSE:106832887": {
+    "symbol": "ADANIENT",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:12:33.338Z"
+  },
+  "NSE:106832886": {
+    "symbol": "PERNIASPOP",
+    "materiality": "ROUTINE",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T13:12:33.700Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/PURPLESTYLE_28102026183940_PSL_Intimation_of_Schedule_of_Earnings_Call_Q2_FY_27.pdf": {
+    "symbol": "PERNIASPOP",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T13:13:24.294Z"
+  },
+  "NSE:106832892": {
+    "symbol": "JSWCEMENT",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:13:42.985Z"
+  },
+  "NSE:106832895": {
+    "symbol": "GULFOILLUB",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 85,
+    "at": "2026-10-28T13:13:54.186Z"
+  },
+  "NSE:106832894": {
+    "symbol": "HOMEFIRST",
+    "materiality": "ROUTINE",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T13:13:54.660Z"
+  },
+  "NSE:106832898": {
+    "symbol": "CONCORDBIO",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:14:13.658Z"
+  },
+  "NSE:106832899": {
+    "symbol": "ADANIENT",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:14:16.238Z"
+  },
+  "NSE:106832900": {
+    "symbol": "VIKRAN",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:14:47.654Z"
+  },
+  "NSE:106832902": {
+    "symbol": "TITAGARH",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T13:14:58.895Z"
+  },
+  "NSE:106832911": {
+    "symbol": "TALWALKARS",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:16:51.105Z"
+  },
+  "NSE:106832910": {
+    "symbol": "SANOFICONR",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T13:16:51.460Z"
+  },
+  "NSE:106832914": {
+    "symbol": "OBCL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T13:17:58.417Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/TWL_28102026184444_DisclosuretoSE28102026.pdf": {
+    "symbol": "TITAGARH",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T13:18:09.158Z"
+  },
+  "NSE:106832922": {
+    "symbol": "LICI",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:18:54.538Z"
+  },
+  "NSE:106832923": {
+    "symbol": "WELINV",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T13:19:08.142Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_PARA_B_2744_WebXMLFile_20261028_184844674.xml": {
+    "symbol": "TITAGARH",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T13:19:24.420Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_PARA_B_2744_WebXMLFile_20261028_184814249.xml": {
+    "symbol": "TITAGARH",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T13:19:39.356Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/GULFPETRO_28102026184439_InvestorpresentationSep26results.pdf": {
+    "symbol": "GULFPETRO",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T13:20:39.528Z"
+  },
+  "NSE:106832928": {
+    "symbol": "HEXAGON",
+    "materiality": "MANAGEMENT",
+    "prediction": "BUY / GO UP",
+    "confidence": 70,
+    "at": "2026-10-28T13:20:46.164Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/HEXAGONNUTRITION_28102026185009_HNL_Proceedings_EOGM_Outcome_Appointment_of_Director_Final_Signed.pdf": {
+    "symbol": "HEXAGON",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T13:21:54.500Z"
+  },
+  "NSE:106832936": {
+    "symbol": "AEROFLEX",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:22:16.418Z"
+  },
+  "NSE:106832941": {
+    "symbol": "HSCL",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:23:23.694Z"
+  },
+  "NSE:106832942": {
+    "symbol": "RAYMONDLSL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T13:23:34.599Z"
+  },
+  "NSE:106832949": {
+    "symbol": "PIDILITIND",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:24:22.807Z"
+  },
+  "NSE:106832950": {
+    "symbol": "SANOFICONR",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:24:30.845Z"
+  },
+  "NSE:106832953": {
+    "symbol": "PVRINOX",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:25:48.954Z"
+  },
+  "NSE:106832954": {
+    "symbol": "TEJASNET",
+    "materiality": "RATING",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:26:36.679Z"
+  },
+  "NSE:106832960": {
+    "symbol": "ONELIFECAP",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:27:52.651Z"
+  },
+  "NSE:106832964": {
+    "symbol": "ECLERX",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:28:37.720Z"
+  },
+  "NSE:106832963": {
+    "symbol": "BHAGERIA",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:28:38.169Z"
+  },
+  "NSE:106832966": {
+    "symbol": "INDIAMART",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:29:00.135Z"
+  },
+  "NSE:106832973": {
+    "symbol": "AEROENTER",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:31:07.103Z"
+  },
+  "NSE:106832979": {
+    "symbol": "EMKAY",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:32:11.080Z"
+  },
+  "NSE:106832980": {
+    "symbol": "ONELIFECAP",
+    "materiality": "MANAGEMENT",
+    "prediction": "BUY / GO UP",
+    "confidence": 70,
+    "at": "2026-10-28T13:32:33.547Z"
+  },
+  "NSE:106832981": {
+    "symbol": "AIIL",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:33:14.142Z"
+  },
+  "NSE:106832991": {
+    "symbol": "SIYSIL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:37:49.790Z"
+  },
+  "NSE:106832992": {
+    "symbol": "PIDILITIND",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:38:09.712Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/ASTERDM2_28102026190707_SE.pdf": {
+    "symbol": "ASTERDM",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T13:38:25.339Z"
+  },
+  "NSE:106832995": {
+    "symbol": "JSWCEMENT",
+    "materiality": "RATING",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:38:43.317Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/JUBLFOOD_28102026190627_SEConcallQ2FY27.pdf": {
+    "symbol": "JUBLFOOD",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T13:39:10.085Z"
+  },
+  "NSE:106833002": {
+    "symbol": "SIYSIL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:39:52.615Z"
+  },
+  "NSE:106833004": {
+    "symbol": "ECLERX",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:40:01.884Z"
+  },
+  "NSE:106833005": {
+    "symbol": "ECLERX",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:40:02.272Z"
+  },
+  "NSE:106833007": {
+    "symbol": "FORTIS",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:40:13.644Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/ECLERX_28102026190847_BSENSEPR28102026.pdf": {
+    "symbol": "ECLERX",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:41:55.261Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/FORTIS_28102026190505_Intimation.pdf": {
+    "symbol": "FORTIS",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:42:12.351Z"
+  },
+  "NSE:106833019": {
+    "symbol": "FORTIS",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:43:09.545Z"
+  },
+  "NSE:106833021": {
+    "symbol": "MOL",
+    "materiality": "RATING",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T13:45:19.525Z"
+  },
+  "NSE:106833023": {
+    "symbol": "FORTIS",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:45:40.814Z"
+  },
+  "NSE:106833025": {
+    "symbol": "RAYMONDLSL",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:46:57.370Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/RLL_28102026191638_RLLBMOutcome.pdf": {
+    "symbol": "RAYMOND",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T13:47:29.325Z"
+  },
+  "NSE:106833027": {
+    "symbol": "BANDHANBNK",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T13:47:30.015Z"
+  },
+  "NSE:106833041": {
+    "symbol": "RRKABEL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T13:55:09.883Z"
+  },
+  "NSE:106833042": {
+    "symbol": "NILKAMAL",
+    "materiality": "MANAGEMENT",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "at": "2026-10-28T13:56:24.417Z"
+  },
+  "NSE:106833049": {
+    "symbol": "SUNDRMFAST",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T13:59:05.492Z"
+  },
+  "NSE:106833050": {
+    "symbol": "GOKULAGRO",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:00:19.776Z"
+  },
+  "NSE:106833051": {
+    "symbol": "PIDILITIND",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:00:30.975Z"
+  },
+  "NSE:106833052": {
+    "symbol": "SUNDRMFAST",
+    "materiality": "CAPITAL",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T14:00:40.764Z"
+  },
+  "NSE:106833053": {
+    "symbol": "GSPLTRANS",
+    "materiality": "RATING",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:00:52.224Z"
+  },
+  "NSE:106833055": {
+    "symbol": "RRKABEL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 85,
+    "at": "2026-10-28T14:01:02.660Z"
+  },
+  "NSE:106833057": {
+    "symbol": "SADHNANIQ",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T14:01:55.921Z"
+  },
+  "NSE:106833058": {
+    "symbol": "NILKAMAL",
+    "materiality": "MANAGEMENT",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "at": "2026-10-28T14:02:27.472Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/SUNDRMFAST_28102026193028_SFLRecordDateIntimationtoSE.pdf": {
+    "symbol": "SUNDRMFAST",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T14:03:10.990Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/NILKAMAL_28102026192550_SE_NEW.pdf": {
+    "symbol": "NILKAMAL",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T14:03:25.897Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/AARTIDRUGS_28102026193214_ADL.pdf": {
+    "symbol": "AARTIDRUGS",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:04:10.980Z"
+  },
+  "NSE:106833064": {
+    "symbol": "AAVAS",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:04:13.740Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/NILKAMAL_ROID_102239_KMP_Doc.zip": {
+    "symbol": "NILKAMAL",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T14:04:25.904Z"
+  },
+  "NSE:106833068": {
+    "symbol": "IIFLCAPS",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 85,
+    "at": "2026-10-28T14:05:31.499Z"
+  },
+  "NSE:106833069": {
+    "symbol": "SUNDRMFAST",
+    "materiality": "CAPITAL",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T14:06:10.792Z"
+  },
+  "NSE:106833075": {
+    "symbol": "IIFLCAPS",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:07:56.946Z"
+  },
+  "NSE:106833076": {
+    "symbol": "ARVIND",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:08:29.217Z"
+  },
+  "NSE:106833078": {
+    "symbol": "SADHNANIQ",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:09:00.591Z"
+  },
+  "NSE:106833079": {
+    "symbol": "JPL",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:09:23.095Z"
+  },
+  "NSE:106833080": {
+    "symbol": "HEROMOTOCO",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T14:09:34.258Z"
+  },
+  "NSE:106833082": {
+    "symbol": "ECLERX",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:10:20.021Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/HEROMOTO_28102026193636_OutcomeBM28102026.pdf": {
+    "symbol": "HEROMOTOCO",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T14:10:27.217Z"
+  },
+  "NSE:106833084": {
+    "symbol": "INDUSTOWER",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:12:23.207Z"
+  },
+  "NSE:106833086": {
+    "symbol": "EUREKAFORB",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:13:21.252Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/BHARTIINFRATEL_28102026194015_SEECRecordingsIndus28102026.pdf": {
+    "symbol": "INDUSTOWER",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:13:25.795Z"
+  },
+  "NSE:106833087": {
+    "symbol": "TVSMOTOR",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:14:24.969Z"
+  },
+  "NSE:106833090": {
+    "symbol": "HEROMOTOCO",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:15:50.126Z"
+  },
+  "NSE:106833093": {
+    "symbol": "ECLERX",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:16:33.248Z"
+  },
+  "NSE:106833095": {
+    "symbol": "GAJA",
+    "materiality": "OTHER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T14:16:54.387Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/ECLERX_28102026194530_BSENSEacquisition28102026.pdf": {
+    "symbol": "ECLERX",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:16:56.591Z"
+  },
+  "NSE:106833096": {
+    "symbol": "RRKABEL",
+    "materiality": "CAPITAL",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T14:17:15.519Z"
+  },
+  "NSE:106833097": {
+    "symbol": "LT",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:17:36.607Z"
+  },
+  "NSE:106833100": {
+    "symbol": "QPOWER",
+    "materiality": "ROUTINE",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T14:20:15.563Z"
+  },
+  "NSE:106833101": {
+    "symbol": "HEROMOTOCO",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T14:20:26.430Z"
+  },
+  "NSE:106833102": {
+    "symbol": "NAUKRI",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:21:10.459Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/HEROMOTO_28102026194951_OutcomeBM28102026investment.pdf": {
+    "symbol": "HEROMOTOCO",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T14:21:26.653Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/QPOWER1234_28102026194942_IntimationOfEarningsCall28102026Sign.pdf": {
+    "symbol": "QPOWER",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T14:21:41.446Z"
+  },
+  "NSE:106833106": {
+    "symbol": "CHEMFAB",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T14:22:35.975Z"
+  },
+  "NSE:106833107": {
+    "symbol": "JPL",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:23:10.095Z"
+  },
+  "NSE:106833108": {
+    "symbol": "EMKAY",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T14:23:44.217Z"
+  },
+  "NSE:106833109": {
+    "symbol": "KISSHT",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:24:47.462Z"
+  },
+  "NSE:106833111": {
+    "symbol": "AARTIPHARM",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:25:41.231Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/ONEMI_28102026195400_Allotment_of_ESOP_28102026.pdf": {
+    "symbol": "KISSHT",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T14:26:12.838Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/KIRLOSIND_28102026195437_Intimation.pdf": {
+    "symbol": "KIRLOSIND",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T14:26:26.734Z"
+  },
+  "NSE:106833115": {
+    "symbol": "CHEMFAB",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:27:06.621Z"
+  },
+  "NSE:106833116": {
+    "symbol": "EMKAY",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:28:09.790Z"
+  },
+  "NSE:106833117": {
+    "symbol": "EMKAY",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:32:01.866Z"
+  },
+  "NSE:106833118": {
+    "symbol": "AYE",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:32:04.488Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/jpshah_28102026200126_Restructuring_Intimation.pdf": {
+    "symbol": "EMKAY",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T14:32:56.796Z"
+  },
+  "NSE:106833119": {
+    "symbol": "CHEMFAB",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:33:25.528Z"
+  },
+  "NSE:106833121": {
+    "symbol": "HYUNDAI",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:34:07.927Z"
+  },
+  "NSE:106833137": {
+    "symbol": "CHEMFAB",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:43:33.184Z"
+  },
+  "NSE:106833139": {
+    "symbol": "EPACKPEB",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:44:16.807Z"
+  },
+  "NSE:106833142": {
+    "symbol": "BANDHANBNK",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:45:56.363Z"
+  },
+  "NSE:106833143": {
+    "symbol": "EPACKPEB",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:46:28.922Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/BANDHANBNK_28102026201418_SE_Disclosure_Earnings_Call_Audio_Recording_Q2_281026_sd.pdf": {
+    "symbol": "BANDHANBNK",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:46:42.245Z"
+  },
+  "NSE:106833146": {
+    "symbol": "JAGSNPHARM",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T14:49:52.403Z"
+  },
+  "NSE:106833147": {
+    "symbol": "AARTIPHARM",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:50:56.188Z"
+  },
+  "NSE:106833148": {
+    "symbol": "FABTECH",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T14:50:56.701Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_795_WebXMLFile_20261028_202052947.xml": {
+    "symbol": "HEROMOTOCO",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-28T14:53:12.616Z"
+  },
+  "NSE:106833153": {
+    "symbol": "RRKABEL",
+    "materiality": "CAPITAL",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T14:55:01.640Z"
+  },
+  "NSE:106833158": {
+    "symbol": "APCOTEXIND",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T15:00:09.563Z"
+  },
+  "NSE:106833159": {
+    "symbol": "SPECIALITY",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T15:00:28.221Z"
+  },
+  "NSE:106833165": {
+    "symbol": "RRKABEL",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T15:07:02.385Z"
+  },
+  "NSE:106833167": {
+    "symbol": "KIMS",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T15:11:20.370Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_1900_WebXMLFile_20261028_204413226.xml": {
+    "symbol": "TVSMOTOR",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T15:16:43.083Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_1900_WebXMLFile_20261028_205000482.xml": {
+    "symbol": "TVSMOTOR",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T15:21:58.884Z"
+  },
+  "NSE:106833172": {
+    "symbol": "FABTECH",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T15:22:11.446Z"
+  },
+  "NSE:106833175": {
+    "symbol": "KISSHT",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T15:22:32.771Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_1900_WebXMLFile_20261028_205220725.xml": {
+    "symbol": "TVSMOTOR",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T15:22:58.250Z"
+  },
+  "NSE:106833179": {
+    "symbol": "KISSHT",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T15:25:23.231Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_1900_WebXMLFile_20261028_205453917.xml": {
+    "symbol": "TVSMOTOR",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T15:25:43.464Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_1900_WebXMLFile_20261028_205540100.xml": {
+    "symbol": "TVSMOTOR",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T15:26:28.511Z"
+  },
+  "NSE:106833182": {
+    "symbol": "EMUDHRA",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T15:27:01.879Z"
+  },
+  "NSE:106833187": {
+    "symbol": "AARTIPHARM",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T15:32:46.387Z"
+  },
+  "NSE:106833189": {
+    "symbol": "KISSHT",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T15:33:49.746Z"
+  },
+  "NSE:106833190": {
+    "symbol": "MEESHO",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T15:34:01.092Z"
+  },
+  "NSE:106833192": {
+    "symbol": "FABTECH",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T15:34:34.598Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_2399_WebXMLFile_20261028_210408637.xml": {
+    "symbol": "EMKAY",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T15:36:43.552Z"
+  },
+  "NSE:106833193": {
+    "symbol": "SASKEN",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T15:37:07.694Z"
+  },
+  "NSE:106833195": {
+    "symbol": "SASKEN",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 85,
+    "at": "2026-10-28T15:37:08.862Z"
+  },
+  "NSE:106833194": {
+    "symbol": "SASKEN",
+    "materiality": "CAPITAL",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T15:37:09.440Z"
+  },
+  "NSE:106833200": {
+    "symbol": "AARTIPHARM",
+    "materiality": "MANAGEMENT",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "at": "2026-10-28T15:39:49.083Z"
+  },
+  "NSE:106833201": {
+    "symbol": "SASKEN",
+    "materiality": "CAPITAL",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T15:39:59.147Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/SASKEN_28102026210515_Ltr_to_SE_Outcome_of_BM_28Oct2026_Presentation_incl.pdf": {
+    "symbol": "SASKEN",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T15:40:28.645Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/SASKEN_28102026210345_Ltr_to_SE_Outcome_of_BM_28Oct2026_Presentation_incl.pdf": {
+    "symbol": "SASKEN",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T15:40:43.789Z"
+  },
+  "NSE:106833204": {
+    "symbol": "FORCEMOT",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T15:41:15.500Z"
+  },
+  "NSE:106833205": {
+    "symbol": "FORCEMOT",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T15:41:15.879Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/PRIOR_INTIMATION_17414_WebXMLFile_20261028_211144498.xml": {
+    "symbol": "METROPOLIS",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T15:42:13.733Z"
+  },
+  "NSE:106833208": {
+    "symbol": "RADICO",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T15:43:21.026Z"
+  },
+  "NSE:106833210": {
+    "symbol": "ACMESOLAR",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T15:44:05.728Z"
+  },
+  "NSE:106833211": {
+    "symbol": "SHILCTECH",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T15:44:14.434Z"
+  },
+  "NSE:106833213": {
+    "symbol": "SASKEN",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 85,
+    "at": "2026-10-28T15:44:40.627Z"
+  },
+  "NSE:106833212": {
+    "symbol": "TVSHLTD",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T15:44:43.489Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/SASKEN_28102026211415_Ltr_to_SE_Outcome_of_BM_28Oct2026_Presentation_incl.pdf": {
+    "symbol": "SASKEN",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T15:44:58.727Z"
+  },
+  "NSE:106833216": {
+    "symbol": "INFOBEAN",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T15:47:36.704Z"
+  },
+  "NSE:106833215": {
+    "symbol": "HDFIRE",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T15:47:37.098Z"
+  },
+  "NSE:106833214": {
+    "symbol": "FABTECH",
+    "materiality": "MANAGEMENT",
+    "prediction": "BUY / GO UP",
+    "confidence": 70,
+    "at": "2026-10-28T15:47:38.014Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/FABTECH_28102026211600_Final_Outcome.pdf": {
+    "symbol": "FABTECH",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T15:47:38.940Z"
+  },
+  "NSE:106833218": {
+    "symbol": "FABTECH",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T15:48:21.492Z"
+  },
+  "NSE:106833219": {
+    "symbol": "ACMESOLAR",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T15:48:53.691Z"
+  },
+  "NSE:106833220": {
+    "symbol": "SASKEN",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 85,
+    "at": "2026-10-28T15:49:16.146Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/ACMECS_28102026211656_IntimationPR.pdf": {
+    "symbol": "ACMESOLAR",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T15:49:24.134Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/SASKEN_28102026211852_Ltr_to_SE_Outcome_of_BM_28Oct2026_Presentation_incl.pdf": {
+    "symbol": "SASKEN",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-28T15:50:25.360Z"
+  },
+  "NSE:106833221": {
+    "symbol": "JSL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T15:51:03.264Z"
+  },
+  "NSE:106833223": {
+    "symbol": "ACMESOLAR",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-28T15:52:30.696Z"
+  },
+  "NSE:106833225": {
+    "symbol": "CNL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T15:53:04.460Z"
+  },
+  "NSE:106833227": {
+    "symbol": "TRU",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T15:53:28.296Z"
+  },
+  "NSE:106833228": {
+    "symbol": "CNL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T15:54:12.753Z"
+  },
+  "NSE:106833230": {
+    "symbol": "CNL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T15:55:40.856Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/CREATIVE_28102026212526_Investor_Presentation_Q2_FY26-27.pdf": {
+    "symbol": "CNL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T15:56:39.634Z"
+  },
+  "NSE:106833232": {
+    "symbol": "TRU",
+    "materiality": "BOARD",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-28T15:58:26.133Z"
+  },
+  "NSE:106833233": {
+    "symbol": "METROPOLIS",
+    "materiality": "ROUTINE",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-28T15:59:40.974Z"
+  },
+  "NSE:106833535": {
+    "symbol": "BIOCON",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-29T03:17:46.560Z"
+  },
+  "NSE:106833562": {
+    "symbol": "JWL",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-29T03:33:04.898Z"
+  },
+  "NSE:106833561": {
+    "symbol": "RELIANCE",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-29T03:33:05.300Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/CEBBCO_29102026090204_reg30_order_receive.pdf": {
+    "symbol": "JWL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-29T03:33:47.400Z"
+  },
+  "NSE:106833564": {
+    "symbol": "JWL",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-29T03:36:14.724Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/CEBBCO_29102026090555_SEPRESSRELEASE_291026.pdf": {
+    "symbol": "JWL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-29T03:36:28.853Z"
+  },
+  "NSE:106833566": {
+    "symbol": "THOMASCOOK",
+    "materiality": "RATING",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-29T03:53:44.352Z"
+  },
+  "NSE:106833565": {
+    "symbol": "MANAKCOAT",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 85,
+    "at": "2026-10-29T03:53:44.832Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/MANAKCOAT_29102026092236_MCMILPRESSRELEASE300926.pdf": {
+    "symbol": "MANAKCOAT",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-29T03:56:09.403Z"
+  },
+  "NSE:106833567": {
+    "symbol": "MANAKCOAT",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-29T04:00:21.280Z"
+  },
+  "NSE:106833664": {
+    "symbol": "KUANTUM",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-29T04:40:42.863Z"
+  },
+  "NSE:106833671": {
+    "symbol": "COFORGE",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-29T04:44:47.673Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/COFORGE_29102026101428_IntimationofPressReleasellOctober292026.pdf": {
+    "symbol": "COFORGE",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-29T04:46:25.892Z"
+  },
+  "NSE:106833672": {
+    "symbol": "EMBDL",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-29T04:46:32.935Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/EMBDL_29102026101540_EDL_SE_Intimation_Acquisition_of_Embassy_Columbia_-_final.pdf": {
+    "symbol": "EMBDL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-29T04:48:11.143Z"
+  },
+  "NSE:106833673": {
+    "symbol": "SCHAEFFLER",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-29T04:48:16.099Z"
+  },
+  "NSE:106833674": {
+    "symbol": "SKMEGGPROD",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-29T04:48:42.404Z"
+  },
+  "NSE:106833689": {
+    "symbol": "SUDEEPPHRM",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-29T04:57:34.937Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/ANDHRSUGAR_29102026102705_TradingwindowofNSE.pdf": {
+    "symbol": "ANDHRSUGAR",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-29T04:57:57.465Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/PRIOR_INTIMATION_24157_WebXMLFile_20261029_102827490.xml": {
+    "symbol": "DIVIDEND",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "at": "2026-10-29T04:59:42.535Z"
+  },
+  "NSE:106833710": {
+    "symbol": "EMBDL",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "at": "2026-10-29T05:03:29.059Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/EMBDL_29102026103103_EDL_SE_Intimation_Acquisition_of_Embassy_Columbia_-_final.pdf": {
+    "symbol": "EMBDL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "at": "2026-10-29T05:04:12.634Z"
+  },
+  "NSE:106833712": {
+    "symbol": "MARUTI",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-29T05:20:55.245Z"
+  },
+  "NSE:106833713": {
+    "symbol": "DBL",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 88,
+    "at": "2026-10-29T05:23:00.933Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/DBL_29102026105210_IntimationPune_sd.pdf": {
+    "symbol": "DBL",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "at": "2026-10-29T05:23:21.485Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_PARA_B_14078_WebXMLFile_20261029_105615637.xml": {
+    "symbol": "DBL",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 88,
+    "at": "2026-10-29T05:27:53.411Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_PARA_B_14078_WebXMLFile_20261029_105521069.xml": {
+    "symbol": "DBL",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 88,
+    "at": "2026-10-29T05:27:57.905Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_PARA_B_14078_WebXMLFile_20261029_105603901.xml": {
+    "symbol": "DBL",
+    "materiality": "ORDER",
+    "prediction": "WATCH / AWAITING BURST",
+    "confidence": 60,
+    "at": "2026-10-29T05:28:02.898Z"
+  },
+  "NSE:106833730": {
+    "symbol": "GULFOILLUB",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-29T05:30:03.641Z"
+  },
+  "NSE:106833732": {
+    "symbol": "IMPAL",
+    "materiality": "RESULTS",
+    "prediction": "NEUTRAL / LOW MOMENTUM",
+    "confidence": 40,
+    "at": "2026-10-29T05:31:12.858Z"
+  },
+  "NSE:106833739": {
+    "symbol": "KSL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-29T05:36:17.333Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/KSL_29102026110540_Newspaper_Publication_Reg_30-Unudited_Results_30092026_KSL_.pdf": {
+    "symbol": "KSL",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-29T05:37:03.625Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/flair2016_29102026110355_Intimation_of_Earnings_Conference_Call_Q2_FY_26-27.pdf": {
+    "symbol": "FLAIR",
+    "materiality": "RESULTS",
+    "prediction": "NEUTRAL / LOW MOMENTUM",
+    "confidence": 40,
+    "at": "2026-10-29T05:37:08.068Z"
+  },
+  "NSE:106833741": {
+    "symbol": "KAMDHENU",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-29T05:37:36.012Z"
+  },
+  "NSE:106833737": {
+    "symbol": "VISL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-29T05:40:46.103Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/TRANSRAIL_29102026111339_IntimationearningcallUFRSept2026.pdf": {
+    "symbol": "TRANSRAILL",
+    "materiality": "ORDER",
+    "prediction": "NEUTRAL / LOW MOMENTUM",
+    "confidence": 40,
+    "at": "2026-10-29T05:45:09.655Z"
+  },
+  "NSE:106833750": {
+    "symbol": "CRAFTSMAN",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "at": "2026-10-29T05:50:13.743Z"
+  },
+  "NSE:106833747": {
+    "symbol": "DCMSHRIRAM",
+    "materiality": "OTHER",
+    "prediction": "NEUTRAL / WATCH",
+    "confidence": 50,
+    "at": "2026-10-29T05:50:14.104Z"
+  },
+  "NSE:106833745": {
+    "symbol": "MFSL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "at": "2026-10-29T05:50:14.492Z"
+  },
+  "NSE:106833790": {
+    "symbol": "INFOBEAN",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 146.13,
+    "volume": 79736,
+    "at": "2026-10-29T05:53:49.818Z"
+  },
+  "NSE:106833746": {
+    "symbol": "TRANSRAILL",
+    "skipped": true,
+    "reason": "low_volume_2902",
+    "at": "2026-10-29T05:53:49.818Z"
+  },
+  "NSE:106833791": {
+    "symbol": "RBA",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 92.72,
+    "volume": 135376,
+    "at": "2026-10-29T05:54:53.610Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/RBA_29102026112434_Finalupload.pdf": {
+    "symbol": "RBA",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 92.66,
+    "volume": 135405,
+    "at": "2026-10-29T05:55:25.291Z"
+  },
+  "NSE:106833801": {
+    "symbol": "LTF",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T06:00:43.553Z"
+  },
+  "NSE:106833800": {
+    "symbol": "HLEGLAS",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 420.05,
+    "volume": 36386,
+    "at": "2026-10-29T06:00:44.289Z"
+  },
+  "NSE:106833815": {
+    "symbol": "PRECWIRE",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 400.8,
+    "volume": 38514,
+    "at": "2026-10-29T06:11:52.277Z"
+  },
+  "NSE:106833812": {
+    "symbol": "YESBANK",
+    "skipped": true,
+    "reason": "penny_stock_price_15.46",
+    "at": "2026-10-29T06:11:52.277Z"
+  },
+  "NSE:106833805": {
+    "symbol": "YESBANK",
+    "skipped": true,
+    "reason": "penny_stock_price_15.46",
+    "at": "2026-10-29T06:11:52.277Z"
+  },
+  "NSE:106833804": {
+    "symbol": "SKMEGGPROD",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 202.41,
+    "volume": 25654,
+    "at": "2026-10-29T06:11:52.658Z"
+  },
+  "NSE:106833826": {
+    "symbol": "ABDL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 705.25,
+    "volume": 38541,
+    "at": "2026-10-29T06:21:48.481Z"
+  },
+  "NSE:106833821": {
+    "symbol": "SILVERTUC",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 125.5,
+    "volume": 239809,
+    "at": "2026-10-29T06:21:48.890Z"
+  },
+  "NSE:106833817": {
+    "symbol": "YESBANK",
+    "skipped": true,
+    "reason": "penny_stock_price_15.46",
+    "at": "2026-10-29T06:21:48.890Z"
+  },
+  "NSE:106833829": {
+    "symbol": "NITYAS",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 62.1,
+    "volume": 204616,
+    "at": "2026-10-29T06:23:20.432Z"
+  },
+  "NSE:106833832": {
+    "symbol": "ARKADE",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 107.3,
+    "volume": 135027,
+    "at": "2026-10-29T06:24:34.469Z"
+  },
+  "NSE:106833837": {
+    "symbol": "VARDHACRLC",
+    "skipped": true,
+    "reason": "low_volume_3691",
+    "at": "2026-10-29T06:27:38.285Z"
+  },
+  "NSE:106833834": {
+    "symbol": "CGCL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 232.63,
+    "volume": 959645,
+    "at": "2026-10-29T06:27:39.023Z"
+  },
+  "NSE:106833833": {
+    "symbol": "ACC",
+    "skipped": true,
+    "reason": "low_volume_21168",
+    "at": "2026-10-29T06:27:39.023Z"
+  },
+  "NSE:106833840": {
+    "symbol": "GKENERGY",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 105.43,
+    "volume": 90424,
+    "at": "2026-10-29T06:28:52.717Z"
+  },
+  "NSE:106833838": {
+    "symbol": "YASHO",
+    "skipped": true,
+    "reason": "low_volume_19113",
+    "at": "2026-10-29T06:28:52.717Z"
+  },
+  "NSE:106833841": {
+    "symbol": "SATIN",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 234.19,
+    "volume": 549625,
+    "at": "2026-10-29T06:29:11.519Z"
+  },
+  "NSE:106833842": {
+    "symbol": "RAILTEL",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 88,
+    "price": 227.3,
+    "volume": 64036,
+    "at": "2026-10-29T06:31:56.172Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/RAILTEL_29102026115935_Railtel_Order_Book_Company_Rep_291026.pdf": {
+    "symbol": "RAILTEL",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 226.5,
+    "volume": 64528,
+    "at": "2026-10-29T06:33:04.685Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_PARA_B_18826_WebXMLFile_20261029_120403029.xml": {
+    "symbol": "RAILTEL",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 226.65,
+    "volume": 65814,
+    "at": "2026-10-29T06:34:49.828Z"
+  },
+  "NSE:106833847": {
+    "symbol": "AGI",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 658.4,
+    "volume": 75373,
+    "at": "2026-10-29T06:38:16.264Z"
+  },
+  "NSE:106833849": {
+    "symbol": "AVANTEL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 136.56,
+    "volume": 191843,
+    "at": "2026-10-29T06:39:26.037Z"
+  },
+  "NSE:106833848": {
+    "symbol": "CHEMBONDCH",
+    "skipped": true,
+    "reason": "low_volume_2",
+    "at": "2026-10-29T06:39:26.037Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/CUBEINVIT_29102026120726_Intimation_SE_-_Investor_presentation.pdf": {
+    "symbol": "CUB",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 225.12,
+    "volume": 532328,
+    "at": "2026-10-29T06:41:20.177Z"
+  },
+  "NSE:106833853": {
+    "symbol": "AEROFLEX",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 572.65,
+    "volume": 1066152,
+    "at": "2026-10-29T06:42:53.687Z"
+  },
+  "NSE:106833852": {
+    "symbol": "VISL",
+    "skipped": true,
+    "reason": "penny_stock_price_25.71",
+    "at": "2026-10-29T06:42:53.687Z"
+  },
+  "NSE:106833858": {
+    "symbol": "DYCL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 332.65,
+    "volume": 92896,
+    "at": "2026-10-29T06:44:20.216Z"
+  },
+  "NSE:106833892": {
+    "symbol": "KSCL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 684.4,
+    "volume": 25409,
+    "at": "2026-10-29T06:48:48.003Z"
+  },
+  "NSE:106833891": {
+    "symbol": "AVANTEL",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T06:48:48.003Z"
+  },
+  "NSE:106833859": {
+    "symbol": "FUSION",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 134.22,
+    "volume": 95919,
+    "at": "2026-10-29T06:48:48.360Z"
+  },
+  "NSE:106833894": {
+    "symbol": "GAEL",
+    "materiality": "RATING",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 144.27,
+    "volume": 53858,
+    "at": "2026-10-29T06:48:56.771Z"
+  },
+  "NSE:106833906": {
+    "symbol": "CGPOWER",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 825.8,
+    "volume": 195776,
+    "at": "2026-10-29T06:53:18.879Z"
+  },
+  "NSE:106833897": {
+    "symbol": "NIBL",
+    "skipped": true,
+    "reason": "penny_stock_price_29.45",
+    "at": "2026-10-29T06:53:18.879Z"
+  },
+  "NSE:106833907": {
+    "symbol": "KSCL",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 684.9,
+    "volume": 25518,
+    "at": "2026-10-29T06:53:37.359Z"
+  },
+  "NSE:106833915": {
+    "symbol": "XPROINDIA",
+    "skipped": true,
+    "reason": "low_volume_5914",
+    "at": "2026-10-29T06:58:06.169Z"
+  },
+  "NSE:106833912": {
+    "symbol": "KIRLOSBROS",
+    "skipped": true,
+    "reason": "low_volume_12246",
+    "at": "2026-10-29T06:58:06.169Z"
+  },
+  "NSE:106833911": {
+    "symbol": "ATLASCYCLE",
+    "skipped": true,
+    "reason": "low_volume_9046",
+    "at": "2026-10-29T06:58:06.221Z"
+  },
+  "NSE:106833909": {
+    "symbol": "UNIONBANK",
+    "skipped": true,
+    "reason": "low_volume_14578",
+    "at": "2026-10-29T06:58:06.221Z"
+  },
+  "NSE:106833908": {
+    "symbol": "HEMIPROP",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 107,
+    "volume": 37240,
+    "at": "2026-10-29T06:58:06.900Z"
+  },
+  "NSE:106833917": {
+    "symbol": "KSCL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 684.6,
+    "volume": 25588,
+    "at": "2026-10-29T06:59:16.136Z"
+  },
+  "NSE:106833920": {
+    "symbol": "LINCOLN",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 517.5,
+    "volume": 193054,
+    "at": "2026-10-29T07:01:08.587Z"
+  },
+  "NSE:106833919": {
+    "symbol": "TMB",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T07:01:08.628Z"
+  },
+  "NSE:106833918": {
+    "symbol": "JSWHL",
+    "skipped": true,
+    "reason": "low_volume_1963",
+    "at": "2026-10-29T07:01:08.628Z"
+  },
+  "NSE:106833922": {
+    "symbol": "BAJAJCON",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 385.65,
+    "volume": 63157,
+    "at": "2026-10-29T07:02:36.982Z"
+  },
+  "NSE:106833924": {
+    "symbol": "POONAWALLA",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 435,
+    "volume": 851028,
+    "at": "2026-10-29T07:03:11.847Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/SBICPSL_29102026124002_SEFilingESOPOctober2019and2023Scheme.pdf": {
+    "symbol": "SBICARD",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 536,
+    "volume": 127230,
+    "at": "2026-10-29T07:12:43.545Z"
+  },
+  "NSE:106833941": {
+    "symbol": "BRIGADE",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 530.7,
+    "volume": 27981,
+    "at": "2026-10-29T07:13:27.932Z"
+  },
+  "NSE:106833940": {
+    "symbol": "SUMIT",
+    "skipped": true,
+    "reason": "low_volume_2389",
+    "at": "2026-10-29T07:13:27.981Z"
+  },
+  "NSE:106833939": {
+    "symbol": "SBICARD",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 535.9,
+    "volume": 128569,
+    "at": "2026-10-29T07:13:28.353Z"
+  },
+  "NSE:106833937": {
+    "symbol": "GTPL",
+    "skipped": true,
+    "reason": "low_volume_8924",
+    "at": "2026-10-29T07:13:28.407Z"
+  },
+  "NSE:106833934": {
+    "symbol": "NEULANDLAB",
+    "skipped": true,
+    "reason": "low_volume_5938",
+    "at": "2026-10-29T07:13:28.407Z"
+  },
+  "NSE:106833942": {
+    "symbol": "RADICO",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 4222,
+    "volume": 63685,
+    "at": "2026-10-29T07:13:45.327Z"
+  },
+  "NSE:106833945": {
+    "symbol": "ONMOBILE",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 50.28,
+    "volume": 121283,
+    "at": "2026-10-29T07:15:20.662Z"
+  },
+  "NSE:106833957": {
+    "symbol": "BRIGADE",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 529.95,
+    "volume": 28575,
+    "at": "2026-10-29T07:17:21.847Z"
+  },
+  "NSE:106833958": {
+    "symbol": "JGCHEM",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 571,
+    "volume": 62048,
+    "at": "2026-10-29T07:17:29.717Z"
+  },
+  "NSE:106833960": {
+    "symbol": "MENONBE",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 280.6,
+    "volume": 221499,
+    "at": "2026-10-29T07:18:04.668Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/BRIGADE_29102026124307_OutcomeofNRCMeeting29102026.pdf": {
+    "symbol": "BRIGADE",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 530,
+    "volume": 28703,
+    "at": "2026-10-29T07:20:49.828Z"
+  },
+  "NSE:106833966": {
+    "symbol": "ROLEXRINGS",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 169.03,
+    "volume": 319513,
+    "at": "2026-10-29T07:20:57.579Z"
+  },
+  "NSE:106833965": {
+    "symbol": "PVSL",
+    "skipped": true,
+    "reason": "low_volume_3840",
+    "at": "2026-10-29T07:20:57.631Z"
+  },
+  "NSE:106833964": {
+    "symbol": "SHYAMTEL",
+    "skipped": true,
+    "reason": "penny_stock_price_11.35",
+    "at": "2026-10-29T07:20:57.685Z"
+  },
+  "NSE:106833961": {
+    "symbol": "CENTENKA",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 477.25,
+    "volume": 28746,
+    "at": "2026-10-29T07:20:58.068Z"
+  },
+  "NSE:106833968": {
+    "symbol": "UNITEDPOLY",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 53.79,
+    "volume": 274487,
+    "at": "2026-10-29T07:21:52.257Z"
+  },
+  "NSE:106833969": {
+    "symbol": "KPRMILL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 1074.3,
+    "volume": 55586,
+    "at": "2026-10-29T07:22:27.375Z"
+  },
+  "NSE:106833974": {
+    "symbol": "MASFIN",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 252.5,
+    "volume": 33306,
+    "at": "2026-10-29T07:25:35.497Z"
+  },
+  "NSE:106833899": {
+    "symbol": "IIFLCAPS",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 347.5,
+    "volume": 507302,
+    "at": "2026-10-29T07:27:45.412Z"
+  },
+  "NSE:106833983": {
+    "symbol": "NAUKRI",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 1167.3,
+    "volume": 185410,
+    "at": "2026-10-29T07:29:37.714Z"
+  },
+  "NSE:106833980": {
+    "symbol": "KPIL",
+    "skipped": true,
+    "reason": "low_volume_24131",
+    "at": "2026-10-29T07:29:37.714Z"
+  },
+  "NSE:106833979": {
+    "symbol": "IVC",
+    "skipped": true,
+    "reason": "penny_stock_price_7.54",
+    "at": "2026-10-29T07:29:37.768Z"
+  },
+  "NSE:106833977": {
+    "symbol": "GOKULAGRO",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 214.13,
+    "volume": 260199,
+    "at": "2026-10-29T07:29:38.137Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/PRIOR_INTIMATION_910_WebXMLFile_20261029_130005012.xml": {
+    "symbol": "PRECWIRE",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 401.5,
+    "volume": 59075,
+    "at": "2026-10-29T07:30:55.881Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/PRIOR_INTIMATION_910_WebXMLFile_20261029_130201511.xml": {
+    "symbol": "PRECWIRE",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 401.1,
+    "volume": 59153,
+    "at": "2026-10-29T07:32:45.773Z"
+  },
+  "NSE:106833993": {
+    "symbol": "JAGSNPHARM",
+    "materiality": "ROUTINE",
+    "prediction": "BUY / GO UP",
+    "confidence": 88,
+    "price": 231.3,
+    "volume": 59202,
+    "at": "2026-10-29T07:33:05.952Z"
+  },
+  "NSE:106833991": {
+    "symbol": "NBCC",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T07:33:06.042Z"
+  },
+  "NSE:106833990": {
+    "symbol": "JETFREIGHT",
+    "skipped": true,
+    "reason": "penny_stock_price_18.59",
+    "at": "2026-10-29T07:33:06.095Z"
+  },
+  "NSE:106833988": {
+    "symbol": "SURAJLTD",
+    "skipped": true,
+    "reason": "low_volume_2377",
+    "at": "2026-10-29T07:33:06.152Z"
+  },
+  "NSE:106833997": {
+    "symbol": "VGUARD",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 274.15,
+    "volume": 113138,
+    "at": "2026-10-29T07:33:48.921Z"
+  },
+  "NSE:106833999": {
+    "symbol": "VGUARD",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T07:33:48.922Z"
+  },
+  "NSE:106833998": {
+    "symbol": "VGUARD",
+    "materiality": "MANAGEMENT",
+    "prediction": "BUY / GO UP",
+    "confidence": 70,
+    "price": 273.2,
+    "volume": 113145,
+    "at": "2026-10-29T07:33:49.313Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/VGUARD4321_29102026130139_Intimation.pdf": {
+    "symbol": "VGUARD",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 272,
+    "volume": 117608,
+    "at": "2026-10-29T07:34:36.441Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/VGUARD4321_29102026130035_Intimation.pdf": {
+    "symbol": "VGUARD",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 272.9,
+    "volume": 117666,
+    "at": "2026-10-29T07:34:43.448Z"
+  },
+  "NSE:106834004": {
+    "symbol": "TARACHAND",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 45.79,
+    "volume": 35542,
+    "at": "2026-10-29T07:37:31.575Z"
+  },
+  "NSE:106834003": {
+    "symbol": "MATRIMONY",
+    "skipped": true,
+    "reason": "low_volume_4807",
+    "at": "2026-10-29T07:37:31.681Z"
+  },
+  "NSE:106834001": {
+    "symbol": "STLTECH",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T07:37:31.782Z"
+  },
+  "NSE:106834000": {
+    "symbol": "BIGBLOC",
+    "skipped": true,
+    "reason": "low_volume_19300",
+    "at": "2026-10-29T07:37:31.860Z"
+  },
+  "NSE:106834010": {
+    "symbol": "FDC",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T07:39:14.578Z"
+  },
+  "NSE:106834009": {
+    "symbol": "SURAJLTD",
+    "skipped": true,
+    "reason": "low_volume_2380",
+    "at": "2026-10-29T07:39:14.741Z"
+  },
+  "NSE:106834008": {
+    "symbol": "VOLTAMP",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 9966,
+    "volume": 32895,
+    "at": "2026-10-29T07:39:15.482Z"
+  },
+  "NSE:106834007": {
+    "symbol": "PFC",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T07:39:15.483Z"
+  },
+  "NSE:106834006": {
+    "symbol": "ASHIMASYN",
+    "skipped": true,
+    "reason": "penny_stock_price_14.17",
+    "at": "2026-10-29T07:39:15.544Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/FDC_29102026130821_Company_Intimation_PA_signed.pdf": {
+    "symbol": "FDC",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 383.05,
+    "volume": 60455,
+    "at": "2026-10-29T07:40:29.662Z"
+  },
+  "NSE:106834013": {
+    "symbol": "VGUARD",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 287,
+    "volume": 180639,
+    "at": "2026-10-29T07:41:20.052Z"
+  },
+  "NSE:106834012": {
+    "symbol": "KREBSBIO",
+    "skipped": true,
+    "reason": "low_volume_5569",
+    "at": "2026-10-29T07:41:20.124Z"
+  },
+  "NSE:106834011": {
+    "symbol": "PVSL",
+    "skipped": true,
+    "reason": "low_volume_4241",
+    "at": "2026-10-29T07:41:20.172Z"
+  },
+  "NSE:106834014": {
+    "symbol": "ESAFSFB",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 43.2,
+    "volume": 77610,
+    "at": "2026-10-29T07:41:38.825Z"
+  },
+  "NSE:106834015": {
+    "symbol": "PINELABS",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 162.75,
+    "volume": 743914,
+    "at": "2026-10-29T07:41:39.956Z"
+  },
+  "NSE:106834019": {
+    "symbol": "PNCINFRA",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 134.32,
+    "volume": 112095,
+    "at": "2026-10-29T07:42:46.946Z"
+  },
+  "NSE:106834018": {
+    "symbol": "GENUSPAPER",
+    "skipped": true,
+    "reason": "penny_stock_price_11.4",
+    "at": "2026-10-29T07:42:47.001Z"
+  },
+  "NSE:106834017": {
+    "symbol": "JSWENERGY",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T07:42:47.002Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/VGUARD4321_29102026131036_Intimation.pdf": {
+    "symbol": "VGUARD",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 283.1,
+    "volume": 191671,
+    "at": "2026-10-29T07:42:50.907Z"
+  },
+  "NSE:106834021": {
+    "symbol": "ANANTRAJ",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 457.2,
+    "volume": 198009,
+    "at": "2026-10-29T07:44:27.519Z"
+  },
+  "NSE:106834020": {
+    "symbol": "BIKAJI",
+    "skipped": true,
+    "reason": "low_volume_12191",
+    "at": "2026-10-29T07:44:27.519Z"
+  },
+  "NSE:106834023": {
+    "symbol": "PARAS",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 1287,
+    "volume": 72648,
+    "at": "2026-10-29T07:45:54.871Z"
+  },
+  "NSE:106834024": {
+    "symbol": "GSPLTRANS",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 116.44,
+    "volume": 284944,
+    "at": "2026-10-29T07:47:13.998Z"
+  },
+  "NSE:106834029": {
+    "symbol": "PINELABS",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 168.93,
+    "volume": 907158,
+    "at": "2026-10-29T07:52:34.562Z"
+  },
+  "NSE:106834027": {
+    "symbol": "PRIVISCL",
+    "skipped": true,
+    "reason": "low_volume_20878",
+    "at": "2026-10-29T07:52:34.563Z"
+  },
+  "NSE:106834032": {
+    "symbol": "BAJAJELEC",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 286.6,
+    "volume": 118521,
+    "at": "2026-10-29T07:55:04.111Z"
+  },
+  "NSE:106834031": {
+    "symbol": "BLUEJET",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 506,
+    "volume": 41967,
+    "at": "2026-10-29T07:55:04.507Z"
+  },
+  "NSE:106834034": {
+    "symbol": "PINELABS",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 166.58,
+    "volume": 943887,
+    "at": "2026-10-29T07:55:22.865Z"
+  },
+  "NSE:106834037": {
+    "symbol": "CONCOR",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 418.65,
+    "volume": 383808,
+    "at": "2026-10-29T07:56:09.984Z"
+  },
+  "NSE:106834040": {
+    "symbol": "VOLTAMP",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 10165,
+    "volume": 115051,
+    "at": "2026-10-29T08:00:32.534Z"
+  },
+  "NSE:106834039": {
+    "symbol": "SAMBHV",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 161.23,
+    "volume": 345803,
+    "at": "2026-10-29T08:00:32.893Z"
+  },
+  "NSE:106834038": {
+    "symbol": "SYMPHONY",
+    "skipped": true,
+    "reason": "low_volume_18950",
+    "at": "2026-10-29T08:00:32.893Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/PINELABS_29102026132211_Final_signed.pdf": {
+    "symbol": "PINELABS",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 88,
+    "price": 167.19,
+    "volume": 1017314,
+    "at": "2026-10-29T08:01:01.424Z"
+  },
+  "NSE:106834042": {
+    "symbol": "CONCOR",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 419.9,
+    "volume": 395682,
+    "at": "2026-10-29T08:01:33.309Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/CONCOR_29102026133111_CONCOR_SE_291026_BLSS.pdf": {
+    "symbol": "CONCOR",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 88,
+    "price": 420.15,
+    "volume": 396499,
+    "at": "2026-10-29T08:02:01.729Z"
+  },
+  "NSE:106834041": {
+    "symbol": "SHILPAMED",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 929.9,
+    "volume": 55385,
+    "at": "2026-10-29T08:02:16.215Z"
+  },
+  "NSE:106834047": {
+    "symbol": "SYMPHONY",
+    "skipped": true,
+    "reason": "low_volume_18950",
+    "at": "2026-10-29T08:04:20.497Z"
+  },
+  "NSE:106834044": {
+    "symbol": "PVSL",
+    "skipped": true,
+    "reason": "low_volume_4241",
+    "at": "2026-10-29T08:04:20.546Z"
+  },
+  "NSE:106834043": {
+    "symbol": "AARTIPHARM",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 907.1,
+    "volume": 283010,
+    "at": "2026-10-29T08:04:21.346Z"
+  },
+  "NSE:106834049": {
+    "symbol": "ADANIENT",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 2599.7,
+    "volume": 255820,
+    "at": "2026-10-29T08:05:21.817Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_PARA_B_1601_WebXMLFile_20261029_133502956.xml": {
+    "symbol": "CONCOR",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 88,
+    "price": 422,
+    "volume": 412197,
+    "at": "2026-10-29T08:06:01.784Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_PARA_B_1601_WebXMLFile_20261029_133355992.xml": {
+    "symbol": "CONCOR",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 88,
+    "price": 421.85,
+    "volume": 413707,
+    "at": "2026-10-29T08:06:06.421Z"
+  },
+  "NSE:106834051": {
+    "symbol": "PRIVISCL",
+    "materiality": "CAPITAL",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 3505,
+    "volume": 28733,
+    "at": "2026-10-29T08:06:17.680Z"
+  },
+  "NSE:106834050": {
+    "symbol": "BANARBEADS",
+    "skipped": true,
+    "reason": "low_volume_1194",
+    "at": "2026-10-29T08:06:17.726Z"
+  },
+  "NSE:106834052": {
+    "symbol": "ADANIENT",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 2598,
+    "volume": 256598,
+    "at": "2026-10-29T08:06:21.509Z"
+  },
+  "NSE:106834056": {
+    "symbol": "TEXRAIL",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 105.01,
+    "volume": 2881726,
+    "at": "2026-10-29T08:08:50.612Z"
+  },
+  "NSE:106834054": {
+    "symbol": "IIFLCAPS",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T08:08:50.612Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/TEXRAIL_29102026133824_ORDERMINISTRYOFRAILWAYS29102026SIGNED.pdf": {
+    "symbol": "TEXRAIL",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 105.1,
+    "volume": 2995863,
+    "at": "2026-10-29T08:11:07.759Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/IIFLSEC_29102026133916_SE_Intimation.pdf": {
+    "symbol": "IIFL",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 559.3,
+    "volume": 145356,
+    "at": "2026-10-29T08:11:12.470Z"
+  },
+  "NSE:106834067": {
+    "symbol": "APARINDS",
+    "skipped": true,
+    "reason": "low_volume_16119",
+    "at": "2026-10-29T08:14:32.180Z"
+  },
+  "NSE:106834066": {
+    "symbol": "SAMBHV",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T08:14:32.182Z"
+  },
+  "NSE:106834065": {
+    "symbol": "PRIVISCL",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 3500.9,
+    "volume": 30724,
+    "at": "2026-10-29T08:14:32.940Z"
+  },
+  "NSE:106834064": {
+    "symbol": "BHARTIARTL",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T08:14:32.941Z"
+  },
+  "NSE:106834063": {
+    "symbol": "NILKAMAL",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T08:14:32.941Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/FAIRCHEMDP_29102026134304_LettertoBSEandNSEOutcomeofBMQ2.pdf": {
+    "symbol": "PRIVISCL",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 3502.3,
+    "volume": 30788,
+    "at": "2026-10-29T08:14:49.281Z"
+  },
+  "NSE:106834069": {
+    "symbol": "ORBTEXP",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 257.75,
+    "volume": 92621,
+    "at": "2026-10-29T08:15:11.847Z"
+  },
+  "NSE:106834076": {
+    "symbol": "MANINFRA",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 109.6,
+    "volume": 403390,
+    "at": "2026-10-29T08:22:33.319Z"
+  },
+  "NSE:106834075": {
+    "symbol": "SENORES",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T08:22:33.319Z"
+  },
+  "NSE:106834074": {
+    "symbol": "SHADOWFAX",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T08:22:33.392Z"
+  },
+  "NSE:106834073": {
+    "symbol": "APARINDS",
+    "skipped": true,
+    "reason": "low_volume_18740",
+    "at": "2026-10-29T08:22:33.392Z"
+  },
+  "NSE:106834070": {
+    "symbol": "APARINDS",
+    "skipped": true,
+    "reason": "low_volume_18740",
+    "at": "2026-10-29T08:22:33.393Z"
+  },
+  "NSE:106834078": {
+    "symbol": "SENORES",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 1249.3,
+    "volume": 37599,
+    "at": "2026-10-29T08:27:38.340Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/SENORES_29102026135704_Intimation_of_capacity_expansion.pdf": {
+    "symbol": "SENORES",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 1252.7,
+    "volume": 41900,
+    "at": "2026-10-29T08:29:29.632Z"
+  },
+  "NSE:106834084": {
+    "symbol": "MANINFRA",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 110.51,
+    "volume": 450009,
+    "at": "2026-10-29T08:32:48.525Z"
+  },
+  "NSE:106834083": {
+    "symbol": "APARINDS",
+    "skipped": true,
+    "reason": "low_volume_21851",
+    "at": "2026-10-29T08:32:48.526Z"
+  },
+  "NSE:106834080": {
+    "symbol": "APARINDS",
+    "skipped": true,
+    "reason": "low_volume_21853",
+    "at": "2026-10-29T08:32:48.583Z"
+  },
+  "NSE:106834079": {
+    "symbol": "RPEL",
+    "skipped": true,
+    "reason": "low_volume_12619",
+    "at": "2026-10-29T08:32:48.583Z"
+  },
+  "NSE:106834087": {
+    "symbol": "ASIANPAINT",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 2244.7,
+    "volume": 210016,
+    "at": "2026-10-29T08:34:53.907Z"
+  },
+  "NSE:106834085": {
+    "symbol": "TIPSFILMS",
+    "skipped": true,
+    "reason": "low_volume_5941",
+    "at": "2026-10-29T08:34:53.951Z"
+  },
+  "NSE:106834088": {
+    "symbol": "SENORES",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 1296.9,
+    "volume": 49743,
+    "at": "2026-10-29T08:35:36.723Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_15479_WebXMLFile_20261029_140434821.xml": {
+    "symbol": "ICICIGI",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 1564.4,
+    "volume": 119246,
+    "at": "2026-10-29T08:35:55.678Z"
+  },
+  "NSE:106834090": {
+    "symbol": "ASIANPAINT",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 2251.1,
+    "volume": 216582,
+    "at": "2026-10-29T08:38:06.177Z"
+  },
+  "NSE:106834089": {
+    "symbol": "BANARBEADS",
+    "skipped": true,
+    "reason": "low_volume_4899",
+    "at": "2026-10-29T08:38:06.217Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/ASIANPAINT_29102026140642_OutcomeofBM29102026signed.pdf": {
+    "symbol": "RELTD",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 138.22,
+    "volume": 845607,
+    "at": "2026-10-29T08:38:41.080Z"
+  },
+  "NSE:106834094": {
+    "symbol": "ATUL",
+    "skipped": true,
+    "reason": "low_volume_13331",
+    "at": "2026-10-29T08:39:36.106Z"
+  },
+  "NSE:106834093": {
+    "symbol": "RBLBANK",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 351.55,
+    "volume": 194103,
+    "at": "2026-10-29T08:39:36.986Z"
+  },
+  "NSE:106834092": {
+    "symbol": "BANARBEADS",
+    "skipped": true,
+    "reason": "low_volume_4899",
+    "at": "2026-10-29T08:39:37.038Z"
+  },
+  "NSE:106834091": {
+    "symbol": "LORDSCHLO",
+    "skipped": true,
+    "reason": "low_volume_1158",
+    "at": "2026-10-29T08:39:37.090Z"
+  },
+  "NSE:106834095": {
+    "symbol": "SENORES",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 1283.6,
+    "volume": 53997,
+    "at": "2026-10-29T08:39:46.639Z"
+  },
+  "NSE:106834096": {
+    "symbol": "ASIANPAINT",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 88,
+    "price": 2265,
+    "volume": 222086,
+    "at": "2026-10-29T08:40:31.310Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/ASIANPAINT_29102026140936_OutcomeofBM29102026signed.pdf": {
+    "symbol": "RELTD",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 138.68,
+    "volume": 845980,
+    "at": "2026-10-29T08:41:26.262Z"
+  },
+  "NSE:106834097": {
+    "symbol": "MANINFRA",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 110.71,
+    "volume": 461996,
+    "at": "2026-10-29T08:41:46.079Z"
+  },
+  "NSE:106834098": {
+    "symbol": "ASIANPAINT",
+    "materiality": "CAPITAL",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 2239.8,
+    "volume": 226307,
+    "at": "2026-10-29T08:42:45.285Z"
+  },
+  "NSE:106834099": {
+    "symbol": "CAPILLARY",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 525.65,
+    "volume": 54775,
+    "at": "2026-10-29T08:43:39.883Z"
+  },
+  "NSE:106834100": {
+    "symbol": "APARINDS",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 15714,
+    "volume": 25136,
+    "at": "2026-10-29T08:43:48.775Z"
+  },
+  "NSE:106834102": {
+    "symbol": "ASIANPAINT",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 2255.2,
+    "volume": 230751,
+    "at": "2026-10-29T08:44:54.232Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/ASIANPAINT_29102026141215_OutcomeofBM29102026signed.pdf": {
+    "symbol": "RELTD",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 138.68,
+    "volume": 845980,
+    "at": "2026-10-29T08:45:04.769Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/kunjalparekh_29102026141046_MICL.pdf": {
+    "symbol": "MANINFRA",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 110.64,
+    "volume": 463223,
+    "at": "2026-10-29T08:45:09.330Z"
+  },
+  "NSE:106834104": {
+    "symbol": "KAPSTON",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 501.2,
+    "volume": 31806,
+    "at": "2026-10-29T08:46:30.100Z"
+  },
+  "NSE:106834105": {
+    "symbol": "GRPLTD",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 1860.8,
+    "volume": 31561,
+    "at": "2026-10-29T08:47:12.979Z"
+  },
+  "NSE:106834106": {
+    "symbol": "APARINDS",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 15461,
+    "volume": 25924,
+    "at": "2026-10-29T08:47:33.478Z"
+  },
+  "NSE:106834117": {
+    "symbol": "SHADOWFAX",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T08:53:42.015Z"
+  },
+  "NSE:106834116": {
+    "symbol": "BLACKBUCK",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 558.6,
+    "volume": 114263,
+    "at": "2026-10-29T08:53:44.168Z"
+  },
+  "NSE:106834114": {
+    "symbol": "MAXIND",
+    "skipped": true,
+    "reason": "low_volume_10765",
+    "at": "2026-10-29T08:53:44.341Z"
+  },
+  "NSE:106834113": {
+    "symbol": "GRINDWELL",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 1914.5,
+    "volume": 144438,
+    "at": "2026-10-29T08:53:45.041Z"
+  },
+  "NSE:106834109": {
+    "symbol": "GRINDWELL",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T08:53:45.240Z"
+  },
+  "NSE:106834124": {
+    "symbol": "HONASA",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 448.5,
+    "volume": 87887,
+    "at": "2026-10-29T08:59:04.159Z"
+  },
+  "NSE:106834118": {
+    "symbol": "AMBUJACEM",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 352.4,
+    "volume": 1204039,
+    "at": "2026-10-29T08:59:04.972Z"
+  },
+  "NSE:106834125": {
+    "symbol": "AMBUJACEM",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 353.5,
+    "volume": 1210454,
+    "at": "2026-10-29T08:59:32.467Z"
+  },
+  "NSE:106834123": {
+    "symbol": "IDBI",
+    "skipped": true,
+    "reason": "low_volume_2003",
+    "at": "2026-10-29T08:59:32.467Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/AMBUJACEM_29102026142909_ACL_Results_29102926.pdf": {
+    "symbol": "AMBUJACEM",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 88,
+    "price": 355.4,
+    "volume": 1211734,
+    "at": "2026-10-29T08:59:45.110Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/HONASA16_29102026142722_IntimationofInvestorConferenceCall_S.pdf": {
+    "symbol": "HONASA",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 448.7,
+    "volume": 87984,
+    "at": "2026-10-29T08:59:49.711Z"
+  },
+  "NSE:106834127": {
+    "symbol": "GKENERGY",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 99.03,
+    "volume": 347839,
+    "at": "2026-10-29T09:00:00.425Z"
+  },
+  "NSE:106834126": {
+    "symbol": "BANARBEADS",
+    "skipped": true,
+    "reason": "low_volume_2621",
+    "at": "2026-10-29T09:00:00.425Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/GKENERGY_29102026142834_intimation_sd.pdf": {
+    "symbol": "GKENERGY",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 99,
+    "volume": 347905,
+    "at": "2026-10-29T09:00:41.041Z"
+  },
+  "NSE:106834128": {
+    "symbol": "WELCORP",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 2491.8,
+    "volume": 692496,
+    "at": "2026-10-29T09:01:56.564Z"
+  },
+  "NSE:106834130": {
+    "symbol": "DELTACORP",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 75.12,
+    "volume": 3447235,
+    "at": "2026-10-29T09:02:39.680Z"
+  },
+  "NSE:106834129": {
+    "symbol": "BLACKBUCK",
+    "skipped": true,
+    "reason": "low_volume_10241",
+    "at": "2026-10-29T09:02:39.680Z"
+  },
+  "NSE:106834134": {
+    "symbol": "VNL",
+    "skipped": true,
+    "reason": "low_volume_16925",
+    "at": "2026-10-29T09:05:28.051Z"
+  },
+  "NSE:106834135": {
+    "symbol": "HEIDELBERG",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 121.19,
+    "volume": 290507,
+    "at": "2026-10-29T09:05:29.041Z"
+  },
+  "NSE:106834133": {
+    "symbol": "ACE",
+    "skipped": true,
+    "reason": "low_volume_4387",
+    "at": "2026-10-29T09:05:29.041Z"
+  },
+  "NSE:106834131": {
+    "symbol": "HINDALCO",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 887.25,
+    "volume": 35948,
+    "at": "2026-10-29T09:05:29.502Z"
+  },
+  "NSE:106834137": {
+    "symbol": "AMBUJACEM",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 354.95,
+    "volume": 290782,
+    "at": "2026-10-29T09:05:54.563Z"
+  },
+  "NSE:106834136": {
+    "symbol": "ARKADE",
+    "skipped": true,
+    "reason": "low_volume_2491",
+    "at": "2026-10-29T09:05:54.563Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/AMBUJACEM_29102026143523_ACL_MediaRelease.pdf": {
+    "symbol": "AMBUJACEM",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 354.95,
+    "volume": 308589,
+    "at": "2026-10-29T09:07:00.116Z"
+  },
+  "NSE:106834144": {
+    "symbol": "WELCORP",
+    "skipped": true,
+    "reason": "low_volume_9182",
+    "at": "2026-10-29T09:08:55.963Z"
+  },
+  "NSE:106834142": {
+    "symbol": "AMBUJACEM",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 353.75,
+    "volume": 363731,
+    "at": "2026-10-29T09:08:56.676Z"
+  },
+  "NSE:106834139": {
+    "symbol": "WELCORP",
+    "skipped": true,
+    "reason": "low_volume_9182",
+    "at": "2026-10-29T09:08:56.676Z"
+  },
+  "NSE:106834140": {
+    "symbol": "WELCORP",
+    "skipped": true,
+    "reason": "low_volume_9182",
+    "at": "2026-10-29T09:08:56.676Z"
+  },
+  "NSE:106834146": {
+    "symbol": "ARDEE",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 43.45,
+    "volume": 909034,
+    "at": "2026-10-29T09:09:48.774Z"
+  },
+  "NSE:106834150": {
+    "symbol": "EDELWEISS",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 126.2,
+    "volume": 25518,
+    "at": "2026-10-29T09:11:50.057Z"
+  },
+  "NSE:106834149": {
+    "symbol": "WHEELS",
+    "skipped": true,
+    "reason": "low_volume_133",
+    "at": "2026-10-29T09:11:50.057Z"
+  },
+  "NSE:106834148": {
+    "symbol": "IONEXCHANG",
+    "skipped": true,
+    "reason": "low_volume_2705",
+    "at": "2026-10-29T09:11:50.057Z"
+  },
+  "NSE:106834152": {
+    "symbol": "GREAVESCOT",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 185,
+    "volume": 46183,
+    "at": "2026-10-29T09:12:15.901Z"
+  },
+  "NSE:106834154": {
+    "symbol": "BHEL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 401.05,
+    "volume": 63875,
+    "at": "2026-10-29T09:12:42.173Z"
+  },
+  "NSE:106834160": {
+    "symbol": "DWARKESH",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 44.07,
+    "volume": 6257614,
+    "at": "2026-10-29T09:14:26.129Z"
+  },
+  "NSE:106834159": {
+    "symbol": "HEIDELBERG",
+    "skipped": true,
+    "reason": "low_volume_2943",
+    "at": "2026-10-29T09:14:26.129Z"
+  },
+  "NSE:106834157": {
+    "symbol": "WHEELS",
+    "skipped": true,
+    "reason": "low_volume_5210",
+    "at": "2026-10-29T09:14:26.129Z"
+  },
+  "NSE:106834158": {
+    "symbol": "NUVOCO",
+    "skipped": true,
+    "reason": "low_volume_529",
+    "at": "2026-10-29T09:14:26.129Z"
+  },
+  "NSE:106834156": {
+    "symbol": "WELCORP",
+    "skipped": true,
+    "reason": "low_volume_16118",
+    "at": "2026-10-29T09:14:26.129Z"
+  },
+  "NSE:106834165": {
+    "symbol": "SENORES",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 1245,
+    "volume": 53789,
+    "at": "2026-10-29T09:17:58.737Z"
+  },
+  "NSE:106834163": {
+    "symbol": "LTFOODS",
+    "skipped": true,
+    "reason": "low_volume_14937",
+    "at": "2026-10-29T09:17:58.738Z"
+  },
+  "NSE:106834166": {
+    "symbol": "DODLA",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 968.9,
+    "volume": 51384,
+    "at": "2026-10-29T09:19:11.504Z"
+  },
+  "NSE:106834171": {
+    "symbol": "EQUITASBNK",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 64.9,
+    "volume": 4678462,
+    "at": "2026-10-29T09:21:49.957Z"
+  },
+  "NSE:106834178": {
+    "symbol": "WELCORP",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 2521.8,
+    "volume": 25094,
+    "at": "2026-10-29T09:24:44.875Z"
+  },
+  "NSE:106834174": {
+    "symbol": "JETFREIGHT",
+    "skipped": true,
+    "reason": "penny_stock_price_18.78",
+    "at": "2026-10-29T09:24:44.876Z"
+  },
+  "NSE:106834173": {
+    "symbol": "ACC",
+    "skipped": true,
+    "reason": "low_volume_15257",
+    "at": "2026-10-29T09:24:44.876Z"
+  },
+  "NSE:106834184": {
+    "symbol": "LAURUSLABS",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T09:26:01.646Z"
+  },
+  "NSE:106834183": {
+    "symbol": "MANINFRA",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T09:26:01.646Z"
+  },
+  "NSE:106834181": {
+    "symbol": "SMARTLINK",
+    "skipped": true,
+    "reason": "low_volume_12739",
+    "at": "2026-10-29T09:26:01.738Z"
+  },
+  "NSE:106834182": {
+    "symbol": "BLACKBUCK",
+    "skipped": true,
+    "reason": "low_volume_22807",
+    "at": "2026-10-29T09:26:01.738Z"
+  },
+  "NSE:106834179": {
+    "symbol": "SHADOWFAX",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 295,
+    "volume": 115076,
+    "at": "2026-10-29T09:26:02.613Z"
+  },
+  "NSE:106834193": {
+    "symbol": "QUICKHEAL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 137.3,
+    "volume": 75199,
+    "at": "2026-10-29T09:28:04.944Z"
+  },
+  "NSE:106834192": {
+    "symbol": "CGCL",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T09:28:04.945Z"
+  },
+  "NSE:106834187": {
+    "symbol": "SYMPHONY",
+    "skipped": true,
+    "reason": "low_volume_16569",
+    "at": "2026-10-29T09:28:04.945Z"
+  },
+  "NSE:106834186": {
+    "symbol": "SOUTHBANK",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T09:28:05.013Z"
+  },
+  "NSE:106834196": {
+    "symbol": "INDSWFTLAB",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 88,
+    "price": 385.7,
+    "volume": 26942,
+    "at": "2026-10-29T09:29:16.583Z"
+  },
+  "NSE:106834195": {
+    "symbol": "SETUINFRA",
+    "skipped": true,
+    "reason": "penny_stock_price_0.62",
+    "at": "2026-10-29T09:29:16.750Z"
+  },
+  "NSE:106834198": {
+    "symbol": "MANINFRA",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 110.4,
+    "volume": 73472,
+    "at": "2026-10-29T09:30:09.055Z"
+  },
+  "NSE:106834200": {
+    "symbol": "TENNIND",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 429.6,
+    "volume": 883705,
+    "at": "2026-10-29T09:30:30.645Z"
+  },
+  "NSE:106834180": {
+    "symbol": "MACPOWER",
+    "skipped": true,
+    "reason": "low_volume_3589",
+    "at": "2026-10-29T09:30:30.747Z"
+  },
+  "NSE:106834201": {
+    "symbol": "EQUITASBNK",
+    "materiality": "MANAGEMENT",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "price": 67.99,
+    "volume": 13886362,
+    "at": "2026-10-29T09:31:03.066Z"
+  },
+  "NSE:106834205": {
+    "symbol": "LAURUSLABS",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 2204.2,
+    "volume": 55535,
+    "at": "2026-10-29T09:32:07.443Z"
+  },
+  "NSE:106834203": {
+    "symbol": "ARVINDFASN",
+    "skipped": true,
+    "reason": "low_volume_2353",
+    "at": "2026-10-29T09:32:07.444Z"
+  },
+  "NSE:106834202": {
+    "symbol": "ROUTE",
+    "skipped": true,
+    "reason": "low_volume_21404",
+    "at": "2026-10-29T09:32:07.444Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/SOUTHBANK_29102026145504_SD_STT_BRANCHOPENING_29OCT2026.pdf": {
+    "symbol": "INDIANB",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 861.5,
+    "volume": 99427,
+    "at": "2026-10-29T09:32:54.326Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/EQUITASBNK_29102026150035_KMPresignationfinal.pdf": {
+    "symbol": "EQUITASBNK",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 64.99,
+    "volume": 16124882,
+    "at": "2026-10-29T09:33:09.458Z"
+  },
+  "NSE:106834213": {
+    "symbol": "DWARKESH",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 43.2,
+    "volume": 654708,
+    "at": "2026-10-29T09:34:11.298Z"
+  },
+  "NSE:106834211": {
+    "symbol": "PNBHOUSING",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 1110,
+    "volume": 57770,
+    "at": "2026-10-29T09:34:11.741Z"
+  },
+  "NSE:106834222": {
+    "symbol": "VAML",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 348.75,
+    "volume": 5666554,
+    "at": "2026-10-29T09:36:20.837Z"
+  },
+  "NSE:106834219": {
+    "symbol": "INFY",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T09:36:20.842Z"
+  },
+  "NSE:106834218": {
+    "symbol": "J&KBANK",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T09:36:20.842Z"
+  },
+  "NSE:106834223": {
+    "symbol": "LAURUSLABS",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 2218.7,
+    "volume": 72365,
+    "at": "2026-10-29T09:37:03.136Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/BUYBACK_TENDER_ROUTE_1996_WebXMLFile_20261029_150607278.xml": {
+    "symbol": "TCI",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 879.45,
+    "volume": 35059,
+    "at": "2026-10-29T09:37:20.837Z"
+  },
+  "NSE:106834232": {
+    "symbol": "DWARKESH",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 42.99,
+    "volume": 823604,
+    "at": "2026-10-29T09:39:57.255Z"
+  },
+  "NSE:106834228": {
+    "symbol": "SUNDROP",
+    "skipped": true,
+    "reason": "low_volume_5292",
+    "at": "2026-10-29T09:39:57.311Z"
+  },
+  "NSE:106834225": {
+    "symbol": "BLACKBUCK",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T09:39:57.311Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/DWARKESH_29102026150936_DSIL-Q2_FY27_Press_Release_F.pdf": {
+    "symbol": "DWARKESH",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 42.91,
+    "volume": 824020,
+    "at": "2026-10-29T09:40:01.355Z"
+  },
+  "NSE:106834235": {
+    "symbol": "LAURUSLABS",
+    "materiality": "MANAGEMENT",
+    "prediction": "BUY / GO UP",
+    "confidence": 70,
+    "price": 2234.1,
+    "volume": 83412,
+    "at": "2026-10-29T09:41:34.798Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/ak_bansal_tcil_com_29102026151102_TCIL.pdf": {
+    "symbol": "TCI",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 879,
+    "volume": 35534,
+    "at": "2026-10-29T09:41:56.740Z"
+  },
+  "NSE:106834247": {
+    "symbol": "LAURUSLABS",
+    "materiality": "CAPITAL",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 2235,
+    "volume": 89782,
+    "at": "2026-10-29T09:44:21.342Z"
+  },
+  "NSE:106834245": {
+    "symbol": "ORCHASP",
+    "skipped": true,
+    "reason": "penny_stock_price_1.19",
+    "at": "2026-10-29T09:44:21.395Z"
+  },
+  "NSE:106834241": {
+    "symbol": "EFCIL",
+    "skipped": true,
+    "reason": "low_volume_10386",
+    "at": "2026-10-29T09:44:21.395Z"
+  },
+  "NSE:106834261": {
+    "symbol": "RKFORGE",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 674.5,
+    "volume": 47159,
+    "at": "2026-10-29T09:50:52.083Z"
+  },
+  "NSE:106834252": {
+    "symbol": "BAGFILMS",
+    "skipped": true,
+    "reason": "penny_stock_price_3.8",
+    "at": "2026-10-29T09:50:52.135Z"
+  },
+  "NSE:106834264": {
+    "symbol": "TINNARUBR",
+    "skipped": true,
+    "reason": "low_volume_18720",
+    "at": "2026-10-29T09:51:23.671Z"
+  },
+  "NSE:106834263": {
+    "symbol": "UGROCAP",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 73.95,
+    "volume": 134418,
+    "at": "2026-10-29T09:51:24.371Z"
+  },
+  "NSE:106834267": {
+    "symbol": "GKENERGY",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 97.6,
+    "volume": 93234,
+    "at": "2026-10-29T09:52:17.514Z"
+  },
+  "NSE:106834271": {
+    "symbol": "WHEELS",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 2189.8,
+    "volume": 45458,
+    "at": "2026-10-29T09:54:35.565Z"
+  },
+  "NSE:106834272": {
+    "symbol": "WHEELS",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 2189.8,
+    "volume": 45458,
+    "at": "2026-10-29T09:54:35.905Z"
+  },
+  "NSE:106834270": {
+    "symbol": "SCHNEIDER",
+    "skipped": true,
+    "reason": "low_volume_8031",
+    "at": "2026-10-29T09:54:35.905Z"
+  },
+  "NSE:106834277": {
+    "symbol": "PNGJL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 88,
+    "price": 583.95,
+    "volume": 40687,
+    "at": "2026-10-29T09:58:30.482Z"
+  },
+  "NSE:106834278": {
+    "symbol": "GKENERGY",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 97.82,
+    "volume": 99878,
+    "at": "2026-10-29T09:59:24.257Z"
+  },
+  "NSE:106834274": {
+    "symbol": "CUB",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 82,
+    "price": 226.9,
+    "volume": 185486,
+    "at": "2026-10-29T09:59:24.593Z"
+  },
+  "NSE:106834285": {
+    "symbol": "OAL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 609,
+    "volume": 65730,
+    "at": "2026-10-29T10:01:10.894Z"
+  },
+  "NSE:106834284": {
+    "symbol": "TATACONSUM",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T10:01:10.965Z"
+  },
+  "NSE:106834283": {
+    "symbol": "SCHNEIDER",
+    "skipped": true,
+    "reason": "low_volume_8590",
+    "at": "2026-10-29T10:01:10.965Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/Sukhvinder_29102026152921_SE_ESOP_Intimation.pdf": {
+    "symbol": "TATACONSUM",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 1021,
+    "volume": 1970208,
+    "at": "2026-10-29T10:02:43.183Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/HEROMOTO_29102026153135_StxintimationEarningcall.pdf": {
+    "symbol": "HEROMOTOCO",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "price": 5105,
+    "volume": 48244,
+    "at": "2026-10-29T10:02:47.914Z"
+  },
+  "NSE:106834291": {
+    "symbol": "KPITTECH",
+    "materiality": "ROUTINE",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "price": 543.7,
+    "volume": 107549,
+    "at": "2026-10-29T10:03:18.769Z"
+  },
+  "NSE:106834292": {
+    "symbol": "EQUITASBNK",
+    "materiality": "MANAGEMENT",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "price": 57.17,
+    "volume": 65513329,
+    "at": "2026-10-29T10:03:28.444Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/EQUITASBNK_ROID_102340_KMP_Doc.zip": {
+    "symbol": "EQUITASBNK",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 57.17,
+    "volume": 65513329,
+    "at": "2026-10-29T10:03:37.839Z"
+  },
+  "NSE:106834293": {
+    "symbol": "BBL",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 2449.2,
+    "volume": 54066,
+    "at": "2026-10-29T10:03:39.633Z"
+  },
+  "NSE:106834300": {
+    "symbol": "ASHIANA",
+    "materiality": "CORPORATE_ACTION",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "price": 341.55,
+    "volume": 26838,
+    "at": "2026-10-29T10:05:41.436Z"
+  },
+  "NSE:106834296": {
+    "symbol": "APCOTEXIND",
+    "skipped": true,
+    "reason": "low_volume_10755",
+    "at": "2026-10-29T10:05:41.538Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/ASHIANA_29102026153521_GurugramDealSigned.pdf": {
+    "symbol": "ASHIANA",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "price": 341.55,
+    "volume": 26838,
+    "at": "2026-10-29T10:06:18.607Z"
+  },
+  "NSE:106834306": {
+    "symbol": "MONARCH",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "price": 353.2,
+    "volume": 94805,
+    "at": "2026-10-29T10:06:57.007Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/MONARCH_29102026153050_Final_Result_sept26.pdf": {
+    "symbol": "MONARCH",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "price": 353.2,
+    "volume": 94805,
+    "at": "2026-10-29T10:07:18.569Z"
+  },
+  "NSE:106834315": {
+    "symbol": "LAURUSLABS",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 2244,
+    "volume": 107824,
+    "at": "2026-10-29T10:08:24.366Z"
+  },
+  "NSE:106834312": {
+    "symbol": "CNL",
+    "skipped": true,
+    "reason": "low_volume_15433",
+    "at": "2026-10-29T10:08:24.366Z"
+  },
+  "NSE:106834308": {
+    "symbol": "CHEMBONDCH",
+    "skipped": true,
+    "reason": "low_volume_4087",
+    "at": "2026-10-29T10:08:24.366Z"
+  },
+  "NSE:106834317": {
+    "symbol": "GATEWAY",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 43.84,
+    "volume": 3328655,
+    "at": "2026-10-29T10:08:33.779Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/LAURUSLABS_29102026153754_1PressRelease29102026.pdf": {
+    "symbol": "LAURUSLABS",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 2244,
+    "volume": 110976,
+    "at": "2026-10-29T10:10:49.181Z"
+  },
+  "NSE:106834324": {
+    "symbol": "INDOAMIN",
+    "materiality": "OTHER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "price": 124.59,
+    "volume": 90976,
+    "at": "2026-10-29T10:10:52.834Z"
+  },
+  "NSE:106834328": {
+    "symbol": "GODREJCP",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "price": 837,
+    "volume": 66430,
+    "at": "2026-10-29T10:11:46.036Z"
+  },
+  "NSE:106834325": {
+    "symbol": "ALLCARGO",
+    "skipped": true,
+    "reason": "penny_stock_price_9.46",
+    "at": "2026-10-29T10:11:46.083Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/PNGJEWELLERS_29102026154226_intimationofpressrelease.pdf": {
+    "symbol": "PNGJL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "price": 583.7,
+    "volume": 47034,
+    "at": "2026-10-29T10:14:35.149Z"
+  },
+  "NSE:106834337": {
+    "symbol": "GODREJCP",
+    "materiality": "CAPITAL",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "price": 837,
+    "volume": 74053,
+    "at": "2026-10-29T10:15:10.468Z"
+  },
+  "NSE:106834335": {
+    "symbol": "PNGJL",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T10:15:10.468Z"
+  },
+  "NSE:106834332": {
+    "symbol": "DATAMATICS",
+    "skipped": true,
+    "reason": "low_volume_8536",
+    "at": "2026-10-29T10:15:10.468Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/GODREJCP_29102026154349_SE_Outcome_of_BM.pdf": {
+    "symbol": "GODREJCP",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "price": 837,
+    "volume": 74053,
+    "at": "2026-10-29T10:15:29.989Z"
+  },
+  "NSE:106834344": {
+    "symbol": "GODREJCP",
+    "materiality": "CAPITAL",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "price": 837,
+    "volume": 79597,
+    "at": "2026-10-29T10:18:46.319Z"
+  },
+  "NSE:106834347": {
+    "symbol": "YATHARTH",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 923.3,
+    "volume": 243864,
+    "at": "2026-10-29T10:19:42.963Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/YATHARTH_29102026154916_Conference_merged.pdf": {
+    "symbol": "YATHARTH",
+    "materiality": "ORDER",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 923.3,
+    "volume": 243864,
+    "at": "2026-10-29T10:20:45.742Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/xbrl/REG30_Restructuring_1235_WebXMLFile_20261029_155113013.xml": {
+    "symbol": "AMBUJACEM",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "price": 354.7,
+    "volume": 738848,
+    "at": "2026-10-29T10:21:41.640Z"
+  },
+  "NSE:106834353": {
+    "symbol": "SUZLON",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 36.79,
+    "volume": 92502886,
+    "at": "2026-10-29T10:21:56.918Z"
+  },
+  "NSE:106834352": {
+    "symbol": "RSL",
+    "skipped": true,
+    "reason": "low_volume_11242",
+    "at": "2026-10-29T10:21:56.918Z"
+  },
+  "NSE:106834348": {
+    "symbol": "WIPRO",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T10:21:57.104Z"
+  },
+  "NSE:106834355": {
+    "symbol": "THYROCARE",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 515.5,
+    "volume": 994742,
+    "at": "2026-10-29T10:22:31.681Z"
+  },
+  "NSE:106834361": {
+    "symbol": "EQUITASBNK",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 57.17,
+    "volume": 65517202,
+    "at": "2026-10-29T10:23:59.285Z"
+  },
+  "NSE:106834360": {
+    "symbol": "INDIGO",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 75,
+    "price": 4675,
+    "volume": 51921,
+    "at": "2026-10-29T10:23:59.739Z"
+  },
+  "NSE:106834358": {
+    "symbol": "HEIDELBERG",
+    "skipped": true,
+    "reason": "low_volume_12798",
+    "at": "2026-10-29T10:23:59.740Z"
+  },
+  "NSE:106834357": {
+    "symbol": "GODREJCP",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T10:23:59.767Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/GODREJCP_29102026155033_SE_Press_Release-F1_Signed.pdf": {
+    "symbol": "GODREJCP",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "price": 837,
+    "volume": 87293,
+    "at": "2026-10-29T10:25:19.704Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/MONARCH_29102026155355_sub-division_letter.pdf": {
+    "symbol": "MONARCH",
+    "materiality": "ORDER",
+    "prediction": "BUY / GO UP",
+    "confidence": 90,
+    "price": 353.2,
+    "volume": 95429,
+    "at": "2026-10-29T10:26:11.875Z"
+  },
+  "https://nsearchives.nseindia.com/corporate/SKMEGGPROD_29102026113206_SKMEGGDISREG29SEBI29102026F.pdf": {
+    "symbol": "SKMEGGPROD",
+    "materiality": "RISK",
+    "prediction": "SELL / FADE",
+    "confidence": 85,
+    "price": 203.04,
+    "volume": 167004,
+    "at": "2026-10-29T10:29:22.698Z"
+  },
+  "DEDUPE:SKMEGGPROD:skmeggproductsexportindialimit": {
+    "at": "2026-10-29T10:29:22.698Z",
+    "symbol": "SKMEGGPROD"
+  },
+  "https://nsearchives.nseindia.com/corporate/NLSL_29102026155712_NLSLSEBMQuickResults29102026.pdf": {
+    "symbol": "NIITMTS",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 188.21,
+    "volume": 119813,
+    "at": "2026-10-29T10:36:26.112Z"
+  },
+  "DEDUPE:NIITMTS:niitlearningsystemslimited": {
+    "at": "2026-10-29T10:36:26.112Z",
+    "symbol": "NIITMTS"
+  },
+  "NSE:106834410": {
+    "symbol": "ASALCBR",
+    "skipped": true,
+    "reason": "low_volume_17849",
+    "at": "2026-10-29T10:36:34.263Z"
+  },
+  "NSE:106834406": {
+    "symbol": "NETWEB",
+    "skipped": true,
+    "reason": "low_volume_18329",
+    "at": "2026-10-29T10:36:34.263Z"
+  },
+  "NSE:106834404": {
+    "symbol": "GARFIBRES",
+    "skipped": true,
+    "reason": "low_volume_22070",
+    "at": "2026-10-29T10:36:34.366Z"
+  },
+  "NSE:106834396": {
+    "symbol": "GREENPLY",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T10:36:34.366Z"
+  },
+  "NSE:106834395": {
+    "symbol": "CCAVENUE",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 123.45,
+    "volume": 1863214,
+    "at": "2026-10-29T10:36:34.872Z"
+  },
+  "DEDUPE:CCAVENUE:avenuesailimitedhasinformedthe": {
+    "at": "2026-10-29T10:36:34.872Z",
+    "symbol": "CCAVENUE"
+  },
+  "NSE:106834432": {
+    "symbol": "SNOWMAN",
+    "materiality": "ROUTINE",
+    "prediction": "SELL / FADE",
+    "confidence": 80,
+    "price": 33.32,
+    "volume": 160745,
+    "at": "2026-10-29T10:42:29.456Z"
+  },
+  "DEDUPE:SNOWMAN:snowmanlogisticslimitedhasinfo": {
+    "at": "2026-10-29T10:42:29.456Z",
+    "symbol": "SNOWMAN"
+  },
+  "NSE:106834429": {
+    "symbol": "INDIGO",
+    "skipped": true,
+    "reason": "low_volume_15839",
+    "at": "2026-10-29T10:42:29.456Z"
+  },
+  "NSE:106834425": {
+    "symbol": "RADIANTCMS",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-29T10:42:29.540Z"
+  },
+  "NSE:106834459": {
+    "symbol": "RADIANTCMS",
+    "materiality": "MANAGEMENT",
+    "prediction": "SELL / FADE",
+    "confidence": 75,
+    "price": 31.81,
+    "volume": 60465,
+    "at": "2026-10-29T10:49:43.904Z"
+  },
+  "DEDUPE:RADIANTCMS:radiantcashmanagementservicesl": {
+    "at": "2026-10-29T10:49:43.905Z",
+    "symbol": "RADIANTCMS"
+  },
+  "NSE:106834450": {
+    "symbol": "EQUITASBNK",
+    "skipped": true,
+    "reason": "low_volume_1200",
+    "at": "2026-10-29T10:49:43.905Z"
+  },
+  "NSE:106834446": {
+    "symbol": "TRENT",
+    "skipped": true,
+    "reason": "low_volume_95",
+    "at": "2026-10-29T10:49:43.905Z"
+  },
+  "NSE:106836007": {
+    "symbol": "KMEW",
+    "skipped": true,
+    "reason": "low_volume_9822",
+    "at": "2026-10-30T06:36:23.135Z"
+  },
+  "NSE:106836004": {
+    "symbol": "XCHANGING",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-30T06:36:23.175Z"
+  },
+  "NSE:106836003": {
+    "symbol": "OSWALPUMPS",
+    "materiality": "OTHER",
+    "prediction": "BUY / GO UP",
+    "confidence": 88,
+    "price": 207.45,
+    "volume": 69841,
+    "at": "2026-10-30T06:36:23.890Z"
+  },
+  "DEDUPE:OSWALPUMPS:oswalpumpslimitedhasinformedth": {
+    "at": "2026-10-30T06:36:23.890Z",
+    "symbol": "OSWALPUMPS"
+  },
+  "NSE:106836002": {
+    "symbol": "VBL",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-30T06:36:23.931Z"
+  },
+  "NSE:106836210": {
+    "symbol": "MTEDUCARE",
+    "skipped": true,
+    "reason": "penny_stock_price_1.72",
+    "at": "2026-10-30T08:10:19.902Z"
+  },
+  "NSE:106836208": {
+    "symbol": "WELSPUNLIV",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "price": 216.45,
+    "volume": 27353,
+    "at": "2026-10-30T08:10:20.609Z"
+  },
+  "DEDUPE:WELSPUNLIV:welspunlivinglimitedhassubmitt": {
+    "at": "2026-10-30T08:10:20.609Z",
+    "symbol": "WELSPUNLIV"
+  },
+  "NSE:106836203": {
+    "symbol": "ICRA",
+    "skipped": true,
+    "reason": "low_volume_2347",
+    "at": "2026-10-30T08:10:20.610Z"
+  },
+  "NSE:106836223": {
+    "symbol": "ABCAPITAL",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-30T08:19:02.243Z"
+  },
+  "NSE:106836221": {
+    "symbol": "NEOGEN",
+    "skipped": true,
+    "reason": "low_volume_2774",
+    "at": "2026-10-30T08:19:02.243Z"
+  },
+  "NSE:106836220": {
+    "symbol": "SPORTKING",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 85,
+    "price": 213.99,
+    "volume": 25072,
+    "at": "2026-10-30T08:19:03.048Z"
+  },
+  "DEDUPE:SPORTKING:sportkingindialimitedhassubmit": {
+    "at": "2026-10-30T08:19:03.048Z",
+    "symbol": "SPORTKING"
+  },
+  "NSE:106836218": {
+    "symbol": "DYNPRO",
+    "skipped": true,
+    "reason": "low_volume_876",
+    "at": "2026-10-30T08:19:03.048Z"
+  },
+  "NSE:106836229": {
+    "symbol": "SHARDACROP",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 85,
+    "price": 673,
+    "volume": 37419,
+    "at": "2026-10-30T08:23:28.702Z"
+  },
+  "DEDUPE:SHARDACROP:shardacropchemlimitedhasinform": {
+    "at": "2026-10-30T08:23:28.702Z",
+    "symbol": "SHARDACROP"
+  },
+  "NSE:106836230": {
+    "symbol": "BONDADA",
+    "skipped": true,
+    "reason": "low_volume_2",
+    "at": "2026-10-30T08:23:28.702Z"
+  },
+  "NSE:106836227": {
+    "symbol": "ABCAPITAL",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-30T08:23:28.702Z"
+  },
+  "NSE:106836226": {
+    "symbol": "RTNPOWER",
+    "skipped": true,
+    "reason": "penny_stock_price_6.31",
+    "at": "2026-10-30T08:23:28.702Z"
+  },
+  "NSE:106836225": {
+    "symbol": "XTRANET",
+    "skipped": true,
+    "reason": "low_volume_573",
+    "at": "2026-10-30T08:23:28.702Z"
+  },
+  "NSE:106836265": {
+    "symbol": "EMAMIPAP",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 85,
+    "price": 122,
+    "volume": 114253,
+    "at": "2026-10-30T08:40:57.537Z"
+  },
+  "DEDUPE:EMAMIPAP:emamipapermillslimitedhasinfor": {
+    "at": "2026-10-30T08:40:57.537Z",
+    "symbol": "EMAMIPAP"
+  },
+  "NSE:106836264": {
+    "symbol": "WORTHPERI",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-30T08:40:57.610Z"
+  },
+  "NSE:106836263": {
+    "symbol": "ONESOURCE",
+    "skipped": true,
+    "reason": "low_volume_23351",
+    "at": "2026-10-30T08:40:57.610Z"
+  },
+  "NSE:106836262": {
+    "symbol": "SKIPPER",
+    "skipped": true,
+    "reason": "low_volume_1843",
+    "at": "2026-10-30T08:40:57.610Z"
+  },
+  "NSE:106836284": {
+    "symbol": "PATELRMART",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 85,
+    "price": 239.41,
+    "volume": 31186,
+    "at": "2026-10-30T08:52:20.607Z"
+  },
+  "DEDUPE:PATELRMART:patelretaillimitedhasinformedt": {
+    "at": "2026-10-30T08:52:20.607Z",
+    "symbol": "PATELRMART"
+  },
+  "NSE:106836277": {
+    "symbol": "NUCLEUS",
+    "skipped": true,
+    "reason": "low_volume_6128",
+    "at": "2026-10-30T08:52:20.659Z"
+  },
+  "NSE:106836275": {
+    "symbol": "SUNPHARMA",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "price": 1804.9,
+    "volume": 66437,
+    "at": "2026-10-30T08:52:21.106Z"
+  },
+  "DEDUPE:SUNPHARMA:unauditedfinancialresultsforth": {
+    "at": "2026-10-30T08:52:21.106Z",
+    "symbol": "SUNPHARMA"
+  },
+  "NSE:106836309": {
+    "symbol": "KIRLOSIND",
+    "skipped": true,
+    "reason": "low_volume_1003",
+    "at": "2026-10-30T09:06:29.915Z"
+  },
+  "NSE:106836308": {
+    "symbol": "GAIL",
+    "materiality": "RESULTS",
+    "prediction": "BUY / GO UP",
+    "confidence": 80,
+    "price": 169.07,
+    "volume": 285356,
+    "at": "2026-10-30T09:06:30.583Z"
+  },
+  "DEDUPE:GAIL:gailindialimitedhassubmittedto": {
+    "at": "2026-10-30T09:06:30.583Z",
+    "symbol": "GAIL"
+  },
+  "NSE:106836306": {
+    "symbol": "INDTONER",
+    "skipped": true,
+    "reason": "low_volume_16199",
+    "at": "2026-10-30T09:06:30.802Z"
+  },
+  "NSE:106836329": {
+    "symbol": "MAXHEALTH",
+    "materiality": "RESULTS",
+    "prediction": "SELL / FADE",
+    "confidence": 85,
+    "price": 869.55,
+    "volume": 225347,
+    "at": "2026-10-30T09:14:45.997Z"
+  },
+  "DEDUPE:MAXHEALTH:maxhealthcareinstitutelimitedh": {
+    "at": "2026-10-30T09:14:45.997Z",
+    "symbol": "MAXHEALTH"
+  },
+  "NSE:106836326": {
+    "symbol": "ALLDIGI",
+    "skipped": true,
+    "reason": "low_volume_1731",
+    "at": "2026-10-30T09:14:45.997Z"
+  },
+  "NSE:106836323": {
+    "symbol": "BHARATGEAR",
+    "skipped": true,
+    "reason": "low_volume_10326",
+    "at": "2026-10-30T09:14:46.049Z"
+  },
+  "NSE:106836347": {
+    "symbol": "GAIL",
+    "materiality": "OTHER",
+    "prediction": "SELL / FADE",
+    "confidence": 85,
+    "price": 168.9,
+    "volume": 554092,
+    "at": "2026-10-30T09:24:42.635Z"
+  },
+  "DEDUPE:GAIL:gailindialimitedhasinformedthe": {
+    "at": "2026-10-30T09:24:42.635Z",
+    "symbol": "GAIL"
+  },
+  "NSE:106836343": {
+    "symbol": "BAJFINANCE",
+    "skipped": true,
+    "reason": "rejected_by_tape_or_conviction",
+    "at": "2026-10-30T09:24:42.636Z"
+  },
+  "NSE:106836341": {
+    "symbol": "APARINDS",
+    "skipped": true,
+    "reason": "low_volume_8622",
+    "at": "2026-10-30T09:24:42.642Z"
+  }
+}

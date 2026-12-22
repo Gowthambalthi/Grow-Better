@@ -1,0 +1,1147 @@
+{
+ "generatedAt": "2026-10-06T04:58:56.289Z",
+ "harness": "backtest/intradayStrategies.js",
+ "manifest": {
+  "path": "research\\framework\\manifests\\learning_1m.json",
+  "stage": "learning",
+  "fingerprint": "a9c0889157cd434ba8c6f0a7d8370fcea963a42b02dc1b65ea230252a0ff6b0b",
+  "authorizedSessions": 172,
+  "from": "2025-09-16",
+  "to": "2026-05-29"
+ },
+ "contamination": {
+  "readValidationOrFinal": false,
+  "note": "Sessions come ONLY from the authorized manifest. VALIDATION and FINAL dates are unreachable even though the corpus physically contains them."
+ },
+ "execution": {
+  "positions": "one per symbol at a time (non-overlapping)",
+  "cooldownBars": 15,
+  "maxConcurrent": 20,
+  "capitalUnits": 100,
+  "notionalPerPosition": 5,
+  "sameBar": "stop-first assumed inside each strategy where stop and target can share a bar",
+  "capacityWarning": "When portfolio.skippedPct is high the realized-cash account return is dominated by which signals got a slot, not by edge. fixedNotionalDiagnostic ignores capital and concurrency and is NOT an account return; compare only its sign with aggregateTradeExpectancyPct."
+ },
+ "clustering": "expectancy is the mean per TRADE; sessionMeanPct/sessionMedianPct/sessionMeanCI95 and symbolSessionMeanPct cluster by session and symbol-session (session is the resampling unit)",
+ "history": {
+  "symbols": 1028,
+  "from": "2025-09-16",
+  "to": "2026-05-29",
+  "split": {
+   "build": 120,
+   "holdout": 52
+  }
+ },
+ "costPct": 0.07,
+ "minTrades": 200,
+ "minValidationPF": 1.3,
+ "results": [
+  {
+   "key": "bollinger_rsi_reversal",
+   "name": "Bollinger + RSI reversal",
+   "logic": "Close pierces a 2SD Bollinger band with RSI>70 (short) or RSI<30 (long); exit at the middle band.",
+   "trades": 515561,
+   "density": {
+    "signals": 1622333,
+    "blocked_open": 934693,
+    "blocked_cooldown": 155855
+   },
+   "build": {
+    "trades": 350495,
+    "uniqueSymbols": 819,
+    "sessions": 120,
+    "winPct": 54.1,
+    "avgWinPct": 0.296,
+    "avgLossPct": -0.442,
+    "aggregateTradeExpectancyPct": -0.0429,
+    "aggregateTradeSumPct": -15034.7,
+    "profitFactor": 0.789,
+    "sessionMeanPct": -125.289,
+    "sessionMedianPct": -104.6164,
+    "positiveSessionPct": 9.2,
+    "sessionMeanCI95": [
+     -152.6453,
+     -95.8509
+    ],
+    "symbolSessionMeanPct": -0.1618,
+    "symbolSessionCount": 92928,
+    "maxDayProfitShare": 0.013,
+    "maxSymbolProfitShare": 0.002
+   },
+   "holdout": {
+    "trades": 165066,
+    "uniqueSymbols": 820,
+    "sessions": 52,
+    "winPct": 56.8,
+    "avgWinPct": 0.361,
+    "avgLossPct": -0.534,
+    "aggregateTradeExpectancyPct": -0.0255,
+    "aggregateTradeSumPct": -4216.8,
+    "profitFactor": 0.889,
+    "sessionMeanPct": -81.0922,
+    "sessionMedianPct": -58.1319,
+    "positiveSessionPct": 26.9,
+    "sessionMeanCI95": [
+     -138.2349,
+     -13.718
+    ],
+    "symbolSessionMeanPct": -0.1013,
+    "symbolSessionCount": 41628,
+    "maxDayProfitShare": 0.021,
+    "maxSymbolProfitShare": 0.001
+   },
+   "overall": {
+    "trades": 515561,
+    "uniqueSymbols": 820,
+    "sessions": 172,
+    "winPct": 54.9,
+    "avgWinPct": 0.318,
+    "avgLossPct": -0.47,
+    "aggregateTradeExpectancyPct": -0.0373,
+    "aggregateTradeSumPct": -19251.5,
+    "profitFactor": 0.824,
+    "sessionMeanPct": -111.9271,
+    "sessionMedianPct": -102.3117,
+    "positiveSessionPct": 14.5,
+    "sessionMeanCI95": [
+     -136.9149,
+     -91.8315
+    ],
+    "symbolSessionMeanPct": -0.1431,
+    "symbolSessionCount": 134556,
+    "maxDayProfitShare": 0.008,
+    "maxSymbolProfitShare": 0.001
+   },
+   "portfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 139745,
+    "skipped": 375816,
+    "skippedPct": 0.729,
+    "skippedCapacity": 375816,
+    "skippedCash": 0,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 1333.0738,
+    "accountReturnPct": 1233.074,
+    "realizedMaxDrawdownPct": -95.234,
+    "peakConcurrent": 20
+   },
+   "fixedNotionalDiagnostic": {
+    "model": "unbounded fixed-notional throughput (not an account)",
+    "trades": 515561,
+    "notionalPerTrade": 5,
+    "fixedNotionalPnlUnits": -962.5734,
+    "returnOnStartingCapitalPct": -962.573,
+    "isAccountReturn": false
+   },
+   "holdoutPortfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 41392,
+    "skipped": 123674,
+    "skippedPct": 0.749,
+    "skippedCapacity": 123674,
+    "skippedCash": 0,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 521.0397,
+    "accountReturnPct": 421.04,
+    "realizedMaxDrawdownPct": -95.153,
+    "peakConcurrent": 20
+   },
+   "costSensitivityPctByRoundTrip": {
+    "0.03": 0.0027,
+    "0.07": -0.0373,
+    "0.1": -0.0673
+   },
+   "passed": false
+  },
+  {
+   "key": "50_ema_overextension_reversal",
+   "name": "50 EMA overextension reversal",
+   "logic": "ADX<18, price >2 ATR from EMA50, RSI>75 (short) / <25 (long), reversal candle; exit at EMA20.",
+   "trades": 40255,
+   "density": {
+    "signals": 51565,
+    "blocked_open": 9738,
+    "blocked_cooldown": 369
+   },
+   "build": {
+    "trades": 27165,
+    "uniqueSymbols": 818,
+    "sessions": 120,
+    "winPct": 55.7,
+    "avgWinPct": 0.357,
+    "avgLossPct": -0.539,
+    "aggregateTradeExpectancyPct": -0.0396,
+    "aggregateTradeSumPct": -1076.9,
+    "profitFactor": 0.834,
+    "sessionMeanPct": -8.9745,
+    "sessionMedianPct": -9.9349,
+    "positiveSessionPct": 29.2,
+    "sessionMeanCI95": [
+     -12.0108,
+     -5.4199
+    ],
+    "symbolSessionMeanPct": -0.0452,
+    "symbolSessionCount": 23836,
+    "maxDayProfitShare": 0.019,
+    "maxSymbolProfitShare": 0.004
+   },
+   "holdout": {
+    "trades": 13090,
+    "uniqueSymbols": 820,
+    "sessions": 52,
+    "winPct": 57.8,
+    "avgWinPct": 0.454,
+    "avgLossPct": -0.705,
+    "aggregateTradeExpectancyPct": -0.0343,
+    "aggregateTradeSumPct": -449.2,
+    "profitFactor": 0.884,
+    "sessionMeanPct": -8.638,
+    "sessionMedianPct": -0.6043,
+    "positiveSessionPct": 48.1,
+    "sessionMeanCI95": [
+     -18.3469,
+     2.0578
+    ],
+    "symbolSessionMeanPct": -0.0393,
+    "symbolSessionCount": 11431,
+    "maxDayProfitShare": 0.03,
+    "maxSymbolProfitShare": 0.004
+   },
+   "overall": {
+    "trades": 40255,
+    "uniqueSymbols": 820,
+    "sessions": 172,
+    "winPct": 56.4,
+    "avgWinPct": 0.389,
+    "avgLossPct": -0.591,
+    "aggregateTradeExpectancyPct": -0.0379,
+    "aggregateTradeSumPct": -1526.1,
+    "profitFactor": 0.853,
+    "sessionMeanPct": -8.8728,
+    "sessionMedianPct": -8.6553,
+    "positiveSessionPct": 34.9,
+    "sessionMeanCI95": [
+     -12.6447,
+     -4.4059
+    ],
+    "symbolSessionMeanPct": -0.0433,
+    "symbolSessionCount": 35267,
+    "maxDayProfitShare": 0.012,
+    "maxSymbolProfitShare": 0.004
+   },
+   "portfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 34483,
+    "skipped": 5772,
+    "skippedPct": 0.143,
+    "skippedCapacity": 1186,
+    "skippedCash": 4586,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 113.7626,
+    "accountReturnPct": 13.763,
+    "realizedMaxDrawdownPct": -96.053,
+    "peakConcurrent": 20
+   },
+   "fixedNotionalDiagnostic": {
+    "model": "unbounded fixed-notional throughput (not an account)",
+    "trades": 40255,
+    "notionalPerTrade": 5,
+    "fixedNotionalPnlUnits": -76.306,
+    "returnOnStartingCapitalPct": -76.306,
+    "isAccountReturn": false
+   },
+   "holdoutPortfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 10511,
+    "skipped": 2579,
+    "skippedPct": 0.197,
+    "skippedCapacity": 2579,
+    "skippedCash": 0,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 125.6862,
+    "accountReturnPct": 25.686,
+    "realizedMaxDrawdownPct": -96.053,
+    "peakConcurrent": 20
+   },
+   "costSensitivityPctByRoundTrip": {
+    "0.03": 0.0021,
+    "0.07": -0.0379,
+    "0.1": -0.0679
+   },
+   "passed": false
+  },
+  {
+   "key": "gap_fade_to_vwap",
+   "name": "Gap fade to VWAP",
+   "logic": "Gap up >1% fails below prev-day high, 3m candle closes below VWAP; short to VWAP.",
+   "trades": 28002,
+   "density": {
+    "signals": 529215,
+    "blocked_open": 378073,
+    "blocked_cooldown": 122481
+   },
+   "build": {
+    "trades": 14922,
+    "uniqueSymbols": 784,
+    "sessions": 118,
+    "winPct": 62.5,
+    "avgWinPct": 0.242,
+    "avgLossPct": -0.456,
+    "aggregateTradeExpectancyPct": -0.0192,
+    "aggregateTradeSumPct": -286.9,
+    "profitFactor": 0.887,
+    "sessionMeanPct": -2.4314,
+    "sessionMedianPct": -0.2578,
+    "positiveSessionPct": 48.3,
+    "sessionMeanCI95": [
+     -5.8414,
+     0.2941
+    ],
+    "symbolSessionMeanPct": -0.0493,
+    "symbolSessionCount": 5821,
+    "maxDayProfitShare": 0.023,
+    "maxSymbolProfitShare": 0.009
+   },
+   "holdout": {
+    "trades": 13080,
+    "uniqueSymbols": 815,
+    "sessions": 52,
+    "winPct": 64.2,
+    "avgWinPct": 0.259,
+    "avgLossPct": -0.635,
+    "aggregateTradeExpectancyPct": -0.0614,
+    "aggregateTradeSumPct": -802.9,
+    "profitFactor": 0.73,
+    "sessionMeanPct": -15.441,
+    "sessionMedianPct": -4.0248,
+    "positiveSessionPct": 44.2,
+    "sessionMeanCI95": [
+     -37.3642,
+     -3.9189
+    ],
+    "symbolSessionMeanPct": -0.1646,
+    "symbolSessionCount": 4878,
+    "maxDayProfitShare": 0.011,
+    "maxSymbolProfitShare": 0.007
+   },
+   "overall": {
+    "trades": 28002,
+    "uniqueSymbols": 818,
+    "sessions": 170,
+    "winPct": 63.3,
+    "avgWinPct": 0.25,
+    "avgLossPct": -0.537,
+    "aggregateTradeExpectancyPct": -0.0389,
+    "aggregateTradeSumPct": -1089.8,
+    "profitFactor": 0.803,
+    "sessionMeanPct": -6.4108,
+    "sessionMedianPct": -0.6358,
+    "positiveSessionPct": 47.1,
+    "sessionMeanCI95": [
+     -12.0107,
+     -2.1616
+    ],
+    "symbolSessionMeanPct": -0.1019,
+    "symbolSessionCount": 10699,
+    "maxDayProfitShare": 0.012,
+    "maxSymbolProfitShare": 0.006
+   },
+   "portfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 19823,
+    "skipped": 8179,
+    "skippedPct": 0.292,
+    "skippedCapacity": 1492,
+    "skippedCash": 6687,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 100.4068,
+    "accountReturnPct": 0.407,
+    "realizedMaxDrawdownPct": -98.521,
+    "peakConcurrent": 20
+   },
+   "fixedNotionalDiagnostic": {
+    "model": "unbounded fixed-notional throughput (not an account)",
+    "trades": 28002,
+    "notionalPerTrade": 5,
+    "fixedNotionalPnlUnits": -54.492,
+    "returnOnStartingCapitalPct": -54.492,
+    "isAccountReturn": false
+   },
+   "holdoutPortfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 7552,
+    "skipped": 5528,
+    "skippedPct": 0.423,
+    "skippedCapacity": 5075,
+    "skippedCash": 453,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 104.4453,
+    "accountReturnPct": 4.445,
+    "realizedMaxDrawdownPct": -99.143,
+    "peakConcurrent": 20
+   },
+   "costSensitivityPctByRoundTrip": {
+    "0.03": 0.0011,
+    "0.07": -0.0389,
+    "0.1": -0.0689
+   },
+   "passed": false
+  },
+  {
+   "key": "opening_range_breakout",
+   "name": "Opening-range breakout",
+   "logic": "First 15m high/low breaks with volume 1.5x normal; target 2R from the opening-range width.",
+   "trades": 128759,
+   "density": {
+    "signals": 442311,
+    "blocked_open": 278218,
+    "blocked_cooldown": 31160
+   },
+   "build": {
+    "trades": 88845,
+    "uniqueSymbols": 818,
+    "sessions": 119,
+    "winPct": 44.9,
+    "avgWinPct": 0.858,
+    "avgLossPct": -0.786,
+    "aggregateTradeExpectancyPct": -0.048,
+    "aggregateTradeSumPct": -4260.3,
+    "profitFactor": 0.889,
+    "sessionMeanPct": -35.8012,
+    "sessionMedianPct": -53.5801,
+    "positiveSessionPct": 26.1,
+    "sessionMeanCI95": [
+     -55.6994,
+     -14.9649
+    ],
+    "symbolSessionMeanPct": -0.0508,
+    "symbolSessionCount": 83823,
+    "maxDayProfitShare": 0.014,
+    "maxSymbolProfitShare": 0.002
+   },
+   "holdout": {
+    "trades": 39914,
+    "uniqueSymbols": 819,
+    "sessions": 52,
+    "winPct": 44.7,
+    "avgWinPct": 1.026,
+    "avgLossPct": -0.917,
+    "aggregateTradeExpectancyPct": -0.0486,
+    "aggregateTradeSumPct": -1938.5,
+    "profitFactor": 0.904,
+    "sessionMeanPct": -37.2781,
+    "sessionMedianPct": -55.6712,
+    "positiveSessionPct": 23.1,
+    "sessionMeanCI95": [
+     -79.1933,
+     10.1399
+    ],
+    "symbolSessionMeanPct": -0.0512,
+    "symbolSessionCount": 37866,
+    "maxDayProfitShare": 0.022,
+    "maxSymbolProfitShare": 0.002
+   },
+   "overall": {
+    "trades": 128759,
+    "uniqueSymbols": 819,
+    "sessions": 171,
+    "winPct": 44.8,
+    "avgWinPct": 0.91,
+    "avgLossPct": -0.826,
+    "aggregateTradeExpectancyPct": -0.0481,
+    "aggregateTradeSumPct": -6198.8,
+    "profitFactor": 0.894,
+    "sessionMeanPct": -36.2503,
+    "sessionMedianPct": -53.5801,
+    "positiveSessionPct": 25.1,
+    "sessionMeanCI95": [
+     -61.749,
+     -18.287
+    ],
+    "symbolSessionMeanPct": -0.0509,
+    "symbolSessionCount": 121689,
+    "maxDayProfitShare": 0.009,
+    "maxSymbolProfitShare": 0.001
+   },
+   "portfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 5856,
+    "skipped": 122903,
+    "skippedPct": 0.955,
+    "skippedCapacity": 216,
+    "skippedCash": 122687,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 67.2362,
+    "accountReturnPct": -32.764,
+    "realizedMaxDrawdownPct": -95.328,
+    "peakConcurrent": 20
+   },
+   "fixedNotionalDiagnostic": {
+    "model": "unbounded fixed-notional throughput (not an account)",
+    "trades": 128759,
+    "notionalPerTrade": 5,
+    "fixedNotionalPnlUnits": -309.9399,
+    "returnOnStartingCapitalPct": -309.94,
+    "isAccountReturn": false
+   },
+   "holdoutPortfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 2049,
+    "skipped": 37865,
+    "skippedPct": 0.949,
+    "skippedCapacity": 669,
+    "skippedCash": 37196,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 87.7882,
+    "accountReturnPct": -12.212,
+    "realizedMaxDrawdownPct": -95.111,
+    "peakConcurrent": 20
+   },
+   "costSensitivityPctByRoundTrip": {
+    "0.03": -0.0081,
+    "0.07": -0.0481,
+    "0.1": -0.0781
+   },
+   "passed": false
+  },
+  {
+   "key": "vwap_mean_reversion",
+   "name": "VWAP mean reversion",
+   "logic": "Price stretched >1 ATR from VWAP, RSI(14) extreme, then a reversal candle back toward VWAP; target VWAP.",
+   "trades": 366159,
+   "density": {
+    "signals": 3075046,
+    "blocked_open": 2330434,
+    "blocked_cooldown": 366946
+   },
+   "build": {
+    "trades": 249828,
+    "uniqueSymbols": 818,
+    "sessions": 120,
+    "winPct": 58.3,
+    "avgWinPct": 0.437,
+    "avgLossPct": -0.745,
+    "aggregateTradeExpectancyPct": -0.0558,
+    "aggregateTradeSumPct": -13943.8,
+    "profitFactor": 0.82,
+    "sessionMeanPct": -116.1981,
+    "sessionMedianPct": -95.4896,
+    "positiveSessionPct": 11.7,
+    "sessionMeanCI95": [
+     -140.2492,
+     -86.1017
+    ],
+    "symbolSessionMeanPct": -0.1507,
+    "symbolSessionCount": 92536,
+    "maxDayProfitShare": 0.008,
+    "maxSymbolProfitShare": 0.001
+   },
+   "holdout": {
+    "trades": 116331,
+    "uniqueSymbols": 819,
+    "sessions": 52,
+    "winPct": 59.3,
+    "avgWinPct": 0.518,
+    "avgLossPct": -0.884,
+    "aggregateTradeExpectancyPct": -0.0521,
+    "aggregateTradeSumPct": -6065,
+    "profitFactor": 0.855,
+    "sessionMeanPct": -116.634,
+    "sessionMedianPct": -79.6801,
+    "positiveSessionPct": 28.8,
+    "sessionMeanCI95": [
+     -186.5315,
+     -63.0217
+    ],
+    "symbolSessionMeanPct": -0.1463,
+    "symbolSessionCount": 41447,
+    "maxDayProfitShare": 0.008,
+    "maxSymbolProfitShare": 0.002
+   },
+   "overall": {
+    "trades": 366159,
+    "uniqueSymbols": 819,
+    "sessions": 172,
+    "winPct": 58.6,
+    "avgWinPct": 0.464,
+    "avgLossPct": -0.789,
+    "aggregateTradeExpectancyPct": -0.0546,
+    "aggregateTradeSumPct": -20008.7,
+    "profitFactor": 0.833,
+    "sessionMeanPct": -116.3299,
+    "sessionMedianPct": -91.3687,
+    "positiveSessionPct": 16.9,
+    "sessionMeanCI95": [
+     -141.4267,
+     -88.6099
+    ],
+    "symbolSessionMeanPct": -0.1493,
+    "symbolSessionCount": 133983,
+    "maxDayProfitShare": 0.005,
+    "maxSymbolProfitShare": 0.001
+   },
+   "portfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 66220,
+    "skipped": 299939,
+    "skippedPct": 0.819,
+    "skippedCapacity": 299939,
+    "skippedCash": 0,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 954.6131,
+    "accountReturnPct": 854.613,
+    "realizedMaxDrawdownPct": -96.05,
+    "peakConcurrent": 20
+   },
+   "fixedNotionalDiagnostic": {
+    "model": "unbounded fixed-notional throughput (not an account)",
+    "trades": 366159,
+    "notionalPerTrade": 5,
+    "fixedNotionalPnlUnits": -1000.4371,
+    "returnOnStartingCapitalPct": -1000.437,
+    "isAccountReturn": false
+   },
+   "holdoutPortfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 19826,
+    "skipped": 96505,
+    "skippedPct": 0.83,
+    "skippedCapacity": 96505,
+    "skippedCash": 0,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 390.907,
+    "accountReturnPct": 290.907,
+    "realizedMaxDrawdownPct": -96.05,
+    "peakConcurrent": 20
+   },
+   "costSensitivityPctByRoundTrip": {
+    "0.03": -0.0146,
+    "0.07": -0.0546,
+    "0.1": -0.0846
+   },
+   "passed": false
+  },
+  {
+   "key": "prior_day_high_low_breakout",
+   "name": "Prior-day high/low breakout",
+   "logic": "Break of the previous day high (long) / low (short) with 1.5x volume; stop at the level, 2R target.",
+   "trades": 257248,
+   "density": {
+    "signals": 2498526,
+    "blocked_open": 1855907,
+    "blocked_cooldown": 378584
+   },
+   "build": {
+    "trades": 176870,
+    "uniqueSymbols": 818,
+    "sessions": 120,
+    "winPct": 22.2,
+    "avgWinPct": 0.854,
+    "avgLossPct": -0.328,
+    "aggregateTradeExpectancyPct": -0.0663,
+    "aggregateTradeSumPct": -11718,
+    "profitFactor": 0.741,
+    "sessionMeanPct": -97.65,
+    "sessionMedianPct": -109.7045,
+    "positiveSessionPct": 11.7,
+    "sessionMeanCI95": [
+     -121.9573,
+     -74.0419
+    ],
+    "symbolSessionMeanPct": -0.1771,
+    "symbolSessionCount": 66173,
+    "maxDayProfitShare": 0.015,
+    "maxSymbolProfitShare": 0.001
+   },
+   "holdout": {
+    "trades": 80378,
+    "uniqueSymbols": 819,
+    "sessions": 52,
+    "winPct": 24.1,
+    "avgWinPct": 1.021,
+    "avgLossPct": -0.39,
+    "aggregateTradeExpectancyPct": -0.0499,
+    "aggregateTradeSumPct": -4013.9,
+    "profitFactor": 0.831,
+    "sessionMeanPct": -77.1902,
+    "sessionMedianPct": -118.0234,
+    "positiveSessionPct": 23.1,
+    "sessionMeanCI95": [
+     -148.8485,
+     -18.0272
+    ],
+    "symbolSessionMeanPct": -0.1319,
+    "symbolSessionCount": 30441,
+    "maxDayProfitShare": 0.035,
+    "maxSymbolProfitShare": 0.002
+   },
+   "overall": {
+    "trades": 257248,
+    "uniqueSymbols": 819,
+    "sessions": 172,
+    "winPct": 22.8,
+    "avgWinPct": 0.909,
+    "avgLossPct": -0.347,
+    "aggregateTradeExpectancyPct": -0.0612,
+    "aggregateTradeSumPct": -15731.9,
+    "profitFactor": 0.772,
+    "sessionMeanPct": -91.4645,
+    "sessionMedianPct": -110.5186,
+    "positiveSessionPct": 15.1,
+    "sessionMeanCI95": [
+     -112.8531,
+     -59.3622
+    ],
+    "symbolSessionMeanPct": -0.1628,
+    "symbolSessionCount": 96614,
+    "maxDayProfitShare": 0.013,
+    "maxSymbolProfitShare": 0.001
+   },
+   "portfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 12285,
+    "skipped": 244963,
+    "skippedPct": 0.952,
+    "skippedCapacity": 0,
+    "skippedCash": 244963,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 4.9984,
+    "accountReturnPct": -95.002,
+    "realizedMaxDrawdownPct": -95.002,
+    "peakConcurrent": 19
+   },
+   "fixedNotionalDiagnostic": {
+    "model": "unbounded fixed-notional throughput (not an account)",
+    "trades": 257248,
+    "notionalPerTrade": 5,
+    "fixedNotionalPnlUnits": -786.5944,
+    "returnOnStartingCapitalPct": -786.594,
+    "isAccountReturn": false
+   },
+   "holdoutPortfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 10649,
+    "skipped": 69729,
+    "skippedPct": 0.868,
+    "skippedCapacity": 40,
+    "skippedCash": 69689,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 10.0797,
+    "accountReturnPct": -89.92,
+    "realizedMaxDrawdownPct": -95.112,
+    "peakConcurrent": 20
+   },
+   "costSensitivityPctByRoundTrip": {
+    "0.03": -0.0212,
+    "0.07": -0.0612,
+    "0.1": -0.0912
+   },
+   "passed": false
+  },
+  {
+   "key": "gap_and_go",
+   "name": "Gap-and-go",
+   "logic": "Open gap 0.5-1.5% above prev close, holds above VWAP; break of the first 15m high with 1.5x volume; 2R target.",
+   "trades": 16220,
+   "density": {
+    "signals": 128382,
+    "blocked_open": 94888,
+    "blocked_cooldown": 16607
+   },
+   "build": {
+    "trades": 9900,
+    "uniqueSymbols": 808,
+    "sessions": 119,
+    "winPct": 34.6,
+    "avgWinPct": 0.95,
+    "avgLossPct": -0.642,
+    "aggregateTradeExpectancyPct": -0.0909,
+    "aggregateTradeSumPct": -900.1,
+    "profitFactor": 0.783,
+    "sessionMeanPct": -7.5635,
+    "sessionMedianPct": -6.9648,
+    "positiveSessionPct": 30.3,
+    "sessionMeanCI95": [
+     -11.0989,
+     -3.6424
+    ],
+    "symbolSessionMeanPct": -0.1329,
+    "symbolSessionCount": 6770,
+    "maxDayProfitShare": 0.034,
+    "maxSymbolProfitShare": 0.004
+   },
+   "holdout": {
+    "trades": 6320,
+    "uniqueSymbols": 814,
+    "sessions": 50,
+    "winPct": 38.7,
+    "avgWinPct": 1.105,
+    "avgLossPct": -0.737,
+    "aggregateTradeExpectancyPct": -0.0243,
+    "aggregateTradeSumPct": -153.7,
+    "profitFactor": 0.946,
+    "sessionMeanPct": -3.0748,
+    "sessionMedianPct": -2.7993,
+    "positiveSessionPct": 44,
+    "sessionMeanCI95": [
+     -9.2287,
+     3.9596
+    ],
+    "symbolSessionMeanPct": -0.0341,
+    "symbolSessionCount": 4514,
+    "maxDayProfitShare": 0.027,
+    "maxSymbolProfitShare": 0.007
+   },
+   "overall": {
+    "trades": 16220,
+    "uniqueSymbols": 819,
+    "sessions": 169,
+    "winPct": 36.2,
+    "avgWinPct": 1.014,
+    "avgLossPct": -0.677,
+    "aggregateTradeExpectancyPct": -0.065,
+    "aggregateTradeSumPct": -1053.8,
+    "profitFactor": 0.85,
+    "sessionMeanPct": -6.2355,
+    "sessionMedianPct": -5.1669,
+    "positiveSessionPct": 34.3,
+    "sessionMeanCI95": [
+     -9.6921,
+     -3.4043
+    ],
+    "symbolSessionMeanPct": -0.0934,
+    "symbolSessionCount": 11284,
+    "maxDayProfitShare": 0.019,
+    "maxSymbolProfitShare": 0.003
+   },
+   "portfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 7230,
+    "skipped": 8990,
+    "skippedPct": 0.554,
+    "skippedCapacity": 0,
+    "skippedCash": 8990,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 72.2056,
+    "accountReturnPct": -27.794,
+    "realizedMaxDrawdownPct": -94.282,
+    "peakConcurrent": 19
+   },
+   "fixedNotionalDiagnostic": {
+    "model": "unbounded fixed-notional throughput (not an account)",
+    "trades": 16220,
+    "notionalPerTrade": 5,
+    "fixedNotionalPnlUnits": -52.6897,
+    "returnOnStartingCapitalPct": -52.69,
+    "isAccountReturn": false
+   },
+   "holdoutPortfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 2291,
+    "skipped": 4029,
+    "skippedPct": 0.637,
+    "skippedCapacity": 487,
+    "skippedCash": 3542,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 98.2658,
+    "accountReturnPct": -1.734,
+    "realizedMaxDrawdownPct": -95.687,
+    "peakConcurrent": 20
+   },
+   "costSensitivityPctByRoundTrip": {
+    "0.03": -0.025,
+    "0.07": -0.065,
+    "0.1": -0.095
+   },
+   "passed": false
+  },
+  {
+   "key": "rsi_pullback_continuation",
+   "name": "RSI pullback continuation",
+   "logic": "Trend up (EMA20>EMA50), pullback RSI(7) crosses back above 45 with price above VWAP; target 1.5R.",
+   "trades": 947999,
+   "density": {
+    "signals": 2634421,
+    "blocked_open": 808534,
+    "blocked_cooldown": 845938
+   },
+   "build": {
+    "trades": 653708,
+    "uniqueSymbols": 818,
+    "sessions": 120,
+    "winPct": 34.8,
+    "avgWinPct": 0.262,
+    "avgLossPct": -0.259,
+    "aggregateTradeExpectancyPct": -0.0777,
+    "aggregateTradeSumPct": -50806.8,
+    "profitFactor": 0.539,
+    "sessionMeanPct": -423.3899,
+    "sessionMedianPct": -440.7048,
+    "positiveSessionPct": 0,
+    "sessionMeanCI95": [
+     -437.0182,
+     -408.7475
+    ],
+    "symbolSessionMeanPct": -0.5307,
+    "symbolSessionCount": 95739,
+    "maxDayProfitShare": 0,
+    "maxSymbolProfitShare": 0
+   },
+   "holdout": {
+    "trades": 294291,
+    "uniqueSymbols": 819,
+    "sessions": 52,
+    "winPct": 36.3,
+    "avgWinPct": 0.318,
+    "avgLossPct": -0.296,
+    "aggregateTradeExpectancyPct": -0.0734,
+    "aggregateTradeSumPct": -21587.4,
+    "profitFactor": 0.611,
+    "sessionMeanPct": -415.1426,
+    "sessionMedianPct": -434.2649,
+    "positiveSessionPct": 1.9,
+    "sessionMeanCI95": [
+     -442.8384,
+     -380.156
+    ],
+    "symbolSessionMeanPct": -0.5082,
+    "symbolSessionCount": 42477,
+    "maxDayProfitShare": 0.001,
+    "maxSymbolProfitShare": 0
+   },
+   "overall": {
+    "trades": 947999,
+    "uniqueSymbols": 819,
+    "sessions": 172,
+    "winPct": 35.2,
+    "avgWinPct": 0.28,
+    "avgLossPct": -0.27,
+    "aggregateTradeExpectancyPct": -0.0764,
+    "aggregateTradeSumPct": -72394.2,
+    "profitFactor": 0.563,
+    "sessionMeanPct": -420.8965,
+    "sessionMedianPct": -437.5778,
+    "positiveSessionPct": 0.6,
+    "sessionMeanCI95": [
+     -434.3527,
+     -408.1459
+    ],
+    "symbolSessionMeanPct": -0.5238,
+    "symbolSessionCount": 138216,
+    "maxDayProfitShare": 0,
+    "maxSymbolProfitShare": 0
+   },
+   "portfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 17336,
+    "skipped": 930663,
+    "skippedPct": 0.982,
+    "skippedCapacity": 0,
+    "skippedCash": 930663,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 4.9946,
+    "accountReturnPct": -95.005,
+    "realizedMaxDrawdownPct": -95.005,
+    "peakConcurrent": 19
+   },
+   "fixedNotionalDiagnostic": {
+    "model": "unbounded fixed-notional throughput (not an account)",
+    "trades": 947999,
+    "notionalPerTrade": 5,
+    "fixedNotionalPnlUnits": -3619.7103,
+    "returnOnStartingCapitalPct": -3619.71,
+    "isAccountReturn": false
+   },
+   "holdoutPortfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 17534,
+    "skipped": 276757,
+    "skippedPct": 0.94,
+    "skippedCapacity": 11,
+    "skippedCash": 276746,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 4.9981,
+    "accountReturnPct": -95.002,
+    "realizedMaxDrawdownPct": -95.057,
+    "peakConcurrent": 20
+   },
+   "costSensitivityPctByRoundTrip": {
+    "0.03": -0.0364,
+    "0.07": -0.0764,
+    "0.1": -0.1064
+   },
+   "passed": false
+  },
+  {
+   "key": "bollinger_squeeze_breakout",
+   "name": "Bollinger squeeze breakout",
+   "logic": "Band width in the lowest decile of the last 50 bars (squeeze), then close outside the band with volume.",
+   "trades": 171306,
+   "density": {
+    "signals": 204427,
+    "blocked_open": 19418,
+    "blocked_cooldown": 8080
+   },
+   "build": {
+    "trades": 117185,
+    "uniqueSymbols": 818,
+    "sessions": 120,
+    "winPct": 28.6,
+    "avgWinPct": 0.352,
+    "avgLossPct": -0.249,
+    "aggregateTradeExpectancyPct": -0.0769,
+    "aggregateTradeSumPct": -9017.1,
+    "profitFactor": 0.566,
+    "sessionMeanPct": -75.1429,
+    "sessionMedianPct": -78.5891,
+    "positiveSessionPct": 0,
+    "sessionMeanCI95": [
+     -78.8703,
+     -71.5049
+    ],
+    "symbolSessionMeanPct": -0.1279,
+    "symbolSessionCount": 70515,
+    "maxDayProfitShare": 0,
+    "maxSymbolProfitShare": 0
+   },
+   "holdout": {
+    "trades": 54121,
+    "uniqueSymbols": 819,
+    "sessions": 52,
+    "winPct": 29.8,
+    "avgWinPct": 0.428,
+    "avgLossPct": -0.291,
+    "aggregateTradeExpectancyPct": -0.0764,
+    "aggregateTradeSumPct": -4137.5,
+    "profitFactor": 0.626,
+    "sessionMeanPct": -79.5673,
+    "sessionMedianPct": -79.4167,
+    "positiveSessionPct": 0,
+    "sessionMeanCI95": [
+     -85.3377,
+     -73.4253
+    ],
+    "symbolSessionMeanPct": -0.1286,
+    "symbolSessionCount": 32175,
+    "maxDayProfitShare": 0,
+    "maxSymbolProfitShare": 0.001
+   },
+   "overall": {
+    "trades": 171306,
+    "uniqueSymbols": 819,
+    "sessions": 172,
+    "winPct": 29,
+    "avgWinPct": 0.377,
+    "avgLossPct": -0.262,
+    "aggregateTradeExpectancyPct": -0.0768,
+    "aggregateTradeSumPct": -13154.6,
+    "profitFactor": 0.587,
+    "sessionMeanPct": -76.4805,
+    "sessionMedianPct": -79.3925,
+    "positiveSessionPct": 0,
+    "sessionMeanCI95": [
+     -79.3836,
+     -73.4771
+    ],
+    "symbolSessionMeanPct": -0.1281,
+    "symbolSessionCount": 102690,
+    "maxDayProfitShare": 0,
+    "maxSymbolProfitShare": 0
+   },
+   "portfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 19784,
+    "skipped": 151522,
+    "skippedPct": 0.885,
+    "skippedCapacity": 3,
+    "skippedCash": 151519,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 4.9994,
+    "accountReturnPct": -95.001,
+    "realizedMaxDrawdownPct": -95.05,
+    "peakConcurrent": 20
+   },
+   "fixedNotionalDiagnostic": {
+    "model": "unbounded fixed-notional throughput (not an account)",
+    "trades": 171306,
+    "notionalPerTrade": 5,
+    "fixedNotionalPnlUnits": -657.7321,
+    "returnOnStartingCapitalPct": -657.732,
+    "isAccountReturn": false
+   },
+   "holdoutPortfolio": {
+    "model": "realized-cash, fixed initial allocation",
+    "taken": 18656,
+    "skipped": 35465,
+    "skippedPct": 0.655,
+    "skippedCapacity": 12,
+    "skippedCash": 35453,
+    "capacityBound": true,
+    "capital": 100,
+    "initialNotionalPerPosition": 5,
+    "concurrentLimit": 20,
+    "finalEquityUnits": 11.5265,
+    "accountReturnPct": -88.474,
+    "realizedMaxDrawdownPct": -95.048,
+    "peakConcurrent": 20
+   },
+   "costSensitivityPctByRoundTrip": {
+    "0.03": -0.0368,
+    "0.07": -0.0768,
+    "0.1": -0.1068
+   },
+   "passed": false
+  }
+ ]
+}

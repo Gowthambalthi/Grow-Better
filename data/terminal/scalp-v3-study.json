@@ -1,0 +1,1491 @@
+{
+  "generatedAt": "2026-10-04T05:31:12.858Z",
+  "label": "EXPERIMENTAL ROC V3 — EARLY REVERSAL",
+  "evidence": "DEVELOPMENT CORPUS (discovery tapes) — NOT Phase 5A independent validation",
+  "note": "Hypothesis test only. No threshold tuned. V2 untouched. Research candidate — NOT deployed.",
+  "days": [
+    "2026-09-28",
+    "2026-09-29",
+    "2026-09-30",
+    "2026-10-01"
+  ],
+  "engineConfig": {
+    "windowShortMs": 10000,
+    "windowLongMs": 20000,
+    "swingMs": 10000,
+    "minExtensionPct": 0.05,
+    "confirmMs": 1000,
+    "cooldownMs": 15000
+  },
+  "outcomeConfig": {
+    "horizonsMs": [
+      30000,
+      60000,
+      120000,
+      300000
+    ],
+    "primaryHorizonMs": 60000,
+    "riskPct": 0.2,
+    "costPct": 0.05,
+    "maxHoldMs": 300000,
+    "targetR": 1
+  },
+  "versions": [
+    "V3_EARLY",
+    "V3_SWING",
+    "V2_REVERSAL",
+    "V2_MOMENTUM"
+  ],
+  "perDay": [
+    {
+      "day": "2026-09-28",
+      "ticks": 3623040,
+      "engineTicks": {
+        "v3early": 3623037,
+        "v3swing": 3623037,
+        "v2": 3623037
+      },
+      "versions": {
+        "V3_EARLY": {
+          "metrics": {
+            "count": 31791,
+            "wins": 17299,
+            "losses": 14492,
+            "winRate": 0.5441477147620396,
+            "avgFavorablePct": 0.22172385547916795,
+            "avgAdversePct": -0.19260626159718222,
+            "expectancyR": 0.07393134785393325,
+            "netExpectancyR": -0.17606865214606526,
+            "maxAdversePct": -6.7459872039510635,
+            "avgTimeToMFEMs": 154470.7863058713,
+            "avgTimeToTargetMs": 138250.18475226796
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 31791,
+              "meanMovePct": 0.012768160363666634,
+              "winRate": 0.5200843005882168,
+              "meanNetPct": -0.03723183963632989,
+              "meanR": -0.18615919818164942
+            },
+            {
+              "horizonMs": 60000,
+              "n": 31791,
+              "meanMovePct": 0.01478626957078669,
+              "winRate": 0.5441477147620396,
+              "meanNetPct": -0.03521373042921106,
+              "meanR": -0.1760686521460553
+            },
+            {
+              "horizonMs": 120000,
+              "n": 31791,
+              "meanMovePct": 0.015714081470804435,
+              "winRate": 0.5450284671762449,
+              "meanNetPct": -0.03428591852919418,
+              "meanR": -0.17142959264597088
+            },
+            {
+              "horizonMs": 300000,
+              "n": 31791,
+              "meanMovePct": 0.014789471288723197,
+              "winRate": 0.5231669340379352,
+              "meanNetPct": -0.03521052871127503,
+              "meanR": -0.17605264355637515
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": 0.07393134785393325
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.02606865214606674
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.17606865214606676
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.42606865214606676
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -0.9260686521460667
+            }
+          ]
+        },
+        "V3_SWING": {
+          "metrics": {
+            "count": 683,
+            "wins": 362,
+            "losses": 321,
+            "winRate": 0.5300146412884333,
+            "avgFavorablePct": 0.21697633549497566,
+            "avgAdversePct": -0.21820528564292968,
+            "expectancyR": 0.03842293845457243,
+            "netExpectancyR": -0.21157706154542766,
+            "maxAdversePct": -2.8426862925483065,
+            "avgTimeToMFEMs": 155379.8076923077,
+            "avgTimeToTargetMs": 134624
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 683,
+              "meanMovePct": 0.0036957387531237965,
+              "winRate": 0.4978038067349927,
+              "meanNetPct": -0.046304261246876206,
+              "meanR": -0.23152130623438102
+            },
+            {
+              "horizonMs": 60000,
+              "n": 683,
+              "meanMovePct": 0.007684587690914479,
+              "winRate": 0.5300146412884333,
+              "meanNetPct": -0.04231541230908552,
+              "meanR": -0.21157706154542757
+            },
+            {
+              "horizonMs": 120000,
+              "n": 683,
+              "meanMovePct": 0.005154714693464953,
+              "winRate": 0.5124450951683748,
+              "meanNetPct": -0.04484528530653502,
+              "meanR": -0.22422642653267508
+            },
+            {
+              "horizonMs": 300000,
+              "n": 683,
+              "meanMovePct": -0.00872697817128014,
+              "winRate": 0.493411420204978,
+              "meanNetPct": -0.05872697817128015,
+              "meanR": -0.2936348908564007
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": 0.03842293845457243
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.06157706154542756
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.21157706154542757
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.46157706154542755
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -0.9615770615454275
+            }
+          ]
+        },
+        "V2_REVERSAL": {
+          "metrics": {
+            "count": 118,
+            "wins": 67,
+            "losses": 51,
+            "winRate": 0.5677966101694916,
+            "avgFavorablePct": 0.2824039476922181,
+            "avgAdversePct": -0.2901012336437437,
+            "expectancyR": 0.026167127913464944,
+            "netExpectancyR": -0.22383287208653518,
+            "maxAdversePct": -2.8426862925483065,
+            "avgTimeToMFEMs": 145824.07407407407,
+            "avgTimeToTargetMs": 94983.33333333333
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 118,
+              "meanMovePct": 0.013314520116438371,
+              "winRate": 0.5338983050847458,
+              "meanNetPct": -0.036685479883561654,
+              "meanR": -0.18342739941780825
+            },
+            {
+              "horizonMs": 60000,
+              "n": 118,
+              "meanMovePct": 0.005233425582692997,
+              "winRate": 0.5677966101694916,
+              "meanNetPct": -0.04476657441730698,
+              "meanR": -0.22383287208653488
+            },
+            {
+              "horizonMs": 120000,
+              "n": 118,
+              "meanMovePct": -0.003680023446542041,
+              "winRate": 0.5423728813559322,
+              "meanNetPct": -0.05368002344654205,
+              "meanR": -0.26840011723271023
+            },
+            {
+              "horizonMs": 300000,
+              "n": 118,
+              "meanMovePct": -0.011643601699405851,
+              "winRate": 0.4745762711864407,
+              "meanNetPct": -0.061643601699405866,
+              "meanR": -0.3082180084970293
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": 0.026167127913464944
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.07383287208653505
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.22383287208653505
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.4738328720865351
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -0.973832872086535
+            }
+          ]
+        },
+        "V2_MOMENTUM": {
+          "metrics": {
+            "count": 334967,
+            "wins": 128655,
+            "losses": 206312,
+            "winRate": 0.3840826111228867,
+            "avgFavorablePct": 0.1373795095090641,
+            "avgAdversePct": -0.15928008910654382,
+            "expectancyR": -0.05595481352732886,
+            "netExpectancyR": -0.30595481352732007,
+            "maxAdversePct": -6.280733124720614,
+            "avgTimeToMFEMs": 162540.34748094872,
+            "avgTimeToTargetMs": 179835.75011779487
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 334967,
+              "meanMovePct": -0.00997193987817318,
+              "winRate": 0.340535037779841,
+              "meanNetPct": -0.05997193987809675,
+              "meanR": -0.29985969939048374
+            },
+            {
+              "horizonMs": 60000,
+              "n": 334967,
+              "meanMovePct": -0.011190962705465822,
+              "winRate": 0.3840826111228867,
+              "meanNetPct": -0.061190962705416574,
+              "meanR": -0.30595481352708287
+            },
+            {
+              "horizonMs": 120000,
+              "n": 334967,
+              "meanMovePct": -0.011962773909138375,
+              "winRate": 0.41617532473348123,
+              "meanNetPct": -0.06196277390910981,
+              "meanR": -0.309813869545549
+            },
+            {
+              "horizonMs": 300000,
+              "n": 334967,
+              "meanMovePct": -0.01191665734422061,
+              "winRate": 0.43470550830380306,
+              "meanNetPct": -0.06191665734418726,
+              "meanR": -0.30958328672093627
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": -0.05595481352732886
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.15595481352732884
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.30595481352732884
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.5559548135273289
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -1.055954813527329
+            }
+          ]
+        }
+      }
+    },
+    {
+      "day": "2026-09-29",
+      "ticks": 4466164,
+      "engineTicks": {
+        "v3early": 4465810,
+        "v3swing": 4465810,
+        "v2": 4465810
+      },
+      "versions": {
+        "V3_EARLY": {
+          "metrics": {
+            "count": 44367,
+            "wins": 24015,
+            "losses": 20352,
+            "winRate": 0.5412806815876665,
+            "avgFavorablePct": 0.22129184719547185,
+            "avgAdversePct": -0.1934957922089011,
+            "expectancyR": 0.08468641956468712,
+            "netExpectancyR": -0.1653135804353123,
+            "maxAdversePct": -5.80354531094601,
+            "avgTimeToMFEMs": 163822.2504445192,
+            "avgTimeToTargetMs": 155869.7525154564
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 44367,
+              "meanMovePct": 0.015764443637248073,
+              "winRate": 0.5260441318998355,
+              "meanNetPct": -0.03423555636274877,
+              "meanR": -0.17117778181374382
+            },
+            {
+              "horizonMs": 60000,
+              "n": 44367,
+              "meanMovePct": 0.016937283912937372,
+              "winRate": 0.5412806815876665,
+              "meanNetPct": -0.03306271608706066,
+              "meanR": -0.1653135804353033
+            },
+            {
+              "horizonMs": 120000,
+              "n": 44367,
+              "meanMovePct": 0.016200240838039632,
+              "winRate": 0.5382153402303513,
+              "meanNetPct": -0.03379975916195941,
+              "meanR": -0.16899879580979704
+            },
+            {
+              "horizonMs": 300000,
+              "n": 44367,
+              "meanMovePct": 0.009898667571112588,
+              "winRate": 0.5091171366105439,
+              "meanNetPct": -0.04010133242888561,
+              "meanR": -0.20050666214442806
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": 0.08468641956468712
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.015313580435312876
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.16531358043531288
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.41531358043531286
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -0.9153135804353129
+            }
+          ]
+        },
+        "V3_SWING": {
+          "metrics": {
+            "count": 1022,
+            "wins": 509,
+            "losses": 513,
+            "winRate": 0.4980430528375734,
+            "avgFavorablePct": 0.2337692239942643,
+            "avgAdversePct": -0.2108344564308657,
+            "expectancyR": 0.0735021214081423,
+            "netExpectancyR": -0.17649787859185778,
+            "maxAdversePct": -1.619633002826502,
+            "avgTimeToMFEMs": 157663.09120171674,
+            "avgTimeToTargetMs": 138584.57711442787
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 1022,
+              "meanMovePct": 0.010361314267200166,
+              "winRate": 0.49217221135029354,
+              "meanNetPct": -0.03963868573279978,
+              "meanR": -0.1981934286639989
+            },
+            {
+              "horizonMs": 60000,
+              "n": 1022,
+              "meanMovePct": 0.014700424281628476,
+              "winRate": 0.4980430528375734,
+              "meanNetPct": -0.0352995757183715,
+              "meanR": -0.1764978785918575
+            },
+            {
+              "horizonMs": 120000,
+              "n": 1022,
+              "meanMovePct": 0.01655897495574891,
+              "winRate": 0.5185909980430529,
+              "meanNetPct": -0.03344102504425105,
+              "meanR": -0.16720512522125525
+            },
+            {
+              "horizonMs": 300000,
+              "n": 1022,
+              "meanMovePct": 0.022085975756697112,
+              "winRate": 0.49706457925636005,
+              "meanNetPct": -0.02791402424330289,
+              "meanR": -0.13957012121651444
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": 0.0735021214081423
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.02649787859185769
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.1764978785918577
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.4264978785918577
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -0.9264978785918577
+            }
+          ]
+        },
+        "V2_REVERSAL": {
+          "metrics": {
+            "count": 208,
+            "wins": 101,
+            "losses": 107,
+            "winRate": 0.4855769230769231,
+            "avgFavorablePct": 0.32441166961322393,
+            "avgAdversePct": -0.3038480467619759,
+            "expectancyR": 0.11484053081946223,
+            "netExpectancyR": -0.13515946918053773,
+            "maxAdversePct": -1.5643021914648245,
+            "avgTimeToMFEMs": 162880.8549222798,
+            "avgTimeToTargetMs": 134633.95535714287
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 208,
+              "meanMovePct": 0.01854157149545584,
+              "winRate": 0.49038461538461536,
+              "meanNetPct": -0.03145842850454414,
+              "meanR": -0.1572921425227207
+            },
+            {
+              "horizonMs": 60000,
+              "n": 208,
+              "meanMovePct": 0.022968106163892457,
+              "winRate": 0.4855769230769231,
+              "meanNetPct": -0.02703189383610756,
+              "meanR": -0.13515946918053778
+            },
+            {
+              "horizonMs": 120000,
+              "n": 208,
+              "meanMovePct": 0.013803385347881152,
+              "winRate": 0.4855769230769231,
+              "meanNetPct": -0.03619661465211884,
+              "meanR": -0.18098307326059418
+            },
+            {
+              "horizonMs": 300000,
+              "n": 208,
+              "meanMovePct": 0.024783782959702547,
+              "winRate": 0.47596153846153844,
+              "meanNetPct": -0.02521621704029744,
+              "meanR": -0.1260810852014872
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": 0.11484053081946223
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": 0.014840530819462239
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.13515946918053778
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.3851594691805378
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -0.8851594691805378
+            }
+          ]
+        },
+        "V2_MOMENTUM": {
+          "metrics": {
+            "count": 423004,
+            "wins": 168344,
+            "losses": 254660,
+            "winRate": 0.3979725960038203,
+            "avgFavorablePct": 0.1492248085130289,
+            "avgAdversePct": -0.1697468567300402,
+            "expectancyR": -0.056447653007562125,
+            "netExpectancyR": -0.3064476530075574,
+            "maxAdversePct": -6.204124432016781,
+            "avgTimeToMFEMs": 173041.08691248254,
+            "avgTimeToTargetMs": 199674.4925599066
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 423004,
+              "meanMovePct": -0.01035044452064613,
+              "winRate": 0.3570249926714641,
+              "meanNetPct": -0.060350444520570055,
+              "meanR": -0.3017522226028503
+            },
+            {
+              "horizonMs": 60000,
+              "n": 423004,
+              "meanMovePct": -0.011289530601512698,
+              "winRate": 0.3979725960038203,
+              "meanNetPct": -0.06128953060146511,
+              "meanR": -0.3064476530073255
+            },
+            {
+              "horizonMs": 120000,
+              "n": 423004,
+              "meanMovePct": -0.011625021403353714,
+              "winRate": 0.42779264498680863,
+              "meanNetPct": -0.06162502140332612,
+              "meanR": -0.3081251070166306
+            },
+            {
+              "horizonMs": 300000,
+              "n": 423004,
+              "meanMovePct": -0.009968274174368252,
+              "winRate": 0.4456104434000624,
+              "meanNetPct": -0.05996827417433721,
+              "meanR": -0.29984137087168605
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": -0.056447653007562125
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.1564476530075621
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.3064476530075621
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.5564476530075622
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -1.0564476530075622
+            }
+          ]
+        }
+      }
+    },
+    {
+      "day": "2026-09-30",
+      "ticks": 5522980,
+      "engineTicks": {
+        "v3early": 5522625,
+        "v3swing": 5522625,
+        "v2": 5522625
+      },
+      "versions": {
+        "V3_EARLY": {
+          "metrics": {
+            "count": 56185,
+            "wins": 29489,
+            "losses": 26696,
+            "winRate": 0.5248553884488742,
+            "avgFavorablePct": 0.2916284575670129,
+            "avgAdversePct": -0.2723629019872023,
+            "expectancyR": 0.048283090894559955,
+            "netExpectancyR": -0.20171690910543869,
+            "maxAdversePct": -24.233891005466283,
+            "avgTimeToMFEMs": 193902.8616694344,
+            "avgTimeToTargetMs": 175745.08376532543
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 56185,
+              "meanMovePct": 0.010612181273407099,
+              "winRate": 0.5152798789712557,
+              "meanNetPct": -0.03938781872659023,
+              "meanR": -0.19693909363295115
+            },
+            {
+              "horizonMs": 60000,
+              "n": 56185,
+              "meanMovePct": 0.009656618178912056,
+              "winRate": 0.5248553884488742,
+              "meanNetPct": -0.04034338182108671,
+              "meanR": -0.20171690910543355
+            },
+            {
+              "horizonMs": 120000,
+              "n": 56185,
+              "meanMovePct": 0.009493879553303762,
+              "winRate": 0.5277565186437662,
+              "meanNetPct": -0.04050612044669526,
+              "meanR": -0.20253060223347627
+            },
+            {
+              "horizonMs": 300000,
+              "n": 56185,
+              "meanMovePct": 0.009064770089495263,
+              "winRate": 0.5227907804574174,
+              "meanNetPct": -0.040935229910504335,
+              "meanR": -0.20467614955252167
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": 0.048283090894559955
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.05171690910544004
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.20171690910544005
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.45171690910544005
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -0.95171690910544
+            }
+          ]
+        },
+        "V3_SWING": {
+          "metrics": {
+            "count": 1542,
+            "wins": 722,
+            "losses": 820,
+            "winRate": 0.4682230869001297,
+            "avgFavorablePct": 0.2662087639713072,
+            "avgAdversePct": -0.2888041131642192,
+            "expectancyR": -0.028852286305037427,
+            "netExpectancyR": -0.2788522863050378,
+            "maxAdversePct": -3.8069588004076254,
+            "avgTimeToMFEMs": 205492.38578680204,
+            "avgTimeToTargetMs": 191266.97530864197
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 1542,
+              "meanMovePct": -0.002840402421117116,
+              "winRate": 0.45136186770428016,
+              "meanNetPct": -0.05284040242111696,
+              "meanR": -0.2642020121055848
+            },
+            {
+              "horizonMs": 60000,
+              "n": 1542,
+              "meanMovePct": -0.00577045726100748,
+              "winRate": 0.4682230869001297,
+              "meanNetPct": -0.05577045726100736,
+              "meanR": -0.2788522863050368
+            },
+            {
+              "horizonMs": 120000,
+              "n": 1542,
+              "meanMovePct": -0.007846113263638958,
+              "winRate": 0.4915693904020752,
+              "meanNetPct": -0.0578461132636389,
+              "meanR": -0.2892305663181945
+            },
+            {
+              "horizonMs": 300000,
+              "n": 1542,
+              "meanMovePct": -0.012781320486845387,
+              "winRate": 0.4896238651102464,
+              "meanNetPct": -0.06278132048684532,
+              "meanR": -0.3139066024342266
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": -0.028852286305037427
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.12885228630503742
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.27885228630503744
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.5288522863050374
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -1.0288522863050373
+            }
+          ]
+        },
+        "V2_REVERSAL": {
+          "metrics": {
+            "count": 345,
+            "wins": 161,
+            "losses": 184,
+            "winRate": 0.4666666666666667,
+            "avgFavorablePct": 0.3242267066063022,
+            "avgAdversePct": -0.4115177948916595,
+            "expectancyR": -0.15669268344027684,
+            "netExpectancyR": -0.4066926834402768,
+            "maxAdversePct": -3.8069588004076254,
+            "avgTimeToMFEMs": 215818.18181818182,
+            "avgTimeToTargetMs": 152608.69565217392
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 345,
+              "meanMovePct": -0.008630078622756856,
+              "winRate": 0.4260869565217391,
+              "meanNetPct": -0.05863007862275691,
+              "meanR": -0.29315039311378455
+            },
+            {
+              "horizonMs": 60000,
+              "n": 345,
+              "meanMovePct": -0.03133853668805535,
+              "winRate": 0.4666666666666667,
+              "meanNetPct": -0.08133853668805538,
+              "meanR": -0.40669268344027687
+            },
+            {
+              "horizonMs": 120000,
+              "n": 345,
+              "meanMovePct": -0.05481340729268082,
+              "winRate": 0.48695652173913045,
+              "meanNetPct": -0.10481340729268086,
+              "meanR": -0.5240670364634042
+            },
+            {
+              "horizonMs": 300000,
+              "n": 345,
+              "meanMovePct": -0.05765070238435476,
+              "winRate": 0.4753623188405797,
+              "meanNetPct": -0.10765070238435483,
+              "meanR": -0.5382535119217741
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": -0.15669268344027684
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.25669268344027685
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.40669268344027687
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.6566926834402769
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -1.1566926834402769
+            }
+          ]
+        },
+        "V2_MOMENTUM": {
+          "metrics": {
+            "count": 513004,
+            "wins": 206478,
+            "losses": 306526,
+            "winRate": 0.4024880897614833,
+            "avgFavorablePct": 0.1764066024776372,
+            "avgAdversePct": -0.19489289406406987,
+            "expectancyR": -0.04913907089042262,
+            "netExpectancyR": -0.2991390708904166,
+            "maxAdversePct": -25,
+            "avgTimeToMFEMs": 208754.02510241297,
+            "avgTimeToTargetMs": 254109.49102859406
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 513004,
+              "meanMovePct": -0.009062218449362742,
+              "winRate": 0.36256052584385307,
+              "meanNetPct": -0.05906221844927243,
+              "meanR": -0.29531109224636215
+            },
+            {
+              "horizonMs": 60000,
+              "n": 513004,
+              "meanMovePct": -0.009827814178084236,
+              "winRate": 0.4024880897614833,
+              "meanNetPct": -0.059827814178029085,
+              "meanR": -0.2991390708901454
+            },
+            {
+              "horizonMs": 120000,
+              "n": 513004,
+              "meanMovePct": -0.01039252263448555,
+              "winRate": 0.4309362110236957,
+              "meanNetPct": -0.060392522634451995,
+              "meanR": -0.30196261317226
+            },
+            {
+              "horizonMs": 300000,
+              "n": 513004,
+              "meanMovePct": -0.010284115346328969,
+              "winRate": 0.4582673819307452,
+              "meanNetPct": -0.060284115346311354,
+              "meanR": -0.30142057673155676
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": -0.04913907089042262
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.1491390708904226
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.29913907089042263
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.5491390708904226
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -1.0491390708904227
+            }
+          ]
+        }
+      }
+    },
+    {
+      "day": "2026-10-01",
+      "ticks": 2522534,
+      "engineTicks": {
+        "v3early": 2383228,
+        "v3swing": 2383228,
+        "v2": 2383228
+      },
+      "versions": {
+        "V3_EARLY": {
+          "metrics": {
+            "count": 26058,
+            "wins": 13448,
+            "losses": 12610,
+            "winRate": 0.516079514928237,
+            "avgFavorablePct": 0.304614505995968,
+            "avgAdversePct": -0.3013450532199369,
+            "expectancyR": 0.03336006715922752,
+            "netExpectancyR": -0.21663993284077224,
+            "maxAdversePct": -14.78304742684158,
+            "avgTimeToMFEMs": 229881.33951451143,
+            "avgTimeToTargetMs": 242427.8731146144
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 26058,
+              "meanMovePct": 0.008556555351310946,
+              "winRate": 0.5173842965691918,
+              "meanNetPct": -0.04144344464868743,
+              "meanR": -0.20721722324343717
+            },
+            {
+              "horizonMs": 60000,
+              "n": 26058,
+              "meanMovePct": 0.006672013431845529,
+              "winRate": 0.516079514928237,
+              "meanNetPct": -0.043327986568153405,
+              "meanR": -0.21663993284076702
+            },
+            {
+              "horizonMs": 120000,
+              "n": 26058,
+              "meanMovePct": 0.0014058360272720136,
+              "winRate": 0.5065622841353903,
+              "meanNetPct": -0.04859416397272709,
+              "meanR": -0.24297081986363545
+            },
+            {
+              "horizonMs": 300000,
+              "n": 26058,
+              "meanMovePct": 0.0021972865125367315,
+              "winRate": 0.484764755545322,
+              "meanNetPct": -0.0478027134874615,
+              "meanR": -0.23901356743730748
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": 0.03336006715922752
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.06663993284077246
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.2166399328407725
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.4666399328407725
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -0.9666399328407724
+            }
+          ]
+        },
+        "V3_SWING": {
+          "metrics": {
+            "count": 619,
+            "wins": 281,
+            "losses": 338,
+            "winRate": 0.45395799676898224,
+            "avgFavorablePct": 0.2688984909350665,
+            "avgAdversePct": -0.27831701471285186,
+            "expectancyR": -0.02959627379754616,
+            "netExpectancyR": -0.2795962737975459,
+            "maxAdversePct": -4.685408299866131,
+            "avgTimeToMFEMs": 234589.92805755395,
+            "avgTimeToTargetMs": 231219.60784313726
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 619,
+              "meanMovePct": -0.005279486164091303,
+              "winRate": 0.4604200323101777,
+              "meanNetPct": -0.05527948616409134,
+              "meanR": -0.2763974308204567
+            },
+            {
+              "horizonMs": 60000,
+              "n": 619,
+              "meanMovePct": -0.0059192547595092165,
+              "winRate": 0.45395799676898224,
+              "meanNetPct": -0.05591925475950917,
+              "meanR": -0.27959627379754587
+            },
+            {
+              "horizonMs": 120000,
+              "n": 619,
+              "meanMovePct": -0.010077353481562036,
+              "winRate": 0.4491114701130856,
+              "meanNetPct": -0.060077353481561985,
+              "meanR": -0.3003867674078099
+            },
+            {
+              "horizonMs": 300000,
+              "n": 619,
+              "meanMovePct": 0.015693217933710216,
+              "winRate": 0.4620355411954766,
+              "meanNetPct": -0.034306782066289836,
+              "meanR": -0.17153391033144916
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": -0.02959627379754616
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.12959627379754615
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.27959627379754615
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.5295962737975461
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -1.0295962737975461
+            }
+          ]
+        },
+        "V2_REVERSAL": {
+          "metrics": {
+            "count": 97,
+            "wins": 48,
+            "losses": 49,
+            "winRate": 0.4948453608247423,
+            "avgFavorablePct": 0.39623657801385914,
+            "avgAdversePct": -0.34508066585928854,
+            "expectancyR": -0.017385396931981083,
+            "netExpectancyR": -0.267385396931981,
+            "maxAdversePct": -4.685408299866131,
+            "avgTimeToMFEMs": 274640.4943820225,
+            "avgTimeToTargetMs": 144153.90384615384
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 97,
+              "meanMovePct": -0.01093730835385353,
+              "winRate": 0.41237113402061853,
+              "meanNetPct": -0.060937308353853546,
+              "meanR": -0.30468654176926774
+            },
+            {
+              "horizonMs": 60000,
+              "n": 97,
+              "meanMovePct": -0.003477079386396214,
+              "winRate": 0.4948453608247423,
+              "meanNetPct": -0.05347707938639623,
+              "meanR": -0.26738539693198116
+            },
+            {
+              "horizonMs": 120000,
+              "n": 97,
+              "meanMovePct": 0.020061399200467164,
+              "winRate": 0.5463917525773195,
+              "meanNetPct": -0.029938600799532835,
+              "meanR": -0.14969300399766416
+            },
+            {
+              "horizonMs": 300000,
+              "n": 97,
+              "meanMovePct": 0.10771565257524697,
+              "winRate": 0.5154639175257731,
+              "meanNetPct": 0.05771565257524698,
+              "meanR": 0.2885782628762349
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": -0.017385396931981083
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.11738539693198108
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.2673853969319811
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.517385396931981
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -1.017385396931981
+            }
+          ]
+        },
+        "V2_MOMENTUM": {
+          "metrics": {
+            "count": 186782,
+            "wins": 79975,
+            "losses": 106807,
+            "winRate": 0.42817295028428864,
+            "avgFavorablePct": 0.21784224666002222,
+            "avgAdversePct": -0.23270925308524334,
+            "expectancyR": -0.04597485499324905,
+            "netExpectancyR": -0.2959748549932496,
+            "maxAdversePct": -14.898989898989898,
+            "avgTimeToMFEMs": 277673.9410555511,
+            "avgTimeToTargetMs": 392666.3414287789
+          },
+          "horizons": [
+            {
+              "horizonMs": 30000,
+              "n": 186782,
+              "meanMovePct": -0.008542485488320851,
+              "winRate": 0.3954342495529548,
+              "meanNetPct": -0.05854248548831325,
+              "meanR": -0.2927124274415662
+            },
+            {
+              "horizonMs": 60000,
+              "n": 186782,
+              "meanMovePct": -0.009194970998649868,
+              "winRate": 0.42817295028428864,
+              "meanNetPct": -0.059194970998644854,
+              "meanR": -0.29597485499322423
+            },
+            {
+              "horizonMs": 120000,
+              "n": 186782,
+              "meanMovePct": -0.008535940754933772,
+              "winRate": 0.4527845295585228,
+              "meanNetPct": -0.058535940754931584,
+              "meanR": -0.2926797037746579
+            },
+            {
+              "horizonMs": 300000,
+              "n": 186782,
+              "meanMovePct": -0.008513469669276297,
+              "winRate": 0.45552569305393453,
+              "meanNetPct": -0.05851346966924602,
+              "meanR": -0.29256734834623005
+            }
+          ],
+          "cost": [
+            {
+              "costPct": 0,
+              "netExpectancyR": -0.04597485499324905
+            },
+            {
+              "costPct": 0.02,
+              "netExpectancyR": -0.14597485499324903
+            },
+            {
+              "costPct": 0.05,
+              "netExpectancyR": -0.29597485499324905
+            },
+            {
+              "costPct": 0.1,
+              "netExpectancyR": -0.545974854993249
+            },
+            {
+              "costPct": 0.2,
+              "netExpectancyR": -1.045974854993249
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "pooled": {
+    "V3_EARLY": {
+      "metrics": {
+        "count": 158401,
+        "wins": 84251,
+        "losses": 74150,
+        "winRate": 0.5318842684073964,
+        "avgFavorablePct": 0.26003414220683757,
+        "avgAdversePct": -0.23903341847794152,
+        "expectancyR": 0.06117206298190585,
+        "netExpectancyR": -0.18882793701809317,
+        "maxAdversePct": -24.233891005466283,
+        "avgTimeToMFEMs": 183482.19254227084,
+        "avgTimeToTargetMs": 173622.6916641185
+      },
+      "horizons": [
+        {
+          "horizonMs": 30000,
+          "n": 158401,
+          "meanMovePct": 0.012149833531139007,
+          "winRate": 0.5196053055220611,
+          "meanR": -0.18925083234429096
+        },
+        {
+          "horizonMs": 60000,
+          "n": 158401,
+          "meanMovePct": 0.012234412596381191,
+          "winRate": 0.5318842684073964,
+          "meanR": -0.18882793701808595
+        },
+        {
+          "horizonMs": 120000,
+          "n": 158401,
+          "meanMovePct": 0.011290139249125157,
+          "winRate": 0.5306658417560495,
+          "meanR": -0.193549303754369
+        },
+        {
+          "horizonMs": 300000,
+          "n": 158401,
+          "meanMovePct": 0.00931753754893798,
+          "winRate": 0.5127808536562269,
+          "meanR": -0.20341231225530362
+        }
+      ],
+      "cost": [
+        {
+          "costPct": 0,
+          "netExpectancyR": 0.06117206298190585
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": -0.038827937018094144
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": -0.18882793701809417
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.43882793701809414
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -0.9388279370180942
+        }
+      ]
+    },
+    "V3_SWING": {
+      "metrics": {
+        "count": 3866,
+        "wins": 1874,
+        "losses": 1992,
+        "winRate": 0.4847387480600103,
+        "avgFavorablePct": 0.24936602793527377,
+        "avgAdversePct": -0.2540406619692051,
+        "expectancyR": 0.00997199070888402,
+        "netExpectancyR": -0.24002800929111615,
+        "maxAdversePct": -4.685408299866131,
+        "avgTimeToMFEMs": 188654.03833752594,
+        "avgTimeToTargetMs": 173730.01629378507
+      },
+      "horizons": [
+        {
+          "horizonMs": 30000,
+          "n": 3866,
+          "meanMovePct": 0.0014137481325729466,
+          "winRate": 0.4718054837040869,
+          "meanR": -0.2429312593371349
+        },
+        {
+          "horizonMs": 60000,
+          "n": 3866,
+          "meanMovePct": 0.001994398141776811,
+          "winRate": 0.4847387480600103,
+          "meanR": -0.24002800929111567
+        },
+        {
+          "horizonMs": 120000,
+          "n": 3866,
+          "meanMovePct": 0.0005450993488861294,
+          "winRate": 0.49560269011898606,
+          "meanR": -0.2472745032555691
+        },
+        {
+          "horizonMs": 300000,
+          "n": 3866,
+          "meanMovePct": 0.001711496855305522,
+          "winRate": 0.48784273150543195,
+          "meanR": -0.24144251572347225
+        }
+      ],
+      "cost": [
+        {
+          "costPct": 0,
+          "netExpectancyR": 0.00997199070888402
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": -0.09002800929111597
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": -0.24002800929111598
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.49002800929111595
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -0.990028009291116
+        }
+      ]
+    },
+    "V2_REVERSAL": {
+      "metrics": {
+        "count": 768,
+        "wins": 377,
+        "losses": 391,
+        "winRate": 0.4908854166666667,
+        "avgFavorablePct": 0.32694590488769654,
+        "avgAdversePct": -0.3553109415656592,
+        "expectancyR": -0.03746198930346441,
+        "netExpectancyR": -0.2874619893034644,
+        "maxAdversePct": -4.685408299866131,
+        "avgTimeToMFEMs": 198156.0667277394,
+        "avgTimeToTargetMs": 137818.7821884062
+      },
+      "horizons": [
+        {
+          "horizonMs": 30000,
+          "n": 768,
+          "meanMovePct": 0.0018091981896088988,
+          "winRate": 0.4583333333333333,
+          "meanR": -0.24095400905195563
+        },
+        {
+          "horizonMs": 60000,
+          "n": 768,
+          "meanMovePct": -0.007492397860692869,
+          "winRate": 0.4908854166666667,
+          "meanR": -0.28746198930346445
+        },
+        {
+          "horizonMs": 120000,
+          "n": 768,
+          "meanMovePct": -0.018916417197737304,
+          "winRate": 0.5026041666666666,
+          "meanR": -0.34458208598868656
+        },
+        {
+          "horizonMs": 300000,
+          "n": 768,
+          "meanMovePct": -0.007369781468379165,
+          "winRate": 0.48046875,
+          "meanR": -0.2868489073418959
+        }
+      ],
+      "cost": [
+        {
+          "costPct": 0,
+          "netExpectancyR": -0.03746198930346441
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": -0.13746198930346443
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": -0.28746198930346445
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.5374619893034644
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -1.0374619893034644
+        }
+      ]
+    },
+    "V2_MOMENTUM": {
+      "metrics": {
+        "count": 1457757,
+        "wins": 583452,
+        "losses": 874305,
+        "winRate": 0.40023954609718904,
+        "avgFavorablePct": 0.1648605331856119,
+        "avgAdversePct": -0.18425835508126362,
+        "expectancyR": -0.05242054356387174,
+        "netExpectancyR": -0.3024205435638663,
+        "maxAdversePct": -25,
+        "avgTimeToMFEMs": 196602.6357306841,
+        "avgTimeToTargetMs": 239000.2865229947
+      },
+      "horizons": [
+        {
+          "horizonMs": 30000,
+          "n": 1457757,
+          "meanMovePct": -0.009578473680496722,
+          "winRate": 0.3601052850372181,
+          "meanR": -0.2978923684021217
+        },
+        {
+          "horizonMs": 60000,
+          "n": 1457757,
+          "meanMovePct": -0.010484108712774345,
+          "winRate": 0.40023954609718904,
+          "meanR": -0.30242054356364584
+        },
+        {
+          "horizonMs": 120000,
+          "n": 1457757,
+          "meanMovePct": -0.010873095316569397,
+          "winRate": 0.4294316542469012,
+          "meanR": -0.3043654765827137
+        },
+        {
+          "horizonMs": 300000,
+          "n": 1457757,
+          "meanMovePct": -0.010340723461023289,
+          "winRate": 0.44882926303903875,
+          "meanR": -0.3017036173049827
+        }
+      ],
+      "cost": [
+        {
+          "costPct": 0,
+          "netExpectancyR": -0.05242054356387174
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": -0.15242054356387172
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": -0.30242054356387177
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.5524205435638717
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -1.0524205435638718
+        }
+      ]
+    }
+  }
+}

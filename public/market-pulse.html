@@ -9,18 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..900;1,9..40,300..900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #080f1c;
-      --card-bg: #0b1526;
-      --card-border: rgba(255, 255, 255, 0.08);
-      --accent: #00c08b;
-      --accent-glow: rgba(0, 192, 139, 0.2);
-      --green: #10b981;
-      --green-bg: rgba(16, 185, 129, 0.12);
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.12);
-      --yellow: #f59e0b;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --accent: #00a86b;
+      --accent-glow: rgba(0, 168, 107, 0.16);
+      --green: #059669;
+      --green-bg: rgba(16, 185, 129, 0.1);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.1);
+      --yellow: #d97706;
+      --text: #0f172a;
+      --text-muted: #64748b;
       --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
     }
@@ -35,7 +35,7 @@
       overflow-x: hidden;
     }
     .header {
-      background: #0a1322;
+      background: #ffffff;
       border-bottom: 1px solid var(--card-border);
       padding: 12px 24px;
       display: flex;
@@ -99,8 +99,8 @@
       gap: 6px;
     }
     .nav-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      background: rgba(15, 23, 42, 0.05);
     }
     .nav-btn.active {
       color: var(--accent);
@@ -113,9 +113,9 @@
     }
     .search-input {
       width: 100%;
-      background: rgba(255, 255, 255, 0.04);
+      background: #f1f5f9;
       border: 1px solid var(--card-border);
-      color: #fff;
+      color: var(--text);
       font-size: 13px;
       padding: 7px 12px 7px 32px;
       border-radius: 6px;
@@ -140,14 +140,14 @@
       left: 0;
       right: 0;
       margin-top: 4px;
-      background: #0b1526;
+      background: #ffffff;
       border: 1px solid var(--card-border);
       border-radius: 6px;
       max-height: 280px;
       overflow-y: auto;
       z-index: 200;
       display: none;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
     }
     .search-item {
       padding: 8px 12px;
@@ -156,14 +156,14 @@
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
-      border-bottom: 1px solid rgba(255,255,255,0.03);
+      border-bottom: 1px solid #f1f5f9;
     }
     .search-item:hover {
       background: rgba(0, 192, 139, 0.08);
       color: var(--accent);
     }
     .indices-bar {
-      background: #080d1a;
+      background: #ffffff;
       border-bottom: 1px solid var(--card-border);
       padding: 8px 24px;
       display: flex;
@@ -262,7 +262,7 @@
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 12px;
       padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      border-top: 1px solid #f1f5f9;
     }
     .stat-col {
       display: flex;
@@ -340,8 +340,8 @@
       font-family: var(--font-mono);
     }
     .sector-mover-box {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 6px;
       padding: 8px 10px;
       display: flex;

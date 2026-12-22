@@ -1,0 +1,39 @@
+[notificationService] text poller NOT started — the approval listener owns getUpdates (set TELEGRAM_LEGACY_POLLER=1 for the old one).
+[News] legacy archive headline pull disabled â€” modern exchange filings active on /api/scalping/catalysts
+[News] flash lane armed: NSE + BSE dual exchange corporate announcements, 0.5s during the session / 1s outside it
+[News] fastWire started: 500ms fast tier / 2s slow tier
+[News] newsWorker thread started (500ms poll)
+[Symbols] Loaded 8442 BSE scrip codes
+[Symbols] Loaded 2747 company name mappings
+[Symbols] Total NSE universe symbols: 2936
+[News] parallel NSE+BSE high-speed news wire armed (2s cadence) outputting to live_news.json
+[Cron Scheduler] Scheduled: Evening scan (6 PM) — universe + Telegram.
+[Cron Scheduler] Scheduled: Scan count every 30 min, market hours only.
+[Cron Scheduler] Scheduled: News lean digest at 08:45 IST daily.
+[Cron Scheduler] Scheduled: 09:08 AM Pre-Market IEP Auction Call Engine, weekdays.
+[Cron Scheduler] Scheduled: US close recap at 03:15 IST daily.
+[Cron Scheduler] Scheduled: news company moves top-up at 15:50 IST, weekdays.
+[server] OF_MOMENTUM left disarmed by GB_OF_MOMENTUM_LIVE=0 â€” verified setups only (GB01, GB03a).
+[server] stock_holdings.db loaded
+[server] fii_investors.db loaded
+[server] db/mutualFunds loaded
+[angelMultiFeedManager] Registered 8 option leg tokens for live WebSocket 2 tracking.
+[angelMultiFeedManager] ðŸš€ Configuring Angel One 3 Dedicated WebSockets (Indices, 8 Option Legs, Universe Stocks)
+[angelMultiFeedManager] âœ… WebSocket 1 (ws_indices_scalp): Subscribed NIFTY, BANKNIFTY & SENSEX Spot.
+[server] angelone 3 dedicated WebSockets live stream active: 1. Indices (Spot), 2. Strangle Options (8 Legs), 3. Universe & Catalysts
+[server] angelone logged in successfully
+[server] groww login failed â€” ledger portfolio mode only, no Groww live quotes: connect EACCES 172.64.150.42:443; connect EACCES 104.18.37.214:443
+[telegramApprovals] listening for approvals in chat 5443969190.
+[server] OpenAlgo single server listening on http://0.0.0.0:4000
+[server] active brokers: angelone
+[telegram-inbox] commands ready on the approval poller â€” /calls /book /status /why
+[telegramApprovals] poll error: connect EACCES 149.154.166.110:443
+[AngelMarketFeed:ws_indices_scalp] Connection dropped. Auto-reconnecting in 2s (attempt 1)...
+[server] instrument master loaded: {
+  angel: { loaded: false, lastRefreshed: null, count: 0 },
+  groww: { loaded: false, lastRefreshed: null, count: 0 }
+}
+[angelMultiFeedManager] âœ… WebSocket 2 (ws_options_strangle): Subscribed 8 Strangle Option Legs on Dedicated Options Feed.
+[AngelMarketFeed:ws_options_strangle] Connection dropped. Auto-reconnecting in 2s (attempt 1)...
+[angelMultiFeedManager] âœ… WebSocket 3 (ws_universe_catalysts): Subscribed 11 Catalyst/Universe Stocks.
+[AngelMarketFeed:ws_universe_catalysts] Connection dropped. Auto-reconnecting in 2s (attempt 1)...

@@ -1,0 +1,127 @@
+{
+  "generatedAt": "2026-10-03T18:19:15.465Z",
+  "mode": "BLIND POINT-IN-TIME REPLAY (single session)",
+  "evidence": "EXPLORATORY / NOT VALIDATION EVIDENCE — a single-session run is post-selected if the date was chosen after observing signal activity; use --dataset for the predeclared set",
+  "note": "validation tool — no thresholds changed, no optimization",
+  "session": "2026-09-16",
+  "costPct": 0.05,
+  "holdBars": 90,
+  "corpusSymbols": 400,
+  "boundaryRule": "availableDataEndTs <= decisionTs AND futureDataStartTs > decisionTs",
+  "counts": {
+    "signals": 2,
+    "filled": 1,
+    "rejectedFills": 1,
+    "noFill": 0,
+    "refusedPlanner": 0,
+    "inputBarsChecked": 5931
+  },
+  "boundaryViolations": [],
+  "metrics": {
+    "trades": 1,
+    "winPct": 100,
+    "sessionEndPct": 0,
+    "sessions": 1,
+    "grossPF": null,
+    "netPF": null,
+    "netR": 4.26094276094274,
+    "expectancyR": 4.26094276094274,
+    "medianR": 4.26094276094274,
+    "avgWinR": 4.26094276094274,
+    "avgLossR": null,
+    "t1Pct": 0,
+    "t2Pct": 100,
+    "stopPct": 0,
+    "expiredPct": 0,
+    "avgHoldBars": 1,
+    "maxDDR": 0,
+    "long": {
+      "trades": 1,
+      "winPct": 100,
+      "sessionEndPct": 0,
+      "sessions": 1,
+      "grossPF": null,
+      "netPF": null,
+      "netR": 4.26094276094274,
+      "expectancyR": 4.26094276094274,
+      "medianR": 4.26094276094274,
+      "avgWinR": 4.26094276094274,
+      "avgLossR": null,
+      "t1Pct": 0,
+      "t2Pct": 100,
+      "stopPct": 0,
+      "expiredPct": 0,
+      "avgHoldBars": 1,
+      "maxDDR": 0
+    },
+    "short": {
+      "trades": 0
+    },
+    "wins": 1,
+    "losses": 0,
+    "avgMFE": 7.523148148148109,
+    "avgMAE": 0.4734848484848356
+  },
+  "costSensitivity": {
+    "0.00": {
+      "trades": 1,
+      "netPF": null,
+      "netR": 4.419191919191898,
+      "expectancyR": 4.419191919191898
+    },
+    "0.05": {
+      "trades": 1,
+      "netPF": null,
+      "netR": 4.26094276094274,
+      "expectancyR": 4.26094276094274
+    },
+    "0.10": {
+      "trades": 1,
+      "netPF": null,
+      "netR": 4.1026936026935825,
+      "expectancyR": 4.1026936026935825
+    },
+    "0.15": {
+      "trades": 1,
+      "netPF": null,
+      "netR": 3.944444444444424,
+      "expectancyR": 3.944444444444424
+    }
+  },
+  "signals": [
+    {
+      "symbol": "BHAGERIA",
+      "decisionTs": 1789541879999,
+      "side": "LONG",
+      "entry": 300.8,
+      "stop": 299.8496,
+      "t1": 302.3385714285714,
+      "t2": 305,
+      "rr1": 1.6188672438672123,
+      "availableDataEndTs": 1789541879999,
+      "futureDataStartTs": 1789541880000,
+      "result": "T2",
+      "R": 4.419191919191898,
+      "mfeR": 7.523148148148109,
+      "maeR": 0.4734848484848356,
+      "barsHeld": 1
+    },
+    {
+      "symbol": "HEG",
+      "decisionTs": 1789530719999,
+      "side": "LONG",
+      "entry": 214.5,
+      "stop": 213.99275,
+      "t1": 215.59714285714287,
+      "t2": 216.8,
+      "rr1": 2.162923326057905,
+      "availableDataEndTs": 1789530719999,
+      "futureDataStartTs": 1789530720000,
+      "result": "REFILL_RR",
+      "R": null,
+      "mfeR": null,
+      "maeR": null,
+      "barsHeld": null
+    }
+  ]
+}

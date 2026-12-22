@@ -1,0 +1,81 @@
+{
+ "kind": "news-ml-study",
+ "generatedAt": "2026-10-20T15:28:22.840Z",
+ "events": 3319,
+ "train": 1334,
+ "test": 1985,
+ "trainEnd": "2026-01-10",
+ "features": [
+  "classHit",
+  "classMean",
+  "gapMove",
+  "newsMove",
+  "volRatio",
+  "ret5",
+  "vol20",
+  "mkt5",
+  "mktVol20",
+  "mag",
+  "nSyms",
+  "len",
+  "dow",
+  "cat:promoter",
+  "cat:results",
+  "cat:deals",
+  "cat:bulk",
+  "cat:oil",
+  "cat:war",
+  "cat:fed",
+  "cat:ceo",
+  "cat:ai",
+  "dirUP"
+ ],
+ "baseline": {
+  "majority": 0,
+  "majorityAcc": 0.6,
+  "testBaseRateUp": 0.4
+ },
+ "logistic": {
+  "name": "logistic",
+  "acc": 0.5440806045340051,
+  "auc": 0.5165599680221307,
+  "threshold": 0.7500000000000003,
+  "stats": {
+   "n": 22,
+   "hit": 0.4090909090909091,
+   "meanNet": -0.00018998032201557956,
+   "pf": 0.9720344012913901
+  }
+ },
+ "gbm": {
+  "name": "gbm",
+  "acc": 0.5586901763224181,
+  "auc": 0.5530923572469423,
+  "threshold": 0.6750000000000003,
+  "stats": {
+   "n": 69,
+   "hit": 0.5797101449275363,
+   "meanNet": 0.0034967794917021813,
+   "pf": 1.5821928895091069
+  }
+ },
+ "shippedRule": {
+  "n": 995,
+  "hit": 0.4130653266331658,
+  "meanNet": 0.0006121039767903658,
+  "pf": 1.0774553415019463
+ },
+ "noFilter": {
+  "n": 1985,
+  "hit": 0.3979848866498741,
+  "meanNet": -0.00046916264383535826,
+  "pf": 0.9429965376614622
+ },
+ "gbmIntersectRule": {
+  "n": 35,
+  "hit": 0.7142857142857143,
+  "meanNet": 0.0037435499942686514,
+  "pf": 1.9466919766639426
+ },
+ "note": "thresholds chosen on TRAIN only; DL omitted — 1.3k train events cannot support it honestly"
+}

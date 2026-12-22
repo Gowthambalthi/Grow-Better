@@ -1,0 +1,3979 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-12-19T09:46:11.809Z",
+  "totalDiagnosedFailures": 1075,
+  "learnedRules": [
+    {
+      "id": "RULE_EXCHANGE_VOLUME_CLARIFICATION",
+      "category": "EXCHANGE_CLARIFICATION",
+      "patternStr": "significant\\s+increase\\s+in\\s+volume|clarification\\s+on\\s+price|spurt\\s+in\\s+volume|unusual\\s+price\\s+movement|response\\s+to\\s+exchange\\s+inquiry|surveillance\\s+measure|letter\\s+written\\s+to\\s+the\\s+company",
+      "whyNotMoved": "Exchange volume inquiry response is standard regulatory boilerplate; no fundamental value or cash earnings added.",
+      "action": "FORCE_ROUTINE",
+      "confidenceCap": 20
+    },
+    {
+      "id": "RULE_ADMIN_TDS_COMPLIANCE",
+      "category": "ADMINISTRATIVE_COMPLIANCE",
+      "patternStr": "deduction\\s+of\\s+tax\\s+at\\s+source|section\\s+194|form\\s+15g|form\\s+15h|tds\\s+on\\s+interim\\s+dividend|postal\\s+ballot\\s+dispatch|newspaper\\s+publication|loss\\s+of\\s+share\\s+certificate",
+      "whyNotMoved": "Administrative shareholder tax filing / compliance paperwork; strictly non-directional corporate paper.",
+      "action": "FORCE_ROUTINE",
+      "confidenceCap": 15
+    },
+    {
+      "id": "RULE_BOARD_MEETING_DATE_NOTICE",
+      "category": "ROUTINE_SCHEDULE_NOTICE",
+      "patternStr": "prior\\s+intimation\\s+of\\s+board\\s+meeting|notice\\s+of\\s+board\\s+meeting|board\\s+meeting\\s+to\\s+consider\\s+financial\\s+results|meeting\\s+scheduled\\s+on",
+      "whyNotMoved": "Notice of scheduled board meeting date contains no financial figures or decisions; results have not been declared yet.",
+      "action": "FORCE_ROUTINE",
+      "confidenceCap": 20
+    }
+  ],
+  "companyFailureStats": {
+    "SENCO": {
+      "successes": 0,
+      "failures": 3
+    },
+    "VERTOZ": {
+      "successes": 0,
+      "failures": 3
+    },
+    "RITES": {
+      "successes": 0,
+      "failures": 3
+    },
+    "PFOCUS": {
+      "successes": 0,
+      "failures": 3
+    },
+    "PRICOLLTD": {
+      "successes": 0,
+      "failures": 3
+    },
+    "KPIGREEN": {
+      "successes": 0,
+      "failures": 3
+    },
+    "INDOMIM": {
+      "successes": 0,
+      "failures": 3
+    },
+    "DABUR": {
+      "successes": 0,
+      "failures": 3
+    },
+    "ICICIGI": {
+      "successes": 0,
+      "failures": 3
+    },
+    "IMAGICAA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "M&M": {
+      "successes": 0,
+      "failures": 3
+    },
+    "CONFIPET": {
+      "successes": 0,
+      "failures": 3
+    },
+    "BELRISE": {
+      "successes": 0,
+      "failures": 3
+    },
+    "RELINFRA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "FIRSTCRY": {
+      "successes": 0,
+      "failures": 3
+    },
+    "FCL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "INA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "ASTRON": {
+      "successes": 0,
+      "failures": 2
+    },
+    "SUPREMEINF": {
+      "successes": 0,
+      "failures": 3
+    },
+    "INNOVISION": {
+      "successes": 0,
+      "failures": 2
+    },
+    "JUBLPHARMA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "POLYPLEX": {
+      "successes": 0,
+      "failures": 2
+    },
+    "DPSCLTD": {
+      "successes": 0,
+      "failures": 2
+    },
+    "LAOPALA": {
+      "successes": 0,
+      "failures": 2
+    },
+    "POWERICA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "TAKE": {
+      "successes": 0,
+      "failures": 2
+    },
+    "TEXMOPIPES": {
+      "successes": 0,
+      "failures": 3
+    },
+    "WHEELS": {
+      "successes": 0,
+      "failures": 3
+    },
+    "BEL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "GPTINFRA": {
+      "successes": 1,
+      "failures": 3
+    },
+    "GUFICBIO": {
+      "successes": 0,
+      "failures": 3
+    },
+    "KTKBANK": {
+      "successes": 0,
+      "failures": 3
+    },
+    "JAICORPLTD": {
+      "successes": 0,
+      "failures": 3
+    },
+    "EKC": {
+      "successes": 0,
+      "failures": 3
+    },
+    "HFCL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "ABB": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SUNDARMFIN": {
+      "successes": 0,
+      "failures": 3
+    },
+    "CARERATING": {
+      "successes": 0,
+      "failures": 2
+    },
+    "NIVABUPA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "VERANDA": {
+      "successes": 0,
+      "failures": 2
+    },
+    "COMPUSOFT": {
+      "successes": 0,
+      "failures": 2
+    },
+    "ICICIAMC": {
+      "successes": 0,
+      "failures": 3
+    },
+    "MUFIN": {
+      "successes": 0,
+      "failures": 3
+    },
+    "PGEL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "WIPRO": {
+      "successes": 0,
+      "failures": 3
+    },
+    "JSWINFRA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "SGFIN": {
+      "successes": 0,
+      "failures": 3
+    },
+    "MASTERTR": {
+      "successes": 8,
+      "failures": 4
+    },
+    "MARSONS": {
+      "successes": 0,
+      "failures": 3
+    },
+    "RUCHIRA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "THERMAX": {
+      "successes": 0,
+      "failures": 3
+    },
+    "REDINGTON": {
+      "successes": 0,
+      "failures": 3
+    },
+    "IZMO": {
+      "successes": 0,
+      "failures": 3
+    },
+    "GUJALKALI": {
+      "successes": 0,
+      "failures": 3
+    },
+    "HEG": {
+      "successes": 0,
+      "failures": 3
+    },
+    "HDFCBANK": {
+      "successes": 0,
+      "failures": 3
+    },
+    "RACLGEAR": {
+      "successes": 0,
+      "failures": 3
+    },
+    "HIMATSEIDE": {
+      "successes": 0,
+      "failures": 3
+    },
+    "RCF": {
+      "successes": 0,
+      "failures": 3
+    },
+    "PFC": {
+      "successes": 0,
+      "failures": 3
+    },
+    "NAVA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "ZYDUSLIFE": {
+      "successes": 0,
+      "failures": 3
+    },
+    "RUBICON": {
+      "successes": 0,
+      "failures": 3
+    },
+    "HEXAGON": {
+      "successes": 0,
+      "failures": 3
+    },
+    "PSPL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "FEDDERSHOL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "TNSTLTU": {
+      "successes": 0,
+      "failures": 2
+    },
+    "MINDSPACE": {
+      "successes": 1,
+      "failures": 3
+    },
+    "VGCL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "MRTX": {
+      "successes": 0,
+      "failures": 3
+    },
+    "WCIL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "MODINSU": {
+      "successes": 0,
+      "failures": 3
+    },
+    "ORIRAIL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "PATANJALI": {
+      "successes": 0,
+      "failures": 3
+    },
+    "HITTCO": {
+      "successes": 0,
+      "failures": 2
+    },
+    "FRONTSP": {
+      "successes": 0,
+      "failures": 3
+    },
+    "KHAZANCHI": {
+      "successes": 0,
+      "failures": 2
+    },
+    "SECURKLOUD": {
+      "successes": 0,
+      "failures": 2
+    },
+    "SHIRPUR-G": {
+      "successes": 0,
+      "failures": 3
+    },
+    "CHEVIOT": {
+      "successes": 0,
+      "failures": 3
+    },
+    "GOKUL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "VENKEYS": {
+      "successes": 0,
+      "failures": 2
+    },
+    "EASTINDIA": {
+      "successes": 3,
+      "failures": 2
+    },
+    "AARTECH": {
+      "successes": 0,
+      "failures": 2
+    },
+    "BEARDSELL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "THEMISMED": {
+      "successes": 0,
+      "failures": 2
+    },
+    "BHAGERIA": {
+      "successes": 0,
+      "failures": 2
+    },
+    "VSTL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "CYIENTDLM": {
+      "successes": 0,
+      "failures": 2
+    },
+    "TVSSRICHAK": {
+      "successes": 0,
+      "failures": 2
+    },
+    "MODTHREAD": {
+      "successes": 0,
+      "failures": 2
+    },
+    "HINDADH": {
+      "successes": 15,
+      "failures": 2
+    },
+    "TVSELECT": {
+      "successes": 0,
+      "failures": 2
+    },
+    "HITECH": {
+      "successes": 0,
+      "failures": 3
+    },
+    "NDLVENTURE": {
+      "successes": 0,
+      "failures": 2
+    },
+    "MCLEODRUSS": {
+      "successes": 0,
+      "failures": 2
+    },
+    "ACCORDTS": {
+      "successes": 3,
+      "failures": 2
+    },
+    "AARTISURF": {
+      "successes": 0,
+      "failures": 2
+    },
+    "ARHAM": {
+      "successes": 0,
+      "failures": 3
+    },
+    "APLLTD": {
+      "successes": 0,
+      "failures": 3
+    },
+    "PANACEABIO": {
+      "successes": 0,
+      "failures": 2
+    },
+    "ATALREAL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SEJALLTD": {
+      "successes": 0,
+      "failures": 2
+    },
+    "KPGEL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "AIRFLOA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "KECL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MAHSEAMLES": {
+      "successes": 0,
+      "failures": 3
+    },
+    "PAVNAIND": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SRIT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "WABAG": {
+      "successes": 0,
+      "failures": 2
+    },
+    "PAGEIND": {
+      "successes": 0,
+      "failures": 2
+    },
+    "ORCHPHARMA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "GODREJIND": {
+      "successes": 12,
+      "failures": 1
+    },
+    "DEEDEV": {
+      "successes": 1,
+      "failures": 3
+    },
+    "TEXRAIL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "SKYWAYS": {
+      "successes": 0,
+      "failures": 2
+    },
+    "GOODYEAR": {
+      "successes": 15,
+      "failures": 1
+    },
+    "ASHOKLEY": {
+      "successes": 0,
+      "failures": 3
+    },
+    "WAAREEENER": {
+      "successes": 0,
+      "failures": 3
+    },
+    "HORIZON": {
+      "successes": 0,
+      "failures": 1
+    },
+    "REMAGNET": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TATACOMM": {
+      "successes": 1,
+      "failures": 1
+    },
+    "AFFORDABLE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "KAYNES": {
+      "successes": 0,
+      "failures": 2
+    },
+    "RAJESHEXPO": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MAXESTATES": {
+      "successes": 1,
+      "failures": 2
+    },
+    "LTELEVATOR": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CLARA": {
+      "successes": 1,
+      "failures": 1
+    },
+    "CALSOFT": {
+      "successes": 15,
+      "failures": 1
+    },
+    "BALAJITELE": {
+      "successes": 8,
+      "failures": 2
+    },
+    "PHCAP": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GMRAIRPORT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ANUHPHR": {
+      "successes": 0,
+      "failures": 1
+    },
+    "KPIL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "BIOCON": {
+      "successes": 1,
+      "failures": 2
+    },
+    "GLENMARK": {
+      "successes": 3,
+      "failures": 2
+    },
+    "TIL": {
+      "successes": 1,
+      "failures": 2
+    },
+    "TATAPOWER": {
+      "successes": 0,
+      "failures": 1
+    },
+    "INTELLECT": {
+      "successes": 0,
+      "failures": 3
+    },
+    "SUVEN": {
+      "successes": 0,
+      "failures": 2
+    },
+    "MARKOLINES": {
+      "successes": 0,
+      "failures": 2
+    },
+    "PARKHOTELS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MVELECTRO": {
+      "successes": 2,
+      "failures": 0
+    },
+    "BHARATFORG": {
+      "successes": 0,
+      "failures": 3
+    },
+    "AGI": {
+      "successes": 0,
+      "failures": 1
+    },
+    "BLACKROSE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "REPONO": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CAPILLARY": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MANINDS": {
+      "successes": 0,
+      "failures": 2
+    },
+    "PAISALO": {
+      "successes": 0,
+      "failures": 3
+    },
+    "FDC": {
+      "successes": 3,
+      "failures": 4
+    },
+    "ITCHOTELS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ONEPOINT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "RISHABH": {
+      "successes": 0,
+      "failures": 2
+    },
+    "DBL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "WANBURY": {
+      "successes": 0,
+      "failures": 3
+    },
+    "KNRCON": {
+      "successes": 0,
+      "failures": 2
+    },
+    "DATAMATICS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ADANIENT": {
+      "successes": 0,
+      "failures": 2
+    },
+    "HAPPYFORGE": {
+      "successes": 0,
+      "failures": 3
+    },
+    "POWERINDIA": {
+      "successes": 1,
+      "failures": 2
+    },
+    "WORTH": {
+      "successes": 0,
+      "failures": 1
+    },
+    "REGAAL": {
+      "successes": 1,
+      "failures": 0
+    },
+    "DCAL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "SAGILITY": {
+      "successes": 0,
+      "failures": 1
+    },
+    "LINDEINDIA": {
+      "successes": 1,
+      "failures": 0
+    },
+    "MOTILALOFS": {
+      "successes": 0,
+      "failures": 3
+    },
+    "FEDERALBNK": {
+      "successes": 0,
+      "failures": 3
+    },
+    "SEDEMAC": {
+      "successes": 0,
+      "failures": 1
+    },
+    "VNL": {
+      "successes": 1,
+      "failures": 0
+    },
+    "RAJSREESUG": {
+      "successes": 0,
+      "failures": 1
+    },
+    "JINDRILL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TGVSL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MANAKSTEEL": {
+      "successes": 1,
+      "failures": 0
+    },
+    "KIRLOSENG": {
+      "successes": 1,
+      "failures": 2
+    },
+    "STALLION": {
+      "successes": 0,
+      "failures": 2
+    },
+    "KRISHANA": {
+      "successes": 0,
+      "failures": 2
+    },
+    "DRREDDY": {
+      "successes": 0,
+      "failures": 2
+    },
+    "GRMOVER": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AAREYDRUGS": {
+      "successes": 1,
+      "failures": 0
+    },
+    "TECHNOCRAF": {
+      "successes": 1,
+      "failures": 1
+    },
+    "KAVDEFENCE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "STARPAPER": {
+      "successes": 1,
+      "failures": 0
+    },
+    "JAIHIND": {
+      "successes": 0,
+      "failures": 1
+    },
+    "DSSL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "BAJAJ-AUTO": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PARACABLES": {
+      "successes": 0,
+      "failures": 1
+    },
+    "JMA": {
+      "successes": 12,
+      "failures": 0
+    },
+    "KOTAKBANK": {
+      "successes": 7,
+      "failures": 1
+    },
+    "TIIL": {
+      "successes": 7,
+      "failures": 1
+    },
+    "GESHIP": {
+      "successes": 7,
+      "failures": 5
+    },
+    "ANANDRATHI": {
+      "successes": 0,
+      "failures": 2
+    },
+    "REGENCY": {
+      "successes": 0,
+      "failures": 3
+    },
+    "VEERHEALTH": {
+      "successes": 3,
+      "failures": 1
+    },
+    "SBIN": {
+      "successes": 5,
+      "failures": 3
+    },
+    "ZEEL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CAPINVIT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GLAND": {
+      "successes": 1,
+      "failures": 1
+    },
+    "LEMONTREE": {
+      "successes": 3,
+      "failures": 1
+    },
+    "HEROMOTORS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "JINDALSAW": {
+      "successes": 0,
+      "failures": 2
+    },
+    "SHOPERSTOP": {
+      "successes": 3,
+      "failures": 1
+    },
+    "JAYNECOIND": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SDBL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "RELIANCE": {
+      "successes": 0,
+      "failures": 3
+    },
+    "CCL": {
+      "successes": 2,
+      "failures": 1
+    },
+    "URBANCO": {
+      "successes": 2,
+      "failures": 6
+    },
+    "DIXON": {
+      "successes": 14,
+      "failures": 1
+    },
+    "MARICO": {
+      "successes": 2,
+      "failures": 1
+    },
+    "GREAVESCOT": {
+      "successes": 3,
+      "failures": 3
+    },
+    "DENTA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AADHARHFC": {
+      "successes": 0,
+      "failures": 1
+    },
+    "VEDL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "MANINFRA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "BLACKBUCK": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AWHCL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SIMPLEXCAS": {
+      "successes": 1,
+      "failures": 2
+    },
+    "JWL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "MASTEK": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PNGJL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "RELAXO": {
+      "successes": 0,
+      "failures": 1
+    },
+    "UBL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "EXPLEOSOL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "KWICK": {
+      "successes": 1,
+      "failures": 2
+    },
+    "JGCHEM": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CHOICEGOLD": {
+      "successes": 0,
+      "failures": 2
+    },
+    "GILLETTE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "RKFORGE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TATACHEM": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MAPMYINDIA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "BALKRISIND": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SHADOWFAX": {
+      "successes": 0,
+      "failures": 2
+    },
+    "EMBDL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "JNKINDIA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "INDOFARM": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AETHER": {
+      "successes": 0,
+      "failures": 3
+    },
+    "RATEGAIN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "HAVELLS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "APOLLO": {
+      "successes": 1,
+      "failures": 2
+    },
+    "SYMBIOTEC": {
+      "successes": 0,
+      "failures": 2
+    },
+    "ICICIPRULI": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TITAN": {
+      "successes": 1,
+      "failures": 3
+    },
+    "INDOSMC": {
+      "successes": 0,
+      "failures": 1
+    },
+    "OFSS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "EICHERMOT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TCS": {
+      "successes": 0,
+      "failures": 4
+    },
+    "CYIENT": {
+      "successes": 0,
+      "failures": 3
+    },
+    "BAJFINANCE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "RVNL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "HINDZINC": {
+      "successes": 0,
+      "failures": 3
+    },
+    "ATUL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "BANDHANBNK": {
+      "successes": 0,
+      "failures": 1
+    },
+    "BSE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "HDFCLIFE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AGARWALEYE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SHALPAINTS": {
+      "successes": 0,
+      "failures": 2
+    },
+    "GINNIFILA": {
+      "successes": 2,
+      "failures": 3
+    },
+    "MANIKA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "POWERGRID": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ACMESOLAR": {
+      "successes": 0,
+      "failures": 3
+    },
+    "CHENNPETRO": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SENORES": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SAKSOFT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AONESTEELS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AVALON": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PARAGMILK": {
+      "successes": 0,
+      "failures": 2
+    },
+    "VIDEOIND": {
+      "successes": 0,
+      "failures": 3
+    },
+    "RENTOMOJO": {
+      "successes": 1,
+      "failures": 1
+    },
+    "SBIFUNDS": {
+      "successes": 0,
+      "failures": 2
+    },
+    "SHRIRAMPPS": {
+      "successes": 1,
+      "failures": 1
+    },
+    "RELTD": {
+      "successes": 1,
+      "failures": 3
+    },
+    "CHOLAFIN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ASHOKA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ANNU": {
+      "successes": 0,
+      "failures": 2
+    },
+    "TMCV": {
+      "successes": 1,
+      "failures": 1
+    },
+    "BALRAMCHIN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "BGRENERGY": {
+      "successes": 1,
+      "failures": 2
+    },
+    "IMFA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GANESHBE": {
+      "successes": 1,
+      "failures": 1
+    },
+    "HCLTECH": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ATHERENERG": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GKENERGY": {
+      "successes": 0,
+      "failures": 1
+    },
+    "UJJIVANSFB": {
+      "successes": 1,
+      "failures": 3
+    },
+    "EVEREADY": {
+      "successes": 0,
+      "failures": 1
+    },
+    "KARURVYSYA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "IGPL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ROTO": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AVADHSUGAR": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GUJRAFFIA": {
+      "successes": 1,
+      "failures": 1
+    },
+    "SPLPETRO": {
+      "successes": 0,
+      "failures": 1
+    },
+    "FUSION": {
+      "successes": 0,
+      "failures": 3
+    },
+    "INTLCONV": {
+      "successes": 0,
+      "failures": 1
+    },
+    "VRLLOG": {
+      "successes": 2,
+      "failures": 2
+    },
+    "TEJASNET": {
+      "successes": 0,
+      "failures": 1
+    },
+    "EXCELSOFT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "LAURUSLABS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SIGNATURE": {
+      "successes": 0,
+      "failures": 3
+    },
+    "BPCL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PACEDIGITK": {
+      "successes": 0,
+      "failures": 1
+    },
+    "IKIO": {
+      "successes": 0,
+      "failures": 2
+    },
+    "ARMEE": {
+      "successes": 0,
+      "failures": 2
+    },
+    "PRESTIGE": {
+      "successes": 0,
+      "failures": 3
+    },
+    "SHAREINDIA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "EXIDEIND": {
+      "successes": 0,
+      "failures": 2
+    },
+    "ADVENTHTL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "HEXT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SWSOLAR": {
+      "successes": 0,
+      "failures": 1
+    },
+    "VEEFIN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AMBUJACEM": {
+      "successes": 1,
+      "failures": 2
+    },
+    "GATEWAY": {
+      "successes": 0,
+      "failures": 1
+    },
+    "NFL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SIGMA": {
+      "successes": 0,
+      "failures": 2
+    },
+    "CLEANMAX": {
+      "successes": 0,
+      "failures": 2
+    },
+    "NEETUYOSHI": {
+      "successes": 0,
+      "failures": 1
+    },
+    "JKLAKSHMI": {
+      "successes": 0,
+      "failures": 1
+    },
+    "POONAWALLA": {
+      "successes": 0,
+      "failures": 2
+    },
+    "ACC": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GODIGIT": {
+      "successes": 1,
+      "failures": 1
+    },
+    "KANSAINER": {
+      "successes": 0,
+      "failures": 2
+    },
+    "MOMSBELIEF": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ITC": {
+      "successes": 1,
+      "failures": 3
+    },
+    "GLAXO": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PANORAMA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "RRECL": {
+      "successes": 1,
+      "failures": 0
+    },
+    "BHARTIHEXA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "IRFC": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TRANSRAILL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GLASSWALL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "HAPPSTMNDS": {
+      "successes": 0,
+      "failures": 2
+    },
+    "APOLLOTYRE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PIIND": {
+      "successes": 0,
+      "failures": 1
+    },
+    "INDIAGLYCO": {
+      "successes": 0,
+      "failures": 1
+    },
+    "WHIRLPOOL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "VASUPRADA": {
+      "successes": 1,
+      "failures": 1
+    },
+    "HDFCNIMEG": {
+      "successes": 1,
+      "failures": 1
+    },
+    "JSLL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SANSERA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "IDEAFORGE": {
+      "successes": 9,
+      "failures": 2
+    },
+    "ARDEE": {
+      "successes": 1,
+      "failures": 3
+    },
+    "AYMSYNTEX": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PHOENIXLTD": {
+      "successes": 0,
+      "failures": 2
+    },
+    "GENUSPOWER": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TITAGARH": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SFCTECH": {
+      "successes": 1,
+      "failures": 2
+    },
+    "PWL": {
+      "successes": 1,
+      "failures": 1
+    },
+    "COALINDIA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "HDFCAMC": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ASTRAL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PPLPHARMA": {
+      "successes": 0,
+      "failures": 2
+    },
+    "BHAGYANGR": {
+      "successes": 1,
+      "failures": 1
+    },
+    "LTFOODS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SKYGOLD": {
+      "successes": 0,
+      "failures": 1
+    },
+    "NATIONALUM": {
+      "successes": 0,
+      "failures": 2
+    },
+    "IFCI": {
+      "successes": 1,
+      "failures": 2
+    },
+    "REFEX": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SOLARWORLD": {
+      "successes": 1,
+      "failures": 2
+    },
+    "JIOFIN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MOBIKWIK": {
+      "successes": 0,
+      "failures": 3
+    },
+    "AGIIL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "KERALAYUR": {
+      "successes": 1,
+      "failures": 1
+    },
+    "ABDL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "INOXWIND": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AYE": {
+      "successes": 0,
+      "failures": 2
+    },
+    "MOTHERSON": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SEAMECLTD": {
+      "successes": 0,
+      "failures": 1
+    },
+    "NLCINDIA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "SPANDANA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CEATLTD": {
+      "successes": 0,
+      "failures": 2
+    },
+    "SBILIFE": {
+      "successes": 0,
+      "failures": 2
+    },
+    "VISHNU": {
+      "successes": 0,
+      "failures": 1
+    },
+    "BORORENEW": {
+      "successes": 0,
+      "failures": 2
+    },
+    "SONATSOFTW": {
+      "successes": 0,
+      "failures": 1
+    },
+    "POLICYBZR": {
+      "successes": 0,
+      "failures": 2
+    },
+    "OMINFRAL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "FLAIR": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GLEN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CUB": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SYRMA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "BANKBARODA": {
+      "successes": 0,
+      "failures": 2
+    },
+    "LODHA": {
+      "successes": 0,
+      "failures": 2
+    },
+    "AURIONPRO": {
+      "successes": 4,
+      "failures": 2
+    },
+    "ZODIAC": {
+      "successes": 0,
+      "failures": 1
+    },
+    "INDGN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SANCTRN": {
+      "successes": 11,
+      "failures": 0
+    },
+    "KLBRENG-B": {
+      "successes": 11,
+      "failures": 0
+    },
+    "RMC": {
+      "successes": 1,
+      "failures": 1
+    },
+    "MSAFE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "JUBLINGREA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "KUANTUM": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GPIL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TDPOWERSYS": {
+      "successes": 2,
+      "failures": 1
+    },
+    "CAMS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "JMFINANCIL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "LAXMIINDIA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SUBROS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ALKEM": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AVL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AWFIS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ADANIENSOL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "NEOGEN": {
+      "successes": 1,
+      "failures": 0
+    },
+    "RSL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GOODLUCK": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SIEMENS": {
+      "successes": 1,
+      "failures": 0
+    },
+    "APTECHT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MPHASIS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "LGEINDIA": {
+      "successes": 0,
+      "failures": 2
+    },
+    "EMIL": {
+      "successes": 1,
+      "failures": 0
+    },
+    "M&MFIN": {
+      "successes": 0,
+      "failures": 2
+    },
+    "TIPSFILMS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "BCSSL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "ORIENTHOT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "KINGSINFR": {
+      "successes": 0,
+      "failures": 2
+    },
+    "CONCOR": {
+      "successes": 0,
+      "failures": 3
+    },
+    "OSWALPUMPS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "RAMCOSYS": {
+      "successes": 0,
+      "failures": 3
+    },
+    "BALUFORGE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "IIFLCAPS": {
+      "successes": 0,
+      "failures": 2
+    },
+    "SHREEREF": {
+      "successes": 0,
+      "failures": 1
+    },
+    "INDUSINDBK": {
+      "successes": 0,
+      "failures": 3
+    },
+    "UNIONBANK": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PAYTM": {
+      "successes": 0,
+      "failures": 2
+    },
+    "JKSHAH": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SUSAN": {
+      "successes": 0,
+      "failures": 2
+    },
+    "CEWATER": {
+      "successes": 0,
+      "failures": 2
+    },
+    "SEIL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "BMWVENTLTD": {
+      "successes": 0,
+      "failures": 1
+    },
+    "HILINFRA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "TECHM": {
+      "successes": 0,
+      "failures": 3
+    },
+    "PURVA": {
+      "successes": 0,
+      "failures": 2
+    },
+    "VOLTAS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AFCOM": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MAHALIFE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "JINDALSTEL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PVP": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ZENTEC": {
+      "successes": 0,
+      "failures": 2
+    },
+    "DIACABS": {
+      "successes": 0,
+      "failures": 2
+    },
+    "CREDITACC": {
+      "successes": 0,
+      "failures": 1
+    },
+    "NATCOPHARM": {
+      "successes": 0,
+      "failures": 2
+    },
+    "APLAPOLLO": {
+      "successes": 0,
+      "failures": 3
+    },
+    "GICRE": {
+      "successes": 0,
+      "failures": 3
+    },
+    "UCAL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "BAJAJCON": {
+      "successes": 0,
+      "failures": 1
+    },
+    "RGL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "HYUNDAI": {
+      "successes": 6,
+      "failures": 5
+    },
+    "TATATECH": {
+      "successes": 0,
+      "failures": 2
+    },
+    "IDFCFIRSTB": {
+      "successes": 19,
+      "failures": 1
+    },
+    "BECTORFOOD": {
+      "successes": 20,
+      "failures": 1
+    },
+    "ZYDUSWELL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SETFGOLD": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SCHNEIDER": {
+      "successes": 0,
+      "failures": 3
+    },
+    "GOLDBEES": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SILVER": {
+      "successes": 0,
+      "failures": 3
+    },
+    "ASIANPAINT": {
+      "successes": 8,
+      "failures": 3
+    },
+    "WEL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "NAM-INDIA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TIPSMUSIC": {
+      "successes": 0,
+      "failures": 2
+    },
+    "BANKINDIA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "GABRIEL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SOLARINDS": {
+      "successes": 0,
+      "failures": 3
+    },
+    "BANKNIFTY1": {
+      "successes": 0,
+      "failures": 2
+    },
+    "JSWSTEEL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "STANLEY": {
+      "successes": 0,
+      "failures": 3
+    },
+    "ICICIBANK": {
+      "successes": 21,
+      "failures": 3
+    },
+    "PICCADIL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "SPIC": {
+      "successes": 0,
+      "failures": 2
+    },
+    "ROSSTECH": {
+      "successes": 1,
+      "failures": 1
+    },
+    "MEDANTA": {
+      "successes": 0,
+      "failures": 3
+    },
+    "IIFL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "KALYANKJIL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "ENDURANCE": {
+      "successes": 0,
+      "failures": 3
+    },
+    "EMSLIMITED": {
+      "successes": 1,
+      "failures": 0
+    },
+    "DOLLAR": {
+      "successes": 0,
+      "failures": 3
+    },
+    "NEWGEN": {
+      "successes": 3,
+      "failures": 1
+    },
+    "AXISBANK": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ROSSELLIND": {
+      "successes": 0,
+      "failures": 1
+    },
+    "BSNLIRR": {
+      "successes": 0,
+      "failures": 2
+    },
+    "MCX": {
+      "successes": 0,
+      "failures": 2
+    },
+    "EQUITASBNK": {
+      "successes": 7,
+      "failures": 1
+    },
+    "TATASTEEL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "BSNLIRR32": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SPMLINFRA": {
+      "successes": 0,
+      "failures": 2
+    },
+    "EIHOTEL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ARVIND": {
+      "successes": 0,
+      "failures": 2
+    },
+    "RRVPN": {
+      "successes": 0,
+      "failures": 2
+    },
+    "MUTHOOTFIN": {
+      "successes": 0,
+      "failures": 2
+    },
+    "BLS": {
+      "successes": 0,
+      "failures": 2
+    },
+    "PRANAV": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ARVSMART": {
+      "successes": 1,
+      "failures": 2
+    },
+    "KFC": {
+      "successes": 0,
+      "failures": 2
+    },
+    "STLTECH": {
+      "successes": 0,
+      "failures": 2
+    },
+    "EPACK": {
+      "successes": 1,
+      "failures": 0
+    },
+    "HUBTOWN": {
+      "successes": 1,
+      "failures": 2
+    },
+    "IPCALAB": {
+      "successes": 0,
+      "failures": 3
+    },
+    "HCG": {
+      "successes": 1,
+      "failures": 3
+    },
+    "TBZ": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PIRAMALFIN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GSPCROP": {
+      "successes": 0,
+      "failures": 1
+    },
+    "WELENT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ZELIO": {
+      "successes": 0,
+      "failures": 2
+    },
+    "ABL": {
+      "successes": 0,
+      "failures": 4
+    },
+    "PREMIERENE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "COASTCORP": {
+      "successes": 0,
+      "failures": 1
+    },
+    "NAVKARCORP": {
+      "successes": 0,
+      "failures": 2
+    },
+    "LOTUSEYE": {
+      "successes": 0,
+      "failures": 2
+    },
+    "INDIGO": {
+      "successes": 0,
+      "failures": 3
+    },
+    "EMERALD": {
+      "successes": 0,
+      "failures": 2
+    },
+    "LANDMARK": {
+      "successes": 0,
+      "failures": 4
+    },
+    "BSOFT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "KIRLOSBROS": {
+      "successes": 1,
+      "failures": 2
+    },
+    "ROUTE": {
+      "successes": 0,
+      "failures": 2
+    },
+    "CANBK": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CUMMINSIND": {
+      "successes": 0,
+      "failures": 3
+    },
+    "GLOBAL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "VALUEIND": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MARUTI": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MMP": {
+      "successes": 8,
+      "failures": 0
+    },
+    "WELSPUNLIV": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ICIL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "AVG": {
+      "successes": 0,
+      "failures": 2
+    },
+    "GHCLTEXTIL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "CGCL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "HSBCGOLD": {
+      "successes": 0,
+      "failures": 2
+    },
+    "ARVINDFASN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "LORDSMARK": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MANBA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "EMROCK": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SRF": {
+      "successes": 0,
+      "failures": 1
+    },
+    "VISAKAIND": {
+      "successes": 0,
+      "failures": 1
+    },
+    "KSB": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TRIVENI": {
+      "successes": 0,
+      "failures": 3
+    },
+    "JNPR": {
+      "successes": 0,
+      "failures": 1
+    },
+    "LICI": {
+      "successes": 0,
+      "failures": 1
+    },
+    "VBL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "BOMDYEING": {
+      "successes": 0,
+      "failures": 2
+    },
+    "NUVAMA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "DEEPAKNTR": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TTKPRESTIG": {
+      "successes": 0,
+      "failures": 1
+    },
+    "EIDPARRY": {
+      "successes": 0,
+      "failures": 1
+    },
+    "DEEPAKFERT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SENSEX": {
+      "successes": 0,
+      "failures": 1
+    },
+    "UYFINCORP": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GHCL": {
+      "successes": 1,
+      "failures": 1
+    },
+    "GRAVITA": {
+      "successes": 0,
+      "failures": 2
+    },
+    "SBCL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "RAMCOIND": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PDSL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AXISCADES": {
+      "successes": 0,
+      "failures": 1
+    },
+    "BHARTIARTL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "E2E": {
+      "successes": 1,
+      "failures": 1
+    },
+    "IFGLEXPOR": {
+      "successes": 0,
+      "failures": 2
+    },
+    "HITECHGEAR": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CSBBANK": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TBOTEK": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ZFCVINDIA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CEINSYS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MEDIASSIST": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SCI": {
+      "successes": 0,
+      "failures": 1
+    },
+    "JSFB": {
+      "successes": 0,
+      "failures": 1
+    },
+    "KRYSTAL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "RIDDHICORP": {
+      "successes": 0,
+      "failures": 1
+    },
+    "NOVUS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "POLYCAB": {
+      "successes": 0,
+      "failures": 1
+    },
+    "IOT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "BOROLTD": {
+      "successes": 0,
+      "failures": 1
+    },
+    "LTM": {
+      "successes": 2,
+      "failures": 0
+    },
+    "SANGHVIMOV": {
+      "successes": 0,
+      "failures": 1
+    },
+    "DIVGIITTS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "RAYMOND": {
+      "successes": 0,
+      "failures": 2
+    },
+    "KSE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GALAPREC": {
+      "successes": 0,
+      "failures": 1
+    },
+    "EBGNG": {
+      "successes": 0,
+      "failures": 1
+    },
+    "IOC": {
+      "successes": 0,
+      "failures": 2
+    },
+    "LTTS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MAXIND": {
+      "successes": 0,
+      "failures": 1
+    },
+    "V2RETAIL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SUZLON": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ENRIN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "NAZARA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CANHLIFE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SUDEEPPHRM": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GREENPLY": {
+      "successes": 0,
+      "failures": 1
+    },
+    "HINDUNILVR": {
+      "successes": 0,
+      "failures": 1
+    },
+    "FEDFINA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TEMBO": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CAMPUS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "AKUMS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "KIRLFER": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MANAPPURAM": {
+      "successes": 0,
+      "failures": 1
+    },
+    "VIKRAMSOLR": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SASKEN": {
+      "successes": 0,
+      "failures": 2
+    },
+    "CMPDI": {
+      "successes": 0,
+      "failures": 1
+    },
+    "VIKRAN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CESC": {
+      "successes": 0,
+      "failures": 1
+    },
+    "QUESS": {
+      "successes": 0,
+      "failures": 1
+    },
+    "LADDERUP": {
+      "successes": 0,
+      "failures": 1
+    },
+    "INDUSFINL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "WAAREERTL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "OMNI": {
+      "successes": 0,
+      "failures": 1
+    },
+    "IGIL": {
+      "successes": 0,
+      "failures": 3
+    },
+    "NDTV": {
+      "successes": 0,
+      "failures": 1
+    },
+    "DHARAN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "SHRIRAMFIN": {
+      "successes": 0,
+      "failures": 3
+    },
+    "INFY": {
+      "successes": 0,
+      "failures": 2
+    },
+    "VEDPOWER": {
+      "successes": 0,
+      "failures": 2
+    },
+    "IONEXCHANG": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CRISIL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "INOXINDIA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CDSL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ZAGGLE": {
+      "successes": 0,
+      "failures": 1
+    },
+    "CORDELIA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "NESTLEIND": {
+      "successes": 0,
+      "failures": 1
+    },
+    "ABCAPITAL": {
+      "successes": 0,
+      "failures": 2
+    },
+    "KEI": {
+      "successes": 0,
+      "failures": 1
+    },
+    "OSWALGREEN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TVSMOTOR": {
+      "successes": 0,
+      "failures": 1
+    },
+    "GICHSGFIN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PROZONER": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PGIL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "KPRMILL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MERCURYEV": {
+      "successes": 0,
+      "failures": 1
+    },
+    "JAIBALAJI": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PNCINFRA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "PVRINOX": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TATACONSUM": {
+      "successes": 0,
+      "failures": 1
+    },
+    "VOEPL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TANAA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "RAJKSYN": {
+      "successes": 0,
+      "failures": 1
+    },
+    "INDIASHLTR": {
+      "successes": 0,
+      "failures": 1
+    },
+    "EFCLNIFT": {
+      "successes": 0,
+      "failures": 1
+    },
+    "MFSL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "HOCL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "IEX": {
+      "successes": 0,
+      "failures": 1
+    },
+    "EFCL": {
+      "successes": 0,
+      "failures": 1
+    },
+    "TATACAP": {
+      "successes": 0,
+      "failures": 1
+    },
+    "DEEPA": {
+      "successes": 0,
+      "failures": 1
+    },
+    "KEC": {
+      "successes": 0,
+      "failures": 1
+    }
+  },
+  "failureAuditTrail": [
+    {
+      "id": "FAIL-KEC-1797672637000",
+      "symbol": "KEC",
+      "filingTs": 1797672637000,
+      "filingTime": "15:00 IST",
+      "title": "61% Down from 52-Week High: Can ₹43,500 Cr Order Book and Growth Targets Trigger a Recovery in KEC International? - Trade Brains",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 15,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-12-19T09:46:01.808Z"
+    },
+    {
+      "id": "FAIL-WABAG-1797667554000",
+      "symbol": "WABAG",
+      "filingTs": 1797667554000,
+      "filingTime": "13:35 IST",
+      "title": "VA Tech Wabag Share Price - Upstox",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 100,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-12-19T09:46:01.808Z"
+    },
+    {
+      "id": "FAIL-DEEPA-1797667489000",
+      "symbol": "DEEPA",
+      "filingTs": 1797667489000,
+      "filingTime": "13:34 IST",
+      "title": "DEEPA JEWELLERS LIMITED Share Price - Upstox",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 101,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-12-19T09:46:01.807Z"
+    },
+    {
+      "id": "FAIL-IOC-1797673094000",
+      "symbol": "IOC",
+      "filingTs": 1797673094000,
+      "filingTime": "15:08 IST",
+      "title": "Indian Oil dividend announcement next week: Check PSU stock dividend yield, past payout-record date trends, stock return",
+      "predictedBadge": "⚡ LIVE BUY (PRE-MOVE RUNWAY)",
+      "actualPostMovePct": 0,
+      "elapsedMin": 8,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-12-19T09:46:01.806Z"
+    },
+    {
+      "id": "FAIL-STLTECH-1797666287000",
+      "symbol": "STLTECH",
+      "filingTs": 1797666287000,
+      "filingTime": "13:14 IST",
+      "title": "Sterlite Technologies shares: Why multibagger stock fell 35% in last 3 months after 415% rally in 2026 YTD? Buy or sell?",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 121,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-12-19T09:46:01.804Z"
+    },
+    {
+      "id": "FAIL-TATACAP-1795779719000",
+      "symbol": "TATACAP",
+      "filingTs": 1795779719000,
+      "filingTime": "17:11 IST",
+      "title": "Tata Capital Limited has informed the Exchange regarding allotment of 67500 securities pursuant to Unsecured, Redeemable, Non-Convertible, Subordinated Debentures as Tier II Capital.",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 7,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-EFCL-1795779577000",
+      "symbol": "EFCL",
+      "filingTs": 1795779577000,
+      "filingTime": "17:09 IST",
+      "title": "Edel Finance Company Ltd (957385)",
+      "predictedBadge": "⚡ LIVE BUY (PRE-MOVE RUNWAY)",
+      "actualPostMovePct": 0,
+      "elapsedMin": 10,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹<5 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-IEX-1795779023000",
+      "symbol": "IEX",
+      "filingTs": 1795779023000,
+      "filingTime": "17:00 IST",
+      "title": "Indian Energy Exchange Limited has informed the Exchange about Schedule of meet",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 19,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-SASKEN-1795779019000",
+      "symbol": "SASKEN",
+      "filingTs": 1795779019000,
+      "filingTime": "17:00 IST",
+      "title": "Sasken Technologies Limited has informed the Exchange about Schedule of meet",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 19,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-HOCL-1795778726000",
+      "symbol": "HOCL",
+      "filingTs": 1795778726000,
+      "filingTime": "16:55 IST",
+      "title": "Hindustan Organic Chemicals Ltd (500449)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 24,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹0.198693432 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-MFSL-1795778591000",
+      "symbol": "MFSL",
+      "filingTs": 1795778591000,
+      "filingTime": "16:53 IST",
+      "title": "MAS Financial Services Ltd (977993)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 26,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-EFCLNIFT-1795778464000",
+      "symbol": "EFCLNIFT",
+      "filingTs": 1795778464000,
+      "filingTime": "16:51 IST",
+      "title": "Edel Finance Company Ltd (955590)",
+      "predictedBadge": "⚡ STRONG BUY (UNPRICED 5M BASE)",
+      "actualPostMovePct": 0,
+      "elapsedMin": 28,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹<5 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-INDIASHLTR-1795778154000",
+      "symbol": "INDIASHLTR",
+      "filingTs": 1795778154000,
+      "filingTime": "16:45 IST",
+      "title": "India Shelter Finance Corporation Limited has informed the Exchange about Schedule of meet",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 33,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹2.840300475 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-SUSAN-1795777634000",
+      "symbol": "SUSAN",
+      "filingTs": 1795777634000,
+      "filingTime": "16:37 IST",
+      "title": "Susan Electricals India Ltd (544793)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 42,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹0.8737275 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-RAJKSYN-1795777495000",
+      "symbol": "RAJKSYN",
+      "filingTs": 1795777495000,
+      "filingTime": "16:34 IST",
+      "title": "Rajkamal Synthetics Ltd (514028)",
+      "predictedBadge": "💼 STRATEGIC M&A",
+      "actualPostMovePct": 0,
+      "elapsedMin": 44,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹<5 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-TANAA-1795776681000",
+      "symbol": "TANAA",
+      "filingTs": 1795776681000,
+      "filingTime": "16:21 IST",
+      "title": "Taneja Aerospace   Aviation Ltd-$ (522229)",
+      "predictedBadge": "💼 STRATEGIC M&A",
+      "actualPostMovePct": 0,
+      "elapsedMin": 58,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹<5 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-LGEINDIA-1795776328000",
+      "symbol": "LGEINDIA",
+      "filingTs": 1795776328000,
+      "filingTime": "16:15 IST",
+      "title": "LG Electronics India Limited has informed the Exchange regarding 'Sale of Equity Shares of the Company by LG Electronics Inc., Promoter, in the open market for complying with minimum public shareholding requirement'.",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 64,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-VOEPL-1795776322000",
+      "symbol": "VOEPL",
+      "filingTs": 1795776322000,
+      "filingTime": "16:15 IST",
+      "title": "Virtuoso Optoelectronics Limited has informed the Exchange about",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 64,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹4.4439516 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-TATACONSUM-1795776307000",
+      "symbol": "TATACONSUM",
+      "filingTs": 1795776307000,
+      "filingTime": "16:15 IST",
+      "title": "Tata Consumer Products Ltd (500800)",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 64,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-VEDPOWER-1795776120000",
+      "symbol": "VEDPOWER",
+      "filingTs": 1795776120000,
+      "filingTime": "16:12 IST",
+      "title": "Vedanta Power Ltd (544781)",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 67,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-KPGEL-1795776072000",
+      "symbol": "KPGEL",
+      "filingTs": 1795776072000,
+      "filingTime": "16:11 IST",
+      "title": "KP Green Engineering Ltd (544150)",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 68,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹1.75699875 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-PVRINOX-1795774151000",
+      "symbol": "PVRINOX",
+      "filingTs": 1795774151000,
+      "filingTime": "15:39 IST",
+      "title": "PVR Inox Ltd (532689)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 100,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.758Z"
+    },
+    {
+      "id": "FAIL-PNCINFRA-1795773383000",
+      "symbol": "PNCINFRA",
+      "filingTs": 1795773383000,
+      "filingTime": "15:26 IST",
+      "title": "PNC Infratech Ltd (539150)",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 113,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-JAIBALAJI-1795772248000",
+      "symbol": "JAIBALAJI",
+      "filingTs": 1795772248000,
+      "filingTime": "15:07 IST",
+      "title": "Jai Balaji Industries Ltd (532976)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 132,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹1.529221184 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-BHARTIARTL-1795772223000",
+      "symbol": "BHARTIARTL",
+      "filingTs": 1795772223000,
+      "filingTime": "15:07 IST",
+      "title": "Bharti Airtel Ltd (532454)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 132,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-MERCURYEV-1795771849000",
+      "symbol": "MERCURYEV",
+      "filingTs": 1795771849000,
+      "filingTime": "15:00 IST",
+      "title": "Mercury Ev-Tech Ltd (531357)",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 138,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹0.691240491 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-KPRMILL-1795771601000",
+      "symbol": "KPRMILL",
+      "filingTs": 1795771601000,
+      "filingTime": "14:56 IST",
+      "title": "K.P.R. Mill Limited has informed the Exchange about Schedule of meet on 02.12.2026",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 143,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-PGIL-1795771297000",
+      "symbol": "PGIL",
+      "filingTs": 1795771297000,
+      "filingTime": "14:51 IST",
+      "title": "Pearl Global Industries Limited has informed the Exchange about Analyst/ Institutional Investors Meet scheduled to be held on December 02, 2026.",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 148,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-PROZONER-1795771170000",
+      "symbol": "PROZONER",
+      "filingTs": 1795771170000,
+      "filingTime": "14:49 IST",
+      "title": "Prozone Realty Ltd (534675)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 150,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹0.32967793 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-GICHSGFIN-1795771103000",
+      "symbol": "GICHSGFIN",
+      "filingTs": 1795771103000,
+      "filingTime": "14:48 IST",
+      "title": "GIC Housing Finance Ltd (732405)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 151,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹0.914249 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-TVSMOTOR-1795770906000",
+      "symbol": "TVSMOTOR",
+      "filingTs": 1795770906000,
+      "filingTime": "14:45 IST",
+      "title": "TVS Motor Company Ltd (532343)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 154,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-IGIL-1795770262000",
+      "symbol": "IGIL",
+      "filingTs": 1795770262000,
+      "filingTime": "14:34 IST",
+      "title": "International Gemological Institute Limited has informed the Exchange regarding 'Intimation of sale of equity shares of International Gemological Institute Limited by BCP ASIA II TOPCO PTE. LTD., Promoter, for achieving minimum public shareholding'.",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 165,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-IGIL-1795769788000",
+      "symbol": "IGIL",
+      "filingTs": 1795769788000,
+      "filingTime": "14:26 IST",
+      "title": "International Gemological Institute Ltd (544311)",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 173,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-ABCAPITAL-1795768951000",
+      "symbol": "ABCAPITAL",
+      "filingTs": 1795768951000,
+      "filingTime": "14:12 IST",
+      "title": "Aditya Birla Capital Ltd (540691)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 187,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-OSWALGREEN-1795768864000",
+      "symbol": "OSWALGREEN",
+      "filingTs": 1795768864000,
+      "filingTime": "14:11 IST",
+      "title": "Oswal Agro Mills Ltd (500317)",
+      "predictedBadge": "💼 STRATEGIC M&A",
+      "actualPostMovePct": 0,
+      "elapsedMin": 188,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹<5 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-KEI-1795768671000",
+      "symbol": "KEI",
+      "filingTs": 1795768671000,
+      "filingTime": "14:07 IST",
+      "title": "KEI Industries Ltd (517569)",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 191,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-ABCAPITAL-1795768065000",
+      "symbol": "ABCAPITAL",
+      "filingTs": 1795768065000,
+      "filingTime": "13:57 IST",
+      "title": "Aditya Birla Capital Limited has informed the Exchange regarding Allotment of 268368 Shares.",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 202,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-AVG-1795767348000",
+      "symbol": "AVG",
+      "filingTs": 1795767348000,
+      "filingTime": "13:45 IST",
+      "title": "AVG Logistics Limited has informed the Exchange about Transcript",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 213,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹1.459665938 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-NESTLEIND-1795766853000",
+      "symbol": "NESTLEIND",
+      "filingTs": 1795766853000,
+      "filingTime": "13:37 IST",
+      "title": "Nestle India Ltd (500790)",
+      "predictedBadge": "📬 ORDER WIN",
+      "actualPostMovePct": 0,
+      "elapsedMin": 222,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-TRIVENI-1795766518000",
+      "symbol": "TRIVENI",
+      "filingTs": 1795766518000,
+      "filingTime": "13:31 IST",
+      "title": "Triveni Turbine Ltd (533655)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 227,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-GICRE-1795766154000",
+      "symbol": "GICRE",
+      "filingTs": 1795766154000,
+      "filingTime": "13:25 IST",
+      "title": "General Insurance Corporation of India (540755)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 233,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-CORDELIA-1795765758000",
+      "symbol": "CORDELIA",
+      "filingTs": 1795765758000,
+      "filingTime": "13:19 IST",
+      "title": "The Exchange has sought clarification from Waterways Leisure Tourism Limited for the quarter ended 30-Sep-2026 with respect to Regulation 33 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015. On basis of above the Company is required to clarify the following: The respon",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 240,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹3.3684462090000005 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-ZAGGLE-1795764885000",
+      "symbol": "ZAGGLE",
+      "filingTs": 1795764885000,
+      "filingTime": "13:04 IST",
+      "title": "Zaggle Prepaid Ocean Services Limited has informed the Exchange about Bagging/Receiving of orders/contracts",
+      "predictedBadge": "📬 ORDER WIN",
+      "actualPostMovePct": 0.37,
+      "elapsedMin": 255,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.37% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-SHRIRAMFIN-1795764193000",
+      "symbol": "SHRIRAMFIN",
+      "filingTs": 1795764193000,
+      "filingTime": "12:53 IST",
+      "title": "Shriram Finance Limited has informed the Exchange about Schedule of meet",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": -0.69,
+      "elapsedMin": 266,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (-0.69% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-INDIGO-1795764124000",
+      "symbol": "INDIGO",
+      "filingTs": 1795764124000,
+      "filingTime": "12:52 IST",
+      "title": "INDIGO 049-8.90%-20-7-30-PTC (977611)",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 267,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.757Z"
+    },
+    {
+      "id": "FAIL-ICICIBANK-1795763583000",
+      "symbol": "ICICIBANK",
+      "filingTs": 1795763583000,
+      "filingTime": "12:43 IST",
+      "title": "ICICI Bank Limited has informed the Exchange regarding 'Disclosure under Regulation 30 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015'.",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 276,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.756Z"
+    },
+    {
+      "id": "FAIL-CDSL-1795763446000",
+      "symbol": "CDSL",
+      "filingTs": 1795763446000,
+      "filingTime": "12:40 IST",
+      "title": "Finkurve Financial Services Ltd (508954)",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 279,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.756Z"
+    },
+    {
+      "id": "FAIL-PURVA-1795763446000",
+      "symbol": "PURVA",
+      "filingTs": 1795763446000,
+      "filingTime": "12:40 IST",
+      "title": "Finkurve Financial Services Ltd (508954)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 279,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹2.1693993 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.756Z"
+    },
+    {
+      "id": "FAIL-INOXINDIA-1795763151000",
+      "symbol": "INOXINDIA",
+      "filingTs": 1795763151000,
+      "filingTime": "12:35 IST",
+      "title": "INOX India Ltd (544046)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": -0.35,
+      "elapsedMin": 283,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (-0.35% post-move).",
+      "timestamp": "2026-11-27T11:49:16.756Z"
+    },
+    {
+      "id": "FAIL-ICICIBANK-1795763148000",
+      "symbol": "ICICIBANK",
+      "filingTs": 1795763148000,
+      "filingTime": "12:35 IST",
+      "title": "ICICI Bank Ltd (532174)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": -0.24,
+      "elapsedMin": 283,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (-0.24% post-move).",
+      "timestamp": "2026-11-27T11:49:16.756Z"
+    },
+    {
+      "id": "FAIL-CRISIL-1795763107000",
+      "symbol": "CRISIL",
+      "filingTs": 1795763107000,
+      "filingTime": "12:35 IST",
+      "title": "Epigral Limited has informed the Exchange about update on CRISIL Ratings on the Bank Facilities of Epigral Limited.",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 284,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.756Z"
+    },
+    {
+      "id": "FAIL-MEDANTA-1795776627000",
+      "symbol": "MEDANTA",
+      "filingTs": 1795776627000,
+      "filingTime": "16:20 IST",
+      "title": "Gym Trainers, Fitness Centres Under Scanner: What Tukaram Mundhe Said About Supplement Claims, Product Labels",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 59,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.756Z"
+    },
+    {
+      "id": "FAIL-DCAL-1795777319000",
+      "symbol": "DCAL",
+      "filingTs": 1795777319000,
+      "filingTime": "16:31 IST",
+      "title": "Ion Exchange India among 6 stocks hitting 52-week low; shares slipped up to 20% in a month",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 47,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.756Z"
+    },
+    {
+      "id": "FAIL-IONEXCHANG-1795777319000",
+      "symbol": "IONEXCHANG",
+      "filingTs": 1795777319000,
+      "filingTime": "16:31 IST",
+      "title": "Ion Exchange India among 6 stocks hitting 52-week low; shares slipped up to 20% in a month",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 47,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹0.9004478 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T11:49:16.756Z"
+    },
+    {
+      "id": "FAIL-INFY-1795778328000",
+      "symbol": "INFY",
+      "filingTs": 1795778328000,
+      "filingTime": "16:48 IST",
+      "title": "Stock market today: Sensex tumbles 1,000 points, Nifty drops 277 points as TCS, Infosys, Shriram Finance lead losses",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 30,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.755Z"
+    },
+    {
+      "id": "FAIL-TCS-1795778328000",
+      "symbol": "TCS",
+      "filingTs": 1795778328000,
+      "filingTime": "16:48 IST",
+      "title": "Stock market today: Sensex tumbles 1,000 points, Nifty drops 277 points as TCS, Infosys, Shriram Finance lead losses",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 30,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.755Z"
+    },
+    {
+      "id": "FAIL-SHRIRAMFIN-1795778328000",
+      "symbol": "SHRIRAMFIN",
+      "filingTs": 1795778328000,
+      "filingTime": "16:48 IST",
+      "title": "Stock market today: Sensex tumbles 1,000 points, Nifty drops 277 points as TCS, Infosys, Shriram Finance lead losses",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 30,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.755Z"
+    },
+    {
+      "id": "FAIL-MCX-1795777192000",
+      "symbol": "MCX",
+      "filingTs": 1795777192000,
+      "filingTime": "16:29 IST",
+      "title": "Silver rate today 27 November: MCX Price 6% upper circuit at ₹1.54 lakh/kg, up ₹8,500 in a day | Right time to buy?",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 49,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.755Z"
+    },
+    {
+      "id": "FAIL-VEDPOWER-1795778580000",
+      "symbol": "VEDPOWER",
+      "filingTs": 1795778580000,
+      "filingTime": "16:53 IST",
+      "title": "Vedanta Power Appoints Surneet Kaur as Company Secretary and Compliance Officer - PSU Connect",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 26,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.754Z"
+    },
+    {
+      "id": "FAIL-INFY-1795774501000",
+      "symbol": "INFY",
+      "filingTs": 1795774501000,
+      "filingTime": "15:45 IST",
+      "title": "Stock Market Highlights: Bears tighten grip; Sensex plunges 989 pts, Nifty slips below 25,650",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 94,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.754Z"
+    },
+    {
+      "id": "FAIL-TCS-1795774501000",
+      "symbol": "TCS",
+      "filingTs": 1795774501000,
+      "filingTime": "15:45 IST",
+      "title": "Stock Market Highlights: Bears tighten grip; Sensex plunges 989 pts, Nifty slips below 25,650",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 94,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.754Z"
+    },
+    {
+      "id": "FAIL-SHRIRAMFIN-1795774501000",
+      "symbol": "SHRIRAMFIN",
+      "filingTs": 1795774501000,
+      "filingTime": "15:45 IST",
+      "title": "Stock Market Highlights: Bears tighten grip; Sensex plunges 989 pts, Nifty slips below 25,650",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 94,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T11:49:16.753Z"
+    },
+    {
+      "id": "FAIL-DHARAN-1795752225000",
+      "symbol": "DHARAN",
+      "filingTs": 1795752225000,
+      "filingTime": "09:33 IST",
+      "title": "DHARAN INFRA-EPC LIMITED has informed the Exchange about Corporate Insolvency Resolution Process - Intimation of 2nd CoC Meeting to be held on 3rd December 2026",
+      "predictedBadge": "📉 CREDIT/REGULATORY RISK",
+      "actualPostMovePct": 0,
+      "elapsedMin": 18,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹<5 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T04:21:38.574Z"
+    },
+    {
+      "id": "FAIL-KINGSINFR-1795751328000",
+      "symbol": "KINGSINFR",
+      "filingTs": 1795751328000,
+      "filingTime": "09:18 IST",
+      "title": "Kings Infra Ventures Ltd (530215)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 33,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹0.307955306 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T04:21:38.574Z"
+    },
+    {
+      "id": "FAIL-IFGLEXPOR-1795718336000",
+      "symbol": "IFGLEXPOR",
+      "filingTs": 1795718336000,
+      "filingTime": "00:08 IST",
+      "title": "IFGL Refractories Ltd (540774)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 583,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹0.521218518 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T04:21:38.574Z"
+    },
+    {
+      "id": "FAIL-NDTV-1795751143000",
+      "symbol": "NDTV",
+      "filingTs": 1795751143000,
+      "filingTime": "09:15 IST",
+      "title": "Stock Market Today: Broader Markets Outperform Sensex, Nifty 50; TCS, HCLTech Tumble, Titan Top Gainer - NDTV Profit",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 36,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹0.230562496 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-27T04:21:38.574Z"
+    },
+    {
+      "id": "FAIL-MOTILALOFS-1795752242000",
+      "symbol": "MOTILALOFS",
+      "filingTs": 1795752242000,
+      "filingTime": "09:34 IST",
+      "title": "IT stocks may regain investor interest as AI trade cools; HCLTech, Tech Mahindra favoured: MOFSL",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 18,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T04:21:38.574Z"
+    },
+    {
+      "id": "FAIL-TATASTEEL-1795750099000",
+      "symbol": "TATASTEEL",
+      "filingTs": 1795750099000,
+      "filingTime": "08:58 IST",
+      "title": "Tata Steel-APL Apollo deal structure has 'infirmities'; sweetened offer may not be enough: IiAS",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 53,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T04:21:38.574Z"
+    },
+    {
+      "id": "FAIL-IGIL-1795749881000",
+      "symbol": "IGIL",
+      "filingTs": 1795749881000,
+      "filingTime": "08:54 IST",
+      "title": "International Gemological Institute shares worth ₹281 crore change hands in pre-open block window",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 57,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T04:21:38.574Z"
+    },
+    {
+      "id": "FAIL-URBANCO-1795745882000",
+      "symbol": "URBANCO",
+      "filingTs": 1795745882000,
+      "filingTime": "07:48 IST",
+      "title": "Urban Company shares in focus after starting pre-booking for Native residential ACs",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 124,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T04:21:38.574Z"
+    },
+    {
+      "id": "FAIL-KALYANKJIL-1795751755000",
+      "symbol": "KALYANKJIL",
+      "filingTs": 1795751755000,
+      "filingTime": "09:25 IST",
+      "title": "Kalyan Jewellers shares jump over 3% after HSBC maintains Buy rating with Rs 830 target price - Business Upturn",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 26,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T04:21:38.573Z"
+    },
+    {
+      "id": "FAIL-EXIDEIND-1795749288000",
+      "symbol": "EXIDEIND",
+      "filingTs": 1795749288000,
+      "filingTime": "08:44 IST",
+      "title": "Stocks to watch, Nov 27: Coal India, Omnitech Engg, Urban Company, NSE, Ashiana Housing, Exide Industries - Dailyhunt",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 67,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T04:21:38.573Z"
+    },
+    {
+      "id": "FAIL-OMNI-1795752074000",
+      "symbol": "OMNI",
+      "filingTs": 1795752074000,
+      "filingTime": "09:31 IST",
+      "title": "Omnitech Engineering shares jump nearly 5% after receiving development order from BrahMos Aerospace - Business Upturn",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 20,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T04:21:38.573Z"
+    },
+    {
+      "id": "FAIL-WAAREERTL-1795752656000",
+      "symbol": "WAAREERTL",
+      "filingTs": 1795752656000,
+      "filingTime": "09:40 IST",
+      "title": "Waaree Renewable Technologies shares rally over 12% after securing 120 MWp solar EPC order - Business Upturn",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 11,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-27T04:21:38.573Z"
+    },
+    {
+      "id": "FAIL-HSBCGOLD-1795602231000",
+      "symbol": "HSBCGOLD",
+      "filingTs": 1795602231000,
+      "filingTime": "15:53 IST",
+      "title": "NAV as of 23Nov''26",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 218,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹0.414101866 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-25T14:02:16.801Z"
+    },
+    {
+      "id": "FAIL-INDUSFINL-1795610057000",
+      "symbol": "INDUSFINL",
+      "filingTs": 1795610057000,
+      "filingTime": "18:04 IST",
+      "title": "Dear sir/Madam, PFA the initimation regarding fixation of record date for Bonus Issue.",
+      "predictedBadge": "⚡ STRONG BUY (UNPRICED 5M BASE)",
+      "actualPostMovePct": 0,
+      "elapsedMin": 88,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹<5 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-25T14:02:16.801Z"
+    },
+    {
+      "id": "FAIL-GESHIP-1795610093000",
+      "symbol": "GESHIP",
+      "filingTs": 1795610093000,
+      "filingTime": "18:04 IST",
+      "title": "We enclose herewith the daily report for November 25, 2026",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 87,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-25T14:02:16.801Z"
+    },
+    {
+      "id": "FAIL-LADDERUP-1795612704000",
+      "symbol": "LADDERUP",
+      "filingTs": 1795612704000,
+      "filingTime": "18:48 IST",
+      "title": "Disclosure under regulation 30 of the SEBI (Listing Obligations and Disclosure Regulations, 2015- Merger of Jericho Ventures Private Limited with by Ladderup Asset Managers Private Limited (formerly Ladderup Wealth Management Private Limited)",
+      "predictedBadge": "💼 STRATEGIC M&A",
+      "actualPostMovePct": 0,
+      "elapsedMin": 44,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹<5 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-25T14:02:16.801Z"
+    },
+    {
+      "id": "FAIL-SHALPAINTS-1795602653000",
+      "symbol": "SHALPAINTS",
+      "filingTs": 1795602653000,
+      "filingTime": "16:00 IST",
+      "title": "Receipt of Trading Approval for QIP",
+      "predictedBadge": "💰 DIVIDEND / CAPITAL SURGE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 211,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹4.070890640000001 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-25T14:02:16.801Z"
+    },
+    {
+      "id": "FAIL-CONCOR-1795603622000",
+      "symbol": "CONCOR",
+      "filingTs": 1795603622000,
+      "filingTime": "16:17 IST",
+      "title": "General Updates",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 195,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-25T14:02:16.801Z"
+    },
+    {
+      "id": "FAIL-QUESS-1795604147000",
+      "symbol": "QUESS",
+      "filingTs": 1795604147000,
+      "filingTime": "16:25 IST",
+      "title": "General Updates",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 186,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹4.85834596 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-25T14:02:16.801Z"
+    },
+    {
+      "id": "FAIL-ASIANPAINT-1795606807000",
+      "symbol": "ASIANPAINT",
+      "filingTs": 1795606807000,
+      "filingTime": "17:10 IST",
+      "title": "This is to inform you that the Company through its representatives, will be participating in the meeting as per enclosed schedule.",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 142,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-25T14:02:16.801Z"
+    },
+    {
+      "id": "FAIL-DRREDDY-1795606493000",
+      "symbol": "DRREDDY",
+      "filingTs": 1795606493000,
+      "filingTime": "17:04 IST",
+      "title": "Allotment of employee stock options.",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 147,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-25T14:02:16.801Z"
+    },
+    {
+      "id": "FAIL-CESC-1795606868000",
+      "symbol": "CESC",
+      "filingTs": 1795606868000,
+      "filingTime": "17:11 IST",
+      "title": "Awarding of order(s)/contract(s)",
+      "predictedBadge": "📬 ORDER WIN",
+      "actualPostMovePct": 0,
+      "elapsedMin": 141,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-25T14:02:16.801Z"
+    },
+    {
+      "id": "FAIL-APLLTD-1795607119000",
+      "symbol": "APLLTD",
+      "filingTs": 1795607119000,
+      "filingTime": "17:15 IST",
+      "title": "Please find attached herewith intimation regarding receipt of Establishment Inspection Report.",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 137,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-25T14:02:16.801Z"
+    },
+    {
+      "id": "FAIL-BGRENERGY-1795607442000",
+      "symbol": "BGRENERGY",
+      "filingTs": 1795607442000,
+      "filingTime": "17:20 IST",
+      "title": "Corporate Insolvency Resolution Process - Receipt of NCLAT Order dated 16.11.2026",
+      "predictedBadge": "📉 CREDIT/REGULATORY RISK",
+      "actualPostMovePct": 0,
+      "elapsedMin": 132,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹1.73386135 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-25T14:02:16.800Z"
+    },
+    {
+      "id": "FAIL-VIKRAN-1795610770000",
+      "symbol": "VIKRAN",
+      "filingTs": 1795610770000,
+      "filingTime": "18:16 IST",
+      "title": "Disclosure under Regulation 30 of SEBI (Listing Obligations and Disclosure Requirements) Regulation, 2015",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 76,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹2.6363489189999996 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-25T14:02:16.800Z"
+    },
+    {
+      "id": "FAIL-SKYWAYS-1795614604000",
+      "symbol": "SKYWAYS",
+      "filingTs": 1795614604000,
+      "filingTime": "19:20 IST",
+      "title": "Acquisition and investment in shares of the subsidiary companies.",
+      "predictedBadge": "💼 STRATEGIC M&A",
+      "actualPostMovePct": 0,
+      "elapsedMin": 12,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-25T14:02:16.800Z"
+    },
+    {
+      "id": "FAIL-JUBLINGREA-1795614605000",
+      "symbol": "JUBLINGREA",
+      "filingTs": 1795614605000,
+      "filingTime": "19:20 IST",
+      "title": "Company s Response/Clarification to the Proxy Advisory Report issued by Institutional Investor Advisory Services (IIAS)",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 12,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-25T14:02:16.800Z"
+    },
+    {
+      "id": "FAIL-CMPDI-1795614941000",
+      "symbol": "CMPDI",
+      "filingTs": 1795614941000,
+      "filingTime": "19:25 IST",
+      "title": "Disclosure under Regulation 30 of SEBI ( LODR) for Order issued by CESTAT, Kolkata",
+      "predictedBadge": "📉 CREDIT/REGULATORY RISK",
+      "actualPostMovePct": 0,
+      "elapsedMin": 7,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-25T14:02:16.800Z"
+    },
+    {
+      "id": "FAIL-SASKEN-1795456234000",
+      "symbol": "SASKEN",
+      "filingTs": 1795456234000,
+      "filingTime": "23:20 IST",
+      "title": "Sasken Technologies Limited has informed the Exchange about Schedule of meet",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 905,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-24T08:55:28.592Z"
+    },
+    {
+      "id": "FAIL-VIKRAMSOLR-1795455052000",
+      "symbol": "VIKRAMSOLR",
+      "filingTs": 1795455052000,
+      "filingTime": "23:00 IST",
+      "title": "Vikram Solar Limited has informed the Exchange about Schedule of meet",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 925,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-24T08:55:28.592Z"
+    },
+    {
+      "id": "FAIL-MANAPPURAM-1795450892000",
+      "symbol": "MANAPPURAM",
+      "filingTs": 1795450892000,
+      "filingTime": "21:51 IST",
+      "title": "Manappuram Finance Limited has informed the Exchange about Schedule of meet",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 994,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-24T08:55:28.592Z"
+    },
+    {
+      "id": "FAIL-TATASTEEL-1795445049000",
+      "symbol": "TATASTEEL",
+      "filingTs": 1795445049000,
+      "filingTime": "20:14 IST",
+      "title": "Tata Steel Limited has informed the Exchange about Acquisition of equity stake in APL Apollo Tubes Limited",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 1091,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-24T08:55:28.592Z"
+    },
+    {
+      "id": "FAIL-KIRLFER-1795443836000",
+      "symbol": "KIRLFER",
+      "filingTs": 1795443836000,
+      "filingTime": "19:53 IST",
+      "title": "Kirloskar Industries Limited has informed the Exchange regarding 'Update of Kirloskar Ferrous Industries Limited (KFIL), a listed material subsidiary of the Company'.",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 1112,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹3.52637146 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-24T08:55:28.592Z"
+    },
+    {
+      "id": "FAIL-AKUMS-1795441460000",
+      "symbol": "AKUMS",
+      "filingTs": 1795441460000,
+      "filingTime": "19:14 IST",
+      "title": "Akums Drugs and Pharmaceuticals Limited has informed the Exchange about Schedule of meet",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 1151,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹2.191612095 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-24T08:55:28.592Z"
+    },
+    {
+      "id": "FAIL-CAMPUS-1795439116000",
+      "symbol": "CAMPUS",
+      "filingTs": 1795439116000,
+      "filingTime": "18:35 IST",
+      "title": "Campus Activewear Limited has informed the Exchange about Schedule of meet",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 1190,
+      "diagnosisCode": "INSTITUTIONAL_VOLUME_VACUUM",
+      "diagnosisHeadline": "Institutional Volume Vacuum",
+      "whyNotMoved": "Volume failed to expand (rvol: 1x, turnover: ₹0.857777208 Cr). Institutional trading desks did not participate, leaving retail unable to drive book momentum.",
+      "timestamp": "2026-11-24T08:55:28.592Z"
+    },
+    {
+      "id": "FAIL-GRAVITA-1795438831000",
+      "symbol": "GRAVITA",
+      "filingTs": 1795438831000,
+      "filingTime": "18:30 IST",
+      "title": "Gravita India Limited has informed the Exchange about outcome of meeting",
+      "predictedBadge": "⚡ BULLISH BUY",
+      "actualPostMovePct": 0,
+      "elapsedMin": 1195,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-24T08:55:28.592Z"
+    },
+    {
+      "id": "FAIL-DSSL-1795438466000",
+      "symbol": "DSSL",
+      "filingTs": 1795438466000,
+      "filingTime": "18:24 IST",
+      "title": "Dynacons Systems & Solutions Limited has informed the Exchange about Link of Recording",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 1201,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-24T08:55:28.592Z"
+    },
+    {
+      "id": "FAIL-TEMBO-1795438304000",
+      "symbol": "TEMBO",
+      "filingTs": 1795438304000,
+      "filingTime": "18:21 IST",
+      "title": "Tembo Global Industries Limited has informed the Exchange about Schedule of meet",
+      "predictedBadge": "🔻 BEARISH SELL / FADE",
+      "actualPostMovePct": 0,
+      "elapsedMin": 1204,
+      "diagnosisCode": "MARKET_ABSORPTION_LACK_OF_SURPRISE",
+      "diagnosisHeadline": "Lack of Material Surprise",
+      "whyNotMoved": "Announcement was either already expected by institutional consensus or lacked sufficient financial scale to trigger order book repricing (0.00% post-move).",
+      "timestamp": "2026-11-24T08:55:28.591Z"
+    }
+  ]
+}

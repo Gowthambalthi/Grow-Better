@@ -1,0 +1,381 @@
+{
+ "at": "2026-09-26T20:23:22.537Z",
+ "day": "2026-09-25",
+ "window": {
+  "from": "2026-09-24 15:30",
+  "to": "2026-09-25 09:15"
+ },
+ "sources": [
+  "news",
+  "telegram"
+ ],
+ "posts": 32,
+ "symbols": [
+  {
+   "symbol": "AXISBANK",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-25 08:46",
+   "lastAt": "2026-09-25 08:46",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-25 08:46",
+     "text": "<![CDATA[Axis Bank Share Price Highlights: Axis Bank Stock Price History]]>"
+    }
+   ],
+   "move": {
+    "symbol": "AXISBANK",
+    "day": "2026-09-25",
+    "open": 1193.6,
+    "m5": -0.017,
+    "adj5": 0.033,
+    "m15": 0.268,
+    "adj15": 0.147,
+    "m30": 0.151,
+    "adj30": 0.303,
+    "m60": 1.123,
+    "adj60": 1.071,
+    "close": 2.413,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "INDUSINDBK",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-25 08:41",
+   "lastAt": "2026-09-25 08:41",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-25 08:41",
+     "text": "<![CDATA[IndusInd Bank Share Price Highlights: IndusInd Bank Stock Price History]]>"
+    }
+   ],
+   "move": {
+    "symbol": "INDUSINDBK",
+    "day": "2026-09-25",
+    "open": 919,
+    "m5": 0.109,
+    "adj5": 0.159,
+    "m15": 0.272,
+    "adj15": 0.151,
+    "m30": -0.609,
+    "adj30": -0.457,
+    "m60": -0.326,
+    "adj60": -0.378,
+    "close": -0.74,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "EICHERMOT",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-25 08:41",
+   "lastAt": "2026-09-25 08:41",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-25 08:41",
+     "text": "<![CDATA[Eicher Motors Share Price Highlights: Eicher Motors Stock Price History]]>"
+    }
+   ],
+   "move": {
+    "symbol": "EICHERMOT",
+    "day": "2026-09-25",
+    "open": 7355.5,
+    "m5": 0.177,
+    "adj5": 0.227,
+    "m15": 0.034,
+    "adj15": -0.087,
+    "m30": -0.258,
+    "adj30": -0.106,
+    "m60": -0.15,
+    "adj60": -0.202,
+    "close": 0.061,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "HDFCLIFE",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-25 08:40",
+   "lastAt": "2026-09-25 08:40",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-25 08:40",
+     "text": "<![CDATA[HDFC Life Share Price Highlights: HDFC Life Stock Price History]]>"
+    }
+   ],
+   "move": {
+    "symbol": "HDFCLIFE",
+    "day": "2026-09-25",
+    "open": 529.25,
+    "m5": -0.614,
+    "adj5": -0.564,
+    "m15": -0.416,
+    "adj15": -0.537,
+    "m30": -1.899,
+    "adj30": -1.747,
+    "m60": -0.897,
+    "adj60": -0.949,
+    "close": 0.331,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "ICICIBANK",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-25 08:40",
+   "lastAt": "2026-09-25 08:40",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-25 08:40",
+     "text": "<![CDATA[ICICI Bank Share Price Highlights: ICICI Bank Stock Price History]]>"
+    }
+   ],
+   "move": {
+    "symbol": "ICICIBANK",
+    "day": "2026-09-25",
+    "open": 1337.3,
+    "m5": 0.165,
+    "adj5": 0.215,
+    "m15": -0.12,
+    "adj15": -0.241,
+    "m30": -0.643,
+    "adj30": -0.491,
+    "m60": -0.613,
+    "adj60": -0.665,
+    "close": -0.785,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "PERNIASPOP",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-25 02:35",
+   "lastAt": "2026-09-25 02:35",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Moneycontrol.com",
+     "at": "2026-09-25 02:35",
+     "text": "Stocks to Watch Today: ESDS Software, Purple Style Labs, Axiom Gas, Dr Lal PathLabs, LCC Projects, Waaree..."
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "LALPATHLAB",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-25 02:35",
+   "lastAt": "2026-09-25 02:35",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Moneycontrol.com",
+     "at": "2026-09-25 02:35",
+     "text": "Stocks to Watch Today: ESDS Software, Purple Style Labs, Axiom Gas, Dr Lal PathLabs, LCC Projects, Waaree..."
+    }
+   ],
+   "move": {
+    "symbol": "LALPATHLAB",
+    "day": "2026-09-25",
+    "open": 1977.2,
+    "m5": -0.243,
+    "adj5": -0.193,
+    "m15": -0.051,
+    "adj15": -0.172,
+    "m30": -2.089,
+    "adj30": -1.937,
+    "m60": -2.327,
+    "adj60": -2.379,
+    "close": -1.477,
+    "nextOpen": null
+   }
+  },
+  {
+   "symbol": "ESDS",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-25 02:35",
+   "lastAt": "2026-09-25 02:35",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Moneycontrol.com",
+     "at": "2026-09-25 02:35",
+     "text": "Stocks to Watch Today: ESDS Software, Purple Style Labs, Axiom Gas, Dr Lal PathLabs, LCC Projects, Waaree..."
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "JSWCEMENT",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-24 20:32",
+   "lastAt": "2026-09-24 20:32",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-24 20:32",
+     "text": "Top stocks in focus today: Investors must watch Sterlite Tech, Nykaa, JSW Cement shares on Fri, 25 Sept | Triggers"
+    }
+   ],
+   "move": {
+    "symbol": "JSWCEMENT",
+    "day": "2026-09-25",
+    "open": 113.44,
+    "m5": 1.067,
+    "adj5": 1.117,
+    "m15": 1.164,
+    "adj15": 1.043,
+    "m30": 0.793,
+    "adj30": 0.945,
+    "m60": 1.252,
+    "adj60": 1.2,
+    "close": 1.463,
+    "nextOpen": null
+   }
+  }
+ ],
+ "chatterMean": {
+  "n": 7,
+  "m5": 0.092,
+  "m15": 0.164,
+  "m30": -0.651,
+  "m60": -0.277,
+  "close": 0.181,
+  "nextOpen": null,
+  "adj15": 0.043
+ },
+ "universeMean": {
+  "n": 995,
+  "m5": -0.227,
+  "m15": 0.192,
+  "m30": -0.153,
+  "m60": 0.047,
+  "close": 0.181,
+  "nextOpen": null
+ },
+ "leanSummary": {
+  "buy": 0,
+  "sell": 0,
+  "mixed": 0,
+  "none": 9
+ },
+ "notMeasured": 2,
+ "notes": [
+  "mc-buzzing: reachable but nothing published inside the window (that is not the same as nobody talking)",
+  "market feeds: 11 item(s) inside the window",
+  "news-rss: 21 headline(s) inside the window",
+  "telegram/indianstockmarket: preview exists but nothing inside the window",
+  "telegram: 0 message(s)"
+ ],
+ "method": {
+  "tradeability": "a post in this window cannot be traded when it is written; the entry this measures is the NEXT session's open, which is the first moment the chatter is actionable",
+  "adjustment": "adj15 = the symbol's 15-minute move minus NIFTY's over the same span; the universe mean beside it is the same statistic over every symbol with tape that day",
+  "rule": "chatter is CONTEXT, never a BUY: nothing in this file emits a signal, a direction or an order, and mention counts do not gate anything",
+  "honesty": "if the chatter names do not beat the universe baseline, this file says so — a source that fails to answer is reported in `notes`, never as an empty list that looks like \"nobody talked\"",
+  "lean": "the BUY-lean / SELL-lean label is a KEYWORD TALLY over the post text (LEAN_BULL / LEAN_BEAR in social/index.js), not a model: it counts posts, it cannot see irony, sarcasm or questions, and its word list is English finance slang. It is shown WITH its counts and it emits nothing.",
+  "sourcesHonesty": "source names are kept on every post, so a newspaper headline can never be read as a punter's post: news-rss is NEWS, and the board shows the source mix per symbol",
+  "paste": "the paste route is the only ingest that cannot be taken away by a 403; pasted posts have no timestamp and keep `at: null` rather than inventing one"
+ },
+ "file": null
+}

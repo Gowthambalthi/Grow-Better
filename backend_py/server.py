@@ -10,6 +10,7 @@ import sys
 import os
 sys.path.insert(0, os.path.abspath("."))
 sys.path.insert(0, os.path.abspath("backend_py"))
+import threading
 import time
 import math
 import random
@@ -20,9 +21,10 @@ from typing import Dict, Any, List, Optional
 import asyncio
 import socketio
 from fastapi import FastAPI, Request, Response, Query
-from fastapi.responses import HTMLResponse, JSONResponse, FileResponse, RedirectResponse
+from fastapi.responses import HTMLResponse, JSONResponse, FileResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.middleware.gzip import GZipMiddleware
 from backend_py.engine.market_engine import MarketEngine
 from backend_py.engine import coins_wallet
 from backend_py.engine.global_markets_engine import GlobalMarketsEngine
@@ -198,6 +200,10 @@ def api_volumelens_data():
     idx = gm_engine.get_market_indices_data()
     payload = {
         "success": True,
+        # The Market Pulse page bails out on ``!data.ok`` - without this flag the
+        # whole page (breadth, KPIs, sectors, gainers, losers) stayed on its
+        # hardcoded markup no matter what the backend said.
+        "ok": True,
         "source": idx.get("source"),
         "marketOpen": idx.get("marketOpen"),
         "sessionState": idx.get("sessionState"),
@@ -206,9 +212,28 @@ def api_volumelens_data():
         "indices": idx.get("indices", []),
     }
     try:
-        payload["breadth"] = market_engine.get_market_breadth()
+        # get_market_breadth() returns {success, breadth: {...}}; the page reads the
+        # inner object directly (data.breadth.advances), so hand it over unwrapped.
+        _b = market_engine.get_market_breadth() or {}
+        _b = _b.get("breadth", _b)
+        _ratio = float(_b.get("ratio") or 0.0)
+        _b["marketMood"] = "Bullish" if _ratio >= 1.0 else "Bearish"
+        _b["marketMoodColor"] = "#10b981" if _ratio >= 1.0 else "#ef4444"
+        payload["breadth"] = _b
     except Exception:
         pass
+    try:
+        pulse = market_engine.get_market_pulse_snapshot()
+        payload["topGainers"] = pulse.get("topGainers", [])
+        payload["topLosers"] = pulse.get("topLosers", [])
+        payload["sectors"] = pulse.get("sectors", [])
+        payload["kpis"] = pulse.get("kpis", {})
+        payload["pulseBuiltAt"] = pulse.get("builtAt")
+        payload["quotesCovered"] = pulse.get("quotesCovered", 0)
+        _opening = market_engine.get_opening_snapshot() if hasattr(market_engine, "get_opening_snapshot") else None
+        payload["openingBuiltAt"] = (_opening or {}).get("builtAt")
+    except Exception as _exc:
+        print(f"[Server] market pulse snapshot skipped: {type(_exc).__name__}: {_exc}")
     return payload
 
 def _mentor_index_sessions():
@@ -258,6 +283,11 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# The Market Lab pages poll /api/sm/live (730 KB) every 4 s and /api/sm/session (1.3 MB),
+# and the pop-up reads a 211 KB chart. Sent raw, a page load moved 2-3 MB and felt slow.
+# Gzip turns that into roughly a tenth of the bytes.
+app.add_middleware(GZipMiddleware, minimum_size=1024)
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DUMP_DIR = os.path.join(BASE_DIR, "data", "volumelens_dump")
@@ -330,7 +360,7 @@ async def get_manifest():
     return JSONResponse({
         "name": "VolumeLens",
         "short_name": "VolumeLens",
-        "start_url": "/dashboard",
+        "start_url": "/board.html",
         "display": "standalone",
         "background_color": "#ffffff",
         "theme_color": "#f8fafc"
@@ -389,19 +419,39 @@ def api_desks():
     }
 
 def api_broker_status():
+    """Real Angel One session state.
+
+    This used to answer a fixed payload (connected: true, a November expiresAt),
+    so the pill said "Connected" even when the JWT had died. Angel One's session
+    token is good for the trading day only, so a session older than 12 hours is
+    reported as expired and the feed as unavailable.
+    """
     stat = angel_engine.get_status()
+    connected = bool(stat.get("connected"))
+    last_auth = float(stat.get("lastAuthTime") or 0.0)
+    age = (time.time() - last_auth) if last_auth else None
+    expired = bool(connected and (age is None or age > 12 * 3600))
+    live = connected and not expired and bool(angel_engine.session.get("feedToken"))
+    if connected and last_auth:
+        expires_iso = datetime.datetime.fromtimestamp(
+            last_auth + 12 * 3600, tz=datetime.timezone.utc
+        ).isoformat().replace("+00:00", "Z")
+    else:
+        expires_iso = None
     return {
-        "connected": True,
+        "connected": connected,
         "broker": "angelone",
-        "clientCode": stat.get("clientCode", "AACA154788"),
-        "clientName": stat.get("clientName", "BALTHI GOWTHAM"),
+        "clientCode": stat.get("clientCode"),
+        "clientName": stat.get("clientName"),
         "hasCredentials": True,
-        "expired": False,
-        "status": "ACTIVE",
+        "expired": expired,
+        "status": "ACTIVE" if (connected and not expired) else ("EXPIRED" if connected else "DISCONNECTED"),
         "authType": "TOTP_SMARTAPI",
-        "feedAvailable": True,
-        "tokenUniverseCount": stat.get("tokenUniverseCount", 2707),
-        "expiresAt": "2026-11-22T06:00:00Z"
+        "feedAvailable": live,
+        "lastAuthTime": last_auth or None,
+        "sessionAgeSeconds": int(age) if age is not None else None,
+        "tokenUniverseCount": stat.get("tokenUniverseCount", 0),
+        "expiresAt": expires_iso
     }
 
 def api_broker_angelone_status():
@@ -591,16 +641,6 @@ def api_top_movers(marketFilter: Optional[str] = None, capFilter: Optional[str] 
     # Feeds Market Pulse screener landing tab top gainers and losers
     f = index or capFilter or marketFilter or "all"
     return market_engine.get_top_movers(f)
-
-def api_dashboard_stats():
-    return {
-        "success": True,
-        "stats": {
-            "totalScans": 12,
-            "activeTrades": 0,
-            "watchlistStocks": len(USER_WATCHLIST)
-        }
-    }
 
 def api_watchlist():
     items = my_trades_engine.get_enriched_watchlist()
@@ -909,7 +949,38 @@ def api_fno_cc_dashboard(underlying: Optional[str] = None, symbol: Optional[str]
 
 # Mandatory Overnight & Pre-Market Corporate Catalysts (Golden Window 15:10 - 09:15)
 def api_catalysts_overnight():
-    return OvernightCatalystEngine.get_overnight_catalysts_summary()
+    """Overnight / pre-market catalysts, classified from the filings the app actually stored.
+
+    It used to be called with no filings at all, so the engine fell back to nine hard-coded
+    "overnight filings" dated 2026-11-20 and served a fabricated M&M earnings beat as the day's
+    top catalyst. The same stored wire that feeds /api/catalysts/live-wire is classified here
+    instead, and an empty wire returns an empty top five rather than invented names.
+    """
+    from backend_py.engine.news_catalyst_service import news_catalyst_service
+
+    filings = []
+    try:
+        wire = news_catalyst_service.get_live_wire(300, True) or {}
+        for it in (wire.get("items") or []):
+            if not (it.get("symbol") or it.get("title")):
+                continue
+            filings.append({
+                "symbol": it.get("symbol") or "",
+                "title": it.get("title") or "",
+                "description": it.get("description") or "",
+                "timestamp": it.get("time") or it.get("timestamp") or "",
+                "link": it.get("link"),
+                "source": it.get("source") or "NSE_EXCHANGE",
+            })
+    except Exception as exc:
+        print(f"[CatalystsOvernight] stored filings unavailable: {exc}")
+
+    out = OvernightCatalystEngine.get_overnight_catalysts_summary(filings)
+    out["source"] = "stored NSE filings (same wire as /api/catalysts/live-wire)"
+    out["note"] = (None if filings else
+                   "No stored filings carry a genuine catalyst right now - the list is empty "
+                   "rather than filled with sample names.")
+    return out
 
 # Institutional Quantitative Backtests API
 def api_backtests_summary():
@@ -1230,16 +1301,15 @@ def api_fno_expiries(underlying: Optional[str] = None, symbol: Optional[str] = N
 import math
 
 SPA_ROUTES = {
-    "/", "/dashboard", "/custom-scanner", "/scanner", "/stock-scanner", "/market-pulse",
+    "/custom-scanner", "/scanner", "/stock-scanner",
     "/public-market-pulse", "/public-scanner", "/sector-map", "/smart-money",
-    "/money-flow", "/fno-command-center", "/fno-brain", "/order-flow",
-    "/my-trades", "/watchlist", "/desks/fno-feed", "/chart", "/backtest",
+    "/fno-command-center", "/fno-brain",
+    "/my-trades", "/watchlist", "/desks/fno-feed", "/backtest",
     "/trade-plans", "/strategy-builder", "/fno-strategy-builder",
     "/options-lens", "/paper-trading", "/portfolio", "/funds",
     "/notifications", "/onboarding", "/activity", "/login", "/register",
     "/forgot-password", "/reset-password", "/verify-email", "/auth/callback",
     "/about", "/contact", "/privacy", "/terms", "/refund-policy",
-    "/fno/cc/dashboard",
 }
 
 
@@ -1665,7 +1735,6 @@ register_dual_endpoint("/coins/balance", api_coins_balance)
 register_dual_endpoint("/onboarding/missions", api_onboarding_missions)
 register_dual_endpoint("/market/indices", api_market_indices)
 register_dual_endpoint("/global-markets", api_global_markets)
-register_dual_endpoint("/auth/dashboard-stats", api_dashboard_stats)
 register_dual_endpoint("/watchlist", api_watchlist)
 register_dual_endpoint("/watchlist/highlights", api_watchlist_highlights)
 register_dual_endpoint("/sector-map/overview", api_sector_map_overview)
@@ -1694,9 +1763,35 @@ register_dual_endpoint("/technical-scanner/smart-money-breakouts", lambda: smart
 register_dual_endpoint("/investors", lambda: smart_money_engine.get_investors())
 register_dual_endpoint("/mentor/sessions", api_mentor_sessions)
 register_dual_endpoint("/mentor/daily", api_mentor_daily)
-register_dual_endpoint("/news/market-feed", api_news_market_feed)
-register_dual_endpoint("/fno/cc/dashboard", api_fno_cc_dashboard)
 register_dual_endpoint("/catalysts/overnight", api_catalysts_overnight)
+register_dual_endpoint("/catalysts/live-wire", lambda limit=50, only_material=False: __import__("backend_py.engine.news_catalyst_service", fromlist=["news_catalyst_service"]).news_catalyst_service.get_live_wire(int(limit), str(only_material).lower() in ("1", "true")))
+register_dual_endpoint("/news/hub", lambda only_upcoming=False, source="ALL", link_type="ALL", q="": __import__("backend_py.engine.news_catalyst_service", fromlist=["news_catalyst_service"]).news_catalyst_service.get_news_hub(only_upcoming=str(only_upcoming).lower() in ("1", "true"), source=source, link_type=link_type, q=q))
+register_dual_endpoint("/news/verify-google", lambda symbol="", q="": __import__("backend_py.engine.news_catalyst_service", fromlist=["news_catalyst_service"]).news_catalyst_service.verify_with_google(symbol=symbol, query=q))
+register_dual_endpoint("/news/ssrn-github", lambda q="", kind="": __import__("backend_py.engine.news_catalyst_service", fromlist=["news_catalyst_service"]).news_catalyst_service.fetch_ssrn_and_github(query=q, event_kind=kind))
+register_dual_endpoint("/news/flash-buy", lambda limit=20, refresh=0: __import__("backend_py.engine.news_catalyst_service", fromlist=["news_catalyst_service"]).news_catalyst_service.get_flash_buy_news(int(limit), str(refresh).lower() in ("1", "true")))
+
+def api_news_ml_read(title: str = "", kind: str = "", jump1: float = 0.0, jump5: float = 0.0,
+                     rvol: float = 0.0, tmin: int = 660, entry: float = 0.0,
+                     sector_group: str = "UNKNOWN", mat: str = "OTHER", use_dl: int = 1,
+                     range1: float = 0.0, atr20: float = 0.0, body: float = 0.0,
+                     vol1_ratio: float = 0.0, vol5_ratio: float = 0.0, wick_dn: float = 0.0,
+                     wick_up: float = 0.0, vwap_dist: float = 0.0, day_ret: float = 0.0,
+                     day_pos: float = 0.5, stock_vol20: float = 0.0, sym: str = "", legacy: int = 0):
+    """Reads one headline with the trained news models and the validated price-reaction rule.
+    Pass range1/atr20/body/... when bar features exist; otherwise the basic context is used."""
+    from backend_py.engine.news_ml_reader import news_ml_reader
+    ctx = {"jump1": float(jump1), "jump5": float(jump5), "rvol": float(rvol),
+           "tmin": int(tmin), "entry": float(entry), "sector_group": sector_group, "mat": mat,
+           "day_pos": float(day_pos), "stock_vol20": float(stock_vol20), "sym": str(sym or "")}
+    bars = {"range1": range1, "atr20": atr20, "body": body, "vol1_ratio": vol1_ratio,
+            "vol5_ratio": vol5_ratio, "wick_dn": wick_dn, "wick_up": wick_up,
+            "vwap_dist": vwap_dist, "day_ret": day_ret}
+    if any(float(v) != 0.0 for v in bars.values()):
+        ctx.update(bars)
+    return {"success": True, "read": news_ml_reader.read(title, kind, ctx, use_dl=bool(int(use_dl)),
+                                                          legacy=bool(int(legacy)))}
+
+register_dual_endpoint("/news/ml-read", api_news_ml_read)
 
 def api_catalysts_stock(symbol: str):
     from backend_py.engine.news_catalyst_service import news_catalyst_service
@@ -1757,7 +1852,6 @@ register_dual_endpoint("/backtest/{job_id}/trades", api_backtest_trades)
 register_dual_endpoint("/backtest/{job_id}/curve", api_backtest_curve)
 register_dual_endpoint("/backtest/{job_id}/cancel", api_backtest_cancel, methods=["POST"])
 register_dual_endpoint("/market/scan-status", api_market_scan_status)
-register_dual_endpoint("/market/delivery-scan", api_market_delivery_scan)
 register_dual_endpoint("/market/sniper-scan", api_market_sniper_scan)
 register_dual_endpoint("/market/sepa-scan", api_market_sepa_scan)
 register_dual_endpoint("/market/sepa-scan/cached", api_market_sepa_scan_cached)
@@ -1804,22 +1898,327 @@ def _api_board_news_summary():
         return {"success": True, "total": 0, "items": []}
 
 def _api_board_news_signals(days: int = 3):
-    return {"success": True, "days": days, "signals": []}
+    return {"success": True, "days": days, "signals": [], "stocks": [],
+            "note": "no measured stock lean is loaded — the board shows its honest empty state"}
 
-def _api_board_news(limit: int = 60):
+# The filing classifier writes its output to disk; the news page reads it through these two
+# endpoints. news_catalyst_service has no get_latest_news(), so the old handlers always
+# answered "no news" (and /api/news/flash did not exist at all -> 404 in the flash lane).
+_NEWS_MATERIAL = {"RESULTS", "ORDER", "RISK", "CORPORATE_ACTION", "RATING", "CAPITAL", "BOARD", "MANAGEMENT"}
+# The classifier's own categories -> the buckets the news page groups by. MARKET_NEWS is
+# left out on purpose: it is the catch-all, not a company event.
+_NEWS_BUCKET = {
+    "QUARTERLY_RESULTS": "RESULTS",
+    "MAJOR_ORDER_WIN": "ORDER",
+    "RATING_UPGRADE": "RATING",
+    "RATING_DOWNGRADE": "RATING",
+    "DIVIDEND_DECLARATION": "CORPORATE_ACTION",
+    "DIVIDEND_CAPITAL": "CORPORATE_ACTION",
+    "STRATEGIC_MA": "CORPORATE_ACTION",
+    "SUBSIDIARY_IPO": "CAPITAL",
+}
+
+
+def _stored_filings(limit: int = 400) -> List[Dict[str, Any]]:
+    import json as _json
+    path = os.path.join(BASE_DIR, "data", "news", "all_filings_classified.json")
     try:
-        from backend_py.engine.news_catalyst_service import news_catalyst_service
-        items = news_catalyst_service.get_latest_news(limit=limit) if hasattr(news_catalyst_service, "get_latest_news") else []
-        return {"success": True, "news": items, "items": items}
+        with open(path, encoding="utf-8") as fh:
+            items = _json.load(fh)
     except Exception:
-        return {"success": True, "news": [], "items": []}
+        return []
+    if isinstance(items, dict):
+        items = items.get("items") or items.get("filings") or []
+    items = [i for i in items if isinstance(i, dict) and i.get("ts")]
+    items.sort(key=lambda i: i.get("ts") or 0, reverse=True)
+    return items[:limit]
 
+
+def _news_category(text: str) -> str:
+    """The board's own buckets (public/board.html NEWS_TAG), from the headline text."""
+    low = (text or "").lower()
+    rules = [
+        ("results", ("result", "profit", "revenue", "ebitda", "q1", "q2", "q3", "q4")),
+        ("deals", ("acqui", "merger", "demerger", "stake", "joint venture", "amalgamation")),
+        ("promoter", ("promoter", "pledge")),
+        ("bulk", ("bulk deal", "block deal")),
+        ("ceo", ("ceo", "managing director", "resign", "appoint", "cessation")),
+        ("oil", ("crude", "oil")),
+        ("war", ("war", "conflict")),
+        ("fed", ("fed ", "federal reserve", "repo rate", "inflation")),
+        ("ai", ("artificial intelligence", " ai ", "data cent")),
+    ]
+    for cat, words in rules:
+        if any(w in low for w in words):
+            return cat
+    return "other"
+
+
+def _news_direction(text: str):
+    low = (text or "").lower()
+    up = ("order win", "bagged", "awarded", "contract", "acquisition", "merger", "dividend", "buyback",
+          "bonus", "approval", "expansion", "capex", "upgrade", "record")
+    down = ("resign", "cessation", "penalty", "default", "downgrade", "loss", "fraud", "recall", "strike")
+    if any(w in low for w in up):
+        return "UP"
+    if any(w in low for w in down):
+        return "DOWN"
+    return None
+
+
+def _news_ts_ms(stamp: str):
+    import datetime as _dt
+    for fmt in ("%d-%b-%Y %H:%M:%S", "%d-%b-%Y %H:%M", "%d %b %H:%M"):
+        try:
+            return int(_dt.datetime.strptime(str(stamp).strip(), fmt).timestamp() * 1000)
+        except Exception:
+            continue
+    return None
+
+
+def _api_board_news(limit: int = 60, category: str = "", symbol: str = "",
+                    global_: str = Query("", alias="global")):
+    """Board news feed — the live exchange/RSS wire, shaped the way public/board.html reads it."""
+    from backend_py.engine.news_catalyst_service import news_catalyst_service
+    wire = news_catalyst_service.get_live_wire(limit=300).get("items", [])
+    if str(global_).lower() in ("1", "true"):
+        wire = []                               # no measured global→India bridge is loaded
+    if symbol:
+        want = str(symbol).strip().upper()
+        wire = [w for w in wire if str(w.get("symbol") or "").upper() == want]
+    items, counts = [], {}
+    for w in wire:
+        title = str(w.get("title") or "")
+        cat = _news_category(title)
+        counts[cat] = counts.get(cat, 0) + 1
+        if category and category != "all" and cat != category:
+            continue
+        sym = str(w.get("symbol") or "").upper()
+        items.append({
+            "title": title,
+            "url": w.get("link") or "",
+            "source": w.get("source") or "NSE/BSE",
+            "category": cat,
+            "direction": _news_direction(title),
+            "symbols": [sym] if sym else [],
+            "date": w.get("time") or "",
+            "ts": _news_ts_ms(w.get("time") or ""),
+            "ltp": w.get("ltp"),
+            "changePct": w.get("changePct"),
+            "postNewsMovePct": w.get("post_news_move_pct"),
+        })
+    return {
+        "success": True,
+        "items": items[:int(limit)],
+        "news": items[:int(limit)],
+        "count": len(items),
+        "byCategory": counts,
+        "source": "live wire (NSE announcements + market RSS)",
+    }
+
+
+def _api_board_news_summary():
+    feed = _api_board_news(limit=300)
+    _stamped = [it for it in feed["items"] if it.get("ts")]
+    newest = max(_stamped, key=lambda it: it["ts"])["date"] if _stamped else (feed["items"][0].get("date") if feed["items"] else None)
+    cats = [{"id": c, "label": c.title()} for c in
+            ("results", "deals", "promoter", "bulk", "ceo", "oil", "war", "fed", "ai", "other")]
+    return {
+        "success": True,
+        "totals": {"total": feed["count"], "to": newest, "byCategory": feed["byCategory"], "globalLeanCount": 0},
+        "categories": cats,
+        "harvest": {},
+        "source": feed["source"],
+        "limitNote": ("this feed is the live exchange/RSS wire; category and direction are keyword "
+                      "reads of the headline, and no measured reaction study is loaded."),
+    }
+
+
+def _api_news_refresh():
+    """The board's "Pull live headlines": re-fetch the real wire now, no job queue."""
+    from backend_py.engine.news_catalyst_service import news_catalyst_service
+    meta = news_catalyst_service.fetch_live_wire(force=True)
+    return {"started": True, "running": False, "lastAdded": len(meta.get("items") or []),
+            "elapsed_sec": meta.get("elapsed_sec")}
+
+
+def _api_news_refresh_status():
+    return {"running": False, "lastAdded": None, "lastError": None}
+
+
+def _api_board_news_flash(minutes: int = 360):
+    """Flash lane for news.html: the stored classified filings, newest first.
+
+    Nothing is polled when the market is closed, so the file is a snapshot: the note
+    says so and carries the newest filing's time instead of implying a live feed.
+    """
+    import time as _time
+    items = _stored_filings(limit=400)
+    for i in items:                       # the page groups rows by these buckets
+        cat = str(i.get("category") or "").upper()
+        bucket = _NEWS_BUCKET.get(cat) or (cat if cat in _NEWS_MATERIAL else None)
+        if bucket:
+            i["materiality"] = bucket
+    newest = items[0].get("ts") if items else None
+    note = "Stored classified filings - no live poller runs while the market is closed."
+    if newest:
+        note += " Newest filing: " + _time.strftime("%d-%b-%Y %H:%M IST", _time.localtime((newest / 1000) + 19800))
+    return {
+        "ok": True,
+        "items": items,
+        "minutes": minutes,
+        "source": "stored filings",
+        "note": note,
+        "latency": {},
+        "poll": {},
+    }
+
+register_dual_endpoint("/news", _api_board_news)
+register_dual_endpoint("/news/summary", _api_board_news_summary)
+register_dual_endpoint("/news/signals", _api_board_news_signals)
+register_dual_endpoint("/news/refresh", _api_news_refresh, methods=["POST"])
+register_dual_endpoint("/news/refresh/status", _api_news_refresh_status)
 register_dual_endpoint("/portfolio", _api_board_portfolio)
 register_dual_endpoint("/terminal/swing", _api_board_terminal_swing)
 register_dual_endpoint("/notifications/settings", _api_board_notifications_settings)
-register_dual_endpoint("/news/summary", _api_board_news_summary)
-register_dual_endpoint("/news/signals", _api_board_news_signals)
-register_dual_endpoint("/news", _api_board_news)
+
+# ---- Scalping Wire (public/scalping.html -> js/scalping-app.js) -------------------------
+# The page polls /api/scalping/catalysts every 500 ms. That route did not exist, so Live News,
+# Probability Catalysts and Upcoming Events all sat on their "loading" / "awaiting" states
+# forever while the console filled with 404s. It is served from the filings the classifier
+# already stored: every row is a real filing with its own symbol, time, price and move.
+_CATALYST_MEMO: Dict[str, Any] = {"stamp": None, "items": []}
+
+
+def _scalping_catalysts() -> List[Dict[str, Any]]:
+    path = os.path.join(BASE_DIR, "data", "news", "all_filings_classified.json")
+    try:
+        stamp = os.path.getmtime(path)
+    except Exception:
+        return []
+    if _CATALYST_MEMO.get("stamp") == stamp:
+        return _CATALYST_MEMO.get("items") or []
+    out: List[Dict[str, Any]] = []
+    for f in _stored_filings(limit=200):
+        cat = str(f.get("category") or "").upper()
+        bucket = _NEWS_BUCKET.get(cat) or (cat if cat in _NEWS_MATERIAL else None)
+        try:
+            conf = int(round(float(f.get("confidence"))))
+        except Exception:
+            conf = None
+        ltp = f.get("ltp") if f.get("ltp") is not None else f.get("price")
+        out.append({
+            "id": f.get("id"),
+            "symbol": f.get("symbol"),
+            "title": f.get("title") or f.get("rawTitle") or "",
+            "description": f.get("rawTitle") or "",
+            "kind": "FILING",
+            "category": cat,
+            "materiality": bucket or cat or "OTHER",
+            "badge": f.get("badge"),
+            "pillClass": f.get("pillClass"),
+            "action": f.get("action"),
+            "bias": f.get("bias"),
+            "direction": f.get("direction"),
+            "takeTrade": f.get("takeTrade"),
+            "confidence": conf,
+            "probability": conf,
+            "ts": f.get("ts"),
+            "filingTs": f.get("filingTs"),
+            "filingTime": f.get("filingTime"),
+            "exactFilingTime": f.get("exactFilingTime"),
+            "session": f.get("session"),
+            "isPreMarket": f.get("isPreMarket"),
+            "source": f.get("source"),
+            "url": f.get("url"),
+            "price": f.get("price"),
+            "ltp": ltp,
+            "close": ltp,
+            "open": f.get("open"),
+            "priceAtFiling": f.get("priceAtFiling"),
+            "dayMovePct": f.get("dayMovePct"),
+            "movePct": f.get("dayMovePct"),
+            "postNewsMovePct": f.get("postNewsMovePct"),
+            "volume": f.get("volume"),
+            "turnoverCr": f.get("turnoverCr"),
+            "isEditorial": f.get("isEditorial"),
+        })
+    out.sort(key=lambda c: (-(c.get("probability") or 0), -(c.get("ts") or 0)))
+    _CATALYST_MEMO["stamp"] = stamp
+    _CATALYST_MEMO["items"] = out
+    return out
+
+
+def _rule_f_enrich(items: List[Dict[str, Any]]):
+    """Adds live Rule-F (Flash News) calls and fresh live NSE filings to the catalysts list."""
+    from backend_py.engine import news_flash_rule_f
+    payload = news_flash_rule_f.get_flash_calls(limit=30)
+    calls = payload.get("calls") or []
+    today = str((payload.get("market") or {}).get("time") or "")[:10]
+    call_by_sym: Dict[str, Dict[str, Any]] = {}
+    for c in calls:
+        if c.get("date") == today:
+            call_by_sym.setdefault(str(c.get("symbol") or ""), c)
+    live_rows = news_flash_rule_f.live_catalyst_rows(limit=24, max_age_sec=1800.0)
+    merged: List[Dict[str, Any]] = []
+    seen = set()
+    for row in list(live_rows) + list(items):
+        rid = row.get("id")
+        if rid in seen:
+            continue
+        seen.add(rid)
+        call = call_by_sym.get(str(row.get("symbol") or ""))
+        if call:
+            row = dict(row)
+            if not row.get("flashCall"):
+                row["flashCall"] = call
+            prob = int(round(float(call.get("pMove") or 0.0) * 100))
+            if (row.get("probability") or 0) < prob:
+                row["probability"] = prob
+                row["confidence"] = prob
+                row["badge"] = "FLASH SHORT"
+                row["materiality"] = "FLASH_CALL"
+                row["action"] = "SHORT"
+                row["direction"] = "DOWN"
+                row["bias"] = "BEARISH"
+                row["takeTrade"] = True
+        merged.append(row)
+    return merged, payload
+
+
+@app.get("/api/scalping/catalysts")
+@app.get("/api/scalping/catalysts/data")
+async def api_scalping_catalysts():
+    items = await asyncio.to_thread(_scalping_catalysts)
+    flash_payload = None
+    try:
+        items, flash_payload = await asyncio.to_thread(_rule_f_enrich, items)
+    except Exception as exc:
+        print(f"[NewsFlashRuleF] catalysts enrich error: {exc}")
+    return {
+        "success": True,
+        "catalysts": items,
+        "highPriority": items[:5],
+        "allFilings": items,
+        "count": len(items),
+        "flashCalls": (flash_payload or {}).get("calls") or [],
+        "flashCallsToday": (flash_payload or {}).get("callsToday") or [],
+        "flashRuleF": {
+            "rule": (flash_payload or {}).get("rule"),
+            "backtest": (flash_payload or {}).get("backtest"),
+            "market": (flash_payload or {}).get("market"),
+            "live": (flash_payload or {}).get("live"),
+        } if flash_payload else None,
+        "note": "Stored classified filings + fresh live NSE filings; Rule-F live calls included.",
+    }
+
+
+def _api_news_flash_calls(limit: int = 40):
+    from backend_py.engine import news_flash_rule_f
+    return news_flash_rule_f.get_flash_calls(limit=int(limit))
+
+
+register_dual_endpoint("/news/flash-calls", _api_news_flash_calls)
 
 # Watchlist Groups & System Groups
 register_dual_endpoint("/watchlist/groups", api_get_watchlist_groups)
@@ -1874,11 +2273,6 @@ register_dual_endpoint("/order-blocks/missed", lambda: {"success": True, "missed
 register_dual_endpoint("/order-blocks/follow", lambda: {"success": True, "followed": []})
 register_dual_endpoint("/order-blocks/rules/preview", lambda: {"success": True, "preview": []})
 register_dual_endpoint("/order-blocks/rules/{id:path}", lambda id: {"success": True, "rule": None})
-register_dual_endpoint("/money-flow/board", lambda: money_flow_engine.get_board())
-register_dual_endpoint("/money-flow/pass", api_money_flow_pass, methods=["GET", "POST"])
-register_dual_endpoint("/money-flow/stocks", lambda symbols="": money_flow_engine.get_stocks_batch(symbols))
-register_dual_endpoint("/money-flow/stock/{symbol:path}", lambda symbol: money_flow_engine.get_stock_card(symbol))
-register_dual_endpoint("/money-flow/replay", lambda: money_flow_engine.get_replay())
 
 # Trade Planner & Paper Trading & Portfolio
 register_dual_endpoint("/trade-plans", api_get_trade_plans)
@@ -1892,81 +2286,85 @@ register_dual_endpoint("/portfolio/holdings", api_portfolio_holdings)
 register_dual_endpoint("/portfolio/positions", api_portfolio_positions)
 register_dual_endpoint("/funds", api_portfolio_margins)
 
-# Dashboard Layouts Persistence & Mover Candles
-USER_DASHBOARD_LAYOUTS: Dict[str, Any] = {}
-
-def api_get_dashboard_layout(deskId: str = "fno"):
-    layout = USER_DASHBOARD_LAYOUTS.get(deskId, [])
-    return {"success": True, "deskId": deskId, "layout": layout}
-
-async def api_save_dashboard_layout(deskId: str, request: Request):
-    try:
-        body = await request.json()
-        USER_DASHBOARD_LAYOUTS[deskId] = body
-        return {"success": True, "deskId": deskId, "message": "Layout saved"}
-    except Exception:
-        return {"success": True, "deskId": deskId}
+# Mover Candles
+_MOVER_CANDLES_CACHE: Dict[str, tuple[float, List[Dict[str, Any]]]] = {}
 
 def api_desks_mover_candles(symbols: Optional[str] = None):
-    """Returns intraday/daily mini candles for top mover cards and dashboard sparklines."""
+    """Returns real intraday 5-minute mini candles for top mover cards and dashboard sparklines."""
+    from concurrent.futures import ThreadPoolExecutor
     candles = {}
     if symbols:
         top_syms = [s.strip().upper() for s in symbols.split(",") if s.strip()]
     else:
         top_syms = ["INDUSINDBK", "EIHOTEL", "NAVA", "CUB", "WELSPUNLIV", "APOLLOHOSP", "AXISBANK", "UNIONBANK", "RELIANCE", "TCS", "HDFCBANK", "INFY"]
-    for sym in top_syms:
-        hist = market_engine.stock_history.get(sym, [])
-        valid_bars = []
-        for i, c in enumerate(hist[-20:]):
-            if float(c.get("close") or 0.0) <= 0:
-                continue
-            raw_d = c.get("date") or c.get("time") or ""
-            if "T" in str(raw_d):
-                iso_d = str(raw_d)
-                time_str = iso_d.split("T")[1][:5]
-            elif "-" in str(raw_d):
-                iso_d = f"{raw_d}T15:30:00+05:30"
-                time_str = "15:30"
-            else:
-                tot_m = 15 + i * 15
-                h = 9 + tot_m // 60
-                m = tot_m % 60
-                iso_d = f"2026-11-20T{h:02d}:{m:02d}:00+05:30"
-                time_str = f"{h:02d}:{m:02d}"
-            valid_bars.append({
-                "date": iso_d,
-                "time": time_str,
-                "open": float(c.get("open") or 0.0),
-                "high": float(c.get("high") or 0.0),
-                "low": float(c.get("low") or 0.0),
-                "close": float(c.get("close") or 0.0),
-                "volume": int(c.get("volume") or 0)
-            })
-        if valid_bars:
-            candles[sym] = valid_bars
-        else:
-            s = market_engine.stock_metrics.get(sym, {})
-            ltp = float(s.get("currentPrice") or 1000.0)
-            chg = float(s.get("todayChangePercent") or 1.5)
-            synthetic = []
-            base = ltp / (1 + chg/100.0) if chg != -100 else ltp
-            for i in range(20):
-                frac = i / 19.0
-                step_p = base + (ltp - base) * frac
-                tot_m = 15 + i * 15
-                h = 9 + tot_m // 60
-                m = tot_m % 60
-                iso_d = f"2026-11-20T{h:02d}:{m:02d}:00+05:30"
-                synthetic.append({
+
+    ist_now = _ist_now()
+    mkt_open = ist_now.weekday() < 5 and (9 * 60 + 15) <= (ist_now.hour * 60 + ist_now.minute) <= (15 * 60 + 30)
+    ttl = 60.0 if mkt_open else 600.0
+    now_t = time.time()
+
+    def _load_sym_bars(sym: str) -> tuple[str, List[Dict[str, Any]]]:
+        cached = _MOVER_CANDLES_CACHE.get(sym)
+        if cached and (now_t - cached[0]) < ttl:
+            return sym, cached[1]
+
+        bars: List[Dict[str, Any]] = []
+        try:
+            y_bars = orderflow_engine._fetch_yahoo_candles(sym, interval="5m") or []
+            if y_bars:
+                last_day = str(y_bars[-1].get("date") or "")[:10]
+                day_bars = [b for b in y_bars if str(b.get("date") or "").startswith(last_day)] if last_day else y_bars[-40:]
+                if len(day_bars) < 5:
+                    day_bars = y_bars[-40:]
+                for b in day_bars:
+                    if float(b.get("close") or 0.0) <= 0:
+                        continue
+                    iso_d = str(b.get("date") or "")
+                    time_str = iso_d.split("T")[1][:5] if "T" in iso_d else "15:30"
+                    bars.append({
+                        "date": iso_d,
+                        "time": time_str,
+                        "open": float(b.get("open") or 0.0),
+                        "high": float(b.get("high") or 0.0),
+                        "low": float(b.get("low") or 0.0),
+                        "close": float(b.get("close") or 0.0),
+                        "volume": int(b.get("volume") or 0),
+                    })
+        except Exception:
+            bars = []
+
+        if not bars:
+            hist = market_engine.stock_history.get(sym, [])
+            for i, c in enumerate(hist[-30:]):
+                if float(c.get("close") or 0.0) <= 0:
+                    continue
+                raw_d = c.get("date") or c.get("time") or ""
+                if "T" in str(raw_d):
+                    iso_d = str(raw_d)
+                    time_str = iso_d.split("T")[1][:5]
+                elif "-" in str(raw_d):
+                    iso_d = f"{raw_d}T15:30:00+05:30"
+                    time_str = "15:30"
+                else:
+                    continue
+                bars.append({
                     "date": iso_d,
-                    "time": f"{h:02d}:{m:02d}",
-                    "open": round(step_p * 0.999, 2),
-                    "high": round(step_p * 1.002, 2),
-                    "low": round(step_p * 0.998, 2),
-                    "close": round(step_p, 2),
-                    "volume": int(15000 + i * 1200)
+                    "time": time_str,
+                    "open": float(c.get("open") or 0.0),
+                    "high": float(c.get("high") or 0.0),
+                    "low": float(c.get("low") or 0.0),
+                    "close": float(c.get("close") or 0.0),
+                    "volume": int(c.get("volume") or 0),
                 })
-            candles[sym] = synthetic
+
+        if bars:
+            _MOVER_CANDLES_CACHE[sym] = (now_t, bars)
+        return sym, bars
+
+    with ThreadPoolExecutor(max_workers=min(8, max(1, len(top_syms)))) as pool:
+        for sym, bars in pool.map(_load_sym_bars, top_syms):
+            if bars:
+                candles[sym] = bars
     return {"success": True, "candles": candles}
 
 # Chart Levels, Drawings & Templates
@@ -2022,7 +2420,9 @@ register_dual_endpoint("/feedback", api_submit_feedback, methods=["POST"])
 
 register_dual_endpoint("/learn/spots", api_learn_spots)
 register_dual_endpoint("/volumelens/data", api_volumelens_data)
-register_dual_endpoint("/scalping/stream", lambda: {"success": True, "stream": []})
+# /scalping/stream is a real text/event-stream SSE route further down; the JSON
+# stub that used to live here answered the pages' EventSource with
+# {"success": true, "stream": []}, which the browser rejected on the MIME check.
 
 def api_instruments_watchlist(symbols: str = ""):
     # Handles ?symbols=GIFTNIFTY,NIFTY,SENSEX for ticker.js, board.html, and final.html
@@ -2119,6 +2519,155 @@ def api_instruments_watchlist(symbols: str = ""):
             })
     return results
 
+_SWING_MEMO: Dict[str, Any] = {"at": 0.0, "items": [], "closed": [], "closed_total": 0, "sides": {}}
+
+
+def _scalping_side_stats(calls: List[Dict[str, Any]]) -> Dict[str, Any]:
+    """Closed live-call performance split by side (LONG / SHORT)."""
+    out: Dict[str, Any] = {}
+    for side in ("LONG", "SHORT"):
+        sub = [c for c in calls if str(c.get("side") or "").upper() == side]
+        rets = [float(c.get("return_pct") or 0.0) for c in sub]
+        n = len(rets)
+        wins = [r for r in rets if r > 0]
+        losses = [r for r in rets if r <= 0]
+        gw = sum(wins)
+        gl = abs(sum(losses))
+        r_vals: List[float] = []
+        for c in sub:
+            ep = float(c.get("entry_price") or 0.0)
+            sl = float(c.get("stop_loss") or 0.0)
+            risk_pct = abs(ep - sl) / ep * 100.0 if (ep > 0 and sl > 0) else 0.0
+            if risk_pct > 0:
+                r_vals.append(float(c.get("return_pct") or 0.0) / risk_pct)
+        out[side] = {
+            "trades": n,
+            "wins": len(wins),
+            "losses": len(losses),
+            "win_rate_pct": round(100.0 * len(wins) / n, 1) if n else None,
+            "avg_return_pct": round(sum(rets) / n, 3) if n else None,
+            "total_return_pct": round(sum(rets), 2),
+            "profit_factor": round(gw / gl, 2) if gl > 0 else (99.0 if gw > 0 else None),
+            "net_pnl": round(sum(float(c.get("net_pnl") or 0.0) for c in sub), 2),
+            "r_sum": round(sum(r_vals), 2),
+        }
+    return out
+
+
+def _scalping_closed_row(c: Dict[str, Any]) -> Dict[str, Any]:
+    """One closed Strategy History call, shaped for the Swing Trade History table."""
+    ep = float(c.get("entry_price") or 0.0)
+    ex = c.get("exit_price")
+    ex = float(ex) if ex not in (None, "") else float(c.get("ltp") or ep)
+    ret = float(c.get("return_pct") or 0.0)
+    sl = float(c.get("stop_loss") or 0.0)
+    tgt = c.get("target_price")
+    risk_pct = abs(ep - sl) / ep * 100.0 if (ep > 0 and sl > 0) else 0.0
+    rmult = (ret / risk_pct) if risk_pct > 0 else 0.0
+    status = str(c.get("status") or "")
+    return {
+        "id": c.get("id"),
+        "date": c.get("date"),
+        "time": c.get("time"),
+        "symbol": c.get("symbol"),
+        "setup": c.get("strategy_name") or c.get("strategy_id") or "",
+        "strategyId": c.get("strategy_id"),
+        "side": c.get("side"),
+        "action": c.get("side"),
+        "entryPrice": round(ep, 2),
+        "exitPrice": round(ex, 2),
+        "stopLoss": round(sl, 2),
+        "target1": round(float(tgt), 2) if tgt not in (None, "") else 0.0,
+        "verdict": status,
+        "outcome": status,
+        "points": round(ret, 2),
+        "returnPct": round(ret, 2),
+        "rMultiple": f"{rmult:+.2f}R",
+        "holdDays": 0,
+        "netPnl": round(float(c.get("net_pnl") or 0.0), 2),
+    }
+
+
+def _scalping_live_snapshot() -> Dict[str, Any]:
+    """Today's live calls + closed call history + LONG/SHORT side stats (cached 5 s).
+
+    The closed rows come from the same file Strategy History reads
+    (data/strategy_live_history.json), so the Swing Trade History pop-up shows real
+    live calls instead of hardcoded numbers.
+    """
+    now = time.time()
+    if now - float(_SWING_MEMO.get("at") or 0) < 5.0 and _SWING_MEMO.get("closed") is not None:
+        return _SWING_MEMO
+    out: List[Dict[str, Any]] = []
+    try:
+        from backend_py.engine.strategy_live_tracker import get_strategy_history_report
+        calls = (get_strategy_history_report() or {}).get("today_calls") or []
+    except Exception:
+        calls = []
+    for c in calls:
+        if not isinstance(c, dict) or not c.get("symbol"):
+            continue
+        # The Swing Trade card reads entryPrice / stopLoss / target1 / entryTime, not the
+        # tracker's entry_price / stop_loss / target_price names (those showed as 0.00).
+        out.append({
+            "symbol": c.get("symbol"),
+            "ltp": c.get("ltp") if c.get("ltp") is not None else c.get("entry_price"),
+            "entry": c.get("entry_price"),
+            "entryPrice": c.get("entry_price"),
+            "limitEntry": c.get("entry_price"),
+            "stop": c.get("stop_loss"),
+            "stopLoss": c.get("stop_loss"),
+            "target": c.get("target_price"),
+            "target1": c.get("target_price"),
+            "side": c.get("side"),
+            "status": c.get("status") or "OPEN",
+            "setup": c.get("strategy_id") or c.get("strategy_name"),
+            "strategy": c.get("strategy_id"),
+            "strategyId": c.get("strategy_id"),
+            "patternName": c.get("strategy_name"),
+            "engine": "SWING",
+            "time": c.get("time"),
+            "entryTime": c.get("created_at"),
+            "dayChange": c.get("return_pct"),
+            "returnPct": c.get("return_pct"),
+            "rvol": c.get("rvol"),
+            "reason": c.get("reason"),
+        })
+    closed_rows: List[Dict[str, Any]] = []
+    closed_raw: List[Dict[str, Any]] = []
+    try:
+        hist_path = os.path.join(BASE_DIR, "data", "strategy_live_history.json")
+        with open(hist_path, encoding="utf-8-sig") as fh:
+            hist = json.load(fh)
+        for c in hist.get("calls") or []:
+            if not isinstance(c, dict):
+                continue
+            st = str(c.get("status") or "")
+            if not st or st == "OPEN":
+                continue
+            if c.get("return_pct") is None:
+                continue
+            closed_raw.append(c)
+            closed_rows.append(_scalping_closed_row(c))
+    except Exception:
+        pass
+    closed_rows.sort(key=lambda r: (str(r.get("date") or ""), str(r.get("time") or "")), reverse=True)
+    _SWING_MEMO.clear()
+    _SWING_MEMO.update({
+        "at": now,
+        "items": out,
+        "closed": closed_rows[:250],
+        "closed_total": len(closed_rows),
+        "sides": _scalping_side_stats(closed_raw),
+    })
+    return _SWING_MEMO
+
+
+def _scalping_swing_setups() -> List[Dict[str, Any]]:
+    """Today's live calls, shaped for the Scalping Wire's Swing Trade table."""
+    return _scalping_live_snapshot().get("items") or []
+
+
 def api_scalping_board():
     gift = gm_engine.prices.get("gift_nifty", {})
     n50 = gm_engine.indian_indices.get("NIFTY 50", {})
@@ -2158,17 +2707,20 @@ def api_scalping_board():
             "changePct": float(sx.get("pChange") or 1.08)
         }
     }
+    snap = _scalping_live_snapshot()
     return {
         "success": True,
         "quotes": quotes,
-        "activeCalls": [],
+        "activeCalls": snap.get("items") or [],
         "currentBreakouts": [],
         "preBreakouts": [],
         "allBreakouts": [],
         "supportBounces": [],
         "trendFollowCalls": [],
-        "top5Catalysts": [],
-        "closedCalls": [],
+        "top5Catalysts": _scalping_catalysts()[:5],
+        "closedCalls": snap.get("closed") or [],
+        "closedCallsTotal": int(snap.get("closed_total") or 0),
+        "liveSides": snap.get("sides") or {},
         "brokerStatus": {"connected": True, "broker": "Angel One", "status": "LIVE"}
     }
 
@@ -2190,7 +2742,27 @@ async def api_search_symbols(q: str = "", limit: int = 8, exchange: Optional[str
                 break
     return {"success": True, "results": results}
 
-register_dual_endpoint("/instruments/watchlist", api_instruments_watchlist)
+# The top bar ticker asks for the same watchlist once a second (and each embedded
+# page has its own copy of that loop), so an idle tab generated one request per
+# second for figures that update on index ticks. A one-second memo turns a burst
+# of identical requests into one computation.
+_WATCHLIST_MEMO: Dict[str, Any] = {}
+
+
+def api_instruments_watchlist_cached(symbols: str = ""):
+    key = (symbols or "").upper()
+    now = time.time()
+    hit = _WATCHLIST_MEMO.get(key)
+    if hit and (now - hit[0]) < 1.0:
+        return hit[1]
+    data = api_instruments_watchlist(symbols)
+    if len(_WATCHLIST_MEMO) > 24:
+        _WATCHLIST_MEMO.clear()
+    _WATCHLIST_MEMO[key] = (now, data)
+    return data
+
+
+register_dual_endpoint("/instruments/watchlist", api_instruments_watchlist_cached)
 register_dual_endpoint("/scalping/board", api_scalping_board)
 register_dual_endpoint("/scalping/board-data", api_scalping_board)
 register_dual_endpoint("/notifications", lambda: {"success": True, "notifications": [], "unreadCount": 0})
@@ -2201,10 +2773,6 @@ register_dual_endpoint("/coins/history", api_coins_history)
 register_dual_endpoint("/market/new-rocket-scan", api_market_new_rocket_scan)
 register_dual_endpoint("/market/new-rocket-scan/cached", api_market_new_rocket_scan_cached)
 register_dual_endpoint("/desks/mover-candles", api_desks_mover_candles)
-register_dual_endpoint("/dashboard-layouts", lambda: {"success": True, "layouts": []})
-register_dual_endpoint("/dashboard-layouts/{deskId}", api_get_dashboard_layout)
-register_dual_endpoint("/dashboard-layouts/{deskId}", api_save_dashboard_layout, methods=["PUT"])
-register_dual_endpoint("/dashboard-layouts/{deskId}", api_save_dashboard_layout, methods=["POST"])
 register_dual_endpoint("/settings/onboarding", lambda: {"success": True, "onboarding": {"completed": True, "step": 4, "hidden": False}})
 register_dual_endpoint("/watchlist/alerts/context/{symbol:path}", api_watchlist_alerts_context)
 register_dual_endpoint("/fno/expiries", api_fno_expiries)
@@ -2308,13 +2876,205 @@ def api_chart_panel_results(symbol: str):
 async def api_chart_panel_technicals(symbol: str, interval: str = "day"):
     return await market_technicals(symbol, interval)
 
+def _tf_minutes(tf: str) -> int:
+    t = str(tf or "").lower()
+    return {"1m": 1, "minute": 1, "1minute": 1, "5m": 5, "5minute": 5,
+            "15m": 15, "15minute": 15, "1h": 60, "60m": 60, "60minute": 60}.get(t, 0)
+
+
+def _patch_last_candle_live(candles, ltp: float, tf: str):
+    """Puts the live price on the last candle.
+
+    The 1-minute bars come from a delayed feed, so the newest candle sat one to two
+    minutes behind the tape while the quote in the header was current. The last bar is now
+    moved to the bucket that contains this tick and carries the live price; a missing
+    bucket is added so the chart does not show a candle from two minutes ago.
+    """
+    mins = _tf_minutes(tf)
+    if not candles or mins <= 0 or not ltp or ltp <= 0:
+        return candles
+    _ist_chk = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+    if _ist_chk.weekday() >= 5 or not ((9 * 60 + 15) <= (_ist_chk.hour * 60 + _ist_chk.minute) <= (15 * 60 + 30)):
+        # Do not stamp a live candle after the close or on a weekend/holiday.
+        return candles
+    # Work on a copy. `get_session_candles()` returns the object it caches, so appending the
+    # live candle in place put a candle with an ISO string `time` into the shared 1-minute
+    # cache; the next enrichment read that string as a millisecond stamp and the chart
+    # endpoint answered HTTP 500.
+    candles = [dict(c) for c in candles]
+    ist = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+    bucket = ist.replace(second=0, microsecond=0) - datetime.timedelta(minutes=ist.minute % mins)
+    try:
+        raw_t = str(candles[-1].get("time") or candles[-1].get("date") or "")
+        bar_t = datetime.datetime.fromisoformat(raw_t.replace("Z", "+00:00"))
+        if bar_t.tzinfo is None:
+            bar_t = bar_t.replace(tzinfo=ist.tzinfo)
+    except Exception:
+        return candles
+    if bar_t > bucket:
+        return candles
+    if bar_t == bucket:
+        last = candles[-1]
+        last["high"] = max(float(last.get("high") or ltp), ltp)
+        last["low"] = min(float(last.get("low") or ltp), ltp)
+        last["close"] = round(ltp, 2)
+        return candles
+    prev_close = float(candles[-1].get("close") or ltp)
+    candles.append({
+        "time": bucket.isoformat(),
+        "date": bucket.isoformat(),
+        "timestamp": int(bucket.timestamp() * 1000),
+        "open": round(prev_close, 2),
+        "high": round(max(prev_close, ltp), 2),
+        "low": round(min(prev_close, ltp), 2),
+        "close": round(ltp, 2),
+        "volume": 0,
+        "delta": 0,
+        "priceRows": [],
+    })
+    return candles
+
+
+def _chart_live_ltp(symbol: str) -> float:
+    """The price to stamp on the newest candle: from the shared quote pool only.
+
+    The pool is fed by the 1.5 s quote loop (chart symbols are a priority) and by the
+    Angel SmartStream WebSocket. A REST call here ran on the event loop of the async
+    candle endpoint, so one slow broker quote stalled every other request on the server.
+    """
+    sym = (symbol or "").strip().upper()
+    q = getattr(market_engine, "angel_quotes", {}).get(sym) or {}
+    return float(q.get("ltp") or 0.0)
+
+
+# The last chart request, kept warm so the next open of the same chart is instant.
+_LAST_CANDLE_REQUEST: Dict[str, Any] = {"key": None, "args": None}
+_WARMER_STARTED = False
+
+
+def _build_intraday_candles(clean_sym: str, symbol: str, eff_interval: str, inter_raw: str) -> Dict[str, Any]:
+    """Session bars plus big trades for one canvas. Two feed reads, no HTTP.
+
+    This is the 4.5 s part: a month of 5-minute bars is fetched and every bar is enriched with
+    delta and footprint. It runs off the event loop and its result is cached.
+    """
+    sc = orderflow_engine.get_session_candles(clean_sym, None, inter_raw)
+    if not sc:
+        return {}
+    bt = orderflow_engine.get_big_trades(clean_sym, 0, 0, 2.0, 0, inter_raw).get("trades", [])
+    return {
+        "success": True,
+        "symbol": symbol,
+        "interval": eff_interval,
+        "source": "orderflow_engine_unified",
+        "broker": "angelone",
+        **_of_provenance(sc),
+        "candles": sc,
+        "bigTrades": bt,
+        "syntheticBigTrades": bt,
+    }
+
+
+def _start_candle_warmer() -> None:
+    """Rebuild the last chart's bars in the background while the market is open.
+
+    Opening the chart tab used to wait for a cold build every time the 25 s copy expired. The
+    warmer rebuilds the same request every 15 s, so the cache is already hot when the user
+    opens the tab.
+    """
+    global _WARMER_STARTED
+    if _WARMER_STARTED:
+        return
+    _WARMER_STARTED = True
+
+    def loop():
+        while True:
+            time.sleep(5)
+            try:
+                ist_now = _ist_now()
+                if ist_now.weekday() >= 5 or not ((9 * 60 + 15) <= (ist_now.hour * 60 + ist_now.minute) <= (15 * 60 + 30)):
+                    continue
+                key = _LAST_CANDLE_REQUEST.get("key")
+                args = _LAST_CANDLE_REQUEST.get("args")
+                if not key or not args:
+                    continue
+                ent = _CANDLE_RESPONSE_CACHE.get(key)
+                if ent and (time.time() - ent[0]) < 3.0:
+                    continue
+                resp = _build_intraday_candles(*args)
+                if resp:
+                    _CANDLE_RESPONSE_CACHE[key] = (time.time(), resp)
+            except Exception:
+                pass
+
+    threading.Thread(target=loop, daemon=True, name="chart-candle-warmer").start()
+
+
+def _live_bar_response(resp: Dict[str, Any], symbol: str, tf: str) -> Dict[str, Any]:
+    """Put the live price on the newest bar of a response, after it comes out of the cache.
+
+    The bars themselves are cached, because building a month of 5-minute bars from the feed
+    and enriching every one took 4.5 s — that was the wait when a chart tab opened. The live
+    stamp is applied on every read, so a cached bar is still current.
+    """
+    if not isinstance(resp, dict) or not resp.get("candles") or not _tf_minutes(tf):
+        return resp
+    ltp = _chart_live_ltp(symbol)
+    if ltp <= 0:
+        return resp
+    try:
+        candles = _patch_last_candle_live(resp.get("candles") or [], ltp, tf)
+    except Exception:
+        return resp
+    out = dict(resp)
+    out["candles"] = candles
+    out["liveLastCandle"] = {"ltp": round(ltp, 2),
+                            "time": candles[-1].get("time") if candles else None}
+    return out
+
+
+_CHART_DATA_CACHE: Dict[tuple, tuple] = {}
+
+
 def api_chart_symbol_data(symbol: str, tf: str = "5m"):
+    """Cached /chart-data payload.
+
+    One cold build reads the whole session, enriches every bar and scores patterns, about one
+    second. The payload only changes as bars close, so a short cache is safe and the chart
+    modal opens without the wait.
+    """
+    clean = (symbol or "INFY").strip().upper()
+    CHART_ACTIVE_SYMBOLS.add(clean)
+    try:
+        from backend_py.engine.angel_snap_recorder import angel_snap_recorder
+        angel_snap_recorder.set_dynamic_symbols([clean])
+    except Exception:
+        pass
+    key = (clean, str(tf).lower())
+    ist_now = _ist_now()
+    mkt_open = ist_now.weekday() < 5 and (9 * 60 + 15) <= (ist_now.hour * 60 + ist_now.minute) <= (15 * 60 + 30)
+    ttl = 600.0 if not mkt_open else 8.0
+    hit = _CHART_DATA_CACHE.get(key)
+    if hit and (time.time() - hit[0]) < ttl:
+        return _live_bar_response(hit[1], clean, str(tf).lower())
+    resp = _build_chart_data(clean, tf)
+    try:
+        _CHART_DATA_CACHE[key] = (time.time(), resp)
+        if len(_CHART_DATA_CACHE) > 200:
+            for _k in list(_CHART_DATA_CACHE)[:50]:
+                _CHART_DATA_CACHE.pop(_k, None)
+    except Exception:
+        pass
+    return _live_bar_response(resp, clean, str(tf).lower())
+
+
+def _build_chart_data(symbol: str, tf: str = "5m"):
     clean_sym = (symbol or "INFY").strip().upper()
     q = getattr(market_engine, "angel_quotes", {}).get(clean_sym) or {}
     m = market_engine.stock_metrics.get(clean_sym, {})
     if not q and angel_engine and angel_engine.is_connected():
         try:
-            quotes = angel_engine.get_quotes([clean_sym], max_age_seconds=60.0)
+            quotes = angel_engine.get_quotes([clean_sym], max_age_seconds=2.0)
             q = quotes.get(clean_sym, {})
         except Exception:
             q = {}
@@ -2331,6 +3091,7 @@ def api_chart_symbol_data(symbol: str, tf: str = "5m"):
 
     # High-resolution session candles from orderflow_engine with footprint bid/ask
     candles_raw = orderflow_engine.get_session_candles(clean_sym, interval=tf) or []
+    candles_raw = _patch_last_candle_live(candles_raw, ltp, tf)
     
     if not candles_raw:
         bars = _pattern_bars(clean_sym, limit=60)
@@ -2727,6 +3488,39 @@ register_dual_endpoint("/chart-panel/results/{symbol:path}", api_chart_panel_res
 register_dual_endpoint("/chart-panel/technicals/{symbol:path}", api_chart_panel_technicals)
 register_dual_endpoint("/chart-panel/events/{symbol:path}", lambda symbol: {"success": True, "events": []})
 
+def api_smart_money_universe():
+    fno_path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "fno_underlyings.json")
+    fno_syms = []
+    try:
+        raw_fno = json.load(open(fno_path, "r", encoding="utf-8"))
+        fno_syms = [str(x).upper() for x in (raw_fno.get("symbols", raw_fno) if isinstance(raw_fno, dict) else raw_fno)]
+    except Exception:
+        fno_syms = []
+    metrics = getattr(market_engine, "stock_metrics", {}) or {}
+    quotes = getattr(market_engine, "angel_quotes", {}) or {}
+    target_syms = fno_syms if fno_syms else list(metrics.keys())[:220]
+    out = []
+    for sym in target_syms:
+        st = metrics.get(sym)
+        if not st:
+            continue
+        q = quotes.get(sym) or {}
+        ltp = float(q.get("ltp") or st.get("price") or 0.0)
+        op = float(q.get("open") or st.get("open") or ltp)
+        chg_pct = float(q.get("changePercent") or st.get("perf1D") or st.get("todayChangePercent") or 0.0)
+        move_open = ((ltp - op) / op * 100.0) if op > 0 else chg_pct
+        out.append({
+            "symbol": sym,
+            "price": round(ltp, 2),
+            "open": round(op, 2),
+            "changePercent": round(chg_pct, 2),
+            "moveSinceOpenPct": round(move_open, 2),
+            "sector": st.get("sector") or "Other",
+            "rvol": round(float(st.get("rvol") or 1.0), 2),
+        })
+    return {"success": True, "count": len(out), "stocks": out}
+
+
 async def api_trade_plans_settings(request: Request):
     if request.method == "PUT":
         try:
@@ -2800,6 +3594,221 @@ register_dual_endpoint("/market/ticker-quotes", api_market_ticker_quotes, method
 register_dual_endpoint("/market/market-status", lambda: market_eye_engine.get_market_status(), methods=["GET", "POST"])
 
 # Watchlist & Trade Plans Endpoints
+@app.get("/market-lab/universe")
+@app.get("/api/market-lab/universe")
+async def market_lab_universe():
+    """F&O universe + live OHLC for the embedded Market Lab.
+
+    Market Lab reads NSE's own market-watch endpoint for this list, which answers
+    403/301 from a plain Python client. We already hold the same data from Angel
+    One, so it is served from here instead: symbol -> name, open/high/low/prev,
+    ltp, traded value and the sector label we know.
+    """
+    syms: List[str] = []
+    try:
+        from backend_py.engine.strategy_live_tracker import _load_fno_symbols
+        syms = _load_fno_symbols()
+    except Exception as _exc:
+        print(f"[Server] market-lab universe symbols: {type(_exc).__name__}: {_exc}")
+    if not syms:
+        syms = list(market_engine.stock_metrics.keys())
+
+    quotes: Dict[str, Any] = {}
+    try:
+        if angel_engine.is_connected():
+            quotes = angel_engine.get_quotes(syms) or {}
+    except Exception as _exc:
+        print(f"[Server] market-lab universe quotes: {type(_exc).__name__}: {_exc}")
+
+    out: Dict[str, Any] = {}
+    for sym in syms:
+        q = quotes.get(sym) or {}
+        m = market_engine.stock_metrics.get(sym) or {}
+        ltp = q.get("ltp") or m.get("price") or m.get("lastPrice") or m.get("close")
+        if not ltp:
+            continue
+        volume = q.get("volume") or m.get("volume") or 0
+        out[sym] = {
+            "name": m.get("name") or sym,
+            "open": q.get("open"),
+            "high": q.get("high"),
+            "low": q.get("low"),
+            "prev": q.get("close"),
+            "ltp": ltp,
+            "value_cr": round((float(ltp) * float(volume)) / 1e7, 1) if volume else 0.0,
+            "ffmc": m.get("ffmc") or m.get("mcap") or 0,
+            "industry": m.get("industry") or m.get("sector") or "",
+        }
+    return {"success": True, "source": "angelone", "count": len(out), "symbols": out}
+
+
+@app.get("/market-lab/quote")
+@app.get("/api/market-lab/quote")
+async def market_lab_quote(symbol: str = ""):
+    """One live price from the shared quote pool for the Market Lab chart page.
+
+    Market Lab polled its own stock list (refreshed once a minute) for the chart's live
+    candle, so the price on the chart could sit still for up to 60 s. The pool is fed by
+    the Angel SmartStream WebSocket ticks and the 1.5 s priority quote loop, so this
+    answers in memory without a broker request. A miss registers the symbol for the
+    next tick and returns success=False so the caller falls back to its old source.
+    """
+    sym = (symbol or "").strip().upper()
+    if not sym:
+        return {"success": False, "ltp": None}
+    pool = getattr(market_engine, "angel_quotes", {}) or {}
+    aliases = {"NIFTY": ("NIFTY", "NIFTY 50"), "BANKNIFTY": ("BANKNIFTY", "NIFTY BANK"),
+               "SENSEX": ("SENSEX", "BSE:SENSEX")}
+    q: Dict[str, Any] = {}
+    for key in aliases.get(sym, (sym,)):
+        q = pool.get(key) or {}
+        if q.get("ltp"):
+            break
+    ltp = float(q.get("ltp") or 0.0)
+    if ltp > 0:
+        prev = float(q.get("close") or 0.0)
+        return {"success": True, "symbol": sym, "ltp": round(ltp, 2), "prev": prev or None,
+                "volume": int(q.get("volume") or 0), "time": int(time.time()), "source": "angelone_live"}
+    CHART_ACTIVE_SYMBOLS.add(sym)
+    if sym not in aliases:
+        try:
+            from backend_py.engine.angel_snap_recorder import angel_snap_recorder
+            angel_snap_recorder.set_dynamic_symbols([sym])
+        except Exception:
+            pass
+    return {"success": False, "symbol": sym, "ltp": None, "time": int(time.time())}
+
+
+@app.get("/market-lab/quotes")
+@app.get("/api/market-lab/quotes")
+async def market_lab_quotes(symbols: str = ""):
+    """Batch live prices from the shared Angel quote pool for Market Lab boards and charts."""
+    pool = getattr(market_engine, "angel_quotes", {}) or {}
+    aliases = {"NIFTY": ("NIFTY", "NIFTY 50"), "BANKNIFTY": ("BANKNIFTY", "NIFTY BANK"),
+               "SENSEX": ("SENSEX", "BSE:SENSEX")}
+    out: Dict[str, Any] = {}
+    for raw in str(symbols or "").split(",")[:200]:
+        sym = raw.strip().upper()
+        if not sym:
+            continue
+        q: Dict[str, Any] = {}
+        for key in aliases.get(sym, (sym,)):
+            q = pool.get(key) or {}
+            if q.get("ltp"):
+                break
+        ltp = float(q.get("ltp") or 0.0)
+        if ltp > 0:
+            prev = float(q.get("close") or q.get("prevClose") or 0.0)
+            pct = q.get("changePercent")
+            if pct is None and prev > 0:
+                pct = (ltp / prev - 1.0) * 100.0
+            out[sym] = {"ltp": round(ltp, 2), "prev": prev or None,
+                        "pct": round(float(pct), 2) if pct is not None else None,
+                        "volume": int(q.get("volume") or 0), "time": int(time.time())}
+        else:
+            CHART_ACTIVE_SYMBOLS.add(sym)
+    return {"success": True, "quotes": out, "time": int(time.time()), "source": "angelone_live"}
+
+
+async def _proxy_market_lab(request: Request, target_path: str):
+    import urllib.request
+    from fastapi.responses import Response
+    qs = str(request.url.query or "")
+    url = f"http://127.0.0.1:8810{target_path}" + (f"?{qs}" if qs else "")
+    # A company research note is built on first request and can take a minute; the
+    # rest of the API answers in milliseconds, so only that one gets the long wait.
+    if target_path.startswith("/api/research"):
+        _timeout = 120
+    elif target_path.startswith(("/api/chart", "/api/stock", "/api/sm/", "/api/lab/")):
+        _timeout = 60     # a chart or company build reads Yahoo; 15 s cut it off mid-build
+    else:
+        _timeout = 20
+    def _fetch():
+        with urllib.request.urlopen(url, timeout=_timeout) as r:
+            return r.status, r.headers.get("Content-Type", "application/json"), r.read()
+    import urllib.error
+    try:
+        try:
+            status, ctype, body = await asyncio.to_thread(_fetch)
+        except urllib.error.HTTPError as he:
+            # Upstream answered an error: pass it through at once. Retrying it only
+            # doubled the wait before the page got the error.
+            try:
+                body = he.read()
+                status = he.code
+                ctype = he.headers.get("Content-Type", "application/json")
+            except Exception:
+                return JSONResponse({"success": False, "error": f"Market Lab error: {he}"}, status_code=502)
+        except Exception:
+            # one retry: a single slow Yahoo answer used to become a blank chart
+            status, ctype, body = await asyncio.to_thread(_fetch)
+        return Response(content=body, status_code=status, media_type=ctype.split(";")[0], headers={"Cache-Control": "no-cache, no-store, must-revalidate"})
+    except Exception as exc:
+        return JSONResponse({"success": False, "error": f"Market Lab unavailable: {exc}"}, status_code=503)
+
+
+@app.get("/market-lab.html")
+async def serve_market_lab_index(request: Request):
+    return await _proxy_market_lab(request, "/")
+
+
+@app.get("/smart.html")
+@app.get("/sector.html")
+@app.get("/lab.html")
+async def serve_market_lab_page(request: Request):
+    return await _proxy_market_lab(request, request.url.path)
+
+
+@app.get("/api/sm/quote")
+async def api_sm_quote_live(sym: str = "NIFTY"):
+    """Live price for the Smart Money chart, straight from the host quote pool.
+
+    The chart polls this every second. Going through Market Lab added a second local
+    hop and a busy server thread (0.3-0.7 s per poll). The pool answers in memory from
+    the Angel SmartStream WebSocket and the 1.5 s priority quote loop. On a miss the
+    request is forwarded to Market Lab so indexes and cold symbols still work.
+    """
+    sym_u = (sym or "NIFTY").strip().upper()
+    pool = getattr(market_engine, "angel_quotes", {}) or {}
+    aliases = {"NIFTY": ("NIFTY", "NIFTY 50"), "BANKNIFTY": ("BANKNIFTY", "NIFTY BANK")}
+    q: Dict[str, Any] = {}
+    for key in aliases.get(sym_u, (sym_u,)):
+        q = pool.get(key) or {}
+        if q.get("ltp"):
+            break
+    ltp = float(q.get("ltp") or 0.0)
+    if ltp > 0:
+        CHART_ACTIVE_SYMBOLS.add(sym_u)
+        prev = float(q.get("close") or 0.0)
+        return {"ltp": round(ltp, 2), "time": int(time.time()), "prev": prev or None}
+    import urllib.parse
+    import urllib.request
+    try:
+        url = f"http://127.0.0.1:8810/api/sm/quote?sym={urllib.parse.quote(sym_u)}"
+        with urllib.request.urlopen(url, timeout=4) as r:
+            return JSONResponse(json.loads(r.read().decode("utf-8")))
+    except Exception:
+        return {"ltp": None, "time": int(time.time())}
+
+
+@app.get("/api/sm/{subpath:path}")
+@app.get("/api/lab/{subpath:path}")
+async def proxy_market_lab_subpaths(request: Request):
+    return await _proxy_market_lab(request, request.url.path)
+
+
+@app.get("/api/research")
+@app.get("/api/status")
+@app.get("/api/horizon")
+@app.get("/api/sector")
+@app.get("/api/stock")
+@app.get("/api/search")
+@app.get("/api/tick")
+@app.get("/api/chart")
+async def proxy_market_lab_endpoints(request: Request):
+    return await _proxy_market_lab(request, request.url.path)
+
+
 @app.get("/watchlist/check/{symbol}")
 @app.get("/api/watchlist/check/{symbol}")
 async def watchlist_check(symbol: str):
@@ -3073,6 +4082,12 @@ async def historical_candles(
     to_param: Optional[str] = Query(None, alias="to")
 ):
     clean_sym = symbol.replace("^", "").replace("%5E", "").strip().upper()
+    CHART_ACTIVE_SYMBOLS.add(clean_sym)
+    try:
+        from backend_py.engine.angel_snap_recorder import angel_snap_recorder
+        angel_snap_recorder.set_dynamic_symbols([clean_sym])
+    except Exception:
+        pass
     eff_interval = interval or timeframe or "15minute"
     inter_raw = str(eff_interval).lower().strip()
     today_dt = datetime.date.today()
@@ -3085,10 +4100,15 @@ async def historical_candles(
     is_htf = is_daily or is_weekly or is_monthly
 
     cache_key = (clean_sym, inter_raw, int(days), str(from_param or ""), str(to_param or ""))
-    ttl = 180.0 if is_htf else 15.0
+    ist_now = _ist_now()
+    mkt_open = ist_now.weekday() < 5 and (9 * 60 + 15) <= (ist_now.hour * 60 + ist_now.minute) <= (15 * 60 + 30)
+    # The cached copy holds the bars only; the live price is stamped on after the read. So a
+    # 25 s cache no longer freezes the newest bar, and a chart tab does not pay the 4.5 s cold
+    # build every time it opens.
+    ttl = 300.0 if (is_htf or not mkt_open) else 8.0
     cached_entry = _CANDLE_RESPONSE_CACHE.get(cache_key)
     if cached_entry and (time.time() - cached_entry[0]) < ttl:
-        return cached_entry[1]
+        return _live_bar_response(cached_entry[1], clean_sym, inter_raw)
 
     if from_param:
         from_d = from_param[:10]
@@ -3108,22 +4128,12 @@ async def historical_candles(
 
     # 1. Primary: For intraday intervals (1m, 5m, 15m, 30m, 60m), use unified orderflow_engine
     if not is_htf:
-        sc = orderflow_engine.get_session_candles(clean_sym, interval=inter_raw)
-        if sc and len(sc) > 0:
-            bt = orderflow_engine.get_big_trades(clean_sym).get("trades", [])
-            resp = {
-                "success": True,
-                "symbol": symbol,
-                "interval": eff_interval,
-                "source": "orderflow_engine_unified",
-                "broker": "angelone",
-                **_of_provenance(sc),
-                "candles": sc,
-                "bigTrades": bt,
-                "syntheticBigTrades": bt
-            }
+        resp = await asyncio.to_thread(_build_intraday_candles, clean_sym, symbol, eff_interval, inter_raw)
+        if resp and resp.get("candles"):
             _CANDLE_RESPONSE_CACHE[cache_key] = (time.time(), resp)
-            return resp
+            _LAST_CANDLE_REQUEST["key"] = cache_key
+            _LAST_CANDLE_REQUEST["args"] = (clean_sym, symbol, eff_interval, inter_raw)
+            return _live_bar_response(resp, clean_sym, inter_raw)
 
     # 2. HTF (Daily, Weekly, Monthly) — Yahoo 1d consolidated bars first (always up to today),
     #    then Angel One / Bhavcopy fallback
@@ -3332,6 +4342,41 @@ async def orderflow_footprint(
     t_ts = to_ts if to_ts > 0 else to_val
     return orderflow_engine.get_footprint(symbol, f_ts, t_ts, interval)
 
+@app.get("/api/orderflow/genuine-bars")
+@app.get("/orderflow/genuine-bars")
+async def orderflow_genuine_bars(symbol: str = "", watch: int = 0):
+    """Real per-price buy / sell from the Angel SNAP_QUOTE stream (in memory, today only).
+
+    Each minute bar carries `levels`: {price: {bidVol, askVol}} taken from the actual trade price
+    and the real best bid/ask at the time of the trade. No model is applied here.
+    """
+    from backend_py.engine.angel_snap_recorder import angel_snap_recorder
+    sym = (symbol or "").strip().upper()
+    if not sym:
+        return JSONResponse({"ok": False, "error": "symbol required", "bars": []})
+    if watch:
+        angel_snap_recorder.set_dynamic_symbols([sym])
+    bars = angel_snap_recorder.get_genuine_bars(sym)
+    out = []
+    for ts in sorted(bars):
+        b = bars[ts]
+        if int(b.get("volume") or 0) <= 0:
+            continue
+        out.append({
+            "ts": int(ts),
+            "open": b.get("open"), "high": b.get("high"), "low": b.get("low"), "close": b.get("close"),
+            "volume": int(b.get("volume") or 0),
+            "buy": int(b.get("buyVolume") or 0), "sell": int(b.get("sellVolume") or 0),
+            "levels": b.get("levels") or {},
+        })
+    st = angel_snap_recorder.get_status()
+    return JSONResponse({"ok": True, "symbol": sym, "source": "SNAP_QUOTE",
+                         "connected": st.get("connected"), "marketHours": st.get("marketHours"),
+                         "count": len(out), "bars": out})
+
+
+
+
 @app.get("/orderflow/session-profile/{symbol:path}")
 @app.get("/api/orderflow/session-profile/{symbol:path}")
 async def orderflow_session_profile(symbol: str, date: Optional[str] = None, days: int = 1):
@@ -3351,10 +4396,114 @@ async def pdh_sweep_live_scan(force: bool = True, max_symbols: int = 250):
     return await asyncio.to_thread(pdh_sweep_live.scan_live_session, force, max_symbols)
 
 
+def _index_quote_payload() -> Dict[str, Dict[str, float]]:
+    """NIFTY / BANKNIFTY in the shape the pages' index tiles read.
+
+    NIFTY / BANKNIFTY are fetched by the feed updater into
+    ``market_engine.angel_quotes``; this only reads that dict, so it is cheap
+    enough to call on every stream tick.
+    """
+    out: Dict[str, Dict[str, float]] = {}
+    pool = getattr(market_engine, "angel_quotes", {}) or {}
+    aliases = {
+        "NIFTY": ("NIFTY", "NIFTY 50", "NIFTY50"),
+        "BANKNIFTY": ("BANKNIFTY", "NIFTY BANK", "BANK NIFTY"),
+    }
+    for key, names in aliases.items():
+        for name in names:
+            q = pool.get(name)
+            if q and float(q.get("ltp") or 0) > 0:
+                out[key] = {
+                    "price": round(float(q["ltp"]), 2),
+                    "change": round(float(q.get("change") or 0), 2),
+                    "pChange": round(float(q.get("changePercent") or 0), 2),
+                }
+                break
+    return out
+
+
+_SSE_HEADERS = {
+    "Cache-Control": "no-cache, no-store, must-revalidate",
+    "Connection": "keep-alive",
+    "X-Accel-Buffering": "no",
+}
+
+
+@app.get("/api/scalping/stream")
+async def scalping_stream(request: Request):
+    """Index ticker for Market Pulse and the other pages that open an EventSource.
+
+    The endpoint did not exist, so ``new EventSource('/api/scalping/stream')``
+    got the SPA's JSON 404 and the browser killed the stream on the MIME check -
+    the tiles never moved. It now pushes ``init`` once and ``index-tick`` on
+    every change.
+    """
+    async def _gen():
+        yield "retry: 3000\n\n"
+        last: Dict[str, Any] = {}
+        first = True
+        while True:
+            if await request.is_disconnected():
+                break
+            # A plain read of the live quote cache: never wait on the (slow)
+            # indices builder here, it would hold the first frame for seconds.
+            payload = _index_quote_payload()
+            if first:
+                yield "event: init\ndata: " + json.dumps({"quotes": payload}) + "\n\n"
+                last = {k: (v["price"], v["change"]) for k, v in payload.items()}
+                first = False
+            else:
+                for sym, val in payload.items():
+                    if last.get(sym) == (val["price"], val["change"]):
+                        continue
+                    last[sym] = (val["price"], val["change"])
+                    yield "event: index-tick\ndata: " + json.dumps(dict(val, symbol=sym)) + "\n\n"
+            await asyncio.sleep(2.0)
+
+    return StreamingResponse(_gen(), media_type="text/event-stream", headers=_SSE_HEADERS)
+
+
+@app.get("/stream/market-events")
+async def market_events_stream(request: Request):
+    """Per-stock ticks for the scanner pages (``stock-tick`` events)."""
+    async def _gen():
+        yield "retry: 3000\n\n"
+        last: Dict[str, float] = {}
+        while True:
+            if await request.is_disconnected():
+                break
+            pool = dict(getattr(market_engine, "angel_quotes", {}) or {})
+            for sym, q in pool.items():
+                try:
+                    ltp = round(float(q.get("ltp") or 0), 2)
+                except Exception:
+                    continue
+                if ltp <= 0 or last.get(sym) == ltp:
+                    continue
+                last[sym] = ltp
+                yield "event: stock-tick\ndata: " + json.dumps({
+                    "symbol": sym,
+                    "ltp": ltp,
+                    "change": round(float(q.get("change") or 0), 2),
+                    "changePercent": round(float(q.get("changePercent") or 0), 2),
+                    "volume": int(q.get("volume") or 0),
+                    "ts": int(time.time() * 1000),
+                }) + "\n\n"
+            if len(last) > 6000:
+                last.clear()
+            await asyncio.sleep(1.5)
+
+    return StreamingResponse(_gen(), media_type="text/event-stream", headers=_SSE_HEADERS)
+
+
 @app.get("/api/strategies/live-history")
-async def strategies_live_history(strategy_id: Optional[str] = None):
+async def strategies_live_history(strategy_id: Optional[str] = None, lite: bool = False):
     from backend_py.engine import strategy_live_tracker
-    return strategy_live_tracker.get_strategy_history_report(strategy_id=strategy_id)
+    # The report re-prices rows from live quotes, so it does blocking I/O. Off the event
+    # loop, a slow quote call cannot freeze the board, the charts or the other pages.
+    if lite:
+        return await asyncio.to_thread(strategy_live_tracker.get_live_snapshot, strategy_id)
+    return await asyncio.to_thread(strategy_live_tracker.get_strategy_history_report, strategy_id=strategy_id)
 
 
 @app.post("/api/strategies/live-scan")
@@ -3368,164 +4517,6 @@ async def strategies_telegram_report(force: bool = True):
     from backend_py.engine import strategy_live_tracker
     return await asyncio.to_thread(strategy_live_tracker.send_1530_telegram_report, force)
 
-@app.get("/orderflow/frvp/{symbol:path}")
-@app.get("/api/orderflow/frvp/{symbol:path}")
-async def orderflow_frvp(symbol: str, from_ts: int = 0, to_ts: int = 0, startPrice: float = 0.0, endPrice: float = 0.0, from_val: int = Query(0, alias="from"), to_val: int = Query(0, alias="to")):
-    f_ts = from_ts if from_ts > 0 else from_val
-    t_ts = to_ts if to_ts > 0 else to_val
-    return orderflow_engine.get_frvp(symbol, f_ts, t_ts, startPrice, endPrice)
-
-@app.get("/orderflow/history/big-trades/{symbol:path}")
-@app.get("/api/orderflow/history/big-trades/{symbol:path}")
-async def orderflow_big_trades(
-    symbol: str,
-    from_ts: int = 0,
-    to_ts: int = 0,
-    min_ratio: float = 2.0,
-    min_vol: int = 0,
-    interval: str = "5minute",
-    from_val: int = Query(0, alias="from"),
-    to_val: int = Query(0, alias="to")
-):
-    f_ts = from_ts if from_ts > 0 else from_val
-    t_ts = to_ts if to_ts > 0 else to_val
-    return orderflow_engine.get_big_trades(symbol, f_ts, t_ts, min_ratio=min_ratio, min_vol=min_vol, interval=interval)
-
-@app.get("/orderflow/tick-bars/{symbol:path}")
-@app.get("/api/orderflow/tick-bars/{symbol:path}")
-async def orderflow_tick_bars(symbol: str, tickCount: int = 100, limit: int = 1000):
-    return orderflow_engine.get_tick_bars(symbol, tickCount, limit)
-
-@app.get("/mentor/cached/{symbol:path}/{timeframe:path}")
-@app.get("/api/mentor/cached/{symbol:path}/{timeframe:path}")
-async def mentor_cached(symbol: str, timeframe: str):
-    return {
-        "success": True,
-        "symbol": symbol,
-        "timeframe": timeframe,
-        "data": None
-    }
-
-@app.get("/orderflow/session/status")
-@app.get("/api/orderflow/session/status")
-async def orderflow_session_status():
-    return {
-        "success": True,
-        "active": True,
-        "recheckInMs": 30000,
-        "session": {
-            "status": "active",
-            "tier": "pro",
-            "marketStatus": "closed",
-            "broker": "angelone"
-        }
-    }
-
-@app.get("/orderflow/session/start")
-@app.post("/orderflow/session/start")
-@app.get("/api/orderflow/session/start")
-@app.post("/api/orderflow/session/start")
-async def orderflow_session_start():
-    return { "success": True }
-
-@app.get("/orderflow/marketeye-overview")
-@app.post("/orderflow/marketeye-overview")
-@app.get("/api/orderflow/marketeye-overview")
-@app.post("/api/orderflow/marketeye-overview")
-async def api_orderflow_marketeye_overview(req: Request):
-    try:
-        data = await req.json()
-    except Exception:
-        data = {}
-    symbol = data.get("symbol", "NIFTY 50")
-    return market_eye_engine.get_overview(symbol)
-
-@app.get("/orderflow/marketeye-analyze")
-@app.post("/orderflow/marketeye-analyze")
-@app.get("/api/orderflow/marketeye-analyze")
-@app.post("/api/orderflow/marketeye-analyze")
-async def api_orderflow_marketeye_analyze(req: Request):
-    try:
-        data = await req.json()
-    except Exception:
-        data = {}
-    symbol = data.get("symbol") or req.query_params.get("symbol") or "NIFTY 50"
-    return market_eye_engine.get_analysis(symbol)
-
-@app.get("/orderflow/marketeye-config")
-@app.get("/api/orderflow/marketeye-config")
-async def api_orderflow_marketeye_config():
-    return market_eye_engine.get_config()
-
-@app.get("/orderflow/whisper")
-@app.post("/orderflow/whisper")
-@app.get("/api/orderflow/whisper")
-@app.post("/api/orderflow/whisper")
-async def api_orderflow_whisper(req: Request):
-    try:
-        data = await req.json()
-    except Exception:
-        data = {}
-    symbol = data.get("symbol", "NIFTY 50")
-    signal_info = data.get("signal", {})
-    sig_type = signal_info.get("type") if isinstance(signal_info, dict) else str(signal_info or "")
-    price = data.get("currentPrice") or (signal_info.get("price") if isinstance(signal_info, dict) else None)
-    return market_eye_engine.generate_whisper(
-        symbol=symbol,
-        signal_type=sig_type,
-        current_price=price,
-        recent_context=data.get("recentContext"),
-        copilot_context=data.get("copilotContext")
-    )
-
-@app.get("/tts/status")
-@app.get("/api/tts/status")
-async def api_tts_status():
-    return { "available": False, "provider": "browser" }
-
-@app.get("/research/validate/{symbol:path}")
-@app.get("/api/research/validate/{symbol:path}")
-async def api_research_validate(symbol: str):
-    return { "success": True, "supported": True, "symbol": symbol }
-
-@app.get("/coins/whisper-session")
-@app.post("/coins/whisper-session")
-@app.post("/coins/whisper-session/extend")
-@app.get("/api/coins/whisper-session")
-@app.post("/api/coins/whisper-session")
-@app.post("/api/coins/whisper-session/extend")
-async def api_coins_whisper_session(req: Request = None):
-    symbol = "NIFTY 50"
-    if req:
-        try:
-            body = await req.json()
-            symbol = body.get("symbol", "NIFTY 50")
-        except Exception:
-            pass
-    return market_eye_engine.start_whisper_session(symbol)
-
-@app.post("/fno/option-chain/unsubscribe")
-@app.post("/api/fno/option-chain/unsubscribe")
-async def api_fno_option_chain_unsubscribe():
-    return { "success": True }
-
-@app.post("/orderflow/analyze-price-action")
-@app.post("/api/orderflow/analyze-price-action")
-async def api_analyze_price_action(req: Request):
-    body = {}
-    try:
-        body = await req.json()
-    except Exception:
-        pass
-    extracted = body.get("data") or {}
-    symbol = extracted.get("symbol") or body.get("symbol") or "NIFTY 50"
-    timeframe = extracted.get("timeframe") or body.get("timeframe") or "day"
-    return mentor_facts.price_action(symbol, timeframe)
-
-@app.post("/orderflow/mentor-narration")
-@app.post("/api/orderflow/mentor-narration")
-@app.post("/mentor/order-flow")
-@app.post("/api/mentor/order-flow")
 @app.post("/mentor/price-action")
 @app.post("/api/mentor/price-action")
 async def api_mentor_narration(req: Request):
@@ -3539,40 +4530,6 @@ async def api_mentor_narration(req: Request):
     timeframe = body.get("timeframe") or analysis.get("timeframe") or "day"
     return mentor_facts.lesson(symbol, timeframe)
 
-@app.post("/orderflow/pattern-match")
-@app.post("/api/orderflow/pattern-match")
-async def api_orderflow_pattern_match(req: Request):
-    return {
-        "success": True,
-        "available": False,
-        "reason": ("Historical pattern matching needs a labelled outcome set; "
-                   "none is stored, so no match statistics are reported."),
-        "data": None,
-    }
-
-@app.post("/orderflow/marketeye-ask")
-@app.post("/api/orderflow/marketeye-ask")
-async def api_orderflow_marketeye_ask(req: Request):
-    body = {}
-    try:
-        body = await req.json()
-    except Exception:
-        pass
-    sym = body.get("symbol") or "NIFTY 50"
-    q = body.get("question") or ""
-    price = body.get("currentPrice")
-    candles = body.get("recentCandles", [])
-    pos = body.get("position")
-    return market_eye_engine.ask_market_eye(
-        symbol=sym,
-        question=q,
-        current_price=price,
-        recent_candles=candles,
-        position=pos
-    )
-
-@app.post("/orderflow/mentor-ask")
-@app.post("/api/orderflow/mentor-ask")
 @app.post("/mentor/price-action/ask")
 @app.post("/api/mentor/price-action/ask")
 async def api_orderflow_mentor_ask(req: Request):
@@ -3855,25 +4812,54 @@ async def api_strategy_showdown_direct():
             pass
     return JSONResponse({"ok": True, "leaderboard": []})
 
+
+# -------------------------------------------------------------
+# Mutual Funds & Stock Holdings API (SQLite backed)
+# -------------------------------------------------------------
+@app.get("/api/mutual-funds/all-schemes-summary")
+async def api_mf_all_schemes_summary(limit: int = 5000):
+    from backend_py.engine import mutual_funds_api
+    return JSONResponse(mutual_funds_api.get_all_schemes_summary(limit))
+
+
+@app.get("/api/mutual-funds/all")
+async def api_mf_all(search: str = "", amc: str = "", category: str = "", limit: int = 200):
+    from backend_py.engine import mutual_funds_api
+    return JSONResponse(mutual_funds_api.get_all_schemes(search, amc, category, limit))
+
+
+@app.get("/api/mutual-funds/amcs")
+async def api_mf_amcs():
+    from backend_py.engine import mutual_funds_api
+    return JSONResponse(mutual_funds_api.get_amcs())
+
+
+@app.get("/api/mutual-funds/metrics")
+async def api_mf_metrics():
+    from backend_py.engine import mutual_funds_api
+    return JSONResponse(mutual_funds_api.get_all_metrics())
+
+
+@app.get("/api/orderflow/snap-recorder/status")
+@app.get("/orderflow/snap-recorder/status")
+async def api_snap_recorder_status():
+    from backend_py.engine.angel_snap_recorder import angel_snap_recorder
+    return JSONResponse(angel_snap_recorder.get_status())
+
+
 # -------------------------------------------------------------
 # SPA Catch-All Route (serves real VolumeLens bundle & Reverse Proxy)
 # -------------------------------------------------------------
 
 @app.api_route("/{full_path:path}", methods=["GET", "POST", "PUT", "DELETE", "PATCH"])
 async def serve_spa(request: Request, full_path: str):
-    # Route for VolumeLens Order Flow Terminal & Chart UI
-    if full_path == "chart" or full_path.startswith("chart/"):
-        accept = request.headers.get("accept", "")
-        # If API consumer explicitly asking for JSON without HTML
-        if "application/json" in accept and "text/html" not in accept:
-            sym = full_path.split("/")[-1] if "/" in full_path else "INFY"
-            tf = request.query_params.get("tf", "5m")
-            return JSONResponse(api_chart_symbol_data(sym, tf))
-        sym = full_path.split("/")[-1] if "/" in full_path else "RELIANCE"
-        if not sym or sym == "chart":
-            sym = "RELIANCE"
-        import urllib.parse
-        return RedirectResponse(f"/order-flow?symbol={urllib.parse.quote(sym.upper())}", status_code=307)
+    if full_path in ("order-flow", "chart") or full_path.startswith("chart/"):
+        return JSONResponse({"success": False, "error": "Order Flow chart has been removed"}, status_code=404)
+
+    if full_path in ("dashboard", "dashboard.html"):
+        return JSONResponse({"success": False, "error": "Dashboard has been removed"}, status_code=404)
+
+    # /market-pulse falls through to DASHBOARD_HTML (VolumeLens Market Pulse SPA)
 
     # Route for Live Institutional Strategy Board UI (also default root /)
     if full_path in ("", "board", "board.html"):
@@ -3895,11 +4881,19 @@ async def serve_spa(request: Request, full_path: str):
     # Unknown /api/* endpoints return 404 immediately without stalling on an inactive port 3000 proxy
     if full_path.startswith("api/"):
         return JSONResponse({"success": False, "error": f"API endpoint /{full_path} not found"}, status_code=404)
+
+    # A missing file must be a 404, never the app shell. A page kept open from an older build
+    # can still ask for a script that no longer exists; the shell would answer 200 with HTML
+    # and the browser would try to run a page as JavaScript.
+    if full_path.lower().endswith((".js", ".mjs", ".css", ".map", ".json", ".svg",
+                                  ".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2")):
+        return JSONResponse({"success": False, "error": f"/{full_path} not found"}, status_code=404)
         
     # Otherwise return the exact production SPA shell instantly
     with open(DASHBOARD_HTML, "rb") as _df:
         html_bytes = _df.read()
-    return Response(content=html_bytes, media_type="text/html", headers={"Cache-Control": "no-cache, must-revalidate"})
+    # no-store, not just no-cache: the shell must never come from a cache with an old tag in it.
+    return Response(content=html_bytes, media_type="text/html", headers={"Cache-Control": "no-store"})
 
 # -------------------------------------------------------------
 # Socket.IO Real-Time Live Ticker Broadcaster
@@ -3964,27 +4958,8 @@ async def unsubscribe(sid, data):
 
 @sio.event
 async def disconnect(sid):
-    MONEY_FLOW_SIDS.discard(sid)
     if sid in ACTIVE_CLIENT_SUBSCRIPTIONS:
         del ACTIVE_CLIENT_SUBSCRIPTIONS[sid]
-
-MONEY_FLOW_ROOM = "money_flow_subscribers"
-# who is actually listening, so the streamer does no work with no audience
-MONEY_FLOW_SIDS: set = set()
-
-@sio.on("money-flow:join")
-async def on_money_flow_join(sid, data=None):
-    await sio.enter_room(sid, MONEY_FLOW_ROOM)
-    MONEY_FLOW_SIDS.add(sid)
-    live_board = money_flow_engine.get_live_board(advance=False)
-    session_ymd = live_board.get("sessionYmd", "2026-11-23")
-    await sio.emit("money-flow:joined", {"active": True, "sessionYmd": session_ymd}, to=sid)
-    await sio.emit("mf:board", live_board, to=sid)
-
-@sio.on("money-flow:leave")
-async def on_money_flow_leave(sid, data=None):
-    MONEY_FLOW_SIDS.discard(sid)
-    await sio.leave_room(sid, MONEY_FLOW_ROOM)
 
 @sio.on("fno-brain:join")
 async def on_fno_brain_join(sid, data=None):
@@ -3997,6 +4972,7 @@ async def on_fno_brain_leave(sid, data=None):
     pass
 
 ORDERFLOW_ACTIVE_SYMBOLS = set(["RELIANCE"])
+CHART_ACTIVE_SYMBOLS = set()
 
 @sio.on("orderflow-open")
 async def on_orderflow_open(sid, data=None):
@@ -4004,6 +4980,11 @@ async def on_orderflow_open(sid, data=None):
         sym = str(data.get("symbol")).strip().upper()
         ORDERFLOW_ACTIVE_SYMBOLS.add(sym)
         ALL_WATCHED_SYMBOLS.add(sym)
+        try:
+            from backend_py.engine.angel_snap_recorder import angel_snap_recorder
+            angel_snap_recorder.set_dynamic_symbols([sym])
+        except Exception:
+            pass
         if sid not in ACTIVE_CLIENT_SUBSCRIPTIONS:
             ACTIVE_CLIENT_SUBSCRIPTIONS[sid] = set()
         ACTIVE_CLIENT_SUBSCRIPTIONS[sid].add(sym)
@@ -4035,9 +5016,77 @@ async def startup_event():
     except Exception as _exc:
         print(f"[Server] strategy_live_tracker loop skipped: {type(_exc).__name__}: {_exc}")
 
+    # Keep the quote cache warm so Market Pulse has the 09:14 opening snapshot
+    # ready and refreshes gainers / losers every minute after that.
+    try:
+        market_engine.start_pulse_refresher()
+    except Exception as _exc:
+        print(f"[Server] market pulse refresher skipped: {type(_exc).__name__}: {_exc}")
+
+    # Market Lab (vendor/market-lab) runs its own engines on 127.0.0.1:8810 and its
+    # pages are embedded by the Board. Start it when nothing is listening there, so
+    # the Board's Smart Tape / Sector Lab / Swing Lab tabs are never blank.
+    try:
+        import socket as _socket
+        import subprocess as _sp
+        import sys as _sys
+        import os as _os
+        import threading as _threading
+
+        def _lab_port_open():
+            with _socket.socket() as _sock:
+                _sock.settimeout(0.4)
+                return _sock.connect_ex(("127.0.0.1", 8810)) == 0
+
+        # The startup call and the supervisor thread both ask for Market Lab at the
+        # same moment; without a lock they both see the port closed and spawn a copy,
+        # leaving two servers fighting over 8810 (every proxied page then 503s).
+        _lab_lock = _threading.Lock()
+        _lab_proc = {"p": None}
+
+        def _ensure_market_lab():
+            with _lab_lock:
+                _proc = _lab_proc["p"]
+                if _proc is not None and _proc.poll() is None:
+                    return
+                if _lab_port_open():
+                    return
+                _lab_dir = _os.path.join(BASE_DIR, "vendor", "market-lab")
+                if not _os.path.isdir(_lab_dir):
+                    return
+                _os.makedirs(_os.path.join(BASE_DIR, "logs"), exist_ok=True)
+                _lab_log = open(_os.path.join(BASE_DIR, "logs", "market-lab.log"), "a", encoding="utf-8")
+                _lab_proc["p"] = _sp.Popen(
+                    [_sys.executable, "-u", "app.py"],
+                    cwd=_lab_dir,
+                    stdout=_lab_log,
+                    stderr=_sp.STDOUT,
+                    creationflags=getattr(_sp, "CREATE_NO_WINDOW", 0),
+                )
+                print("[Server] Market Lab started on 127.0.0.1:8810")
+
+        def _market_lab_supervisor():
+            import time as _time
+            while True:
+                try:
+                    _ensure_market_lab()
+                except Exception as _exc:
+                    print(f"[Server] Market Lab supervisor: {type(_exc).__name__}: {_exc}")
+                _time.sleep(60)
+
+        _ensure_market_lab()
+        _threading.Thread(target=_market_lab_supervisor, daemon=True, name="market-lab-supervisor").start()
+    except Exception as _exc:
+        print(f"[Server] Market Lab start skipped: {type(_exc).__name__}: {_exc}")
+
     # Pre-warm stock_scanner & scanner_indicators in the background so the very
     # first /api/custom-scanner/run click responds in < 1s instead of ~75s.
     def _warm_custom_scanner_caches():
+        try:
+            from backend_py.engine import chart_facts as _cf
+            _cf._panel()
+        except Exception:
+            pass
         try:
             from backend_py.engine import stock_scanner as _ss
             from backend_py.engine.scanner_indicators import get_metrics as _gm
@@ -4054,12 +5103,13 @@ async def startup_event():
         while True:
             try:
                 if angel_engine.is_connected():
-                    # Batch fetch live quotes for all watched symbols and constituents
+                    # Batch fetch live quotes for all watched symbols, indices, and 1,006-stock universe
                     target_syms = set(ALL_WATCHED_SYMBOLS)
                     for sid_syms in ACTIVE_CLIENT_SUBSCRIPTIONS.values():
                         target_syms.update(sid_syms)
                     target_syms.update(list(market_engine.index_constituents_map.get("NIFTY 50", [])))
                     target_syms.update(list(market_engine.index_constituents_map.get("NIFTY BANK", [])))
+                    target_syms.update(list(market_engine.stock_metrics.keys()))
 
                     clean_syms = [
                         s for s in target_syms
@@ -4067,8 +5117,9 @@ async def startup_event():
                             "NIFTY 50", "NIFTY BANK", "BANKNIFTY", "BSE:SENSEX", "SENSEX", "GIFT NIFTY"
                         ]
                     ]
-                    # Prioritize active orderflow + core watchlist symbols first, then rotate through universe
-                    priority_list = list(ORDERFLOW_ACTIVE_SYMBOLS | {"RELIANCE", "HDFCBANK", "ICICIBANK", "INFY", "TCS", "BHARTIARTL", "LT", "EIHOTEL", "INDUSINDBK"})
+                    # Prioritize symbols shown on a chart, active orderflow and core names.
+                    # These refresh every loop (~2 s) instead of waiting for the universe sweep.
+                    priority_list = list(ORDERFLOW_ACTIVE_SYMBOLS | CHART_ACTIVE_SYMBOLS | {"RELIANCE", "HDFCBANK", "ICICIBANK", "INFY", "TCS", "BHARTIARTL", "LT"})
                     priority_clean = [s for s in priority_list if s in angel_engine.symbol_to_token]
                     rest_syms = [s for s in clean_syms if s not in set(priority_clean)]
                     if rest_syms:
@@ -4077,14 +5128,34 @@ async def startup_event():
                         offset = getattr(angel_feed_updater, "sym_offset", 0)
                         if offset >= len(rest_syms):
                             offset = 0
-                        rem_cap = max(5, 35 - len(priority_clean))
-                        chunk = priority_clean + rest_syms[offset:offset + rem_cap]
+                        rem_cap = max(10, 50 - len(priority_clean))
+                        chunk = rest_syms[offset:offset + rem_cap]
                         setattr(angel_feed_updater, "sym_offset", offset + rem_cap)
                     else:
-                        chunk = priority_clean
+                        chunk = []
+
+                    loop = asyncio.get_event_loop()
+
+                    # NIFTY / BANKNIFTY have no scrip-master token, so they were
+                    # left out of every quote batch and the index tiles never
+                    # ticked. Ask for them explicitly on each cycle.
+                    try:
+                        idx_quotes = await loop.run_in_executor(
+                            None, angel_engine.get_quotes, ["NIFTY", "BANKNIFTY"], 2.0
+                        )
+                        if idx_quotes:
+                            market_engine.update_from_angel_quotes(idx_quotes)
+                    except Exception:
+                        pass
+
+                    if priority_clean:
+                        p_quotes = await loop.run_in_executor(
+                            None, lambda: angel_engine.get_quotes(priority_clean, max_age_seconds=2.0)
+                        )
+                        if p_quotes:
+                            market_engine.update_from_angel_quotes(p_quotes)
 
                     if chunk:
-                        loop = asyncio.get_event_loop()
                         quotes = await loop.run_in_executor(None, angel_engine.get_quotes, chunk)
                         if quotes:
                             market_engine.update_from_angel_quotes(quotes)
@@ -4157,8 +5228,19 @@ async def startup_event():
                     await sio.emit("tick-batch", batch)
                     await sio.emit("shared-ticks", changed_ticks)
 
-                    # Emit individual shared-tick & zerodha-tick for active orderflow and core watchlist/index symbols
+                    # Emit individual shared-tick & zerodha-tick for active orderflow and core
+                    # watchlist/index symbols, and for EVERY symbol a browser asked for. The
+                    # per-symbol event used to reach only a fixed core list plus the first five
+                    # changed names, so a chart on any other symbol got no tick and sat frozen
+                    # while the batched panels looked live.
                     core_set = ORDERFLOW_ACTIVE_SYMBOLS | {"RELIANCE", "HDFCBANK", "ICICIBANK", "INFY", "TCS", "BHARTIARTL", "LT", "NIFTY 50", "NIFTY BANK", "BSE:SENSEX"}
+                    try:
+                        _subscribed = set()
+                        for _s in ACTIVE_CLIENT_SUBSCRIPTIONS.values():
+                            _subscribed.update(_s)
+                    except Exception:
+                        _subscribed = set()
+                    core_set = core_set | _subscribed
                     priority_ticks = [
                         t for t in changed_ticks
                         if (t.get("tradingsymbol") or t.get("symbol")) in core_set
@@ -4177,30 +5259,14 @@ async def startup_event():
                 pass
             await asyncio.sleep(0.5)
 
-    async def money_flow_streamer():
-        # The board is rebuilt at most every 15 s (engine cache), so pushing it
-        # every second sent the same 1 MB payload fifteen times and made the
-        # page's numbers arrive in bursts. Emit only when the engine actually
-        # produced a new board; the chunk's own poll stays as the fallback.
-        last_sent = None
-        while True:
-            try:
-                await asyncio.sleep(1.0)
-                if not MONEY_FLOW_SIDS:
-                    last_sent = None
-                    continue
-                live_board = money_flow_engine.get_live_board(advance=False)
-                if live_board is last_sent:
-                    continue
-                last_sent = live_board
-                await sio.emit("mf:board", live_board, room=MONEY_FLOW_ROOM)
-            except Exception:
-                last_sent = None
-                await asyncio.sleep(2.0)
-
-    asyncio.create_task(money_flow_streamer())
+    _start_candle_warmer()
     asyncio.create_task(broadcaster())
     asyncio.create_task(angel_feed_updater())
+    try:
+        from backend_py.engine.angel_snap_recorder import angel_snap_recorder
+        asyncio.create_task(angel_snap_recorder.run_forever())
+    except Exception as _snap_err:
+        print(f"[SnapRecorder] Startup skipped: {_snap_err}")
 
 # Combined ASGI app handling both socket.io and FastAPI routes
 socket_app = socketio.ASGIApp(sio, other_asgi_app=app)

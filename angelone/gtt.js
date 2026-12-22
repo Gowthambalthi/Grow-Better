@@ -36,9 +36,9 @@ class AngelGtt {
       Accept: 'application/json',
       'X-UserType': 'USER',
       'X-SourceID': 'WEB',
-      'X-ClientLocalIP': '127.0.0.1',
-      'X-ClientPublicIP': '127.0.0.1',
-      'X-MACAddress': '00:00:00:00:00:00',
+      'X-ClientLocalIP': process.env.CLIENT_LOCAL_IP || '127.0.0.1',
+      'X-ClientPublicIP': process.env.CLIENT_PUBLIC_IP || '127.0.0.1',
+      'X-MACAddress': process.env.CLIENT_MAC_ADDRESS || '00:00:00:00:00:00',
       'X-PrivateKey': apiKey || env.angel.apiKey(),
     };
   }

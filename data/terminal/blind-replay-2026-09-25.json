@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-10-03T18:19:29.861Z",
+  "mode": "BLIND POINT-IN-TIME REPLAY (single session)",
+  "evidence": "EXPLORATORY / NOT VALIDATION EVIDENCE — a single-session run is post-selected if the date was chosen after observing signal activity; use --dataset for the predeclared set",
+  "note": "validation tool — no thresholds changed, no optimization",
+  "session": "2026-09-25",
+  "costPct": 0.05,
+  "holdBars": 90,
+  "corpusSymbols": 400,
+  "boundaryRule": "availableDataEndTs <= decisionTs AND futureDataStartTs > decisionTs",
+  "counts": {
+    "signals": 1,
+    "filled": 1,
+    "rejectedFills": 0,
+    "noFill": 0,
+    "refusedPlanner": 0,
+    "inputBarsChecked": 4212
+  },
+  "boundaryViolations": [],
+  "metrics": {
+    "trades": 1,
+    "winPct": 0,
+    "sessionEndPct": 0,
+    "sessions": 1,
+    "grossPF": 0,
+    "netPF": 0,
+    "netR": -1.2526051024074747,
+    "expectancyR": -1.2526051024074747,
+    "medianR": -1.2526051024074747,
+    "avgWinR": null,
+    "avgLossR": -1.2526051024074747,
+    "t1Pct": 0,
+    "t2Pct": 0,
+    "stopPct": 100,
+    "expiredPct": 0,
+    "avgHoldBars": 1,
+    "maxDDR": 1.2526051024074747,
+    "long": {
+      "trades": 1,
+      "winPct": 0,
+      "sessionEndPct": 0,
+      "sessions": 1,
+      "grossPF": 0,
+      "netPF": 0,
+      "netR": -1.2526051024074747,
+      "expectancyR": -1.2526051024074747,
+      "medianR": -1.2526051024074747,
+      "avgWinR": null,
+      "avgLossR": -1.2526051024074747,
+      "t1Pct": 0,
+      "t2Pct": 0,
+      "stopPct": 100,
+      "expiredPct": 0,
+      "avgHoldBars": 1,
+      "maxDDR": 1.2526051024074747
+    },
+    "short": {
+      "trades": 0
+    },
+    "wins": 0,
+    "losses": 1,
+    "avgMFE": 0.4599353215953757,
+    "avgMAE": 1.0061085159899414
+  },
+  "costSensitivity": {
+    "0.00": {
+      "trades": 1,
+      "netPF": 0,
+      "netR": -1,
+      "expectancyR": -1
+    },
+    "0.05": {
+      "trades": 1,
+      "netPF": 0,
+      "netR": -1.2526051024074747,
+      "expectancyR": -1.2526051024074747
+    },
+    "0.10": {
+      "trades": 1,
+      "netPF": 0,
+      "netR": -1.5052102048149494,
+      "expectancyR": -1.5052102048149494
+    },
+    "0.15": {
+      "trades": 1,
+      "netPF": 0,
+      "netR": -1.7578153072224239,
+      "expectancyR": -1.7578153072224239
+    }
+  },
+  "signals": [
+    {
+      "symbol": "ARROWGREEN",
+      "decisionTs": 1790310539999,
+      "side": "LONG",
+      "entry": 878.75,
+      "stop": 877.010625,
+      "t1": 881.6757142857142,
+      "t2": 886,
+      "rr1": 1.6820491761202816,
+      "availableDataEndTs": 1790310539999,
+      "futureDataStartTs": 1790310540000,
+      "result": "STOP",
+      "R": -1,
+      "mfeR": 0.4599353215953757,
+      "maeR": 1.0061085159899414,
+      "barsHeld": 1
+    }
+  ]
+}

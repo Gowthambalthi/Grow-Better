@@ -1,0 +1,1100 @@
+{
+  "generatedAt": "2026-10-04T09:48:07.154Z",
+  "label": "NEW CANDIDATE SEARCH — INTRADAY (READ-ONLY)",
+  "evidence": "1m CORPUS (145 sessions) — IN-SAMPLE — a 10s/20s trigger is NOT claimed",
+  "readOnly": true,
+  "data": {
+    "symbols": 1028,
+    "symbolSessions": 23766,
+    "barsScanned": 6350921,
+    "sessions": 145
+  },
+  "gate": {
+    "PASSES": {
+      "minNetExpectancyAfterCost": 0.1,
+      "minNetPFAfterCost": 1.3,
+      "minTrades": 40,
+      "minPositiveSessions": 0.6,
+      "maxSessionsLosingAfterCost": 0.4,
+      "maxSessionsWithZeroAfterCost": 0.15,
+      "maxSessionConcentrationAfterCost": 0.5,
+      "maxHourConcentrationAfterCost": 0.35,
+      "maxDayOfWeekConcentrationAfterCost": 0.35,
+      "maxTailDependenceTop5": 0.55,
+      "maxTailDependenceTop10": 0.92,
+      "maxEffectiveInflation": 12,
+      "maxBestHourShareOfNetR": 0.35,
+      "maxBestDOWShareOfNetR": 0.35,
+      "maxDrawdownPerTradeAfterCost": 1.5,
+      "minSideStability": 0.55,
+      "minSelectivity": 1,
+      "maxMaxAdversePctAfterCost": 3,
+      "minSurviveDoubleCost": true,
+      "minWinPctNotFlagged": 0.42,
+      "minWinPctNotWarning": 0.35,
+      "minIndependentObservations": 30
+    },
+    "REJECT": {
+      "netExpectancyAfterCostBelowOrZero": true,
+      "maxTailDependenceTop10": 0.92,
+      "maxEffectiveInflation": 30,
+      "maxSingleSessionShareOfNetR": 0.7,
+      "maxBestHourShareOfNetR": 0.55,
+      "maxBestDOWShareOfNetR": 0.55,
+      "minTrades": 18,
+      "maxMaxAdversePctAfterCost": 4.5,
+      "minSelectivity": 0.15
+    }
+  },
+  "ranked": [
+    "M3_EXTENSION_FIRST_REVERSAL",
+    "M2_COMPRESSION_EXPANSION_1M",
+    "M1_CONTEXT_PULLBACK_RESET",
+    "M5_MEANINGFUL_CONTEXT_RESET",
+    "M4_IMPULSE_BAR_CONTINUATION"
+  ],
+  "results": {
+    "M3_EXTENSION_FIRST_REVERSAL": {
+      "candidateId": "M3_EXTENSION_FIRST_REVERSAL",
+      "track": "INTRADAY",
+      "nativeFrame": "1m",
+      "costPctAssumed": 0.05,
+      "n": 35452,
+      "independentObservations": 26510,
+      "signalCount": 35452,
+      "inflationRatio": 1.3373066767257638,
+      "maxAdversePct": 15.625965042307454,
+      "netExpectancyR": 0.0522685251073515,
+      "netPF": 1.0293659374557593,
+      "grossPF": null,
+      "winPct": 0.5088570461469029,
+      "sumNetR": 1853.0237521058255,
+      "sessions": 145,
+      "positiveSessionsAfterCost": 0.6,
+      "negativeSessionsAfterCost": 0.4,
+      "flatSessionsAfterCost": 0,
+      "meanSessionNetExpR": 0.26146712349536466,
+      "maxSessionShareOfNetR": 0.09509577012509753,
+      "long": {
+        "trades": 13668,
+        "winPct": 0.48390400936494,
+        "netExpectancyR": 0.3268627698619805,
+        "netPF": 1.225551016480347
+      },
+      "short": {
+        "trades": 21784,
+        "winPct": 0.5245134043334557,
+        "netExpectancyR": -0.12002095971207076,
+        "netPF": 0.9396094605443557
+      },
+      "minSideNetExpR": -0.12002095971207076,
+      "top1Share": 4.042786987248083,
+      "top2Share": 6.525827710779364,
+      "top5Share": 12.021245223549716,
+      "top10Share": 18.506305934974915,
+      "byHour": {
+        "10": {
+          "trades": 6475,
+          "netExpectancyR": -0.609732774392621,
+          "netPF": 0.7293264907980246,
+          "winPct": 0.49590733590733593
+        },
+        "11": {
+          "trades": 7257,
+          "netExpectancyR": -0.41891930290338275,
+          "netPF": 0.793550912892726,
+          "winPct": 0.5099903541408295
+        },
+        "12": {
+          "trades": 5538,
+          "netExpectancyR": -0.3077409958431885,
+          "netPF": 0.8429356579608471,
+          "winPct": 0.5294330083062477
+        },
+        "13": {
+          "trades": 4846,
+          "netExpectancyR": -0.20927018538079006,
+          "netPF": 0.8871775644793224,
+          "winPct": 0.5286834502682625
+        },
+        "14": {
+          "trades": 6099,
+          "netExpectancyR": -0.049041849011734105,
+          "netPF": 0.9751489971130138,
+          "winPct": 0.5386128873585834
+        },
+        "15": {
+          "trades": 5237,
+          "netExpectancyR": 2.2643956536042276,
+          "netPF": 7.195280762204609,
+          "winPct": 0.4485392400229139
+        }
+      },
+      "byDayOfWeek": {
+        "Fri": {
+          "trades": 6784,
+          "netExpectancyR": 0.17954476280081794,
+          "netPF": 1.1033906425227342,
+          "winPct": 0.519752358490566
+        },
+        "Wed": {
+          "trades": 8514,
+          "netExpectancyR": -0.12085185114604491,
+          "netPF": 0.9368777978794904,
+          "winPct": 0.49377495889123796
+        },
+        "Mon": {
+          "trades": 5247,
+          "netExpectancyR": 0.07381938022939664,
+          "netPF": 1.0451347680405616,
+          "winPct": 0.5216314084238612
+        },
+        "Tue": {
+          "trades": 8879,
+          "netExpectancyR": 0.07033309151021386,
+          "netPF": 1.0385827937890366,
+          "winPct": 0.5003941885347449
+        },
+        "Thu": {
+          "trades": 6028,
+          "netExpectancyR": 0.10817965068674051,
+          "netPF": 1.0636057630372815,
+          "winPct": 0.5192435301924353
+        }
+      },
+      "bestHourShareOfNetR": 1,
+      "bestDayOfWeekShareOfNetR": 0.42264055953326707,
+      "costCurve": [
+        {
+          "costPct": 0,
+          "netExpectancyR": 0.30226852510735247
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": 0.2022685251073525
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": 0.0522685251073525
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.1977314748926475
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -0.6977314748926474
+        }
+      ],
+      "selectivity": 2.9745574910937194,
+      "maxDDR": null,
+      "verdict": "REJECT",
+      "flags": [
+        "net expectancy after cost below PASSES floor 0.10",
+        "netPF after cost below PASSES floor 1.30 (got 1.03)",
+        "best-hour concentration of netR 100.0% above 35%",
+        "best-day-of-week concentration of netR 42.3% above 35%",
+        "top-5% tail dependence 1202.1% above 55.00000000000001%",
+        "top-10% tail dependence 1850.6% above 92%",
+        "max adverse excursion 15.63% above 3%",
+        "min side net expectancy after cost -0.120 below 0.55",
+        "does not survive double cost: at 0.10% net expectancy is -0.198"
+      ],
+      "passes": [
+        "independent observations 26510 >= 30",
+        "effective trades 35452 >= 40",
+        "positive-session coverage 0.60 >= 0.6",
+        "flat-to-cost session fraction 0.00 <= 15%",
+        "losing-session fraction 0.40 <= 0.4",
+        "single-session concentration of netR 9.5% <= 50%",
+        "signal inflation ratio 1.34 <= 12",
+        "selectivity 2.975 independent events/1000 frames >= 1.00",
+        "win pct 50.9% not flagged below 35%",
+        "net expectancy after cost > 0",
+        "inflation ratio below fatal threshold",
+        "independent observations above fatal floor",
+        "effective trades above fatal floor",
+        "selectivity above fatal floor"
+      ],
+      "fails": [
+        "top-10% tail dependence 1850.6% exceeds fatal 92% — one-trade story"
+      ],
+      "tracked": {
+        "netExpectancyAfterCost": 0.0522685251073515,
+        "netPFAfterCost": 1.0293659374557593,
+        "effectiveTrades": 35452,
+        "independentObservations": 26510,
+        "inflationRatio": 1.3373066767257638,
+        "positiveSessionCoverage": 0.6,
+        "negativeSessionCoverage": 0.4,
+        "losingSessionFraction": 0.4,
+        "bestSessionShare": 0.09509577012509753,
+        "bestHourShare": 1,
+        "bestDOWShare": 0.42264055953326707,
+        "top1Share": 4.042786987248083,
+        "top2Share": 6.525827710779364,
+        "top5Share": 12.021245223549716,
+        "top10Share": 18.506305934974915,
+        "minSideNetExpR": -0.12002095971207076,
+        "selectivity": 2.9745574910937194,
+        "winPct": 0.5088570461469029,
+        "maxAdversePct": 15.625965042307454,
+        "maxDDR": null,
+        "costCurve": [
+          {
+            "costPct": 0,
+            "netExpectancyR": 0.30226852510735247
+          },
+          {
+            "costPct": 0.02,
+            "netExpectancyR": 0.2022685251073525
+          },
+          {
+            "costPct": 0.05,
+            "netExpectancyR": 0.0522685251073525
+          },
+          {
+            "costPct": 0.1,
+            "netExpectancyR": -0.1977314748926475
+          },
+          {
+            "costPct": 0.2,
+            "netExpectancyR": -0.6977314748926474
+          }
+        ]
+      }
+    },
+    "M2_COMPRESSION_EXPANSION_1M": {
+      "candidateId": "M2_COMPRESSION_EXPANSION_1M",
+      "track": "INTRADAY",
+      "nativeFrame": "1m",
+      "costPctAssumed": 0.05,
+      "n": 343195,
+      "independentObservations": 207393,
+      "signalCount": 343195,
+      "inflationRatio": 1.6548051284276712,
+      "maxAdversePct": 15.58189900832099,
+      "netExpectancyR": -0.32198671689916025,
+      "netPF": 0.6139504967609694,
+      "grossPF": null,
+      "winPct": 0.45580792260959513,
+      "sumNetR": -110504.2313062073,
+      "sessions": 145,
+      "positiveSessionsAfterCost": 0.034482758620689655,
+      "negativeSessionsAfterCost": 0.9655172413793104,
+      "flatSessionsAfterCost": 0,
+      "meanSessionNetExpR": -0.3657901570152095,
+      "maxSessionShareOfNetR": -0.004164983122068244,
+      "long": {
+        "trades": 163486,
+        "winPct": 0.4179073437480885,
+        "netExpectancyR": -0.36465510904972775,
+        "netPF": 0.5814996230051259
+      },
+      "short": {
+        "trades": 179709,
+        "winPct": 0.4902870752160437,
+        "netExpectancyR": -0.28317015924691574,
+        "netPF": 0.6460988053350754
+      },
+      "minSideNetExpR": -0.36465510904972775,
+      "top1Share": null,
+      "top2Share": null,
+      "top5Share": null,
+      "top10Share": null,
+      "byHour": {
+        "10": {
+          "trades": 42684,
+          "netExpectancyR": -0.3061847756455074,
+          "netPF": 0.6563280569909647,
+          "winPct": 0.4728001124543154
+        },
+        "11": {
+          "trades": 71033,
+          "netExpectancyR": -0.3316165154707311,
+          "netPF": 0.6081062328124873,
+          "winPct": 0.46506553292131825
+        },
+        "12": {
+          "trades": 74259,
+          "netExpectancyR": -0.3277440728460101,
+          "netPF": 0.5876465064885597,
+          "winPct": 0.4615871476858024
+        },
+        "13": {
+          "trades": 72374,
+          "netExpectancyR": -0.3022649273946947,
+          "netPF": 0.6311150876648212,
+          "winPct": 0.4612706220465913
+        },
+        "14": {
+          "trades": 67538,
+          "netExpectancyR": -0.3207070533392033,
+          "netPF": 0.6465715208662807,
+          "winPct": 0.46243596197696113
+        },
+        "15": {
+          "trades": 15307,
+          "netExpectancyR": -0.39232654798224703,
+          "netPF": 0.29329104069943873,
+          "winPct": 0.2823544783432417
+        }
+      },
+      "byDayOfWeek": {
+        "Tue": {
+          "trades": 79385,
+          "netExpectancyR": -0.30029736635696913,
+          "netPF": 0.6559362813328533,
+          "winPct": 0.46450840838949425
+        },
+        "Wed": {
+          "trades": 77840,
+          "netExpectancyR": -0.3238143327646889,
+          "netPF": 0.6151575586323567,
+          "winPct": 0.4556526207605344
+        },
+        "Thu": {
+          "trades": 66061,
+          "netExpectancyR": -0.31405785811619924,
+          "netPF": 0.6091209859065992,
+          "winPct": 0.4554275593769395
+        },
+        "Fri": {
+          "trades": 66468,
+          "netExpectancyR": -0.3444266015739109,
+          "netPF": 0.5889323155191232,
+          "winPct": 0.45041222844075346
+        },
+        "Mon": {
+          "trades": 53441,
+          "netExpectancyR": -0.3334348851467524,
+          "netPF": 0.5825978208158771,
+          "winPct": 0.45029097509402893
+        }
+      },
+      "bestHourShareOfNetR": null,
+      "bestDayOfWeekShareOfNetR": null,
+      "costCurve": [
+        {
+          "costPct": 0,
+          "netExpectancyR": -0.07198671689916207
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": -0.17198671689916206
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": -0.32198671689916203
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.571986716899162
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -1.0719867168991621
+        }
+      ],
+      "selectivity": 23.270554573760833,
+      "maxDDR": null,
+      "verdict": "REJECT",
+      "flags": [
+        "net expectancy after cost below PASSES floor 0.10",
+        "netPF after cost below PASSES floor 1.30 (got 0.61)",
+        "positive-session coverage 0.03 below 0.6",
+        "losing-session fraction 0.97 above 0.4",
+        "hourly split unavailable — time-of-day dependency cannot be assessed",
+        "day-of-week split unavailable — weekly dependency cannot be assessed",
+        "top-5% tail dependence unavailable — tail fragility cannot be fully assessed",
+        "max adverse excursion 15.58% above 3%",
+        "min side net expectancy after cost -0.365 below 0.55",
+        "does not survive double cost: at 0.10% net expectancy is -0.572"
+      ],
+      "passes": [
+        "independent observations 207393 >= 30",
+        "effective trades 343195 >= 40",
+        "flat-to-cost session fraction 0.00 <= 15%",
+        "single-session concentration of netR -0.4% <= 50%",
+        "signal inflation ratio 1.65 <= 12",
+        "selectivity 23.271 independent events/1000 frames >= 1.00",
+        "win pct 45.6% not flagged below 35%",
+        "inflation ratio below fatal threshold",
+        "independent observations above fatal floor",
+        "effective trades above fatal floor",
+        "selectivity above fatal floor"
+      ],
+      "fails": [
+        "net expectancy after cost <= 0 — fatal, cannot promote"
+      ],
+      "tracked": {
+        "netExpectancyAfterCost": -0.32198671689916025,
+        "netPFAfterCost": 0.6139504967609694,
+        "effectiveTrades": 343195,
+        "independentObservations": 207393,
+        "inflationRatio": 1.6548051284276712,
+        "positiveSessionCoverage": 0.034482758620689655,
+        "negativeSessionCoverage": 0.9655172413793104,
+        "losingSessionFraction": 0.9655172413793104,
+        "bestSessionShare": -0.004164983122068244,
+        "bestHourShare": null,
+        "bestDOWShare": null,
+        "top1Share": null,
+        "top2Share": null,
+        "top5Share": null,
+        "top10Share": null,
+        "minSideNetExpR": -0.36465510904972775,
+        "selectivity": 23.270554573760833,
+        "winPct": 0.45580792260959513,
+        "maxAdversePct": 15.58189900832099,
+        "maxDDR": null,
+        "costCurve": [
+          {
+            "costPct": 0,
+            "netExpectancyR": -0.07198671689916207
+          },
+          {
+            "costPct": 0.02,
+            "netExpectancyR": -0.17198671689916206
+          },
+          {
+            "costPct": 0.05,
+            "netExpectancyR": -0.32198671689916203
+          },
+          {
+            "costPct": 0.1,
+            "netExpectancyR": -0.571986716899162
+          },
+          {
+            "costPct": 0.2,
+            "netExpectancyR": -1.0719867168991621
+          }
+        ]
+      }
+    },
+    "M1_CONTEXT_PULLBACK_RESET": {
+      "candidateId": "M1_CONTEXT_PULLBACK_RESET",
+      "track": "INTRADAY",
+      "nativeFrame": "1m",
+      "costPctAssumed": 0.05,
+      "n": 62817,
+      "independentObservations": 58364,
+      "signalCount": 62817,
+      "inflationRatio": 1.0762970324172436,
+      "maxAdversePct": 13.31092928112215,
+      "netExpectancyR": -0.3652851518410954,
+      "netPF": 0.711113131622288,
+      "grossPF": null,
+      "winPct": 0.41816705668847604,
+      "sumNetR": -22946.11738320209,
+      "sessions": 145,
+      "positiveSessionsAfterCost": 0.2206896551724138,
+      "negativeSessionsAfterCost": 0.7793103448275862,
+      "flatSessionsAfterCost": 0,
+      "meanSessionNetExpR": -0.4008353200408405,
+      "maxSessionShareOfNetR": -0.026394485320403286,
+      "long": {
+        "trades": 32932,
+        "winPct": 0.40264788048099115,
+        "netExpectancyR": -0.33755333081704436,
+        "netPF": 0.7510059515662756
+      },
+      "short": {
+        "trades": 29885,
+        "winPct": 0.43526852936255644,
+        "netExpectancyR": -0.3958444401115993,
+        "netPF": 0.6599119703372027
+      },
+      "minSideNetExpR": -0.3958444401115993,
+      "top1Share": null,
+      "top2Share": null,
+      "top5Share": null,
+      "top10Share": null,
+      "byHour": {
+        "10": {
+          "trades": 9632,
+          "netExpectancyR": -0.17585773574754907,
+          "netPF": 0.8697649804445962,
+          "winPct": 0.49075996677740863
+        },
+        "11": {
+          "trades": 13057,
+          "netExpectancyR": -0.2160334225981884,
+          "netPF": 0.8293612939206462,
+          "winPct": 0.47476449414107375
+        },
+        "12": {
+          "trades": 10416,
+          "netExpectancyR": -0.3398689140810678,
+          "netPF": 0.7261192390730332,
+          "winPct": 0.4549731182795699
+        },
+        "13": {
+          "trades": 9924,
+          "netExpectancyR": -0.2604028199030803,
+          "netPF": 0.7871365870520367,
+          "winPct": 0.4836759371221282
+        },
+        "14": {
+          "trades": 11542,
+          "netExpectancyR": -0.34921967692207123,
+          "netPF": 0.7523012657485447,
+          "winPct": 0.45962571478080055
+        },
+        "15": {
+          "trades": 8246,
+          "netExpectancyR": -1.0036989532859601,
+          "netPF": 0.03246057890550723,
+          "winPct": 0.06039291777831676
+        }
+      },
+      "byDayOfWeek": {
+        "Tue": {
+          "trades": 15697,
+          "netExpectancyR": -0.22079993944360166,
+          "netPF": 0.8210190480825215,
+          "winPct": 0.44256864368987703
+        },
+        "Wed": {
+          "trades": 14718,
+          "netExpectancyR": -0.3657550039028235,
+          "netPF": 0.7154562804975945,
+          "winPct": 0.4217964397336595
+        },
+        "Thu": {
+          "trades": 11399,
+          "netExpectancyR": -0.4343870749357075,
+          "netPF": 0.6493949176192069,
+          "winPct": 0.4112641459777173
+        },
+        "Mon": {
+          "trades": 9161,
+          "netExpectancyR": -0.4557303596136634,
+          "netPF": 0.6464999445979839,
+          "winPct": 0.40334024669795876
+        },
+        "Fri": {
+          "trades": 11842,
+          "netExpectancyR": -0.4197360660953572,
+          "netPF": 0.673269811436511,
+          "winPct": 0.39942577267353485
+        }
+      },
+      "bestHourShareOfNetR": null,
+      "bestDayOfWeekShareOfNetR": null,
+      "costCurve": [
+        {
+          "costPct": 0,
+          "netExpectancyR": -0.11528515184109543
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": -0.21528515184109545
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": -0.36528515184109545
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.6152851518410954
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -1.1152851518410956
+        }
+      ],
+      "selectivity": 6.5487390950657804,
+      "maxDDR": null,
+      "verdict": "REJECT",
+      "flags": [
+        "net expectancy after cost below PASSES floor 0.10",
+        "netPF after cost below PASSES floor 1.30 (got 0.71)",
+        "positive-session coverage 0.22 below 0.6",
+        "losing-session fraction 0.78 above 0.4",
+        "hourly split unavailable — time-of-day dependency cannot be assessed",
+        "day-of-week split unavailable — weekly dependency cannot be assessed",
+        "top-5% tail dependence unavailable — tail fragility cannot be fully assessed",
+        "max adverse excursion 13.31% above 3%",
+        "min side net expectancy after cost -0.396 below 0.55",
+        "win pct 41.8% below 42% flag — PF/expectancy/stability matter more, but below 42% is a quality flag, not a pass",
+        "does not survive double cost: at 0.10% net expectancy is -0.615"
+      ],
+      "passes": [
+        "independent observations 58364 >= 30",
+        "effective trades 62817 >= 40",
+        "flat-to-cost session fraction 0.00 <= 15%",
+        "single-session concentration of netR -2.6% <= 50%",
+        "signal inflation ratio 1.08 <= 12",
+        "selectivity 6.549 independent events/1000 frames >= 1.00",
+        "inflation ratio below fatal threshold",
+        "independent observations above fatal floor",
+        "effective trades above fatal floor",
+        "selectivity above fatal floor"
+      ],
+      "fails": [
+        "net expectancy after cost <= 0 — fatal, cannot promote"
+      ],
+      "tracked": {
+        "netExpectancyAfterCost": -0.3652851518410954,
+        "netPFAfterCost": 0.711113131622288,
+        "effectiveTrades": 62817,
+        "independentObservations": 58364,
+        "inflationRatio": 1.0762970324172436,
+        "positiveSessionCoverage": 0.2206896551724138,
+        "negativeSessionCoverage": 0.7793103448275862,
+        "losingSessionFraction": 0.7793103448275862,
+        "bestSessionShare": -0.026394485320403286,
+        "bestHourShare": null,
+        "bestDOWShare": null,
+        "top1Share": null,
+        "top2Share": null,
+        "top5Share": null,
+        "top10Share": null,
+        "minSideNetExpR": -0.3958444401115993,
+        "selectivity": 6.5487390950657804,
+        "winPct": 0.41816705668847604,
+        "maxAdversePct": 13.31092928112215,
+        "maxDDR": null,
+        "costCurve": [
+          {
+            "costPct": 0,
+            "netExpectancyR": -0.11528515184109543
+          },
+          {
+            "costPct": 0.02,
+            "netExpectancyR": -0.21528515184109545
+          },
+          {
+            "costPct": 0.05,
+            "netExpectancyR": -0.36528515184109545
+          },
+          {
+            "costPct": 0.1,
+            "netExpectancyR": -0.6152851518410954
+          },
+          {
+            "costPct": 0.2,
+            "netExpectancyR": -1.1152851518410956
+          }
+        ]
+      }
+    },
+    "M5_MEANINGFUL_CONTEXT_RESET": {
+      "candidateId": "M5_MEANINGFUL_CONTEXT_RESET",
+      "track": "INTRADAY",
+      "nativeFrame": "1m",
+      "costPctAssumed": 0.05,
+      "n": 30423,
+      "independentObservations": 28630,
+      "signalCount": 30423,
+      "inflationRatio": 1.0626266154383515,
+      "maxAdversePct": 13.31092928112215,
+      "netExpectancyR": -0.3716610497236473,
+      "netPF": 0.7340095254538247,
+      "grossPF": null,
+      "winPct": 0.4094270781974164,
+      "sumNetR": -11307.044115742521,
+      "sessions": 145,
+      "positiveSessionsAfterCost": 0.23448275862068965,
+      "negativeSessionsAfterCost": 0.7655172413793103,
+      "flatSessionsAfterCost": 0,
+      "meanSessionNetExpR": -0.4159137388362012,
+      "maxSessionShareOfNetR": -0.04560539295922956,
+      "long": {
+        "trades": 17516,
+        "winPct": 0.4028887873943823,
+        "netExpectancyR": -0.3111456533820566,
+        "netPF": 0.7896544469698702
+      },
+      "short": {
+        "trades": 12907,
+        "winPct": 0.418300147206942,
+        "netExpectancyR": -0.453786073533932,
+        "netPF": 0.647153430371291
+      },
+      "minSideNetExpR": -0.453786073533932,
+      "top1Share": null,
+      "top2Share": null,
+      "top5Share": null,
+      "top10Share": null,
+      "byHour": {
+        "10": {
+          "trades": 4876,
+          "netExpectancyR": -0.122828996006268,
+          "netPF": 0.9175900390573811,
+          "winPct": 0.491591468416735
+        },
+        "11": {
+          "trades": 6456,
+          "netExpectancyR": -0.29264107235529346,
+          "netPF": 0.799427683549639,
+          "winPct": 0.4591078066914498
+        },
+        "12": {
+          "trades": 4964,
+          "netExpectancyR": -0.3322638883621534,
+          "netPF": 0.7646187597444047,
+          "winPct": 0.44963738920225627
+        },
+        "13": {
+          "trades": 4571,
+          "netExpectancyR": -0.3187159435001485,
+          "netPF": 0.7677065562963067,
+          "winPct": 0.4782323342813389
+        },
+        "14": {
+          "trades": 5486,
+          "netExpectancyR": -0.3679973931418961,
+          "netPF": 0.7684215626657075,
+          "winPct": 0.45187750637987606
+        },
+        "15": {
+          "trades": 4070,
+          "netExpectancyR": -0.9075668181191301,
+          "netPF": 0.03448512045166179,
+          "winPct": 0.04864864864864865
+        }
+      },
+      "byDayOfWeek": {
+        "Tue": {
+          "trades": 7549,
+          "netExpectancyR": -0.2207077593505174,
+          "netPF": 0.837459601012,
+          "winPct": 0.43343489203868063
+        },
+        "Wed": {
+          "trades": 7133,
+          "netExpectancyR": -0.35727512445993176,
+          "netPF": 0.7506100303765789,
+          "winPct": 0.41469227533996916
+        },
+        "Fri": {
+          "trades": 5861,
+          "netExpectancyR": -0.37079505544661245,
+          "netPF": 0.7278207618893191,
+          "winPct": 0.3958368879030882
+        },
+        "Mon": {
+          "trades": 4360,
+          "netExpectancyR": -0.5004837281298218,
+          "netPF": 0.6532333921713255,
+          "winPct": 0.38876146788990823
+        },
+        "Thu": {
+          "trades": 5520,
+          "netExpectancyR": -0.4958584969228603,
+          "netPF": 0.6473984840362813,
+          "winPct": 0.40054347826086956
+        }
+      },
+      "bestHourShareOfNetR": null,
+      "bestDayOfWeekShareOfNetR": null,
+      "costCurve": [
+        {
+          "costPct": 0,
+          "netExpectancyR": -0.12166104972364811
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": -0.2216610497236481
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": -0.3716610497236481
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.6216610497236481
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -1.121661049723648
+        }
+      ],
+      "selectivity": 3.2124323262924626,
+      "maxDDR": null,
+      "verdict": "REJECT",
+      "flags": [
+        "net expectancy after cost below PASSES floor 0.10",
+        "netPF after cost below PASSES floor 1.30 (got 0.73)",
+        "positive-session coverage 0.23 below 0.6",
+        "losing-session fraction 0.77 above 0.4",
+        "hourly split unavailable — time-of-day dependency cannot be assessed",
+        "day-of-week split unavailable — weekly dependency cannot be assessed",
+        "top-5% tail dependence unavailable — tail fragility cannot be fully assessed",
+        "max adverse excursion 13.31% above 3%",
+        "min side net expectancy after cost -0.454 below 0.55",
+        "win pct 40.9% below 42% flag — PF/expectancy/stability matter more, but below 42% is a quality flag, not a pass",
+        "does not survive double cost: at 0.10% net expectancy is -0.622"
+      ],
+      "passes": [
+        "independent observations 28630 >= 30",
+        "effective trades 30423 >= 40",
+        "flat-to-cost session fraction 0.00 <= 15%",
+        "single-session concentration of netR -4.6% <= 50%",
+        "signal inflation ratio 1.06 <= 12",
+        "selectivity 3.212 independent events/1000 frames >= 1.00",
+        "inflation ratio below fatal threshold",
+        "independent observations above fatal floor",
+        "effective trades above fatal floor",
+        "selectivity above fatal floor"
+      ],
+      "fails": [
+        "net expectancy after cost <= 0 — fatal, cannot promote"
+      ],
+      "tracked": {
+        "netExpectancyAfterCost": -0.3716610497236473,
+        "netPFAfterCost": 0.7340095254538247,
+        "effectiveTrades": 30423,
+        "independentObservations": 28630,
+        "inflationRatio": 1.0626266154383515,
+        "positiveSessionCoverage": 0.23448275862068965,
+        "negativeSessionCoverage": 0.7655172413793103,
+        "losingSessionFraction": 0.7655172413793103,
+        "bestSessionShare": -0.04560539295922956,
+        "bestHourShare": null,
+        "bestDOWShare": null,
+        "top1Share": null,
+        "top2Share": null,
+        "top5Share": null,
+        "top10Share": null,
+        "minSideNetExpR": -0.453786073533932,
+        "selectivity": 3.2124323262924626,
+        "winPct": 0.4094270781974164,
+        "maxAdversePct": 13.31092928112215,
+        "maxDDR": null,
+        "costCurve": [
+          {
+            "costPct": 0,
+            "netExpectancyR": -0.12166104972364811
+          },
+          {
+            "costPct": 0.02,
+            "netExpectancyR": -0.2216610497236481
+          },
+          {
+            "costPct": 0.05,
+            "netExpectancyR": -0.3716610497236481
+          },
+          {
+            "costPct": 0.1,
+            "netExpectancyR": -0.6216610497236481
+          },
+          {
+            "costPct": 0.2,
+            "netExpectancyR": -1.121661049723648
+          }
+        ]
+      }
+    },
+    "M4_IMPULSE_BAR_CONTINUATION": {
+      "candidateId": "M4_IMPULSE_BAR_CONTINUATION",
+      "track": "INTRADAY",
+      "nativeFrame": "1m",
+      "costPctAssumed": 0.05,
+      "n": 151841,
+      "independentObservations": 115486,
+      "signalCount": 151841,
+      "inflationRatio": 1.3148000623452194,
+      "maxAdversePct": 13.31092928112215,
+      "netExpectancyR": -0.6543894667524399,
+      "netPF": 0.5969753287121006,
+      "grossPF": null,
+      "winPct": 0.39381326519187837,
+      "sumNetR": -99363.15102115723,
+      "sessions": 145,
+      "positiveSessionsAfterCost": 0.041379310344827586,
+      "negativeSessionsAfterCost": 0.9586206896551724,
+      "flatSessionsAfterCost": 0,
+      "meanSessionNetExpR": -0.8191318966664679,
+      "maxSessionShareOfNetR": -0.007118139900928007,
+      "long": {
+        "trades": 75656,
+        "winPct": 0.38755683620598497,
+        "netExpectancyR": -0.5534803218627949,
+        "netPF": 0.6822893104544977
+      },
+      "short": {
+        "trades": 76185,
+        "winPct": 0.40002625188685437,
+        "netExpectancyR": -0.7545979364744416,
+        "netPF": 0.4989804070619618
+      },
+      "minSideNetExpR": -0.7545979364744416,
+      "top1Share": null,
+      "top2Share": null,
+      "top5Share": null,
+      "top10Share": null,
+      "byHour": {
+        "10": {
+          "trades": 22644,
+          "netExpectancyR": -0.2034768048764825,
+          "netPF": 0.8652265361551419,
+          "winPct": 0.47946475887652357
+        },
+        "11": {
+          "trades": 29202,
+          "netExpectancyR": -0.2783532195997126,
+          "netPF": 0.8080831349033498,
+          "winPct": 0.4593178549414424
+        },
+        "12": {
+          "trades": 22958,
+          "netExpectancyR": -0.37942929494569655,
+          "netPF": 0.7337508870238543,
+          "winPct": 0.4389319627145222
+        },
+        "13": {
+          "trades": 22734,
+          "netExpectancyR": -0.28724008703786535,
+          "netPF": 0.7906664371750076,
+          "winPct": 0.4688132312835401
+        },
+        "14": {
+          "trades": 28269,
+          "netExpectancyR": -0.4537611001256145,
+          "netPF": 0.718215350583684,
+          "winPct": 0.4400933885174573
+        },
+        "15": {
+          "trades": 26034,
+          "netExpectancyR": -2.2493172428843113,
+          "netPF": 0.03317906981180764,
+          "winPct": 0.09030498578781593
+        }
+      },
+      "byDayOfWeek": {
+        "Tue": {
+          "trades": 39007,
+          "netExpectancyR": -0.5187549634950632,
+          "netPF": 0.6749267535516092,
+          "winPct": 0.42084754018509496
+        },
+        "Wed": {
+          "trades": 35874,
+          "netExpectancyR": -0.6306828599762236,
+          "netPF": 0.6156570964982782,
+          "winPct": 0.39638735574510786
+        },
+        "Thu": {
+          "trades": 27283,
+          "netExpectancyR": -0.7336372604682848,
+          "netPF": 0.5400450008192764,
+          "winPct": 0.38060330608804016
+        },
+        "Fri": {
+          "trades": 27722,
+          "netExpectancyR": -0.7794850661669274,
+          "netPF": 0.5447829797891746,
+          "winPct": 0.37107712286270833
+        },
+        "Mon": {
+          "trades": 21955,
+          "netExpectancyR": -0.6776701826318602,
+          "netPF": 0.5680265973509439,
+          "winPct": 0.38670006832156684
+        }
+      },
+      "bestHourShareOfNetR": null,
+      "bestDayOfWeekShareOfNetR": null,
+      "costCurve": [
+        {
+          "costPct": 0,
+          "netExpectancyR": -0.4043894667524431
+        },
+        {
+          "costPct": 0.02,
+          "netExpectancyR": -0.5043894667524431
+        },
+        {
+          "costPct": 0.05,
+          "netExpectancyR": -0.654389466752443
+        },
+        {
+          "costPct": 0.1,
+          "netExpectancyR": -0.904389466752443
+        },
+        {
+          "costPct": 0.2,
+          "netExpectancyR": -1.404389466752443
+        }
+      ],
+      "selectivity": 12.958119442340598,
+      "maxDDR": null,
+      "verdict": "REJECT",
+      "flags": [
+        "net expectancy after cost below PASSES floor 0.10",
+        "netPF after cost below PASSES floor 1.30 (got 0.60)",
+        "positive-session coverage 0.04 below 0.6",
+        "losing-session fraction 0.96 above 0.4",
+        "hourly split unavailable — time-of-day dependency cannot be assessed",
+        "day-of-week split unavailable — weekly dependency cannot be assessed",
+        "top-5% tail dependence unavailable — tail fragility cannot be fully assessed",
+        "max adverse excursion 13.31% above 3%",
+        "min side net expectancy after cost -0.755 below 0.55",
+        "win pct 39.4% below 42% flag — PF/expectancy/stability matter more, but below 42% is a quality flag, not a pass",
+        "does not survive double cost: at 0.10% net expectancy is -0.904"
+      ],
+      "passes": [
+        "independent observations 115486 >= 30",
+        "effective trades 151841 >= 40",
+        "flat-to-cost session fraction 0.00 <= 15%",
+        "single-session concentration of netR -0.7% <= 50%",
+        "signal inflation ratio 1.31 <= 12",
+        "selectivity 12.958 independent events/1000 frames >= 1.00",
+        "inflation ratio below fatal threshold",
+        "independent observations above fatal floor",
+        "effective trades above fatal floor",
+        "selectivity above fatal floor"
+      ],
+      "fails": [
+        "net expectancy after cost <= 0 — fatal, cannot promote"
+      ],
+      "tracked": {
+        "netExpectancyAfterCost": -0.6543894667524399,
+        "netPFAfterCost": 0.5969753287121006,
+        "effectiveTrades": 151841,
+        "independentObservations": 115486,
+        "inflationRatio": 1.3148000623452194,
+        "positiveSessionCoverage": 0.041379310344827586,
+        "negativeSessionCoverage": 0.9586206896551724,
+        "losingSessionFraction": 0.9586206896551724,
+        "bestSessionShare": -0.007118139900928007,
+        "bestHourShare": null,
+        "bestDOWShare": null,
+        "top1Share": null,
+        "top2Share": null,
+        "top5Share": null,
+        "top10Share": null,
+        "minSideNetExpR": -0.7545979364744416,
+        "selectivity": 12.958119442340598,
+        "winPct": 0.39381326519187837,
+        "maxAdversePct": 13.31092928112215,
+        "maxDDR": null,
+        "costCurve": [
+          {
+            "costPct": 0,
+            "netExpectancyR": -0.4043894667524431
+          },
+          {
+            "costPct": 0.02,
+            "netExpectancyR": -0.5043894667524431
+          },
+          {
+            "costPct": 0.05,
+            "netExpectancyR": -0.654389466752443
+          },
+          {
+            "costPct": 0.1,
+            "netExpectancyR": -0.904389466752443
+          },
+          {
+            "costPct": 0.2,
+            "netExpectancyR": -1.404389466752443
+          }
+        ]
+      }
+    }
+  }
+}

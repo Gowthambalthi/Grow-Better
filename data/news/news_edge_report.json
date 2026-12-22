@@ -1,0 +1,418 @@
+{
+  "generated_at": "2026-12-18 13:05:45",
+  "rows": {
+    "all": 13213,
+    "active": 5081,
+    "train": 2083,
+    "val": 873,
+    "test": 2125
+  },
+  "cost_pct": 0.06,
+  "stop_pct": 1.5,
+  "classifier": {
+    "val": {
+      "auc": 0.5269
+    },
+    "test": {
+      "auc": 0.5235,
+      "acc": 0.5172,
+      "bal_acc": 0.5102,
+      "mcc": 0.0207
+    },
+    "threshold": 0.5,
+    "val_grid": [
+      {
+        "thr": 0.5,
+        "n": 873,
+        "long": 429,
+        "short": 444,
+        "wr": 43.8,
+        "pf": 1.04,
+        "avg_net": 0.023,
+        "sum_net": 19.8,
+        "worst": -1.56,
+        "max_drawdown_pct": -41.8
+      },
+      {
+        "thr": 0.52,
+        "n": 789,
+        "long": 379,
+        "short": 410,
+        "wr": 44.2,
+        "pf": 1.05,
+        "avg_net": 0.024,
+        "sum_net": 19.3,
+        "worst": -1.56,
+        "max_drawdown_pct": -39.6
+      },
+      {
+        "thr": 0.54,
+        "n": 687,
+        "long": 327,
+        "short": 360,
+        "wr": 42.6,
+        "pf": 1.02,
+        "avg_net": 0.009,
+        "sum_net": 6.2,
+        "worst": -1.56,
+        "max_drawdown_pct": -44.6
+      },
+      {
+        "thr": 0.56,
+        "n": 585,
+        "long": 273,
+        "short": 312,
+        "wr": 43.2,
+        "pf": 1.05,
+        "avg_net": 0.026,
+        "sum_net": 15.4,
+        "worst": -1.56,
+        "max_drawdown_pct": -41.4
+      },
+      {
+        "thr": 0.58,
+        "n": 504,
+        "long": 230,
+        "short": 274,
+        "wr": 43.5,
+        "pf": 1.05,
+        "avg_net": 0.024,
+        "sum_net": 12.3,
+        "worst": -1.56,
+        "max_drawdown_pct": -36.3
+      },
+      {
+        "thr": 0.6,
+        "n": 416,
+        "long": 195,
+        "short": 221,
+        "wr": 43.0,
+        "pf": 0.99,
+        "avg_net": -0.008,
+        "sum_net": -3.4,
+        "worst": -1.56,
+        "max_drawdown_pct": -30.9
+      },
+      {
+        "thr": 0.62,
+        "n": 337,
+        "long": 154,
+        "short": 183,
+        "wr": 43.6,
+        "pf": 1.02,
+        "avg_net": 0.011,
+        "sum_net": 3.7,
+        "worst": -1.56,
+        "max_drawdown_pct": -34.0
+      },
+      {
+        "thr": 0.64,
+        "n": 264,
+        "long": 116,
+        "short": 148,
+        "wr": 45.1,
+        "pf": 1.04,
+        "avg_net": 0.023,
+        "sum_net": 6.1,
+        "worst": -1.56,
+        "max_drawdown_pct": -27.3
+      },
+      {
+        "thr": 0.66,
+        "n": 203,
+        "long": 87,
+        "short": 116,
+        "wr": 45.8,
+        "pf": 1.16,
+        "avg_net": 0.084,
+        "sum_net": 17.0,
+        "worst": -1.56,
+        "max_drawdown_pct": -17.8
+      },
+      {
+        "thr": 0.68,
+        "n": 145,
+        "long": 55,
+        "short": 90,
+        "wr": 44.8,
+        "pf": 1.02,
+        "avg_net": 0.009,
+        "sum_net": 1.3,
+        "worst": -1.56,
+        "max_drawdown_pct": -17.8
+      },
+      {
+        "thr": 0.7,
+        "n": 102,
+        "long": 35,
+        "short": 67,
+        "wr": 47.1,
+        "pf": 1.0,
+        "avg_net": -0.001,
+        "sum_net": -0.1,
+        "worst": -1.56,
+        "max_drawdown_pct": -14.1
+      }
+    ],
+    "val_trade": {
+      "n": 873,
+      "long": 429,
+      "short": 444,
+      "wr": 43.8,
+      "pf": 1.04,
+      "avg_net": 0.023,
+      "sum_net": 19.8,
+      "worst": -1.56,
+      "max_drawdown_pct": -41.8
+    },
+    "test_trade": {
+      "n": 2125,
+      "long": 870,
+      "short": 1255,
+      "wr": 41.7,
+      "pf": 0.89,
+      "avg_net": -0.059,
+      "sum_net": -126.3,
+      "worst": -1.56,
+      "max_drawdown_pct": -156.5
+    },
+    "test_trade_by_year": {
+      "2026": {
+        "n": 2125,
+        "long": 870,
+        "short": 1255,
+        "wr": 41.7,
+        "pf": 0.89,
+        "avg_net": -0.059,
+        "sum_net": -126.3,
+        "worst": -1.56,
+        "max_drawdown_pct": -156.5
+      }
+    }
+  },
+  "regressor": {
+    "margin": 0.2,
+    "val_trade": {
+      "n": 584,
+      "long": 284,
+      "short": 300,
+      "wr": 43.0,
+      "pf": 1.19,
+      "avg_net": 0.106,
+      "sum_net": 61.7,
+      "worst": -1.56,
+      "max_drawdown_pct": -29.5
+    },
+    "test_trade": {
+      "n": 1391,
+      "long": 608,
+      "short": 783,
+      "wr": 41.8,
+      "pf": 0.88,
+      "avg_net": -0.073,
+      "sum_net": -102.2,
+      "worst": -1.56,
+      "max_drawdown_pct": -125.3
+    },
+    "test_trade_by_year": {
+      "2026": {
+        "n": 1391,
+        "long": 608,
+        "short": 783,
+        "wr": 41.8,
+        "pf": 0.88,
+        "avg_net": -0.073,
+        "sum_net": -102.2,
+        "worst": -1.56,
+        "max_drawdown_pct": -125.3
+      }
+    }
+  },
+  "rule_learner": {
+    "rules": [
+      {
+        "rule": "j1<=-0.5 + j5<=-0.5",
+        "side": "SHORT",
+        "train": {
+          "n": 152,
+          "wr": 43.4,
+          "pf": 1.5,
+          "avg": 0.353,
+          "sum": 53.7
+        }
+      },
+      {
+        "rule": "EARNINGS + j1<=-0.5",
+        "side": "SHORT",
+        "train": {
+          "n": 106,
+          "wr": 44.3,
+          "pf": 1.53,
+          "avg": 0.42,
+          "sum": 44.5
+        }
+      },
+      {
+        "rule": "j1<=-0.3 + j5<=-0.5",
+        "side": "SHORT",
+        "train": {
+          "n": 215,
+          "wr": 45.1,
+          "pf": 1.43,
+          "avg": 0.285,
+          "sum": 61.4
+        }
+      },
+      {
+        "rule": "j1<=-0.3",
+        "side": "SHORT",
+        "train": {
+          "n": 407,
+          "wr": 43.0,
+          "pf": 1.27,
+          "avg": 0.179,
+          "sum": 73.0
+        }
+      },
+      {
+        "rule": "GOVERNANCE + late>=14:00",
+        "side": "SHORT",
+        "train": {
+          "n": 97,
+          "wr": 44.3,
+          "pf": 1.52,
+          "avg": 0.341,
+          "sum": 33.1
+        }
+      },
+      {
+        "rule": "GOVERNANCE",
+        "side": "SHORT",
+        "train": {
+          "n": 268,
+          "wr": 41.8,
+          "pf": 1.25,
+          "avg": 0.163,
+          "sum": 43.8
+        }
+      },
+      {
+        "rule": "j1>=0.3 + late>=14:00",
+        "side": "SHORT",
+        "train": {
+          "n": 143,
+          "wr": 49.7,
+          "pf": 1.33,
+          "avg": 0.222,
+          "sum": 31.8
+        }
+      },
+      {
+        "rule": "j5>=0.5 + late>=14:00",
+        "side": "SHORT",
+        "train": {
+          "n": 179,
+          "wr": 48.0,
+          "pf": 1.3,
+          "avg": 0.197,
+          "sum": 35.2
+        }
+      }
+    ],
+    "val_trade": {
+      "n": 321,
+      "long": 0,
+      "short": 321,
+      "wr": 43.9,
+      "pf": 1.28,
+      "avg_net": 0.175,
+      "sum_net": 56.2,
+      "worst": -1.56,
+      "max_drawdown_pct": -23.8
+    },
+    "test_trade": {
+      "n": 818,
+      "long": 0,
+      "short": 818,
+      "wr": 43.4,
+      "pf": 1.05,
+      "avg_net": 0.035,
+      "sum_net": 28.6,
+      "worst": -1.56,
+      "max_drawdown_pct": -43.4
+    },
+    "test_trade_by_year": {
+      "2026": {
+        "n": 818,
+        "long": 0,
+        "short": 818,
+        "wr": 43.4,
+        "pf": 1.05,
+        "avg_net": 0.035,
+        "sum_net": 28.6,
+        "worst": -1.56,
+        "max_drawdown_pct": -43.4
+      }
+    }
+  },
+  "baseline_momentum_active": {
+    "val_trade": {
+      "n": 843,
+      "long": 456,
+      "short": 387,
+      "wr": 40.3,
+      "pf": 1.12,
+      "avg_net": 0.065,
+      "sum_net": 54.8,
+      "worst": -1.56,
+      "max_drawdown_pct": -28.4
+    },
+    "test_trade": {
+      "n": 2061,
+      "long": 1177,
+      "short": 884,
+      "wr": 40.3,
+      "pf": 1.0,
+      "avg_net": -0.0,
+      "sum_net": -1.0,
+      "worst": -1.56,
+      "max_drawdown_pct": -68.6
+    }
+  },
+  "test_all_active_long": {
+    "n": 2125,
+    "long": 2125,
+    "short": 0,
+    "wr": 38.6,
+    "pf": 1.0,
+    "avg_net": -0.001,
+    "sum_net": -2.5,
+    "worst": -1.56,
+    "max_drawdown_pct": -134.7
+  },
+  "seconds": 3.3,
+  "reference_rule_short_drop_rvol3": {
+    "val": {
+      "n": 89,
+      "long": 0,
+      "short": 89,
+      "wr": 40.4,
+      "pf": 1.34,
+      "avg_net": 0.246,
+      "sum_net": 21.9,
+      "worst": -1.56,
+      "max_drawdown_pct": -16.4
+    },
+    "test": {
+      "n": 205,
+      "long": 0,
+      "short": 205,
+      "wr": 40.0,
+      "pf": 1.29,
+      "avg_net": 0.21,
+      "sum_net": 43.0,
+      "worst": -1.56,
+      "max_drawdown_pct": -18.1
+    }
+  }
+}

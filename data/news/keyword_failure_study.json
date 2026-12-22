@@ -1,0 +1,145 @@
+[
+  {
+    "name": "CEO / CFO Resignation",
+    "n": 80,
+    "winRate": 28.5,
+    "ci": [
+      18.9,
+      38.1
+    ],
+    "day0Mean": -0.8,
+    "abnMean": -0.46,
+    "day1Mean": -1.35,
+    "t": -2.61
+  },
+  {
+    "name": "Regulatory Order / Notice / Penalty / GST",
+    "n": 42,
+    "winRate": 56.5,
+    "ci": [
+      42.2,
+      70.9
+    ],
+    "day0Mean": 0.37,
+    "abnMean": 0.22,
+    "day1Mean": 0.67,
+    "t": 1.14
+  },
+  {
+    "name": "Search / Raid / CBI / ED / IT Dept",
+    "n": 26,
+    "winRate": 50,
+    "ci": [
+      32.1,
+      67.9
+    ],
+    "day0Mean": 1.39,
+    "abnMean": 1.61,
+    "day1Mean": 1.94,
+    "t": 1.35
+  },
+  {
+    "name": "Credit Rating Downgrade",
+    "n": 4,
+    "winRate": 50,
+    "ci": [
+      15,
+      85
+    ],
+    "day0Mean": -2.61,
+    "abnMean": -2.56,
+    "day1Mean": -2.22,
+    "t": -0.82
+  },
+  {
+    "name": "Promoter Stake Sale / Block / Offer for Sale",
+    "n": 204,
+    "winRate": 46.2,
+    "ci": [
+      39.4,
+      52.9
+    ],
+    "day0Mean": -0.46,
+    "abnMean": -0.41,
+    "day1Mean": -0.46,
+    "t": -1.74
+  },
+  {
+    "name": "Lowest Bidder (L1) [NOT contract award]",
+    "n": 3,
+    "winRate": 42.7,
+    "ci": [
+      6.1,
+      79.2
+    ],
+    "day0Mean": -0.75,
+    "abnMean": 0.12,
+    "day1Mean": -1.51,
+    "t": -0.66
+  },
+  {
+    "name": "Board Meeting / Dividend / Split Notice",
+    "n": 405,
+    "winRate": 48.9,
+    "ci": [
+      44.1,
+      53.7
+    ],
+    "day0Mean": 0.3,
+    "abnMean": 0.32,
+    "day1Mean": 0.27,
+    "t": 1.89
+  },
+  {
+    "name": "Firm Contract / Order Award (Bags / Wins / Secured)",
+    "n": 1,
+    "winRate": 39.7,
+    "ci": [
+      0,
+      79.3
+    ],
+    "day0Mean": -1.82,
+    "abnMean": -1.47,
+    "day1Mean": -3.84,
+    "t": 0
+  },
+  {
+    "name": "Demerger / Scheme of Arrangement / Amalgamation",
+    "n": 336,
+    "winRate": 50.6,
+    "ci": [
+      45.3,
+      55.9
+    ],
+    "day0Mean": -0.36,
+    "abnMean": -0.54,
+    "day1Mean": -0.26,
+    "t": -0.96
+  },
+  {
+    "name": "USFDA / Regulatory Clearance / Inspection Zero Observations",
+    "n": 72,
+    "winRate": 55.3,
+    "ci": [
+      44.1,
+      66.5
+    ],
+    "day0Mean": 0.38,
+    "abnMean": 0.34,
+    "day1Mean": 0.55,
+    "t": 1.12
+  },
+  {
+    "name": "Quality Earnings: Margin / EBITDA Beat / Record High",
+    "n": 233,
+    "winRate": 58.2,
+    "ci": [
+      52,
+      64.5
+    ],
+    "day0Mean": 0.57,
+    "abnMean": 0.5,
+    "day1Mean": 0.66,
+    "t": 2.55
+  }
+]

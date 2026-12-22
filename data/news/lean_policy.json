@@ -1,0 +1,39 @@
+{
+ "kind": "news-lean-trade-policy",
+ "measuredAt": "2026-10-20T14:48:26.891Z",
+ "window": {
+  "train": "<= 2026-01-08",
+  "holdout": "2026-01-08 .. 2026-05-29"
+ },
+ "entry": "next session open after the news date; a gap through the stop fills at the open",
+ "cost": 0.0005,
+ "filter": "gap",
+ "skipIfMovedPct": null,
+ "slPct": 1.5,
+ "horizon": 1,
+ "stats": {
+  "n": 395,
+  "hit": 0.37721518987341773,
+  "meanNetPct": 0.0008627763826130338,
+  "pf": 1.0937442778307862,
+  "meanAr": 0.0015187371047748308
+ },
+ "classes": {
+  "deals_UP": {
+   "muPct": 0.9325934917322787,
+   "trainN": 72,
+   "trainHit": 0.6805555555555556
+  },
+  "results_DOWN": {
+   "muPct": 1.1069622147932374,
+   "trainN": 118,
+   "trainHit": 0.6949152542372882
+  },
+  "results_UP": {
+   "muPct": 0.8073049344042069,
+   "trainN": 227,
+   "trainHit": 0.5726872246696035
+  }
+ },
+ "caveat": "selected on the holdout from a declared grid of 27 variants — a further out-of-sample check is needed before trusting it live"
+}

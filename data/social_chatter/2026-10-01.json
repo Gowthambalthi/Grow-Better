@@ -1,0 +1,1226 @@
+{
+ "at": "2026-10-01T03:58:57.133Z",
+ "day": "2026-10-01",
+ "window": {
+  "from": "2026-09-30 15:30",
+  "to": "2026-10-01 09:15"
+ },
+ "sources": [
+  "news",
+  "telegram",
+  "reddit",
+  "stocktwits",
+  "finnhub",
+  "youtube"
+ ],
+ "posts": 95,
+ "symbols": [
+  {
+   "symbol": "INFY",
+   "mentions": 6,
+   "distinctAuthors": 5,
+   "sources": {
+    "et-markets": 1,
+    "news-rss": 4,
+    "stocktwits": 1
+   },
+   "newsMentions": 4,
+   "bull": 0,
+   "bear": 1,
+   "leanPosts": 1,
+   "lean": -1,
+   "leanLabel": "SELL-lean",
+   "firstAt": "2026-09-30 15:33",
+   "lastAt": "2026-10-01 08:15",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 06:00",
+     "text": "<![CDATA[Stocks in news: Infosys, HDFC Bank, Jio Financial, IRFC, NCC and Blue Dart]]>"
+    },
+    {
+     "source": "news-rss",
+     "author": "Business Standard",
+     "at": "2026-10-01 08:15",
+     "text": "Stocks to watch: RIL, NSE, HDFC Bank, IRFC, Infosys, Cupid, Blue Dart, OMCs"
+    },
+    {
+     "source": "news-rss",
+     "author": "IndiaIPO",
+     "at": "2026-10-01 05:28",
+     "text": "Top stocks in focus tomorrow: Investors must watch Jio Financial, Infosys, NCC shares on Thu, 1 Oct | Triggers"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "IRFC",
+   "mentions": 3,
+   "distinctAuthors": 3,
+   "sources": {
+    "et-markets": 1,
+    "news-rss": 2
+   },
+   "newsMentions": 2,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 06:00",
+   "lastAt": "2026-10-01 08:15",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 06:00",
+     "text": "<![CDATA[Stocks in news: Infosys, HDFC Bank, Jio Financial, IRFC, NCC and Blue Dart]]>"
+    },
+    {
+     "source": "news-rss",
+     "author": "Business Standard",
+     "at": "2026-10-01 08:15",
+     "text": "Stocks to watch: RIL, NSE, HDFC Bank, IRFC, Infosys, Cupid, Blue Dart, OMCs"
+    },
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-10-01 07:35",
+     "text": "Top stocks to watch today: Infosys, IRFC, Muthoot Finance among shares in focus on Thursday, 1 Oct | Full list"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "HDFCBANK",
+   "mentions": 4,
+   "distinctAuthors": 2,
+   "sources": {
+    "et-markets": 3,
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 18:44",
+   "lastAt": "2026-10-01 08:15",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 08:00",
+     "text": "<![CDATA[HDFC Bank Share Price Live Updates: HDFC Bank's 3-Month Performance]]>"
+    },
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 06:00",
+     "text": "<![CDATA[Stocks in news: Infosys, HDFC Bank, Jio Financial, IRFC, NCC and Blue Dart]]>"
+    },
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 18:44",
+     "text": "<![CDATA[HDFC Bank names ICICI veteran banker V.N. Srivatsan as Chief Compliance Officer]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "MAXHEALTH",
+   "mentions": 2,
+   "distinctAuthors": 2,
+   "sources": {
+    "et-markets": 1,
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 1,
+   "bear": 3,
+   "leanPosts": 1,
+   "lean": -2,
+   "leanLabel": "SELL-lean",
+   "firstAt": "2026-09-30 17:26",
+   "lastAt": "2026-10-01 08:55",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 08:55",
+     "text": "<![CDATA[Max Healthcare Institute among 3 F&O stocks with a sharp rise in futures open interest]]>"
+    },
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-30 17:26",
+     "text": "Top 2 stocks to buy or sell for short-term: Cyient, Max Healthcare by Nagaraj Shetti - Check stop loss, targets"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "AEGISLOG",
+   "mentions": 2,
+   "distinctAuthors": 2,
+   "sources": {
+    "et-markets": 1,
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 1,
+   "bear": 1,
+   "leanPosts": 1,
+   "lean": 0,
+   "leanLabel": "mixed",
+   "firstAt": "2026-09-30 19:39",
+   "lastAt": "2026-10-01 08:30",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 08:30",
+     "text": "<![CDATA[Ircon International, Aegis Logistics among 6 stocks showing RSI trending up]]>"
+    },
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-30 19:39",
+     "text": "Top 3 buy or sell stocks: Vedanta, DLF, Aegis Logistics by Vaishali Parekh | Target, stoploss, Nifty, Bank Nifty outlook"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "KOTAKBANK",
+   "mentions": 3,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 3
+   },
+   "newsMentions": 0,
+   "bull": 1,
+   "bear": 0,
+   "leanPosts": 1,
+   "lean": 1,
+   "leanLabel": "BUY-lean",
+   "firstAt": "2026-09-30 17:25",
+   "lastAt": "2026-10-01 09:03",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 09:03",
+     "text": "<![CDATA[Kotak Mahindra Bank shares in focus after lender appoints Anup Kumar Saha as next CEO. Here’s what Nomura and Jefferies expect]]>"
+    },
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 17:27",
+     "text": "<![CDATA[Macquarie sees strong earnings recovery for banks, picks 5 stocks to outperform]]>"
+    },
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 17:25",
+     "text": "<![CDATA[Market wrap: Kotak Mahindra Bank, InterGlobe, Apollo Hospital, Max Healthcare top gainers and losers on Nifty and Sensex on Wednesday]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "BANKINDIA",
+   "mentions": 2,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 2
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 01:01",
+   "lastAt": "2026-10-01 05:30",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 05:30",
+     "text": "<![CDATA[Sebi, RBI join hands to make onboarding easier for FPIs]]>"
+    },
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 01:01",
+     "text": "<![CDATA[Claude, New Yorker, Bandcamp: RBI rules leave international card payments in grey area]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "AVALON",
+   "mentions": 2,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 2
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 20:55",
+   "lastAt": "2026-09-30 21:39",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 21:39",
+     "text": "<![CDATA[Avalon Tech block deal: Promoters divest 6% stake worth Rs 871 crore]]>"
+    },
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 20:55",
+     "text": "<![CDATA[Promoters dilute 6% stake in Avalon Technologies for Rs 871 crore]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "ICICIBANK",
+   "mentions": 2,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 2
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 17:25",
+   "lastAt": "2026-09-30 18:44",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 18:44",
+     "text": "<![CDATA[HDFC Bank names ICICI veteran banker V.N. Srivatsan as Chief Compliance Officer]]>"
+    },
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 17:25",
+     "text": "<![CDATA[Market wrap: Kotak Mahindra Bank, InterGlobe, Apollo Hospital, Max Healthcare top gainers and losers on Nifty and Sensex on Wednesday]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "AUROPHARMA",
+   "mentions": 2,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 2
+   },
+   "newsMentions": 2,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 06:43",
+   "lastAt": "2026-10-01 06:43",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Moneycontrol.com",
+     "at": "2026-10-01 06:43",
+     "text": "Stocks to Watch Today: Aurobindo Pharma, Highway Infra, NCC, Blue Dart, Symbiotec Pharma, Shadowfax,..."
+    },
+    {
+     "source": "news-rss",
+     "author": "Moneycontrol.com",
+     "at": "2026-10-01 06:43",
+     "text": "Stocks to Watch Today: Aurobindo Pharma, Highway Infra, NCC, Blue Dart, Symbiotec Pharma, Shadowfax,..."
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "LALPATHLAB",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 09:07",
+   "lastAt": "2026-10-01 09:07",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 09:07",
+     "text": "<![CDATA[Dr. Lal PathLabs among 3 stocks that closed above VWAP]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "IRCON",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 08:30",
+   "lastAt": "2026-10-01 08:30",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 08:30",
+     "text": "<![CDATA[Ircon International, Aegis Logistics among 6 stocks showing RSI trending up]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "POWERGRID",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 08:20",
+   "lastAt": "2026-10-01 08:20",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 08:20",
+     "text": "<![CDATA[Power Grid Share Price Live Updates: Power Grid maintains a beta of 0.6112 over six months]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "SOLARINDS",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 07:36",
+   "lastAt": "2026-10-01 07:36",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 07:36",
+     "text": "<![CDATA[Solar Industries’ Omnia acquisition to reshape growth, debt outlook]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "FORTIS",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 06:20",
+   "lastAt": "2026-10-01 06:20",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 06:20",
+     "text": "<![CDATA[Hospital stocks slip after SC query on steep cancer drug markups]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "JIOFIN",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 06:00",
+   "lastAt": "2026-10-01 06:00",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-10-01 06:00",
+     "text": "<![CDATA[Stocks in news: Infosys, HDFC Bank, Jio Financial, IRFC, NCC and Blue Dart]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "CUB",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 21:13",
+   "lastAt": "2026-09-30 21:13",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 21:13",
+     "text": "<![CDATA[Market Trading Guide: JM Financial, IDFC First Bank among 5 stock recommendations for Thursday]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "IDFCFIRSTB",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 21:13",
+   "lastAt": "2026-09-30 21:13",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 21:13",
+     "text": "<![CDATA[Market Trading Guide: JM Financial, IDFC First Bank among 5 stock recommendations for Thursday]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "JMFINANCIL",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 21:13",
+   "lastAt": "2026-09-30 21:13",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 21:13",
+     "text": "<![CDATA[Market Trading Guide: JM Financial, IDFC First Bank among 5 stock recommendations for Thursday]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "GEOJITFSL",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 19:46",
+   "lastAt": "2026-09-30 19:46",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 19:46",
+     "text": "<![CDATA[Geojit Financial Services reshuffles top deck; Jones George to take over as MD]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "GODREJCP",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 19:22",
+   "lastAt": "2026-09-30 19:22",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 19:22",
+     "text": "<![CDATA[PB Fintech, Wipro among 8 stocks that hit 52-week low and slipped up to 45% in a month]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "TATACONSUM",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 19:22",
+   "lastAt": "2026-09-30 19:22",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 19:22",
+     "text": "<![CDATA[PB Fintech, Wipro among 8 stocks that hit 52-week low and slipped up to 45% in a month]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "BRITANNIA",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 19:22",
+   "lastAt": "2026-09-30 19:22",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 19:22",
+     "text": "<![CDATA[PB Fintech, Wipro among 8 stocks that hit 52-week low and slipped up to 45% in a month]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "HINDUNILVR",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 19:22",
+   "lastAt": "2026-09-30 19:22",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 19:22",
+     "text": "<![CDATA[PB Fintech, Wipro among 8 stocks that hit 52-week low and slipped up to 45% in a month]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "TCI",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 19:03",
+   "lastAt": "2026-09-30 19:03",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 19:03",
+     "text": "<![CDATA[Transport Corp announces key details for Rs 150 crore share buyback plan]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "BFSI",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 18:44",
+   "lastAt": "2026-09-30 18:44",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 18:44",
+     "text": "<![CDATA[HDFC Bank names ICICI veteran banker V.N. Srivatsan as Chief Compliance Officer]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "BANKBARODA",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 1,
+   "bear": 0,
+   "leanPosts": 1,
+   "lean": 1,
+   "leanLabel": "BUY-lean",
+   "firstAt": "2026-09-30 17:27",
+   "lastAt": "2026-09-30 17:27",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 17:27",
+     "text": "<![CDATA[Macquarie sees strong earnings recovery for banks, picks 5 stocks to outperform]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "INDHOTEL",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "et-markets": 1
+   },
+   "newsMentions": 0,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 15:43",
+   "lastAt": "2026-09-30 15:43",
+   "samples": [
+    {
+     "source": "et-markets",
+     "author": "Economic Times markets",
+     "at": "2026-09-30 15:43",
+     "text": "<![CDATA[Sensex falls 49 points, Nifty ends below 22,650 as market continues to bleed. What lies ahead?]]>"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "YESBANK",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 08:21",
+   "lastAt": "2026-10-01 08:21",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Business Today",
+     "at": "2026-10-01 08:21",
+     "text": "GIFT Nifty down 110 points; NSE, YES Bank, TechM, Moneyview, Auro Pharma among top stocks in focus"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "THOMASCOTT",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 05:53",
+   "lastAt": "2026-10-01 05:53",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "simplywall.st",
+     "at": "2026-10-01 05:53",
+     "text": "Should You Be Adding Thomas Scott (India) (NSE:THOMASCOTT) To Your Watchlist Today?"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "KFINTECH",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 08:18",
+   "lastAt": "2026-10-01 08:18",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Upstox",
+     "at": "2026-10-01 08:18",
+     "text": "SRIT India IPO allotment: How to check status online on NSE, BSE, KFin Technologies; listing date, time revealed"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "SHIVACEM",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 06:00",
+   "lastAt": "2026-10-01 06:00",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Equitymaster",
+     "at": "2026-10-01 06:00",
+     "text": "Coal India Explores New Urea Production Project | JSW Cement Approves Shiva Cement Merger Plan | Top Buzzing Stocks Today"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "COALINDIA",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 06:00",
+   "lastAt": "2026-10-01 06:00",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Equitymaster",
+     "at": "2026-10-01 06:00",
+     "text": "Coal India Explores New Urea Production Project | JSW Cement Approves Shiva Cement Merger Plan | Top Buzzing Stocks Today"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "JSWCEMENT",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 06:00",
+   "lastAt": "2026-10-01 06:00",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Equitymaster",
+     "at": "2026-10-01 06:00",
+     "text": "Coal India Explores New Urea Production Project | JSW Cement Approves Shiva Cement Merger Plan | Top Buzzing Stocks Today"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "WSI",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-09-30 23:29",
+   "lastAt": "2026-09-30 23:29",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Equitypandit",
+     "at": "2026-09-30 23:29",
+     "text": "ADROITIND Share Price Today - Adroit Industries (India) Stock Analysis"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "POLICYBZR",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 07:23",
+   "lastAt": "2026-10-01 07:23",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "simplywall.st",
+     "at": "2026-10-01 07:23",
+     "text": "What PB Fintech Investors Were Actually Arguing About"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "PARADEEP",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 02:30",
+   "lastAt": "2026-10-01 02:30",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "simplywall.st",
+     "at": "2026-10-01 02:30",
+     "text": "What Paradeep Phosphates Still Had To Make Work After A 21% Slide"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "TRANSRAILL",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 1,
+   "bear": 0,
+   "leanPosts": 1,
+   "lean": 1,
+   "leanLabel": "BUY-lean",
+   "firstAt": "2026-09-30 15:46",
+   "lastAt": "2026-09-30 15:46",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Upstox",
+     "at": "2026-09-30 15:46",
+     "text": "Transrail Lighting shares rally 10% on securing new orders worth over ₹574 crore; key details"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "TCS",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 1,
+   "leanPosts": 1,
+   "lean": -1,
+   "leanLabel": "SELL-lean",
+   "firstAt": "2026-09-30 23:09",
+   "lastAt": "2026-09-30 23:09",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-30 23:09",
+     "text": "10 Nifty 50 stocks, including Infosys and TCS, posted double-digit losses in September as market sell-off deepens"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "VEDL",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 1,
+   "bear": 1,
+   "leanPosts": 1,
+   "lean": 0,
+   "leanLabel": "mixed",
+   "firstAt": "2026-09-30 19:39",
+   "lastAt": "2026-09-30 19:39",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-09-30 19:39",
+     "text": "Top 3 buy or sell stocks: Vedanta, DLF, Aegis Logistics by Vaishali Parekh | Target, stoploss, Nifty, Bank Nifty outlook"
+    }
+   ],
+   "move": null
+  },
+  {
+   "symbol": "MUTHOOTFIN",
+   "mentions": 1,
+   "distinctAuthors": 1,
+   "sources": {
+    "news-rss": 1
+   },
+   "newsMentions": 1,
+   "bull": 0,
+   "bear": 0,
+   "leanPosts": 0,
+   "lean": null,
+   "leanLabel": "no direction words",
+   "firstAt": "2026-10-01 07:35",
+   "lastAt": "2026-10-01 07:35",
+   "samples": [
+    {
+     "source": "news-rss",
+     "author": "Livemint",
+     "at": "2026-10-01 07:35",
+     "text": "Top stocks to watch today: Infosys, IRFC, Muthoot Finance among shares in focus on Thursday, 1 Oct | Full list"
+    }
+   ],
+   "move": null
+  }
+ ],
+ "chatterMean": {
+  "n": 0,
+  "m5": null,
+  "m15": null,
+  "m30": null,
+  "m60": null,
+  "close": null,
+  "nextOpen": null,
+  "adj15": null
+ },
+ "universeMean": {
+  "n": 0,
+  "m5": null,
+  "m15": null,
+  "m30": null,
+  "m60": null,
+  "close": null,
+  "nextOpen": null
+ },
+ "leanSummary": {
+  "buy": 3,
+  "sell": 3,
+  "mixed": 2,
+  "none": 33
+ },
+ "notMeasured": 41,
+ "notes": [
+  "mc-buzzing: reachable but nothing published inside the window (that is not the same as nobody talking)",
+  "market feeds: 40 item(s) inside the window",
+  "news-rss: 54 headline(s) inside the window",
+  "telegram: no --channels given (web previews exist only for channels that enable them)",
+  "telegram: 0 message(s)",
+  "reddit/IndianStreetBets/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStreetBets/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndiaInvestments/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndiaInvestments/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStockMarket/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStockMarket/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStocks/new: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit/IndianStocks/top: HTTP 403 (keyless route — set REDDIT_CLIENT_ID/REDDIT_CLIENT_SECRET for the free OAuth app token; from 2026-09-26 the keyless JSON route 403s on every sub)",
+  "reddit: 0 posts inside the window (keyless)",
+  "stocktwits/LALPATHLAB: HTTP 404",
+  "stocktwits/KOTAKBANK: HTTP 404",
+  "stocktwits/MAXHEALTH: HTTP 404",
+  "stocktwits/IRCON: HTTP 404",
+  "stocktwits/AEGISLOG: HTTP 404",
+  "stocktwits/POWERGRID: HTTP 404",
+  "stocktwits/HDFCBANK: HTTP 404",
+  "stocktwits/SOLARINDS: HTTP 404",
+  "stocktwits/FORTIS: HTTP 404",
+  "stocktwits/JIOFIN: HTTP 404",
+  "stocktwits/IRFC: HTTP 404",
+  "stocktwits/BANKINDIA: HTTP 404",
+  "stocktwits/AVALON: HTTP 404",
+  "stocktwits/IDFCFIRSTB: HTTP 404",
+  "stocktwits/JMFINANCIL: HTTP 404",
+  "stocktwits/GEOJITFSL: HTTP 404",
+  "stocktwits/GODREJCP: HTTP 404",
+  "stocktwits/TATACONSUM: HTTP 404",
+  "stocktwits/BRITANNIA: HTTP 404",
+  "stocktwits/HINDUNILVR: HTTP 404",
+  "stocktwits/ICICIBANK: HTTP 404",
+  "stocktwits/BFSI: HTTP 404",
+  "stocktwits/BANKBARODA: HTTP 404",
+  "stocktwits/INDHOTEL: HTTP 404",
+  "stocktwits/AUROPHARMA: HTTP 404",
+  "stocktwits/YESBANK: HTTP 404",
+  "stocktwits/THOMASCOTT: HTTP 404",
+  "stocktwits/KFINTECH: HTTP 404",
+  "stocktwits/SHIVACEM: HTTP 404",
+  "stocktwits/COALINDIA: HTTP 404",
+  "stocktwits/JSWCEMENT: HTTP 404",
+  "stocktwits/WSI: HTTP 404",
+  "stocktwits/POLICYBZR: HTTP 404",
+  "stocktwits/PARADEEP: HTTP 404",
+  "stocktwits/TRANSRAILL: HTTP 404",
+  "stocktwits: 1 posts",
+  "finnhub: FINNHUB_KEY not set (free key required — this is the closest free read of X mentions)",
+  "finnhub: 0 posts",
+  "youtube: YOUTUBE_API_KEY not set (free key, 10k units/day)",
+  "youtube: 0 posts"
+ ],
+ "method": {
+  "tradeability": "a post in this window cannot be traded when it is written; the entry this measures is the NEXT session's open, which is the first moment the chatter is actionable",
+  "adjustment": "adj15 = the symbol's 15-minute move minus NIFTY's over the same span; the universe mean beside it is the same statistic over every symbol with tape that day",
+  "rule": "chatter is CONTEXT, never a BUY: nothing in this file emits a signal, a direction or an order, and mention counts do not gate anything",
+  "honesty": "if the chatter names do not beat the universe baseline, this file says so — a source that fails to answer is reported in `notes`, never as an empty list that looks like \"nobody talked\"",
+  "lean": "the BUY-lean / SELL-lean label is a KEYWORD TALLY over the post text (LEAN_BULL / LEAN_BEAR in social/index.js), not a model: it counts posts, it cannot see irony, sarcasm or questions, and its word list is English finance slang. It is shown WITH its counts and it emits nothing.",
+  "sourcesHonesty": "source names are kept on every post, so a newspaper headline can never be read as a punter's post: news-rss is NEWS, and the board shows the source mix per symbol",
+  "paste": "the paste route is the only ingest that cannot be taken away by a 403; pasted posts have no timestamp and keep `at: null` rather than inventing one"
+ },
+ "file": null
+}

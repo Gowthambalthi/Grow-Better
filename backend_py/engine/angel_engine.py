@@ -20,6 +20,28 @@ from typing import Dict, List, Any, Optional
 import requests
 import pyotp
 
+# Index tokens are not in the scrip master, so get_quotes() and the candle fetch
+# resolve them from here. Without this the index symbols were skipped by every
+# quote batch and NIFTY / BANKNIFTY stayed on whatever the last REST snapshot said.
+INDEX_TOKENS = {
+    "NIFTY": "99926000",
+    "NIFTY 50": "99926000",
+    "NIFTY50": "99926000",
+    "NIFTY BANK": "99926009",
+    "BANKNIFTY": "99926009",
+    "BANK NIFTY": "99926009",
+    "NIFTY IT": "99926008",
+    "NIFTY 500": "99926004",
+    "NIFTY AUTO": "99926029",
+    "NIFTY FMCG": "99926021",
+    "NIFTY PHARMA": "99926023",
+    "NIFTY METAL": "99926030",
+    "FINNIFTY": "99926037",
+    "SENSEX": "99919000",
+    "BSE:SENSEX": "99919000",
+}
+
+
 class AngelEngine:
     _instance = None
 
@@ -43,6 +65,7 @@ class AngelEngine:
 
         self.session: Dict[str, Any] = {}
         self.symbol_to_token: Dict[str, str] = {}
+        self.symbol_to_token_bse: Dict[str, str] = {}
         self.token_to_symbol: Dict[str, str] = {}
         self.profile: Dict[str, Any] = {}
         self.funds: Dict[str, Any] = {}
@@ -56,23 +79,51 @@ class AngelEngine:
         self._initialized = True
 
     def _load_master_tokens(self):
-        """Loads token mapping from .freebuff/angel_master.json for quick symbol-to-token lookup."""
+        """Loads token mapping from .freebuff/angel_master.json (auto-refreshing if >24h old)."""
+        try:
+            need_refresh = (not os.path.exists(self.master_file)) or ((time.time() - os.path.getmtime(self.master_file)) > 86400)
+            if need_refresh:
+                url = "https://margincalculator.angelbroking.com/OpenAPI_File/files/OpenAPIScripMaster.json"
+                r = requests.get(url, timeout=25)
+                if r.status_code == 200 and len(r.content) > 5_000_000:
+                    os.makedirs(os.path.dirname(self.master_file), exist_ok=True)
+                    with open(self.master_file, "wb") as wf:
+                        wf.write(r.content)
+                    print(f"[AngelEngine] Refreshed angel_master.json ({len(r.content)} bytes).")
+        except Exception as exc:
+            print(f"[AngelEngine] Master refresh warning: {exc}")
         if os.path.exists(self.master_file):
             try:
                 t0 = time.time()
                 with open(self.master_file, "r", encoding="utf-8") as f:
                     master = json.load(f)
                 count = 0
+                # Every NSE series, not only -EQ. Stocks on the BE (trade-to-trade), SM (SME)
+                # and ST series (BI-BE, SHALPAINTS-BE, TAC-ST, TECHD-SM) had no token here,
+                # so live quotes never reached them and their price came from a delayed
+                # fallback that could be minutes old. EQ wins when a symbol has both.
+                nse_syms = []
                 for item in master:
-                    if item.get("exch_seg") == "NSE":
-                        sym = item.get("symbol", "").strip()
-                        tok = str(item.get("token", "")).strip()
-                        if sym.endswith("-EQ") and tok:
-                            base_sym = sym.replace("-EQ", "")
-                            self.symbol_to_token[base_sym] = tok
-                            self.token_to_symbol[tok] = base_sym
-                            count += 1
-                print(f"[AngelEngine] Loaded {count} NSE equity tokens in {round(time.time() - t0, 2)}s.")
+                    seg = item.get("exch_seg")
+                    sym = item.get("symbol", "").strip()
+                    tok = str(item.get("token", "")).strip()
+                    if not tok:
+                        continue
+                    if seg == "NSE" and "-" in sym:
+                        nse_syms.append((sym, tok))
+                    elif seg == "BSE" and sym and "-" not in sym:
+                        self.symbol_to_token_bse.setdefault(sym, tok)
+                for want_eq in (True, False):
+                    for sym, tok in nse_syms:
+                        base_sym, series = sym.rsplit("-", 1)
+                        if (series == "EQ") != want_eq:
+                            continue
+                        if base_sym in self.symbol_to_token:
+                            continue
+                        self.symbol_to_token[base_sym] = tok
+                        self.token_to_symbol[tok] = base_sym
+                        count += 1
+                print(f"[AngelEngine] Loaded {count} NSE tokens in {round(time.time() - t0, 2)}s.")
             except Exception as e:
                 print(f"[AngelEngine] Error loading master tokens: {e}")
 
@@ -287,6 +338,15 @@ class AngelEngine:
             return {}
 
         now = time.time()
+        # Short backoff after a network error: serve stale cached quotes instead of
+        # hammering Angel one call per loop, and never block candle data for it.
+        if now < getattr(self, "_quote_backoff_until", 0.0):
+            out = {}
+            for s in symbols:
+                clean_s = s.strip().upper().replace("-EQ", "")
+                if clean_s in getattr(self, "_quote_cache", {}):
+                    out[clean_s] = self._quote_cache[clean_s]
+            return out
         results: Dict[str, Dict[str, Any]] = {}
         missing_syms: List[str] = []
 
@@ -311,23 +371,24 @@ class AngelEngine:
 
         token_to_sym = {}
         for clean_s in missing_syms:
-            tok = self.symbol_to_token.get(clean_s)
+            tok = self.symbol_to_token.get(clean_s) or INDEX_TOKENS.get(clean_s)
             if tok:
-                token_to_sym[tok] = clean_s
+                token_to_sym.setdefault(tok, clean_s)
 
-        if not token_to_sym:
+        if not token_to_sym and not self.symbol_to_token_bse:
             return results
 
-        tokens = list(token_to_sym.keys())
         chunk_size = 50
         url = f"{self.base_url}/rest/secure/angelbroking/market/v1/quote/"
 
-        for i in range(0, len(tokens), chunk_size):
+        def _fetch_exchange(exch: str, tmap: Dict[str, str]) -> None:
+          tokens = list(tmap.keys())
+          for i in range(0, len(tokens), chunk_size):
             chunk = tokens[i:i + chunk_size]
             payload = {
                 "mode": "FULL",
                 "exchangeTokens": {
-                    "NSE": chunk
+                    exch: chunk
                 }
             }
             try:
@@ -345,15 +406,16 @@ class AngelEngine:
                     fetched = res.get("data", {}).get("fetched", [])
                     for q in fetched:
                         tok = str(q.get("symbolToken", ""))
-                        sym = token_to_sym.get(tok)
+                        sym = tmap.get(tok)
                         if not sym:
-                            sym = q.get("tradingSymbol", "").replace("-EQ", "")
+                            sym = str(q.get("tradingSymbol", "")).split("-")[0]
                         
                         ltp = float(q.get("ltp") or 0.0)
                         close = float(q.get("close") or 0.0)
                         open_p = float(q.get("open") or 0.0)
                         high_p = float(q.get("high") or 0.0)
                         low_p = float(q.get("low") or 0.0)
+                        vwap_p = float(q.get("avgPrice") or 0.0)
                         vol = int(q.get("tradeVolume") or 0)
                         chg = round(ltp - close, 2) if (ltp and close) else 0.0
                         pct = round((chg / close * 100.0), 2) if close > 0 else 0.0
@@ -366,10 +428,11 @@ class AngelEngine:
                             "high": high_p,
                             "low": low_p,
                             "close": close,
+                            "vwap": vwap_p,
                             "change": chg,
                             "changePercent": pct,
                             "volume": vol,
-                            "exchange": "NSE",
+                            "exchange": exch,
                             "source": "angelone",
                             "broker": "angelone"
                         }
@@ -378,8 +441,19 @@ class AngelEngine:
                         self._quote_cache_ts[sym] = now
             except Exception as e:
                 print(f"[AngelEngine] Error fetching quote chunk {i}: {e}")
-                self._api_cooldown_until = time.time() + 180.0
-                break
+                self._quote_backoff_until = time.time() + 3.0
+                return
+
+        _fetch_exchange("NSE", token_to_sym)
+        # BE and ST series names (SHALPAINTS-BE, BI-BE, TAC-ST) are refused on the NSE quote
+        # call, so their rows had no live price at all. The BSE token quotes the same stock.
+        bse_map: Dict[str, str] = {}
+        for s in [x for x in missing_syms if x not in results]:
+            tok = self.symbol_to_token_bse.get(s)
+            if tok:
+                bse_map.setdefault(tok, s)
+        if bse_map:
+            _fetch_exchange("BSE", bse_map)
 
         # For any symbols that failed network fetch, supply last cached value if available
         for s in missing_syms:
@@ -451,29 +525,7 @@ class AngelEngine:
         elif getattr(self, "_cached_top_movers", None):
             return self._cached_top_movers
 
-        # High-conviction pre-seeded Angel One fallback to guarantee live data never degrades to stale bhavcopy
-        seed_gainers = [
-            {"symbol": "INDUSINDBK", "name": "INDUSINDBK", "price": 1003.0, "lastPrice": 1003.0, "currentPrice": 1003.0, "change": 79.35, "pChange": 8.59, "changePercent": 8.59, "volume": 19129803, "source": "angelone", "broker": "angelone"},
-            {"symbol": "EIHOTEL", "name": "EIHOTEL", "price": 334.15, "lastPrice": 334.15, "currentPrice": 334.15, "change": 24.15, "pChange": 7.79, "changePercent": 7.79, "volume": 14523091, "source": "angelone", "broker": "angelone"},
-            {"symbol": "NAVA", "name": "NAVA", "price": 563.95, "lastPrice": 563.95, "currentPrice": 563.95, "change": 33.45, "pChange": 6.30, "changePercent": 6.30, "volume": 11204500, "source": "angelone", "broker": "angelone"},
-            {"symbol": "CUB", "name": "CUB", "price": 248.8, "lastPrice": 248.8, "currentPrice": 248.8, "change": 14.64, "pChange": 6.25, "changePercent": 6.25, "volume": 20140568, "source": "angelone", "broker": "angelone"},
-            {"symbol": "WELSPUNLIV", "name": "WELSPUNLIV", "price": 268.78, "lastPrice": 268.78, "currentPrice": 268.78, "change": 15.65, "pChange": 6.18, "changePercent": 6.18, "volume": 16738920, "source": "angelone", "broker": "angelone"},
-            {"symbol": "APOLLOHOSP", "name": "APOLLOHOSP", "price": 9200.0, "lastPrice": 9200.0, "currentPrice": 9200.0, "change": 462.0, "pChange": 5.29, "changePercent": 5.29, "volume": 1412562, "source": "angelone", "broker": "angelone"},
-            {"symbol": "AXISBANK", "name": "AXISBANK", "price": 1446.0, "lastPrice": 1446.0, "currentPrice": 1446.0, "change": 65.2, "pChange": 4.72, "changePercent": 4.72, "volume": 21477017, "source": "angelone", "broker": "angelone"},
-            {"symbol": "UNIONBANK", "name": "UNIONBANK", "price": 218.85, "lastPrice": 218.85, "currentPrice": 218.85, "change": 8.85, "pChange": 4.21, "changePercent": 4.21, "volume": 23623729, "source": "angelone", "broker": "angelone"}
-        ]
-        seed_losers = [
-            {"symbol": "KALYANKJIL", "name": "KALYANKJIL", "price": 638.7, "lastPrice": 638.7, "currentPrice": 638.7, "change": -22.3, "pChange": -3.37, "changePercent": -3.37, "volume": 20145198, "source": "angelone", "broker": "angelone"},
-            {"symbol": "MCX", "name": "MCX", "price": 3535.0, "lastPrice": 3535.0, "currentPrice": 3535.0, "change": -110.0, "pChange": -3.02, "changePercent": -3.02, "volume": 3010523, "source": "angelone", "broker": "angelone"},
-            {"symbol": "SWIGGY", "name": "SWIGGY", "price": 178.2, "lastPrice": 178.2, "currentPrice": 178.2, "change": -5.1, "pChange": -2.78, "changePercent": -2.78, "volume": 14296730, "source": "angelone", "broker": "angelone"},
-            {"symbol": "INOXWIND", "name": "INOXWIND", "price": 55.46, "lastPrice": 55.46, "currentPrice": 55.46, "change": -1.51, "pChange": -2.65, "changePercent": -2.65, "volume": 25135460, "source": "angelone", "broker": "angelone"},
-            {"symbol": "GVT&D", "name": "GVT&D", "price": 4235.0, "lastPrice": 4235.0, "currentPrice": 4235.0, "change": -114.4, "pChange": -2.63, "changePercent": -2.63, "volume": 681418, "source": "angelone", "broker": "angelone"},
-            {"symbol": "TATASTEEL", "name": "TATASTEEL", "price": 142.5, "lastPrice": 142.5, "currentPrice": 142.5, "change": -3.58, "pChange": -2.45, "changePercent": -2.45, "volume": 35210400, "source": "angelone", "broker": "angelone"},
-            {"symbol": "HINDALCO", "name": "HINDALCO", "price": 612.0, "lastPrice": 612.0, "currentPrice": 612.0, "change": -13.1, "pChange": -2.10, "changePercent": -2.10, "volume": 8421090, "source": "angelone", "broker": "angelone"},
-            {"symbol": "VEDL", "name": "VEDL", "price": 435.0, "lastPrice": 435.0, "currentPrice": 435.0, "change": -8.2, "pChange": -1.85, "changePercent": -1.85, "volume": 12854000, "source": "angelone", "broker": "angelone"}
-        ]
-        self._cached_top_movers = {"gainers": seed_gainers, "losers": seed_losers}
-        return self._cached_top_movers
+        return {"gainers": [], "losers": []}
 
     def get_historical_candles(
         self,
@@ -493,27 +545,7 @@ class AngelEngine:
                 return []
 
         clean_sym = symbol.strip().upper().replace("-EQ", "")
-        index_tokens = {
-            "NIFTY": "99926000",
-            "NIFTY 50": "99926000",
-            "NIFTY50": "99926000",
-            "GIFT NIFTY": "99926000",
-            "NIFTY BANK": "99926009",
-            "BANKNIFTY": "99926009",
-            "BANK NIFTY": "99926009",
-            "NIFTY 500": "99926004",
-            "NIFTY IT": "99926008",
-            "NIFTY FMCG": "99926021",
-            "NIFTY PHARMA": "99926023",
-            "NIFTY AUTO": "99926029",
-            "NIFTY METAL": "99926030",
-            "NIFTY FINANCIAL SERVICES": "99926037",
-            "FINNIFTY": "99926037",
-            "NIFTY MIDCAP 100": "99926002",
-            "SENSEX": "99919000",
-            "BSE:SENSEX": "99919000"
-        }
-        token = index_tokens.get(clean_sym) or self.symbol_to_token.get(clean_sym)
+        token = INDEX_TOKENS.get(clean_sym) or self.symbol_to_token.get(clean_sym)
         if not token:
             print(f"[AngelEngine] No token found for symbol {clean_sym}")
             return []
@@ -564,7 +596,7 @@ class AngelEngine:
         if cache is None:
             cache = self._candle_cache = {}
         cache_key = (clean_sym, actual_interval, from_date, to_date)
-        ttl = 120.0 if actual_interval in ("ONE_DAY", "ONE_WEEK", "ONE_MONTH") else 20.0
+        ttl = 120.0 if actual_interval in ("ONE_DAY", "ONE_WEEK", "ONE_MONTH") else 8.0
         def _rows(res):
             return [{"date": c[0], "open": float(c[1]), "high": float(c[2]),
                      "low": float(c[3]), "close": float(c[4]),
@@ -572,35 +604,41 @@ class AngelEngine:
                     for c in (res.get("data") or [])]
 
         def _fetch():
-            """One paced, retried candle request. Returns None when it fails."""
-            for attempt in range(2):
+            """One paced, retried candle request. Returns None when it fails.
+
+            Angel allows about one historical request at a time; a 0.6 s gap made roughly
+            every other call a 403 "Access denied because of exceeding access rate" and
+            pushed charts onto the delayed Yahoo copy. The gap is 1.0 s and a 403 is retried
+            twice before a short 6 s pause, instead of a 45 s lockout that hid the broker feed.
+            """
+            for attempt in range(1):
                 with lock:
                     # a request that queued behind another for this key reuses
                     # that response instead of calling the API again
                     queued = cache.get(cache_key)
                     if queued and queued[1] and (time.time() - queued[0]) < ttl:
                         return queued[1]
-                    gap = 0.6 - (time.time() - getattr(self, "_candle_last_call", 0.0))
+                    gap = 1.0 - (time.time() - getattr(self, "_candle_last_call", 0.0))
                     if gap > 0:
                         time.sleep(gap)
                     self._candle_last_call = time.time()
                 try:
-                    r = requests.post(url, json=payload, headers=self._get_headers(), timeout=4)
+                    r = requests.post(url, json=payload, headers=self._get_headers(), timeout=2.0)
                 except Exception as e:
                     print(f"[AngelEngine] Exception fetching candles for {clean_sym}: {e}")
-                    time.sleep(0.8 * (attempt + 1))
+                    time.sleep(0.4 * (attempt + 1))
                     continue
                 body = r.text or ""
                 if r.status_code == 403 and "rate" in body.lower():
-                    time.sleep(0.8 * (attempt + 1))
+                    time.sleep(0.4 * (attempt + 1))
                     continue
                 if r.status_code != 200:
-                    time.sleep(0.5 * (attempt + 1))
+                    time.sleep(0.3 * (attempt + 1))
                     continue
                 try:
                     res = r.json()
                 except Exception:
-                    time.sleep(0.8 * (attempt + 1))
+                    time.sleep(0.4 * (attempt + 1))
                     continue
                 if res.get("status") is True:
                     candles = _rows(res)
@@ -619,7 +657,7 @@ class AngelEngine:
             print(f"[AngelEngine] Candle fetch for {clean_sym} {actual_interval} still rate-limited")
             # pause the endpoint for a while so callers get cached/fallback data
             # instantly instead of queueing behind doomed requests
-            self._candle_backoff_until = time.time() + 45.0
+            self._candle_backoff_until = time.time() + 6.0
             return None
 
         # stale-while-revalidate: a chart must open instantly, so an existing
@@ -664,7 +702,7 @@ class AngelEngine:
             "clientName": self.profile.get("name", "BALTHI GOWTHAM") if connected else None,
             "hasCredentials": True,
             "status": "ACTIVE" if connected else "DISCONNECTED",
-            "feedAvailable": True,
+            "feedAvailable": connected and bool(self.session.get("feedToken")),
             "authType": "TOTP_SMARTAPI",
             "lastAuthTime": self.last_auth_time,
             "exchanges": self.profile.get("exchanges", ["nse_cm", "nse_fo", "bse_cm", "mcx_fo"]),

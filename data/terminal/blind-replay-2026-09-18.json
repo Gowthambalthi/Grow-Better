@@ -1,0 +1,72 @@
+{
+  "generatedAt": "2026-10-03T18:19:22.086Z",
+  "mode": "BLIND POINT-IN-TIME REPLAY (single session)",
+  "evidence": "EXPLORATORY / NOT VALIDATION EVIDENCE — a single-session run is post-selected if the date was chosen after observing signal activity; use --dataset for the predeclared set",
+  "note": "validation tool — no thresholds changed, no optimization",
+  "session": "2026-09-18",
+  "costPct": 0.05,
+  "holdBars": 90,
+  "corpusSymbols": 400,
+  "boundaryRule": "availableDataEndTs <= decisionTs AND futureDataStartTs > decisionTs",
+  "counts": {
+    "signals": 1,
+    "filled": 0,
+    "rejectedFills": 1,
+    "noFill": 0,
+    "refusedPlanner": 0,
+    "inputBarsChecked": 3880
+  },
+  "boundaryViolations": [],
+  "metrics": {
+    "trades": 0,
+    "wins": 0,
+    "losses": 0,
+    "avgMFE": null,
+    "avgMAE": null
+  },
+  "costSensitivity": {
+    "0.00": {
+      "trades": 0,
+      "netPF": null,
+      "netR": null,
+      "expectancyR": null
+    },
+    "0.05": {
+      "trades": 0,
+      "netPF": null,
+      "netR": null,
+      "expectancyR": null
+    },
+    "0.10": {
+      "trades": 0,
+      "netPF": null,
+      "netR": null,
+      "expectancyR": null
+    },
+    "0.15": {
+      "trades": 0,
+      "netPF": null,
+      "netR": null,
+      "expectancyR": null
+    }
+  },
+  "signals": [
+    {
+      "symbol": "DALMIASUG",
+      "decisionTs": 1789703579999,
+      "side": "LONG",
+      "entry": 385.2,
+      "stop": 384.00739999999996,
+      "t1": 387.4971428571429,
+      "t2": 387.8,
+      "rr1": 1.9261637239165144,
+      "availableDataEndTs": 1789703579999,
+      "futureDataStartTs": 1789703580000,
+      "result": "REFILL_RR",
+      "R": null,
+      "mfeR": null,
+      "maeR": null,
+      "barsHeld": null
+    }
+  ]
+}
