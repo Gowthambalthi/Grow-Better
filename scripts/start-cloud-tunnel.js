@@ -18,6 +18,7 @@ const https = require('https');
 const ROOT = path.join(__dirname, '..');
 try { require('dotenv').config({ path: path.join(ROOT, '.env') }); } catch (_) {}
 const LOG_FILE = path.join(ROOT, 'logs', 'live-cloud-url.txt');
+const STABLE_LIVE_LINK = 'https://grow-better.grow-621.workers.dev/live.html';
 // The engine always listens on 4000. Ignore inherited PORT env values (some
 // terminals/apps set PORT to their own internal port).
 const TARGET_PORT = 4000;
@@ -131,7 +132,7 @@ function handleTunnelOutput(text) {
       clean.match(/https:\/\/[a-z0-9.-]+\.free\.pinggy\.net/i);
     if (match) {
       currentUrl = match[0];
-      const liveLink = `${currentUrl}/live.html`;
+      const liveLink = STABLE_LIVE_LINK;
       retryDelay = 15000;
       try { fs.writeFileSync(LOG_FILE, currentUrl, 'utf8'); } catch (_) {}
       publishLiveLink(currentUrl);
@@ -140,10 +141,10 @@ function handleTunnelOutput(text) {
       console.log('YOUR LIVE CLOUD TRADING URL IS READY!');
       console.log('=================================================================');
       console.log(`PUBLIC LIVE LINK:  ${liveLink}`);
+      console.log(`TUNNEL BACKEND:    ${currentUrl}`);
       console.log(`LOCAL BROWSER URL: http://localhost:${TARGET_PORT}`);
       console.log('=================================================================');
-      console.log('Open the live link in any browser. If Pinggy shows a Caution page, click Enter site once.');
-      console.log('The link opens the strategy-history dashboard. Pinggy link lasts 60 minutes; this script renews it every 45 minutes.');
+      console.log('Open the live link in any browser. It stays the same; the backend tunnel renews automatically.');
       console.log('=================================================================\n');
 
       notifyTelegram(liveLink);
