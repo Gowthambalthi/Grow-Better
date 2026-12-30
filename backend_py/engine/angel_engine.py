@@ -381,9 +381,21 @@ class AngelEngine:
         chunk_size = 50
         url = f"{self.base_url}/rest/secure/angelbroking/market/v1/quote/"
 
+        # Small lock/rate limiter for get_quotes so 21 chunks don't trip HTTP 403 (1 req/sec limit)
+        if not hasattr(self, "_quote_lock"):
+            self._quote_lock = threading.Lock()
+            self._quote_last_ts = 0.0
+            self._quote_pause_until = 0.0
+            self._quote_403_count = 0
+
+        if time.time() < self._quote_pause_until:
+            return results
+
         def _fetch_exchange(exch: str, tmap: Dict[str, str]) -> None:
           tokens = list(tmap.keys())
           for i in range(0, len(tokens), chunk_size):
+            if time.time() < self._quote_pause_until:
+                return
             chunk = tokens[i:i + chunk_size]
             payload = {
                 "mode": "FULL",
@@ -392,10 +404,18 @@ class AngelEngine:
                 }
             }
             try:
-                # Small throttle between chunks to strictly respect Angel One rate limit
-                if i > 0:
-                    time.sleep(0.1)
+                # Strictly space quote requests >= 1.05s apart to prevent Angel One HTTP 403 rate blocks
+                with self._quote_lock:
+                    gap = 1.05 - (time.time() - self._quote_last_ts)
+                    if gap > 0:
+                        time.sleep(gap)
+                    self._quote_last_ts = time.time()
                 r = self._http.post(url, json=payload, headers=self._get_headers(), timeout=5)
+                if r.status_code == 403:
+                    self._quote_403_count += 1
+                    self._quote_pause_until = time.time() + 15.0
+                    print(f"[AngelEngine] quote HTTP 403 (#{self._quote_403_count}) — pausing quotes 15s to clear rate block")
+                    return
                 res = r.json() if (r.status_code == 200 and r.text) else {}
                 if res.get("errorcode") in ["AG8001", "AG8002", "AG8003"]:
                     if self.authenticate(force=True):
@@ -606,34 +626,37 @@ class AngelEngine:
         def _fetch():
             """One paced, retried candle request. Returns None when it fails.
 
-            Angel allows about one historical request at a time; a 0.6 s gap made roughly
-            every other call a 403 "Access denied because of exceeding access rate" and
-            pushed charts onto the delayed Yahoo copy. The gap is 1.0 s and a 403 is retried
-            twice before a short 6 s pause, instead of a 45 s lockout that hid the broker feed.
+            Angel allows about one historical request per 3.4 s (measured: 14 of 40 at 1.2 s
+            spacing). A 1.0 s gap made every other call a 403 "Access denied because of
+            exceeding access rate". A 2.0 s timeout also cut off 6-day 1m responses, which
+            take 1.6-3 s. Gap is 3.35 s, timeout 8 s, a timeout is retried once, and a 403
+            rate-limit stops for 30 s instead of hammering the block open again.
             """
-            for attempt in range(1):
+            for attempt in range(2):
                 with lock:
                     # a request that queued behind another for this key reuses
                     # that response instead of calling the API again
                     queued = cache.get(cache_key)
                     if queued and queued[1] and (time.time() - queued[0]) < ttl:
                         return queued[1]
-                    gap = 1.0 - (time.time() - getattr(self, "_candle_last_call", 0.0))
+                    gap = 3.35 - (time.time() - getattr(self, "_candle_last_call", 0.0))
                     if gap > 0:
                         time.sleep(gap)
                     self._candle_last_call = time.time()
                 try:
-                    r = requests.post(url, json=payload, headers=self._get_headers(), timeout=2.0)
+                    r = requests.post(url, json=payload, headers=self._get_headers(), timeout=8.0)
                 except Exception as e:
                     print(f"[AngelEngine] Exception fetching candles for {clean_sym}: {e}")
-                    time.sleep(0.4 * (attempt + 1))
+                    time.sleep(0.6 * (attempt + 1))
                     continue
                 body = r.text or ""
-                if r.status_code == 403 and "rate" in body.lower():
-                    time.sleep(0.4 * (attempt + 1))
-                    continue
                 if r.status_code != 200:
-                    time.sleep(0.3 * (attempt + 1))
+                    print(f"[AngelEngine] candle HTTP {r.status_code} for {clean_sym} {actual_interval}: {body[:160]!r}")
+                if r.status_code == 403 and "rate" in body.lower():
+                    self._candle_backoff_until = time.time() + 30.0
+                    break
+                if r.status_code != 200:
+                    time.sleep(0.5 * (attempt + 1))
                     continue
                 try:
                     res = r.json()
@@ -654,10 +677,11 @@ class AngelEngine:
                         continue
                 print(f"[AngelEngine] Candle fetch error for {clean_sym}: {msg}")
                 return None
-            print(f"[AngelEngine] Candle fetch for {clean_sym} {actual_interval} still rate-limited")
-            # pause the endpoint for a while so callers get cached/fallback data
-            # instantly instead of queueing behind doomed requests
-            self._candle_backoff_until = time.time() + 6.0
+            print(f"[AngelEngine] Candle fetch for {clean_sym} {actual_interval} failed or rate-limited")
+            # Pause the endpoint for a while so callers get cached/fallback data instantly
+            # instead of queueing behind doomed requests. Keep a longer pause after a 403 so
+            # the broker's access-rate block can clear.
+            self._candle_backoff_until = max(getattr(self, "_candle_backoff_until", 0.0), time.time() + 8.0)
             return None
 
         # stale-while-revalidate: a chart must open instantly, so an existing

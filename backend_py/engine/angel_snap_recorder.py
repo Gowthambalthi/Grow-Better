@@ -93,11 +93,13 @@ class AngelSnapRecorder:
 
     def _init(self):
         self._lock = threading.Lock()
+        self._flush_lock = threading.Lock()
         self.connected = False
         self.subscribed_symbols: List[str] = []
         self.ticks_received = 0
         self.last_tick_at: Optional[str] = None
         self.last_flush_at: Optional[str] = None
+        self._last_flush_ts: float = 0.0
         self.last_error: Optional[str] = None
         self._prev_state: Dict[str, Dict[str, Any]] = {}
         self._bars: Dict[str, Dict[int, Dict[str, Any]]] = {}  # sym -> { minute_ts_ms: bar }
@@ -375,7 +377,6 @@ class AngelSnapRecorder:
                     # A chart can ask for any symbol while the socket is open; the watcher adds
                     # its token without dropping the stream.
                     watcher = asyncio.create_task(self._watch_new_symbols(ws, token_to_sym))
-                    last_flush = time.time()
                     try:
                         async for msg in ws:
                             if isinstance(msg, (bytes, bytearray)):
@@ -386,11 +387,12 @@ class AngelSnapRecorder:
                             if not _is_market_hours():
                                 self.flush_today()
                                 break
-                            if time.time() - last_flush >= 60:
+                            if time.time() - self._last_flush_ts >= 30:
                                 self.flush_today()
-                                last_flush = time.time()
                     finally:
                         watcher.cancel()
+                        # Keep today's tape on disk even if the socket drops before a timer tick.
+                        self.flush_today()
             except Exception as e:
                 self.connected = False
                 self.last_error = str(e)
@@ -402,6 +404,10 @@ class AngelSnapRecorder:
         while True:
             await asyncio.sleep(5)
             try:
+                # Persist the day's bars from this loop too: it keeps running across socket
+                # reconnects, so a dropped feed can no longer stop the disk flush all day.
+                if time.time() - self._last_flush_ts >= 30:
+                    self.flush_today()
                 with self._lock:
                     target = list(dict.fromkeys(CORE_SYMBOLS + self._dynamic_symbols))
                     live = set(self._live_tokens)
@@ -435,36 +441,48 @@ class AngelSnapRecorder:
         whatever minute it stopped (measured 2026-12-14: disk held 4 bars per symbol from 09:19
         while memory held 3,700 live bars). The page reads memory, so it looked fine, but a
         restart would have reloaded a 09:19 session. Each write is now isolated and the file
-        is replaced in one step, so a partial write cannot truncate good data.
+        is replaced in one step, so a partial write cannot truncate good data. A non-blocking
+        lock keeps the packet loop and the watcher loop from writing at the same time.
         """
-        today = _ist_now().strftime("%Y-%m-%d")
-        out_dir = os.path.join(LIVE_OF_DIR, today)
+        if not self._flush_lock.acquire(blocking=False):
+            return 0
         try:
-            os.makedirs(out_dir, exist_ok=True)
-        except Exception as exc:
-            self.last_error = f"flush dir: {exc}"
-            return
-        written = 0
-        with self._lock:
-            items = [(s, m) for s, m in self._bars.items() if m]
-        for sym, bars_map in items:
-            out_p = os.path.join(out_dir, f"{sym}.jsonl")
-            tmp_p = out_p + ".tmp"
+            today = _ist_now().strftime("%Y-%m-%d")
+            out_dir = os.path.join(LIVE_OF_DIR, today)
             try:
-                with open(tmp_p, "w", encoding="utf-8") as f:
-                    for ts in sorted(bars_map.keys()):
-                        f.write(json.dumps(bars_map[ts]) + "\n")
-                os.replace(tmp_p, out_p)
-                written += 1
+                os.makedirs(out_dir, exist_ok=True)
             except Exception as exc:
-                self.last_error = f"flush {sym}: {exc}"
+                self.last_error = f"flush dir: {exc}"
+                return 0
+            written = 0
+            with self._lock:
+                # Deep copy under the lock: the feed thread adds price keys while we serialise.
+                items = [
+                    (s, {ts: {**b, "levels": {p: dict(lv) for p, lv in (b.get("levels") or {}).items()}}
+                           for ts, b in m.items()})
+                    for s, m in self._bars.items() if m
+                ]
+            for sym, bars_map in items:
+                out_p = os.path.join(out_dir, f"{sym}.jsonl")
+                tmp_p = out_p + ".tmp"
                 try:
-                    if os.path.exists(tmp_p):
-                        os.remove(tmp_p)
-                except Exception:
-                    pass
-        self.last_flush_at = _ist_now().strftime("%Y-%m-%d %H:%M:%S IST")
-        return written
+                    with open(tmp_p, "w", encoding="utf-8") as f:
+                        for ts in sorted(bars_map.keys()):
+                            f.write(json.dumps(bars_map[ts]) + "\n")
+                    os.replace(tmp_p, out_p)
+                    written += 1
+                except Exception as exc:
+                    self.last_error = f"flush {sym}: {exc}"
+                    try:
+                        if os.path.exists(tmp_p):
+                            os.remove(tmp_p)
+                    except Exception:
+                        pass
+            self.last_flush_at = _ist_now().strftime("%Y-%m-%d %H:%M:%S IST")
+            self._last_flush_ts = time.time()
+            return written
+        finally:
+            self._flush_lock.release()
 
 
 angel_snap_recorder = AngelSnapRecorder()

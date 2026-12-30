@@ -253,6 +253,20 @@
       box-shadow: 0 8px 22px rgba(15, 23, 42, .28);
     }
     #copyToast.show { opacity: 1; transform: translate(-50%, 0); }
+    #liveCallPopups {
+      position: fixed; right: 18px; bottom: 18px; z-index: 9998;
+      display: flex; flex-direction: column; gap: 10px; width: 350px; max-width: calc(100vw - 28px);
+      pointer-events: none;
+    }
+    .call-popup {
+      pointer-events: auto; background: #0f172a; color: #f8fafc;
+      border-radius: 12px; padding: 12px 14px;
+      border-left: 4px solid var(--accent);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, .35);
+      animation: popIn .22s ease-out;
+    }
+    .call-popup.short { border-left-color: #ef4444; }
+    @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
     /* Live strip above the Pre-Open table: says the column is fed by a tick, and when. */
     .livebar {
       display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
@@ -289,6 +303,7 @@
       <div class="actions">
         <span id="tgStatus" class="badge b-track">Telegram: Checking...</span>
         <span id="scanMeta" style="font-size:12px;color:var(--muted);"></span>
+        <button class="btn" id="btnDesktopNotify" onclick="toggleDesktopNotify()">🔔 Laptop Alerts: OFF</button>
         <button class="btn" id="btnTg" onclick="sendTelegramReport()">Send 3:30 PM Report</button>
         <button class="btn btn-primary" id="btnScan" onclick="runLiveScan()">Run Live Scan Now</button>
       </div>
@@ -337,7 +352,7 @@
       </div>
     </div>
 
-    <div id="summaryBoxes" class="kpis" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px"></div>
+    <div id="summaryBoxes" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px"></div>
 
     <div class="bar">
       <div class="tabs">
@@ -347,13 +362,10 @@
       <div class="pills">
         <button class="pill active" data-filter="ALL" onclick="setFilter('ALL')">All Strategies</button>
         <button class="pill" data-filter="CAT:Intraday" onclick="setFilter('CAT:Intraday')">Intraday</button>
-        <button class="pill" data-filter="intraday_pdh_pdl_sweep_v3" onclick="setFilter('intraday_pdh_pdl_sweep_v3')">Old Liquidity Sweep Base</button>
-        <button class="pill" data-filter="news_flash_rule_f" onclick="setFilter('news_flash_rule_f')">Flash News (Rule F)</button>
-        <button class="pill" data-filter="news_flash_30m" onclick="setFilter('news_flash_30m')">News Flash 30m</button>
-        <button class="pill" data-filter="ssrn_fake_breakout_v2" onclick="setFilter('ssrn_fake_breakout_v2')">Old Fake Breakout V2</button>
-        <button class="pill" data-filter="ssrn_fake_breakout_v2_new" onclick="setFilter('ssrn_fake_breakout_v2_new')">New Breakout V2</button>
-        <button class="pill" data-filter="intraday_preopen_dip_buy" onclick="setFilter('intraday_preopen_dip_buy')">Pre-Open 40 Scalping</button>
+        <button class="pill" data-filter="NEWS_ALL" onclick="setFilter('NEWS_ALL')">News (All 3)</button>
+        <button class="pill" data-filter="ssrn_fake_breakout_v2" style="display:none" onclick="setFilter('ssrn_fake_breakout_v2')">Old Fake Breakout V2</button>
         <button class="pill" data-filter="NEWS_GAP" onclick="setFilter('NEWS_GAP')">News-Driven Gap-Ups Only</button>
+        <button class="pill" data-filter="intraday_preopen_gap_914" onclick="setFilter('intraday_preopen_gap_914')">Pre-Open Gap (9:14)</button>
         <input class="search" id="searchBox" placeholder="Search symbol or strategy..." oninput="render()" />
       </div>
     </div>
@@ -364,7 +376,7 @@
       </div>
     </div>
 
-    <div id="todayLiveSection" class="panel" style="margin-top:16px">
+    <div id="todayLiveSection" class="panel" style="margin-top:16px;display:none">
       <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--border)">
         <div style="font-size:14px;font-weight:800;color:var(--text)">Today's Live Calls &amp; Live Stream</div>
         <span style="font-size:11px;color:var(--muted)" id="todayLiveMeta">Live session</span>
@@ -382,18 +394,6 @@
       <div class="table-wrap" id="leaderboardContainer">
         <div class="empty">Loading strategy leaderboard...</div>
       </div>
-    </div>
-
-    <div id="flashBuyBanner" class="panel" style="padding:12px 16px;margin-top:16px;border-left:4px solid var(--accent);background:linear-gradient(90deg, rgba(0,168,107,0.08), #ffffff)">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
-        <div style="display:flex;align-items:center;gap:8px">
-          <span class="badge b-long" style="background:var(--accent);color:#fff;font-weight:800">FLASH NEWS · OPEN BUY WATCH</span>
-          <span style="font-size:12px;font-weight:700;color:var(--text)">Directional Catalysts Driving Sustained Open Moves (~75% of Top Movers)</span>
-        </div>
-        <span id="flashBuyMeta" style="font-size:11px;color:var(--muted)">Loading flash catalysts...</span>
-      </div>
-      <div id="flashBuyNote" style="font-size:11px;color:var(--muted);margin:0 0 8px"></div>
-      <div id="flashBuyList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:8px"></div>
     </div>
 
     <div class="panel" style="padding:14px 16px;margin-top:14px">
@@ -485,20 +485,22 @@
     function filterCalls(list) {
       const q = (document.getElementById('searchBox').value || '').trim().toUpperCase();
       return (list || []).filter(c => {
-        if (ACTIVE_FILTER === 'ALL') {
-          if (c.strategy_id === 'intraday_preopen_dip_buy') return false;
-        }
         if (ACTIVE_FILTER === 'NEWS_GAP') {
-          const isNews = c.catalyst_tag === 'News' || String(c.reason || '').toUpperCase().includes('NEWS') || String(c.reason || '').toUpperCase().includes('CATALYST');
-          if (!isNews) return false;
+          // Only the 09:12 pre-open News-Driven Gap-Ups strategy. A News-tagged call
+          // (the "News" strategy or its demo rows) belongs to the News tab only.
+          if (c.strategy_id !== 'news_driven_gap_ups') return false;
         }
-        if (ACTIVE_FILTER === 'CAT:Intraday' && (c.category !== 'Intraday' || c.strategy_id === 'flash_news_catalysts' || c.strategy_id === 'intraday_preopen_dip_buy')) return false;
+        if (ACTIVE_FILTER === 'NEWS_ALL') {
+          // All three live News rules: News (1-2/day), News RVOL 2.0, News Strict.
+          if (!['news_live', 'news_live_mid', 'news_live_strict'].includes(c.strategy_id)) return false;
+        }
+        if (ACTIVE_FILTER === 'CAT:Intraday' && (c.category !== 'Intraday' || c.strategy_id === 'flash_news_catalysts')) return false;
         if (ACTIVE_FILTER === 'CAT:Swing Trade' && (c.category === 'Intraday' || c.category === 'Scalping')) return false;
         if (ACTIVE_FILTER === 'SWING_LAB' && !String(c.strategy_id || '').startsWith('swing_lab_')) return false;
         if (ACTIVE_FILTER.startsWith('CAT:') && ACTIVE_FILTER !== 'CAT:Intraday' && ACTIVE_FILTER !== 'CAT:Swing Trade' && c.category !== ACTIVE_FILTER.slice(4)) return false;
         if (ACTIVE_FILTER.startsWith('SID:') && c.strategy_id !== ACTIVE_FILTER.slice(4)) return false;
         if (ACTIVE_FILTER.startsWith('SIDE:') && String(c.side || '').toUpperCase() !== ACTIVE_FILTER.slice(5)) return false;
-        if (ACTIVE_FILTER && ACTIVE_FILTER !== 'ALL' && ACTIVE_FILTER !== 'NEWS_GAP' && ACTIVE_FILTER !== 'SWING_LAB' && !ACTIVE_FILTER.startsWith('CAT:') && !ACTIVE_FILTER.startsWith('SID:') && !ACTIVE_FILTER.startsWith('SIDE:') && c.strategy_id !== ACTIVE_FILTER) return false;
+        if (ACTIVE_FILTER && ACTIVE_FILTER !== 'ALL' && ACTIVE_FILTER !== 'NEWS_GAP' && ACTIVE_FILTER !== 'NEWS_ALL' && ACTIVE_FILTER !== 'SWING_LAB' && !ACTIVE_FILTER.startsWith('CAT:') && !ACTIVE_FILTER.startsWith('SID:') && !ACTIVE_FILTER.startsWith('SIDE:') && c.strategy_id !== ACTIVE_FILTER) return false;
         if (q) {
           const hay = (c.symbol + ' ' + c.strategy_name + ' ' + (c.reason || '')).toUpperCase();
           if (!hay.includes(q)) return false;
@@ -549,8 +551,12 @@
       if (st === 'SL') return '<span class="badge b-sl">SL HIT</span>';
       if (st === 'TP_HIT') return '<span class="badge b-target">TARGET</span>';
       if (st === 'CLOSED') return '<span class="badge b-eod">CLOSED</span>';
+      if (st === 'EOD_1528') return '<span class="badge b-eod">EOD 15:28</span>';
+      if (st === 'EOD_1525') return '<span class="badge b-eod">EOD 15:25</span>';
       if (st === 'EOD_1515') return '<span class="badge b-eod">EOD 15:15</span>';
       if (st === 'TIME_0940') return '<span class="badge b-eod">09:40 EXIT</span>';
+      if (st === 'TIME_0930') return '<span class="badge b-eod">09:30 EXIT</span>';
+      if (st === 'TIME_30M') return '<span class="badge b-eod">30M EXIT</span>';
       if (st === 'SL_HIT') return '<span class="badge b-sl">2% STOP</span>';
       return '<span class="badge b-open">OPEN</span>';
     }
@@ -597,19 +603,28 @@
     }
     function deltaCell(c, dVal, p1Val) {
       const lv = c.delta_live_pct;
+      const m5Raw = (c.m5_delta_pct !== undefined && c.m5_delta_pct !== null)
+        ? Number(c.m5_delta_pct)
+        : (() => {
+            const m = String(c.reason || '').match(/5mD\s*([+-]?\d+(?:\.\d+)?)%/i);
+            return m ? Number(m[1]) : null;
+          })();
+      const m5Line = (m5Raw !== null && Number.isFinite(m5Raw))
+        ? `<div class="${m5Raw > 0 ? 'pos' : (m5Raw < 0 ? 'neg' : '')}" style="font-size:10px;font-weight:800" title="Last 5m trigger delta at the sweep bar">5m ${m5Raw > 0 ? '+' : ''}${m5Raw.toFixed(0)}%</div>`
+        : '';
       // A past or closed row has no live delta and does not need the empty line: it shows the
-      // entry pair only.
+      // entry pair + 5m trigger delta.
       const isLiveRow = c.status === 'OPEN' && (!STATE || !STATE.today_date || c.date === STATE.today_date);
-      if (!isLiveRow) return `<td class="mono">${dVal} / ${p1Val}</td>`;
+      if (!isLiveRow) return `<td class="mono">${dVal} / ${p1Val}${m5Line}</td>`;
       if (lv === undefined || lv === null) {
-        return `<td class="mono" title="No live delta for ${c.symbol} yet: the genuine bid/ask feed needs 3 one-minute bars and 50 traded shares in the last 15 minutes. The entry delta is the scan-time number.">${dVal} / ${p1Val}`
+        return `<td class="mono" title="No live delta for ${c.symbol} yet: the genuine bid/ask feed needs 3 one-minute bars and 50 traded shares in the last 15 minutes. The entry delta is the scan-time number.">${dVal} / ${p1Val}${m5Line}`
           + `<div style="font-size:10px;color:var(--muted);font-weight:700">live \u2014</div></td>`;
       }
       const cls = lv > 0 ? 'pos' : (lv < 0 ? 'neg' : '');
       // The minute-bar count is printed with the number: a delta from one 40-share bar and a
       // delta from fifteen full bars are not the same claim.
       const nb = Number(c.delta_live_bars || 0);
-      return `<td class="mono" title="${deltaTip(c).replace(/"/g, '&quot;')}">${dVal} / ${p1Val}`
+      return `<td class="mono" title="${deltaTip(c).replace(/"/g, '&quot;')}">${dVal} / ${p1Val}${m5Line}`
         + `<div class="${cls}" style="font-size:10px;font-weight:800">now ${lv > 0 ? '+' : ''}${lv}%`
         + `<span style="font-weight:600;color:var(--muted)"> (${nb}m)</span></div></td>`;
     }
@@ -655,7 +670,7 @@
     function renderCallsTable(rows, emptyMsg) {
       if (!rows.length) return `<div class="empty">${emptyMsg}</div>`;
       const sorted = sortRows(rows);
-      const isPre40 = ACTIVE_FILTER === 'intraday_preopen_dip_buy' || ACTIVE_FILTER === 'news_driven_gap_ups' || ACTIVE_FILTER === 'NEWS_GAP';
+      const isPre40 = ACTIVE_FILTER === 'news_driven_gap_ups' || ACTIVE_FILTER === 'intraday_preopen_gap_914' || ACTIVE_FILTER === 'NEWS_GAP';
       const isSingleLsv = ['intraday_15m_pdh_sweep_short', 'intraday_5m_pdh_sweep_short', 'intraday_pdh_pdl_sweep_v3', 'intraday_ssrn_orb_htf', 'ssrn_fake_gap_fade', 'ssrn_fake_volume_churn', 'ssrn_material_news_drive', 'ssrn_real_pdh_breakout', 'ssrn_fake_breakout_v2', 'ssrn_fake_breakout_v2_new'].includes(ACTIVE_FILTER);
       const hideStratCols = isPre40 || isSingleLsv;
       const th = (col, lbl) => `<th style="cursor:pointer;user-select:none;white-space:nowrap" onclick="toggleSort('${col}')">${lbl}${sortArrow(col)}</th>`;
@@ -670,10 +685,10 @@
         const pnl = (c.net_pnl != null && Number.isFinite(Number(c.net_pnl))) ? (Number(c.net_pnl) / 100) : (1000 * (Number(c.return_pct || 0) / 100));
         const cls = pnl > 0 ? 'pos' : (pnl < 0 ? 'neg' : '');
         const sideCls = c.side === 'SHORT' ? 'b-short' : 'b-long';
-        const isLsv = ['intraday_15m_pdh_sweep_short', 'intraday_5m_pdh_sweep_short', 'intraday_pdh_pdl_sweep_v3', 'intraday_ssrn_orb_htf', 'intraday_preopen_dip_buy', 'ssrn_fake_gap_fade', 'ssrn_fake_volume_churn', 'ssrn_material_news_drive', 'ssrn_real_pdh_breakout', 'ssrn_fake_breakout_v2', 'ssrn_fake_breakout_v2_new'].includes(c.strategy_id);
+        const isLsv = ['intraday_15m_pdh_sweep_short', 'intraday_5m_pdh_sweep_short', 'intraday_pdh_pdl_sweep_v3', 'intraday_ssrn_orb_htf', 'ssrn_fake_gap_fade', 'ssrn_fake_volume_churn', 'ssrn_material_news_drive', 'ssrn_real_pdh_breakout', 'ssrn_fake_breakout_v2', 'ssrn_fake_breakout_v2_new'].includes(c.strategy_id);
         const dVal = c.delta_pct !== undefined && c.delta_pct !== null ? `${c.delta_pct > 0 ? '+' : ''}${c.delta_pct}%` : '-';
         const p1Val = c.prev_delta_pct !== undefined && c.prev_delta_pct !== null ? `${c.prev_delta_pct > 0 ? '+' : ''}${c.prev_delta_pct}%` : '-';
-        const seqArr = (c.strategy_id === 'intraday_preopen_dip_buy' || !Array.isArray(c.prev_deltas) || !c.prev_deltas.length)
+        const seqArr = (!Array.isArray(c.prev_deltas) || !c.prev_deltas.length)
           ? (c.reason || '')
           : `[${c.prev_deltas.slice(-3).map(x => (x > 0 ? '+' : '') + x + '%').join(', ')}] → ${dVal}`;
 
@@ -694,7 +709,7 @@
           if (c.exit_price != null) _cq.set('exit', String(c.exit_price));
           if (c.exit_time) _cq.set('exit_time', String(c.exit_time));
           if (c.status) _cq.set('status', String(c.status));
-          if (c.strategy_label || c.strategy_id) _cq.set('strat', String(c.strategy_label || c.strategy_id));
+          if (c.strategy_name || c.strategy_label || c.strategy_id) _cq.set('strat', String(c.strategy_name || c.strategy_label || c.strategy_id));
         }
         const symCell = `<td><span class="sym-copy" role="button" tabindex="0" onclick="copySym('${_symSafe}')" onkeydown="if(event.key==='Enter'||event.key===' '){copySym('${_symSafe}');event.preventDefault();}" title="Tap to copy ${_symSafe}">${c.symbol}</span><a class="sym-chart" href="/smart.html?${_cq.toString()}" target="_blank" rel="noopener noreferrer" title="Open TradingView Chart (${c.symbol})" onclick="event.stopPropagation()">↗</a>${idxSub}</td>`;
 
@@ -735,7 +750,7 @@
         const baseStarHtml = baseStars
           ? `<div style="font-size:10px;font-weight:800;margin-top:2px;color:${baseStars >= 4 ? '#059669' : (baseStars === 3 ? '#d97706' : '#dc2626')}" title="Base Quality Rating ${baseStars}/5">${'★'.repeat(baseStars)}${'☆'.repeat(5 - baseStars)} ${baseStars}/5</div>`
           : '';
-        const _hideLevels = (c.strategy_id === 'intraday_preopen_dip_buy' || c.strategy_id === 'news_driven_gap_ups');
+        const _hideLevels = (c.strategy_id === 'news_driven_gap_ups');
         return `<tr>
           <td class="mono">${timeDisp}</td>
           ${symCell}
@@ -807,7 +822,7 @@
           <td class="mono ${cls}" style="font-weight:700">${fmtInr(pnl)}</td>
           <td class="mono">${r.avg_return_pct >= 0 ? '+' : ''}${r.avg_return_pct}%</td>
           <td class="mono" style="font-size:11px;">${btStr}</td>
-          <td><span class="badge ${vCls}">${r.verdict}</span></td>
+          <td><span class="badge ${vCls}">${r.paper_only ? 'PAPER ONLY' : r.verdict}</span></td>
         </tr>`;
       }).join('');
       return `<table>
@@ -950,7 +965,8 @@
       </table>`;
     }
 
-    function render() {
+    function render(opts) {
+      opts = opts || {};
       if (!STATE) return;
       const filteredToday = filterCalls(STATE.today_calls);
       const filteredHist = filterCalls(STATE.history_calls);
@@ -961,8 +977,12 @@
         `Live 09:15–15:15 IST | 09:30 & 15:30 Telegram Reports | Tracking Liquidity Sweep V1 + ${(STATE.leaderboard || []).length} Strategies`;
       const tgEl = document.getElementById('tgStatus');
       if (tgEl) {
-        tgEl.textContent = STATE.telegram_connected ? 'Telegram: Connected' : 'Telegram: Not Set';
-        tgEl.className = 'badge ' + (STATE.telegram_connected ? 'b-good' : 'b-bad');
+        if (STATE.telegram_connected === undefined || STATE.telegram_connected === null) {
+          tgEl.textContent = 'Telegram: Checking...';
+        } else {
+          tgEl.textContent = STATE.telegram_connected ? 'Telegram: Connected' : 'Telegram: Not Set';
+          tgEl.className = 'badge ' + (STATE.telegram_connected ? 'b-good' : 'b-bad');
+        }
       }
       document.getElementById('scanMeta').textContent = STATE.last_scan_at ? `Last scan: ${STATE.last_scan_at}` : '';
 
@@ -978,25 +998,30 @@
       const pnlSubEl = document.getElementById('kPnlSub');
       if (pnlSubEl) pnlSubEl.textContent = `Closed: ${fmtInr(s.closed_net_pnl || 0)} · Open: ${fmtInr(s.open_net_pnl || 0)}`;
       document.getElementById('kWindow').textContent = `Day ${STATE.days_elapsed || 1} / ${STATE.evaluation_window_days || 10}`;
-      document.getElementById('kStartDate').textContent = `Started: ${STATE.tracking_start_date}`;
+      document.getElementById('kStartDate').textContent = STATE.tracking_start_date ? `Started: ${STATE.tracking_start_date}` : 'Started: —';
 
+      const emptyToday = 'No calls triggered today for this filter yet. Click "Run Live Scan Now" to scan live data.';
       const box = document.getElementById('tableContainer');
       const todaySec = document.getElementById('todayLiveSection');
       if (ACTIVE_TAB === 'history') {
-        box.innerHTML = renderCallsTable(pastHist, 'No past historical calls found for this filter.');
+        // A tick changes only today's rows and prices. The 500-row history table is not
+        // rebuilt on every tick, so its height and the scroll position stay still.
+        if (!opts.ticksOnly) {
+          box.innerHTML = renderCallsTable(pastHist, 'No past historical calls found for this filter.');
+        }
         if (todaySec) todaySec.style.display = 'block';
       } else {
-        box.innerHTML = renderCallsTable(filteredToday, 'No calls triggered today for this filter yet. Click "Run Live Scan Now" to scan live data.');
+        box.innerHTML = renderCallsTable(filteredToday, emptyToday);
         if (todaySec) todaySec.style.display = 'none';
       }
       const todayBox = document.getElementById('todayTableContainer');
-      if (todayBox) {
-        todayBox.innerHTML = renderCallsTable(filteredToday, 'No calls triggered today for this filter yet. Click "Run Live Scan Now" to scan live data.');
+      if (todayBox && (ACTIVE_TAB === 'history' || !opts.ticksOnly)) {
+        todayBox.innerHTML = renderCallsTable(filteredToday, emptyToday);
         const tm = document.getElementById('todayLiveMeta');
         if (tm) tm.textContent = `${filteredToday.length} live call(s) today`;
       }
       const lbBox = document.getElementById('leaderboardContainer');
-      if (lbBox) {
+      if (lbBox && !opts.ticksOnly) {
         lbBox.innerHTML = renderLeaderboard(STATE.leaderboard || []);
       }
       renderTakenTrades();
@@ -1004,35 +1029,115 @@
     }
 
     const SUMMARY_BOX_DEFS = [
-      { id: 'CAT:Intraday', label: 'Intraday (All)', match: c => c.category === 'Intraday' && c.strategy_id !== 'flash_news_catalysts' && c.strategy_id !== 'intraday_preopen_dip_buy' },
-      { id: 'intraday_15m_pdh_sweep_short', label: 'Old Sweep V1', match: c => c.strategy_id === 'intraday_15m_pdh_sweep_short' },
-      { id: 'intraday_pdh_pdl_sweep_v3', label: 'Sweep Base', match: c => c.strategy_id === 'intraday_pdh_pdl_sweep_v3' },
-      { id: 'intraday_15m_sweep_v4', label: 'Sweep V4 (NF)', match: c => c.strategy_id === 'intraday_15m_sweep_v4' },
-      { id: 'intraday_15m_sweep_v5', label: 'Sweep V5', match: c => c.strategy_id === 'intraday_15m_sweep_v5' },
-      { id: 'intraday_15m_sweep_v6', label: 'Sweep V6 (NF)', match: c => c.strategy_id === 'intraday_15m_sweep_v6' },
-      { id: 'intraday_5m_sweep_v7', label: 'Sweep V7 (5m NF)', match: c => c.strategy_id === 'intraday_5m_sweep_v7' },
-      { id: 'intraday_15m_sweep_v8', label: 'Sweep V8 (Conf)', match: c => c.strategy_id === 'intraday_15m_sweep_v8' },
-      { id: 'intraday_15m_sweep_v9', label: 'Sweep V9 (3D)', match: c => c.strategy_id === 'intraday_15m_sweep_v9' },
-      { id: 'intraday_15m_sweep_v9_nf', label: 'Sweep V9 (3D NF)', match: c => c.strategy_id === 'intraday_15m_sweep_v9_nf' },
-      { id: 'intraday_5m_sweep_v10', label: 'Sweep V10 (5m)', match: c => c.strategy_id === 'intraday_5m_sweep_v10' },
-      { id: 'intraday_5m_sweep_v10_nf', label: 'Sweep V10 (5m NF)', match: c => c.strategy_id === 'intraday_5m_sweep_v10_nf' },
-      { id: 'news_flash_rule_f', label: 'Flash News (Rule F)', match: c => c.strategy_id === 'news_flash_rule_f' },
-      { id: 'news_flash_30m', label: 'News Flash 30m', match: c => c.strategy_id === 'news_flash_30m' },
-      { id: 'ssrn_fake_breakout_v2', label: 'Old Fake Breakout V2', match: c => c.strategy_id === 'ssrn_fake_breakout_v2' },
-      { id: 'ssrn_fake_breakout_v2_new', label: 'New Breakout V2', match: c => c.strategy_id === 'ssrn_fake_breakout_v2_new' },
-      { id: 'intraday_gap_go_aligned', label: 'Gap', match: c => c.strategy_id === 'intraday_gap_go_aligned' },
-      { id: 'news_driven_gap_ups', label: 'News Gap-Ups (Rev)', match: c => c.strategy_id === 'news_driven_gap_ups' }
+      // Row 1: All
+      { id: 'CAT:Intraday', group: 'all', label: 'Intraday (All)', match: c => c.category === 'Intraday' && c.strategy_id !== 'flash_news_catalysts' },
+
+      // Row 2: Pre-Open / Morning Opening Window (09:14–09:45)
+      { id: 'intraday_preopen_gap_914', group: 'preopen', label: 'Pre-Open Gap 9:14 (PF 2.02)', match: c => c.strategy_id === 'intraday_preopen_gap_914' },
+      { id: 't5_0945_redbar_sl25', group: 'preopen', tf: '15m', label: 'BOOM · Top 5 Gain Red Bar 09:45 (WR 51.7% · PF 1.53 · OOS 1.49)', match: c => c.strategy_id === 't5_0945_redbar_sl25' },
+      { id: 't10_0945_below_vwap_sl25', group: 'preopen', tf: '15m', label: 'BOOM · Top 10 Gain <VWAP 09:45 (WR 50.2% · PF 1.39 · OOS 1.35)', match: c => c.strategy_id === 't10_0945_below_vwap_sl25' },
+      { id: 't10_0945_redbar_sl20', group: 'preopen', tf: '15m', label: 'BOOM · Top 10 Gain Red Bar SL2.0% (PF 1.29 · OOS 1.30 · +113R)', match: c => c.strategy_id === 't10_0945_redbar_sl20' },
+      { id: 'top10_gain_redbar_s', group: 'preopen', tf: '15m', label: 'BOOM · Top 10 Gain Red Bar 09:45 (PF 1.26 · TR 1.31 · OOS 1.25)', match: c => c.strategy_id === 'top10_gain_redbar_s' },
+      { id: 't10_1000_redbar_sl25', group: 'preopen', tf: '15m', label: 'BOOM · Top 10 Gain Red Bar 10:00 (WR 50.1% · PF 1.25 · OOS 1.17)', match: c => c.strategy_id === 't10_1000_redbar_sl25' },
+      { id: 't15_0945_redbar_sl25', group: 'preopen', tf: '15m', label: 'BOOM · Top 15 Gain Red Bar 09:45 (PF 1.17 · TR 1.16 · OOS 1.17)', match: c => c.strategy_id === 't15_0945_redbar_sl25' },
+      { id: 'top5_gain_0930_fade_s', group: 'preopen', tf: '15m', label: 'Top 5 Gain Fade 09:30 (PF 1.14 · TR 1.19 · OOS 1.14)', match: c => c.strategy_id === 'top5_gain_0930_fade_s' },
+      { id: 'intraday_fno_gapdn_bounce', group: 'preopen', label: '#1 F&O Gap-Dn Bounce (PF 1.65)', match: c => c.strategy_id === 'intraday_fno_gapdn_bounce' },
+      { id: 'intraday_gappey_5m_orb', group: 'preopen', tf: '5m', label: '#3 gappey (5m ORB) (PF 1.33)', match: c => c.strategy_id === 'intraday_gappey_5m_orb' },
+      { id: 'intraday_nifty_expiry_straddle', group: 'preopen', label: 'NIFTY Expiry Straddle (PF 2.00)', match: c => c.strategy_id === 'intraday_nifty_expiry_straddle' },
+      { id: 'news_driven_gap_ups', group: 'preopen', label: 'News Gap-Ups (Rev)', match: c => c.strategy_id === 'news_driven_gap_ups' },
+      { id: 'pre40_top10_c2_counter_ma20', group: 'preopen', label: 'Pre-Open C2 Counter MA20 (Live WR 100%)', match: c => c.strategy_id === 'pre40_top10_c2_counter_ma20' },
+      { id: 'pre40_top10_base_fade', group: 'preopen', label: 'Pre-Open Base Fade (Live WR 50.0%)', match: c => c.strategy_id === 'pre40_top10_base_fade' },
+      { id: 'pre40_top10_gap_gt35_fade', group: 'preopen', label: 'Pre-Open Gap >3.5% Fade (Live WR 37.5%)', match: c => c.strategy_id === 'pre40_top10_gap_gt35_fade' },
+
+      // Row 3: Liquidity Sweeps (core + rare confluence cases)
+      { id: 'intraday_15m_insideday_sweep', group: 'sweep', tf: '15m', label: 'Inside-Day Sweep 65%W·2x·1.5R (704d PF 1.63 · Stress 1.40)', match: c => c.strategy_id === 'intraday_15m_insideday_sweep' },
+      { id: 'intraday_15m_roundnum_sweep', group: 'sweep', tf: '15m', label: 'Round-Num Sweep 65%W·2x·1.5R (704d PF 1.55 · OOS 1.82)', match: c => c.strategy_id === 'intraday_15m_roundnum_sweep' },
+      { id: 'intraday_15m_orb15_sweep', group: 'sweep', tf: '15m', label: 'ORB15 High Sweep 65%W·2x·1.5R (704d PF 1.51 · +205.2R)', match: c => c.strategy_id === 'intraday_15m_orb15_sweep' },
+      { id: 'intraday_15m_sweep_v9', group: 'sweep', tf: '15m', label: '#19 Sweep V9 (3D) (704d PF 1.55 · OOS 1.61)', match: c => c.strategy_id === 'intraday_15m_sweep_v9' },
+      { id: 'intraday_15m_ssrn_climax_exhaust', group: 'sweep', tf: '15m', label: 'SSRN Climax Exhaust 3x·2G·1.5R (704d WR 60.8% · PF 1.50)', match: c => c.strategy_id === 'intraday_15m_ssrn_climax_exhaust' },
+      { id: 'intraday_15m_pure_gapup_sweep', group: 'sweep', tf: '15m', label: 'Pure + Gap-Up Fade 70%W·2x (704d PF 1.46 · +58.2R)', match: c => c.strategy_id === 'intraday_15m_pure_gapup_sweep' },
+      { id: 'intraday_15m_tlq_sweep_short', group: 'sweep', tf: '15m', label: 'TLQ Trendline Sweep 65%W·2x·1.5R (704d PF 1.46 · +47.8R)', match: c => c.strategy_id === 'intraday_15m_tlq_sweep_short' },
+      { id: 'intraday_5m_sweep_reclaim_125r', group: 'sweep', tf: '5m', label: '5m Sweep Reclaim 70%W·2x·1.25R (WR 58.3% · PF 1.28)', match: c => c.strategy_id === 'intraday_5m_sweep_reclaim_125r' },
+      { id: 'intraday_15m_pdh_red_sweep', group: 'sweep', tf: '15m', label: '15m PDH Red Sweep (Live WR 100%)', match: c => c.strategy_id === 'intraday_15m_pdh_red_sweep' },
+      { id: 'intraday_15m_ssrn_delta_flip_pdh', group: 'sweep', tf: '15m', label: '15m SSRN Delta Flip PDH (Live WR 100%)', match: c => c.strategy_id === 'intraday_15m_ssrn_delta_flip_pdh' },
+      { id: 'intraday_15m_sweep_v6', group: 'sweep', tf: '15m', label: '15m Sweep V6 (Live WR 100%)', match: c => c.strategy_id === 'intraday_15m_sweep_v6' },
+      { id: 'ssrn_fake_breakout_v2', group: 'sweep', tf: '15m', label: 'SSRN Fake Breakout V2 (Live WR 100%)', match: c => c.strategy_id === 'ssrn_fake_breakout_v2' },
+
+      // Row 5: Others
+      { id: 'news_live', group: 'other', label: 'News 1-2/day (PF 1.22)', match: c => c.strategy_id === 'news_live' },
+      { id: 'news_live_mid', group: 'other', label: 'News RVOL 2.0 (PF 2.22)', match: c => c.strategy_id === 'news_live_mid' },
+      { id: 'news_live_strict', group: 'other', label: 'News Strict (PF 3.59)', match: c => c.strategy_id === 'news_live_strict' },
+
+      // Row 6: Swing (Bottom row — multi-day holds, no live intraday feed)
+      { id: 'swing_52w_low_spring_h15_rv15', group: 'swing', label: '52W Low Spring 15D RV1.5 (PF 1.44)', match: c => c.strategy_id === 'swing_52w_low_spring_h15_rv15' },
+      { id: 'swing_52w_low_spring_h20', group: 'swing', label: '52W Low Spring 20D (PF 1.42)', match: c => c.strategy_id === 'swing_52w_low_spring_h20' },
+      { id: 'swing_chartink_bo_hold20', group: 'swing', label: 'Chartink BO 20D (SWING · PF 1.48)', match: c => c.strategy_id === 'swing_chartink_bo_hold20' },
+      { id: 'big_trader_connors_rsi2_le2', group: 'swing', tf: '1D', label: 'Connors RSI-2 ≤ 2 Ultra-Strict (WR 67.0% · PF 2.11 · OOS 2.19)', match: c => c.strategy_id === 'big_trader_connors_rsi2_le2' },
+      { id: 'big_trader_connors_rsi2_le5_sma50', group: 'swing', tf: '1D', label: 'Connors RSI-2 ≤ 5 + >SMA50 Strict (WR 67.1% · PF 1.96 · OOS 1.99)', match: c => c.strategy_id === 'big_trader_connors_rsi2_le5_sma50' }
     ];
+
+    function _escHtml(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function _tfBadgeHtml(tf) {
+      if (!tf) return '';
+      const is5 = tf === '5m';
+      const bg = is5 ? 'rgba(245,158,11,0.14)' : 'rgba(99,102,241,0.13)';
+      const fg = is5 ? '#b45309' : '#4338ca';
+      const bd = is5 ? 'rgba(245,158,11,0.32)' : 'rgba(99,102,241,0.28)';
+      return `<span style="display:inline-block;padding:1px 5px;border-radius:4px;font-size:9px;font-weight:800;letter-spacing:0.02em;background:${bg};color:${fg};border:1px solid ${bd};line-height:1.25;">${tf}</span>`;
+    }
+
+    function _renderSummaryRow(title, itemsHtml) {
+      return `<div style="display:flex;flex-direction:column;gap:5px;min-width:0;">
+        <div style="font-size:10px;font-weight:800;letter-spacing:0.06em;color:var(--muted);text-transform:uppercase;line-height:1.2;padding-left:2px;">${title}</div>
+        <div style="display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:8px;min-width:0;">${itemsHtml}</div>
+      </div>`;
+    }
 
     function toggleSummaryBox(fid) {
       setFilter(ACTIVE_FILTER === fid ? 'ALL' : fid);
     }
 
+    async function toggleStrategyTg(ev, sid) {
+      if (ev) { ev.preventDefault(); ev.stopPropagation(); }
+      if (!STATE) return;
+      STATE.tg_prefs = STATE.tg_prefs || {};
+      const cur = (STATE.tg_prefs[sid] !== false);
+      const next = !cur;
+      STATE.tg_prefs[sid] = next;
+      renderSummaryBoxes();
+      try {
+        const res = await fetch('/api/strategies/tg-pref', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ strategy_id: sid, enabled: next })
+        });
+        const d = await res.json();
+        if (d && d.tg_prefs) {
+          STATE.tg_prefs = d.tg_prefs;
+          renderSummaryBoxes();
+        }
+        showToast(`${sid}: Notification ${next ? 'ON' : 'OFF'}`);
+      } catch (e) {
+        STATE.tg_prefs[sid] = cur;
+        renderSummaryBoxes();
+      }
+    }
+
+    let _LAST_SUMMARY_HTML = '';
     function renderSummaryBoxes() {
       const box = document.getElementById('summaryBoxes');
       if (!box || !STATE) return;
       const todayCalls = STATE.today_calls || [];
-      box.innerHTML = SUMMARY_BOX_DEFS.map(d => {
+      const tgPrefs = STATE.tg_prefs || {};
+      const cardHtml = d => {
         const calls = todayCalls.filter(d.match);
         const pnl = calls.reduce((acc, c) => acc + oneLotPnl(c), 0);
         const wins = calls.filter(c => Number(c.return_pct || 0) > 0).length;
@@ -1040,12 +1145,33 @@
         const active = ACTIVE_FILTER === d.id;
         const cls = pnl > 0 ? 'pos' : (pnl < 0 ? 'neg' : '');
         const border = active ? 'border-color:var(--accent);box-shadow:0 0 0 2px rgba(0,168,107,0.18);' : '';
-        return `<div class="kpi" style="cursor:pointer;${border}" onclick="toggleSummaryBox('${d.id}')">
-          <div class="kpi-label" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${d.label}">${d.label}</div>
+        const isGroup = d.id.startsWith('CAT:');
+        const tgOn = tgPrefs[d.id] !== false;
+        const bellSvg = tgOn
+          ? `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:3px"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`
+          : `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px;margin-right:3px"><path d="M13.73 21a2 2 0 0 1-3.46 0"/><path d="M18.63 13A17.89 17.89 0 0 1 18 8"/><path d="M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14"/><path d="M18 8a6 6 0 0 0-9.33-5"/><line x1="1" y1="1" x2="23" y2="23"/></svg>`;
+        const tgBtn = isGroup ? '' : `<button type="button" onclick="toggleStrategyTg(event, '${d.id}')" title="Toggle notification" style="display:inline-flex;align-items:center;border:1px solid ${tgOn ? 'rgba(15,23,42,0.28)' : 'var(--card-border)'};background:${tgOn ? '#e2e8f0' : '#f8fafc'};color:${tgOn ? '#0f172a' : 'var(--muted)'};border-radius:6px;padding:2px 6px;font-size:10px;font-weight:800;cursor:pointer;flex-shrink:0;">${bellSvg}${tgOn ? 'ON' : 'OFF'}</button>`;
+        const tfPill = _tfBadgeHtml(d.tf);
+        const safeLabel = _escHtml(d.label);
+        return `<div class="kpi" style="cursor:pointer;min-width:0;padding:8px 9px;${border}" onclick="toggleSummaryBox('${d.id}')">
+          ${tfPill ? `<div style="margin-bottom:3px;line-height:1;">${tfPill}</div>` : ''}
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
+            <div class="kpi-label" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${safeLabel}">${safeLabel}</div>
+            ${tgBtn}
+          </div>
           <div class="kpi-val ${cls}" style="font-size:17px;">${calls.length} <span style="font-size:11px;font-weight:700;color:var(--muted)">today</span></div>
           <div class="kpi-sub">${wins}W / ${losses}L · <span class="${cls}" style="font-weight:700">${fmtInr(pnl)}</span></div>
         </div>`;
-      }).join('');
+      };
+      const rowPreopen = SUMMARY_BOX_DEFS.filter(d => d.group === 'preopen').map(cardHtml).join('');
+      const rowSweeps = SUMMARY_BOX_DEFS.filter(d => d.group === 'sweep').map(cardHtml).join('');
+      const rowOthers = SUMMARY_BOX_DEFS.filter(d => d.group === 'other').map(cardHtml).join('');
+      const HIDE_SWING = false;
+      const rowSwing = HIDE_SWING ? '' : SUMMARY_BOX_DEFS.filter(d => d.group === 'swing').map(cardHtml).join('');
+      const html = _renderSummaryRow('Pre-Open (9:15–9:40)', rowPreopen) + _renderSummaryRow('Liquidity Sweeps', rowSweeps) + _renderSummaryRow('Others', rowOthers) + (HIDE_SWING ? '' : _renderSummaryRow('Swing Strategies', rowSwing));
+      if (html === _LAST_SUMMARY_HTML) return;
+      _LAST_SUMMARY_HTML = html;
+      box.innerHTML = html;
     }
 
     let NEWS_MODE = 'all';
@@ -1232,83 +1358,6 @@
       }
     }
 
-    // The exchange clock changes state twice a day; when it does, the wire is refreshed once so
-    // the first post-close filing and the first pre-open filing are not waiting on the 60 s cache.
-    let LAST_MKT_CLOSED = null;
-    async function loadFlashBuyNews(force) {
-      try {
-        const res = await fetch('/api/news/flash-buy?limit=12' + (force ? '&refresh=1' : ''), { cache: 'no-store' });
-        const d = await res.json();
-        if (LAST_MKT_CLOSED !== null && LAST_MKT_CLOSED !== !!d.market_closed) {
-          LAST_MKT_CLOSED = !!d.market_closed;
-          loadFlashBuyNews(true);
-          loadLiveNewsAndEvents();
-          return;
-        }
-        LAST_MKT_CLOSED = !!d.market_closed;
-        const items = d.items || [];
-        const meta = document.getElementById('flashBuyMeta');
-        const list = document.getElementById('flashBuyList');
-        if (meta) meta.textContent = `${d.market_closed ? 'CLOSED' : 'LIVE'} · ${items.length} directional catalyst(s) of ${d.wire_total ?? 0} wire item(s) · ${d.name_resolved ?? 0} name-resolved · ${d.routine_filtered ?? 0} routine/compliance filtered · ${d.skipped_no_symbol ?? 0} market-wide (no stock tag) · ${d.skipped_no_quote ?? 0} no live quote · ${d.removed_already_moved ?? 0} already moved (≥${d.already_moved_threshold_pct ?? 3}%) · ${d.elapsed_ms ?? '-'} ms`;
-        const note = document.getElementById('flashBuyNote');
-        if (note) note.textContent = d.market_note || '';
-        if (list) {
-          list.innerHTML = items.length ? items.map(it => {
-            // Reaction measured from the price when the headline was first seen, never from
-            // the previous close: an after-hours filing has not reacted yet, and the card
-            // must say so instead of printing the day's move.
-            const mvPct = it.post_news_move_pct;
-            const mvInr = it.post_news_move_inr;
-            const flat = mvPct !== null && mvPct !== undefined && Math.abs(Number(mvPct)) < 0.005;
-            const mvCls = (mvPct === null || mvPct === undefined) ? '' : (flat ? '' : (mvPct >= 0 ? 'pos' : 'neg'));
-            const mvStr = (mvPct === null || mvPct === undefined)
-              ? '—'
-              : (flat ? 'flat' : `${mvPct >= 0 ? '+' : ''}${Number(mvPct).toFixed(2)}%${mvInr != null ? ` (${mvInr >= 0 ? '+' : '-'}₹${Math.abs(mvInr).toFixed(2)})` : ''}`);
-            const pxFlow = (it.news_ref_price && it.ltp && Number(it.news_ref_price) !== Number(it.ltp))
-              ? `₹${it.news_ref_price} → ₹${it.ltp}` : (it.ltp ? `₹${it.ltp}` : '—');
-            const kindLabel = it.kind === 'M_AND_A' ? 'M&A' : (it.kind === 'MATERIAL_CATALYST' ? 'CATALYST' : (it.kind || 'CATALYST'));
-            const ageStr = it.reaction_age_label ? `${it.reaction_age_label} tracked (from ₹${it.news_ref_price} at ${it.reaction_since_iso || '—'})` : '';
-            // Before/after halves and the rule-based read; neutral leaves the header clean.
-            const prePct = it.pre_news_move_pct;
-            const preStr = (prePct === null || prePct === undefined) ? ''
-              : `Before: <span class="mono ${prePct >= 0 ? 'pos' : 'neg'}"${Math.abs(Number(prePct)) < 0.005 ? ' style="color:var(--muted)"' : ''}>${Math.abs(Number(prePct)) < 0.005 ? 'flat' : `${prePct >= 0 ? '+' : ''}${Number(prePct).toFixed(2)}%`}</span> → `;
-            const biasBadge = it.reaction_bias === 'BUY'
-              ? `<span class="badge b-long" style="font-weight:900" title="rule: move since the headline is ≥${it.reaction_bias_threshold_pct || 0.2}%">BUY</span>`
-              : (it.reaction_bias === 'SELL'
-                ? `<span class="badge b-short" style="font-weight:900" title="rule: move since the headline is ≤-${it.reaction_bias_threshold_pct || 0.2}%">SELL</span>`
-                : (it.entry_completed
-                  ? `<span class="badge" style="font-weight:800;color:var(--muted);background:rgba(120,120,120,.12)" title="move since the headline already exceeded ${it.entry_done_pct || 2}% - entry is gone">ENTRY DONE</span>`
-                  : ''));
-            const hlStr = (it.day_low && it.day_high) ? `L ${it.day_low} / H ${it.day_high}` : '';
-            const rvolStr = it.rvol ? `RVOL ${it.rvol}x` : '';
-            const upStr = it.historical_up_rate != null ? `Hist Up ${it.historical_up_rate}%` : '';
-            return `<div style="border:1px solid var(--border);border-radius:8px;padding:8px 10px;background:#fff">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
-                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-                  <span class="badge b-long sym-copy" role="button" onclick="copySym('${String(it.symbol || '').replace(/[^A-Za-z0-9&-]/g, '')}')" title="Tap to copy ${it.symbol}" style="font-weight:800">${it.symbol}</span>
-                  <span class="badge b-track">${kindLabel}</span>
-                  ${biasBadge}
-                  <span class="mono" style="font-size:11px;font-weight:700;color:var(--text)">${pxFlow}</span>
-                </div>
-                <span class="mono" style="font-size:10.5px;color:var(--muted)">${it.time || ''}</span>
-              </div>
-              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11px;font-weight:700;margin-bottom:4px;background:#f8fafc;padding:4px 7px;border-radius:6px">
-                <span>${preStr}After: <span class="mono ${mvCls}"${flat ? ' style="color:var(--muted)"' : ''}>${mvStr}</span></span>
-                ${ageStr ? `<span class="mono" style="color:var(--muted);font-weight:600">${ageStr}</span>` : ''}
-                ${hlStr ? `<span class="mono" style="color:var(--muted);font-weight:600">${hlStr}</span>` : ''}
-                ${rvolStr ? `<span class="mono" style="color:var(--accent)">${rvolStr}</span>` : ''}
-              </div>
-              <div style="font-size:11.5px;color:var(--text);line-height:1.35">${it.title || ''}</div>
-              ${(upStr || it.confidence) ? `<div style="font-size:10.5px;color:var(--accent);font-weight:700;margin-top:4px">${[upStr, it.confidence ? 'Conf ' + it.confidence + '%' : ''].filter(Boolean).join(' · ')}</div>` : ''}
-            </div>`;
-          }).join('') : '<div class="empty">No un-moved directional news catalysts right now — the counts above say what the wire held.</div>';
-        }
-      } catch (e) {
-        const list = document.getElementById('flashBuyList');
-        if (list) list.innerHTML = `<div class="empty">Flash news error: ${e}</div>`;
-      }
-    }
-
     // Rebuilding the table costs more than the fetch. A poll that carries no new tick
     // finger (newest last_ltp_at, count, last scan, PnL) is skipped, so the 2 s timer
     // does not repaint the page for nothing.
@@ -1323,34 +1372,195 @@
     }
     // The fast path: today's rows + summary only, a few KB. The full report (500 history
     // rows, ~700 KB) is fetched on load and every 30th tick, not every second.
+    let _NOTIFY_ON = localStorage.getItem('gb_laptop_alerts') === '1';
+    let _SEEN_CALL_IDS = null;
+    let _SEEN_VWAP_HITS = null;
+
+    function updateNotifyBtn() {
+      const btn = document.getElementById('btnDesktopNotify');
+      if (!btn) return;
+      const perm = ('Notification' in window) ? Notification.permission : 'unsupported';
+      const active = _NOTIFY_ON && perm === 'granted';
+      btn.textContent = active ? '🔔 Laptop Alerts: ON' : '🔔 Laptop Alerts: OFF';
+      btn.style.borderColor = active ? 'var(--accent)' : '';
+      btn.style.color = active ? 'var(--accent)' : '';
+    }
+
+    function playAlertBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(880, ctx.currentTime);
+        o.frequency.setValueAtTime(1174.66, ctx.currentTime + 0.09);
+        g.gain.setValueAtTime(0.08, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(); o.stop(ctx.currentTime + 0.26);
+      } catch (e) {}
+    }
+
+    function buildCallChartUrl(c) {
+      const q = new URLSearchParams({ sym: c.symbol || '', chartonly: '1' });
+      if (c.entry_price != null && Number(c.entry_price) > 0 && c.stop_loss != null && Number(c.stop_loss) > 0) {
+        q.set('side', c.side || 'LONG');
+        q.set('entry', String(c.entry_price));
+        q.set('sl', String(c.stop_loss));
+        if (c.target_price != null && Number(c.target_price) > 0) q.set('target', String(c.target_price));
+        if (c.date) q.set('date', String(c.date));
+        if (c.time) q.set('time', String(c.time));
+        if (c.exit_price != null) q.set('exit', String(c.exit_price));
+        if (c.exit_time) q.set('exit_time', String(c.exit_time));
+        if (c.status) q.set('status', String(c.status));
+        if (c.strategy_name || c.strategy_label || c.strategy_id) q.set('strat', String(c.strategy_name || c.strategy_label || c.strategy_id));
+      } else if (c.entry_price != null && Number(c.entry_price) > 0) {
+        q.set('side', c.side || 'LONG');
+        q.set('entry', String(c.entry_price));
+        if (c.status) q.set('status', String(c.status));
+        if (c.strategy_name || c.strategy_label || c.strategy_id) q.set('strat', String(c.strategy_name || c.strategy_label || c.strategy_id));
+      }
+      return `/smart.html?${q.toString()}`;
+    }
+
+    function fireLaptopNotif(title, body, chartUrl) {
+      if (!_NOTIFY_ON || !('Notification' in window) || Notification.permission !== 'granted') return;
+      try {
+        const n = new Notification(title, { body, tag: title });
+        n.onclick = () => {
+          window.focus();
+          if (chartUrl) window.open(chartUrl, '_blank', 'noopener,noreferrer');
+          n.close();
+        };
+        playAlertBeep();
+      } catch (e) {}
+    }
+
+    async function toggleDesktopNotify() {
+      if (!('Notification' in window)) {
+        alert('Desktop notifications are not supported in this browser.');
+        return;
+      }
+      if (Notification.permission === 'default') {
+        const res = await Notification.requestPermission();
+        if (res !== 'granted') { updateNotifyBtn(); return; }
+      }
+      if (Notification.permission === 'denied') {
+        alert('Notifications are blocked for 127.0.0.1:4000. Click the lock/site icon in the address bar -> Site settings -> Notifications -> Allow.');
+        updateNotifyBtn();
+        return;
+      }
+      _NOTIFY_ON = !_NOTIFY_ON;
+      localStorage.setItem('gb_laptop_alerts', _NOTIFY_ON ? '1' : '0');
+      updateNotifyBtn();
+      if (_NOTIFY_ON) fireLaptopNotif('Grow Better · Laptop Alerts ON', 'Click any alert popup to open that stock chart automatically.');
+    }
+
+    function showCallPopup(title, sub, metaHtml, isShort, chartUrl) {
+      let wrap = document.getElementById('liveCallPopups');
+      if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = 'liveCallPopups';
+        document.body.appendChild(wrap);
+      }
+      const card = document.createElement('div');
+      card.className = 'call-popup' + (isShort ? ' short' : '');
+      if (chartUrl) {
+        card.style.cursor = 'pointer';
+        card.onclick = (e) => { if (!e.target.closest('button') && !e.target.closest('a')) window.open(chartUrl, '_blank', 'noopener,noreferrer'); };
+      }
+      card.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px">
+          <div style="font-size:13px;font-weight:800;letter-spacing:.01em">${title}</div>
+          <button type="button" aria-label="Close" style="background:none;border:none;color:#94a3b8;font-size:16px;line-height:1;cursor:pointer;padding:0 2px" onclick="this.closest('.call-popup').remove()">×</button>
+        </div>
+        <div style="font-size:11.5px;color:#cbd5e1;margin-bottom:6px">${sub}</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px">
+          <span class="mono" style="color:#34d399;font-weight:700">${metaHtml}</span>
+          ${chartUrl ? `<a href="${chartUrl}" target="_blank" rel="noopener" style="color:#38bdf8;font-weight:700;text-decoration:none">Chart ↗</a>` : ''}
+        </div>
+      `;
+      wrap.appendChild(card);
+      while (wrap.children.length > 5) wrap.firstElementChild.remove();
+      playAlertBeep();
+      setTimeout(() => { if (card.parentNode) card.remove(); }, 20000);
+    }
+
+    function checkNewAlerts(d) {
+      const rows = (d && d.today_calls) || [];
+      const taken = (d && d.taken_trades) || [];
+      const tgPrefs = (d && d.tg_prefs) || (STATE && STATE.tg_prefs) || {};
+      if (_SEEN_CALL_IDS === null) {
+        _SEEN_CALL_IDS = new Set(rows.map(c => c.id));
+        _SEEN_VWAP_HITS = new Set(taken.filter(t => t.vwap_touched).map(t => t.symbol));
+        return;
+      }
+      rows.forEach(c => {
+        if (c.id && !_SEEN_CALL_IDS.has(c.id)) {
+          _SEEN_CALL_IDS.add(c.id);
+          if (tgPrefs[c.strategy_id] === false) return;
+          const chartUrl = buildCallChartUrl(c);
+          const title = `${c.side} ${c.symbol} · ${c.strategy_name || c.strategy_id}`;
+          const body = `Entry ₹${c.entry_price} | SL ₹${c.stop_loss}${c.target_price ? ' | T ₹' + c.target_price : ''} (${c.time || ''})`;
+          showCallPopup(title, body, `${c.time || 'LIVE'} IST`, c.side === 'SHORT', chartUrl);
+          fireLaptopNotif(title, body, chartUrl);
+        }
+      });
+      taken.forEach(t => {
+        if (t.vwap_touched && t.symbol && !_SEEN_VWAP_HITS.has(t.symbol)) {
+          _SEEN_VWAP_HITS.add(t.symbol);
+          const chartUrl = buildCallChartUrl({ symbol: t.symbol, side: t.side, entry_price: t.entry_price, status: t.status, strategy_id: 'Angel One' });
+          const title = `🎯 VWAP TOUCHED: ${t.symbol} (${t.side})`;
+          const body = `LTP ₹${t.ltp} hit VWAP ₹${t.vwap} at ${t.vwap_touch_time || 'HIT'} IST`;
+          showCallPopup(title, body, 'ANGEL ONE VWAP', t.side === 'SHORT', chartUrl);
+          fireLaptopNotif(title, body, chartUrl);
+        }
+      });
+    }
+    updateNotifyBtn();
+
     async function loadTicks() {
       if (!STATE) return loadData();
       const res = await fetch('/api/strategies/live-history?lite=1', { cache: 'no-store' });
       if (!res.ok) return;
       const d = await res.json();
       if (!d || !d.success) return;
+      checkNewAlerts(d);
       STATE.today_calls = d.today_calls || STATE.today_calls;
       STATE.taken_trades = d.taken_trades || STATE.taken_trades;
+      STATE.tg_prefs = d.tg_prefs || STATE.tg_prefs;
       STATE.summary = d.summary || STATE.summary;
       if (d.last_scan_at) STATE.last_scan_at = d.last_scan_at;
       const sig = dataSig(STATE);
       if (sig !== LAST_SIG) {
         LAST_SIG = sig;
-        render();
+        render({ ticksOnly: true });
       }
     }
 
     async function loadData() {
-      loadFlashBuyNews();
       loadLiveNewsAndEvents();
       try {
-        const res = await fetch('/api/strategies/live-history', { cache: 'no-store' });
-        STATE = await res.json();
-        const sig = dataSig(STATE);
-        if (sig !== LAST_SIG) {
-          LAST_SIG = sig;
-          render();
+        // Fast first paint: the lite snapshot (a few KB) fills the KPIs and today's table
+        // at once. The full report (history + leaderboard, ~700 KB) then replaces it.
+        if (!STATE) {
+          try {
+            const lr = await fetch('/api/strategies/live-history?lite=1', { cache: 'no-store' });
+            const ld = await lr.json();
+            if (ld && ld.success) {
+              STATE = Object.assign({ history_calls: [], leaderboard: [] }, ld);
+              checkNewAlerts(STATE);
+              LAST_SIG = dataSig(STATE);
+              render({ ticksOnly: true });
+            }
+          } catch (_) {}
         }
+        const res = await fetch('/api/strategies/live-history', { cache: 'no-store' });
+        const d = await res.json();
+        STATE = d;
+        checkNewAlerts(STATE);
+        LAST_SIG = dataSig(STATE);
+        render();
       } catch (e) {
         document.getElementById('tableContainer').innerHTML = `<div class="empty">Error loading live history: ${e}</div>`;
       }
@@ -1385,6 +1595,24 @@
       }
     }
 
+    // Fill the summary card grid with the same shape before the first fetch, so the tabs
+    // and table below do not jump down when the numbers arrive.
+    function renderSummarySkeleton() {
+      const box = document.getElementById('summaryBoxes');
+      if (!box || STATE) return;
+      const skel = d => {
+        const tfPill = _tfBadgeHtml(d.tf);
+        const safeLabel = _escHtml(d.label);
+        return `<div class="kpi" style="pointer-events:none;min-width:0;padding:8px 9px;">${tfPill ? `<div style="margin-bottom:3px;line-height:1;">${tfPill}</div>` : ''}<div class="kpi-label" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="${safeLabel}">${safeLabel}</div><div class="kpi-val" style="font-size:17px;color:var(--muted)">—</div><div class="kpi-sub">—</div></div>`;
+      };
+      box.innerHTML =
+        _renderSummaryRow('Combos (Finalized Strategies)', SUMMARY_BOX_DEFS.filter(d => d.group === 'combos').map(skel).join('')) +
+        _renderSummaryRow('Pre-Open (9:15–9:40)', SUMMARY_BOX_DEFS.filter(d => d.group === 'preopen').map(skel).join('')) +
+        _renderSummaryRow('Liquidity Sweeps', SUMMARY_BOX_DEFS.filter(d => d.group === 'sweep').map(skel).join('')) +
+        _renderSummaryRow('ICT / Smart Money Combos (Backtested)', SUMMARY_BOX_DEFS.filter(d => d.group === 'ict').map(skel).join('')) +
+        _renderSummaryRow('Others', SUMMARY_BOX_DEFS.filter(d => d.group === 'other').map(skel).join(''));
+    }
+    renderSummarySkeleton();
     loadData();
     // 1 s while the page is on screen: the server re-reads the broker quote at most every
     // 1.5 s, so the column follows the tape within a poll. A hidden tab drops to 15 s.
@@ -1393,7 +1621,7 @@
       setTimeout(async () => {
         try {
           TICK_N += 1;
-          if (!STATE || TICK_N % 10 === 0) await loadData();
+          if (!STATE || TICK_N % 60 === 0) await loadData();
           else await loadTicks();
         } catch (e) {}
         poll();

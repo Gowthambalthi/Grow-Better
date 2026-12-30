@@ -55,13 +55,11 @@ def _bar(row: Dict[str, Any]) -> Dict[str, Any]:
 def _angel_bars(sym: str, interval: str = "day", days: int = 400) -> List[Dict[str, Any]]:
     try:
         import datetime as _dt
-        from backend_py.engine.angel_engine import angel_engine
-        if not angel_engine.is_connected():
-            return []
+        from backend_py.engine.live_data_router import get_historical_candles as _router_candles
         today = _dt.date.today()
         start = (today - _dt.timedelta(days=days)).isoformat()
         # index candles are supported by token name; equities use cash candles
-        candles = angel_engine.get_historical_candles(sym, start, today.isoformat(), interval)
+        candles = _router_candles(sym, start, today.isoformat(), interval)
         out = []
         for c in candles or []:
             out.append({

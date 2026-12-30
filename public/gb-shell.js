@@ -35,6 +35,7 @@
    * of these opens that section of the app. */
   var PAGES = [
     { id: "core-strategies", label: "3 Core Strategies", href: "/board.html", icon: "bolt" },
+    { id: "premium-strategy-1", label: "Premium Strategy 1", href: "/premium-strategy-1.html", icon: "target", ai: true },
     { id: "strategy-history", label: "Strategy History", href: "/strategy-history.html", icon: "history" },
     { id: "news", label: "News & Events", href: "/news.html", icon: "news" },
     { id: "portfolio-board", label: "Portfolio (GrowBetter)", href: "/board.html#portfolio", icon: "arrows" },
@@ -402,5 +403,65 @@
     document.addEventListener("DOMContentLoaded", build);
   } else {
     build();
+  }
+
+  /* Global live-call popup on any Grow Better page (strategy-history.html runs its own) */
+  if (location.pathname.indexOf("strategy-history") === -1 && location.search.indexOf("chartonly=1") === -1) {
+    var _gbSeenIds = null;
+    function _gbChartUrl(c) {
+      var q = new URLSearchParams({ sym: c.symbol || "", chartonly: "1" });
+      if (c.entry_price > 0 && c.stop_loss > 0) {
+        q.set("side", c.side || "LONG");
+        q.set("entry", String(c.entry_price));
+        q.set("sl", String(c.stop_loss));
+        if (c.target_price > 0) q.set("target", String(c.target_price));
+        if (c.date) q.set("date", String(c.date));
+        if (c.time) q.set("time", String(c.time));
+        if (c.status) q.set("status", String(c.status));
+        if (c.strategy_name || c.strategy_label || c.strategy_id) q.set("strat", String(c.strategy_name || c.strategy_label || c.strategy_id));
+      }
+      return "/smart.html?" + q.toString();
+    }
+    function _gbShowToast(c) {
+      var wrap = document.getElementById("gbGlobalCallPopups");
+      if (!wrap) {
+        wrap = document.createElement("div");
+        wrap.id = "gbGlobalCallPopups";
+        wrap.style.cssText = "position:fixed;right:18px;bottom:18px;z-index:99999;display:flex;flex-direction:column;gap:10px;max-width:360px;";
+        document.body.appendChild(wrap);
+      }
+      var url = _gbChartUrl(c);
+      var card = document.createElement("div");
+      card.style.cssText = "background:#0f172a;color:#f8fafc;border-radius:12px;padding:12px 14px;box-shadow:0 12px 28px rgba(0,0,0,.35);border-left:4px solid " + (c.side === "SHORT" ? "#ef4444" : "#10b981") + ";cursor:pointer;font-family:Inter,system-ui,sans-serif;";
+      card.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px">' +
+          '<div style="font-size:13px;font-weight:800">' + (c.side || "") + " " + (c.symbol || "") + " · " + (c.strategy_name || c.strategy_id || "") + "</div>" +
+          '<button type="button" style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer;padding:0 2px" onclick="event.stopPropagation();this.parentNode.parentNode.remove()">×</button>' +
+        "</div>" +
+        '<div style="font-size:11.5px;color:#cbd5e1;margin-bottom:6px">Entry ₹' + c.entry_price + " | SL ₹" + c.stop_loss + (c.target_price ? " | T ₹" + c.target_price : "") + " (" + (c.time || "") + ")</div>" +
+        '<div style="display:flex;justify-content:space-between;font-size:11px"><span style="color:#34d399;font-weight:700">' + (c.time || "LIVE") + ' IST</span><span style="color:#38bdf8;font-weight:700">Chart ↗</span></div>';
+      card.onclick = function () { window.open(url, "_blank", "noopener,noreferrer"); };
+      wrap.appendChild(card);
+      while (wrap.children.length > 4) wrap.firstElementChild.remove();
+      setTimeout(function () { if (card.parentNode) card.remove(); }, 20000);
+    }
+    setInterval(function () {
+      fetch("/api/strategies/live-history?lite=1", { cache: "no-store" })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          var rows = (d && d.today_calls) || [];
+          if (_gbSeenIds === null) {
+            _gbSeenIds = new Set(rows.map(function (c) { return c.id; }));
+            return;
+          }
+          rows.forEach(function (c) {
+            if (c.id && !_gbSeenIds.has(c.id)) {
+              _gbSeenIds.add(c.id);
+              _gbShowToast(c);
+            }
+          });
+        })
+        .catch(function () {});
+    }, 5000);
   }
 })();

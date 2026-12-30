@@ -10,9 +10,11 @@ call into data/strategy_live_history.json, tracks live/EOD PnL, and builds a
 
 import asyncio
 import datetime
+import heapq
 import json
 import math
 import os
+import random
 import re
 import threading
 import time
@@ -29,10 +31,50 @@ IST = datetime.timezone(datetime.timedelta(hours=5, minutes=30))
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
 HISTORY_PATH = ROOT_DIR / "data" / "strategy_live_history.json"
 FNO_PATH = ROOT_DIR / "data" / "fno_underlyings.json"
+PAUSE_FLAG_PATH = ROOT_DIR / "data" / "strategies_paused.flag"
+SWING_PAUSE_FLAG_PATH = ROOT_DIR / "data" / "swing_paused.flag"
+
+
+def is_strategies_paused() -> bool:
+    return PAUSE_FLAG_PATH.exists()
+
+
+def is_swing_paused() -> bool:
+    return SWING_PAUSE_FLAG_PATH.exists()
+
+
+def _is_swing_strategy_id(strategy_id: str, category: str = "") -> bool:
+    sid = str(strategy_id or "")
+    cat = str(category or "").lower()
+    return (
+        sid.startswith("swing_")
+        or sid in LIVE_SWING_IDS
+        or sid == "orderflow_pocket_pivot_swing"
+        or "swing" in cat
+    )
+
+
+def set_strategies_paused(paused: bool) -> Dict[str, Any]:
+    global _LAST_STATUS
+    if paused:
+        PAUSE_FLAG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        PAUSE_FLAG_PATH.write_text(f"paused_at={_now_ist().isoformat()}\n", encoding="utf-8")
+        _LAST_STATUS = "paused"
+    else:
+        if PAUSE_FLAG_PATH.exists():
+            PAUSE_FLAG_PATH.unlink()
+        _LAST_STATUS = "idle"
+    return {"success": True, "paused": is_strategies_paused(), "status": _LAST_STATUS}
 
 MIS_COST = 0.0006       # 0.06% round-trip MIS intraday friction
 DELIVERY_COST = 0.0028  # 0.28% round-trip NSE delivery friction
 CAP_PER_TRADE = 100000.0
+LIVE_SWING_IDS = ("swing_chartink_bo_hold15", "swing_chartink_bo_hold20",
+                  "swing_52w_low_spring_h15_rv15", "swing_52w_low_spring_h20")
+
+# NIFTY expiry-day long ATM straddle (paper trade on real NSE option-chain quotes).
+EXPIRY_STRADDLE_ID = "intraday_nifty_expiry_straddle"
+EXPIRY_STRADDLE_SYMBOL = "NIFTY-STRADDLE"
 
 _LOCK = threading.Lock()
 _THREAD_STARTED = False
@@ -75,43 +117,107 @@ def _send_telegram_message(text: str) -> bool:
 
 _TG_TITLES = {
     "intraday_15m_pdh_sweep_short": "LIQUIDITY SWEEP V1",
-    "intraday_5m_pdh_sweep_short": "LIQUIDITY SWEEP V1 (5M)",
-    "intraday_pdh_pdl_sweep_v3": "LIQUIDITY SWEEP BASE",
-    "intraday_15m_pdh_sweep_v2_new": "LIQUIDITY SWEEP V2 NEW",
-    "intraday_liquidity_sweep_v2": "LIQUIDITY SWEEP V2",
-    "intraday_15m_sweep_v4": "LIQUIDITY SWEEP V4",
-    "intraday_15m_sweep_v5": "LIQUIDITY SWEEP V5",
-    "intraday_15m_sweep_v6": "LIQUIDITY SWEEP V6",
-    "intraday_5m_sweep_v7": "LIQUIDITY SWEEP V7 (5M)",
-    "intraday_15m_sweep_v8": "LIQUIDITY SWEEP V8",
+    "intraday_5m_sweep_reclaim_125r": "5M LIQUIDITY SWEEP (70%W · 2xRVOL · 1.25R)",
+    "intraday_15m_ssrn_climax_exhaust": "SSRN CLIMAX EXHAUSTION (3xRVOL · 2G · 1.5R)",
+    "intraday_15m_pure_gapup_sweep": "PURE + GAP-UP FADE (70%W · 2xRVOL · 2.0R)",
+    "intraday_15m_tlq_sweep_short": "TLQ TRENDLINE SWEEP (65%W · 2xRVOL · 1.5R)",
+    "intraday_15m_insideday_sweep": "INSIDE-DAY SWEEP (65%W · 2xRVOL · 1.5R)",
+    "intraday_15m_roundnum_sweep": "ROUND-NUMBER SWEEP (65%W · 2xRVOL · 1.5R)",
+    "intraday_15m_orb15_sweep": "ORB15 HIGH SWEEP (65%W · 2xRVOL · 1.5R)",
+    "big_trader_connors_rsi2_le2": "BIG TRADER · CONNORS RSI-2 ≤ 2 (ULTRA-STRICT)",
+    "big_trader_connors_rsi2_le5_sma50": "BIG TRADER · CONNORS RSI-2 ≤ 5 + >SMA50 (STRICT)",
+    "t5_0945_redbar_sl25": "BOOM · TOP 5 GAINERS RED BAR FADE (09:45 · SL 2.5%)",
+    "t10_0945_below_vwap_sl25": "BOOM · TOP 10 GAINERS <VWAP FADE (09:45 · SL 2.5%)",
+    "t10_0945_redbar_sl20": "BOOM · TOP 10 GAINERS RED BAR FADE (09:45 · SL 2.0%)",
+    "top10_gain_redbar_s": "TOP 10 GAINERS RED BAR FADE (09:45)",
+    "t10_1000_redbar_sl25": "BOOM · TOP 10 GAINERS RED BAR FADE (10:00 · SL 2.5%)",
+    "t15_0945_redbar_sl25": "BOOM · TOP 15 GAINERS RED BAR FADE (09:45 · SL 2.5%)",
+    "top5_gain_0930_fade_s": "TOP 5 GAINERS FADE (09:30)",
     "intraday_15m_sweep_v9": "LIQUIDITY SWEEP V9 (3D)",
-    "intraday_15m_sweep_v9_nf": "LIQUIDITY SWEEP V9 (3D NF)",
-    "intraday_5m_sweep_v10": "LIQUIDITY SWEEP V10 (5M)",
-    "intraday_5m_sweep_v10_nf": "LIQUIDITY SWEEP V10 (5M NF)",
-    "intraday_1m_sweep_v11": "LIQUIDITY SWEEP V11 (1M)",
+    "intraday_fno_gapdn_bounce": "F&O GAP-DOWN BOUNCE",
+    "intraday_gappey_5m_orb": "GAPPEY (5M ORB)",
+    "intraday_nifty_expiry_straddle": "NIFTY EXPIRY STRADDLE",
+    "swing_chartink_bo_hold15": "CHARTINK BO (15D HOLD)",
+    "swing_chartink_bo_hold20": "CHARTINK BO (20D HOLD)",
+    "swing_52w_low_spring_h15_rv15": "52W LOW SPRING (15D · RV1.5)",
+    "swing_52w_low_spring_h20": "52W LOW SPRING (20D HOLD)",
     "ssrn_fake_breakout_v2": "OLD BREAKOUT V2 (FAKE BREAKOUT)",
-    "intraday_preopen_dip_buy": "PRE-OPEN DIP BUY",
+    "ssrn_fake_breakout_v2_new": "FAKE BREAKOUT V2 NEW",
+    "intraday_15m_ssrn_delta_flip_pdh": "SSRN DELTA-FLIP PDH",
+    "intraday_preopen_gap_914": "PRE-OPEN GAP 9:14",
+    "pre40_top10_base_fade": "PRE40 TOP-10 FADE (2-10%)",
+    "pre40_top10_gap_gt35_fade": "PRE40 GAP >=3.5% FADE",
+    "pre40_top10_c2_counter_ma20": "PRE40 COUNTER-MA20 FADE",
+    "pre40_top10_c1_2day_exhaust": "PRE40 2-DAY EXHAUST FADE",
+    "pre40_top10_c3_rsi3_extreme": "PRE40 RSI(3) EXTREME FADE",
+    "intraday_gap_go_aligned": "GAP-GO ALIGNED",
+    "news_live": "NEWS LIVE",
+    "news_live_mid": "NEWS RVOL 2.0",
+    "news_live_strict": "NEWS STRICT",
+    "news_driven_gap_ups": "NEWS GAP-UPS (REV)",
 }
+
+
+TG_PREFS_PATH = HISTORY_PATH.parent / "strategy_tg_prefs.json"
+
+
+def get_strategy_tg_prefs() -> Dict[str, bool]:
+    """Return {strategy_id: enabled} for Telegram alerts (default True)."""
+    try:
+        if TG_PREFS_PATH.exists():
+            raw = json.loads(TG_PREFS_PATH.read_text(encoding="utf-8"))
+            if isinstance(raw, dict):
+                return {str(k): bool(v) for k, v in raw.items()}
+    except Exception:
+        pass
+    return {}
+
+
+def is_strategy_tg_enabled(strategy_id: Optional[str]) -> bool:
+    if not strategy_id:
+        return True
+    return bool(get_strategy_tg_prefs().get(str(strategy_id), True))
+
+
+def set_strategy_tg_pref(strategy_id: str, enabled: bool) -> Dict[str, Any]:
+    prefs = get_strategy_tg_prefs()
+    prefs[str(strategy_id)] = bool(enabled)
+    try:
+        TG_PREFS_PATH.parent.mkdir(parents=True, exist_ok=True)
+        TG_PREFS_PATH.write_text(json.dumps(prefs, indent=2), encoding="utf-8")
+    except Exception as exc:
+        print(f"[StrategyLiveTracker] tg_prefs save error: {exc}")
+    return {"success": True, "strategy_id": str(strategy_id), "enabled": bool(enabled), "tg_prefs": prefs}
 
 
 def _notify_call_telegram(nc: Dict[str, Any], hhmm: str) -> bool:
     """Send the live Telegram alert for one new call. Sets tg_notified on success."""
     if nc.get("strategy_id") not in _TG_TITLES or nc.get("tg_notified"):
         return False
+    if not is_strategy_tg_enabled(nc.get("strategy_id")):
+        return False
     if not ("09:15" <= hhmm <= "15:25"):
         return False
-    has_all_vals = (
-        bool(nc.get("reason"))
-        and nc.get("delta_pct") is not None
-        and nc.get("prev_delta_pct") is not None
-        and float(nc.get("rvol") or 0) > 0
+    sid = str(nc.get("strategy_id") or "")
+    is_swing_or_news = (
+        sid.startswith("swing_")
+        or sid.startswith("news_")
+        or str(nc.get("category") or "").lower() == "swing"
+    )
+    has_all_vals = bool(nc.get("reason")) and (
+        is_swing_or_news
+        or (
+            nc.get("delta_pct") is not None
+            and nc.get("prev_delta_pct") is not None
+            and float(nc.get("rvol") or 0) > 0
+        )
     )
     if not has_all_vals:
         return False
-    seg = "F&O" if nc.get("is_fno") else "MIS Cash"
+    seg = "Swing Delivery" if str(nc.get("category") or "").lower() == "swing" else ("F&O" if nc.get("is_fno") else "MIS Cash")
     side_s = nc.get("side", "SHORT")
-    cur_d = float(nc.get("delta_pct", 0.0))
-    prev_d = float(nc.get("prev_delta_pct", 0.0))
+    cur_d = float(nc.get("delta_pct") or 0.0)
+    prev_d = float(nc.get("prev_delta_pct") or 0.0)
     d_shift = float(nc.get("delta_shift", round(cur_d - prev_d, 1)))
     bv = int(round(float(nc.get("buy_vol") or 0)))
     sv = int(round(float(nc.get("sell_vol") or 0)))
@@ -119,16 +225,23 @@ def _notify_call_telegram(nc: Dict[str, Any], hhmm: str) -> bool:
     delta_tag = "\u2705 Delta Confirmed" if is_aligned else "\u26a0\ufe0f Delta Divergent"
     of_src = "SNAP_QUOTE Bid/Ask" if nc.get("orderflow_source") == "GENUINE_BID_ASK_SNAP_QUOTE" else "1m OHLCV Est."
     import html as _html
-    title_lbl = _TG_TITLES.get(nc.get("strategy_id"), "LIVE CALL")
+    title_lbl = _TG_TITLES.get(sid, "LIVE CALL")
     safe_reason = _html.escape(str(nc.get("reason") or ""))
     tgt_txt = (f"\u20b9{nc['target_price']}" if nc.get("target_price") is not None
                else "Exit 15:15 (no fixed target)")
+    extra_lines = ""
+    if nc.get("delta_pct") is not None and nc.get("prev_delta_pct") is not None:
+        extra_lines = (
+            f"<b>Delta Check:</b> {delta_tag} (Sweep <b>{cur_d:+.1f}%</b> vs Prev1 <b>{prev_d:+.1f}%</b> | Shift <b>{d_shift:+.1f}%</b>)\n"
+            f"<b>Vol &amp; Flow:</b> Buy {bv:,} vs Sell {sv:,} | RVOL <b>{nc.get('rvol', 0)}x</b> [{of_src}]\n"
+        )
+    elif float(nc.get("rvol") or 0) > 0:
+        extra_lines = f"<b>RVOL:</b> <b>{nc.get('rvol', 0)}x</b>\n"
     msg = (
         f"\U0001f3af <b>{title_lbl} \u2014 LIVE CALL</b>\n"
         f"<b>{nc['symbol']}</b> ({seg}) | <b>{side_s}</b> @ {nc['time']} IST\n"
         f"Entry: \u20b9{nc['entry_price']} | SL: \u20b9{nc['stop_loss']} | Target: {tgt_txt}\n"
-        f"<b>Delta Check:</b> {delta_tag} (Sweep <b>{cur_d:+.1f}%</b> vs Prev1 <b>{prev_d:+.1f}%</b> | Shift <b>{d_shift:+.1f}%</b>)\n"
-        f"<b>Vol &amp; Flow:</b> Buy {bv:,} vs Sell {sv:,} | RVOL <b>{nc.get('rvol', 0)}x</b> [{of_src}]\n"
+        f"{extra_lines}"
         f"<b>Reason:</b> {safe_reason}"
     )
     if _send_telegram_message(msg):
@@ -260,10 +373,9 @@ def _get_v2_market_context(symbol: str, side: str) -> Dict[str, Any]:
 
     nifty_pct = 0.0
     try:
-        from backend_py.engine.angel_engine import angel_engine
-        if angel_engine and angel_engine.is_connected():
-            nq = angel_engine.get_live_quote("NIFTY") or {}
-            nifty_pct = float(nq.get("changePct") or nq.get("pChange") or 0.0)
+        from backend_py.engine.live_data_router import get_live_quote as _router_live_quote
+        nq = _router_live_quote("NIFTY") or {}
+        nifty_pct = float(nq.get("changePct") or nq.get("pChange") or nq.get("changePercent") or 0.0)
     except Exception:
         nifty_pct = 0.0
 
@@ -483,7 +595,12 @@ def _save_history(data: Dict[str, Any]) -> None:
         _out["calls"] = [{k: v for k, v in _c.items()
                           if not (k.startswith("delta_live") or k == "fp_1m")}
                          for _c in data.get("calls", [])]
-    HISTORY_PATH.write_text(json.dumps(_out, indent=2), encoding="utf-8")
+    # Atomic write: a kill during a plain write_text() left the file empty and wiped
+    # all history on the next restart. Write a temp file, then replace the target.
+    _tmp = HISTORY_PATH.with_suffix(".json.tmp")
+    _tmp.write_text(json.dumps(_out, indent=2), encoding="utf-8")
+    import os as _os
+    _os.replace(_tmp, HISTORY_PATH)
     try:
         st = HISTORY_PATH.stat()
         _HIST_CACHE["key"] = (st.st_mtime_ns, st.st_size)
@@ -507,19 +624,59 @@ class _FakeRequest:
 # (15 sessions, 250 symbols): real breakout -0.25%/trade on 317 trades, fake gap fade
 # -0.25% on 33, volume churn -0.07% on 20. Their v2 replacements keep the names that
 # survived the study.
-RETIRED_STRATEGY_IDS = {"momentum_leaders", "delivery_breakout",
-                       "ssrn_real_pdh_breakout", "ssrn_fake_gap_fade", "ssrn_fake_volume_churn",
-                       "ssrn_fake_volume_churn_v2", "ssrn_material_news_drive", "ssrn_real_inst_big_flow",
-                       "tv_ichimoku_kumo_inst", "liq_sweep_10d_low_inst", "hw_sector_pullback_of",
-                       "minervini_stage2", "all_factor_confluence_alpha", "swing_lab_vcp", "sniper_vcp",
-                       "intraday_5m_pdh_sweep_short",
-                       "intraday_15m_pdl_sweep_of", "orderflow_pocket_pivot_swing",
-                       "flash_news_catalysts", "intraday_15m_pdh_sweep_v2_new",
-                       "intraday_liquidity_sweep_v2", "intraday_1m_sweep_v11",
-                       "intraday_15m_pdh_sweep_v3_new",
-                       "swing_lab_52w_high", "swing_lab_earnings_gap", "swing_lab_bull_flag",
-                       "swing_lab_3_down_days", "swing_lab_adx_dip",
-                       "delivery_pullback", "delivery_accumulation", "st_sector_pullback_quality"}
+# 29 Dec 2026 (user request): ONLY the strategy cards shown on the Strategy History strip are
+# live. Everything else stays off, including Liquidity Sweep V8 and the old sweep/SSRN rows.
+WANTED_LIVE_STRATEGY_IDS = frozenset({
+    # Pre-open
+    "intraday_preopen_gap_914", "intraday_fno_gapdn_bounce", "intraday_gappey_5m_orb",
+    "pre40_top10_base_fade", "pre40_top10_gap_gt35_fade",
+    "pre40_top10_c2_counter_ma20",
+    "intraday_15m_pdh_red_sweep", "intraday_15m_ssrn_delta_flip_pdh", "intraday_15m_sweep_v6",
+    "ssrn_fake_breakout_v2",
+    "intraday_nifty_expiry_straddle", "news_driven_gap_ups",
+    # Liquidity sweeps shown on the strip (all marginal/failed 580d strategies retired)
+    "intraday_15m_insideday_sweep", "intraday_15m_roundnum_sweep", "intraday_15m_orb15_sweep",
+    "intraday_15m_ssrn_climax_exhaust", "intraday_15m_pure_gapup_sweep",
+    "intraday_15m_tlq_sweep_short", "intraday_5m_sweep_reclaim_125r", "intraday_15m_sweep_v9",
+    # Others
+    "news_live", "news_live_mid", "news_live_strict",
+    # Swing
+    "swing_52w_low_spring_h15_rv15", "swing_52w_low_spring_h20", "swing_chartink_bo_hold20",
+    # Big Trader Swing (Ultra-Strict / Strict only)
+    "big_trader_connors_rsi2_le2", "big_trader_connors_rsi2_le5_sma50",
+    # Top Gainers Fade (Verified High-Volume Intraday BOOM Winners)
+    "t5_0945_redbar_sl25", "t10_0945_below_vwap_sl25", "t10_0945_redbar_sl20",
+    "top10_gain_redbar_s", "t10_1000_redbar_sl25", "t15_0945_redbar_sl25",
+    "top5_gain_0930_fade_s",
+})
+RETIRED_STRATEGY_IDS: set = {
+    "intraday_15m_pdh_sweep_short", "intraday_pdh_pdl_sweep_v3", "intraday_15m_pdh_sweep_v2_new",
+    "intraday_15m_pdh_sweep_v3_new", "intraday_liquidity_sweep_v2",
+    "pre40_top10_c1_2day_exhaust", "pre40_top10_c3_rsi3_extreme",
+    "intraday_gap_go_aligned", "intraday_5m_pdh_sweep_short", "intraday_15m_sweep_v4",
+    "intraday_5m_sweep_v7", "intraday_15m_sweep_v8",
+    "intraday_15m_sweep_v9_nf", "intraday_5m_sweep_v10", "intraday_5m_sweep_v10_nf",
+    "intraday_1m_sweep_v11", "intraday_v1_3d_sweep", "intraday_v1_5d_sweep", "intraday_v1_7d_sweep",
+    "intraday_v1_10d_sweep", "intraday_v1_14d_sweep", "intraday_v1_15d_sweep", "intraday_v1_20d_sweep",
+    "intraday_v1_22d_sweep", "intraday_v1_30d_sweep", "intraday_v1_60d_sweep",
+    "intraday_v3_3d_delta_flip", "intraday_v3_5d_delta_flip", "intraday_v3_20d_delta_flip",
+    "intraday_eql_30d_sweep", "intraday_eql_60d_sweep", "intraday_ict_rvol_delta_15m",
+    "intraday_eqh_2d_sweep", "intraday_eqh_3d_sweep",
+    "intraday_eqh_15d_sweep", "intraday_eqh_10d_unbroken_sweep", "intraday_pdh_orb_ds_1000",
+    "intraday_mtf_20d_sweep", "intraday_fvg_morning_short", "intraday_15m_smc5_pdh_cvd",
+    "intraday_15m_pure_liq_sweep", "intraday_pdh_orb_ds_0930",
+    "intraday_15m_c3_pdh_vwap_d10", "intraday_15m_c4_pdh_vwap", "intraday_15m_c5_pdh_red_vwap",
+    "intraday_15m_c7_pdh_h3_vwap", "intraday_of2_pdh_vah_vwap",
+    "swing_chartink_short_term_breakout", "swing_chartink_bo_hold15", "news_flash_rule_f",
+    "news_flash_30m", "flash_news_catalysts", "ssrn_fake_breakout_v2_new",
+    "intraday_15m_pdl_sweep_of", "orderflow_pocket_pivot_swing",
+    "swing_lab_vcp", "swing_lab_52w_high", "swing_lab_earnings_gap", "swing_lab_bull_flag",
+    "swing_lab_3_down_days", "swing_lab_adx_dip",
+}
+
+# Paper-only rows (27 Dec 2026): shown in Strategy History with their backtest numbers only.
+# No live scanner emits calls for these ids. They are kept for study, not for live trading.
+PAPER_ONLY_STRATEGY_IDS = set()
 
 
 def _strategy_meta_map() -> Dict[str, Dict[str, Any]]:
@@ -528,7 +685,7 @@ def _strategy_meta_map() -> Dict[str, Dict[str, Any]]:
         "intraday_15m_pdh_sweep_short": {
             "id": "intraday_15m_pdh_sweep_short",
             "name": "Old Liquidity Sweep V1 (15m)",
-            "subtitle": "15m Sector/Index + 5m Delta Aligned Sweep (09:15–14:45, Wick >= 70%, 2.0R Min 1.0%, 15:15 EOD)",
+            "subtitle": "15m Sector/Index + 5m Delta Aligned Sweep (09:15–14:45, Wick >= 70%, RVOL >= 2.0x, stop risk >= 1.0%, 2.0R Min 1.0%, 15:15 EOD)",
             "category": "Intraday",
             "side": "BOTH",
             "friction": MIS_COST,
@@ -548,7 +705,7 @@ def _strategy_meta_map() -> Dict[str, Dict[str, Any]]:
         "intraday_5m_pdh_sweep_short": {
             "id": "intraday_5m_pdh_sweep_short",
             "name": "Liquidity Sweep V1 (5m)",
-            "subtitle": "5m Sector/Index + Order-Flow Delta Aligned Sweep (09:30–14:45, Wick >= 55%, RVOL >= 1.2x, 2.0R Min 1.0%, 15:00 EOD)",
+            "subtitle": "5m Sector/Index + Order-Flow Delta Aligned Sweep (09:30–14:45, Wick >= 55%, RVOL >= 2.0x, stop risk >= 1.0%, 2.0R Min 1.0%, 15:00 EOD)",
             "category": "Intraday",
             "side": "BOTH",
             "friction": MIS_COST,
@@ -558,7 +715,7 @@ def _strategy_meta_map() -> Dict[str, Dict[str, Any]]:
         "intraday_pdh_pdl_sweep_v3": {
             "id": "intraday_pdh_pdl_sweep_v3",
             "name": "Old Liquidity Sweep Base",
-            "subtitle": "Original Base (09:30–14:45, Wick >= 50%, RVOL >= 1.5x/2.0x, 2.0R Target, 15:15 EOD)",
+            "subtitle": "Original Base (09:30–14:45, Wick >= 50%, RVOL >= 2.0x, stop risk >= 1.0%, 2.0R Target, 15:15 EOD)",
             "category": "Intraday",
             "side": "BOTH",
             "friction": MIS_COST,
@@ -568,7 +725,7 @@ def _strategy_meta_map() -> Dict[str, Dict[str, Any]]:
         "intraday_15m_pdh_sweep_v2_new": {
             "id": "intraday_15m_pdh_sweep_v2_new",
             "name": "Liquidity Sweep V2 New",
-            "subtitle": "SSRN Morning PDH/PDL Exhaustion (09:30–11:30): Wick >= 70% + Directional Close + RVOL >= 2.0x + 5m Delta Aligned | 0.5 ATR SL, 1.5R Target",
+            "subtitle": "SSRN Morning PDH/PDL Exhaustion (09:30–11:30): Wick >= 70% + Directional Close + RVOL >= 2.0x + stop risk >= 1.0% + 5m Delta Aligned | 0.5 ATR SL, 1.5R Target",
             "category": "Intraday",
             "side": "BOTH",
             "friction": MIS_COST,
@@ -578,27 +735,177 @@ def _strategy_meta_map() -> Dict[str, Dict[str, Any]]:
         "intraday_15m_sweep_v4": {
             "id": "intraday_15m_sweep_v4",
             "name": "Liquidity Sweep V4 (New Filter)",
-            "subtitle": "SHORT only (15m, Fresh PDH/ORB): PDH (if untouched in 09:15-09:30) + 15m ORB High sweep, 09:30–14:45, Wick >= 65%, RVOL >= 1.5x F&O / 2.0x Cash, 1m confirm | 0.5 ATR SL, 1.5R Target, 15:15 EOD",
+            "subtitle": "SHORT only (15m, Fresh PDH/ORB): PDH (if untouched in 09:15-09:30) + 15m ORB High sweep, 09:30–14:45, Wick >= 65%, RVOL >= 2.0x, stop risk >= 1.0%, 1m confirm | 0.5 ATR SL, 1.5R Target, 15:15 EOD",
             "category": "Intraday",
             "side": "SHORT",
             "friction": MIS_COST,
             "sl_pct": 0.010,
             "tgt_pct": 0.015,
         },
-        "intraday_15m_sweep_v5": {
-            "id": "intraday_15m_sweep_v5",
-            "name": "Liquidity Sweep V5",
-            "subtitle": "SHORT only (15m, Unfiltered): PDH + 15m ORB High sweep, 09:30–14:45, Wick >= 70%, 5m Delta <= -10%, RVOL >= 1.5x F&O / 2.0x Cash, 1m confirm | 0.5 ATR SL, 2.0R Target, 15:15 EOD (577d F&O: PF 1.21)",
+        "intraday_5m_sweep_reclaim_125r": {
+            "id": "intraday_5m_sweep_reclaim_125r",
+            "name": "5m Liquidity Sweep (70%W · 2xRVOL · 1.25R)",
+            "subtitle": "SHORT only (5m, 09:30–11:30, 3-bar reclaim): Fresh poke above PDH reclaimed red (< PDH) within <= 3 bars, combined wick >= 70%, pierce >= 0.15 ATR5, max bar RVOL 2.0x–20.0x, Breadth <= 55% UP, Prior Day <= +1.5% | 0.75 ATR5 SL, 1.25R Target, 15:25 EOD (Fyers 30D 220 F&O: n=24, 1.20/d, WR 58.3%, PF 1.28, E(R) +0.174)",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": MIS_COST,
+            "sl_pct": 0.010,
+            "tgt_pct": 0.0125,
+        },
+        "intraday_15m_ssrn_climax_exhaust": {
+            "id": "intraday_15m_ssrn_climax_exhaust",
+            "name": "SSRN Climax Exhaustion (3xRVOL · 2G · 1.5R)",
+            "subtitle": "SHORT only (15m, 09:30–11:30, 998 NSE): Fresh PDH sweep after >= 2 consecutive prior green 15m bars, Volume Climax RVOL 3.0x–20.0x, Wick >= 65%, Pierce >= 0.25 ATR15, Breadth <= 55% UP, Prior Day <= +1.5%, 1m red confirm | 0.5 ATR15 SL, 1.50R Target, 15:25 EOD (138d: n=77, 0.56/d, WR 61.0%, PF 1.75, TR 2.25, OOS 1.53, DD 4.4R)",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": MIS_COST,
+            "sl_pct": 0.010,
+            "tgt_pct": 0.015,
+        },
+        "intraday_15m_pure_gapup_sweep": {
+            "id": "intraday_15m_pure_gapup_sweep",
+            "name": "Pure + Gap-Up Fade (70%W · 2xRVOL · 2.0R)",
+            "subtitle": "SHORT only (15m, 09:30–11:30, 1031 NSE): Gap-Up Open (> Prior Close) + Fresh PDH sweep, Wick >= 70%, Pierce >= 0.15 ATR15, RVOL 2.0x–20.0x, Breadth <= 55% UP, Prior Day <= +1.5%, 1m red confirm | 0.5 ATR15 SL, 2.00R Target, 15:25 EOD (704d: n=358, 0.51/d, WR 57.5%, PF 1.46, stress 1.27, TR 1.54, OOS 1.39, +58.2R)",
             "category": "Intraday",
             "side": "SHORT",
             "friction": MIS_COST,
             "sl_pct": 0.010,
             "tgt_pct": 0.020,
         },
+        "intraday_15m_tlq_sweep_short": {
+            "id": "intraday_15m_tlq_sweep_short",
+            "name": "TLQ Trendline Sweep (65%W · 2xRVOL · 1.5R)",
+            "subtitle": "SHORT only (15m, 09:30–11:15, 1031 NSE): Smooth descending lower-highs trendline (D-3 > D-2 > D-1, drop <= 6%), Fresh sweep above D-1 high closing back below, Wick >= 65%, RVOL 2.0x–20.0x, Breadth <= 55% UP, Prior Day <= +1.5%, 1m red confirm | 0.5 ATR15 SL, 1.50R Target, 15:25 EOD (704d: n=292, 0.41/d, WR 55.5%, PF 1.46, stress 1.25, TR 1.57, OOS 1.35, +47.8R)",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": MIS_COST,
+            "sl_pct": 0.010,
+            "tgt_pct": 0.015,
+        },
+        "intraday_15m_insideday_sweep": {
+            "id": "intraday_15m_insideday_sweep",
+            "name": "Inside-Day Sweep (65%W · 2xRVOL · 1.5R)",
+            "subtitle": "SHORT only (15m, 09:30–11:30, 1031 NSE): Prior day was an Inside Day (D-1H < D-2H & D-1L > D-2L), Fresh sweep above PDH closing back below, Wick >= 65%, Pierce >= 0.15 ATR15, RVOL 2.0x–20.0x, Breadth <= 55% UP, Prior Day <= +1.5%, 1m red confirm | 0.5 ATR15 SL, 1.50R Target, 15:25 EOD (704d: n=175, 0.25/d, WR 58.3%, PF 1.63, stress 1.40, TR 1.65, OOS 1.60, +36.6R, DD 6.3R)",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": MIS_COST,
+            "sl_pct": 0.010,
+            "tgt_pct": 0.015,
+        },
+        "intraday_15m_roundnum_sweep": {
+            "id": "intraday_15m_roundnum_sweep",
+            "name": "Round-Number Sweep (65%W · 2xRVOL · 1.5R)",
+            "subtitle": "SHORT only (15m, 09:30–11:30, 1031 NSE): Psychological round-number sweep (Rs 10/50/100/500/1000 step), Fresh sweep above level closing back below, Wick >= 65%, Pierce >= 0.15 ATR15, RVOL 2.0x–20.0x, Breadth <= 55% UP, Prior Day <= +1.5%, 1m red confirm | 0.5 ATR15 SL, 1.50R Target, 15:25 EOD (704d: n=257, 0.37/d, WR 58.0%, PF 1.55, stress 1.35, TR 1.29, OOS 1.82, +47.8R, DD 7.4R)",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": MIS_COST,
+            "sl_pct": 0.010,
+            "tgt_pct": 0.015,
+        },
+        "intraday_15m_orb15_sweep": {
+            "id": "intraday_15m_orb15_sweep",
+            "name": "ORB15 High Sweep (65%W · 2xRVOL · 1.5R)",
+            "subtitle": "SHORT only (15m, 09:45–11:30, 1031 NSE): Standalone 15m Opening Range High sweep (no PDH required), Fresh sweep above ORB15 High closing back below, Wick >= 65%, Pierce >= 0.15 ATR15, RVOL 2.0x–20.0x, Breadth <= 55% UP, Prior Day <= +1.5%, 1m red confirm | 0.5 ATR15 SL, 1.50R Target, 15:25 EOD (704d: n=1137, 1.62/d, WR 57.3%, PF 1.51, stress 1.28, TR 1.50, OOS 1.52, +205.2R, DD 11.7R)",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": MIS_COST,
+            "sl_pct": 0.010,
+            "tgt_pct": 0.015,
+        },
+        "big_trader_connors_rsi2_le2": {
+            "id": "big_trader_connors_rsi2_le2",
+            "name": "Big Trader · Connors RSI-2 ≤ 2 (Ultra-Strict)",
+            "subtitle": "LONG Swing (Daily, 770 NSE): Close > SMA200 + Wilder RSI(2) <= 2.0 -> Buy next-day open, exit Close > SMA5 or 10d time stop | 0.28% delivery cost (579d: n=448, ~3.9/wk, WR 67.0%, PF 2.11, TR 1.27, OOS 2.19, Avg +0.974%/trade)",
+            "category": "Swing",
+            "side": "LONG",
+            "friction": 0.0028,
+            "sl_pct": 0.08,
+            "tgt_pct": 0.0,
+        },
+        "big_trader_connors_rsi2_le5_sma50": {
+            "id": "big_trader_connors_rsi2_le5_sma50",
+            "name": "Big Trader · Connors RSI-2 ≤ 5 + >SMA50 (Strict)",
+            "subtitle": "LONG Swing (Daily, 770 NSE): Close > SMA50 > SMA200 + Wilder RSI(2) <= 5.0 -> Buy next-day open, exit Close > SMA5 or 10d time stop | 0.28% delivery cost (579d: n=605, ~5.2/wk, WR 67.1%, PF 1.96, TR 1.68, OOS 1.99, Avg +0.941%/trade)",
+            "category": "Swing",
+            "side": "LONG",
+            "friction": 0.0028,
+            "sl_pct": 0.08,
+            "tgt_pct": 0.0,
+        },
+        "t5_0945_redbar_sl25": {
+            "id": "t5_0945_redbar_sl25",
+            "name": "BOOM · Top 5 Gainers Red Bar Fade (09:45)",
+            "subtitle": "SHORT Intraday (15m, 995 NSE): At 09:45 IST SHORT Top 5 gainers whose 09:30–09:45 bar closed RED | 2.5% SL, 15:15 EOD, 0.12% cost (578d: n=375, 0.65/d, WR 51.7%, PF 1.53, TR 1.69, OOS 1.49, Avg +0.584%, +87.6R, DD 14.9R)",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": 0.0012,
+            "sl_pct": 0.025,
+            "tgt_pct": 0.0,
+        },
+        "t10_0945_below_vwap_sl25": {
+            "id": "t10_0945_below_vwap_sl25",
+            "name": "BOOM · Top 10 Gainers <VWAP Fade (09:45)",
+            "subtitle": "SHORT Intraday (15m, 995 NSE): At 09:45 IST SHORT Top 10 gainers closing BELOW VWAP | 2.5% SL, 15:15 EOD, 0.12% cost (578d: n=620, 1.07/d, WR 50.2%, PF 1.39, TR 1.63, OOS 1.35, Avg +0.421%, +104.4R, DD 15.7R)",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": 0.0012,
+            "sl_pct": 0.025,
+            "tgt_pct": 0.0,
+        },
+        "t10_0945_redbar_sl20": {
+            "id": "t10_0945_redbar_sl20",
+            "name": "BOOM · Top 10 Gainers Red Bar Fade (09:45 · SL 2.0%)",
+            "subtitle": "SHORT Intraday (15m, 995 NSE): At 09:45 IST SHORT Top 10 gainers whose 09:30–09:45 bar closed RED | 2.0% SL, 15:15 EOD, 0.12% cost (578d: n=747, 1.29/d, WR 45.1%, PF 1.29, TR 1.28, OOS 1.30, Avg +0.302%, +112.8R, DD 25.7R)",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": 0.0012,
+            "sl_pct": 0.020,
+            "tgt_pct": 0.0,
+        },
+        "t10_1000_redbar_sl25": {
+            "id": "t10_1000_redbar_sl25",
+            "name": "BOOM · Top 10 Gainers Red Bar Fade (10:00)",
+            "subtitle": "SHORT Intraday (15m, 995 NSE): At 10:00 IST SHORT Top 10 gainers whose 09:45–10:00 bar closed RED | 2.5% SL, 15:15 EOD, 0.12% cost (578d: n=909, 1.57/d, WR 50.1%, PF 1.25, TR 1.74, OOS 1.17, Avg +0.266%, +96.6R, DD 19.5R)",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": 0.0012,
+            "sl_pct": 0.025,
+            "tgt_pct": 0.0,
+        },
+        "t15_0945_redbar_sl25": {
+            "id": "t15_0945_redbar_sl25",
+            "name": "BOOM · Top 15 Gainers Red Bar Fade (09:45)",
+            "subtitle": "SHORT Intraday (15m, 995 NSE): At 09:45 IST SHORT Top 15 gainers whose 09:30–09:45 bar closed RED | 2.5% SL, 15:15 EOD, 0.12% cost (578d: n=1,136, 1.97/d, WR 48.2%, PF 1.17, TR 1.16, OOS 1.17, Avg +0.175%, +79.3R, DD 28.2R)",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": 0.0012,
+            "sl_pct": 0.025,
+            "tgt_pct": 0.0,
+        },
+        "top10_gain_redbar_s": {
+            "id": "top10_gain_redbar_s",
+            "name": "Top 10 Gainers Red Bar Fade (09:45)",
+            "subtitle": "SHORT Intraday (15m, 995 NSE): At 09:45 IST rank active stocks by % gain vs prior close; SHORT Top 10 gainers whose 09:30–09:45 bar closed RED | 2.5% hard SL, 15:15 EOD, 0.12% cost (578d: n=747, 1.29/d, WR 48.2%, PF 1.26, TR 1.31, OOS 1.25, Avg +0.291%, +86.8R, DD 24.1R)",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": 0.0012,
+            "sl_pct": 0.025,
+            "tgt_pct": 0.0,
+        },
+        "top5_gain_0930_fade_s": {
+            "id": "top5_gain_0930_fade_s",
+            "name": "Top 5 Gainers Fade (09:30)",
+            "subtitle": "SHORT Intraday (15m, 995 NSE): At 09:30 IST rank active stocks by % gain vs prior close; SHORT Top 5 gainers at 09:30 open | 2.5% hard SL, 15:15 EOD, 0.12% cost (578d: n=1,500, 2.60/d, WR 42.1%, PF 1.14, TR 1.19, OOS 1.14, Avg +0.183%, +109.5R, DD 24.1R)",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": 0.0012,
+            "sl_pct": 0.025,
+            "tgt_pct": 0.0,
+        },
         "intraday_15m_sweep_v6": {
             "id": "intraday_15m_sweep_v6",
             "name": "Liquidity Sweep V6 (New Filter)",
-            "subtitle": "SHORT only (15m, Fresh PDH/ORB): PDH (if untouched in 09:15-09:30) + 15m ORB High sweep, 09:30–14:45, Wick >= 70%, 5m Delta <= -10%, RVOL >= 1.5x F&O / 2.0x Cash, 1m confirm | 0.5 ATR SL, 1.5R Target, 15:15 EOD",
+            "subtitle": "SHORT only (15m, Fresh PDH/ORB): PDH (if untouched in 09:15-09:30) + 15m ORB High sweep, 09:30–14:45, Wick >= 70%, 5m Delta <= -10%, RVOL >= 2.0x, stop risk >= 1.0%, 1m confirm | 0.5 ATR SL, 1.5R Target, 15:15 EOD",
             "category": "Intraday",
             "side": "SHORT",
             "friction": MIS_COST,
@@ -608,7 +915,7 @@ def _strategy_meta_map() -> Dict[str, Dict[str, Any]]:
         "intraday_5m_sweep_v7": {
             "id": "intraday_5m_sweep_v7",
             "name": "Liquidity Sweep V7 (5m, New Filter)",
-            "subtitle": "SHORT only (5m, Fresh PDH/ORB): PDH (if untouched in 09:15-09:30) + 15m ORB High sweep, 09:30–14:45, Wick >= 70%, 5m Delta <= -10%, RVOL >= 1.5x F&O / 2.0x Cash, 1m confirm | 0.5 ATR15 SL, 1.5R Target, 15:15 EOD",
+            "subtitle": "SHORT only (5m, Fresh PDH/ORB): PDH (if untouched in 09:15-09:30) + 15m ORB High sweep, 09:30–14:45, Wick >= 70%, 5m Delta <= -10%, RVOL >= 2.0x, stop risk >= 1.0%, 1m confirm | 0.5 ATR15 SL, 1.5R Target, 15:15 EOD",
             "category": "Intraday",
             "side": "SHORT",
             "friction": MIS_COST,
@@ -618,7 +925,7 @@ def _strategy_meta_map() -> Dict[str, Dict[str, Any]]:
         "intraday_15m_sweep_v8": {
             "id": "intraday_15m_sweep_v8",
             "name": "Liquidity Sweep V8 (Confluence)",
-            "subtitle": "SHORT only (15m): PDH & 15m ORB High within 0.8% Confluence Zone sweep, 09:30–14:45, Wick >= 70%, 5m Delta <= -10%, RVOL >= 1.5x F&O / 2.0x Cash, 1m confirm | 0.5 ATR SL, 2.0R Target, 15:15 EOD (577d F&O: PF 1.46, OOS PF 1.50)",
+            "subtitle": "SHORT only (15m): PDH & 15m ORB High within 0.8% Confluence Zone sweep, 09:30–14:45, Wick >= 70%, 5m Delta <= -10%, RVOL >= 2.0x, stop risk >= 1.0%, 1m confirm | 0.5 ATR SL, 2.0R Target, 15:15 EOD (577d F&O: PF 1.46, OOS PF 1.50)",
             "category": "Intraday",
             "side": "SHORT",
             "friction": MIS_COST,
@@ -628,57 +935,137 @@ def _strategy_meta_map() -> Dict[str, Dict[str, Any]]:
         "intraday_15m_sweep_v9": {
             "id": "intraday_15m_sweep_v9",
             "name": "Liquidity Sweep V9 (3-Day High)",
-            "subtitle": "SHORT only (15m, Unfiltered): 3-Day High (max of D-1, D-2, D-3 highs) sweep, 09:30–14:45, Wick >= 70%, 5m Delta <= -10%, RVOL >= 1.5x F&O / 2.0x Cash, 1m confirm | 0.5 ATR SL, 2.0R Target, 15:15 EOD (575d F&O: WR 50.5%, PF 1.50)",
+            "subtitle": "SHORT only (15m, Unfiltered): 3-Day High (max of D-1, D-2, D-3 highs) sweep, 09:30–14:45, Wick >= 70%, Pierce >= 0.25 ATR, 5m Delta <= -30%, RVOL >= 2.0x, stop risk >= 1.0%, 1m confirm | 0.5 ATR SL, 2.0R Target, 15:25 EOD (575d F&O: WR 50.5%, PF 1.50)",
             "category": "Intraday",
             "side": "SHORT",
             "friction": MIS_COST,
             "sl_pct": 0.010,
             "tgt_pct": 0.020,
         },
-        "intraday_15m_sweep_v9_nf": {
-            "id": "intraday_15m_sweep_v9_nf",
-            "name": "Liquidity Sweep V9 (3-Day High, New Filter)",
-            "subtitle": "SHORT only (15m, Fresh 3D-High): 3-Day High (if untouched in 09:15-09:30) sweep, 09:30–14:45, Wick >= 70%, 5m Delta <= -10%, RVOL >= 1.5x F&O / 2.0x Cash, 1m confirm | 0.5 ATR SL, 2.0R Target, 15:15 EOD",
+        "intraday_fno_gapdn_bounce": {
+            "id": "intraday_fno_gapdn_bounce",
+            "name": "F&O Gap-Down Bounce (WR 60.6%)",
+            "subtitle": "LONG at 09:15 Open (205 F&O): Overnight Gap <= -3.0%, 2.5% SL, 09:40 IST Exit (577d: WR 60.6%, PF 2.23 | Train PF 2.56, OOS PF 2.16)",
             "category": "Intraday",
-            "side": "SHORT",
+            "side": "LONG",
             "friction": MIS_COST,
-            "sl_pct": 0.010,
-            "tgt_pct": 0.020,
+            "sl_pct": 0.025,
+            "tgt_pct": 0.0,
         },
-        "intraday_5m_sweep_v10": {
-            "id": "intraday_5m_sweep_v10",
-            "name": "Liquidity Sweep V10 (5m Full)",
-            "subtitle": "SHORT only (5m, Unfiltered): PDH + 3-Day High + 15m ORB High sweep, 09:30–14:45, Wick >= 60%, 5m Delta <= 0%, RVOL >= 1.5x F&O / 2.0x Cash, 1m confirm | 0.5 ATR15 SL, 1.5R Target, 15:15 EOD",
+        "intraday_gappey_5m_orb": {
+            "id": "intraday_gappey_5m_orb",
+            "name": "gappey",
+            "subtitle": "LONG (5m, 205 F&O, 09:20–09:35): Gap +1.5%..+4.0%, breaks 09:15-09:20 ORB High, RVOL >= 3.0x, Above VWAP, Body >= 50%, Wick <= 25%, Delta >= +10% | 1.2x ATR5 SL, 1.1R Target, 15:15 EOD (577d: WR 61.6%, PF 1.80)",
             "category": "Intraday",
-            "side": "SHORT",
+            "side": "LONG",
             "friction": MIS_COST,
-            "sl_pct": 0.010,
-            "tgt_pct": 0.015,
+            "sl_pct": 0.012,
+            "tgt_pct": 0.013,
         },
-        "intraday_5m_sweep_v10_nf": {
-            "id": "intraday_5m_sweep_v10_nf",
-            "name": "Liquidity Sweep V10 (5m Full, New Filter)",
-            "subtitle": "SHORT only (5m, Fresh PDH/3D/ORB): Fresh PDH + 3-Day High + 15m ORB High sweep, 09:30–14:45, Wick >= 60%, 5m Delta <= 0%, RVOL >= 1.5x F&O / 2.0x Cash, 1m confirm | 0.5 ATR15 SL, 1.5R Target, 15:15 EOD",
+        "intraday_nifty_expiry_straddle": {
+            "id": "intraday_nifty_expiry_straddle",
+            "name": "NIFTY Expiry Straddle (09:21)",
+            "subtitle": "LONG (NIFTY expiry day only): buy ATM CE + PE at 09:21; exit when the combined premium falls to 50% (SL) or rises to 150% (target), else 15:28. Paper trade on real NSE option-chain quotes. Backtest (scripts/backtest_nifty_expiry_daily.py, 57 usable expiry sessions, modelled Black-Scholes premiums at IV = 20d RV x 1.15, full costs, lot 65): 57 trades (1 per expiry day), WR 75.4%, PF 2.00, avg +Rs698, OOS PF 1.42, PF without top 5 = 1.56. Sensitive to option price: PF 1.30 at IV x 1.30.",
             "category": "Intraday",
-            "side": "SHORT",
+            "side": "LONG",
             "friction": MIS_COST,
-            "sl_pct": 0.010,
-            "tgt_pct": 0.015,
+            "sl_pct": 0.50,
+            "tgt_pct": 0.50,
         },
-        "intraday_1m_sweep_v11": {
-            "id": "intraday_1m_sweep_v11",
-            "name": "Liquidity Sweep V11 (1m, New Filter)",
-            "subtitle": "SHORT only (1m, Fresh PDH/3D/ORB): Fresh PDH + 3-Day High + 15m ORB High sweep, Morning 09:30–11:30, Wick >= 65%, 1m RVOL >= 2.0x, 1m Delta <= -15% | 0.5 ATR15 SL, 1.5R Target, 15:15 EOD",
-            "category": "Intraday",
-            "side": "SHORT",
+        "swing_chartink_bo_hold15": {
+            "id": "swing_chartink_bo_hold15",
+            "name": "Chartink Breakout (15D Hold)",
+            "subtitle": "SWING LONG (Daily, 969 NSE): Close > PrevClose, Max(5,Close) > 6d-ago Max(120,Close)*1.05, Vol > SMA5 | Entry next open, Hold 15 sessions, no SL/TP cap, 0.28% delivery cost (WR 50.68%, PF 1.399 | Tr 1.456, OOS 1.344, t=3.26)",
+            "category": "Swing",
+            "side": "LONG",
+            "friction": 0.0028,
+            "sl_pct": 0.0,
+            "tgt_pct": 0.0,
+        },
+        "swing_chartink_bo_hold20": {
+            "id": "swing_chartink_bo_hold20",
+            "name": "Chartink Breakout (20D Hold)",
+            "subtitle": "SWING LONG (Daily, 969 NSE): Close > PrevClose, Max(5,Close) > 6d-ago Max(120,Close)*1.05, Vol > SMA5 | Entry next open, Hold 20 sessions, no SL/TP cap, 0.28% delivery cost (WR 50.93%, PF 1.480 | Tr 1.624, OOS 1.350, t=3.54)",
+            "category": "Swing",
+            "side": "LONG",
+            "friction": 0.0028,
+            "sl_pct": 0.0,
+            "tgt_pct": 0.0,
+        },
+        "swing_52w_low_spring_h15_rv15": {
+            "id": "swing_52w_low_spring_h15_rv15",
+            "name": "52W Low Spring (15D · RVOL>=1.5x)",
+            "subtitle": "SWING LONG (Daily, 1006 NSE): Low < 252D Low, Close > 252D Low, Lower Wick >= 50%, Vol >= 1.5x SMA20 | Entry next open, Hold 15 sessions, 0.28% delivery cost (n=339, WR 51.6%, PF 1.44, noT5 1.27 | IS 1.20, OOS 1.58 | 2024:1.49 / 2025:1.02 / 2026:1.93)",
+            "category": "Swing",
+            "side": "LONG",
+            "friction": 0.0028,
+            "sl_pct": 0.0,
+            "tgt_pct": 0.0,
+        },
+        "swing_52w_low_spring_h20": {
+            "id": "swing_52w_low_spring_h20",
+            "name": "52W Low Spring (20D Hold)",
+            "subtitle": "SWING LONG (Daily, 1006 NSE): Low < 252D Low, Close > 252D Low, Lower Wick >= 50% | Entry next open, Hold 20 sessions, 0.28% delivery cost (n=1145, WR 52.9%, PF 1.42, noT5 1.37 | IS 1.26, OOS 1.53)",
+            "category": "Swing",
+            "side": "LONG",
+            "friction": 0.0028,
+            "sl_pct": 0.0,
+            "tgt_pct": 0.0,
+        },
+        "intraday_preopen_gap_914": {
+            "id": "intraday_preopen_gap_914",
+            "name": "Pre-Open Gap (09:14)",
+            "subtitle": "09:12-09:18 (IEP): full 1,006 NSE universe, |gap| 2.0%-5.0%, Counter-MA20 (Gap-Up below MA20 -> SHORT, Gap-Down above MA20 -> LONG), 2% stop, exit 09:30. Fyers N=1,254: WR 54.6%, PF 1.61, E(R) +0.188 [+0.132,+0.244].",
+            "category": "Scalping",
+            "side": "BOTH",
             "friction": MIS_COST,
-            "sl_pct": 0.010,
-            "tgt_pct": 0.015,
+            "sl_pct": PREOPEN_STOP_PCT,
+            "tgt_pct": 0.0,
         },
-        "intraday_preopen_dip_buy": {
-            "id": "intraday_preopen_dip_buy",
-            "name": "Pre-Open 40 Scalping (Reversed)",
-            "subtitle": "09:08–09:14 read: 1.5%–10% two-sided gaps with 09:14 Counter-MA20 confirmation (Gap-Up below MA20 -> SHORT, Gap-Down above MA20 -> LONG), 2% stop, strictly 09:30 exit (OOS: WR 52.2%, PF 1.72)",
+        "pre40_top10_base_fade": {
+            "id": "pre40_top10_base_fade",
+            "name": "Pre-Open 40 Top-10 Fade (2-10%)",
+            "subtitle": "09:12-09:18 (IEP): Top-10 widest gaps (2-10%) in 1,006 NSE universe, fade at IEP, 2% stop, exit 09:30. Fyers N=300: WR 48.3%, PF 1.45, E(R) +0.161.",
+            "category": "Scalping",
+            "side": "BOTH",
+            "friction": MIS_COST,
+            "sl_pct": PREOPEN_STOP_PCT,
+            "tgt_pct": 0.0,
+        },
+        "pre40_top10_gap_gt35_fade": {
+            "id": "pre40_top10_gap_gt35_fade",
+            "name": "Pre-Open 40 Gap >=3.5% Fade",
+            "subtitle": "09:12-09:18 (IEP): Top-10 pool with |gap| >= 3.5%, fade at IEP, 2% stop, exit 09:30. Fyers N=300: WR 41.3%, PF 1.37, E(R) +0.145.",
+            "category": "Scalping",
+            "side": "BOTH",
+            "friction": MIS_COST,
+            "sl_pct": PREOPEN_STOP_PCT,
+            "tgt_pct": 0.0,
+        },
+        "pre40_top10_c2_counter_ma20": {
+            "id": "pre40_top10_c2_counter_ma20",
+            "name": "Pre-Open 40 Counter-MA20 Fade",
+            "subtitle": "09:12-09:18 (IEP): Top-10 pool, Counter-MA20 (Gap-Up prev < MA20 / Gap-Down prev > MA20), fade at IEP, 2% stop, exit 09:30. Fyers N=300: WR 48.0%, PF 1.40, E(R) +0.157.",
+            "category": "Scalping",
+            "side": "BOTH",
+            "friction": MIS_COST,
+            "sl_pct": PREOPEN_STOP_PCT,
+            "tgt_pct": 0.0,
+        },
+        "pre40_top10_c1_2day_exhaust": {
+            "id": "pre40_top10_c1_2day_exhaust",
+            "name": "Pre-Open 40 2-Day Exhaustion Fade",
+            "subtitle": "09:12-09:18 (IEP): Top-10 pool after prior day >= +1% (gap-up) or <= -1% (gap-down), fade at IEP, 2% stop, exit 09:30. Fyers N=300: WR 42.0%, PF 1.46, E(R) +0.166.",
+            "category": "Scalping",
+            "side": "BOTH",
+            "friction": MIS_COST,
+            "sl_pct": PREOPEN_STOP_PCT,
+            "tgt_pct": 0.0,
+        },
+        "pre40_top10_c3_rsi3_extreme": {
+            "id": "pre40_top10_c3_rsi3_extreme",
+            "name": "Pre-Open 40 RSI(3) Extreme Fade",
+            "subtitle": "09:12-09:18 (IEP): Top-10 pool when prior RSI(3) >= 80 (gap-up) or <= 20 (gap-down), fade at IEP, 2% stop, exit 09:30. Fyers N=300: WR 42.3%, PF 1.48, E(R) +0.166.",
             "category": "Scalping",
             "side": "BOTH",
             "friction": MIS_COST,
@@ -704,6 +1091,46 @@ def _strategy_meta_map() -> Dict[str, Dict[str, Any]]:
             "friction": MIS_COST,
             "sl_pct": 0.015,
             "tgt_pct": 0.030,
+        },
+        "news_live": {
+            "id": "news_live",
+            "name": "News",
+            "subtitle": "News 1-2/day (loose): live SHORT calls from fresh non-routine NSE filings scored by the saved news models (exact Angel One 1m candles, 09:30–14:45 IST, cash only): pMove >= 0.90, down-big minus up-big > 0.02, pBig >= 0.40, RVOL >= 1.5x, day return < 0. Target -1.5%, stop +5%, else exit after 30 min. Backtest 2026 walk-forward OOS (0.06% cost, 218 sessions): cash-only 301 trades (~1.4 calls/day), WR 68.4%, PF 1.22, avg +0.141%/trade (all 364: WR 65.4%, PF 1.09). Gates loosened on 25 Dec 2026 to give 1-2 calls/day.",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": MIS_COST,
+            "sl_pct": 0.05,
+            "tgt_pct": 0.015,
+        },
+        "news_live_mid": {
+            "id": "news_live_mid",
+            "name": "News RVOL 2.0",
+            "subtitle": "Middle News rule: live SHORT calls from fresh non-routine NSE filings scored by the saved news models (exact Angel One 1m candles, 09:30–14:45 IST, cash only): pMove >= 0.95, down-big minus up-big > 0.14, pBig >= 0.50, RVOL >= 2.0x, day return < 0. Target -1.5%, stop +5%, else exit after 30 min. Backtest 2026 walk-forward OOS (0.06% cost): cash-only 52 trades, WR 76.9%, PF 2.22, avg +0.529%/trade (all 62: WR 74.2%, PF 1.71).",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": MIS_COST,
+            "sl_pct": 0.05,
+            "tgt_pct": 0.015,
+        },
+        "news_live_strict": {
+            "id": "news_live_strict",
+            "name": "News Strict",
+            "subtitle": "Old strict News rule: live SHORT calls from fresh non-routine NSE filings scored by the saved news models (exact Angel One 1m candles, 09:30–14:45 IST, cash only): pMove >= 0.95, down-big minus up-big > 0.14, pBig >= 0.50, RVOL >= 2.5x, day return < 0. Target -1.5%, stop +5%, else exit after 30 min. Backtest 2026 walk-forward OOS (0.06% cost): cash-only 44 trades, WR 81.8%, PF 3.59, avg +0.740%/trade (all 52: WR 78.8%, PF 2.59).",
+            "category": "Intraday",
+            "side": "SHORT",
+            "friction": MIS_COST,
+            "sl_pct": 0.05,
+            "tgt_pct": 0.015,
+        },
+        "swing_chartink_short_term_breakout": {
+            "id": "swing_chartink_short_term_breakout",
+            "name": "Chartink Short Term Breakout",
+            "subtitle": "LONG (daily, Chartink 'Short term breakouts' rules): close > yesterday close; highest close of last 5 days > highest close of 6-125 days ago * 1.05; volume > 5-day average volume. Entry at next day open, hold 20 trading days, no stop. Backtest 2023-09 to 2026-09, 969 NSE stocks, 0.28% cost: 3006 trades, WR 50.9%, PF 1.48 (train 1.62, OOS 1.35), avg +1.92%/trade; beats same-day average stock by +0.89%/trade (t 3.54). Portfolio 20 slots: +32.4%, max drawdown 30.2%.",
+            "category": "Swing Trade",
+            "side": "LONG",
+            "friction": DELIVERY_COST,
+            "sl_pct": 0.0,
+            "tgt_pct": 0.0,
         },
         "news_flash_rule_f": {
             "id": "news_flash_rule_f",
@@ -870,7 +1297,12 @@ def _strategy_meta_map() -> Dict[str, Dict[str, Any]]:
         print(f"[StrategyLiveTracker] SAVED_CUSTOM_SCANNERS load warning: {exc}")
     for _rid in RETIRED_STRATEGY_IDS:
         meta.pop(_rid, None)
-    return meta
+    hide_swing = is_swing_paused()
+    return {
+        k: v for k, v in meta.items()
+        if k not in RETIRED_STRATEGY_IDS
+        and not (hide_swing and _is_swing_strategy_id(k, v.get("category", "")))
+    }
 
 
 _RANK_PREFIX = re.compile(r"^(?:#\d+|\d+(?:st|nd|rd|th))\s+", re.IGNORECASE)
@@ -896,39 +1328,29 @@ _1M_FAIL_CACHE: Dict[str, float] = {}
 _1M_CANDLE_TTL = 60.0   # exact 1m candles refresh once a minute, not every pass
 
 
-def _fetch_angel_1m_df(sym: str, target_d: str) -> Optional[pd.DataFrame]:
+def _fetch_angel_1m_df(sym: str, target_d: str, max_age: Optional[float] = None) -> Optional[pd.DataFrame]:
     """Fetches exact real-time NSE 1m candles from Angel One SmartAPI with 60s cache & 180s error backoff."""
     now_ts = time.time()
     cache_key = f"{sym}_{target_d}"
+    _ttl = _1M_CANDLE_TTL if max_age is None else float(max_age)
     cached = _1M_CANDLE_CACHE.get(cache_key)
-    if cached and (now_ts - cached[0]) < _1M_CANDLE_TTL:
+    if cached and (now_ts - cached[0]) < _ttl:
         return cached[1]
     fail_ts = _1M_FAIL_CACHE.get(cache_key)
     if fail_ts and (now_ts - fail_ts) < 45.0:
         return None
     try:
-        from backend_py.engine.angel_engine import angel_engine
-        if not angel_engine.is_connected():
-            angel_engine.authenticate()
-        if not angel_engine.is_connected():
-            return None
         d_end = datetime.date.fromisoformat(target_d)
         d_start = d_end - datetime.timedelta(days=6)
-        bars = angel_engine.get_historical_candles(
+        from backend_py.engine.live_data_router import get_historical_candles as _router_candles
+        bars = _router_candles(
             sym,
             from_date=f"{d_start.isoformat()} 09:15",
             to_date=f"{target_d} 15:30",
             interval="1m",
         )
         if not bars or len(bars) < 50:
-            # A rate-limit pause is not this symbol's fault: do not park it for 45 s, so the
-            # next pass can try again as soon as the broker window reopens.
-            try:
-                from backend_py.engine.angel_engine import angel_engine as _ae
-                if getattr(_ae, "_candle_backoff_until", 0.0) <= time.time():
-                    _1M_FAIL_CACHE[cache_key] = now_ts
-            except Exception:
-                _1M_FAIL_CACHE[cache_key] = now_ts
+            _1M_FAIL_CACHE[cache_key] = now_ts
             return None
         df1 = pd.DataFrame(bars)
         df1["dt"] = pd.to_datetime(df1["date"])
@@ -936,10 +1358,99 @@ def _fetch_angel_1m_df(sym: str, target_d: str) -> Optional[pd.DataFrame]:
             df1["dt"] = df1["dt"].dt.tz_convert("Asia/Kolkata").dt.tz_localize(None)
         df1 = df1.set_index("dt")[["open", "high", "low", "close", "volume"]].astype(float).sort_index()
         _1M_CANDLE_CACHE[cache_key] = (now_ts, df1)
+        _1M_FAIL_CACHE.pop(cache_key, None)
         return df1
     except Exception:
         _1M_FAIL_CACHE[cache_key] = now_ts
         return None
+
+
+# ---- Exact-candle fetcher: one background worker, one paced request at a time ---------------
+# Angel's historical candle endpoint allows about one call per 3.4 s. A synchronous fetch inside
+# the 3-second sweep loop stalled the loop, and an uncapped burst of candidate fetches got a 403
+# "exceeding access rate" that lasted for minutes. The sweep loop now only enqueues candidates
+# here; one worker fetches them one at a time and the loop reads the cache on a later tick.
+_EXACT_Q: List[Any] = []
+_EXACT_Q_LOCK = threading.Lock()
+_EXACT_PENDING: Dict[str, float] = {}
+_EXACT_WORKERS_ACTIVE = [0]
+EXACT_WORKERS_MAX = 3        # Fyers history answers in ~1 s and allows ~10 calls/s; 3 workers drain the queue
+EXACT_FRESH_SEC = 25.0       # a candidate inside its confirm window refreshes after this many seconds
+EXACT_MAX_STALE_SEC = 180.0  # a context older than this is not used for a call
+EXACT_QUEUE_MAX = 300
+EXACT_DROP_AGE_SEC = 420.0   # keep a queued request for the full 15m confirmation window (8 min)
+
+
+def _exact_df_fresh(sym: str, target_d: str) -> Optional[pd.DataFrame]:
+    """Exact 1m df from cache only; asks the worker to refresh it. Never blocks on the broker."""
+    key = f"{sym}_{target_d}"
+    now_t = time.time()
+    cached = _1M_CANDLE_CACHE.get(key)
+    age = (now_t - cached[0]) if cached else 1e9
+    if age > EXACT_FRESH_SEC:
+        _request_exact_1m(sym, target_d)
+    if cached is None or cached[1] is None or cached[1].empty or age > EXACT_MAX_STALE_SEC:
+        return None
+    return cached[1]
+
+
+def _request_exact_1m(sym: str, target_d: str) -> None:
+    if not sym:
+        return
+    key = f"{sym}_{target_d}"
+    now_t = time.time()
+    cached = _1M_CANDLE_CACHE.get(key)
+    if cached and (now_t - cached[0]) < 20.0:
+        return
+    fail_ts = _1M_FAIL_CACHE.get(key)
+    if fail_ts and (now_t - fail_ts) < 45.0:
+        return
+    with _EXACT_Q_LOCK:
+        if now_t - _EXACT_PENDING.get(key, 0.0) < 30.0:
+            return
+        if len(_EXACT_Q) >= EXACT_QUEUE_MAX:
+            return
+        _EXACT_PENDING[key] = now_t
+        heapq.heappush(_EXACT_Q, (now_t, sym, target_d))
+    _start_exact_worker()
+
+
+def _exact_worker_loop() -> None:
+    while True:
+        with _EXACT_Q_LOCK:
+            if not _EXACT_Q:
+                _EXACT_WORKERS_ACTIVE[0] = max(0, _EXACT_WORKERS_ACTIVE[0] - 1)
+                return
+            _ts, sym, target_d = heapq.heappop(_EXACT_Q)
+            key = f"{sym}_{target_d}"
+        try:
+            _c = _1M_CANDLE_CACHE.get(key)
+            # A request older than the confirmation window is dropped: the sweep bar
+            # it was for can no longer produce a call.
+            if _ts and (time.time() - _ts) > EXACT_DROP_AGE_SEC and not (_c and (time.time() - _c[0]) < 20.0):
+                pass
+            elif not (_c and (time.time() - _c[0]) < 20.0):
+                df1 = _fetch_angel_1m_df(sym, target_d, max_age=0.0)
+                if df1 is None or df1.empty:
+                    _1M_FAIL_CACHE[key] = time.time()
+                    print(f"[StrategyLiveTracker] exact 1m fetch FAILED: {sym} (queue {len(_EXACT_Q)})", flush=True)
+                else:
+                    _1M_FAIL_CACHE.pop(key, None)
+                    _last = str(df1.index[-1])[11:16] if len(df1) else "-"
+                    print(f"[StrategyLiveTracker] exact 1m OK: {sym} rows={len(df1)} last={_last} (queue {len(_EXACT_Q)})", flush=True)
+        except Exception:
+            pass
+        finally:
+            with _EXACT_Q_LOCK:
+                _EXACT_PENDING.pop(key, None)
+        time.sleep(0.05)
+
+
+def _start_exact_worker() -> None:
+    with _EXACT_Q_LOCK:
+        while _EXACT_WORKERS_ACTIVE[0] < EXACT_WORKERS_MAX and _EXACT_Q:
+            _EXACT_WORKERS_ACTIVE[0] += 1
+            threading.Thread(target=_exact_worker_loop, daemon=True, name="exact-1m-worker").start()
 
 
 # ------------------------------------------------------------------ Angel-first live 15m scan
@@ -986,6 +1497,32 @@ def _angel_hl_ensure_loaded() -> None:
             checked = raw["checked"]
     except Exception:
         pass
+    # Sanitize: drop weekend dates and consecutive duplicate-holiday days (>=60% identical H/L)
+    clean_days: Dict[str, Any] = {}
+    for _dk in sorted(days.keys()):
+        try:
+            if datetime.datetime.strptime(_dk[:10], "%Y-%m-%d").weekday() >= 5:
+                continue
+        except Exception:
+            continue
+        _dm = days.get(_dk)
+        if not isinstance(_dm, dict) or not _dm:
+            continue
+        if clean_days:
+            _prev_k = next(reversed(clean_days))
+            _pm = clean_days[_prev_k]
+            _same = 0
+            _tot = 0
+            for _s, _v in _dm.items():
+                _pv = _pm.get(_s)
+                if isinstance(_v, (list, tuple)) and len(_v) >= 2 and isinstance(_pv, (list, tuple)) and len(_pv) >= 2:
+                    _tot += 1
+                    if float(_v[0]) == float(_pv[0]) and float(_v[1]) == float(_pv[1]):
+                        _same += 1
+            if _tot >= 50 and (_same / _tot) >= 0.60:
+                continue
+        clean_days[_dk] = _dm
+    days = clean_days
     _ANGEL_HL.update({"loaded": True, "days": days, "checked": checked})
 
 
@@ -1021,10 +1558,37 @@ def _angel_hl_put_locked(day: str, sym: str, hi: float, lo: float) -> None:
 
 
 def _angel_day_hl_note_quotes(today_d: str, quotes: Dict[str, Dict[str, Any]]) -> None:
-    if not quotes:
+    if not quotes or not today_d:
         return
+    try:
+        if datetime.datetime.strptime(today_d[:10], "%Y-%m-%d").weekday() >= 5:
+            return
+    except Exception:
+        pass
     with _ANGEL_HL_LOCK:
         _angel_hl_ensure_loaded()
+        days = _ANGEL_HL.get("days") or {}
+        # Holiday immunity: skip storing if today's quotes are mostly identical to the prior day's H/L
+        prev_keys = sorted([d for d in days if d < today_d])
+        if prev_keys:
+            prev_map = days.get(prev_keys[-1]) or {}
+            same = 0
+            tot = 0
+            for sym, q in quotes.items():
+                pv = prev_map.get(sym)
+                if not (isinstance(pv, (list, tuple)) and len(pv) >= 2):
+                    continue
+                try:
+                    hi = float(q.get("high") or 0.0)
+                    lo = float(q.get("low") or 0.0)
+                except Exception:
+                    continue
+                if hi > 0 and lo > 0:
+                    tot += 1
+                    if hi == float(pv[0]) and lo == float(pv[1]):
+                        same += 1
+            if tot >= 50 and (same / tot) >= 0.60:
+                return
         for sym, q in quotes.items():
             try:
                 hi = float(q.get("high") or 0.0)
@@ -1060,31 +1624,197 @@ def _angel_hl_note_historical(sym: str, bars: List[Dict[str, Any]], today_d: str
 
 
 def _angel_ref_days(today_d: str) -> tuple[Optional[str], Dict[str, Any]]:
+    _HOLIDAYS = {"2026-12-25"}
     with _ANGEL_HL_LOCK:
         _angel_hl_ensure_loaded()
         days = _ANGEL_HL.get("days") or {}
-        prev = [d for d in days if d < today_d]
+        prev = []
+        for d in days:
+            if d >= today_d or d in _HOLIDAYS:
+                continue
+            try:
+                if datetime.datetime.strptime(d[:10], "%Y-%m-%d").weekday() >= 5:
+                    continue
+            except Exception:
+                continue
+            prev.append(d)
         if not prev:
             return None, {}
         prev_d = max(prev)
         return prev_d, dict(days.get(prev_d) or {})
 
 
+_OHLCV_ANGEL_HIGHS_CACHE: Dict[str, List[tuple]] = {}
+_OHLCV_ANGEL_LOWS_CACHE: Dict[str, List[tuple]] = {}
+_OHLCV_ANGEL_HIGHS_LOADED = False
+
+
+def _load_ohlcv_angel_highs() -> Dict[str, List[tuple]]:
+    """One-time lazy loader for daily (date, high) & (date, low) pairs from data/ohlcv_angel/*.json."""
+    global _OHLCV_ANGEL_HIGHS_LOADED
+    if _OHLCV_ANGEL_HIGHS_LOADED:
+        return _OHLCV_ANGEL_HIGHS_CACHE
+    _OHLCV_ANGEL_HIGHS_LOADED = True
+    try:
+        ang_dir = ROOT_DIR / "data" / "ohlcv_angel"
+        if ang_dir.exists():
+            for fp in ang_dir.glob("*.json"):
+                try:
+                    raw = json.loads(fp.read_text(encoding="utf-8"))
+                    cands = raw.get("candles") if isinstance(raw, dict) else raw
+                    if not isinstance(cands, list):
+                        continue
+                    pairs: List[tuple] = []
+                    lpairs: List[tuple] = []
+                    for r in cands[-80:]:
+                        if isinstance(r, (list, tuple)) and len(r) >= 4:
+                            ds = str(r[0])[:10]
+                            hv = float(r[2])
+                            lv = float(r[3])
+                            if len(ds) == 10 and hv > 0:
+                                pairs.append((ds, hv))
+                            if len(ds) == 10 and lv > 0:
+                                lpairs.append((ds, lv))
+                    if pairs:
+                        _OHLCV_ANGEL_HIGHS_CACHE[fp.stem.upper()] = pairs
+                    if lpairs:
+                        _OHLCV_ANGEL_LOWS_CACHE[fp.stem.upper()] = lpairs
+                except Exception:
+                    continue
+    except Exception:
+        pass
+    return _OHLCV_ANGEL_HIGHS_CACHE
+
+
+def _best_eq_low(vals: List[float], tol: float = 0.003) -> float:
+    s = sorted([float(x) for x in vals if x > 0])
+    for i in range(len(s) - 1):
+        lo, hi = s[i], s[i + 1]
+        if hi > 0 and (hi - lo) / hi <= tol:
+            return lo
+    return 0.0
+
+
 def _angel_ref_load(today_d: str) -> Dict[str, Any]:
-    """Prior-session high/low (+ 3-day high) for the live screen: {prev_date, symbols: {sym: {pdh, pdl, h3_max}}}."""
+    """Prior-session high/low (+ 3-day, 10-day, 20-day & all V1 3..60D highs) for the live screen."""
     prev_d, mem = _angel_ref_days(today_d)
+    _HOLIDAYS = {"2026-12-25"}
     with _ANGEL_HL_LOCK:
         _angel_hl_ensure_loaded()
         days = _ANGEL_HL.get("days") or {}
-        prev3 = sorted([d for d in days if d < today_d])[-3:]
+        prev_all = []
+        for d in days:
+            if d >= today_d or d in _HOLIDAYS:
+                continue
+            try:
+                if datetime.datetime.strptime(d[:10], "%Y-%m-%d").weekday() >= 5:
+                    continue
+            except Exception:
+                continue
+            prev_all.append(d)
+        prev_all.sort()
+        prev3 = prev_all[-3:]
+        prev20 = prev_all[-20:]
+        prev60 = prev_all[-60:]
         d_maps = [dict(days.get(d) or {}) for d in prev3]
+        d20_maps = [dict(days.get(d) or {}) for d in prev20]
+        d60_maps = [(d, dict(days.get(d) or {})) for d in prev60]
+    _me_metrics: Dict[str, Any] = {}
+    try:
+        from backend_py.engine.market_engine import MarketEngine
+        _me_metrics = getattr(MarketEngine.get_instance(), "stock_metrics", {}) or {}
+    except Exception:
+        pass
+    _ang_hi = _load_ohlcv_angel_highs()
     syms: Dict[str, Any] = {}
     for s, v in mem.items():
         try:
             if isinstance(v, (list, tuple)) and len(v) >= 2 and float(v[0]) > 0 and float(v[1]) > 0:
                 hi_list = [float(dm[s][0]) for dm in d_maps if s in dm and isinstance(dm[s], (list, tuple)) and len(dm[s]) >= 2 and float(dm[s][0]) > 0]
+                hi20_list = [float(dm[s][0]) for dm in d20_maps if s in dm and isinstance(dm[s], (list, tuple)) and len(dm[s]) >= 2 and float(dm[s][0]) > 0]
+                # Merge data/ohlcv_angel daily highs with live data/angel_day_hl.json (live takes precedence)
+                _merged_hi: Dict[str, float] = {}
+                for _ds, _hv in _ang_hi.get(s.upper(), []):
+                    if _ds < today_d and _hv > 0:
+                        _merged_hi[_ds] = _hv
+                for _ds, _dm in d60_maps:
+                    if s in _dm and isinstance(_dm[s], (list, tuple)) and len(_dm[s]) >= 2 and float(_dm[s][0]) > 0:
+                        _merged_hi[_ds] = float(_dm[s][0])
+                def _contig_tail(_m: Dict[str, float], _max_n: int = 60, _max_gap_days: int = 10) -> List[float]:
+                    _ks = sorted(_m.keys())
+                    if not _ks:
+                        return []
+                    _kept = [_ks[-1]]
+                    for _i in range(len(_ks) - 2, -1, -1):
+                        try:
+                            _d_hi = datetime.date.fromisoformat(_kept[-1][:10])
+                            _d_lo = datetime.date.fromisoformat(_ks[_i][:10])
+                            if (_d_hi - _d_lo).days > _max_gap_days:
+                                break
+                        except Exception:
+                            break
+                        _kept.append(_ks[_i])
+                        if len(_kept) >= _max_n:
+                            break
+                    _kept.reverse()
+                    return [_m[k] for k in _kept]
+
+                # Keep only the contiguous recent trading window so missing-data holes
+                # (e.g. a gap between ohlcv_angel and angel_day_hl) never fabricate fake
+                # 15D/20D/45D/60D highs or equal-high clusters.
+                hi60_list = _contig_tail(_merged_hi, 60)
+                # Merge daily lows for EQL 30D / 60D
+                _merged_lo: Dict[str, float] = {}
+                for _ds, _lv in _OHLCV_ANGEL_LOWS_CACHE.get(s.upper(), []):
+                    if _ds < today_d and _lv > 0:
+                        _merged_lo[_ds] = _lv
+                for _ds, _dm in d60_maps:
+                    if s in _dm and isinstance(_dm[s], (list, tuple)) and len(_dm[s]) >= 2 and float(_dm[s][1]) > 0:
+                        _merged_lo[_ds] = float(_dm[s][1])
+                lo60_list = _contig_tail(_merged_lo, 60)
+                eqh_2d = 0.0
+                if len(hi60_list) >= 2:
+                    _h1, _h2 = hi60_list[-1], hi60_list[-2]
+                    _hm = max(_h1, _h2)
+                    if _hm > 0 and abs(_h1 - _h2) / _hm <= 0.003:
+                        eqh_2d = _hm
+                def _best_eq_high(_vals, _tol=0.003, _mt=2):
+                    # Exact match to scripts/backtest_eqh_multitouch_340d.py find_eqh_cluster:
+                    # find the highest cluster of >= _mt daily highs within _tol of each other.
+                    _pos = [_x for _x in _vals if _x > 0]
+                    if len(_pos) < _mt:
+                        return 0.0
+                    _best = 0.0
+                    for _anchor in _pos:
+                        _grp = [_x for _x in _pos if abs(_x - _anchor) / max(_x, _anchor) <= _tol]
+                        if len(_grp) >= _mt:
+                            _lvl = max(_grp)
+                            if _lvl > _best:
+                                _best = _lvl
+                    return _best
+                eqh_3d = _best_eq_high(hi60_list[-3:], 0.003, 2) if len(hi60_list) >= 3 else 0.0
+                eqh_10d_unb = 0.0
+                if len(hi60_list) >= 10:
+                    _w10 = hi60_list[-10:]
+                    _c10 = _best_eq_high(_w10, 0.003, 2)
+                    # Strictly unbroken: no high in the 10-day window exceeded the ceiling beyond 0.3%
+                    if _c10 > 0 and max(_w10) <= _c10 * 1.003:
+                        eqh_10d_unb = _c10
+                eqh_15d = _best_eq_high(hi60_list[-15:], 0.003, 2) if len(hi60_list) >= 15 else 0.0
+                tlq_hi = 0.0
+                if len(hi60_list) >= 3:
+                    _dh1, _dh2, _dh3 = hi60_list[-1], hi60_list[-2], hi60_list[-3]
+                    if _dh3 > _dh2 > _dh1 and _dh3 > 0 and (_dh3 - _dh1) / _dh3 <= 0.06:
+                        tlq_hi = _dh1
+                is_inside_day = bool(len(hi60_list) >= 2 and len(lo60_list) >= 2 and hi60_list[-1] < hi60_list[-2] and lo60_list[-1] > lo60_list[-2])
+                eqh_3d_08 = _best_eq_high(hi_list[-3:], 0.008, 2) if len(hi_list) >= 3 else 0.0
+                eql_30d = _best_eq_low(lo60_list[-30:], 0.003) if len(lo60_list) >= 30 else 0.0
+                eql_60d = _best_eq_low(lo60_list[-60:], 0.003) if len(lo60_list) >= 60 else 0.0
                 h3_max = max(hi_list) if hi_list else float(v[0])
-                syms[s] = {"prev_date": prev_d, "pdh": float(v[0]), "pdl": float(v[1]), "h3_max": h3_max}
+                h10_max = max(hi20_list[-10:]) if hi20_list else h3_max
+                h20_max = max(hi20_list) if len(hi20_list) >= 10 else (max(hi60_list[-20:]) if len(hi60_list) >= 20 else float((_me_metrics.get(s) or {}).get("high20") or (_me_metrics.get(s) or {}).get("high_20d") or (max(hi20_list) if hi20_list else h3_max)))
+                v1_levels = {lb: max(hi60_list[-lb:]) for lb in (3, 5, 7, 10, 14, 15, 20, 22, 30, 45, 60) if len(hi60_list) >= lb}
+                syms[s] = {"prev_date": prev_d, "pdh": float(v[0]), "pdl": float(v[1]), "h3_max": h3_max, "h10_max": h10_max, "h20_max": h20_max, "v1_levels": v1_levels, "eqh_2d": eqh_2d, "eqh_3d": eqh_3d, "eqh_10d": eqh_10d_unb, "eqh_15d": eqh_15d, "tlq_hi": tlq_hi, "is_inside_day": is_inside_day, "eqh_3d_08": eqh_3d_08, "eql_30d": eql_30d, "eql_60d": eql_60d}
         except Exception:
             continue
     return {"date": today_d, "prev_date": prev_d, "symbols": syms}
@@ -1093,53 +1823,13 @@ def _angel_ref_load(today_d: str) -> Dict[str, Any]:
 def _angel_hist_15m_raw(sym: str, from_date: str, to_date: str) -> List[Dict[str, Any]]:
     """One paced Angel One 15m candle request for the background day-H/L walk.
 
-    It does not use angel_engine.get_historical_candles: a 403 there sets the shared candle
-    backoff for 6 s, which would block the live scan's exact-candle fetches and the chart.
-    This walk has its own connection and retry, so it can retry slowly in the background
-    without poisoning the live path.
+    It goes through angel_engine.get_historical_candles so it shares the one broker candle
+    queue (3.35 s gap, 403 backoff). An unpaced retry loop here tripped the broker's
+    "exceeding access rate" 403 and blocked the live exact-candle worker for minutes.
     """
     try:
-        from backend_py.engine.angel_engine import angel_engine
-        if not (angel_engine.is_connected() or angel_engine.authenticate()):
-            return []
-        clean = sym.strip().upper().replace("-EQ", "")
-        token = angel_engine.symbol_to_token.get(clean)
-        if not token:
-            return []
-        url = f"{angel_engine.base_url}/rest/secure/angelbroking/historical/v1/getCandleData"
-        payload = {"exchange": "NSE", "symboltoken": token, "interval": "FIFTEEN_MINUTE",
-                   "fromdate": from_date, "todate": to_date}
-        for attempt in range(4):
-            try:
-                r = angel_engine._http.post(url, json=payload, headers=angel_engine._get_headers(), timeout=6)
-            except Exception:
-                time.sleep(0.8 * (attempt + 1))
-                continue
-            if r.status_code == 200:
-                try:
-                    res = r.json()
-                except Exception:
-                    time.sleep(0.8 * (attempt + 1))
-                    continue
-                if res.get("status") is True:
-                    out = []
-                    for c in (res.get("data") or []):
-                        try:
-                            out.append({"date": c[0], "open": float(c[1]), "high": float(c[2]),
-                                        "low": float(c[3]), "close": float(c[4]), "volume": int(c[5] or 0)})
-                        except Exception:
-                            continue
-                    return out
-                msg = str(res.get("message", ""))
-                if res.get("errorcode") in ("AG8001", "AG8002", "AG8003") or "Invalid Token" in msg or "Token Expired" in msg:
-                    if angel_engine.authenticate(force=True):
-                        continue
-                return []
-            if r.status_code == 403 and "rate" in (r.text or "").lower():
-                time.sleep(1.5 * (attempt + 1))
-                continue
-            time.sleep(1.0 * (attempt + 1))
-        return []
+        from backend_py.engine.live_data_router import get_historical_candles as _router_candles
+        return _router_candles(sym, from_date, to_date, interval="15m", alternate=True) or []
     except Exception:
         return []
 
@@ -1151,12 +1841,12 @@ def _start_angel_ref_worker(today_d: str, syms: Optional[List[str]] = None) -> N
     seeds the day-high/low store for all sessions it contains; the live quote screen writes
     today's high/low during the day, so a normal next morning needs no historical calls.
     """
-    # The broker allows about one historical candle call every 3 s. During the 09:15-11:35
-    # killzone that window belongs to the live scan's exact-candle fetches, so the background
-    # walk waits until the window is over. A normal day needs no walk at all: yesterday's
-    # high/low was written by the live quote screen.
+    # The broker allows about one historical candle call every 3.4 s. During market hours
+    # that window belongs to the live exact-candle worker, so this background walk only runs
+    # after the close. A normal day needs no walk at all: yesterday's high/low was written
+    # by the live quote screen.
     _now_hhmm = _now_ist().strftime("%H:%M")
-    if _now_ist().weekday() < 5 and "09:15" <= _now_hhmm <= "11:35":
+    if _now_ist().weekday() < 5 and "09:15" <= _now_hhmm <= "15:35":
         return
     with _ANGEL_HL_LOCK:
         _angel_hl_ensure_loaded()
@@ -1170,8 +1860,9 @@ def _start_angel_ref_worker(today_d: str, syms: Optional[List[str]] = None) -> N
         if not todo:
             return
         try:
-            from backend_py.engine.angel_engine import angel_engine
-            if not (angel_engine.is_connected() or angel_engine.authenticate()):
+            from backend_py.engine.live_data_router import provider_status
+            _ps = provider_status()
+            if not (_ps.get("fyers") or _ps.get("angel")):
                 return
         except Exception:
             return
@@ -1184,7 +1875,11 @@ def _start_angel_ref_worker(today_d: str, syms: Optional[List[str]] = None) -> N
             d_start = d_end - datetime.timedelta(days=10)
             done = 0
             for i, sym in enumerate(todo):
-                if _now_ist().strftime("%Y-%m-%d") != today_d:
+                _now_w = _now_ist()
+                if _now_w.strftime("%Y-%m-%d") != today_d:
+                    break
+                # Never compete with exact-1m-worker for Angel One's 3.35s getCandleData window during market hours
+                if _now_w.weekday() < 5 and "09:15" <= _now_w.strftime("%H:%M") <= "15:30":
                     break
                 # The live scan's exact-candle fetches have priority over this background walk.
                 _waited = 0.0
@@ -1231,14 +1926,12 @@ def _angel_live_scan_frames(today_str: str, syms: List[str], open_syms: Optional
     should use its old Yahoo path for this pass.
     """
     try:
-        from backend_py.engine.angel_engine import angel_engine
-        if not (angel_engine.is_connected() or angel_engine.authenticate()):
-            return False, {}, {}
+        from backend_py.engine.live_data_router import get_quotes as _router_quotes
         _start_angel_ref_worker(today_str, syms)
         ref = _angel_ref_load(today_str).get("symbols") or {}
         if not ref:
             return False, {}, {}
-        quotes = angel_engine.get_quotes(syms, max_age_seconds=20.0) or {}
+        quotes = _router_quotes(syms, max_age_seconds=20.0) or {}
         if not quotes:
             return False, {}, {}
     except Exception as exc:
@@ -1273,35 +1966,58 @@ def _angel_live_scan_frames(today_str: str, syms: List[str], open_syms: Optional
     def _stale_rank(_s: str) -> int:
         _c = _1M_CANDLE_CACHE.get(f"{_s}_{today_str}")
         return 1 if (_c and (_now_t - _c[0]) < _1M_CANDLE_TTL) else 0
-    breach_cands.sort(key=_stale_rank)
+    def _breach_rank(_s: str):
+        _q = quotes.get(_s) or {}
+        _r = ref.get(_s) or {}
+        _ltp = float(_q.get("ltp") or 0.0)
+        _qh = float(_q.get("high") or 0.0)
+        _ql = float(_q.get("low") or 0.0)
+        _pdh = float(_r.get("pdh") or 0.0)
+        _pdl = float(_r.get("pdl") or 0.0)
+        # Names back inside the swept level first: they already show the sweep shape.
+        _back_in = 0 if ((_pdh > 0 and _qh > _pdh and _ltp < _pdh)
+                         or (_pdl > 0 and _ql < _pdl and _ltp > _pdl)) else 1
+        return (_back_in, _stale_rank(_s))
+    # New breaches first: the broker allows about 20 candle calls per window, so a pass spends
+    # them on fresh sweep candidates before refreshing candles for calls that are already open.
+    # Already-fresh symbols go last, so one busy name cannot hold the window every pass.
+    breach_cands.sort(key=_breach_rank)
     open_cands.sort(key=_stale_rank)
     cands = breach_cands + open_cands
     _pick = cands[:max(0, int(max_candidates))]
-    _has_stale = any(_stale_rank(_s) == 0 for _s in _pick)
 
     frames: Dict[str, pd.DataFrame] = {}
-    if _has_stale:
+    _need: List[str] = []
+    for sym in _pick:
+        _cached = _1M_CANDLE_CACHE.get(f"{sym}_{today_str}")
+        if _cached and _cached[1] is not None and not _cached[1].empty and (time.time() - _cached[0]) < _1M_CANDLE_TTL:
+            frames[sym] = _cached[1]
+        else:
+            _need.append(sym)
+    if _need:
+        # Fetch a bounded slice in parallel (Fyers answers in ~1 s) so this pass can decide on
+        # exact broker 1m candles; the rest go to the background exact-candle queue.
+        _budget_cap = min(len(_need), 20)
+        _sync = _need[:_budget_cap]
         with _ANGEL_HL_LOCK:
             _ANGEL_HL["cand_busy_until"] = time.time() + 45.0
-    try:
-        for sym in _pick:
-            if deadline and time.time() > deadline:
-                break
-            _cached = _1M_CANDLE_CACHE.get(f"{sym}_{today_str}")
-            if _cached and (time.time() - _cached[0]) < _1M_CANDLE_TTL:
-                frames[sym] = _cached[1]
-                continue
-            _bo = getattr(angel_engine, "_candle_backoff_until", 0.0) - time.time()
-            if _bo > 0:
-                if _bo > 10.0:
-                    break  # broker window closed for a while: the next pass retries
-                time.sleep(_bo + 0.2)  # short pause: keep this pass going
-            df1 = _fetch_angel_1m_df(sym, today_str)
-            if df1 is not None and not df1.empty:
-                frames[sym] = df1
-    finally:
-        with _ANGEL_HL_LOCK:
-            _ANGEL_HL["cand_busy_until"] = 0.0
+        try:
+            from concurrent.futures import ThreadPoolExecutor
+            def _prefetch(_s: str):
+                if deadline and time.time() > deadline:
+                    return _s, None
+                return _s, _fetch_angel_1m_df(_s, today_str, max_age=0.0)
+            with ThreadPoolExecutor(max_workers=3) as ex:
+                for _s, _df in ex.map(_prefetch, _sync):
+                    if _df is not None and not _df.empty:
+                        frames[_s] = _df
+        except Exception:
+            pass
+        finally:
+            with _ANGEL_HL_LOCK:
+                _ANGEL_HL["cand_busy_until"] = 0.0
+        for sym in _need[_budget_cap:]:
+            _request_exact_1m(sym, today_str)
     print(f"[StrategyLiveTracker] live Angel screen: quotes {len(quotes)}/{len(syms)}, "
           f"breaches {len(breach_cands)}, open {len(open_cands)}, exact 1m candles {len(frames)}")
     return True, frames, quotes
@@ -1400,6 +2116,7 @@ def _build_sweep_call(
         "target_price": round(tgt, 2) if tgt is not None else None,
         "rvol": round(vr, 2),
         "delta_pct": of_ctx["cur_delta"],
+        "m5_delta_pct": float(((of_ctx.get("m5_footprints") or [{}])[-1]).get("delta_pct") or 0.0),
         "prev_delta_pct": of_ctx["prev_delta"],
         "delta_shift": of_ctx["shift"],
         "prev_deltas": of_ctx["prev_deltas"],
@@ -1431,7 +2148,8 @@ def _build_sweep_call(
 
 LIVE_BARS_DIR = ROOT_DIR / "data" / "live_15m"
 _LIVE_BARS_LOCK = threading.RLock()
-_LIVE_BARS: Dict[str, Any] = {"date": None, "bars": {}, "last": {}, "running": False, "saved_at": 0.0}
+_LIVE_BARS: Dict[str, Any] = {"date": None, "bars": {}, "last": {}, "running": False, "saved_at": 0.0,
+                             "dayhl": {}}
 _LIVE_EXTRA_SYMBOLS: set = set()
 _LIVE_EXTRA_LOCK = threading.Lock()
 
@@ -1520,7 +2238,8 @@ def _live_bars_ensure(today_d: str) -> None:
     except Exception:
         m1 = {}
     _backfill_0915_if_missing(today_d, bars)
-    _LIVE_BARS.update({"date": today_d, "bars": bars, "last": {}, "saved_at": 0.0, "m1": m1, "m5": {}})
+    _LIVE_BARS.update({"date": today_d, "bars": bars, "last": {}, "saved_at": 0.0, "m1": m1, "m5": {},
+                       "dayhl": {}})
 
 
 def _live_bars_save(force: bool = False) -> None:
@@ -1581,15 +2300,19 @@ def _live_bars_fold(today_d: str, quotes: Dict[str, Dict[str, Any]]) -> None:
             row[1] = round(max(row[1], ltp), 2)
             row[2] = round(min(row[2], ltp), 2)
             row[3] = round(ltp, 2)
-            # A new day high/low between two samples was made in this bar. The first sample of
-            # a session is skipped: its day high/low may belong to bars before the poller ran.
-            if (not first) or key == "09:15":
-                if qh > 0 and qh > float(prev.get("high") or 0.0):
+            # A new day high/low between two samples was made in this bar. Never use day high/low
+            # when prev had no valid high/low (e.g. first sample after restart or empty poll).
+            _prev_h = float(prev.get("high") or 0.0)
+            _prev_l = float(prev.get("low") or 0.0)
+            if (not first and _prev_h > 0.0) or key == "09:15":
+                if qh > 0 and qh > _prev_h:
                     row[1] = round(max(row[1], qh), 2)
-                if ql > 0 and (float(prev.get("low") or 0.0) <= 0.0 or ql < float(prev.get("low") or 0.0)):
+            if (not first and _prev_l > 0.0) or key == "09:15":
+                if ql > 0 and ql < _prev_l:
                     row[2] = round(min(row[2], ql), 2)
             pv = int(prev.get("vol") or 0)
-            if vol > 0 and vol >= pv and ((not first) or key == "09:15"):
+            # Never dump cumulative day volume into a mid-day bar when prev volume was 0
+            if vol > 0 and vol >= pv and ((not first and pv > 0) or key == "09:15"):
                 row[4] = int(row[4]) + (vol - pv)
             # 1-minute bars from the same samples, for the live 1m confirmation (no broker
             # candle call needed). Only the last ~50 minutes are kept in memory.
@@ -1602,7 +2325,7 @@ def _live_bars_fold(today_d: str, quotes: Dict[str, Dict[str, Any]]) -> None:
             mrow[1] = round(max(mrow[1], ltp), 2)
             mrow[2] = round(min(mrow[2], ltp), 2)
             mrow[3] = round(ltp, 2)
-            if vol > 0 and vol >= pv and ((not first) or key == "09:15"):
+            if vol > 0 and vol >= pv and ((not first and pv > 0) or key == "09:15"):
                 mrow[4] = int(mrow[4]) + (vol - pv)
             # 5-minute bars for Liquidity Sweep V1 (5m), same samples, kept for the day.
             k5 = f"{now_ist.hour:02d}:{(now_ist.minute // 5) * 5:02d}"
@@ -1614,9 +2337,13 @@ def _live_bars_fold(today_d: str, quotes: Dict[str, Dict[str, Any]]) -> None:
             r5[1] = round(max(r5[1], ltp), 2)
             r5[2] = round(min(r5[2], ltp), 2)
             r5[3] = round(ltp, 2)
-            if vol > 0 and vol >= pv and ((not first) or key == "09:15"):
+            if vol > 0 and vol >= pv and ((not first and pv > 0) or key == "09:15"):
                 r5[4] = int(r5[4]) + (vol - pv)
             last[sym] = {"close": ltp, "vol": vol, "high": qh, "low": ql}
+            if qh > 0 and ql > 0:
+                # Broker day high/low are exact prints (not 15s samples): used to screen for a
+                # wick the samples missed; the exact 1m candle still decides the call.
+                _LIVE_BARS.setdefault("dayhl", {})[sym] = [qh, ql]
         # Drop 1m bars older than 50 minutes.
         cutoff = (now_ist - datetime.timedelta(minutes=50)).strftime("%H:%M")
         for _s in list(m1):
@@ -1625,18 +2352,125 @@ def _live_bars_fold(today_d: str, quotes: Dict[str, Dict[str, Any]]) -> None:
                 _m.pop(_k, None)
 
 
-def _live_bars_poll(today_d: str, syms: List[str]) -> int:
+_YF_FALLBACK_STATE: Dict[str, Any] = {"last_ts": 0.0}
+
+
+def _yf_poll_1m_fallback(today_d: str, syms: List[str]) -> Dict[str, Dict[str, Any]]:
+    """Automatic Yahoo Finance 1m fallback when Angel One get_quotes returns HTTP 403 / empty.
+
+    Downloads today's 1m NSE candles in batches of 100, fills _LIVE_BARS['m1'] (last 50m)
+    and _LIVE_BARS['bars'] (true 15m OHLCV aggregated strictly from 1m bars — zero cumulative
+    DayHigh/DayLow pollution), and returns a quote map {sym: {ltp, open, high, low, volume}}.
+    """
+    now_t = time.time()
+    if now_t - float(_YF_FALLBACK_STATE.get("last_ts") or 0.0) < 45.0:
+        return {}
+    _YF_FALLBACK_STATE["last_ts"] = now_t
     try:
-        from backend_py.engine.angel_engine import angel_engine
-        if not (angel_engine.is_connected() or angel_engine.authenticate()):
-            return 0
-        quotes = angel_engine.get_quotes(syms, max_age_seconds=10.0) or {}
-        missing = [s for s in syms if s not in quotes]
-        if missing:
-            quotes.update(angel_engine.get_quotes(missing, max_age_seconds=0.0) or {})
+        import yfinance as yf
+    except Exception:
+        return {}
+    out_q: Dict[str, Dict[str, Any]] = {}
+    now_ist = _now_ist()
+    cutoff_m1 = (now_ist - datetime.timedelta(minutes=50)).strftime("%H:%M")
+    t0 = time.time()
+    batch_sz = 100
+    for i in range(0, len(syms), batch_sz):
+        chunk = [s for s in syms[i:i + batch_sz] if s]
+        tickers = [f"{s}.NS" for s in chunk]
+        try:
+            df = yf.download(tickers, period="1d", interval="1m", progress=False, group_by="ticker", threads=True)
+        except Exception:
+            continue
+        if df is None or getattr(df, "empty", True):
+            continue
+        multi = isinstance(df.columns, pd.MultiIndex)
+        lvl0 = set(df.columns.get_level_values(0)) if multi else set()
+        with _LIVE_BARS_LOCK:
+            m1_all = _LIVE_BARS.setdefault("m1", {})
+            b15_all = _LIVE_BARS.setdefault("bars", {})
+            for sym, tk in zip(chunk, tickers):
+                try:
+                    sub = df[tk] if (multi and tk in lvl0) else (df if (not multi and len(chunk) == 1) else None)
+                    if sub is None or sub.empty:
+                        continue
+                    sub = sub.dropna(subset=["Close"])
+                    if sub.empty:
+                        continue
+                    idx = sub.index
+                    if idx.tz is not None:
+                        idx = idx.tz_convert("Asia/Kolkata")
+                    else:
+                        idx = idx.tz_localize("UTC").tz_convert("Asia/Kolkata")
+                    # keep only today's session bars 09:15..15:30
+                    m1_sym = m1_all.setdefault(sym, {})
+                    b15_buckets: Dict[str, List[List[float]]] = {}
+                    day_o = day_h = day_l = day_c = day_v = 0.0
+                    for ts, row in zip(idx, sub.itertuples(index=False)):
+                        if ts.strftime("%Y-%m-%d") != today_d:
+                            continue
+                        hm = ts.strftime("%H:%M")
+                        if hm < "09:15" or hm > "15:30":
+                            continue
+                        o = float(row.Open); h = float(row.High); l = float(row.Low); c = float(row.Close); v = float(row.Volume or 0.0)
+                        if not (o > 0 and h > 0 and l > 0 and c > 0):
+                            continue
+                        if day_o == 0.0:
+                            day_o = o; day_h = h; day_l = l
+                        else:
+                            if h > day_h: day_h = h
+                            if l < day_l: day_l = l
+                        day_c = c; day_v += v
+                        if hm >= cutoff_m1:
+                            m1_sym[hm] = [round(o, 2), round(h, 2), round(l, 2), round(c, 2), int(round(v))]
+                        mm = ts.hour * 60 + ts.minute
+                        b0 = ((mm - 555) // 15) * 15 + 555
+                        blbl = f"{b0 // 60:02d}:{b0 % 60:02d}"
+                        b15_buckets.setdefault(blbl, []).append([o, h, l, c, v])
+                    if day_c > 0:
+                        b15_sym = b15_all.setdefault(sym, {})
+                        for blbl, rows_b in b15_buckets.items():
+                            b15_sym[blbl] = [
+                                round(rows_b[0][0], 2),
+                                round(max(x[1] for x in rows_b), 2),
+                                round(min(x[2] for x in rows_b), 2),
+                                round(rows_b[-1][3], 2),
+                                int(round(sum(x[4] for x in rows_b))),
+                            ]
+                        out_q[sym] = {
+                            "ltp": round(day_c, 2),
+                            "open": round(day_o, 2),
+                            "high": round(day_h, 2),
+                            "low": round(day_l, 2),
+                            "volume": int(round(day_v)),
+                            "source": "YAHOO_1M_FALLBACK",
+                        }
+                except Exception:
+                    continue
+    if out_q:
+        print(f"[StrategyLiveTracker] Yahoo Finance 1m fallback filled {len(out_q)}/{len(syms)} stocks in {time.time() - t0:.1f}s (Angel 403 backup)")
+    return out_q
+
+
+def _live_bars_poll(today_d: str, syms: List[str]) -> int:
+    quotes: Dict[str, Dict[str, Any]] = {}
+    try:
+        from backend_py.engine.live_data_router import get_quotes as _router_quotes
+        quotes = _router_quotes(syms, max_age_seconds=10.0) or {}
+        if quotes:
+            missing = [s for s in syms if s not in quotes]
+            if missing and len(missing) < len(syms) // 2:
+                quotes.update(_router_quotes(missing, max_age_seconds=2.0) or {})
     except Exception as exc:
         print(f"[StrategyLiveTracker] live bars poll error: {exc}")
-        return 0
+    if len(quotes) < max(50, len(syms) // 5):
+        yf_q = _yf_poll_1m_fallback(today_d, syms)
+        if yf_q:
+            for s, q in yf_q.items():
+                quotes.setdefault(s, q)
+            _live_bars_save(force=True)
+            _angel_day_hl_note_quotes(today_d, yf_q)
+            return len(quotes)
     if quotes:
         _live_bars_fold(today_d, quotes)
         _angel_day_hl_note_quotes(today_d, quotes)
@@ -1773,6 +2607,8 @@ def _scan_live_quote_sweeps(today_str: str, existing_keys: set) -> List[Dict[str
         pdh = float(r.get("pdh") or 0.0)
         pdl = float(r.get("pdl") or 0.0)
         h3_max = float(r.get("h3_max") or pdh)
+        h10_max = float(r.get("h10_max") or h3_max)
+        h20_max = float(r.get("h20_max") or h3_max)
         if pdh <= 0 and pdl <= 0:
             continue
         hist = hist_by_sym.get(sym) or []
@@ -1793,7 +2629,7 @@ def _scan_live_quote_sweeps(today_str: str, existing_keys: set) -> List[Dict[str
         if atr <= 0 or vol20 <= 0:
             continue
         is_fno = sym in fno_set
-        req_vr = 1.5 if is_fno else 2.0
+        req_vr = 2.0
         for t in sorted(rows):
             if t < "09:15" or t > "14:45":
                 continue
@@ -1876,7 +2712,7 @@ def _scan_live_quote_sweeps(today_str: str, existing_keys: set) -> List[Dict[str
         hi_w = (h - max(o, c)) / rng
         lo_w = (min(o, c) - l) / rng
         vr_e = v / v20_e if v20_e > 0 else 0.0
-        req_vr = 1.5 if item["is_fno"] else 2.0
+        req_vr = 2.0
         if vr_e < req_vr:
             continue
         side = item["side"]
@@ -1902,7 +2738,7 @@ def _scan_live_quote_sweeps(today_str: str, existing_keys: set) -> List[Dict[str
             rejected.add((item["sid"], sym, item["time"]))
             continue
         rp = abs(sl - ep) / ep if ep > 0 else 0.0
-        if not (0.003 <= rp <= 0.025):
+        if not (0.010 <= rp <= 0.025):
             rejected.add((item["sid"], sym, item["time"]))
             continue
         tgt_dist = max(2.0 * abs(sl - ep), ep * 0.010)
@@ -1952,8 +2788,9 @@ def _fast_state_write(d: Dict[str, Any]) -> None:
         pass
 
 
-def _of_ctx_span(m1: Dict[str, Any], lo: int, hi: int, prev_lo: int, prev_hi: int) -> Dict[str, Any]:
-    """Order-flow context from quote-built 1m bars over [lo, hi) minutes vs [prev_lo, prev_hi)."""
+def _of_ctx_span(m1: Dict[str, Any], lo: int, hi: int, prev_lo: int, prev_hi: int,
+                 source: str = "QUOTE_1M_ESTIMATED") -> Dict[str, Any]:
+    """Order-flow context from 1m bars (exact broker candles in the live sweep path) over [lo, hi) vs [prev_lo, prev_hi)."""
     def _hm(lbl):
         return int(lbl[:2]) * 60 + int(lbl[3:5])
 
@@ -1994,103 +2831,510 @@ def _of_ctx_span(m1: Dict[str, Any], lo: int, hi: int, prev_lo: int, prev_hi: in
         "sell_vol": int(sell_vol),
         "m1_footprints": m1_fp,
         "m5_footprints": m5,
-        "orderflow_source": "QUOTE_1M_ESTIMATED",
+        "orderflow_source": source,
     }
 
 
-def _quote_of_ctx(m1: Dict[str, Any], bar_lbl: str, sym: str) -> Dict[str, Any]:
+def _quote_of_ctx(m1: Dict[str, Any], bar_lbl: str, sym: str,
+                  source: str = "QUOTE_1M_ESTIMATED") -> Dict[str, Any]:
     b0 = int(bar_lbl[:2]) * 60 + int(bar_lbl[3:5])
-    return _of_ctx_span(m1, b0, b0 + 15, b0 - 15, b0)
+    ctx = _of_ctx_span(m1, b0, b0 + 15, b0 - 15, b0, source=f"{source}_OHLC_PROXY")
+    # Compute session CVD proxy up to end of the 15m bar as fallback
+    end_lbl = f"{(b0 + 15) // 60:02d}:{(b0 + 15) % 60:02d}"
+    sess_cvd = 0.0
+    for _mk, _mv in sorted(m1.items()):
+        if _mk < end_lbl and isinstance(_mv, list) and len(_mv) >= 5:
+            _mo, _mc, _mvol = float(_mv[0]), float(_mv[3]), float(_mv[4] or 0.0)
+            sess_cvd += _mvol if _mc > _mo else (-_mvol if _mc < _mo else 0.0)
+    ctx["session_cvd"] = round(sess_cvd, 1)
+    # Upgrade to real orderflow_engine delta/CVD if live footprint data exists for this bar
+    try:
+        from backend_py.engine.orderflow_engine import orderflow_engine
+        _target_end = f"{(b0 + 10) // 60:02d}:{(b0 + 10) % 60:02d}"
+        _res = orderflow_engine.get_deltas(sym, interval=300000)
+        _deltas = _res.get("deltas") or [] if isinstance(_res, dict) else []
+        for _row in reversed(_deltas):
+            _tstr = str(_row.get("time") or "")
+            if _target_end in _tstr or bar_lbl in _tstr:
+                _bv = float(_row.get("buyVolume") or 0.0)
+                _sv = float(_row.get("sellVolume") or 0.0)
+                _tv = _bv + _sv
+                if _tv > 0:
+                    _real_d = round(100.0 * (_bv - _sv) / _tv, 1)
+                    if ctx.get("m5_footprints"):
+                        ctx["m5_footprints"][-1]["delta_pct"] = _real_d
+                    if _row.get("cvd") is not None:
+                        ctx["session_cvd"] = float(_row.get("cvd"))
+                    ctx["orderflow_source"] = "LIVE_ORDERFLOW_DELTA"
+                break
+    except Exception:
+        pass
+    return ctx
+
+
+_EXACT_CTX_CACHE: Dict[str, Any] = {}
+
+
+_LOCAL_HIST_META_CACHE: Dict[str, Any] = {}
+_LOCAL_HIST_META_LOADED = False
+
+
+def _get_local_hist_meta(sym: str) -> Optional[Dict[str, Any]]:
+    """Fast local fallback for ATR(14), vol20 median, and prior_red from data/ohlcv_15m & data/ohlcv_angel."""
+    global _LOCAL_HIST_META_LOADED
+    if not _LOCAL_HIST_META_LOADED:
+        _LOCAL_HIST_META_LOADED = True
+        try:
+            d15 = ROOT_DIR / "data" / "ohlcv_15m"
+            if d15.exists():
+                for fp in d15.glob("*.json"):
+                    try:
+                        cands = json.loads(fp.read_text(encoding="utf-8")).get("candles") or []
+                        sub = cands[-30:]
+                        if len(sub) >= 15:
+                            trs = []
+                            for _ti in range(len(sub) - 14, len(sub)):
+                                _hi_t = float(sub[_ti][2])
+                                _lo_t = float(sub[_ti][3])
+                                _pc_t = float(sub[_ti - 1][4]) if _ti > 0 else _lo_t
+                                trs.append(max(_hi_t - _lo_t, abs(_hi_t - _pc_t), abs(_lo_t - _pc_t)))
+                            vs = [float(x[5] or 0) for x in sub[-20:] if float(x[5] or 0) > 0]
+                            atr_v = float(np.mean(trs))
+                            v20_v = float(np.median(vs)) if vs else 0.0
+                            if atr_v > 0 and v20_v > 0:
+                                _LOCAL_HIST_META_CACHE[fp.stem.upper()] = {"atr14": atr_v, "vol20": v20_v, "prior_red": False}
+                    except Exception:
+                        continue
+            da = ROOT_DIR / "data" / "ohlcv_angel"
+            if da.exists():
+                for sym_k, meta in list(_LOCAL_HIST_META_CACHE.items()):
+                    fp_a = da / f"{sym_k}.json"
+                    if fp_a.exists():
+                        try:
+                            ca = json.loads(fp_a.read_text(encoding="utf-8")).get("candles") or []
+                            if ca:
+                                meta["prior_red"] = float(ca[-1][4]) < float(ca[-1][1])
+                        except Exception:
+                            pass
+        except Exception:
+            pass
+    return _LOCAL_HIST_META_CACHE.get(sym.upper())
+
+
+def _exact_ctx_from_live_bars(sym: str, today_str: str) -> Optional[Dict[str, Any]]:
+    """Priority-2 fallback when Angel One getCandleData 1m is queued or HTTP 403 rate-limited.
+
+    Builds the same context shape as _exact_ctx from live quote-built _LIVE_BARS (1m/5m/15m)
+    plus cached ATR(14), vol20 median, and prior_red from _get_local_hist_meta.
+    """
+    meta = _get_local_hist_meta(sym)
+    with _LIVE_BARS_LOCK:
+        _b15 = dict((_LIVE_BARS.get("bars") or {}).get(sym) or {})
+        _b5 = dict((_LIVE_BARS.get("m5") or {}).get(sym) or {})
+        _m1 = dict((_LIVE_BARS.get("m1") or {}).get(sym) or {})
+    if not _b15 and not _b5:
+        return None
+    if meta:
+        atr_fb = float(meta.get("atr14") or 0.0)
+        vol20_fb = float(meta.get("vol20") or 0.0)
+        prior_red_fb = bool(meta.get("prior_red", False))
+    else:
+        # Fallback for liquid names absent from data/ohlcv_15m (e.g. SUZLON, YESBANK, GMRAIRPORT, INOXWIND)
+        _src = _b15 if len(_b15) >= 3 else _b5
+        _vals = [rv for rv in _src.values() if isinstance(rv, (list, tuple)) and len(rv) >= 5 and float(rv[3]) > 0]
+        if len(_vals) < 3:
+            return None
+        atr_fb = float(np.mean([max(float(rv[1]) - float(rv[2]), 0.0) for rv in _vals]))
+        _vs = [float(rv[4]) for rv in _vals if float(rv[4]) > 0]
+        vol20_fb = float(np.median(_vs)) if _vs else 0.0
+        prior_red_fb = False
+    if atr_fb <= 0 or vol20_fb <= 0:
+        return None
+    out: Dict[str, Any] = {
+        "m1": _m1,
+        "prior_red": prior_red_fb,
+        "prev_day_avg_v": 0.0,
+        "p_vah": 0.0,
+        "source": "LIVE_BARS_FALLBACK",
+    }
+    for tag, src_rows, v_scale in (("15", _b15, 1.0), ("5", _b5, 1.0 / 3.0)):
+        rows: Dict[str, List[float]] = {}
+        atr_by: Dict[str, float] = {}
+        vol20_by: Dict[str, float] = {}
+        vwap_by: Dict[str, float] = {}
+        ema50_by: Dict[str, float] = {}
+        _cpv = 0.0
+        _cv = 0.0
+        for lbl in sorted(src_rows.keys()):
+            rv = src_rows[lbl]
+            if not isinstance(rv, (list, tuple)) or len(rv) < 5:
+                continue
+            _ro, _rh, _rl, _rc, _rv = float(rv[0]), float(rv[1]), float(rv[2]), float(rv[3]), float(rv[4])
+            if _rc <= 0:
+                continue
+            rows[lbl] = [_ro, _rh, _rl, _rc, _rv]
+            _cpv += ((_rh + _rl + _rc) / 3.0) * _rv
+            _cv += _rv
+            if _cv > 0:
+                vwap_by[lbl] = _cpv / _cv
+            atr_by[lbl] = atr_fb
+            vol20_by[lbl] = vol20_fb * v_scale
+        out[f"rows{tag}"] = rows
+        out[f"atr_by{tag}"] = atr_by
+        out[f"vol20_by{tag}"] = vol20_by
+        out[f"vwap_by{tag}"] = vwap_by
+        out[f"ema50_by{tag}"] = ema50_by
+    return out
+
+
+def _exact_ctx(sym: str, today_str: str) -> Optional[Dict[str, Any]]:
+    """Exact broker-candle context for one live sweep candidate.
+
+    Priority 1: Angel One 1m OHLCV candles (exact broker prints).
+    Priority 2 (when getCandleData is HTTP 403 rate-limited / still queued): instant live
+      Angel One quote-built 1m/5m/15m bars (_LIVE_BARS) + cached ATR(14) & vol20 median
+      from data/ohlcv_15m so valid sweeps are never dropped due to 403 starvation.
+    """
+    key = f"{sym}_{today_str}"
+    df1 = _exact_df_fresh(sym, today_str)
+    if df1 is None or df1.empty:
+        return _exact_ctx_from_live_bars(sym, today_str)
+    ck = f"{key}_{len(df1)}_{df1.index[-1]}"
+    hit = _EXACT_CTX_CACHE.get(key)
+    if hit and hit[0] == ck:
+        return hit[1]
+    try:
+        d = df1.copy()
+        d.columns = [str(c).lower() for c in d.columns]
+        if d.index.tz is not None:
+            d.index = d.index.tz_convert("Asia/Kolkata").tz_localize(None)
+        tday = d[d.index.strftime("%Y-%m-%d") == today_str]
+        if tday.empty or len(tday) < 2:
+            return None
+        m1: Dict[str, List[float]] = {}
+        for ts, r in tday.iterrows():
+            m1[ts.strftime("%H:%M")] = [float(r["open"]), float(r["high"]), float(r["low"]),
+                                       float(r["close"]), float(r["volume"])]
+        pdays = d[d.index.strftime("%Y-%m-%d") < today_str]
+        prior_red = False
+        prior_day_ret_pct = 0.0
+        _prior_day_close = 0.0
+        _prev_day_avg_v = 0.0
+        _p_vah = 0.0
+        if not pdays.empty:
+            _last_pd = pdays.index[-1].strftime("%Y-%m-%d")
+            _pday_df = pdays[pdays.index.strftime("%Y-%m-%d") == _last_pd]
+            if not _pday_df.empty:
+                _p_o0 = float(_pday_df["open"].iloc[0])
+                _p_c1 = float(_pday_df["close"].iloc[-1])
+                _prior_day_close = _p_c1
+                prior_red = _p_c1 < _p_o0
+                prior_day_ret_pct = ((_p_c1 - _p_o0) / _p_o0 * 100.0) if _p_o0 > 0 else 0.0
+                try:
+                    _pd15 = _pday_df.resample("15min", origin="start_day", offset="15min").agg({"volume": "sum"}).dropna()
+                    _pd15 = _pd15[(_pd15.index.strftime("%H:%M") >= "09:15") & (_pd15.index.strftime("%H:%M") < "15:15")]
+                    if not _pd15.empty:
+                        _prev_day_avg_v = float(_pd15["volume"].mean())
+                except Exception:
+                    _prev_day_avg_v = 0.0
+                try:
+                    # Prior-day VAH from the same 24-bin volume profile used by the OF2 study.
+                    _plo = float(_pday_df["low"].min())
+                    _phi = float(_pday_df["high"].max())
+                    if _phi > _plo:
+                        _step = (_phi - _plo) / 24.0
+                        _hist = np.zeros(24, dtype=float)
+                        for _, _pr in _pday_df.iterrows():
+                            _pv = float(_pr["volume"] or 0.0)
+                            if _pv <= 0:
+                                continue
+                            _tp = (float(_pr["high"]) + float(_pr["low"]) + float(_pr["close"])) / 3.0
+                            _bi = int((_tp - _plo) / _step)
+                            _bi = 23 if _bi >= 24 else (0 if _bi < 0 else _bi)
+                            _hist[_bi] += _pv
+                        _tot = float(_hist.sum())
+                        if _tot > 0:
+                            _pi = int(np.argmax(_hist))
+                            _acc = _hist[_pi]
+                            _li = _ri = _pi
+                            while _acc < 0.70 * _tot and (_li > 0 or _ri < 23):
+                                _lv = _hist[_li - 1] if _li > 0 else -1.0
+                                _rv = _hist[_ri + 1] if _ri < 23 else -1.0
+                                if _rv >= _lv and _ri < 23:
+                                    _ri += 1
+                                    _acc += _hist[_ri]
+                                elif _li > 0:
+                                    _li -= 1
+                                    _acc += _hist[_li]
+                                else:
+                                    break
+                            _p_vah = _plo + (_ri + 1) * _step
+                except Exception:
+                    _p_vah = 0.0
+        out: Dict[str, Any] = {"m1": m1, "prior_red": prior_red,
+                              "prior_day_ret_pct": prior_day_ret_pct,
+                              "prior_day_close": _prior_day_close,
+                              "day_open": float(tday["open"].iloc[0]),
+                              "prev_day_avg_v": _prev_day_avg_v, "p_vah": _p_vah}
+        for tag, rule in (("15", "15min"), ("5", "5min")):
+            df = d.resample(rule, origin="start_day", offset="15min").agg({
+                "open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"
+            }).dropna(subset=["open", "high", "low", "close"])
+            rows: Dict[str, List[float]] = {}
+            atr_by: Dict[str, float] = {}
+            vol20_by: Dict[str, float] = {}
+            vwap_by: Dict[str, float] = {}
+            ema50_by: Dict[str, float] = {}
+            if not df.empty:
+                pc = df["close"].shift(1)
+                tr = np.maximum(df["high"] - df["low"],
+                                np.maximum((df["high"] - pc).abs(), (df["low"] - pc).abs()))
+                df["atr14"] = tr.rolling(14).mean()
+                df["vol20"] = df["volume"].rolling(20).mean().shift(1)
+                df["ema50"] = df["close"].ewm(span=50, adjust=False).mean()
+                tdf = df[df.index.strftime("%Y-%m-%d") == today_str]
+                _cpv = 0.0
+                _cv = 0.0
+                for ts, r in tdf.iterrows():
+                    lbl = ts.strftime("%H:%M")
+                    _ro, _rh, _rl, _rc, _rv = float(r["open"]), float(r["high"]), float(r["low"]), float(r["close"]), float(r["volume"])
+                    rows[lbl] = [_ro, _rh, _rl, _rc, _rv]
+                    _cpv += ((_rh + _rl + _rc) / 3.0) * _rv
+                    _cv += _rv
+                    if _cv > 0:
+                        vwap_by[lbl] = _cpv / _cv
+                    if pd.notna(r["atr14"]):
+                        atr_by[lbl] = float(r["atr14"])
+                    if pd.notna(r["vol20"]):
+                        vol20_by[lbl] = float(r["vol20"])
+                    if pd.notna(r["ema50"]):
+                        ema50_by[lbl] = float(r["ema50"])
+            out[f"rows{tag}"] = rows
+            out[f"atr_by{tag}"] = atr_by
+            out[f"vol20_by{tag}"] = vol20_by
+            out[f"vwap_by{tag}"] = vwap_by
+            out[f"ema50_by{tag}"] = ema50_by
+        if len(_EXACT_CTX_CACHE) > 3000:
+            _EXACT_CTX_CACHE.clear()
+        _EXACT_CTX_CACHE[key] = (ck, out)
+        return out
+    except Exception:
+        return None
+
+
+def _is_top_sweep_or_doji(o: float, h: float, l: float, c: float, lvl: float, min_wick: float, near_pct: float = 0.0) -> bool:
+    """True only if bar truly sweeps above lvl (h > lvl), closes back below (c < lvl), with >= min_wick upper wick."""
+    if lvl <= 0:
+        return False
+    rng = h - l
+    if rng <= 0:
+        return False
+    hi_w = (h - max(o, c)) / rng
+    return h > lvl and c < lvl and hi_w >= min_wick
+
+
+def _fvg_short_live_check(rows5: Dict[str, Any], latest_t: str,
+                          vwap5: Optional[Dict[str, float]] = None,
+                          ema5: Optional[Dict[str, float]] = None,
+                          vol5: Optional[Dict[str, float]] = None,
+                          atr5: Optional[Dict[str, float]] = None,
+                          require_filters: bool = True) -> Optional[Dict[str, Any]]:
+    """Return a live SHORT FVG-retest signal on the latest closed 5m bar, or None.
+
+    With require_filters=True the four feature maps are required and the finalist
+    filters apply: stock up on the day, displacement volume >= 1.0x, and price NOT
+    below both VWAP and EMA50 at the retest bar. With require_filters=False the maps
+    are not needed (cheap screen only).
+    """
+    if require_filters and (vwap5 is None or ema5 is None or vol5 is None or atr5 is None):
+        return None
+    try:
+        times = sorted(str(t) for t in rows5.keys() if "09:15" <= str(t) <= str(latest_t))
+        if len(times) < 11 or times[-1] != str(latest_t) or times[0] != "09:15":
+            return None
+        rows = [rows5[t] for t in times]
+        o, h, l, c = [[float(r[k]) for r in rows] for k in range(4)]
+        v = [float(r[4]) for r in rows]
+        if any(x <= 0 for x in c):
+            return None
+        zone: Optional[Dict[str, Any]] = None
+        idx = len(times) - 1
+        day_open = o[0]
+        for i in range(2, idx + 1):
+            t_i = times[i]
+            minute = int(t_i[:2]) * 60 + int(t_i[3:5])
+            if i >= 10 and zone is not None:
+                z = zone
+                if i - z["i"] > 12 or minute > 14 * 60 + 30:
+                    zone = None
+                elif h[i] >= z["lo"]:
+                    if c[i] > z["hi"]:
+                        zone = None
+                    elif c[i] < o[i] and c[i] < z["mid"]:
+                        zone = None
+                        if i == idx:
+                            day_ret = ((c[i] - day_open) / day_open * 100.0) if day_open > 0 else 0.0
+                            if not (570 <= minute <= 690) or day_ret <= 0:
+                                return None
+                            if require_filters:
+                                _vw = float(vwap5.get(t_i) or 0.0)
+                                _em = float(ema5.get(t_i) or 0.0)
+                                if z["rvol"] < 1.0 or _vw <= 0 or _em <= 0 or (c[i] < _vw and c[i] < _em):
+                                    return None
+                            return {
+                                "bar_time": t_i, "entry": float(c[i]),
+                                "stop": float(z["hi"] + 0.2 * z["atr"]),
+                                "zone_lo": float(z["lo"]), "zone_hi": float(z["hi"]),
+                                "rvol": float(z["rvol"]), "day_ret": float(day_ret),
+                            }
+            if i >= 2 and minute <= 14 * 60 + 30 and l[i - 2] > h[i] and c[i - 1] < o[i - 1]:
+                lo_z, hi_z = float(h[i]), float(l[i - 2])
+                if hi_z > lo_z:
+                    _atr_i = float(atr5.get(t_i) or 0.0) if atr5 else 0.0
+                    if require_filters and (_atr_i <= 0 or float(ema5.get(t_i) or 0.0) <= 0):
+                        continue
+                    _rv = 0.0
+                    if vol5:
+                        _v20 = float(vol5.get(times[i - 1]) or 0.0)
+                        _rv = (v[i - 1] / _v20) if _v20 > 0 else 0.0
+                    zone = {"i": i, "lo": lo_z, "hi": hi_z, "mid": 0.5 * (lo_z + hi_z),
+                            "atr": _atr_i, "rvol": _rv}
+        return None
+    except Exception:
+        return None
+
+
+def _has_active_5m_tape(df1_a: Optional[Any], m1_fallback: Optional[Dict[str, Any]],
+                        today_str: str, b0: int, bar_mins: int,
+                        bar_close: float, bar_vol: float) -> bool:
+    """Block dead/illiquid/empty 5m charts (e.g. INDOBORAX flat dashes & missing 5m bars).
+
+    Requires:
+      1. Sweep bar turnover >= Rs 5,00,000 (real participation, not dust prints).
+      2. Every 5m sub-bar inside the sweep bar has volume > 0 and high > low.
+      3. Across the last 30 min (6 x 5m slots ending at b0 + bar_mins):
+         - at least 5 of 6 slots have volume > 0 (no empty/frozen 5m gaps)
+         - at least 4 of 6 slots have high > low (not flat single-price dashes).
+    """
+    try:
+        if bar_close <= 0 or bar_vol <= 0 or (bar_close * bar_vol) < 500_000.0:
+            return False
+        end_m = b0 + bar_mins
+        # Check last 6 five-minute slots ending at end_m (clamped to 09:15)
+        open_m = 9 * 60 + 15
+        slots = [m for m in range(end_m - 30, end_m, 5) if m >= open_m]
+        if not slots:
+            return False
+
+        def _slot_hv(sm: int):
+            if df1_a is not None and not df1_a.empty:
+                ts = pd.Timestamp(f"{today_str} {sm // 60:02d}:{sm % 60:02d}:00")
+                te = ts + pd.Timedelta(minutes=5)
+                sub = df1_a[(df1_a.index >= ts) & (df1_a.index < te)]
+                if sub.empty:
+                    return 0.0, 0.0, 0.0
+                return float(sub["high"].max()), float(sub["low"].min()), float(sub["volume"].sum())
+            if m1_fallback:
+                hs, ls, vs = [], [], 0.0
+                for lm in range(sm, sm + 5):
+                    lbl = f"{lm // 60:02d}:{lm % 60:02d}"
+                    vv = m1_fallback.get(lbl)
+                    if isinstance(vv, (list, tuple)) and len(vv) >= 5:
+                        hs.append(float(vv[1]))
+                        ls.append(float(vv[2]))
+                        vs += float(vv[4])
+                if not hs:
+                    return 0.0, 0.0, 0.0
+                return max(hs), min(ls), vs
+            return 0.0, 0.0, 0.0
+
+        active_v = 0
+        active_r = 0
+        for sm in slots:
+            sh, sl, sv = _slot_hv(sm)
+            in_sweep = (b0 <= sm < end_m)
+            if in_sweep and (sv <= 0 or sh <= sl):
+                return False
+            if sv > 0:
+                active_v += 1
+            if sh > sl:
+                active_r += 1
+        need_v = max(1, len(slots) - 1)   # e.g. 5 of 6
+        need_r = max(1, len(slots) - 2)   # e.g. 4 of 6
+        return active_v >= need_v and active_r >= need_r
+    except Exception:
+        return True
 
 
 def _verify_angel_bar_sweep(sym: str, today_str: str, bar_lbl: str, bar_mins: int,
                             side: str, pdh: float, pdl: float, min_wick: float,
                             require_dir_body: bool = True, m1_fallback: Optional[Dict[str, Any]] = None,
-                            quote_bar: Optional[Any] = None):
-    """Verify a quote-bar sweep candidate against 10s SnapQuote bars, Angel 1m candles, dense 1m quote bars, or saved bar."""
+                            quote_bar: Optional[Any] = None, min_vol: float = 0.0,
+                            allow_doji_near: bool = False):
+    """Verify a sweep candidate on EXACT Angel One 1m candles only.
+
+    Quote-built 15s sample bars and 10s LTP snapshots are not exact: they miss wicks
+    between samples and understate volume. They are never accepted here and never used
+    as a fallback. When exact candles are not available the candidate is skipped and
+    retried on the next 3-second tick (it is not rejected).
+    """
     try:
         b0 = int(bar_lbl[:2]) * 60 + int(bar_lbl[3:5])
-        b1 = b0 + bar_mins
-        o = h = l = c = v = 0.0
-        have_bar = False
-
-        # 1) In-memory 10s SnapQuote bars (0ms, immune to getCandleData rate limits)
-        try:
-            b10s = angel_snap_recorder.get_10s_bars(sym) or []
-            sub10 = []
-            for bx in b10s:
-                dt_x = datetime.datetime.fromtimestamp(
-                    bx["timestamp"] / 1000.0,
-                    tz=datetime.timezone(datetime.timedelta(hours=5, minutes=30)),
-                )
-                if dt_x.strftime("%Y-%m-%d") == today_str:
-                    m_x = dt_x.hour * 60 + dt_x.minute
-                    if b0 <= m_x < b1:
-                        sub10.append(bx)
-            if len(sub10) >= 3:
-                o = float(sub10[0].get("open") or 0.0)
-                h = max(float(bx.get("high") or 0.0) for bx in sub10)
-                lows = [float(bx.get("low") or 0.0) for bx in sub10 if float(bx.get("low") or 0.0) > 0]
-                l = min(lows) if lows else 0.0
-                c = float(sub10[-1].get("close") or 0.0)
-                v = sum(float(bx.get("volume") or 0.0) for bx in sub10)
-                if o > 0 and h > 0 and l > 0 and c > 0:
-                    have_bar = True
-        except Exception:
-            pass
-
-        # 2) Real Angel One 1m OHLCV candles (when not rate-limited)
-        if not have_bar:
-            df1_a = _fetch_angel_1m_df(sym, today_str)
-            if df1_a is not None and not df1_a.empty:
-                df1_a = df1_a.copy()
-                df1_a.columns = [str(c).lower() for c in df1_a.columns]
-                if df1_a.index.tz is not None:
-                    df1_a.index = df1_a.index.tz_convert("Asia/Kolkata").tz_localize(None)
-                t_start = pd.Timestamp(f"{today_str} {b0 // 60:02d}:{b0 % 60:02d}:00")
-                t_end = t_start + pd.Timedelta(minutes=bar_mins)
-                sub = df1_a[(df1_a.index >= t_start) & (df1_a.index < t_end)]
-                if not sub.empty:
-                    o = float(sub["open"].iloc[0])
-                    h = float(sub["high"].max())
-                    l = float(sub["low"].min())
-                    c = float(sub["close"].iloc[-1])
-                    v = float(sub["volume"].sum())
-                    have_bar = True
-
-        # 3) Dense 1m quote bars fallback (require enough 1m points so a mid-bar restart fragment doesn't distort OHLC)
-        if not have_bar and m1_fallback:
-            pts = []
-            for lbl in sorted(m1_fallback):
-                vv = m1_fallback[lbl]
-                if isinstance(vv, list) and len(vv) >= 5:
-                    lm = int(lbl[:2]) * 60 + int(lbl[3:5])
-                    if b0 <= lm < b1:
-                        pts.append(vv)
-            min_pts = 5 if bar_mins >= 15 else 2
-            if len(pts) >= min_pts:
-                o = float(pts[0][0])
-                h = max(float(x[1]) for x in pts)
-                l = min(float(x[2]) for x in pts)
-                c = float(pts[-1][3])
-                v = sum(float(x[4]) for x in pts)
-                have_bar = True
-
-        # 4) Saved live_15m/m5 bar fallback when broker 1m is rate-limited after a mid-bar restart
-        if not have_bar and quote_bar is not None and isinstance(quote_bar, (list, tuple)) and len(quote_bar) >= 5:
-            qo, qh, ql, qc, qv = [float(x) for x in quote_bar[:5]]
-            if qo > 0 and qh > ql > 0 and qc > 0 and qv > 0:
-                o, h, l, c, v = qo, qh, ql, qc, qv
-                have_bar = True
-
-        if not have_bar:
+        if bar_mins not in (5, 15):
+            return None
+        df1_a = _exact_df_fresh(sym, today_str)
+        if df1_a is not None and not df1_a.empty:
+            df1_a = df1_a.copy()
+            df1_a.columns = [str(c).lower() for c in df1_a.columns]
+            if df1_a.index.tz is not None:
+                df1_a.index = df1_a.index.tz_convert("Asia/Kolkata").tz_localize(None)
+            t_start = pd.Timestamp(f"{today_str} {b0 // 60:02d}:{b0 % 60:02d}:00")
+            t_end = t_start + pd.Timedelta(minutes=bar_mins)
+            sub = df1_a[(df1_a.index >= t_start) & (df1_a.index < t_end)]
+            if sub.empty:
+                return None
+            o = float(sub["open"].iloc[0])
+            h = float(sub["high"].max())
+            l = float(sub["low"].min())
+            c = float(sub["close"].iloc[-1])
+            v = float(sub["volume"].sum())
+        elif m1_fallback:
+            # Priority-2 fallback when Angel One getCandleData is queued / HTTP 403 rate-limited:
+            # Aggregate STRICTLY from per-minute live bars (NEVER from quote_bar / cumulative DayHigh).
+            # Require near-complete bar coverage so partial bars after a restart can't fake wicks/RVOL.
+            sub_m = []
+            for _lm in range(b0, b0 + bar_mins):
+                _lbl = f"{_lm // 60:02d}:{_lm % 60:02d}"
+                _mv = m1_fallback.get(_lbl)
+                if isinstance(_mv, (list, tuple)) and len(_mv) >= 5 and float(_mv[3]) > 0:
+                    sub_m.append((_lbl, [float(x) for x in _mv[:5]]))
+            need_m = 12 if bar_mins == 15 else 4
+            if len(sub_m) < need_m:
+                return None
+            sub_m.sort(key=lambda x: x[0])
+            o = sub_m[0][1][0]
+            h = max(x[1][1] for x in sub_m)
+            l = min(x[1][2] for x in sub_m)
+            c = sub_m[-1][1][3]
+            v = sum(x[1][4] for x in sub_m)
+        else:
+            return None
+        if not (o > 0 and h > 0 and l > 0 and c > 0):
+            return None
+        if min_vol > 0 and v < min_vol:
+            return None
+        if not _has_active_5m_tape(df1_a if (df1_a is not None and not df1_a.empty) else None,
+                                   m1_fallback, today_str, b0, bar_mins, c, v):
             return None
         rng = h - l
         if rng <= 0:
             return None
         if side == "SHORT":
             w = (h - max(o, c)) / rng
-            ok = (pdh > 0 and h > pdh and c < pdh and w >= min_wick and (not require_dir_body or c < o))
+            if allow_doji_near:
+                ok = _is_top_sweep_or_doji(o, h, l, c, pdh, min_wick) and (not require_dir_body or c < o or abs(c - o) / rng <= 0.25)
+            else:
+                ok = (pdh > 0 and h > pdh and c < pdh and w >= min_wick and (not require_dir_body or c < o))
             return (o, h, l, c, v, w) if ok else None
         w = (min(o, c) - l) / rng
         ok = (pdl > 0 and l < pdl and c > pdl and w >= min_wick and (not require_dir_body or c > o))
@@ -2100,15 +3344,18 @@ def _verify_angel_bar_sweep(sym: str, today_str: str, bar_lbl: str, bar_mins: in
 
 
 def _fast_sweep_tick() -> List[Dict[str, Any]]:
-    """Real-time calls from the quote-built bars, ticked every 3 s: Liquidity Sweep V1 (15m),
-    Liquidity Sweep V1 (5m), Liquidity Sweep Base (V3) and Old/SSRN Fake Breakout V2 (15m).
+    """Real-time sweep calls, ticked every 3 s, decided on EXACT Angel One 1m candles.
 
-    Looks only at the bar that just closed (and the one before it while its 1m confirmation
-    window is open). Entry = the confirming 1m quote-bar close. No broker candle call here, so
-    the candle rate limit cannot delay a call. All ~1,000 stocks are checked.
+    The 15s quote-built bars only choose which symbols to look at. For each candidate the
+    exact broker 1m candles supply the sweep bar (wick, close-back-inside, body), ATR(14),
+    the prior-20-bar volume (RVOL), the 5m delta and the 1m confirmation entry. No call is
+    made when exact candles are not available. All ~1,000 stocks are screened.
     """
     now = _now_ist()
     hhmm = now.strftime("%H:%M")
+    if is_strategies_paused():
+        _fast_state_write({"at": now.isoformat(), "hhmm": hhmm, "window": False, "paused": True})
+        return []
     if now.weekday() >= 5 or not ("09:30" <= hhmm <= "14:45"):
         _fast_state_write({"at": now.isoformat(), "hhmm": hhmm, "window": False})
         return []
@@ -2141,6 +3388,7 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
         bars_snap = {s: dict(v) for s, v in (_LIVE_BARS.get("bars") or {}).items() if v}
         m1_snap = {s: dict(v) for s, v in (_LIVE_BARS.get("m1") or {}).items() if v}
         m5_snap = {s: dict(v) for s, v in (_LIVE_BARS.get("m5") or {}).items() if v}
+        dayhl_snap = dict(_LIVE_BARS.get("dayhl") or {})
     if not bars_snap:
         return []
     ref = _angel_ref_load(today_str).get("symbols") or {}
@@ -2150,12 +3398,12 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                        "labels": labels15, "labels5": labels5, "bars": len(bars_snap),
                        "m1": len(m1_snap), "m5": len(m5_snap), "ref": len(ref)})
     fno_set = set(_load_fno_symbols())
-    hist_by_sym = _LIVE_HIST.get("by_sym") or {}
     with _LOCK:
         _h = _load_history()
         existing_keys = {(c.get("date"), c.get("strategy_id"), c.get("symbol"))
                          for c in _h.get("calls", [])}
     new_calls: List[Dict[str, Any]] = []
+    _diag = {"screened": 0, "window": 0, "ctx": 0}
     now_iso = now.isoformat()
     b15_closed = now_min - (now_min % 15) - 15
     last_closed15 = f"{b15_closed // 60:02d}:{b15_closed % 60:02d}"
@@ -2177,8 +3425,27 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
         return None
 
     def _emit(call):
+        _sid = call.get("strategy_id")
+        if _sid in RETIRED_STRATEGY_IDS or _sid not in WANTED_LIVE_STRATEGY_IDS:
+            return
         new_calls.append(call)
-        existing_keys.add((today_str, call["strategy_id"], call["symbol"]))
+        existing_keys.add((today_str, _sid, call["symbol"]))
+
+    # Live intraday breadth across bars_snap: 1,006-stock study showed SHORT sweeps
+    # lose badly on strong bull days (>55% UP: ALL PF 0.69, OOS PF 0.73).
+    _b_up = 0
+    _b_tot = 0
+    for _bs_rows in bars_snap.values():
+        _b915 = _bs_rows.get("09:15")
+        if isinstance(_b915, (list, tuple)) and len(_b915) >= 4 and float(_b915[0]) > 0:
+            _b_last_k = max(_bs_rows.keys())
+            _b_last = _bs_rows.get(_b_last_k)
+            if isinstance(_b_last, (list, tuple)) and len(_b_last) >= 4 and float(_b_last[3]) > 0:
+                _b_tot += 1
+                if float(_b_last[3]) > float(_b915[0]):
+                    _b_up += 1
+    _mkt_up_pct = (_b_up / _b_tot * 100.0) if _b_tot >= 100 else 50.0
+    _mkt_bull_day = (_b_tot >= 100 and _mkt_up_pct > 55.0)
 
     for sym, rows in bars_snap.items():
         r = ref.get(sym)
@@ -2187,6 +3454,18 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
         pdh = float(r.get("pdh") or 0.0)
         pdl = float(r.get("pdl") or 0.0)
         h3_max = float(r.get("h3_max") or pdh)
+        h10_max = float(r.get("h10_max") or h3_max)
+        h20_max = float(r.get("h20_max") or h3_max)
+        v1_levels = r.get("v1_levels") or {}
+        eqh_2d = float(r.get("eqh_2d") or 0.0)
+        eqh_3d = float(r.get("eqh_3d") or 0.0)
+        eqh_10d = float(r.get("eqh_10d") or 0.0)
+        eqh_15d = float(r.get("eqh_15d") or 0.0)
+        tlq_hi = float(r.get("tlq_hi") or 0.0)
+        is_inside_day = bool(r.get("is_inside_day", False))
+        eqh_3d_08 = float(r.get("eqh_3d_08") or 0.0)
+        eql_30d = float(r.get("eql_30d") or 0.0)
+        eql_60d = float(r.get("eql_60d") or 0.0)
         if pdh <= 0 and pdl <= 0:
             continue
         cand15 = [t for t in labels15 if t in rows]
@@ -2194,53 +3473,130 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
         cand5 = [t for t in labels5 if t in rows5]
         if not cand15 and not cand5:
             continue
-        hist_rows = hist_by_sym.get(sym) or []
-        series = list(hist_rows) + [[t] + list(rows[t]) for t in sorted(rows) if t <= last_closed15]
-        if not series:
+        # ---- Step 1: cheap screen on the 15s quote bars (screen only, never a decision) ----
+        # Only a pierce that CLOSES BACK INSIDE the level with a visible wick is a sweep
+        # candidate; a breakout close is not. This keeps broker-candle fetches small so the
+        # exact-candle rate limit is not burned on hundreds of breakout names.
+        _orb_q = rows.get("09:15")
+        _orb_hi_q = float(_orb_q[1]) if (isinstance(_orb_q, (list, tuple)) and len(_orb_q) >= 5 and float(_orb_q[1]) > 0) else 0.0
+        _hi_levels = [v for v in (pdh, h3_max, h10_max, h20_max, _orb_hi_q, eqh_2d, eqh_3d, eqh_10d, eqh_15d, tlq_hi, eqh_3d_08, *list(v1_levels.values())) if v > 0]
+        _lo_levels = [v for v in (pdl, eql_30d, eql_60d) if v > 0]
+        _cand_screen = False
+        _v20_cs = float((_get_local_hist_meta(sym) or {}).get("vol20") or 0.0)
+        for _src, _labs, _vmult in ((rows, cand15, 1.2), (rows5, cand5, 0.4)):
+            for _t in _labs:
+                _q = _src.get(_t)
+                if not (isinstance(_q, (list, tuple)) and len(_q) >= 5):
+                    continue
+                _qo, _qh, _ql, _qc, _qv = float(_q[0]), float(_q[1]), float(_q[2]), float(_q[3]), float(_q[4])
+                if _v20_cs > 0 and _qv < _v20_cs * _vmult:
+                    continue
+                _rng = _qh - _ql
+                if _rng <= 0:
+                    continue
+                _hi_w = (_qh - max(_qo, _qc)) / _rng
+                _lo_w = (min(_qo, _qc) - _ql) / _rng
+                _rn_step_q = 10.0 if _qc < 100 else (50.0 if _qc < 500 else (100.0 if _qc < 2000 else (500.0 if _qc < 5000 else 1000.0)))
+                _rn_q = (math.ceil(_qo / _rn_step_q) * _rn_step_q) if _qo > 0 else 0.0
+                if (_rn_q > 0 and _qh > _rn_q and _qc <= _rn_q * 1.0015 and _hi_w >= 0.50) or any(_qh > v and _qc <= v * 1.0015 and _hi_w >= 0.50 for v in _hi_levels):
+                    _cand_screen = True
+                    break
+                if any(_ql < v and _qc >= v * 0.9985 and _lo_w >= 0.50 for v in _lo_levels):
+                    _cand_screen = True
+                    break
+            if _cand_screen:
+                break
+        if (not _cand_screen and "intraday_fvg_morning_short" not in RETIRED_STRATEGY_IDS
+                and (today_str, "intraday_fvg_morning_short", sym) not in existing_keys
+                and "09:30" <= hhmm <= "14:45" and labels5):
+            _ft5 = labels5[-1]
+            _fe5 = int(_ft5[:2]) * 60 + int(_ft5[3:5]) + 5
+            if 0 <= now_min - _fe5 <= 2 and _ft5 in rows5:
+                _cand_screen = _fvg_short_live_check(rows5, _ft5, require_filters=False) is not None
+        if not _cand_screen:
             continue
-        vols = [float(x[5]) for x in series]
-        trs = []
-        for i in range(1, len(series)):
-            h_i, l_i, pc_i = float(series[i][2]), float(series[i][3]), float(series[i - 1][4])
-            trs.append(max(h_i - l_i, abs(h_i - pc_i), abs(l_i - pc_i)))
-        atr = float(np.mean(trs[-14:])) if len(trs) >= 5 else 0.0
-        _avg_bar_v = float(_get_univ_liq(sym).get("avgVol20") or 0.0) / 25.0
-        _pos_vols = [x for x in vols[-21:-1] if x > 0]
-        vol20 = _avg_bar_v if _avg_bar_v > 0 else (float(np.median(_pos_vols)) if len(_pos_vols) >= 6 else 0.0)
-        if atr <= 0 and pdh > pdl:
-            atr = (pdh - pdl) / 15.0
+        _diag["screened"] += 1
+        # Only ask for exact candles when a candidate bar is still inside its confirmation
+        # window (0..3 min after the bar close). An older bar can no longer produce a call, and
+        # its fetch would waste the one-call-per-3.4s broker candle window.
+        _win_ok = False
+        for _t in cand15:
+            _e = int(_t[:2]) * 60 + int(_t[3:5]) + 15
+            if 0 <= now_min - _e <= 8:
+                _win_ok = True
+                break
+        if not _win_ok:
+            for _t in cand5:
+                _e = int(_t[:2]) * 60 + int(_t[3:5]) + 5
+                if 0 <= now_min - _e <= 6:
+                    _win_ok = True
+                    break
+        if not _win_ok:
+            continue
+        _diag["window"] += 1
+        # ---- Step 2: exact broker 1m candles decide shape, ATR, stop, RVOL, delta, entry ----
+        ectx = _exact_ctx(sym, today_str)
+        if ectx is None:
+            continue  # exact 1m candles not cached yet: worker is fetching, retry in 3 s
+        _diag["ctx"] += 1
+        rows = ectx.get("rows15") or {}
+        rows5 = ectx.get("rows5") or {}
+        m1 = ectx.get("m1") or {}
+        cand15 = [t for t in labels15 if t in rows]
+        cand5 = [t for t in labels5 if t in rows5]
+        if not cand15 and not cand5:
+            continue
+        _atr15 = ectx.get("atr_by15") or {}
+        _vol15 = ectx.get("vol20_by15") or {}
+        _vol5 = ectx.get("vol20_by5") or {}
+        _lc = last_closed15 if last_closed15 in _atr15 else (cand15[-1] if cand15 else None)
+        atr = float(_atr15.get(_lc) or 0.0) if _lc else 0.0
+        vol20 = float(_vol15.get(_lc) or 0.0) if _lc else 0.0
         if atr <= 0 or vol20 <= 0:
             continue
         is_fno = sym in fno_set
-        req_vr = 1.5 if is_fno else 2.0
-        m1 = m1_snap.get(sym) or {}
+        req_vr = 2.0
         _orb_row = rows.get("09:15")
         orb_hi = float(_orb_row[1]) if (isinstance(_orb_row, (list, tuple)) and len(_orb_row) >= 5 and float(_orb_row[1]) > 0) else 0.0
         orb_lo = float(_orb_row[2]) if (isinstance(_orb_row, (list, tuple)) and len(_orb_row) >= 5 and float(_orb_row[2]) > 0) else 0.0
         # If 09:15-09:30 ORB already touched/broke PDH, PDL, or 3D-High, that level's liquidity is spent
-        pdh_fresh = pdh > 0 and (orb_hi <= 0 or orb_hi < pdh)
-        pdl_fresh = pdl > 0 and (orb_lo <= 0 or orb_lo > pdl)
-        h3_fresh = h3_max > 0 and (orb_hi <= 0 or orb_hi < h3_max)
+        _orb_pdh_fresh = pdh > 0 and (orb_hi <= 0 or orb_hi < pdh)
+        _orb_pdl_fresh = pdl > 0 and (orb_lo <= 0 or orb_lo > pdl)
+        _orb_h3_fresh = h3_max > 0 and (orb_hi <= 0 or orb_hi < h3_max)
+        pdh_fresh, pdl_fresh, h3_fresh = _orb_pdh_fresh, _orb_pdl_fresh, _orb_h3_fresh
 
+        _prior_red = bool(ectx.get("prior_red", False))
+        _prior_day_ret_pct = float(ectx.get("prior_day_ret_pct", 0.0) or 0.0)
+        _prior_day_close = float(ectx.get("prior_day_close", 0.0) or 0.0)
+        _day_open = float(ectx.get("day_open", 0.0) or 0.0)
+        _is_gap_up = (_prior_day_close > 0 and _day_open > _prior_day_close)
+        # 1,006-stock study: shorting prior-day >+1.5% leaders loses (ALL PF 0.89, OOS PF 0.79).
+        _not_strong_leader = (_prior_day_ret_pct <= 1.5)
+        _vwap15 = ectx.get("vwap_by15") or {}
         # ---- 15m bars: Liquidity Sweep V1, Base (V3), Old/SSRN Fake Breakout V2
         for t in cand15:
             o, h, l, c, v = [float(x) for x in rows[t][:5]]
+            # True per-bar freshness: ALL prior 15m bars strictly before t (not just 09:15-09:30)
+            _prior_bars_t = [
+                rows[_pt] for _pt in rows
+                if "09:15" <= _pt < t and isinstance(rows[_pt], (list, tuple)) and len(rows[_pt]) >= 5
+            ]
+            _prior_hi_t = max((float(_pb[1]) for _pb in _prior_bars_t if float(_pb[1]) > 0), default=0.0)
+            _prior_lo_t = min((float(_pb[2]) for _pb in _prior_bars_t if float(_pb[2]) > 0), default=0.0)
+            pdh_fresh = pdh > 0 and (_prior_hi_t <= 0 or _prior_hi_t < pdh)
+            pdl_fresh = pdl > 0 and (_prior_lo_t <= 0 or _prior_lo_t > pdl)
+            h3_fresh = h3_max > 0 and (_prior_hi_t <= 0 or _prior_hi_t < h3_max)
             rng = h - l
             if rng <= 0:
                 continue
             hi_w = (h - max(o, c)) / rng
             lo_w = (min(o, c) - l) / rng
-            vr = v / vol20 if vol20 > 0 else 0.0
+            _v20_t = float(_vol15.get(t) or vol20)
+            vr = v / _v20_t if _v20_t > 0 else 0.0
+            # Reject corrupt/cumulative-volume RVOL spikes (e.g. 248x DRREDDY, 52.8x NAVINFLUOR)
+            if vr > 20.0:
+                continue
             hits = []
-            if vr >= req_vr:
-                if h > pdh and c < pdh and c < o and hi_w >= 0.70:
-                    hits.append(("intraday_15m_pdh_sweep_short", "Liquidity Sweep V1", "SHORT", hi_w))
-                if pdl > 0 and l < pdl and c > pdl and c > o and lo_w >= 0.70:
-                    hits.append(("intraday_15m_pdh_sweep_short", "Liquidity Sweep V1", "LONG", lo_w))
-                if h > pdh and c < pdh and c < o and hi_w >= 0.50:
-                    hits.append(("intraday_pdh_pdl_sweep_v3", "Liquidity Sweep Base", "SHORT", hi_w))
-                if pdl > 0 and l < pdl and c > pdl and c > o and lo_w >= 0.50:
-                    hits.append(("intraday_pdh_pdl_sweep_v3", "Liquidity Sweep Base", "LONG", lo_w))
             if vr >= 2.5 and c * v >= 10_000_000:
                 if h > pdh and c < pdh and hi_w >= 0.70:
                     hits.append(("ssrn_fake_breakout_v2", "Old Breakout V2 (Fake Breakout)", "SHORT", hi_w))
@@ -2252,7 +3608,7 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
             b0v = int(t[:2]) * 60 + int(t[3:5])
             end_v = b0v + 15
             v2_side = None
-            if "09:30" <= t <= "11:30" and vr >= 2.0:
+            if "09:30" <= t <= "14:45" and vr >= 2.0:
                 if h > pdh and c < pdh and c < o and hi_w >= 0.70:
                     v2_side = "SHORT"
                 elif pdl > 0 and l < pdl and c > pdl and c > o and lo_w >= 0.70:
@@ -2270,11 +3626,11 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                         ep2 = round(_vc2, 2)
                         sl2 = round((h2 + 0.5 * atr) if v2_side == "SHORT" else (_l2 - 0.5 * atr), 2)
                         rp2 = abs(sl2 - ep2) / ep2 if ep2 > 0 else 0.0
-                        of_ctx2 = _quote_of_ctx(m1, t, sym)
+                        of_ctx2 = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
                         m5_v2 = of_ctx2.get("m5_footprints") or [{}]
                         last_d_v2 = float(m5_v2[-1].get("delta_pct") or 0.0)
                         of_ok_v2 = (last_d_v2 <= -10.0) if v2_side == "SHORT" else (last_d_v2 >= 10.0)
-                        if not (0.003 <= rp2 <= 0.025) or not of_ok_v2:
+                        if not (0.010 <= rp2 <= 0.025) or not of_ok_v2:
                             rejected.add((sid_v2, sym, t))
                         else:
                             dist2 = 1.5 * abs(sl2 - ep2)
@@ -2285,7 +3641,7 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                             close_lbl = f"{end_v // 60:02d}:{end_v % 60:02d}"
                             call2 = _build_sweep_call(sid_v2, "Liquidity Sweep V2 New", today_str, close_lbl,
                                                       sym, is_fno, v2_side, ep2, sl2, tgt2, vr, of_ctx2,
-                                                      reason2, "ANGEL_QUOTES", now_iso)
+                                                      reason2, "ANGEL_1M_EXACT", now_iso)
                             call2["rvol_basis"] = "bars20"
                             call2["bar_time"] = t
                             _emit(call2)
@@ -2295,7 +3651,7 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
             if end_v <= 11 * 60 + 45 and vr >= req_vr:
                 if h > pdh and c < pdh and (hi_w >= 0.60 or body_r <= 0.25):
                     v3_side = "SHORT"
-            if v3_side and 0 <= now_min - end_v <= 3 and not (
+            if v3_side and 0 <= now_min - end_v <= 6 and not (
                 sid_v3 in RETIRED_STRATEGY_IDS
                 or (today_str, sid_v3, sym) in existing_keys
                 or (sid_v3, sym, t) in rejected
@@ -2313,10 +3669,11 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                             conf_v3 = (_lbl3, _c1)
                             break
                 if conf_v3 is not None:
-                    of_ctx3 = _quote_of_ctx(m1, t, sym)
+                    of_ctx3 = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
                     _m5_v3 = of_ctx3.get("m5_footprints") or [{}]
                     _d5_v3 = float(_m5_v3[-1].get("delta_pct") or 0.0)
-                    if _d5_v3 > -10.0:
+                    _d5_ok_v3 = (_d5_v3 <= -10.0) if v3_side == "SHORT" else (_d5_v3 >= 10.0)
+                    if not _d5_ok_v3:
                         rejected.add((sid_v3, sym, t))
                         _vr3 = None
                     else:
@@ -2334,7 +3691,7 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                             ep3 = round(ep3, 2)
                             sl3 = round((h3 + 0.5 * atr) if v3_side == "SHORT" else (l3 - 0.5 * atr), 2)
                             rp3 = abs(sl3 - ep3) / ep3 if ep3 > 0 else 0.0
-                            if 0.003 <= rp3 <= 0.030:
+                            if 0.010 <= rp3 <= 0.030:
                                 dist3 = max(2.0 * abs(sl3 - ep3), ep3 * 0.010)
                                 tgt3 = round((ep3 - dist3) if v3_side == "SHORT" else (ep3 + dist3), 2)
                                 lvl3_txt = f"PDH {pdh:.2f}" if v3_side == "SHORT" else f"PDL {pdl:.2f}"
@@ -2343,30 +3700,33 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                                            f"1m confirm {_lbl_c3} | 0.5 ATR SL, 2.0R Target | exit 15:15")
                                 call3 = _build_sweep_call(sid_v3, "Liquidity Sweep V3 New", today_str, _lbl_c3,
                                                           sym, is_fno, v3_side, ep3, sl3, tgt3, vr, of_ctx3,
-                                                          reason3, "ANGEL_QUOTES", now_iso)
+                                                          reason3, "ANGEL_1M_EXACT", now_iso)
                                 call3["rvol_basis"] = "bars20"
                                 call3["bar_time"] = t
                                 _emit(call3)
                 elif now_min > end_v + 2:
                     rejected.add((sid_v3, sym, t))
-            # ---- Liquidity Sweep V4 (New Filter), V5 (Unfiltered), V6 (New Filter) ----
-            if t >= "09:30" and end_v <= 14 * 60 + 45 and vr >= req_vr and 0 <= now_min - end_v <= 3 and hi_w >= 0.65:
+            # ---- Liquidity Sweep V6 (New Filter) ----
+            if t >= "09:30" and end_v <= 14 * 60 + 45 and vr >= req_vr and 0 <= now_min - end_v <= 6 and hi_w >= 0.70:
                 _v_specs = (
-                    ("intraday_15m_sweep_v4", "Liquidity Sweep V4 (New Filter)", 0.65, False, 1.5, 0.008, True),
-                    ("intraday_15m_sweep_v5", "Liquidity Sweep V5", 0.70, True, 2.0, 0.010, False),
-                    ("intraday_15m_sweep_v6", "Liquidity Sweep V6 (New Filter)", 0.70, True, 1.5, 0.008, True),
+                    ("intraday_15m_sweep_v6", "Liquidity Sweep V6 (New Filter)", 0.70, True, 1.5, 0.008, True, False),
                 )
-                for _sid_o, _name_o, _min_wo, _req_ofo, _rmult_o, _mintgt_o, _use_fresh_o in _v_specs:
+                for _sid_o, _name_o, _min_wo, _req_ofo, _rmult_o, _mintgt_o, _use_fresh_o, _strict_morn_o in _v_specs:
+                    if _strict_morn_o and end_v > 14 * 60 + 45:
+                        continue
                     if (_sid_o in RETIRED_STRATEGY_IDS
                             or (today_str, _sid_o, sym) in existing_keys
                             or (_sid_o, sym, t) in rejected):
                         continue
-                    if hi_w < _min_wo:
-                        continue
                     _orb_lvl_name, _orb_lvl_val = None, 0.0
-                    if (pdh_fresh if _use_fresh_o else pdh > 0) and h > pdh and c < pdh:
+                    _v5_strict = _strict_morn_o
+                    if (pdh_fresh if _use_fresh_o else pdh > 0) and (
+                        (h > pdh and c < pdh and hi_w >= _min_wo) if _v5_strict else _is_top_sweep_or_doji(o, h, l, c, pdh, _min_wo)
+                    ):
                         _orb_lvl_name, _orb_lvl_val = "PDH", pdh
-                    elif orb_hi > 0 and h > orb_hi and c < orb_hi:
+                    elif t >= "09:45" and orb_hi > 0 and (
+                        (h > orb_hi and c < orb_hi and hi_w >= _min_wo) if _v5_strict else _is_top_sweep_or_doji(o, h, l, c, orb_hi, _min_wo)
+                    ):
                         _orb_lvl_name, _orb_lvl_val = "15m ORB High", orb_hi
                     if _orb_lvl_name is None:
                         continue
@@ -2387,21 +3747,22 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                         continue
                     _lbl_co, _epo = conf_orb
                     _epo = round(_epo, 2)
-                    _of_ctx_o = _quote_of_ctx(m1, t, sym)
+                    _of_ctx_o = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
                     _m5_o = _of_ctx_o.get("m5_footprints") or [{}]
                     _d5_o = float(_m5_o[-1].get("delta_pct") or 0.0)
                     if _req_ofo and _d5_o > -10.0:
                         rejected.add((_sid_o, sym, t))
                         continue
                     _vro = _verify_angel_bar_sweep(
-                        sym, today_str, t, 15, "SHORT", _orb_lvl_val, 0.0, _min_wo, False, m1_fallback=m1)
+                        sym, today_str, t, 15, "SHORT", _orb_lvl_val, 0.0, _min_wo, False,
+                        m1_fallback=m1, quote_bar=rows.get(t), allow_doji_near=(not _v5_strict))
                     if _vro is None:
                         rejected.add((_sid_o, sym, t))
                         continue
                     _vo_o, _ho_o, _lo_o, _co_o, _vvo_o, _wo_o = _vro
                     _slo = round(_ho_o + 0.5 * atr, 2)
                     _rpo = abs(_slo - _epo) / _epo if _epo > 0 else 0.0
-                    if not (0.003 <= _rpo <= 0.030) or _slo <= _epo:
+                    if not (0.010 <= _rpo <= 0.030) or _slo <= _epo:
                         rejected.add((_sid_o, sym, t))
                         continue
                     _dist_o = max(_rmult_o * abs(_slo - _epo), _epo * _mintgt_o)
@@ -2414,20 +3775,619 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                     )
                     _call_o = _build_sweep_call(
                         _sid_o, _name_o, today_str, _lbl_co, sym, is_fno, "SHORT",
-                        _epo, _slo, _tgto, vr, _of_ctx_o, _reason_o, "ANGEL_QUOTES", now_iso,
+                        _epo, _slo, _tgto, vr, _of_ctx_o, _reason_o, "ANGEL_1M_EXACT", now_iso,
                     )
                     _call_o["rvol_basis"] = "bars20"
                     _call_o["bar_time"] = t
                     _emit(_call_o)
+            # ---- Top 3 Popular 704d Sweeps: Inside-Day (PF 1.63), Round-Number (PF 1.55), Standalone ORB15 (PF 1.51) ----
+            if ("09:30" <= t <= "11:30" and not _mkt_bull_day and _not_strong_leader
+                    and 2.0 <= vr <= 20.0 and 0 <= now_min - end_v <= 6 and hi_w >= 0.65):
+                _rn_step = 10.0 if c < 100 else (50.0 if c < 500 else (100.0 if c < 2000 else (500.0 if c < 5000 else 1000.0)))
+                _rn_lvl = (math.ceil(o / _rn_step) * _rn_step) if o > 0 else 0.0
+                _pop_cands = []
+                if is_inside_day and pdh > 0 and (_prior_hi_t <= 0 or _prior_hi_t < pdh) and h > pdh and c < pdh and (h - pdh) >= 0.15 * atr:
+                    _pop_cands.append(("intraday_15m_insideday_sweep", "Inside-Day Sweep (65%W · 2xRVOL · 1.5R)", pdh, "INSIDE-DAY PDH"))
+                if _rn_lvl > 0 and (_prior_hi_t <= 0 or _prior_hi_t < _rn_lvl) and h > _rn_lvl and c < _rn_lvl and (h - _rn_lvl) >= 0.15 * atr:
+                    _pop_cands.append(("intraday_15m_roundnum_sweep", "Round-Number Sweep (65%W · 2xRVOL · 1.5R)", _rn_lvl, "ROUND-NUM"))
+                if orb_hi > 0 and t >= "09:45" and (_prior_hi_t <= 0 or _prior_hi_t <= orb_hi) and h > orb_hi and c < orb_hi and (h - orb_hi) >= 0.15 * atr:
+                    _pop_cands.append(("intraday_15m_orb15_sweep", "ORB15 High Sweep (65%W · 2xRVOL · 1.5R)", orb_hi, "ORB15 HIGH"))
+                for _sid_p, _nm_p, _lvl_p, _tag_p in _pop_cands:
+                    if _sid_p in RETIRED_STRATEGY_IDS or (today_str, _sid_p, sym) in existing_keys or (_sid_p, sym, t) in rejected:
+                        continue
+                    _conf_p = None
+                    for _lbl_p in sorted(m1):
+                        _vv_p = m1[_lbl_p]
+                        if not isinstance(_vv_p, list) or len(_vv_p) < 5 or _lbl_p >= hhmm:
+                            continue
+                        _lm_p = int(_lbl_p[:2]) * 60 + int(_lbl_p[3:5])
+                        if end_v <= _lm_p <= end_v + 1:
+                            _o_p, _c_p = float(_vv_p[0]), float(_vv_p[3])
+                            if _c_p < _o_p and _c_p < _lvl_p:
+                                _conf_p = (_lbl_p, _c_p)
+                                break
+                    if _conf_p is None:
+                        if now_min > end_v + 2:
+                            rejected.add((_sid_p, sym, t))
+                        continue
+                    _lbl_cp, _ep_p = _conf_p
+                    _ep_p = round(_ep_p, 2)
+                    _sl_p = round(h + 0.5 * atr, 2)
+                    _rp_p = ((_sl_p - _ep_p) / _ep_p) if _ep_p > 0 else 0.0
+                    if _sl_p <= _ep_p or not (0.005 <= _rp_p <= 0.035):
+                        rejected.add((_sid_p, sym, t))
+                        continue
+                    _tgt_p = round(_ep_p - max(1.5 * (_sl_p - _ep_p), _ep_p * 0.008), 2)
+                    _of_ctx_p = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
+                    _reason_p = (
+                        f"{_tag_p} SWEEP SHORT {_lvl_p:.2f} (Wick {hi_w * 100:.0f}%, Pierce {(h - _lvl_p) / atr:.2f}ATR) | "
+                        f"RVOL {vr:.1f}x | Breadth {_mkt_up_pct:.0f}%UP | PrevDay {_prior_day_ret_pct:+.2f}% | "
+                        f"1m confirm {_lbl_cp} | 0.5 ATR SL, 1.50R Target | exit 15:25"
+                    )
+                    _call_p = _build_sweep_call(
+                        _sid_p, _nm_p, today_str, _lbl_cp, sym, is_fno, "SHORT",
+                        _ep_p, _sl_p, _tgt_p, vr, _of_ctx_p, _reason_p, "ANGEL_1M_EXACT", now_iso,
+                    )
+                    _call_p["rvol_basis"] = "bars20"
+                    _call_p["bar_time"] = t
+                    _call_p["wick_pct"] = round(hi_w * 100.0, 1)
+                    _call_p["pierce_atr"] = round((h - _lvl_p) / atr, 2)
+                    _emit(_call_p)
+            # ---- TLQ Trendline Liquidity Sweep (D-3>D-2>D-1 drop<=6% · 65%W · 2xRVOL · 1.50R) ----
+            # 1,031 NSE, 704d: n=292 (0.41/d), WR 55.5%, PF 1.46 (stress 1.25), TR 1.57 / OOS 1.35, +47.8R, DD 7.8R
+            sid_tlq = "intraday_15m_tlq_sweep_short"
+            if (tlq_hi > 0 and (_prior_hi_t <= 0 or _prior_hi_t < tlq_hi)
+                    and "09:30" <= t <= "11:15" and not _mkt_bull_day and _not_strong_leader
+                    and 2.0 <= vr <= 20.0 and 0 <= now_min - end_v <= 6
+                    and h > tlq_hi and c < tlq_hi and hi_w >= 0.65
+                    and not (sid_tlq in RETIRED_STRATEGY_IDS or (today_str, sid_tlq, sym) in existing_keys
+                             or (sid_tlq, sym, t) in rejected)):
+                _conf_tlq = None
+                for _lbl_tlq in sorted(m1):
+                    _vv_tlq = m1[_lbl_tlq]
+                    if not isinstance(_vv_tlq, list) or len(_vv_tlq) < 5 or _lbl_tlq >= hhmm:
+                        continue
+                    _lm_tlq = int(_lbl_tlq[:2]) * 60 + int(_lbl_tlq[3:5])
+                    if end_v <= _lm_tlq <= end_v + 1:
+                        _o_t1, _c_t1 = float(_vv_tlq[0]), float(_vv_tlq[3])
+                        if _c_t1 < _o_t1 and _c_t1 < tlq_hi:
+                            _conf_tlq = (_lbl_tlq, _c_t1)
+                            break
+                if _conf_tlq is None:
+                    if now_min > end_v + 2:
+                        rejected.add((sid_tlq, sym, t))
+                else:
+                    _lbl_ctlq, _ep_tlq = _conf_tlq
+                    _ep_tlq = round(_ep_tlq, 2)
+                    _sl_tlq = round(h + 0.5 * atr, 2)
+                    _rp_tlq = ((_sl_tlq - _ep_tlq) / _ep_tlq) if _ep_tlq > 0 else 0.0
+                    if _sl_tlq > _ep_tlq and 0.005 <= _rp_tlq <= 0.035:
+                        _dist_tlq = max(1.5 * (_sl_tlq - _ep_tlq), _ep_tlq * 0.008)
+                        _tgt_tlq = round(_ep_tlq - _dist_tlq, 2)
+                        _of_ctx_tlq = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
+                        _reason_tlq = (
+                            f"TLQ TRENDLINE SWEEP SHORT D-1 High {tlq_hi:.2f} (D-3>D-2>D-1, Wick {hi_w * 100:.0f}%) | "
+                            f"RVOL {vr:.1f}x | Breadth {_mkt_up_pct:.0f}%UP | PrevDay {_prior_day_ret_pct:+.2f}% | "
+                            f"1m confirm {_lbl_ctlq} | 0.5 ATR SL, 1.50R Target | exit 15:25"
+                        )
+                        _call_tlq = _build_sweep_call(
+                            sid_tlq, "TLQ Trendline Sweep (65%W · 2xRVOL · 1.5R)", today_str, _lbl_ctlq,
+                            sym, is_fno, "SHORT", _ep_tlq, _sl_tlq, _tgt_tlq, vr,
+                            _of_ctx_tlq, _reason_tlq, "ANGEL_1M_EXACT", now_iso,
+                        )
+                        _call_tlq["rvol_basis"] = "bars20"
+                        _call_tlq["bar_time"] = t
+                        _call_tlq["wick_pct"] = round(hi_w * 100.0, 1)
+                        _emit(_call_tlq)
+                    else:
+                        rejected.add((sid_tlq, sym, t))
+            # ---- SSRN Volume Climax + Rally Exhaustion (3x RVOL · >=2 prior green 15m bars · 65%W · 0.25 ATR · 1.50R) ----
+            # 998 NSE, 138d: n=77 (0.56/d), WR 61.0% [49.9-71.2], PF 1.75 (TR 2.25 / OOS 1.53), DD 4.4R, +16.5R
+            sid_sce = "intraday_15m_ssrn_climax_exhaust"
+            if (pdh_fresh and t >= "09:30" and end_v <= 11 * 60 + 30
+                    and not _mkt_bull_day and _not_strong_leader
+                    and 3.0 <= vr <= 20.0 and 0 <= now_min - end_v <= 6
+                    and h > pdh and c < pdh and hi_w >= 0.65 and (h - pdh) >= 0.25 * atr
+                    and not (sid_sce in RETIRED_STRATEGY_IDS or (today_str, sid_sce, sym) in existing_keys
+                             or (sid_sce, sym, t) in rejected)):
+                _bm_cur = int(t[:2]) * 60 + int(t[3:5])
+                _p1_k = f"{(_bm_cur - 15) // 60:02d}:{(_bm_cur - 15) % 60:02d}"
+                _p2_k = f"{(_bm_cur - 30) // 60:02d}:{(_bm_cur - 30) % 60:02d}"
+                _b1_sce = rows.get(_p1_k)
+                _b2_sce = rows.get(_p2_k)
+                _two_greens = (
+                    isinstance(_b1_sce, (list, tuple)) and len(_b1_sce) >= 4 and float(_b1_sce[3]) > float(_b1_sce[0])
+                    and isinstance(_b2_sce, (list, tuple)) and len(_b2_sce) >= 4 and float(_b2_sce[3]) > float(_b2_sce[0])
+                )
+                if _two_greens:
+                    _conf_sce = None
+                    for _lbl_sce in sorted(m1):
+                        _vv_sce = m1[_lbl_sce]
+                        if not isinstance(_vv_sce, list) or len(_vv_sce) < 5 or _lbl_sce >= hhmm:
+                            continue
+                        _lm_sce = int(_lbl_sce[:2]) * 60 + int(_lbl_sce[3:5])
+                        if end_v <= _lm_sce <= end_v + 1:
+                            _o_s1, _c_s1 = float(_vv_sce[0]), float(_vv_sce[3])
+                            if _c_s1 < _o_s1 and _c_s1 < pdh:
+                                _conf_sce = (_lbl_sce, _c_s1)
+                                break
+                    if _conf_sce is None:
+                        if now_min > end_v + 2:
+                            rejected.add((sid_sce, sym, t))
+                    else:
+                        _lbl_csce, _ep_sce = _conf_sce
+                        _ep_sce = round(_ep_sce, 2)
+                        _sl_sce = round(h + 0.5 * atr, 2)
+                        _rp_sce = ((_sl_sce - _ep_sce) / _ep_sce) if _ep_sce > 0 else 0.0
+                        if _sl_sce > _ep_sce and 0.005 <= _rp_sce <= 0.035:
+                            _dist_sce = max(1.5 * (_sl_sce - _ep_sce), _ep_sce * 0.008)
+                            _tgt_sce = round(_ep_sce - _dist_sce, 2)
+                            _of_ctx_sce = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
+                            _reason_sce = (
+                                f"SSRN CLIMAX EXHAUSTION SHORT PDH {pdh:.2f} (2G prior, Wick {hi_w * 100:.0f}%, "
+                                f"Pierce {(h - pdh) / atr:.2f}ATR) | RVOL {vr:.1f}x | "
+                                f"Breadth {_mkt_up_pct:.0f}%UP | PrevDay {_prior_day_ret_pct:+.2f}% | "
+                                f"1m confirm {_lbl_csce} | 0.5 ATR SL, 1.50R Target | exit 15:25"
+                            )
+                            _call_sce = _build_sweep_call(
+                                sid_sce, "SSRN Climax Exhaustion (3xRVOL · 2G · 1.5R)", today_str, _lbl_csce,
+                                sym, is_fno, "SHORT", _ep_sce, _sl_sce, _tgt_sce, vr,
+                                _of_ctx_sce, _reason_sce, "ANGEL_1M_EXACT", now_iso,
+                            )
+                            _call_sce["rvol_basis"] = "bars20"
+                            _call_sce["bar_time"] = t
+                            _call_sce["wick_pct"] = round(hi_w * 100.0, 1)
+                            _call_sce["pierce_atr"] = round((h - pdh) / atr, 2)
+                            _emit(_call_sce)
+                        else:
+                            rejected.add((sid_sce, sym, t))
+            # ---- Pure Liquidity Sweep (70% Wick · 2.0x RVOL · Morning 09:30-11:30 · Breadth<=55% · PriorDay<=+1.5%) ----
+            # 1,006 NSE, 138d: n=355 (2.57/d), WR 54.9%, PF 1.54, OOS PF 1.52, OOS E(R) +0.187, Avg +Rs260/trade
+            sid_pls = "intraday_15m_pure_liq_sweep"
+            sid_gu = "intraday_15m_pure_gapup_sweep"
+            _want_pls = not (sid_pls in RETIRED_STRATEGY_IDS or (today_str, sid_pls, sym) in existing_keys
+                             or (sid_pls, sym, t) in rejected)
+            _want_gu = _is_gap_up and not (sid_gu in RETIRED_STRATEGY_IDS or (today_str, sid_gu, sym) in existing_keys
+                                           or (sid_gu, sym, t) in rejected)
+            if (pdh_fresh and t >= "09:30" and end_v <= 11 * 60 + 30
+                    and not _mkt_bull_day and _not_strong_leader
+                    and vr >= 2.0 and 0 <= now_min - end_v <= 6
+                    and h > pdh and c < pdh and hi_w >= 0.70 and (h - pdh) >= 0.15 * atr
+                    and (_want_pls or _want_gu)):
+                conf_pls = None
+                for _lbl_pls in sorted(m1):
+                    _vv_pls = m1[_lbl_pls]
+                    if not isinstance(_vv_pls, list) or len(_vv_pls) < 5 or _lbl_pls >= hhmm:
+                        continue
+                    _lm_pls = int(_lbl_pls[:2]) * 60 + int(_lbl_pls[3:5])
+                    if end_v <= _lm_pls <= end_v + 1:
+                        _o_p1, _c_p1 = float(_vv_pls[0]), float(_vv_pls[3])
+                        if _c_p1 < _o_p1 and _c_p1 < pdh:
+                            conf_pls = (_lbl_pls, _c_p1)
+                            break
+                if conf_pls is None:
+                    if now_min > end_v + 2:
+                        rejected.add((sid_pls, sym, t))
+                else:
+                    _lbl_cpls, _ep_pls = conf_pls
+                    _ep_pls = round(_ep_pls, 2)
+                    _vr_pls = _verify_angel_bar_sweep(
+                        sym, today_str, t, 15, "SHORT", pdh, 0.0, 0.70, False,
+                        m1_fallback=m1, quote_bar=rows.get(t), allow_doji_near=False)
+                    if _vr_pls is None:
+                        if _exact_df_fresh(sym, today_str) is not None:
+                            rejected.add((sid_pls, sym, t))
+                    else:
+                        _vo_pls, _h_pls, _l_pls, _c_pls, _v_plsb, _w_pls = _vr_pls
+                        if (_h_pls - pdh) < 0.15 * atr:
+                            rejected.add((sid_pls, sym, t))
+                        else:
+                            _sl_pls = round(_h_pls + 0.5 * atr, 2)
+                            _rp_pls = abs(_sl_pls - _ep_pls) / _ep_pls if _ep_pls > 0 else 0.0
+                            if not (0.005 <= _rp_pls <= 0.035) or _sl_pls <= _ep_pls:
+                                rejected.add((sid_pls, sym, t))
+                            else:
+                                _dist_pls = max(2.0 * abs(_sl_pls - _ep_pls), _ep_pls * 0.008)
+                                _tgt_pls = round(_ep_pls - _dist_pls, 2)
+                                _of_ctx_pls = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
+                                _reason_pls = (
+                                    f"PURE SWEEP SHORT Fresh PDH {pdh:.2f} (Wick {_w_pls * 100:.0f}%, "
+                                    f"Pierce {(_h_pls - pdh) / atr:.2f}ATR) | RVOL {vr:.1f}x | "
+                                    f"Breadth {_mkt_up_pct:.0f}%UP | PrevDay {_prior_day_ret_pct:+.2f}% | "
+                                    f"1m confirm {_lbl_cpls} | 0.5 ATR SL, 2.0R Target | exit 15:25"
+                                )
+                                if _want_pls:
+                                    _call_pls = _build_sweep_call(
+                                        sid_pls, "Pure Liquidity Sweep (70%W · 2xRVOL)", today_str, _lbl_cpls,
+                                        sym, is_fno, "SHORT", _ep_pls, _sl_pls, _tgt_pls, vr,
+                                        _of_ctx_pls, _reason_pls, "ANGEL_1M_EXACT", now_iso,
+                                    )
+                                    _call_pls["rvol_basis"] = "bars20"
+                                    _call_pls["bar_time"] = t
+                                    _call_pls["wick_pct"] = round(_w_pls * 100.0, 1)
+                                    _call_pls["pierce_atr"] = round((_h_pls - pdh) / atr, 2)
+                                    _emit(_call_pls)
+                                # ---- S6: Pure + Gap-Up Fade (Open > Prior Close, 2.0R) ----
+                                if _want_gu:
+                                    _gap_pct = ((_day_open - _prior_day_close) / _prior_day_close * 100.0) if _prior_day_close > 0 else 0.0
+                                    _reason_gu = (
+                                        f"PURE+GAP-UP FADE SHORT (+{_gap_pct:.2f}% gap) Fresh PDH {pdh:.2f} "
+                                        f"(Wick {_w_pls * 100:.0f}%, Pierce {(_h_pls - pdh) / atr:.2f}ATR) | "
+                                        f"RVOL {vr:.1f}x | Breadth {_mkt_up_pct:.0f}%UP | "
+                                        f"PrevDay {_prior_day_ret_pct:+.2f}% | 1m confirm {_lbl_cpls} | "
+                                        f"0.5 ATR SL, 2.0R Target | exit 15:25"
+                                    )
+                                    _call_gu = _build_sweep_call(
+                                        sid_gu, "Pure + Gap-Up Fade (70%W · 2xRVOL · 2.0R)", today_str, _lbl_cpls,
+                                        sym, is_fno, "SHORT", _ep_pls, _sl_pls, _tgt_pls, vr,
+                                        _of_ctx_pls, _reason_gu, "ANGEL_1M_EXACT", now_iso,
+                                    )
+                                    _call_gu["rvol_basis"] = "bars20"
+                                    _call_gu["bar_time"] = t
+                                    _call_gu["wick_pct"] = round(_w_pls * 100.0, 1)
+                                    _call_gu["pierce_atr"] = round((_h_pls - pdh) / atr, 2)
+                                    _emit(_call_gu)
+            # ---- EQH 10D Unbroken (70% Wick · 1.5x RVOL · Morning 09:30-11:30 · Breadth<=55% · PriorDay<=+1.5%) ----
+            sid_e10 = "intraday_eqh_10d_unbroken_sweep"
+            if (eqh_10d > 0 and (_prior_hi_t <= 0 or _prior_hi_t < eqh_10d)
+                    and t >= "09:30" and end_v <= 11 * 60 + 30
+                    and not _mkt_bull_day and _not_strong_leader
+                    and vr >= 1.5 and 0 <= now_min - end_v <= 6
+                    and h > eqh_10d and c < eqh_10d and hi_w >= 0.70 and (h - eqh_10d) >= 0.15 * atr
+                    and not (sid_e10 in RETIRED_STRATEGY_IDS or (today_str, sid_e10, sym) in existing_keys
+                             or (sid_e10, sym, t) in rejected)):
+                conf_e10 = None
+                for _lbl_e10 in sorted(m1):
+                    _vv_e10 = m1[_lbl_e10]
+                    if not isinstance(_vv_e10, list) or len(_vv_e10) < 5 or _lbl_e10 >= hhmm:
+                        continue
+                    _lm_e10 = int(_lbl_e10[:2]) * 60 + int(_lbl_e10[3:5])
+                    if end_v <= _lm_e10 <= end_v + 1:
+                        _o_e1, _c_e1 = float(_vv_e10[0]), float(_vv_e10[3])
+                        if _c_e1 < _o_e1 and _c_e1 < eqh_10d:
+                            conf_e10 = (_lbl_e10, _c_e1)
+                            break
+                if conf_e10 is None:
+                    if now_min > end_v + 2:
+                        rejected.add((sid_e10, sym, t))
+                else:
+                    _lbl_ce10, _ep_e10 = conf_e10
+                    _ep_e10 = round(_ep_e10, 2)
+                    _vr_e10 = _verify_angel_bar_sweep(
+                        sym, today_str, t, 15, "SHORT", eqh_10d, 0.0, 0.70, False,
+                        m1_fallback=m1, quote_bar=rows.get(t), allow_doji_near=False)
+                    if _vr_e10 is None:
+                        if _exact_df_fresh(sym, today_str) is not None:
+                            rejected.add((sid_e10, sym, t))
+                    else:
+                        _vo_e10, _h_e10, _l_e10, _c_e10, _v_e10b, _w_e10 = _vr_e10
+                        if (_h_e10 - eqh_10d) < 0.15 * atr:
+                            rejected.add((sid_e10, sym, t))
+                        else:
+                            _sl_e10 = round(_h_e10 + 0.5 * atr, 2)
+                            _rp_e10 = abs(_sl_e10 - _ep_e10) / _ep_e10 if _ep_e10 > 0 else 0.0
+                            if not (0.005 <= _rp_e10 <= 0.035) or _sl_e10 <= _ep_e10:
+                                rejected.add((sid_e10, sym, t))
+                            else:
+                                _dist_e10 = max(1.5 * abs(_sl_e10 - _ep_e10), _ep_e10 * 0.008)
+                                _tgt_e10 = round(_ep_e10 - _dist_e10, 2)
+                                _of_ctx_e10 = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
+                                _reason_e10 = (
+                                    f"EQH 10D UNBROKEN SHORT Swept {eqh_10d:.2f} (Wick {_w_e10 * 100:.0f}%, "
+                                    f"Pierce {(_h_e10 - eqh_10d) / atr:.2f}ATR) | RVOL {vr:.1f}x | "
+                                    f"Breadth {_mkt_up_pct:.0f}%UP | PrevDay {_prior_day_ret_pct:+.2f}% | "
+                                    f"1m confirm {_lbl_ce10} | 0.5 ATR SL, 1.5R Target | exit 15:25"
+                                )
+                                _call_e10 = _build_sweep_call(
+                                    sid_e10, "EQH 10D Unbroken (70%W · 1.5xRVOL)", today_str, _lbl_ce10,
+                                    sym, is_fno, "SHORT", _ep_e10, _sl_e10, _tgt_e10, vr,
+                                    _of_ctx_e10, _reason_e10, "ANGEL_1M_EXACT", now_iso,
+                                )
+                                _call_e10["rvol_basis"] = "bars20"
+                                _call_e10["bar_time"] = t
+                                _call_e10["wick_pct"] = round(_w_e10 * 100.0, 1)
+                                _call_e10["pierce_atr"] = round((_h_e10 - eqh_10d) / atr, 2)
+                                _emit(_call_e10)
+            # ---- PDH+ORB Double-Sweep (09:30-10:00 w>=60% PF 1.38/OOS 1.38 | 10:00-11:30 w>=70% PF 1.35/OOS 1.52) ----
+            if (pdh > 0 and orb_hi > 0 and abs(pdh - orb_hi) / pdh <= 0.008
+                    and not _mkt_bull_day and _not_strong_leader
+                    and vr >= 1.5 and 0 <= now_min - end_v <= 6):
+                _ds_hi = max(pdh, orb_hi)
+                _ds_lo = min(pdh, orb_hi)
+                if h > _ds_hi and c < _ds_lo:
+                    for _sid_ds, _name_ds, _t_lo, _t_hi, _min_w_ds in (
+                        ("intraday_pdh_orb_ds_0930", "PDH+ORB Double-Sweep (09:30–10:00)", "09:30", "09:59", 0.60),
+                        ("intraday_pdh_orb_ds_1000", "PDH+ORB Double-Sweep (10:00–11:30)", "10:00", "11:30", 0.70),
+                    ):
+                        if not (_t_lo <= t <= _t_hi) or hi_w < _min_w_ds:
+                            continue
+                        if _sid_ds in RETIRED_STRATEGY_IDS or (today_str, _sid_ds, sym) in existing_keys or (_sid_ds, sym, t) in rejected:
+                            continue
+                        _conf_ds = None
+                        for _lbl_ds in sorted(m1):
+                            _vv_ds = m1[_lbl_ds]
+                            if not isinstance(_vv_ds, list) or len(_vv_ds) < 5 or _lbl_ds >= hhmm:
+                                continue
+                            _lm_ds = int(_lbl_ds[:2]) * 60 + int(_lbl_ds[3:5])
+                            if end_v <= _lm_ds <= end_v + 1:
+                                _o_d1, _c_d1 = float(_vv_ds[0]), float(_vv_ds[3])
+                                if _c_d1 < _o_d1 and _c_d1 < _ds_lo:
+                                    _conf_ds = (_lbl_ds, _c_d1)
+                                    break
+                        if _conf_ds is None:
+                            if now_min > end_v + 2:
+                                rejected.add((_sid_ds, sym, t))
+                            continue
+                        _lbl_cds, _ep_ds = _conf_ds
+                        _ep_ds = round(_ep_ds, 2)
+                        _sl_ds = round(h + 0.5 * atr, 2)
+                        _rp_ds = abs(_sl_ds - _ep_ds) / _ep_ds if _ep_ds > 0 else 0.0
+                        if not (0.005 <= _rp_ds <= 0.035) or _sl_ds <= _ep_ds:
+                            rejected.add((_sid_ds, sym, t))
+                            continue
+                        _r_tgt_ds = 1.75 if _sid_ds == "intraday_pdh_orb_ds_0930" else 1.00
+                        _dist_ds = max(_r_tgt_ds * abs(_sl_ds - _ep_ds), _ep_ds * 0.008)
+                        _tgt_ds = round(_ep_ds - _dist_ds, 2)
+                        _of_ctx_ds = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
+                        _gap_ds = abs(pdh - orb_hi) / pdh * 100.0
+                        _reason_ds = (
+                            f"PDH+ORB DOUBLE-SWEEP SHORT PDH {pdh:.2f} & ORB {orb_hi:.2f} (Gap {_gap_ds:.2f}%, "
+                            f"Wick {hi_w * 100:.0f}%) | RVOL {vr:.1f}x | Breadth {_mkt_up_pct:.0f}%UP | "
+                            f"PrevDay {_prior_day_ret_pct:+.2f}% | 1m confirm {_lbl_cds} | 0.5 ATR SL, {_r_tgt_ds:.2f}R Target | exit 15:25"
+                        )
+                        _call_ds = _build_sweep_call(
+                            _sid_ds, _name_ds, today_str, _lbl_cds, sym, is_fno, "SHORT",
+                            _ep_ds, _sl_ds, _tgt_ds, vr, _of_ctx_ds, _reason_ds, "ANGEL_1M_EXACT", now_iso,
+                        )
+                        _call_ds["rvol_basis"] = "bars20"
+                        _call_ds["bar_time"] = t
+                        _call_ds["wick_pct"] = round(hi_w * 100.0, 1)
+                        _emit(_call_ds)
+            # ---- C4 Balanced Confluence: Fresh PDH + Close < VWAP + Wick >= 70% + Pierce >= 0.15 ATR + 5mD <= -10% + 0.5 ATR SL, 0.75R Target, NO BE ----
+            sid_c4 = "intraday_15m_c4_pdh_vwap"
+            sid_c3 = "intraday_15m_c3_pdh_vwap_d10"
+            sid_c5 = "intraday_15m_c5_pdh_red_vwap"
+            sid_c7 = "intraday_15m_c7_pdh_h3_vwap"
+            sid_of2 = "intraday_of2_pdh_vah_vwap"
+            sid_smc5 = "intraday_15m_smc5_pdh_cvd"
+            _c4_family = (sid_c4, sid_c3, sid_c5, sid_c7, sid_of2, sid_smc5)
+            _vw_c4 = float(_vwap15.get(t) or 0.0)
+            if (pdh_fresh and t >= "09:30" and end_v <= 14 * 60 + 45 and vr >= req_vr and 0 <= now_min - end_v <= 6
+                    and h > pdh and c < pdh and hi_w >= 0.70 and (h - pdh) >= 0.15 * atr
+                    and _vw_c4 > 0 and c < _vw_c4
+                    and any(_s not in RETIRED_STRATEGY_IDS and (today_str, _s, sym) not in existing_keys
+                            and (_s, sym, t) not in rejected for _s in _c4_family)):
+                conf_c4 = None
+                for _lbl_c4 in sorted(m1):
+                    _vv_c4 = m1[_lbl_c4]
+                    if not isinstance(_vv_c4, list) or len(_vv_c4) < 5 or _lbl_c4 >= hhmm:
+                        continue
+                    _lm_c4 = int(_lbl_c4[:2]) * 60 + int(_lbl_c4[3:5])
+                    if end_v <= _lm_c4 <= end_v + 1:
+                        _o_c41, _c_c41 = float(_vv_c4[0]), float(_vv_c4[3])
+                        if _c_c41 < _o_c41 and _c_c41 < pdh:
+                            conf_c4 = (_lbl_c4, _c_c41)
+                            break
+                if conf_c4 is None:
+                    if now_min > end_v + 2:
+                        for _s in _c4_family:
+                            rejected.add((_s, sym, t))
+                else:
+                    _lbl_cc4, _ep_c4 = conf_c4
+                    _ep_c4 = round(_ep_c4, 2)
+                    _of_ctx_c4 = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
+                    _m5_c4 = _of_ctx_c4.get("m5_footprints") or [{}]
+                    _d5_c4 = float(_m5_c4[-1].get("delta_pct") or 0.0)
+                    if _d5_c4 > -10.0:
+                        for _s in _c4_family:
+                            rejected.add((_s, sym, t))
+                    else:
+                        _vr_c4 = _verify_angel_bar_sweep(
+                            sym, today_str, t, 15, "SHORT", pdh, 0.0, 0.70, False,
+                            m1_fallback=m1, quote_bar=rows.get(t), allow_doji_near=False)
+                        if _vr_c4 is None:
+                            if _exact_df_fresh(sym, today_str) is not None:
+                                for _s in _c4_family:
+                                    rejected.add((_s, sym, t))
+                        else:
+                            _vo_c4, _h_c4, _l_c4, _c_c4, _v_c4b, _w_c4 = _vr_c4
+                            _sl_c4 = round(_h_c4 + 0.5 * atr, 2)
+                            _rp_c4 = abs(_sl_c4 - _ep_c4) / _ep_c4 if _ep_c4 > 0 else 0.0
+                            if not (0.003 <= _rp_c4 <= 0.035) or _sl_c4 <= _ep_c4:
+                                for _s in _c4_family:
+                                    rejected.add((_s, sym, t))
+                            else:
+                                _dist_c4 = max(0.75 * abs(_sl_c4 - _ep_c4), _ep_c4 * 0.005)
+                                _tgt_c4 = round(_ep_c4 - _dist_c4, 2)
+                                _p_vah = float(ectx.get("p_vah") or 0.0)
+                                _prev_avg_v = float(ectx.get("prev_day_avg_v") or 0.0)
+                                _pd_vr = (_v_c4b / _prev_avg_v) if _prev_avg_v > 0 else 0.0
+                                _f_pdr = _pd_vr >= 2.0
+                                _f_red = bool(_prior_red)
+                                _f_h3 = bool(h3_max > 0 and _h_c4 > h3_max and _c_c4 < h3_max)
+                                _common_txt = (f"Swept PDH {pdh:.2f} (Wick {_w_c4 * 100:.0f}%, <VWAP {_vw_c4:.2f}) | "
+                                               f"RVOL {vr:.1f}x | 5mD {_d5_c4:+.0f}% | 1m confirm {_lbl_cc4} | "
+                                               f"0.5 ATR SL, 0.75R Target, NO BE | exit 15:25")
+
+                                def _emit_combo(_sid, _name, _reason, _tgt, _no_be=True):
+                                    if (_sid in RETIRED_STRATEGY_IDS or (today_str, _sid, sym) in existing_keys
+                                            or (_sid, sym, t) in rejected):
+                                        return
+                                    _cc = _build_sweep_call(
+                                        _sid, _name, today_str, _lbl_cc4, sym, is_fno, "SHORT",
+                                        _ep_c4, _sl_c4, _tgt, vr, _of_ctx_c4, _reason, "ANGEL_1M_EXACT", now_iso,
+                                    )
+                                    _cc["rvol_basis"] = "bars20"
+                                    _cc["bar_time"] = t
+                                    _cc["no_be"] = bool(_no_be)
+                                    _emit(_cc)
+                                    existing_keys.add((today_str, _sid, sym))
+
+                                # C3: PDH + <VWAP + 5mD <= -10% (base confluence, no PDRVOL filter)
+                                _emit_combo(sid_c3, "C3: PDH + <VWAP + 5mD", f"C3 SHORT {_common_txt}", _tgt_c4)
+                                # C4: C3 + prior-day RVOL >= 2.0x (PDRVOL)
+                                if _f_pdr:
+                                    _emit_combo(sid_c4, "C4: PDH + <VWAP Confluence (0.75R)",
+                                                f"C4 Confluence SHORT {_common_txt} | PDRVOL {_pd_vr:.1f}x", _tgt_c4)
+                                    if _f_red:
+                                        _emit_combo(sid_c5, "C5: C4 + Prior Red (0.75R)",
+                                                    f"C5 SHORT {_common_txt} | PDRVOL {_pd_vr:.1f}x | PriorRed", _tgt_c4)
+                                    if _f_h3:
+                                        _emit_combo(sid_c7, "C7: C4 + 3D High (0.75R)",
+                                                    f"C7 SHORT {_common_txt} | PDRVOL {_pd_vr:.1f}x | 3D High {h3_max:.2f}", _tgt_c4)
+                                    if _p_vah > 0 and pdh >= _p_vah:
+                                        _tgt_of2 = round(_ep_c4 - max(1.0 * abs(_sl_c4 - _ep_c4), _ep_c4 * 0.005), 2)
+                                        _emit_combo(sid_of2, "OF2: PDH > VAH + <VWAP (1R)",
+                                                    f"OF2 SHORT Swept PDH {pdh:.2f} (>= VAH {_p_vah:.2f}, <VWAP {_vw_c4:.2f}, Wick {_w_c4 * 100:.0f}%) | "
+                                                    f"RVOL {vr:.1f}x | PDRVOL {_pd_vr:.1f}x | 5mD {_d5_c4:+.0f}% | 1m confirm {_lbl_cc4} | "
+                                                    f"0.5 ATR SL, 1.0R Target, NO BE | exit 15:25", _tgt_of2)
+                                # ---- SMC5 A+ Sniper: Same C4 setup + Session CVD < 0 (340d: PF 1.86, IS 1.58, OOS 2.22, SL 18.8%, Avg +0.358%) ----
+                                if not (sid_smc5 in RETIRED_STRATEGY_IDS or (today_str, sid_smc5, sym) in existing_keys):
+                                    if _of_ctx_c4.get("orderflow_source") == "LIVE_ORDERFLOW_DELTA" and _of_ctx_c4.get("session_cvd") is not None:
+                                        _cvd_sess_val = float(_of_ctx_c4["session_cvd"])
+                                    else:
+                                        _cvd_sess_val = 0.0
+                                        _end_lbl_s5 = f"{end_v // 60:02d}:{end_v % 60:02d}"
+                                        for _mk, _mv in sorted(m1.items()):
+                                            if _mk < _end_lbl_s5 and isinstance(_mv, list) and len(_mv) >= 5:
+                                                _mo, _mc, _mvol = float(_mv[0]), float(_mv[3]), float(_mv[4] or 0.0)
+                                                _cvd_sess_val += _mvol if _mc > _mo else (-_mvol if _mc < _mo else 0.0)
+                                    if _cvd_sess_val < 0:
+                                        _dist_s5 = max(1.5 * abs(_sl_c4 - _ep_c4), _ep_c4 * 0.005)
+                                        _tgt_s5 = round(_ep_c4 - _dist_s5, 2)
+                                        _reason_s5 = (
+                                            f"SMC5 A+ SHORT Swept PDH {pdh:.2f} | CVD {int(_cvd_sess_val):,} (<0) | "
+                                            f"<VWAP {_vw_c4:.2f} | Wick {_w_c4 * 100:.0f}% | 5mD {_d5_c4:+.0f}% | "
+                                            f"0.5 ATR SL, 1.5R Target, NO BE (PF 1.86 / OOS 2.22)"
+                                        )
+                                        _call_s5 = _build_sweep_call(
+                                            sid_smc5, "SMC5: PDH + CVD<0 + <VWAP (1.5R)", today_str, _lbl_cc4, sym, is_fno, "SHORT",
+                                            _ep_c4, _sl_c4, _tgt_s5, vr, _of_ctx_c4, _reason_s5, "ANGEL_1M_EXACT", now_iso,
+                                        )
+                                        _call_s5["rvol_basis"] = "bars20"
+                                        _call_s5["bar_time"] = t
+                                        _call_s5["no_be"] = True
+                                        _emit(_call_s5)
+            # ---- SSRN HTF Prior-Day Red PDH Sweep (15m, Wick >= 70%, 5m Delta <= -10%, 0.5 ATR SL, 2.0R) ----
+            sid_pr = "intraday_15m_pdh_red_sweep"
+            if (_prior_red and t >= "09:30" and end_v <= 14 * 60 + 45 and vr >= req_vr and 0 <= now_min - end_v <= 6
+                    and pdh > 0 and h > pdh and c < pdh and hi_w >= 0.70
+                    and not (sid_pr in RETIRED_STRATEGY_IDS or (today_str, sid_pr, sym) in existing_keys
+                             or (sid_pr, sym, t) in rejected)):
+                conf_pr = None
+                for _lbl_pr in sorted(m1):
+                    _vv_pr = m1[_lbl_pr]
+                    if not isinstance(_vv_pr, list) or len(_vv_pr) < 5 or _lbl_pr >= hhmm:
+                        continue
+                    _lm_pr = int(_lbl_pr[:2]) * 60 + int(_lbl_pr[3:5])
+                    if end_v <= _lm_pr <= end_v + 1:
+                        _o_pr1, _c_pr1 = float(_vv_pr[0]), float(_vv_pr[3])
+                        if _c_pr1 < _o_pr1 and _c_pr1 < pdh:
+                            conf_pr = (_lbl_pr, _c_pr1)
+                            break
+                if conf_pr is None:
+                    if now_min > end_v + 2:
+                        rejected.add((sid_pr, sym, t))
+                else:
+                    _lbl_cpr, _ep_pr = conf_pr
+                    _ep_pr = round(_ep_pr, 2)
+                    _of_ctx_pr = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
+                    _m5_pr = _of_ctx_pr.get("m5_footprints") or [{}]
+                    _d5_pr = float(_m5_pr[-1].get("delta_pct") or 0.0)
+                    if _d5_pr > -15.0:
+                        rejected.add((sid_pr, sym, t))
+                    else:
+                        _vr_pr = _verify_angel_bar_sweep(
+                            sym, today_str, t, 15, "SHORT", pdh, 0.0, 0.70, False,
+                            m1_fallback=m1, quote_bar=rows.get(t), allow_doji_near=False)
+                        if _vr_pr is None:
+                            rejected.add((sid_pr, sym, t))
+                        else:
+                            _vo_pr, _h_pr, _l_pr, _c_pr, _v_prb, _w_pr = _vr_pr
+                            _sl_pr = round(_h_pr + 0.5 * atr, 2)
+                            _rp_pr = abs(_sl_pr - _ep_pr) / _ep_pr if _ep_pr > 0 else 0.0
+                            if not (0.010 <= _rp_pr <= 0.030) or _sl_pr <= _ep_pr:
+                                rejected.add((sid_pr, sym, t))
+                            else:
+                                _dist_pr = max(2.0 * abs(_sl_pr - _ep_pr), _ep_pr * 0.010)
+                                _tgt_pr = round(_ep_pr - _dist_pr, 2)
+                                _reason_pr = (
+                                    f"SSRN PRIOR-DAY RED PDH SHORT Swept PDH {pdh:.2f} (Wick {_w_pr * 100:.0f}%) | "
+                                    f"RVOL {vr:.1f}x | 5mD {_d5_pr:+.0f}% | 1m confirm {_lbl_cpr} | "
+                                    f"0.5 ATR SL, 2.0R Target | exit 15:25"
+                                )
+                                _call_pr = _build_sweep_call(
+                                    sid_pr, "SSRN Prior-Day Red PDH Sweep (2.0R)", today_str, _lbl_cpr, sym, is_fno, "SHORT",
+                                    _ep_pr, _sl_pr, _tgt_pr, vr, _of_ctx_pr, _reason_pr, "ANGEL_1M_EXACT", now_iso,
+                                )
+                                _call_pr["rvol_basis"] = "bars20"
+                                _call_pr["bar_time"] = t
+                                _emit(_call_pr)
+            # ---- SSRN Delta-Flip PDH Sweep (15m, prev 15mD >= +20% -> last 5mD <= -15%, Wick >= 70%, 0.5 ATR SL, 2.0R) ----
+            sid_df = "intraday_15m_ssrn_delta_flip_pdh"
+            if (t >= "09:30" and end_v <= 14 * 60 + 45 and vr >= req_vr and 0 <= now_min - end_v <= 6
+                    and pdh > 0 and h > pdh and c < pdh and hi_w >= 0.70
+                    and not (sid_df in RETIRED_STRATEGY_IDS or (today_str, sid_df, sym) in existing_keys
+                             or (sid_df, sym, t) in rejected)):
+                conf_df = None
+                for _lbl_df in sorted(m1):
+                    _vv_df = m1[_lbl_df]
+                    if not isinstance(_vv_df, list) or len(_vv_df) < 5 or _lbl_df >= hhmm:
+                        continue
+                    _lm_df = int(_lbl_df[:2]) * 60 + int(_lbl_df[3:5])
+                    if end_v <= _lm_df <= end_v + 1:
+                        _o_df1, _c_df1 = float(_vv_df[0]), float(_vv_df[3])
+                        if _c_df1 < _o_df1 and _c_df1 < pdh:
+                            conf_df = (_lbl_df, _c_df1)
+                            break
+                if conf_df is None:
+                    if now_min > end_v + 2:
+                        rejected.add((sid_df, sym, t))
+                else:
+                    _lbl_cdf, _ep_df = conf_df
+                    _ep_df = round(_ep_df, 2)
+                    _of_ctx_df = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
+                    _prev_d_df = float(_of_ctx_df.get("prev_delta") or 0.0)
+                    _m5_df = _of_ctx_df.get("m5_footprints") or [{}]
+                    _d5_df = float(_m5_df[-1].get("delta_pct") or 0.0)
+                    if not (_prev_d_df >= 20.0 and _d5_df <= -15.0):
+                        rejected.add((sid_df, sym, t))
+                    else:
+                        _vr_df = _verify_angel_bar_sweep(
+                            sym, today_str, t, 15, "SHORT", pdh, 0.0, 0.70, False,
+                            m1_fallback=m1, quote_bar=rows.get(t), allow_doji_near=False)
+                        if _vr_df is None:
+                            rejected.add((sid_df, sym, t))
+                        else:
+                            _vo_df, _h_df, _l_df, _c_df, _v_dfb, _w_df = _vr_df
+                            _sl_df = round(_h_df + 0.5 * atr, 2)
+                            _rp_df = abs(_sl_df - _ep_df) / _ep_df if _ep_df > 0 else 0.0
+                            if not (0.010 <= _rp_df <= 0.030) or _sl_df <= _ep_df:
+                                rejected.add((sid_df, sym, t))
+                            else:
+                                _dist_df = max(2.0 * abs(_sl_df - _ep_df), _ep_df * 0.010)
+                                _tgt_df = round(_ep_df - _dist_df, 2)
+                                _reason_df = (
+                                    f"SSRN DELTA-FLIP PDH SHORT Swept PDH {pdh:.2f} (Wick {_w_df * 100:.0f}%) | "
+                                    f"Flip {_prev_d_df:+.0f}% -> {_d5_df:+.0f}% | RVOL {vr:.1f}x | 1m confirm {_lbl_cdf} | "
+                                    f"0.5 ATR SL, 2.0R Target | exit 15:25"
+                                )
+                                _call_df = _build_sweep_call(
+                                    sid_df, "SSRN Delta-Flip PDH Sweep (2.0R)", today_str, _lbl_cdf, sym, is_fno, "SHORT",
+                                    _ep_df, _sl_df, _tgt_df, vr, _of_ctx_df, _reason_df, "ANGEL_1M_EXACT", now_iso,
+                                )
+                                _call_df["rvol_basis"] = "bars20"
+                                _call_df["bar_time"] = t
+                                _emit(_call_df)
             # ---- Liquidity Sweep V8 (15m Confluence: PDH & 15m ORB High within 0.8%, Wick >= 70%, 5m Delta <= -10%, 2.0R) ----
             sid_v8 = "intraday_15m_sweep_v8"
-            if (t >= "09:30" and end_v <= 14 * 60 + 45 and vr >= req_vr and 0 <= now_min - end_v <= 3
+            if (t >= "09:45" and end_v <= 14 * 60 + 45 and vr >= req_vr and 0 <= now_min - end_v <= 6
                     and pdh > 0 and orb_hi > 0 and abs(pdh - orb_hi) / pdh <= 0.008
                     and not (sid_v8 in RETIRED_STRATEGY_IDS or (today_str, sid_v8, sym) in existing_keys
                              or (sid_v8, sym, t) in rejected)):
                 _z_lo = min(pdh, orb_hi)
                 _z_hi = max(pdh, orb_hi)
-                if h > _z_lo and c < _z_lo and hi_w >= 0.70:
+                if _is_top_sweep_or_doji(o, h, l, c, _z_lo, 0.70):
                     conf_v8 = None
                     for _lbl8 in sorted(m1):
                         _vv8 = m1[_lbl8]
@@ -2445,21 +4405,22 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                     else:
                         _lbl_c8, _ep8 = conf_v8
                         _ep8 = round(_ep8, 2)
-                        _of_ctx8 = _quote_of_ctx(m1, t, sym)
+                        _of_ctx8 = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
                         _m5_8 = _of_ctx8.get("m5_footprints") or [{}]
                         _d5_8 = float(_m5_8[-1].get("delta_pct") or 0.0)
                         if _d5_8 > -10.0:
                             rejected.add((sid_v8, sym, t))
                         else:
                             _vr8 = _verify_angel_bar_sweep(
-                                sym, today_str, t, 15, "SHORT", _z_lo, 0.0, 0.70, False, m1_fallback=m1)
+                                sym, today_str, t, 15, "SHORT", _z_lo, 0.0, 0.70, False,
+                                m1_fallback=m1, quote_bar=rows.get(t), allow_doji_near=True)
                             if _vr8 is None:
                                 rejected.add((sid_v8, sym, t))
                             else:
                                 _vo8, _h8, _l8, _c8, _v8b, _w8 = _vr8
                                 _sl8 = round(_h8 + 0.5 * atr, 2)
                                 _rp8 = abs(_sl8 - _ep8) / _ep8 if _ep8 > 0 else 0.0
-                                if not (0.003 <= _rp8 <= 0.030) or _sl8 <= _ep8:
+                                if not (0.010 <= _rp8 <= 0.030) or _sl8 <= _ep8:
                                     rejected.add((sid_v8, sym, t))
                                 else:
                                     _dist8 = max(2.0 * abs(_sl8 - _ep8), _ep8 * 0.010)
@@ -2472,14 +4433,14 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                                     )
                                     _call8 = _build_sweep_call(
                                         sid_v8, "Liquidity Sweep V8 (Confluence)", today_str, _lbl_c8, sym, is_fno, "SHORT",
-                                        _ep8, _sl8, _tgt8, vr, _of_ctx8, _reason8, "ANGEL_QUOTES", now_iso,
+                                        _ep8, _sl8, _tgt8, vr, _of_ctx8, _reason8, "ANGEL_1M_EXACT", now_iso,
                                     )
                                     _call8["rvol_basis"] = "bars20"
                                     _call8["bar_time"] = t
                                     _emit(_call8)
             # ---- Liquidity Sweep V9 (Unfiltered) & V9 New Filter (15m 3-Day High) ----
-            if (t >= "09:30" and end_v <= 14 * 60 + 45 and vr >= req_vr and 0 <= now_min - end_v <= 3
-                    and h3_max > 0 and h > h3_max and c < h3_max and hi_w >= 0.70):
+            if (t >= "09:30" and end_v <= 14 * 60 + 45 and vr >= req_vr and 0 <= now_min - end_v <= 6
+                    and h3_max > 0 and _is_top_sweep_or_doji(o, h, l, c, h3_max, 0.70)):
                 for sid_v9, name_v9, _req_h3_fresh in (
                     ("intraday_15m_sweep_v9", "Liquidity Sweep V9 (3-Day High)", False),
                     ("intraday_15m_sweep_v9_nf", "Liquidity Sweep V9 (3-Day High, New Filter)", True),
@@ -2503,21 +4464,25 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                     else:
                         _lbl_c9, _ep9 = conf_v9
                         _ep9 = round(_ep9, 2)
-                        _of_ctx9 = _quote_of_ctx(m1, t, sym)
+                        _of_ctx9 = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
                         _m5_9 = _of_ctx9.get("m5_footprints") or [{}]
                         _d5_9 = float(_m5_9[-1].get("delta_pct") or 0.0)
-                        if _d5_9 > -10.0:
+                        if _d5_9 > -30.0:
                             rejected.add((sid_v9, sym, t))
                         else:
                             _vr9 = _verify_angel_bar_sweep(
-                                sym, today_str, t, 15, "SHORT", h3_max, 0.0, 0.70, False, m1_fallback=m1)
+                                sym, today_str, t, 15, "SHORT", h3_max, 0.0, 0.70, False,
+                                m1_fallback=m1, quote_bar=rows.get(t), allow_doji_near=True)
                             if _vr9 is None:
                                 rejected.add((sid_v9, sym, t))
                             else:
                                 _vo9, _h9, _l9, _c9, _v9b, _w9 = _vr9
+                                if (_h9 - h3_max) < 0.25 * atr:
+                                    rejected.add((sid_v9, sym, t))
+                                    continue
                                 _sl9 = round(_h9 + 0.5 * atr, 2)
                                 _rp9 = abs(_sl9 - _ep9) / _ep9 if _ep9 > 0 else 0.0
-                                if not (0.003 <= _rp9 <= 0.030) or _sl9 <= _ep9:
+                                if not (0.010 <= _rp9 <= 0.030) or _sl9 <= _ep9:
                                     rejected.add((sid_v9, sym, t))
                                 else:
                                     _dist9 = max(2.0 * abs(_sl9 - _ep9), _ep9 * 0.010)
@@ -2530,11 +4495,315 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                                     )
                                     _call9 = _build_sweep_call(
                                         sid_v9, name_v9, today_str, _lbl_c9, sym, is_fno, "SHORT",
-                                        _ep9, _sl9, _tgt9, vr, _of_ctx9, _reason9, "ANGEL_QUOTES", now_iso,
+                                        _ep9, _sl9, _tgt9, vr, _of_ctx9, _reason9, "ANGEL_1M_EXACT", now_iso,
                                     )
                                     _call9["rvol_basis"] = "bars20"
                                     _call9["bar_time"] = t
                                     _emit(_call9)
+            # ---- SSRN MTF 10-Day High Sweep (09:30-14:45, Wick >= 70%, Close < VWAP, 0.5 ATR SL, 2.0R) ----
+            sid_m10 = "intraday_15m_ssrn_mtf10_vwap"
+            _vw_t = float(_vwap15.get(t) or 0.0)
+            if (t >= "09:30" and end_v <= 14 * 60 + 45 and vr >= req_vr and 0 <= now_min - end_v <= 6
+                    and h10_max > 0 and h > h10_max and c < h10_max and hi_w >= 0.70 and _vw_t > 0 and c < _vw_t
+                    and not (sid_m10 in RETIRED_STRATEGY_IDS or (today_str, sid_m10, sym) in existing_keys
+                             or (sid_m10, sym, t) in rejected)):
+                conf_m10 = None
+                for _lbl10 in sorted(m1):
+                    _vv10 = m1[_lbl10]
+                    if not isinstance(_vv10, list) or len(_vv10) < 5 or _lbl10 >= hhmm:
+                        continue
+                    _lm10 = int(_lbl10[:2]) * 60 + int(_lbl10[3:5])
+                    if end_v <= _lm10 <= end_v + 1:
+                        _o10_1, _c10_1 = float(_vv10[0]), float(_vv10[3])
+                        if _c10_1 < _o10_1 and _c10_1 < h10_max:
+                            conf_m10 = (_lbl10, _c10_1)
+                            break
+                if conf_m10 is None:
+                    if now_min > end_v + 2:
+                        rejected.add((sid_m10, sym, t))
+                else:
+                    _lbl_cm10, _ep_m10 = conf_m10
+                    _ep_m10 = round(_ep_m10, 2)
+                    _of_ctx_m10 = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
+                    _vr_m10 = _verify_angel_bar_sweep(
+                        sym, today_str, t, 15, "SHORT", h10_max, 0.0, 0.70, False,
+                        m1_fallback=m1, quote_bar=rows.get(t), allow_doji_near=False)
+                    if _vr_m10 is None:
+                        rejected.add((sid_m10, sym, t))
+                    else:
+                        _vo_m10, _h_m10, _l_m10, _c_m10, _v_m10b, _w_m10 = _vr_m10
+                        if (_h_m10 - h10_max) < 0.25 * atr:
+                            rejected.add((sid_m10, sym, t))
+                            continue
+                        _sl_m10 = round(_h_m10 + 0.5 * atr, 2)
+                        _rp_m10 = abs(_sl_m10 - _ep_m10) / _ep_m10 if _ep_m10 > 0 else 0.0
+                        if not (0.010 <= _rp_m10 <= 0.030) or _sl_m10 <= _ep_m10:
+                            rejected.add((sid_m10, sym, t))
+                        else:
+                            _dist_m10 = max(2.0 * abs(_sl_m10 - _ep_m10), _ep_m10 * 0.010)
+                            _tgt_m10 = round(_ep_m10 - _dist_m10, 2)
+                            _reason_m10 = (
+                                f"SSRN MTF 10D-High SHORT Swept {h10_max:.2f} (Wick {_w_m10 * 100:.0f}%, <VWAP {_vw_t:.2f}) | "
+                                f"RVOL {vr:.1f}x | 1m confirm {_lbl_cm10} | 0.5 ATR SL, 2.0R Target | exit 15:25"
+                            )
+                            _call_m10 = _build_sweep_call(
+                                sid_m10, "SSRN MTF 10D Sweep (Below VWAP, 2.0R)", today_str, _lbl_cm10, sym, is_fno, "SHORT",
+                                _ep_m10, _sl_m10, _tgt_m10, vr, _of_ctx_m10, _reason_m10, "ANGEL_1M_EXACT", now_iso,
+                            )
+                            _call_m10["rvol_basis"] = "bars20"
+                            _call_m10["bar_time"] = t
+                            _emit(_call_m10)
+            # ---- MTF 20-Day High (15m Sweep, Morning 09:30-11:30, Wick >= 65%, 5m Delta <= -10%, 2.0R) ----
+            sid_mtf = "intraday_mtf_20d_sweep"
+            if (t >= "09:30" and end_v <= 11 * 60 + 30 and not _mkt_bull_day and _not_strong_leader
+                    and vr >= req_vr and 0 <= now_min - end_v <= 6
+                    and h20_max > 0 and h > h20_max and c < h20_max and hi_w >= 0.65
+                    and not (sid_mtf in RETIRED_STRATEGY_IDS or (today_str, sid_mtf, sym) in existing_keys
+                             or (sid_mtf, sym, t) in rejected)):
+                conf_mtf = None
+                for _lblm in sorted(m1):
+                    _vvm = m1[_lblm]
+                    if not isinstance(_vvm, list) or len(_vvm) < 5 or _lblm >= hhmm:
+                        continue
+                    _lmm = int(_lblm[:2]) * 60 + int(_lblm[3:5])
+                    if end_v <= _lmm <= end_v + 1:
+                        _om1, _cm1 = float(_vvm[0]), float(_vvm[3])
+                        if _cm1 < _om1 and _cm1 < h20_max:
+                            conf_mtf = (_lblm, _cm1)
+                            break
+                if conf_mtf is None:
+                    if now_min > end_v + 2:
+                        rejected.add((sid_mtf, sym, t))
+                else:
+                    _lbl_cm, _epm = conf_mtf
+                    _epm = round(_epm, 2)
+                    _of_ctxm = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
+                    _m5_m = _of_ctxm.get("m5_footprints") or [{}]
+                    _d5_m = float(_m5_m[-1].get("delta_pct") or 0.0)
+                    if _d5_m > -10.0:
+                        rejected.add((sid_mtf, sym, t))
+                    else:
+                        _vrm = _verify_angel_bar_sweep(
+                            sym, today_str, t, 15, "SHORT", h20_max, 0.0, 0.65, False,
+                            m1_fallback=m1, quote_bar=rows.get(t))
+                        if _vrm is None:
+                            rejected.add((sid_mtf, sym, t))
+                        else:
+                            _vom, _hm, _lm, _cm, _vvm_b, _wm = _vrm
+                            _slm = round(_hm + 0.5 * atr, 2)
+                            _rpm = abs(_slm - _epm) / _epm if _epm > 0 else 0.0
+                            if not (0.010 <= _rpm <= 0.030) or _slm <= _epm:
+                                rejected.add((sid_mtf, sym, t))
+                            else:
+                                _distm = max(2.0 * abs(_slm - _epm), _epm * 0.008)
+                                _tgtm = round(_epm - _distm, 2)
+                                _reasonm = (
+                                    f"MTF 20D-High SHORT Swept {h20_max:.2f} (Wick {_wm * 100:.0f}%) | "
+                                    f"RVOL {vr:.1f}x | 5mD {_d5_m:+.0f}% | 1m confirm {_lbl_cm} | "
+                                    f"0.5 ATR SL, 2.0R Target | exit 15:15"
+                                )
+                                _callm = _build_sweep_call(
+                                    sid_mtf, "MTF 20D High Sweep", today_str, _lbl_cm, sym, is_fno, "SHORT",
+                                    _epm, _slm, _tgtm, vr, _of_ctxm, _reasonm, "ANGEL_1M_EXACT", now_iso,
+                                )
+                                _callm["rvol_basis"] = "bars20"
+                                _callm["bar_time"] = t
+                                _emit(_callm)
+            # ---- V1 N-Day High Sweeps (3D, 5D, 7D, 10D, 14D, 15D, 20D, 22D, 30D, 45D, 60D; Morning 09:30-11:30) ----
+            if (t >= "09:30" and end_v <= 11 * 60 + 30 and not _mkt_bull_day and _not_strong_leader
+                    and vr >= req_vr and 0 <= now_min - end_v <= 6 and hi_w >= 0.70):
+                for _lb_v1 in (3, 5, 7, 10, 14, 15, 20, 22, 30, 45, 60):
+                    _lvl_v1 = float(v1_levels.get(_lb_v1) or 0.0)
+                    if _lvl_v1 <= 0 or (orb_hi > 0 and orb_hi >= _lvl_v1) or not (h > _lvl_v1 and c < _lvl_v1):
+                        continue
+                    _sid_v1 = f"intraday_v1_{_lb_v1}d_sweep"
+                    if _sid_v1 in RETIRED_STRATEGY_IDS or (today_str, _sid_v1, sym) in existing_keys or (_sid_v1, sym, t) in rejected:
+                        continue
+                    _conf_v1 = None
+                    for _lbl_v1 in sorted(m1):
+                        _vv_v1 = m1[_lbl_v1]
+                        if not isinstance(_vv_v1, list) or len(_vv_v1) < 5 or _lbl_v1 >= hhmm:
+                            continue
+                        _lm_v1 = int(_lbl_v1[:2]) * 60 + int(_lbl_v1[3:5])
+                        if end_v <= _lm_v1 <= end_v + 1:
+                            _ov1_1, _cv1_1 = float(_vv_v1[0]), float(_vv_v1[3])
+                            if _cv1_1 < _ov1_1 and _cv1_1 < _lvl_v1:
+                                _conf_v1 = (_lbl_v1, _cv1_1)
+                                break
+                    if _conf_v1 is None:
+                        if now_min > end_v + 2:
+                            rejected.add((_sid_v1, sym, t))
+                        continue
+                    _lbl_cv1, _ep_v1 = _conf_v1
+                    _ep_v1 = round(_ep_v1, 2)
+                    _of_ctx_v1 = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
+                    _m5_v1 = _of_ctx_v1.get("m5_footprints") or [{}]
+                    _d5_v1 = float(_m5_v1[-1].get("delta_pct") or 0.0)
+                    if _d5_v1 > -10.0:
+                        rejected.add((_sid_v1, sym, t))
+                        continue
+                    _vr_v1 = _verify_angel_bar_sweep(
+                        sym, today_str, t, 15, "SHORT", _lvl_v1, 0.0, 0.70, False,
+                        m1_fallback=m1, quote_bar=rows.get(t), allow_doji_near=False)
+                    if _vr_v1 is None:
+                        if _exact_df_fresh(sym, today_str) is not None:
+                            rejected.add((_sid_v1, sym, t))
+                        continue
+                    _vo_v1, _h_v1, _l_v1, _c_v1, _v_v1b, _w_v1 = _vr_v1
+                    if _lb_v1 == 20 and (_h_v1 - _lvl_v1) < 0.25 * atr:
+                        rejected.add((_sid_v1, sym, t))
+                        continue
+                    _sl_m_v1 = 1.0 if _lb_v1 == 20 else 0.5
+                    _sl_v1 = round(_h_v1 + _sl_m_v1 * atr, 2)
+                    _rp_v1 = abs(_sl_v1 - _ep_v1) / _ep_v1 if _ep_v1 > 0 else 0.0
+                    if not (0.010 <= _rp_v1 <= 0.030) or _sl_v1 <= _ep_v1:
+                        rejected.add((_sid_v1, sym, t))
+                        continue
+                    _dist_v1 = max(2.0 * abs(_sl_v1 - _ep_v1), _ep_v1 * 0.010)
+                    _tgt_v1 = round(_ep_v1 - _dist_v1, 2)
+                    _reason_v1 = (
+                        f"V1 {_lb_v1}D-High SHORT Swept {_lvl_v1:.2f} (Wick {_w_v1 * 100:.0f}%) | "
+                        f"RVOL {vr:.1f}x | 5mD {_d5_v1:+.0f}% | 1m confirm {_lbl_cv1} | "
+                        f"{_sl_m_v1:.1f} ATR SL, 2.0R Target | exit 15:25"
+                    )
+                    _call_v1 = _build_sweep_call(
+                        _sid_v1, f"V1 ({_lb_v1}D High)", today_str, _lbl_cv1, sym, is_fno, "SHORT",
+                        _ep_v1, _sl_v1, _tgt_v1, vr, _of_ctx_v1, _reason_v1, "ANGEL_1M_EXACT", now_iso,
+                    )
+                    _call_v1["rvol_basis"] = "bars20"
+                    _call_v1["bar_time"] = t
+                    _emit(_call_v1)
+            # ---- V3 Morning Delta-Flip Bull Traps (3D, 5D, 20D High: prev 15mD >= +20% -> last 5mD <= -15%) ----
+            if t >= "09:30" and end_v <= 14 * 60 + 45 and vr >= req_vr and 0 <= now_min - end_v <= 6 and hi_w >= 0.70:
+                for _lb_v3 in (3, 5, 20):
+                    _lvl_v3 = float(v1_levels.get(_lb_v3) or 0.0)
+                    if _lvl_v3 <= 0 or (orb_hi > 0 and orb_hi >= _lvl_v3) or not (h > _lvl_v3 and c < _lvl_v3):
+                        continue
+                    _sid_v3 = f"intraday_v3_{_lb_v3}d_delta_flip"
+                    if _sid_v3 in RETIRED_STRATEGY_IDS or (today_str, _sid_v3, sym) in existing_keys or (_sid_v3, sym, t) in rejected:
+                        continue
+                    _conf_v3 = None
+                    for _lbl_v3 in sorted(m1):
+                        _vv_v3 = m1[_lbl_v3]
+                        if not isinstance(_vv_v3, list) or len(_vv_v3) < 5 or _lbl_v3 >= hhmm:
+                            continue
+                        _lm_v3 = int(_lbl_v3[:2]) * 60 + int(_lbl_v3[3:5])
+                        if end_v <= _lm_v3 <= end_v + 1:
+                            _ov3_1, _cv3_1 = float(_vv_v3[0]), float(_vv_v3[3])
+                            if _cv3_1 < _ov3_1 and _cv3_1 < _lvl_v3:
+                                _conf_v3 = (_lbl_v3, _cv3_1)
+                                break
+                    if _conf_v3 is None:
+                        if now_min > end_v + 2:
+                            rejected.add((_sid_v3, sym, t))
+                        continue
+                    _lbl_cv3, _ep_v3 = _conf_v3
+                    _ep_v3 = round(_ep_v3, 2)
+                    _of_ctx_v3 = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
+                    _prev_d_v3 = float(_of_ctx_v3.get("prev_delta") or 0.0)
+                    _m5_v3 = _of_ctx_v3.get("m5_footprints") or [{}]
+                    _d5_v3 = float(_m5_v3[-1].get("delta_pct") or 0.0)
+                    if not (_prev_d_v3 >= 20.0 and _d5_v3 <= -15.0):
+                        rejected.add((_sid_v3, sym, t))
+                        continue
+                    _vr_v3 = _verify_angel_bar_sweep(
+                        sym, today_str, t, 15, "SHORT", _lvl_v3, 0.0, 0.70, False,
+                        m1_fallback=m1, quote_bar=rows.get(t), allow_doji_near=False)
+                    if _vr_v3 is None:
+                        if _exact_df_fresh(sym, today_str) is not None:
+                            rejected.add((_sid_v3, sym, t))
+                        continue
+                    _vo_v3, _h_v3, _l_v3, _c_v3, _v_v3b, _w_v3 = _vr_v3
+                    _sl_v3 = round(_h_v3 + 0.5 * atr, 2)
+                    _rp_v3 = abs(_sl_v3 - _ep_v3) / _ep_v3 if _ep_v3 > 0 else 0.0
+                    if not (0.010 <= _rp_v3 <= 0.030) or _sl_v3 <= _ep_v3:
+                        rejected.add((_sid_v3, sym, t))
+                        continue
+                    _dist_v3 = max(2.0 * abs(_sl_v3 - _ep_v3), _ep_v3 * 0.010)
+                    _tgt_v3 = round(_ep_v3 - _dist_v3, 2)
+                    _reason_v3 = (
+                        f"V3 {_lb_v3}D DELTA-FLIP SHORT Swept {_lvl_v3:.2f} (Wick {_w_v3 * 100:.0f}%) | "
+                        f"prev15mD {_prev_d_v3:+.0f}% -> 5mD {_d5_v3:+.0f}% | RVOL {vr:.1f}x | "
+                        f"1m confirm {_lbl_cv3} | 0.5 ATR SL, 2.0R Target | exit 15:15"
+                    )
+                    _call_v3 = _build_sweep_call(
+                        _sid_v3, f"V3 ({_lb_v3}D Delta-Flip)", today_str, _lbl_cv3, sym, is_fno, "SHORT",
+                        _ep_v3, _sl_v3, _tgt_v3, vr, _of_ctx_v3, _reason_v3, "ANGEL_1M_EXACT", now_iso,
+                    )
+                    _call_v3["rvol_basis"] = "bars20"
+                    _call_v3["bar_time"] = t
+                    _emit(_call_v3)
+            # ---- EQH 15D (SHORT, Morning 09:30-11:30, 0.75 ATR SL, 2.0R) ----
+            if (t >= "09:30" and end_v <= 11 * 60 + 30 and not _mkt_bull_day and _not_strong_leader
+                    and vr >= req_vr and 0 <= now_min - end_v <= 6):
+                _eq_specs = (
+                    ("intraday_eqh_15d_sweep", "EQH 15D High Sweep (SHORT)", "SHORT", eqh_15d, 0.75),
+                )
+                for _sid_eq, _name_eq, _side_eq, _lvl_eq, _slm_eq in _eq_specs:
+                    if _lvl_eq <= 0 or _sid_eq in RETIRED_STRATEGY_IDS or (today_str, _sid_eq, sym) in existing_keys or (_sid_eq, sym, t) in rejected:
+                        continue
+                    if _side_eq == "SHORT":
+                        if (orb_hi > 0 and orb_hi >= _lvl_eq) or not (h > _lvl_eq and c < _lvl_eq and hi_w >= 0.70 and (h - _lvl_eq) >= 0.25 * atr):
+                            continue
+                    else:
+                        _lo_w_eq = (min(o, c) - l) / (h - l) if (h - l) > 0 else 0.0
+                        _orb_lo_eq = float(rows["09:15"][2]) if "09:15" in rows and len(rows["09:15"]) >= 3 else 0.0
+                        if (_orb_lo_eq > 0 and _orb_lo_eq <= _lvl_eq) or not (l < _lvl_eq and c > _lvl_eq and _lo_w_eq >= 0.70):
+                            continue
+                    _conf_eq = None
+                    for _lbl_eq in sorted(m1):
+                        _vv_eq = m1[_lbl_eq]
+                        if not isinstance(_vv_eq, list) or len(_vv_eq) < 5 or _lbl_eq >= hhmm:
+                            continue
+                        _lm_eq = int(_lbl_eq[:2]) * 60 + int(_lbl_eq[3:5])
+                        if end_v <= _lm_eq <= end_v + 1:
+                            _oeq1, _ceq1 = float(_vv_eq[0]), float(_vv_eq[3])
+                            if (_side_eq == "SHORT" and _ceq1 < _oeq1 and _ceq1 < _lvl_eq) or (_side_eq == "LONG" and _ceq1 > _oeq1 and _ceq1 > _lvl_eq):
+                                _conf_eq = (_lbl_eq, _ceq1)
+                                break
+                    if _conf_eq is None:
+                        if now_min > end_v + 2:
+                            rejected.add((_sid_eq, sym, t))
+                        continue
+                    _lbl_ceq, _ep_eq = _conf_eq
+                    _ep_eq = round(_ep_eq, 2)
+                    _of_ctx_eq = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
+                    _prev_d_eq = float(_of_ctx_eq.get("prev_delta") or 0.0)
+                    _m5_eq = _of_ctx_eq.get("m5_footprints") or [{}]
+                    _d5_eq = float(_m5_eq[-1].get("delta_pct") or 0.0)
+                    if (_side_eq == "SHORT" and _d5_eq > -10.0) or (_side_eq == "LONG" and not (_prev_d_eq <= -20.0 and _d5_eq >= 15.0)):
+                        rejected.add((_sid_eq, sym, t))
+                        continue
+                    _vr_eq = _verify_angel_bar_sweep(
+                        sym, today_str, t, 15, _side_eq,
+                        _lvl_eq if _side_eq == "SHORT" else 0.0,
+                        _lvl_eq if _side_eq == "LONG" else 0.0,
+                        0.70, False, m1_fallback=m1, quote_bar=rows.get(t), allow_doji_near=False)
+                    if _vr_eq is None:
+                        if _exact_df_fresh(sym, today_str) is not None:
+                            rejected.add((_sid_eq, sym, t))
+                        continue
+                    _vo_eq, _h_eq, _l_eq, _c_eq, _v_eqb, _w_eq = _vr_eq
+                    _sl_eq = round((_h_eq + _slm_eq * atr) if _side_eq == "SHORT" else (_l_eq - _slm_eq * atr), 2)
+                    _rp_eq = abs(_sl_eq - _ep_eq) / _ep_eq if _ep_eq > 0 else 0.0
+                    _max_rp = 0.035 if _slm_eq >= 1.0 else 0.030
+                    if not (0.010 <= _rp_eq <= _max_rp) or (_side_eq == "SHORT" and _sl_eq <= _ep_eq) or (_side_eq == "LONG" and _sl_eq >= _ep_eq):
+                        rejected.add((_sid_eq, sym, t))
+                        continue
+                    _dist_eq = max(2.0 * abs(_sl_eq - _ep_eq), _ep_eq * 0.010)
+                    _tgt_eq = round((_ep_eq - _dist_eq) if _side_eq == "SHORT" else (_ep_eq + _dist_eq), 2)
+                    _reason_eq = (
+                        f"{_name_eq} Swept {_lvl_eq:.2f} (Wick {_w_eq * 100:.0f}%) | "
+                        f"RVOL {vr:.1f}x | 5mD {_d5_eq:+.0f}% | 1m confirm {_lbl_ceq} | "
+                        f"{_slm_eq:.2f} ATR SL, 2.0R Target | exit 15:25"
+                    )
+                    _call_eq = _build_sweep_call(
+                        _sid_eq, _name_eq, today_str, _lbl_ceq, sym, is_fno, _side_eq,
+                        _ep_eq, _sl_eq, _tgt_eq, vr, _of_ctx_eq, _reason_eq, "ANGEL_1M_EXACT", now_iso,
+                    )
+                    _call_eq["rvol_basis"] = "bars20"
+                    _call_eq["bar_time"] = t
+                    _emit(_call_eq)
             if not hits:
                 continue
             b0 = int(t[:2]) * 60 + int(t[3:5])
@@ -2560,7 +4829,8 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                         m1_fallback=m1, quote_bar=rows.get(t))
                 _vr_bar = _verified_15m[_vkey]
                 if _vr_bar is None:
-                    rejected.add((sid, sym, t))
+                    if _exact_df_fresh(sym, today_str) is not None:
+                        rejected.add((sid, sym, t))
                     continue
                 _vo, h, l, _vc, _vv, wick = _vr_bar
                 sl = (h + 0.5 * atr) if side == "SHORT" else (l - 0.5 * atr)
@@ -2568,12 +4838,12 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                     rejected.add((sid, sym, t))
                     continue
                 rp = abs(sl - ep) / ep if ep > 0 else 0.0
-                if not (0.003 <= rp <= 0.025):
+                if not (0.010 <= rp <= 0.025):
                     rejected.add((sid, sym, t))
                     continue
                 tgt_dist = max(2.0 * abs(sl - ep), ep * 0.010)
                 tgt = (ep - tgt_dist) if side == "SHORT" else (ep + tgt_dist)
-                of_ctx = _quote_of_ctx(m1, t, sym)
+                of_ctx = _quote_of_ctx(m1, t, sym, source="ANGEL_1M_OHLC")
                 wick_pct = wick * 100.0
                 lvl = f"PDH {pdh:.2f}" if side == "SHORT" else f"PDL {pdl:.2f}"
                 if sid == "ssrn_fake_breakout_v2":
@@ -2583,40 +4853,143 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                     reason = (f"LIVE 15m Swept {lvl} (Wick {wick_pct:.0f}%) | 1m confirm {conf_lbl} "
                               f"(quote bars) | RVOL {vr:.1f}x | 15s quote bars")
                 call = _build_sweep_call(sid, name, today_str, conf_lbl, sym, is_fno, side, ep, sl, tgt, vr,
-                                         of_ctx, reason, "ANGEL_QUOTES", now_iso)
+                                         of_ctx, reason, "ANGEL_1M_EXACT", now_iso)
                 call["rvol_basis"] = "bars20"
                 call["bar_time"] = t
                 _emit(call)
 
+        # Restore ORB-based freshness so 5m (V7/V10) and 1m (V11) loops never inherit stale cand15 loop values.
+        pdh_fresh, pdl_fresh, h3_fresh = _orb_pdh_fresh, _orb_pdl_fresh, _orb_h3_fresh
+
         # ---- 5m bars: Liquidity Sweep V1 (5m)
         atr5 = atr / 3.0
-        vol20_5 = vol20 / 3.0
         for t5 in cand5:
             o5, h5, l5, c5, v5 = [float(x) for x in rows5[t5][:5]]
             rng5 = h5 - l5
             if rng5 <= 0:
                 continue
+            b0_5 = int(t5[:2]) * 60 + int(t5[3:5])
+            _b15_of_5 = b0_5 - (b0_5 % 15)
+            _t15_of_5 = f"{_b15_of_5 // 60:02d}:{_b15_of_5 % 60:02d}"
+            vol20_5 = float(_vol5.get(t5) or ((_vol15.get(_t15_of_5) or vol20) / 3.0))
             vr5 = v5 / vol20_5 if vol20_5 > 0 else 0.0
-            # ---- Liquidity Sweep V10 (Unfiltered) & V10 New Filter (5m Full) ----
-            b0_v10 = int(t5[:2]) * 60 + int(t5[3:5])
+            if vr5 > 20.0:
+                continue
+            _prev_m5 = b0_5 - 5
+            _prev_t5 = f"{_prev_m5 // 60:02d}:{_prev_m5 % 60:02d}"
+            _pr5 = rows5.get(_prev_t5)
+            _po5 = float(_pr5[0]) if (isinstance(_pr5, (list, tuple)) and len(_pr5) >= 5) else 0.0
+            _ph5 = float(_pr5[1]) if (isinstance(_pr5, (list, tuple)) and len(_pr5) >= 5) else 0.0
+            _pl5 = float(_pr5[2]) if (isinstance(_pr5, (list, tuple)) and len(_pr5) >= 5) else 0.0
+
+            def _match_5m_lvl(lvl_v: float, min_w: float):
+                hiw1 = (h5 - max(o5, c5)) / rng5
+                if _is_top_sweep_or_doji(o5, h5, l5, c5, lvl_v, min_w):
+                    return (False, h5, hiw1)
+                if _ph5 > lvl_v and c5 < lvl_v and c5 < o5:
+                    ch = max(h5, _ph5)
+                    cl = min(l5, _pl5) if _pl5 > 0 else l5
+                    cr = ch - cl
+                    if cr > 0:
+                        cw = (ch - max(_po5, c5)) / cr
+                        if cw >= min_w:
+                            return (True, ch, cw)
+                return None
+
+            # ---- 5m Liquidity Sweep (3-bar reclaim, 70%W · 2xRVOL · 1.25R) ----
+            sid_5mr = "intraday_5m_sweep_reclaim_125r"
+            end_v5r = b0_5 + 5
+            if (570 <= end_v5r <= 690 and 0 <= now_min - end_v5r <= 3
+                    and pdh > 0 and not _mkt_bull_day and _not_strong_leader
+                    and c5 < pdh and c5 < o5 and atr5 > 0
+                    and not (sid_5mr in RETIRED_STRATEGY_IDS or (today_str, sid_5mr, sym) in existing_keys
+                             or (sid_5mr, sym, t5) in rejected)):
+                _win_start5 = b0_5 - 10
+                _prior_touched = False
+                _poke_t5 = None
+                _win_bars = []
+                for _tk5 in sorted(rows5):
+                    _bm5 = int(_tk5[:2]) * 60 + int(_tk5[3:5])
+                    if _bm5 > b0_5:
+                        break
+                    _rk5 = rows5[_tk5]
+                    if not (isinstance(_rk5, (list, tuple)) and len(_rk5) >= 5):
+                        continue
+                    _ro5, _rh5, _rl5, _rc5, _rv5 = [float(x) for x in _rk5[:5]]
+                    if _bm5 < _win_start5:
+                        if _rh5 >= pdh:
+                            _prior_touched = True
+                            break
+                    else:
+                        _win_bars.append((_tk5, _bm5, _ro5, _rh5, _rl5, _rc5, _rv5))
+                if not _prior_touched and _win_bars:
+                    _poke_idx = None
+                    for _i5, _wb in enumerate(_win_bars):
+                        if _wb[3] > pdh:
+                            _poke_idx = _i5
+                            break
+                    if _poke_idx is not None:
+                        _seg = _win_bars[_poke_idx:]
+                        _sw_o5 = _seg[0][2]
+                        _sw_hi5 = max(x[3] for x in _seg)
+                        _sw_lo5 = min(x[4] for x in _seg)
+                        _sw_rng5 = _sw_hi5 - _sw_lo5
+                        _pierce5 = _sw_hi5 - pdh
+                        _comb_w5 = ((_sw_hi5 - max(_sw_o5, c5)) / _sw_rng5) if _sw_rng5 > 0 else 0.0
+                        _max_vr5 = 0.0
+                        for _stk, _sbm, _so, _sh, _sl, _sc, _sv in _seg:
+                            _sb15 = _sbm - (_sbm % 15)
+                            _st15 = f"{_sb15 // 60:02d}:{_sb15 % 60:02d}"
+                            _svol20 = float(_vol5.get(_stk) or ((_vol15.get(_st15) or vol20) / 3.0))
+                            _svr = (_sv / _svol20) if _svol20 > 0 else 0.0
+                            if _svr > _max_vr5:
+                                _max_vr5 = _svr
+                        if _comb_w5 >= 0.70 and _pierce5 >= 0.15 * atr5 and 2.0 <= _max_vr5 <= 20.0:
+                            _ep5r = round(c5, 2)
+                            _sl5r = round(_sw_hi5 + 0.75 * atr5, 2)
+                            _rp5r = ((_sl5r - _ep5r) / _ep5r) if _ep5r > 0 else 0.0
+                            if _sl5r > _ep5r and 0.005 <= _rp5r <= 0.035:
+                                _tgt5r = round(_ep5r - 1.25 * (_sl5r - _ep5r), 2)
+                                _nb5r = len(_seg)
+                                _of_ctx5r = _of_ctx_span(m1, b0_5, b0_5 + 5, b0_5 - 5, b0_5, source="ANGEL_1M_OHLC")
+                                _reason5r = (
+                                    f"5M RECLAIM ({_nb5r}-bar) SHORT PDH {pdh:.2f} | Wick {_comb_w5 * 100:.0f}% | "
+                                    f"Pierce {_pierce5 / atr5:.2f} ATR5 | MaxRVOL {_max_vr5:.1f}x | "
+                                    f"0.75 ATR5 SL, 1.25R Target | exit 15:25"
+                                )
+                                _call5r = _build_sweep_call(
+                                    sid_5mr, "5m Liquidity Sweep (70%W · 2xRVOL · 1.25R)", today_str, t5,
+                                    sym, is_fno, "SHORT", _ep5r, _sl5r, _tgt5r, _max_vr5,
+                                    _of_ctx5r, _reason5r, "ANGEL_1M_EXACT", now_iso,
+                                )
+                                _call5r["rvol_basis"] = "bars20"
+                                _call5r["bar_time"] = t5
+                                _call5r["wick_pct"] = round(_comb_w5 * 100.0, 1)
+                                _call5r["pierce_atr"] = round(_pierce5 / atr5, 2)
+                                _emit(_call5r)
+
+            # ---- Liquidity Sweep V10 (5m: Fresh PDH/3D/ORB, 1-Bar & 2-Bar, Morning 09:30-11:30, Wick >= 70%, 5m Delta <= -10%, 1.5R) ----
+            sid_v10 = "intraday_5m_sweep_v10"
+            b0_v10 = b0_5
             end_v10 = b0_v10 + 5
-            hiw_v10 = (h5 - max(o5, c5)) / rng5
-            if 570 <= end_v10 <= 885 and vr5 >= req_vr and hiw_v10 >= 0.60 and 0 <= now_min - end_v10 <= 3:
-                for sid_v10, name_v10, _use_fresh10 in (
-                    ("intraday_5m_sweep_v10", "Liquidity Sweep V10 (5m Full)", False),
-                    ("intraday_5m_sweep_v10_nf", "Liquidity Sweep V10 (5m Full, New Filter)", True),
-                ):
-                    if sid_v10 in RETIRED_STRATEGY_IDS or (today_str, sid_v10, sym) in existing_keys or (sid_v10, sym, t5) in rejected:
-                        continue
-                    _lvl10_name, _lvl10_val = None, 0.0
-                    if (pdh_fresh if _use_fresh10 else pdh > 0) and h5 > pdh and c5 < pdh:
+            if (570 <= end_v10 <= 690 and vr5 >= req_vr and 0 <= now_min - end_v10 <= 3
+                    and not (sid_v10 in RETIRED_STRATEGY_IDS or (today_str, sid_v10, sym) in existing_keys
+                             or (sid_v10, sym, t5) in rejected)):
+                _lvl10_name, _lvl10_val, _m10 = None, 0.0, None
+                if pdh_fresh:
+                    _m10 = _match_5m_lvl(pdh, 0.70)
+                    if _m10 is not None:
                         _lvl10_name, _lvl10_val = "PDH", pdh
-                    elif (h3_fresh if _use_fresh10 else h3_max > 0) and h5 > h3_max and c5 < h3_max:
+                if _m10 is None and h3_fresh:
+                    _m10 = _match_5m_lvl(h3_max, 0.70)
+                    if _m10 is not None:
                         _lvl10_name, _lvl10_val = "3D-High", h3_max
-                    elif t5 >= "09:30" and orb_hi > 0 and h5 > orb_hi and c5 < orb_hi:
+                if _m10 is None and t5 >= "09:30" and orb_hi > 0:
+                    _m10 = _match_5m_lvl(orb_hi, 0.70)
+                    if _m10 is not None:
                         _lvl10_name, _lvl10_val = "15m ORB High", orb_hi
-                    if _lvl10_name is None:
-                        continue
+                if _lvl10_name is not None and _m10 is not None:
+                    _is2b_10, _sw_hi10, _cw10 = _m10
                     conf_v10 = None
                     for _lbl10 in sorted(m1):
                         _vv10 = m1[_lbl10]
@@ -2634,52 +5007,61 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                     else:
                         _lbl_c10, _ep10 = conf_v10
                         _ep10 = round(_ep10, 2)
-                        _of_ctx10 = _quote_of_ctx(m1, t5, sym)
+                        _of_ctx10 = _of_ctx_span(m1, b0_v10, b0_v10 + 5, b0_v10 - 5, b0_v10, source="ANGEL_1M_OHLC")
                         _m5_10 = _of_ctx10.get("m5_footprints") or [{}]
                         _d5_10 = float(_m5_10[-1].get("delta_pct") or 0.0)
-                        if _d5_10 > 0.0:
+                        if _d5_10 > -10.0:
                             rejected.add((sid_v10, sym, t5))
                         else:
-                            _vr10 = _verify_angel_bar_sweep(
-                                sym, today_str, t5, 5, "SHORT", _lvl10_val, 0.0, 0.60, False, m1_fallback=m1)
-                            if _vr10 is None:
-                                rejected.add((sid_v10, sym, t5))
+                            if _is2b_10:
+                                _h10, _w10 = _sw_hi10, _cw10
                             else:
-                                _vo10, _h10, _l10, _c10, _v10b, _w10 = _vr10
+                                _vr10 = _verify_angel_bar_sweep(
+                                    sym, today_str, t5, 5, "SHORT", _lvl10_val, 0.0, 0.70, False, m1_fallback=m1)
+                                if _vr10 is None:
+                                    rejected.add((sid_v10, sym, t5))
+                                    _h10 = 0.0
+                                else:
+                                    _vo10, _h10, _l10, _c10, _v10b, _w10 = _vr10
+                            if _h10 > 0:
                                 _sl10 = round(_h10 + 0.5 * atr, 2)
                                 _rp10 = abs(_sl10 - _ep10) / _ep10 if _ep10 > 0 else 0.0
-                                if not (0.003 <= _rp10 <= 0.030) or _sl10 <= _ep10:
+                                if not (0.010 <= _rp10 <= 0.030) or _sl10 <= _ep10:
                                     rejected.add((sid_v10, sym, t5))
                                 else:
                                     _dist10 = max(1.5 * abs(_sl10 - _ep10), _ep10 * 0.008)
                                     _tgt10 = round(_ep10 - _dist10, 2)
-                                    _nf_tag10 = " NF" if _use_fresh10 else ""
+                                    _b2_tag10 = " 2Bar" if _is2b_10 else ""
                                     _reason10 = (
-                                        f"V10{_nf_tag10} 5M SHORT Swept {_lvl10_name} {_lvl10_val:.2f} (Wick {_w10 * 100:.0f}%) | "
+                                        f"V10{_b2_tag10} 5M SHORT Swept {_lvl10_name} {_lvl10_val:.2f} (Wick {_w10 * 100:.0f}%) | "
                                         f"RVOL {vr5:.1f}x | 5mD {_d5_10:+.0f}% | 1m confirm {_lbl_c10} | "
                                         f"0.5 ATR15 SL, 1.5R Target | exit 15:15"
                                     )
                                     _call10 = _build_sweep_call(
-                                        sid_v10, name_v10, today_str, _lbl_c10, sym, is_fno, "SHORT",
-                                        _ep10, _sl10, _tgt10, vr5, _of_ctx10, _reason10, "ANGEL_QUOTES", now_iso,
+                                        sid_v10, "Liquidity Sweep V10 (5m)", today_str, _lbl_c10, sym, is_fno, "SHORT",
+                                        _ep10, _sl10, _tgt10, vr5, _of_ctx10, _reason10, "ANGEL_1M_EXACT", now_iso,
                                     )
                                     _call10["rvol_basis"] = "bars20"
                                     _call10["bar_time"] = t5
                                     _emit(_call10)
-            # ---- Liquidity Sweep V7 (5m SHORT only: PDH + 15m ORB High, Morning 09:30-11:30, Wick >= 70%, 5m Delta <= -10%, 1m confirm, 1.5R Target) ----
+            # ---- Liquidity Sweep V7 (5m SHORT only: 1-bar & 2-bar sweeps, PDH + 15m ORB High) ----
             sid_v7 = "intraday_5m_sweep_v7"
             if not (sid_v7 in RETIRED_STRATEGY_IDS or (today_str, sid_v7, sym) in existing_keys
                     or (sid_v7, sym, t5) in rejected):
-                b0_v7 = int(t5[:2]) * 60 + int(t5[3:5])
+                b0_v7 = b0_5
                 end_v7 = b0_v7 + 5
-                hiw_v7 = (h5 - max(o5, c5)) / rng5
-                _lvl7_name, _lvl7_val = None, 0.0
-                if pdh_fresh and h5 > pdh and c5 < pdh:
-                    _lvl7_name, _lvl7_val = "PDH", pdh
-                elif t5 >= "09:30" and orb_hi > 0 and h5 > orb_hi and c5 < orb_hi:
-                    _lvl7_name, _lvl7_val = "15m ORB High", orb_hi
-                if (_lvl7_name is not None and 570 <= end_v7 <= 885 and vr5 >= req_vr
-                        and hiw_v7 >= 0.70 and 0 <= now_min - end_v7 <= 3):
+                _lvl7_name, _lvl7_val, _m7 = None, 0.0, None
+                if pdh_fresh:
+                    _m7 = _match_5m_lvl(pdh, 0.70)
+                    if _m7 is not None:
+                        _lvl7_name, _lvl7_val = "PDH", pdh
+                if _m7 is None and t5 >= "09:30" and orb_hi > 0:
+                    _m7 = _match_5m_lvl(orb_hi, 0.70)
+                    if _m7 is not None:
+                        _lvl7_name, _lvl7_val = "15m ORB High", orb_hi
+                if (_lvl7_name is not None and _m7 is not None and 570 <= end_v7 <= 885 and vr5 >= req_vr
+                        and 0 <= now_min - end_v7 <= 3):
+                    _is2b_7, _sw_hi7, _cw7 = _m7
                     conf_v7 = None
                     for _lbl7 in sorted(m1):
                         _vv7 = m1[_lbl7]
@@ -2697,37 +5079,42 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                     else:
                         _lbl_c7, _ep7 = conf_v7
                         _ep7 = round(_ep7, 2)
-                        _of_ctx7 = _quote_of_ctx(m1, t5, sym)
+                        _of_ctx7 = _of_ctx_span(m1, b0_v7, b0_v7 + 5, b0_v7 - 5, b0_v7, source="ANGEL_1M_OHLC")
                         _m5_7 = _of_ctx7.get("m5_footprints") or [{}]
                         _d5_7 = float(_m5_7[-1].get("delta_pct") or 0.0)
                         if _d5_7 > -10.0:
                             rejected.add((sid_v7, sym, t5))
                         else:
-                            _vr7 = _verify_angel_bar_sweep(
-                                sym, today_str, t5, 5, "SHORT", _lvl7_val, 0.0, 0.70, False, m1_fallback=m1)
-                            if _vr7 is None:
+                            if _is2b_7:
+                                _h7, _w7 = _sw_hi7, _cw7
+                            else:
+                                _vr7 = _verify_angel_bar_sweep(
+                                    sym, today_str, t5, 5, "SHORT", _lvl7_val, 0.0, 0.70, False,
+                                    m1_fallback=m1, quote_bar=rows5.get(t5), allow_doji_near=True)
+                                if _vr7 is None:
+                                    rejected.add((sid_v7, sym, t5))
+                                    continue
+                                _vo7, _h7, _l7, _c7, _v7b, _w7 = _vr7
+                            _sl7 = round(_h7 + 0.5 * atr, 2)
+                            _rp7 = abs(_sl7 - _ep7) / _ep7 if _ep7 > 0 else 0.0
+                            if not (0.010 <= _rp7 <= 0.030) or _sl7 <= _ep7:
                                 rejected.add((sid_v7, sym, t5))
                             else:
-                                _vo7, _h7, _l7, _c7, _v7b, _w7 = _vr7
-                                _sl7 = round(_h7 + 0.5 * atr, 2)
-                                _rp7 = abs(_sl7 - _ep7) / _ep7 if _ep7 > 0 else 0.0
-                                if not (0.003 <= _rp7 <= 0.030) or _sl7 <= _ep7:
-                                    rejected.add((sid_v7, sym, t5))
-                                else:
-                                    _dist7 = max(1.5 * abs(_sl7 - _ep7), _ep7 * 0.008)
-                                    _tgt7 = round(_ep7 - _dist7, 2)
-                                    _reason7 = (
-                                        f"V7 5M SHORT Swept {_lvl7_name} {_lvl7_val:.2f} (Wick {_w7 * 100:.0f}%) | "
-                                        f"RVOL {vr5:.1f}x | 5mD {_d5_7:+.0f}% | 1m confirm {_lbl_c7} | "
-                                        f"0.5 ATR15 SL, 1.5R Target | exit 15:15"
-                                    )
-                                    _call7 = _build_sweep_call(
-                                        sid_v7, "Liquidity Sweep V7 (5m, New Filter)", today_str, _lbl_c7, sym, is_fno, "SHORT",
-                                        _ep7, _sl7, _tgt7, vr5, _of_ctx7, _reason7, "ANGEL_QUOTES", now_iso,
-                                    )
-                                    _call7["rvol_basis"] = "bars20"
-                                    _call7["bar_time"] = t5
-                                    _emit(_call7)
+                                _dist7 = max(1.5 * abs(_sl7 - _ep7), _ep7 * 0.008)
+                                _tgt7 = round(_ep7 - _dist7, 2)
+                                _b2_tag7 = " 2Bar" if _is2b_7 else ""
+                                _reason7 = (
+                                    f"V7{_b2_tag7} 5M SHORT Swept {_lvl7_name} {_lvl7_val:.2f} (Wick {_w7 * 100:.0f}%) | "
+                                    f"RVOL {vr5:.1f}x | 5mD {_d5_7:+.0f}% | 1m confirm {_lbl_c7} | "
+                                    f"0.5 ATR15 SL, 1.5R Target | exit 15:15"
+                                )
+                                _call7 = _build_sweep_call(
+                                    sid_v7, "Liquidity Sweep V7 (5m, New Filter)", today_str, _lbl_c7, sym, is_fno, "SHORT",
+                                    _ep7, _sl7, _tgt7, vr5, _of_ctx7, _reason7, "ANGEL_1M_EXACT", now_iso,
+                                )
+                                _call7["rvol_basis"] = "bars20"
+                                _call7["bar_time"] = t5
+                                _emit(_call7)
             # ---- Liquidity Sweep V2: SHORT 5m PDH sweep, wick >= 80% and wick >= 1.0x ATR15,
             # morning (bar close 09:30-11:45), entry at the first 1m red candle within 10 min,
             # SL = sweep high + 0.2 ATR15, hold to 15:15 (no target).
@@ -2764,14 +5151,14 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                             if ep_v2 > 0 and ep_v2 < h5:
                                 sl_v2 = round(h5 + 0.2 * atr, 2)
                                 rp_v2 = (sl_v2 - ep_v2) / ep_v2
-                                if 0.003 <= rp_v2 <= 0.030:
+                                if 0.010 <= rp_v2 <= 0.030:
                                     of_ctx_v2 = _of_ctx_span(m1, b0_v2, end_v2, b0_v2 - 5, b0_v2)
                                     reason_v2 = (f"LV2 SHORT 5m PDH swept {t5}-{end_v2 // 60:02d}:{end_v2 % 60:02d} "
                                                  f"(Wick {hiw_v2 * 100:.0f}%, {watr_v2:.1f}x ATR) | 1m red confirm {conf_lbl_v2} | "
                                                  f"SL sweep high +0.2 ATR | exit 15:15")
                                     call_v2 = _build_sweep_call(sid_lv2, "Liquidity Sweep V2", today_str, conf_lbl_v2,
                                                                sym, is_fno, "SHORT", round(ep_v2, 2), sl_v2, None,
-                                                               vr5, of_ctx_v2, reason_v2, "ANGEL_QUOTES", now_iso)
+                                                               vr5, of_ctx_v2, reason_v2, "ANGEL_1M_EXACT", now_iso)
                                     call_v2["rvol_basis"] = "bars20"
                                     call_v2["bar_time"] = t5
                                     _emit(call_v2)
@@ -2779,7 +5166,7 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                             rejected.add((sid_lv2, sym, t5))
             if c5 * v5 < 2_000_000:
                 continue
-            if vr5 < 1.2:
+            if vr5 < 2.0:
                 continue
             hi5 = (h5 - max(o5, c5)) / rng5
             lo5 = (min(o5, c5) - l5) / rng5
@@ -2822,7 +5209,7 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                 rejected.add((sid5, sym, t5))
                 continue
             rp5 = abs(sl5 - ep) / ep if ep > 0 else 0.0
-            if not (0.003 <= rp5 <= 0.025):
+            if not (0.010 <= rp5 <= 0.025):
                 rejected.add((sid5, sym, t5))
                 continue
             dist5 = max(2.0 * abs(sl5 - ep), ep * 0.010)
@@ -2832,17 +5219,53 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
             reason5 = (f"V1(5m) Swept {lvl5} (Wick {wick5:.0f}%) | 1m confirm {conf_lbl} | "
                        f"RVOL {vr5:.1f}x | quote 5m bars")
             call5 = _build_sweep_call(sid5, "Liquidity Sweep V1 (5m)", today_str, conf_lbl, sym, is_fno,
-                                      side5, ep, sl5, tgt5, vr5, ctx5, reason5, "ANGEL_QUOTES", now_iso)
+                                      side5, ep, sl5, tgt5, vr5, ctx5, reason5, "ANGEL_1M_EXACT", now_iso)
             call5["rvol_basis"] = "bars20"
             call5["bar_time"] = t5
             _emit(call5)
+
+        # ---- FVG Morning Short (5m bearish FVG retest, 09:30-11:30, stock up on day, RVOL >= 1.0x, not below VWAP+EMA50) ----
+        sid_fvg = "intraday_fvg_morning_short"
+        if (not (sid_fvg in RETIRED_STRATEGY_IDS or (today_str, sid_fvg, sym) in existing_keys)
+                and labels5 and "09:30" <= hhmm <= "14:46"):
+            _t5f = labels5[-1]
+            _e5f = int(_t5f[:2]) * 60 + int(_t5f[3:5]) + 5
+            if 0 <= now_min - _e5f <= 2 and _t5f in rows5 and (sid_fvg, sym, _t5f) not in rejected:
+                _fsig = _fvg_short_live_check(
+                    rows5, _t5f,
+                    vwap5=ectx.get("vwap_by5") or {},
+                    ema5=ectx.get("ema50_by5") or {},
+                    vol5=_vol5,
+                    atr5=ectx.get("atr_by5") or {},
+                )
+                if _fsig is not None:
+                    _ep_f = round(float(_fsig["entry"]), 2)
+                    _sl_f = round(float(_fsig["stop"]), 2)
+                    _rp_f = ((_sl_f - _ep_f) / _ep_f) if _ep_f > 0 else 0.0
+                    if not (0.003 <= _rp_f <= 0.025):
+                        rejected.add((sid_fvg, sym, _t5f))
+                    else:
+                        _tgt_f = round(_ep_f - 2.0 * (_sl_f - _ep_f), 2)
+                        _b0_f = int(_t5f[:2]) * 60 + int(_t5f[3:5])
+                        _of_ctx_f = _of_ctx_span(m1, _b0_f, _b0_f + 5, _b0_f - 5, _b0_f, source="ANGEL_1M_OHLC")
+                        _reason_f = (
+                            f"FVG Morning SHORT Retest 5m zone {_fsig['zone_lo']:.2f}-{_fsig['zone_hi']:.2f} | "
+                            f"Day {_fsig['day_ret']:+.2f}% | Disp RVOL {_fsig['rvol']:.1f}x | "
+                            f"not below VWAP+EMA50 | SL far edge + 0.2 ATR, 2.0R Target | exit 15:15"
+                        )
+                        _call_f = _build_sweep_call(
+                            sid_fvg, "FVG Morning Short", today_str, _t5f, sym, is_fno, "SHORT",
+                            _ep_f, _sl_f, _tgt_f, float(_fsig["rvol"]), _of_ctx_f, _reason_f, "ANGEL_1M_EXACT", now_iso,
+                        )
+                        _call_f["bar_time"] = _t5f
+                        _emit(_call_f)
 
         # ---- 1m bars: Liquidity Sweep V11 (1m SHORT: PDH + 15m ORB High + 3D-High, Wick >= 65%, 1m RVOL >= 2.0x, 1m Delta <= -15%) ----
         sid_v11 = "intraday_1m_sweep_v11"
         if m1 and not (sid_v11 in RETIRED_STRATEGY_IDS or (today_str, sid_v11, sym) in existing_keys):
             vol20_1 = vol20 / 15.0
             for t1 in sorted(m1)[-3:]:
-                if t1 >= hhmm or t1 < "09:30" or t1 >= "11:30" or (sid_v11, sym, t1) in rejected:
+                if t1 >= hhmm or t1 < "09:30" or t1 >= "14:45" or (sid_v11, sym, t1) in rejected:
                     continue
                 _b1 = m1[t1]
                 if not isinstance(_b1, (list, tuple)) or len(_b1) < 5:
@@ -2877,25 +5300,30 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
                 _ep11 = round(c1, 2)
                 _sl11 = round(h1 + 0.5 * atr, 2)
                 _rp11 = abs(_sl11 - _ep11) / _ep11 if _ep11 > 0 else 0.0
-                if not (0.003 <= _rp11 <= 0.030) or _sl11 <= _ep11:
+                if not (0.010 <= _rp11 <= 0.030) or _sl11 <= _ep11:
                     rejected.add((sid_v11, sym, t1))
                     continue
                 _dist11 = max(1.5 * abs(_sl11 - _ep11), _ep11 * 0.008)
                 _tgt11 = round(_ep11 - _dist11, 2)
-                _of_ctx11 = _quote_of_ctx(m1, t1, sym)
+                _of_ctx11 = _quote_of_ctx(m1, t1, sym, source="ANGEL_1M_OHLC")
                 _reason11 = (
                     f"V11 1M SHORT Swept {_lvl11_name} {_lvl11_val:.2f} (Wick {hiw1 * 100:.0f}%) | "
                     f"1m RVOL {vr1:.1f}x | 1mD {_d1_pct:+.0f}% | 0.5 ATR15 SL, 1.5R Target | exit 15:15"
                 )
                 _call11 = _build_sweep_call(
                     sid_v11, "Liquidity Sweep V11 (1m, New Filter)", today_str, t1, sym, is_fno, "SHORT",
-                    _ep11, _sl11, _tgt11, vr1, _of_ctx11, _reason11, "ANGEL_QUOTES", now_iso,
+                    _ep11, _sl11, _tgt11, vr1, _of_ctx11, _reason11, "ANGEL_1M_EXACT", now_iso,
                 )
                 _call11["rvol_basis"] = "bars20"
                 _call11["bar_time"] = t1
                 _emit(_call11)
                 break
 
+    _fast_state_write({"at": now.isoformat(), "hhmm": hhmm, "window": True,
+                       "labels": labels15, "labels5": labels5,
+                       "bars": len(bars_snap), "m1": len(m1_snap), "m5": len(m5_snap), "ref": len(ref),
+                       "screen": _diag["screened"], "window_ok": _diag["window"],
+                       "ctx": _diag["ctx"], "emitted": len(new_calls)})
     if not new_calls:
         return []
     added = 0
@@ -2903,7 +5331,7 @@ def _fast_sweep_tick() -> List[Dict[str, Any]]:
         hist = _load_history()
         calls = [
         c for c in hist.get("calls", [])
-        if str(c.get("category") or "").lower() in ("intraday", "scalping")
+        if (str(c.get("category") or "").lower() in ("intraday", "scalping") or str(c.get("strategy_id") or "") in LIVE_SWING_IDS)
         and not str(c.get("strategy_id") or "").startswith("swing_lab_")
     ]
         seen = {c.get("id") for c in calls}
@@ -2928,6 +5356,8 @@ def _scan_gap_go_aligned_tick() -> List[Dict[str, Any]]:
     Gap >= +1.5%..+5.5% above Daily MA20 & breaks 09:15-09:20 high -> LONG (1.5R).
     Gap <= -1.5%..-5.5% below Daily MA20 & breaks 09:15-09:20 low -> SHORT (1.5R).
     """
+    if "intraday_gap_go_aligned" in RETIRED_STRATEGY_IDS:
+        return []
     now = _now_ist()
     hhmm = now.strftime("%H:%M")
     if now.weekday() >= 5 or not ("09:20" <= hhmm <= "09:45"):
@@ -2951,7 +5381,7 @@ def _scan_gap_go_aligned_tick() -> List[Dict[str, Any]]:
         hist = _load_history()
         calls = [
         c for c in hist.get("calls", [])
-        if str(c.get("category") or "").lower() in ("intraday", "scalping")
+        if (str(c.get("category") or "").lower() in ("intraday", "scalping") or str(c.get("strategy_id") or "") in LIVE_SWING_IDS)
         and not str(c.get("strategy_id") or "").startswith("swing_lab_")
     ]
         existing_syms = {c.get("symbol") for c in calls if c.get("date") == today_str and c.get("strategy_id") == "intraday_gap_go_aligned"}
@@ -2975,7 +5405,7 @@ def _scan_gap_go_aligned_tick() -> List[Dict[str, Any]]:
         m = metrics.get(sym) or {}
         q = quotes.get(sym) or {}
         prev_c = float(m.get("prevClose") or m.get("prev_close") or 0)
-        ma20 = float(m.get("ma20") or 0)
+        ma20 = float(m.get("sma20") or m.get("ma20") or 0)
         ltp = float(q.get("ltp") or 0)
         if prev_c <= 0 or ma20 <= 0 or ltp <= 0:
             continue
@@ -3034,7 +5464,7 @@ def _scan_gap_go_aligned_tick() -> List[Dict[str, Any]]:
             hist = _load_history()
             calls = [
         c for c in hist.get("calls", [])
-        if str(c.get("category") or "").lower() in ("intraday", "scalping")
+        if (str(c.get("category") or "").lower() in ("intraday", "scalping") or str(c.get("strategy_id") or "") in LIVE_SWING_IDS)
         and not str(c.get("strategy_id") or "").startswith("swing_lab_")
     ]
             seen_ids = {c.get("id") for c in calls}
@@ -3055,6 +5485,476 @@ def _scan_gap_go_aligned_tick() -> List[Dict[str, Any]]:
     return new_calls
 
 
+def _scan_fno_gapdn_bounce_tick() -> List[Dict[str, Any]]:
+    """Live F&O Extreme Gap-Down Bounce (09:15–09:20 IST): Gap <= -3.0% -> LONG at Open, 2.5% SL, 09:40 exit."""
+    now = _now_ist()
+    hhmm = now.strftime("%H:%M")
+    if now.weekday() >= 5 or not ("09:15" <= hhmm <= "09:20"):
+        return []
+    today_str = now.strftime("%Y-%m-%d")
+    fno_set = set(_load_fno_symbols())
+    scan_syms = sorted(fno_set)
+    if not scan_syms:
+        return []
+    try:
+        from backend_py.engine.market_engine import MarketEngine
+        from backend_py.engine.live_data_router import get_quotes as _router_quotes
+        _me = MarketEngine.get_instance()
+        metrics = getattr(_me, "stock_metrics", {}) or {}
+        quotes = dict(getattr(_me, "angel_quotes", {}) or {})
+        q_live = _router_quotes(scan_syms, max_age_seconds=5.0)
+        if q_live:
+            quotes.update(q_live)
+    except Exception:
+        return []
+
+    meta = _strategy_meta_map().get("intraday_fno_gapdn_bounce") or {}
+    with _LOCK:
+        hist = _load_history()
+        calls = hist.get("calls", [])
+        existing_syms = {
+            c.get("symbol") for c in calls
+            if c.get("date") == today_str and c.get("strategy_id") == "intraday_fno_gapdn_bounce"
+        }
+
+    new_calls: List[Dict[str, Any]] = []
+    now_iso = now.isoformat()
+    for sym in scan_syms:
+        if sym in existing_syms:
+            continue
+        is_fno = sym in fno_set
+        q = quotes.get(sym) or {}
+        day_open = float(q.get("open") or 0.0)
+        ltp = float(q.get("ltp") or 0.0)
+        prev_close = float(q.get("close") or (metrics.get(sym) or {}).get("prevClose") or (metrics.get(sym) or {}).get("prev_close") or 0.0)
+        if day_open <= 0 or ltp <= 0 or prev_close <= 0:
+            continue
+        # Guard against Angel One glitch/pre-open auction prints (e.g. open=402 vs ltp=418)
+        if abs(ltp - day_open) / day_open > 0.015:
+            continue
+        gap_pct = (day_open - prev_close) / prev_close
+        ltp_gap_pct = (ltp - prev_close) / prev_close
+        if gap_pct > -0.030 or ltp_gap_pct > -0.020:
+            continue
+        # Use actual tradeable LTP as entry price (never unfillable day_open)
+        ep = round(ltp, 2)
+        sl = round(ep * 0.975, 2)
+        raw_ret = 0.0
+        net_ret = raw_ret - MIS_COST
+        reason = (
+            f"F&O Gap-Down {gap_pct * 100:.2f}% (Open ₹{day_open:.2f}, Entry LTP ₹{ep:.2f} vs PrevClose ₹{prev_close:.2f}) | "
+            f"2.5% SL ₹{sl:.2f} | Hard Exit 09:40 IST (577d: WR 60.6%, PF 2.23)"
+        )
+        new_calls.append({
+            "id": f"{today_str}_intraday_fno_gapdn_bounce_{sym}",
+            "date": today_str,
+            "time": hhmm,
+            "symbol": sym,
+            "strategy_id": "intraday_fno_gapdn_bounce",
+            "strategy_name": meta.get("name", "F&O Gap-Down Bounce (WR 60.6%)"),
+            "category": "Intraday",
+            "side": "LONG",
+            "is_fno": is_fno,
+            "entry_price": ep,
+            "stop_loss": sl,
+            "initial_stop_loss": sl,
+            "target_price": None,
+            "friction": MIS_COST,
+            "ltp": round(ltp, 2),
+            "ltp_source": "angelone",
+            "last_ltp_at": now.isoformat(timespec="seconds"),
+            "day_open": ep,
+            "gap_pct": round(gap_pct * 100.0, 2),
+            "status": "OPEN",
+            "exit_price": None,
+            "exit_time": None,
+            "return_pct": round(net_ret * 100.0, 2),
+            "net_pnl": round(net_ret * CAP_PER_TRADE, 2),
+            "rvol": 0.0,
+            "reason": reason,
+            "source": "ANGEL_QUOTES",
+            "detected_at": now_iso,
+        })
+
+    if new_calls:
+        added_calls: List[Dict[str, Any]] = []
+        with _LOCK:
+            hist = _load_history()
+            calls = hist.get("calls", [])
+            seen = {c.get("id") for c in calls}
+            for nc in new_calls:
+                if nc["id"] not in seen:
+                    calls.append(nc)
+                    seen.add(nc["id"])
+                    added_calls.append(nc)
+            if added_calls:
+                hist["calls"] = calls
+                _save_history(hist)
+        if added_calls:
+            if is_strategy_tg_enabled("intraday_fno_gapdn_bounce"):
+                for nc in added_calls:
+                    _send_telegram_message(
+                        f"🚀 <b>F&amp;O GAP-DOWN BOUNCE (LONG)</b>\n"
+                        f"<b>{nc['symbol']}</b> | Gap: <b>{nc['gap_pct']:+.2f}%</b>\n"
+                        f"Entry: <b>₹{nc['entry_price']:.2f}</b> | SL (2.5%): ₹{nc['stop_loss']:.2f} | Exit: 09:40 IST"
+                    )
+            print(f"[StrategyLiveTracker] F&O Gap-Down Bounce added {len(added_calls)} calls at {now.strftime('%H:%M:%S')}")
+    return new_calls
+
+
+def _scan_gappey_tick() -> List[Dict[str, Any]]:
+    """Live gappey (205 F&O, 09:20–09:35 IST): Gap +1.5%..+4.0% + 5m ORB High break + Above VWAP + RVOL >= 3.0x + Delta >= +10%."""
+    now = _now_ist()
+    hhmm = now.strftime("%H:%M")
+    if now.weekday() >= 5 or not ("09:20" <= hhmm <= "09:38"):
+        return []
+    today_str = now.strftime("%Y-%m-%d")
+    _live_bars_ensure(today_str)
+    with _LIVE_BARS_LOCK:
+        m5_snap = {s: dict(v) for s, v in (_LIVE_BARS.get("m5") or {}).items() if v}
+        m1_snap = {s: dict(v) for s, v in (_LIVE_BARS.get("m1") or {}).items() if v}
+        ref = dict(_LIVE_BARS.get("ref") or {})
+        hist_by_sym = dict(_LIVE_BARS.get("hist15") or {})
+    if not m5_snap:
+        return []
+    fno_set = set(_load_fno_symbols())
+    scan_syms = _load_universe_symbols() or list(fno_set)
+    angel_ref_syms = _angel_ref_load(today_str).get("symbols") or {}
+    try:
+        from backend_py.engine.market_engine import MarketEngine
+        _me = MarketEngine.get_instance()
+        metrics = getattr(_me, "stock_metrics", {}) or {}
+        quotes = getattr(_me, "angel_quotes", {}) or {}
+    except Exception:
+        return []
+
+    meta = _strategy_meta_map().get("intraday_gappey_5m_orb") or {}
+    with _LOCK:
+        hist = _load_history()
+        calls = hist.get("calls", [])
+        existing_syms = {
+            c.get("symbol") for c in calls
+            if c.get("date") == today_str and c.get("strategy_id") == "intraday_gappey_5m_orb"
+        }
+
+    new_calls: List[Dict[str, Any]] = []
+    now_iso = now.isoformat()
+    now_min = now.hour * 60 + now.minute
+    for sym in scan_syms:
+        if sym in existing_syms:
+            continue
+        is_fno = sym in fno_set
+        rows5 = m5_snap.get(sym) or {}
+        b915 = rows5.get("09:15")
+        if not isinstance(b915, (list, tuple)) or len(b915) < 5:
+            continue
+        q = quotes.get(sym) or {}
+        day_open = float(b915[0] or q.get("open") or 0.0)
+        prev_close = float(q.get("close") or (metrics.get(sym) or {}).get("prevClose") or (metrics.get(sym) or {}).get("prev_close") or 0.0)
+        if day_open <= 0 or prev_close <= 0:
+            continue
+        gap_pct = (day_open - prev_close) / prev_close
+        if not (0.015 <= gap_pct <= 0.040):
+            continue
+        orb5_hi = float(b915[1])
+        if orb5_hi <= 0:
+            continue
+
+        hist_rows = hist_by_sym.get(sym) or []
+        trs = []
+        for idx_h in range(1, len(hist_rows)):
+            h_i, l_i, pc_i = float(hist_rows[idx_h][2]), float(hist_rows[idx_h][3]), float(hist_rows[idx_h - 1][4])
+            trs.append(max(h_i - l_i, abs(h_i - pc_i), abs(l_i - pc_i)))
+        atr15 = float(np.mean(trs[-14:])) if len(trs) >= 5 else 0.0
+        _local_m = _get_local_hist_meta(sym) or {}
+        if atr15 <= 0:
+            atr15 = float(_local_m.get("atr14") or 0.0)
+        if atr15 <= 0:
+            r_ref = angel_ref_syms.get(sym) or ref.get(sym) or {}
+            pdh_r, pdl_r = float(r_ref.get("pdh") or 0.0), float(r_ref.get("pdl") or 0.0)
+            if pdh_r > pdl_r > 0:
+                atr15 = (pdh_r - pdl_r) / 15.0
+        _avg_bar_v = float(_get_univ_liq(sym).get("avgVol20") or 0.0) / 25.0
+        vol20_5 = _avg_bar_v / 3.0 if _avg_bar_v > 0 else 0.0
+        if vol20_5 <= 0:
+            _v20_loc = float(_local_m.get("vol20") or 0.0)
+            vol20_5 = _v20_loc / 3.0 if _v20_loc > 0 else 0.0
+        if atr15 <= 0 or vol20_5 <= 0:
+            continue
+
+        # Cumulative 5m VWAP up to each bar
+        cum_pv, cum_v = 0.0, 0.0
+        m1 = m1_snap.get(sym) or {}
+        for t5 in sorted(rows5):
+            if t5 > "09:30":
+                break
+            o5, h5, l5, c5, v5 = [float(x) for x in rows5[t5][:5]]
+            tp5 = (h5 + l5 + c5) / 3.0
+            cum_pv += tp5 * v5
+            cum_v += v5
+            if t5 < "09:20":
+                continue
+            b0 = int(t5[:2]) * 60 + int(t5[3:5])
+            end_m = b0 + 5
+            if not (0 <= now_min - end_m <= 3):
+                continue
+            rng5 = h5 - l5
+            if rng5 <= 0:
+                continue
+            vr5 = v5 / vol20_5
+            hi_w = (h5 - max(o5, c5)) / rng5
+            body_r = abs(c5 - o5) / rng5
+            vwap = float(q.get("vwap") or 0.0) or (cum_pv / cum_v if cum_v > 0 else c5)
+            d5 = ((2.0 * (c5 - l5) / rng5) - 1.0) * 100.0
+            if not (vr5 >= 3.0 and c5 > o5 and body_r >= 0.50 and hi_w <= 0.25 and d5 >= 10.0 and c5 > vwap and o5 <= orb5_hi and c5 > orb5_hi):
+                continue
+            ep = round(c5, 2)
+            sl = round(l5 - 1.2 * (atr15 / 3.0), 2)
+            rp = (ep - sl) / ep if ep > 0 else 0.0
+            if not (0.003 <= rp <= 0.030) or sl >= ep:
+                continue
+            tgt = round(ep + 1.1 * (ep - sl), 2)
+            ltp = float(q.get("ltp") or ep)
+            net_ret = ((ltp - ep) / ep) - MIS_COST
+            of_ctx = _quote_of_ctx(m1, t5, sym)
+            close_lbl = f"{end_m // 60:02d}:{end_m % 60:02d}"
+            reason = (
+                f"gappey LONG Gap {gap_pct * 100:+.2f}% | Broke 5m ORB {orb5_hi:.2f} | "
+                f"RVOL {vr5:.1f}x | > VWAP {vwap:.2f} | 5mD {d5:+.0f}% | 1.2 ATR5 SL, 1.1R Target"
+            )
+            call = _build_sweep_call(
+                "intraday_gappey_5m_orb", meta.get("name", "gappey"), today_str, close_lbl,
+                sym, is_fno, "LONG", ep, sl, tgt, vr5, of_ctx, reason, "ANGEL_QUOTES", now_iso,
+            )
+            call["gap_pct"] = round(gap_pct * 100.0, 2)
+            call["day_open"] = round(day_open, 2)
+            call["ltp"] = round(ltp, 2)
+            call["return_pct"] = round(net_ret * 100.0, 2)
+            call["net_pnl"] = round(net_ret * CAP_PER_TRADE, 2)
+            call["bar_time"] = t5
+            new_calls.append(call)
+            break
+
+    if new_calls:
+        added_calls: List[Dict[str, Any]] = []
+        with _LOCK:
+            hist = _load_history()
+            calls = hist.get("calls", [])
+            seen = {c.get("id") for c in calls}
+            for nc in new_calls:
+                if nc["id"] not in seen:
+                    calls.append(nc)
+                    seen.add(nc["id"])
+                    added_calls.append(nc)
+            if added_calls:
+                hist["calls"] = calls
+                _save_history(hist)
+        if added_calls:
+            if is_strategy_tg_enabled("intraday_gappey_5m_orb"):
+                for nc in added_calls:
+                    _send_telegram_message(
+                        f"⚡ <b>GAPPEY (5M ORB LONG)</b>\n"
+                        f"<b>{nc['symbol']}</b> | Gap: <b>{nc['gap_pct']:+.2f}%</b> | RVOL: <b>{nc['rvol']:.1f}x</b>\n"
+                        f"Entry: <b>₹{nc['entry_price']:.2f}</b> | SL: ₹{nc['stop_loss']:.2f} | Target (1.1R): <b>₹{nc['target_price']:.2f}</b>"
+                    )
+            print(f"[StrategyLiveTracker] gappey added {len(added_calls)} calls at {now.strftime('%H:%M:%S')}")
+    return new_calls
+
+
+def _nifty_is_expiry_day(today_str: str) -> bool:
+    """True when today_str is an NSE NIFTY weekly expiry day.
+
+    Uses the live NSE expiry list when it answers; falls back to the weekday rule used
+    in the backtest: Tuesday from 2025-09-01, Thursday before that.
+    """
+    try:
+        from backend_py.engine import nse_options
+        exps = nse_options.expiries("NIFTY")
+        if exps:
+            return today_str in exps
+    except Exception:
+        pass
+    try:
+        d = datetime.date.fromisoformat(today_str)
+    except Exception:
+        return False
+    return (d.weekday() == 1) if today_str >= "2025-09-01" else (d.weekday() == 3)
+
+
+def _expiry_straddle_levels(prem: float) -> tuple:
+    """Entry premium -> (stop, target): stop at 50% of premium, target at 150%."""
+    return round(prem * 0.5, 2), round(prem * 1.5, 2)
+
+
+def _oc_combined(chain_data: Dict[str, Any], strike: float) -> float:
+    """Combined premium (CE LTP + PE LTP) at one strike from an NSE chain payload."""
+    for s in (chain_data.get("strikes") or []):
+        if abs(float(s.get("strike") or 0.0) - strike) < 0.01:
+            ce = s.get("ce") or {}
+            pe = s.get("pe") or {}
+            return float(ce.get("ltp") or 0.0) + float(pe.get("ltp") or 0.0)
+    return 0.0
+
+
+def _scan_expiry_straddle_tick(now: Optional[datetime.datetime] = None) -> List[Dict[str, Any]]:
+    """Paper tracker for the NIFTY expiry-day long ATM straddle at 09:21.
+
+    Expiry day only. Entry at 09:21-09:24: buy the ATM CE + PE of the expiry that
+    settles today, at the combined NSE option-chain premium. Exit when the combined
+    premium falls to 50% of entry (SL) or rises to 150% (TARGET), else at 15:28
+    (EOD_1528). Uses real NSE chain quotes and places NO order (paper only).
+
+    Backtest (scripts/backtest_nifty_expiry_daily.py, 57 usable expiry sessions,
+    modelled premiums at IV = 20d RV x 1.15, full costs, lot 65): 57 trades,
+    1 per expiry day, WR 75.4%, PF 2.00, OOS PF 1.42, PF without top 5 = 1.56.
+    """
+    now = now or _now_ist()
+    hhmm = now.strftime("%H:%M")
+    if now.weekday() >= 5 or not ("09:21" <= hhmm <= "15:30"):
+        return []
+    today_str = now.strftime("%Y-%m-%d")
+    meta = _strategy_meta_map().get(EXPIRY_STRADDLE_ID) or {}
+    try:
+        from backend_py.engine import nse_options
+    except Exception:
+        return []
+
+    with _LOCK:
+        hist0 = _load_history()
+        ours_open = [
+            c for c in hist0.get("calls", [])
+            if c.get("strategy_id") == EXPIRY_STRADDLE_ID and c.get("status") == "OPEN"
+        ]
+        have_today = any(
+            c.get("strategy_id") == EXPIRY_STRADDLE_ID and c.get("date") == today_str
+            for c in hist0.get("calls", [])
+        )
+    want_entry = ((not have_today) and ("09:21" <= hhmm <= "09:24")
+                  and _nifty_is_expiry_day(today_str))
+    if not ours_open and not want_entry:
+        return []
+
+    try:
+        chain_data = nse_options.chain("NIFTY")
+    except Exception:
+        chain_data = None
+    now_iso = now.isoformat()
+    new_calls: List[Dict[str, Any]] = []
+    changed = False
+
+    with _LOCK:
+        hist = _load_history()
+        calls = hist.get("calls", [])
+        for c in calls:
+            if c.get("strategy_id") != EXPIRY_STRADDLE_ID or c.get("status") != "OPEN":
+                continue
+            ep = float(c.get("entry_price") or 0.0)
+            if ep <= 0:
+                continue
+            sl = float(c.get("stop_loss") or 0.0)
+            tgt = float(c.get("target_price") or 0.0)
+            fric = float(c.get("friction", MIS_COST))
+            strike = float(c.get("opt_strike") or 0.0)
+            same_day = (c.get("date") == today_str and chain_data is not None
+                        and str(chain_data.get("expiry") or "") == str(c.get("opt_expiry") or ""))
+            if same_day:
+                comb = _oc_combined(chain_data, strike)
+                if comb <= 0:
+                    continue
+                ex = st = ex_time = None
+                if comb <= sl:
+                    ex, st, ex_time = sl, "SL", hhmm
+                elif comb >= tgt:
+                    ex, st, ex_time = tgt, "TARGET", hhmm
+                elif hhmm >= "15:28":
+                    ex, st, ex_time = comb, "EOD_1528", hhmm
+                c["ltp"] = round(comb, 2)
+                c["ltp_source"] = "nse_option_chain"
+                c["last_ltp_at"] = now_iso
+                if ex is None:
+                    net_ret = ((comb - ep) / ep) - fric
+                    c["return_pct"] = round(net_ret * 100.0, 2)
+                    c["net_pnl"] = round(net_ret * CAP_PER_TRADE, 2)
+                else:
+                    net_ret = ((ex - ep) / ep) - fric
+                    c["exit_price"] = round(ex, 2)
+                    c["exit_time"] = ex_time
+                    c["status"] = st
+                    c["return_pct"] = round(net_ret * 100.0, 2)
+                    c["net_pnl"] = round(net_ret * CAP_PER_TRADE, 2)
+                changed = True
+            elif c.get("date") != today_str:
+                # Leftover from an earlier day (server was down at 15:28): close at last price.
+                last = float(c.get("ltp") or ep) or ep
+                net_ret = ((last - ep) / ep) - fric
+                c["exit_price"] = round(last, 2)
+                c["exit_time"] = "15:28"
+                c["status"] = "EOD_1528"
+                c["return_pct"] = round(net_ret * 100.0, 2)
+                c["net_pnl"] = round(net_ret * CAP_PER_TRADE, 2)
+                changed = True
+
+        if want_entry and chain_data is not None:
+            strike = float(chain_data.get("atm") or 0.0)
+            exp = str(chain_data.get("expiry") or "")
+            comb = _oc_combined(chain_data, strike) if strike > 0 else 0.0
+            if strike > 0 and comb > 0 and exp == today_str:
+                sl, tgt = _expiry_straddle_levels(comb)
+                cid = f"{today_str}__{EXPIRY_STRADDLE_ID}__{strike:.0f}"
+                if all(x.get("id") != cid for x in calls):
+                    nc = {
+                        "id": cid,
+                        "date": today_str,
+                        "time": "09:21",
+                        "strategy_id": EXPIRY_STRADDLE_ID,
+                        "strategy_name": meta.get("name", "NIFTY Expiry Straddle (09:21)"),
+                        "category": "Intraday",
+                        "symbol": EXPIRY_STRADDLE_SYMBOL,
+                        "index_tag": "INDEX",
+                        "is_fno": False,
+                        "side": "LONG",
+                        "entry_price": round(comb, 2),
+                        "stop_loss": sl,
+                        "initial_stop_loss": sl,
+                        "target_price": tgt,
+                        "ltp": round(comb, 2),
+                        "ltp_source": "nse_option_chain",
+                        "status": "OPEN",
+                        "reason": (
+                            f"NIFTY expiry {exp} | ATM {strike:.0f} CE+PE bought at 09:21 for {comb:.2f} "
+                            f"| SL 50% of premium {sl:.2f} | target +50% {tgt:.2f} | 15:28 exit"
+                        ),
+                        "exit_price": None,
+                        "exit_time": None,
+                        "net_pnl": 0.0,
+                        "return_pct": 0.0,
+                        "friction": MIS_COST,
+                        "opt_strike": strike,
+                        "opt_expiry": exp,
+                        "data_source": "NSE_OPTION_CHAIN",
+                        "created_at": now_iso,
+                    }
+                    calls.append(nc)
+                    new_calls.append(nc)
+                    changed = True
+
+        if changed:
+            hist["calls"] = calls
+            _save_history(hist)
+
+    if new_calls:
+        for nc in new_calls:
+            if is_strategy_tg_enabled(EXPIRY_STRADDLE_ID):
+                _send_telegram_message(
+                    f"\U0001f3af <b>NIFTY EXPIRY STRADDLE (09:21)</b>\n"
+                    f"ATM {nc['opt_strike']:.0f} CE+PE | Entry: <b>\u20b9{nc['entry_price']:.2f}</b>\n"
+                    f"SL (50%): \u20b9{nc['stop_loss']:.2f} | Target (+50%): <b>\u20b9{nc['target_price']:.2f}</b> | 15:28 exit\n"
+                    f"Paper trade on NSE chain quotes."
+                )
+        print(f"[StrategyLiveTracker] NIFTY expiry straddle added {len(new_calls)} call at {now.strftime('%H:%M:%S')}")
+    return new_calls
+
+
 def _live_sweep_fast_thread() -> None:
     if _FAST_SWEEP_STATE.get("running"):
         return
@@ -3065,6 +5965,9 @@ def _live_sweep_fast_thread() -> None:
             try:
                 _fast_sweep_tick()
                 _scan_gap_go_aligned_tick()
+                _scan_fno_gapdn_bounce_tick()
+                _scan_gappey_tick()
+                _scan_expiry_straddle_tick()
             except Exception as exc:
                 print(f"[StrategyLiveTracker] fast sweep loop error: {exc}")
             time.sleep(3)
@@ -3072,9 +5975,23 @@ def _live_sweep_fast_thread() -> None:
     threading.Thread(target=_run, daemon=True, name="live-sweep-fast").start()
 
 
+_LEGACY_15M_IDS = {
+    "intraday_15m_pdh_sweep_short", "intraday_15m_pdl_sweep_of", "intraday_5m_pdh_sweep_short",
+    "intraday_pdh_pdl_sweep_v3", "intraday_ssrn_orb_htf", "ssrn_fake_breakout_v2",
+    "ssrn_fake_breakout_v2_new", "ssrn_fake_gap_fade", "ssrn_fake_volume_churn_v2",
+    "ssrn_material_news_drive", "ssrn_real_inst_big_flow", "ssrn_real_pdh_breakout",
+}
+
+
 def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[List[Dict[str, Any]], Dict[str, Dict[str, Any]]]:
     """Scans the liquid NSE universe, upgrading candidate & open symbols to live Angel One 1m candles."""
     global _YF_1M_BLOCKED_UNTIL
+    # Run only when at least one strategy of this legacy pass is on the active board. The pass
+    # now reads exact live broker 1m candles only (never Yahoo data); with no active id it is pure
+    # load and would only stall the 3-second live loop.
+    active_ids = set(_strategy_meta_map())
+    if not (_LEGACY_15M_IDS & active_ids):
+        return [], {}
     # Pre-filter with the exact liquidity gate used inside the loop below. Downloading 1m Yahoo
     # bars for all 1,006 names pushed a pass past ten minutes, so a 15m setup was reported long
     # after its bar (and a restart mid-download meant no calls at all). The illiquid names were
@@ -3102,8 +6019,9 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
     now_iso = _now_ist().isoformat()
 
     try:
-        from backend_py.engine.angel_engine import angel_engine
-        angel_ok = angel_engine.is_connected() or angel_engine.authenticate()
+        from backend_py.engine.live_data_router import provider_status
+        _ps = provider_status()
+        angel_ok = bool(_ps.get("fyers") or _ps.get("angel") or _ps.get("yahoo"))
     except Exception:
         angel_ok = False
 
@@ -3120,6 +6038,9 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
                                if c.get("date") == today_str and c.get("status") == "OPEN" and c.get("symbol")}
         except Exception:
             pass
+        # The 3-second fast loop owns the sweep calls and needs the broker candle window;
+        # this slow pass keeps its exact-candle fetches to a few names so the two do not
+        # starve each other on the historical-candle rate limit.
         _live_angel_mode, _live_angel_frames, _live_quotes = _angel_live_scan_frames(
             today_str, uni_syms, open_syms=_open_call_syms, max_candidates=20, deadline=_scan_deadline)
         for _sym, _q in (_live_quotes or {}).items():
@@ -3129,10 +6050,13 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
                                        "low": float(_q.get("low") or 0.0), "date": today_str, "bars": []}
 
     batch_size = 120
-    _angel_1m_budget = 100   # paced Angel requests left in this pass if Yahoo refuses a batch
+    _angel_1m_budget = 0     # disabled: reserve 100% of Angel getCandleData bandwidth for exact-1m-worker
     _saved_ids: set = set()
+    if not _live_angel_mode:
+        # No broker quotes or no reference: this pass never emits from Yahoo data.
+        return [], {}
     print(f"[StrategyLiveTracker] 15m scan start: {len(uni_syms)} liquid symbols "
-          f"(source={'ANGEL_LIVE' if _live_angel_mode else 'YAHOO_FALLBACK'})")
+          f"(source=ANGEL_LIVE, exact frames {len(_live_angel_frames)})")
     for b in range(0, len(uni_syms), batch_size):
         if time.time() > _scan_deadline:
             print(f"[StrategyLiveTracker] 15m scan budget reached after {b}/{len(uni_syms)} symbols")
@@ -3143,26 +6067,13 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
         frames: Dict[str, Any] = {}
         _angel_syms = set()
         if _live_angel_mode:
+            # Exact broker 1m frames only; the 3-second loop owns the calls for names outside
+            # this candidate slice. Do not download Yahoo candles here.
             for _sym in chunk:
                 _fa = _live_angel_frames.get(_sym)
                 if _fa is not None:
                     frames[_sym] = _fa
                     _angel_syms.add(_sym)
-            _missing = [f"{s}.NS" for s in chunk if s not in frames]
-            if _missing:
-                try:
-                    raw5, _ = _yf_download_guarded(_missing, period="5d", interval="5m",
-                                                   group_by="ticker", threads=True, timeout=30.0)
-                    if raw5 is not None and not getattr(raw5, "empty", True):
-                        for _sym in chunk:
-                            if _sym in frames:
-                                continue
-                            _tkr = f"{_sym}.NS"
-                            _dfx = raw5[_tkr].copy() if isinstance(raw5.columns, pd.MultiIndex) and _tkr in raw5.columns.levels[0] else None
-                            if _dfx is not None and not _dfx.empty:
-                                frames[_sym] = _dfx
-                except Exception:
-                    pass
         elif time.time() < _YF_1M_BLOCKED_UNTIL:
             # 1m quarantined briefly: use 5m Yahoo batch so all 420 stocks still scan
             try:
@@ -3208,7 +6119,7 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
         # retry costs minutes, which is how a pass could end with no calls at all. Angel One is
         # the broker feed this app is already authenticated to, so a batch Yahoo did not deliver
         # is topped up from Angel 1m candles (paced by AngelEngine, 120 s cache).
-        _angel_syms = set(frames) if _live_angel_mode else set()
+        _angel_syms = (set(_live_angel_frames) & set(frames)) if _live_angel_mode else set()
         if not _live_angel_mode and len(frames) < len(chunk):
             for _sym in chunk:
                 if _sym in frames:
@@ -3297,56 +6208,15 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
                     except Exception:
                         pass
                 data_src = "ANGEL_ONE" if sym in _angel_syms else "YAHOO_FALLBACK"
+                if data_src != "ANGEL_ONE":
+                    # Live calls only: a Yahoo-derived bar never becomes a legacy call.
+                    continue
 
-                # Quick pre-check: only upgrade to Angel One 1m NSE candles if this symbol passes the full 15m sweep pre-filter
-                # (keeps Angel One API calls to ~10 per scan, avoiding rate-limits across 1,006 stocks)
-                kz_chk = cur_df[(cur_df["time"] >= "09:30") & (cur_df["time"] <= "14:45")]
-                req_vr_pdh = 1.5 if is_fno else 2.0
-                req_vr_pdl = 1.3 if is_fno else 1.8
-
-                has_pdh_cand = False
-                cand_h = kz_chk[(kz_chk["high"] > pdh)]
-                if not cand_h.empty:
-                    rv_h = cand_h["volume"] / cand_h["vol20"].replace(0, np.nan)
-                    has_pdh_cand = bool((rv_h >= req_vr_pdh * 0.9).any())
-                if not has_pdh_cand and pdl > 0:
-                    cand_l = kz_chk[(kz_chk["low"] < pdl)]
-                    if not cand_l.empty:
-                        rv_l = cand_l["volume"] / cand_l["vol20"].replace(0, np.nan)
-                        has_pdh_cand = bool((rv_l >= req_vr_pdl * 0.9).any())
-
-                if angel_ok and has_pdh_cand and data_src != "ANGEL_ONE":
-                    a_df1 = _fetch_angel_1m_df(sym, target_d)
-                    if a_df1 is not None and not a_df1.empty:
-                        df1 = a_df1
-                        df = df1.resample("15min", origin="start_day", offset="15min").agg({
-                            "open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"
-                        }).dropna()
-                        df["date"] = df.index.strftime("%Y-%m-%d")
-                        df["time"] = df.index.strftime("%H:%M")
-                        pc = df["close"].shift(1)
-                        tr = np.maximum(df["high"] - df["low"], np.maximum((df["high"] - pc).abs(), (df["low"] - pc).abs()))
-                        df["atr14"] = tr.rolling(14).mean()
-                        df["vol20"] = df["volume"].rolling(20).mean().shift(1)
-                        df["high40"] = df["high"].rolling(40).max().shift(1)
-                        df["ema20"] = df["close"].ewm(span=20, adjust=False).mean()
-                        _chg = df["close"].diff().fillna(0.0)
-                        _ag = _chg.clip(lower=0.0).rolling(14).mean()
-                        _al = (-_chg).clip(lower=0.0).rolling(14).mean()
-                        df["rsi14"] = np.where(_al > 0, 100.0 - (100.0 / (1.0 + (_ag / _al))), 50.0)
-                        df1["date"] = df1.index.strftime("%Y-%m-%d")
-                        df1["mins"] = df1.index.hour * 60 + df1.index.minute
-                        avail_dates = sorted(df["date"].unique())
-                        if len(avail_dates) >= 2 and target_d in avail_dates:
-                            p_i = avail_dates.index(target_d) - 1
-                            if p_i >= 0:
-                                prev_df = df[df["date"] == avail_dates[p_i]]
-                                cur_df = df[df["date"] == target_d]
-                                d1_cur = df1[df1["date"] == target_d]
-                                pdh = float(prev_df["high"].max())
-                                pdl = float(prev_df["low"].min())
-                                data_src = "ANGEL_ONE"
-                        time.sleep(0.35)
+                # The old per-symbol "upgrade to Angel One 1m" block lived here: every breach
+                # candidate on the Yahoo frames called the broker candle API (no cap). In live
+                # mode the exact broker 1m frames already come from the capped live screen, and
+                # the 3-second fast loop owns the exact sweep decisions. Removed so the scan no
+                # longer burns the one-call-per-3.4s candle window on a burst of 403s.
 
                 latest_prices[sym] = {
                     "close": float(cur_df["close"].iloc[-1]),
@@ -3364,7 +6234,8 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
                     ],
                 }
 
-                kz = cur_df[(cur_df["time"] >= "09:15") & (cur_df["time"] <= "11:30")]
+                kz = cur_df[(cur_df["time"] >= "09:15") & (cur_df["time"] <= "14:45")]
+                _recent_cut = _now_ist().replace(tzinfo=None) - pd.Timedelta(minutes=SWEEP_CALL_MAX_AGE_MIN)
 
                 # Live sector & index breadth check shared across V1 & SSRN Fake Move detectors
                 sec_chg = None
@@ -3392,8 +6263,15 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
                 # same. The other strategies keep the old 09:30-11:30 frame.
                 kz_sw_v1 = cur_df[(cur_df["time"] >= "09:15") & (cur_df["time"] <= "14:45")]
                 kz_sw_base = cur_df[(cur_df["time"] >= "09:30") & (cur_df["time"] <= "14:45")]
-                req_vr_pdh = 1.5 if is_fno else 2.0
-                if "intraday_15m_pdh_sweep_short" not in RETIRED_STRATEGY_IDS and (target_d, "intraday_15m_pdh_sweep_short", sym) not in existing_keys:
+                # A setup older than 30 minutes is not a live call (same limit as the sweep path).
+                kz = kz[kz.index >= _recent_cut]
+                kz_v1 = kz_v1[kz_v1.index >= _recent_cut]
+                kz_sw_v1 = kz_sw_v1[kz_sw_v1.index >= _recent_cut]
+                kz_sw_base = kz_sw_base[kz_sw_base.index >= _recent_cut]
+                req_vr_pdh = 2.0
+                # Live sweep calls are made only from exact broker 1m candles (data_src ANGEL_ONE).
+                # A Yahoo 5m-derived bar is delayed / sampled and never becomes a sweep call.
+                if data_src == "ANGEL_ONE" and "intraday_15m_pdh_sweep_short" not in RETIRED_STRATEGY_IDS and (target_d, "intraday_15m_pdh_sweep_short", sym) not in existing_keys:
 
                     for ts, row in kz_sw_v1.iterrows():
                         o, h, l, c, v = float(row["open"]), float(row["high"]), float(row["low"]), float(row["close"]), float(row["volume"])
@@ -3422,7 +6300,7 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
                             t_str = cts1.strftime("%H:%M")
                             sl = (h + 0.5 * atr) if side_v1 == "SHORT" else (l - 0.5 * atr)
                             rp = abs(sl - ep) / ep if ep > 0 else 0.0
-                            if 0.003 <= rp <= 0.025:
+                            if 0.010 <= rp <= 0.025:
                                 tgt_dist = max(2.0 * abs(sl - ep), ep * 0.010)
                                 tgt = (ep - tgt_dist) if side_v1 == "SHORT" else (ep + tgt_dist)
                                 wick_pct = (hi_wick if side_v1 == "SHORT" else lo_wick) * 100.0
@@ -3452,18 +6330,19 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
                         df5["atr14"] = tr5.rolling(14).mean()
                         df5["vol20"] = df5["volume"].rolling(20).mean().shift(1)
                         kz_5m = df5[(df5["date"] == target_d) & (df5["time"] >= "09:30") & (df5["time"] <= "14:45")]
+                        kz_5m = kz_5m[kz_5m.index >= _recent_cut]
                     except Exception:
                         kz_5m = pd.DataFrame()
 
                 # 1b) Liquidity Sweep V1 (5m)
-                if "intraday_5m_pdh_sweep_short" not in RETIRED_STRATEGY_IDS and (target_d, "intraday_5m_pdh_sweep_short", sym) not in existing_keys and not kz_5m.empty:
+                if data_src == "ANGEL_ONE" and "intraday_5m_pdh_sweep_short" not in RETIRED_STRATEGY_IDS and (target_d, "intraday_5m_pdh_sweep_short", sym) not in existing_keys and not kz_5m.empty:
                     for ts5, row5 in kz_5m.iterrows():
                         o5, h5, l5, c5, v5 = float(row5["open"]), float(row5["high"]), float(row5["low"]), float(row5["close"]), float(row5["volume"])
                         atr5 = float(row5["atr14"]) if math.isfinite(float(row5["atr14"])) else 0.0
                         v20_5 = float(row5["vol20"]) if math.isfinite(float(row5["vol20"])) else 0.0
                         vr5 = v5 / max(v20_5, 1.0) if v20_5 > 0 else 0.0
                         rng5 = h5 - l5
-                        if atr5 <= 0 or vr5 < 1.2 or rng5 <= 0 or (c5 * v5) < 2_000_000:
+                        if atr5 <= 0 or vr5 < 2.0 or rng5 <= 0 or (c5 * v5) < 2_000_000:
                             continue
                         hi_w5 = (h5 - max(o5, c5)) / rng5
                         lo_w5 = (min(o5, c5) - l5) / rng5
@@ -3486,7 +6365,7 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
                             ep5 = c5
                             sl5 = (h5 + 0.5 * atr5) if side5 == "SHORT" else (l5 - 0.5 * atr5)
                             rp5 = abs(sl5 - ep5) / ep5 if ep5 > 0 else 0.0
-                            if 0.003 <= rp5 <= 0.025:
+                            if 0.010 <= rp5 <= 0.025:
                                 tgt_d5 = max(2.0 * abs(sl5 - ep5), ep5 * 0.010)
                                 tgt5 = (ep5 - tgt_d5) if side5 == "SHORT" else (ep5 + tgt_d5)
                                 wick_pct5 = (hi_w5 if side5 == "SHORT" else lo_w5) * 100.0
@@ -3502,7 +6381,7 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
                                 break
 
                 # 2) Liquidity Sweep Base (Original Base: 09:30-14:45, Wick >= 50%, 2.0R Target, 15:15 EOD)
-                if (target_d, "intraday_pdh_pdl_sweep_v3", sym) not in existing_keys:
+                if False and data_src == "ANGEL_ONE" and (target_d, "intraday_pdh_pdl_sweep_v3", sym) not in existing_keys:
                     for ts, row in kz_sw_base.iterrows():
                         o, h, l, c, v = float(row["open"]), float(row["high"]), float(row["low"]), float(row["close"]), float(row["volume"])
                         atr = float(row["atr14"]) if math.isfinite(float(row["atr14"])) else 0.0
@@ -3529,7 +6408,7 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
                             t_str = cts3.strftime("%H:%M")
                             sl = (h + 0.5 * atr) if side_v3 == "SHORT" else (l - 0.5 * atr)
                             rp = abs(sl - ep) / ep if ep > 0 else 0.0
-                            if 0.003 <= rp <= 0.025:
+                            if 0.010 <= rp <= 0.025:
                                 tgt = (ep - 2.0 * (sl - ep)) if side_v3 == "SHORT" else (ep + 2.0 * (ep - sl))
                                 wick_pct = (hi_wick if side_v3 == "SHORT" else lo_wick) * 100.0
                                 lvl_lbl = f"PDH {pdh:.2f}" if side_v3 == "SHORT" else f"PDL {pdl:.2f}"
@@ -3934,6 +6813,7 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
             # Capped strategies (V1 top-2 per 15m bar, SSRN ORB top-1/day) are written only
             # after the whole pass, where the cap is applied; saving them per batch bypassed it.
             _pending = [c for c in new_calls if c["id"] not in _saved_ids
+                        and c.get("strategy_id") in active_ids
                         and c.get("strategy_id") not in ("intraday_15m_pdh_sweep_short", "intraday_ssrn_orb_htf", "ssrn_real_inst_big_flow")]
             if _pending:
                 with _LOCK:
@@ -3973,6 +6853,8 @@ def _scan_intraday_15m_strategies(today_str: str, existing_keys: set) -> tuple[L
     other_new: List[Dict[str, Any]] = []
     for nc in new_calls:
         sid = nc.get("strategy_id")
+        if sid not in active_ids:
+            continue
         if sid in _capped_lsv_ids:
             grouped_lsv.setdefault((sid, nc.get("date"), nc.get("time")), []).append(nc)
         elif sid == "intraday_ssrn_orb_htf":
@@ -4024,12 +6906,14 @@ async def _scan_custom_scanner_strategies_async(today_str: str, existing_keys: s
         "intraday_15m_pdh_sweep_short", "intraday_5m_pdh_sweep_short", "intraday_pdh_pdl_sweep_v3",
         "intraday_15m_pdh_sweep_v2_new", "intraday_15m_pdh_sweep_v3_new", "orderflow_pocket_pivot_swing",
         "intraday_15m_pdl_sweep_of", "ssrn_fake_breakout_v2", "ssrn_fake_breakout_v2_new",
-        "news_driven_gap_ups", "intraday_ssrn_orb_htf", "intraday_preopen_dip_buy",
-        "news_flash_30m", "intraday_liquidity_sweep_v2",
-        "intraday_15m_sweep_v4", "intraday_15m_sweep_v5", "intraday_15m_sweep_v6",
+        "news_driven_gap_ups", "intraday_ssrn_orb_htf",
+        "news_live", "news_live_mid", "news_live_strict", "news_flash_30m", "intraday_liquidity_sweep_v2",
+        "intraday_15m_sweep_v4", "intraday_15m_sweep_v6",
         "intraday_5m_sweep_v7", "intraday_15m_sweep_v8", "intraday_15m_sweep_v9",
         "intraday_15m_sweep_v9_nf", "intraday_5m_sweep_v10", "intraday_5m_sweep_v10_nf",
-        "intraday_1m_sweep_v11",
+        "intraday_1m_sweep_v11", "intraday_fno_gapdn_bounce", "intraday_gappey_5m_orb",
+        "intraday_fvg_morning_short",
+        "intraday_mtf_20d_sweep",
     }
     now = _now_ist()
     hhmm = now.strftime("%H:%M")
@@ -4310,12 +7194,11 @@ def _fetch_missing_ltps(symbols: List[str]) -> Dict[str, float]:
     if not symbols:
         return out
     try:
-        from backend_py.engine.angel_engine import angel_engine
-        if angel_engine.is_connected() or angel_engine.authenticate():
-            aq = angel_engine.get_quotes(symbols)
-            for s, q in aq.items():
-                if q and q.get("ltp"):
-                    out[s] = float(q["ltp"])
+        from backend_py.engine.live_data_router import get_quotes as _router_quotes
+        aq = _router_quotes(symbols)
+        for s, q in (aq or {}).items():
+            if q and q.get("ltp"):
+                out[s] = float(q["ltp"])
     except Exception:
         pass
     try:
@@ -4350,6 +7233,17 @@ def _fetch_missing_ltps(symbols: List[str]) -> Dict[str, float]:
 
 
 _PREOPEN_CACHE: Dict[str, List[Dict[str, Any]]] = {}
+_PREOPEN_FULL_CACHE: Dict[str, List[Dict[str, Any]]] = {}
+PREOPEN_ALL_LIVE_IDS = frozenset({
+    "news_driven_gap_ups",
+    "intraday_preopen_gap_914",
+    "pre40_top10_base_fade",
+    "pre40_top10_gap_gt35_fade",
+    "pre40_top10_c2_counter_ma20",
+    "pre40_top10_c1_2day_exhaust",
+    "pre40_top10_c3_rsi3_extreme",
+})
+_UNIVERSE_SET_CACHE: Optional[set] = None
 # Yahoo's 1m endpoint rate-limits whole batches (429). Once a pass sees that, stop asking for a
 # while and let the Angel One feed carry the scan instead of burning minutes inside yfinance.
 _YF_1M_BLOCKED_UNTIL: float = 0.0
@@ -4390,21 +7284,50 @@ def _is_etf_symbol(sym: str) -> bool:
     return any(tok in u for tok in ("ETF", "BEES", "GOLD", "SILVER", "LIQUID", "GILT", "NIFTY"))
 
 
+def _load_liquid_universe_set() -> set:
+    global _UNIVERSE_SET_CACHE
+    if _UNIVERSE_SET_CACHE is not None:
+        return _UNIVERSE_SET_CACHE
+    try:
+        uni_path = HISTORY_PATH.parent / "universe_filtered.json"
+        if uni_path.exists():
+            raw = json.loads(uni_path.read_text(encoding="utf-8"))
+            stocks = raw.get("stocks", raw) if isinstance(raw, dict) else raw
+            _UNIVERSE_SET_CACHE = {
+                str(s["symbol"] if isinstance(s, dict) else s).strip().upper()
+                for s in stocks
+                if s
+            }
+            return _UNIVERSE_SET_CACHE
+    except Exception as exc:
+        print(f"[PreOpen40] Failed to load universe_filtered.json: {exc}")
+    _UNIVERSE_SET_CACHE = set()
+    return _UNIVERSE_SET_CACHE
+
+
 def _prepare_preopen_watchlist(today_str: str) -> List[Dict[str, Any]]:
-    """09:08-09:14: Fetches Top-30 Gainers + Top-10 Losers (40 stocks), runs 11-thread News, subscribes to 10s SNAP_QUOTE."""
+    """09:08-09:18: Fetches NSE pre-open snapshot in <1s WITHOUT blocking on news lookup.
+
+    Populates:
+      - _PREOPEN_FULL_CACHE[today_str]: ALL liquid 1,006 NSE symbols with |gap| >= 2.0%
+        (used by intraday_preopen_gap_914 and all 5 pre40_top10_* strategies).
+      - _PREOPEN_CACHE[today_str]: Top-30 Gainers + Top-10 Losers (tov >= 0.10 Cr)
+        (used by news_driven_gap_ups).
+    """
     now = _now_ist()
     hhmm = now.strftime("%H:%M")
     cached = _PREOPEN_CACHE.get(today_str)
-    if cached:
+    if cached and _PREOPEN_FULL_CACHE.get(today_str):
         # Inside the auction window the book moves; re-read it every 15 s so the 09:14 call
         # is never built from an 09:09 snapshot. After 09:16 NSE's stamp is final.
         if hhmm >= "09:16" or (time.time() - _PREOPEN_CACHE_FETCHED.get(today_str, 0.0)) < 15.0:
             return cached
     gainers: List[Dict[str, Any]] = []
     losers: List[Dict[str, Any]] = []
+    full_pool: List[Dict[str, Any]] = []
+    uni_set = _load_liquid_universe_set()
     try:
         import urllib.request
-        from concurrent.futures import ThreadPoolExecutor
         req = urllib.request.Request(
             "https://www.nseindia.com/api/market-data-pre-open?key=ALL",
             headers={
@@ -4424,7 +7347,7 @@ def _prepare_preopen_watchlist(today_str: str) -> List[Dict[str, Any]]:
             except Exception:
                 snap_date = ""
         # NSE serves the last auction it ran, so a weekend/off-hours request still returns the
-        # previous session's rows. Only a snapshot stamped with today's date is today's 40.
+        # previous session's rows. Only a snapshot stamped with today's date is today's snapshot.
         if snap_date and snap_date != today_str:
             print(f"[PreOpen40] NSE snapshot {snap_ts} is not today ({today_str}); skipping")
             return []
@@ -4436,12 +7359,28 @@ def _prepare_preopen_watchlist(today_str: str) -> List[Dict[str, Any]]:
                 continue
             iep = float(m.get("iep") or p.get("IEP") or m.get("lastPrice") or 0)
             prev = float(m.get("previousClose") or p.get("prevClose") or 0)
-            pchg = float(m.get("pChange") or p.get("perChange") or 0)
+            if iep <= 0 or prev <= 0:
+                continue
+            pchg = float(m.get("pChange") or p.get("perChange") or ((iep - prev) / prev * 100.0))
             tov = float(m.get("totalTurnover") or 0) / 1e7
             bq = int(p.get("totalBuyQuantity") or 0)
             sq = int(p.get("totalSellQuantity") or 0)
-            if iep >= 50 and prev > 0 and tov >= 0.10:
-                rec = {"symbol": sym, "iep": iep, "prev_close": prev, "gap_pct": round(pchg, 2), "tov_cr": round(tov, 2), "buy_q": bq, "sell_q": sq}
+            rec = {
+                "symbol": sym,
+                "iep": iep,
+                "prev_close": prev,
+                "gap_pct": round(pchg, 2),
+                "tov_cr": round(tov, 2),
+                "buy_q": bq,
+                "sell_q": sq,
+                "catalyst": "TECHNICAL_TAPE",
+                "news_note": "",
+            }
+            # Full liquid 1,006 NSE pool (no gainers[:30]/losers[:10] crowding, no tov>=0.10 drop)
+            if abs(pchg) >= 2.0 and (not uni_set or sym in uni_set):
+                full_pool.append(rec)
+            # Legacy Top-30G + Top-10L watchlist for news_driven_gap_ups
+            if iep >= 50 and tov >= 0.10:
                 if pchg >= 2.0:
                     gainers.append(rec)
                 elif pchg <= -2.0:
@@ -4449,25 +7388,21 @@ def _prepare_preopen_watchlist(today_str: str) -> List[Dict[str, Any]]:
         gainers.sort(key=lambda x: -x["gap_pct"])
         losers.sort(key=lambda x: x["gap_pct"])
         rows = gainers[:30] + losers[:10]
-        if rows:
-            from backend_py.engine.news_catalyst_service import NewsCatalystService
-            ncs = NewsCatalystService.get_instance()
-            with ThreadPoolExecutor(max_workers=11) as pool:
-                infos = list(pool.map(lambda r: ncs.get_stock_catalyst_info(r["symbol"]), rows))
-            for r, info in zip(rows, infos):
-                r["catalyst"] = (info or {}).get("catalyst_verdict") or "TECHNICAL_TAPE"
-                r["news_note"] = (info or {}).get("latest_news") or ""
+        full_pool.sort(key=lambda x: -abs(x["gap_pct"]))
+        if rows or full_pool:
             try:
                 from backend_py.engine.angel_snap_recorder import angel_snap_recorder
-                angel_snap_recorder.set_dynamic_symbols([r["symbol"] for r in rows])
+                sub_syms = list(dict.fromkeys([r["symbol"] for r in (rows + full_pool[:20])]))
+                angel_snap_recorder.set_dynamic_symbols(sub_syms)
             except Exception:
                 pass
             _PREOPEN_CACHE[today_str] = rows
+            _PREOPEN_FULL_CACHE[today_str] = full_pool
             _PREOPEN_CACHE_TS[today_str] = snap_ts
             _PREOPEN_CACHE_FETCHED[today_str] = time.time()
             return rows
-    except Exception:
-        pass
+    except Exception as exc:
+        print(f"[PreOpen40] NSE pre-open fetch failed: {type(exc).__name__}: {exc}")
     return []
 
 
@@ -4508,6 +7443,7 @@ def _preopen_prediction(w: Dict[str, Any]) -> Dict[str, Any]:
 # backtest trades, +0.13%/trade on the 30 live-day replayed trades vs -0.13% before).
 PREOPEN_TRADES_N = 10
 PREOPEN_STOP_PCT = 0.020
+PREOPEN_GAP_914_ID = "intraday_preopen_gap_914"
 
 
 def _is_news_tagged(catalyst: Any) -> bool:
@@ -4515,88 +7451,124 @@ def _is_news_tagged(catalyst: Any) -> bool:
     return "NEWS" in t or "CATALYST" in t
 
 
-def _select_preopen_trades(rows: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """From the 09:14 40-name read: 1.5%-10% two-sided technical gaps, ranked by proven 09:15->09:30 edges.
+def _select_preopen_gap_914(rows: List[Dict[str, Any]],
+                            metrics: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
+    """Pre-Open Gap (09:14) selection across the full 1,006 liquid NSE universe.
 
-    Skips high-continuation traps (Gap Down right at 20d Low support, Gap Down after a Green Day,
-    and +7%..+10% Breakout Gap Ups above 20d High). Prioritizes:
-      1. GDN_BD20L_5to7 (-5%..-7% below 20d Low: 82.8% rev, PF 6.53)
-      2. GDN_BD20L (-3%..-10% below 20d Low: 69.5% rev, PF 3.39)
-      3. GDN_AFTER_RED / GDN_BELOW_MA200 (61.4%-63.6% rev, PF 2.05-2.58)
-      4. COUNTER_MA20 (Gap-Up < SMA20 or Gap-Dn > SMA20: OOS WR 52.2%, PF 1.72)
-      5. GUP_20DH_RESIST / GUP_BO3to5 (63% rev at 20dH / 57.9% rev +3%..+5% BO, PF 1.64-1.75)
+    Matches Fyers N=1,254 backtest: 2.0% <= |gap| <= 5.0%, Counter-MA20
+    (Gap-Up with IEP < MA20 -> SHORT; Gap-Down with IEP > MA20 -> LONG).
+    No Top-10 cap and no buy_q/sell_q gate so valid calls are never dropped.
     """
-    try:
-        from backend_py.engine.market_engine import MarketEngine
-        metrics = getattr(MarketEngine.get_instance(), "stock_metrics", {}) or {}
-    except Exception:
-        metrics = {}
+    if metrics is None:
+        try:
+            from backend_py.engine.market_engine import MarketEngine
+            metrics = getattr(MarketEngine.get_instance(), "stock_metrics", {}) or {}
+        except Exception:
+            metrics = {}
+    picks: List[Dict[str, Any]] = []
+    for r in rows or []:
+        try:
+            gp = float(r.get("gap_pct") or 0.0)
+            ag = abs(gp)
+            if not (2.0 <= ag <= 5.0):
+                continue
+            sym = str(r.get("symbol") or "").strip().upper()
+            m = metrics.get(sym) or {}
+            sma20 = float(m.get("sma20") or m.get("ma20") or 0.0)
+            iep = float(r.get("iep") or 0.0)
+            prev_c = float(r.get("prev_close") or m.get("prevClose") or 0.0)
+            if sma20 <= 0 or iep <= 0 or prev_c <= 0:
+                continue
+            if gp > 0 and iep < sma20:
+                side = "SHORT"
+            elif gp < 0 and iep > sma20:
+                side = "LONG"
+            else:
+                continue
+            pick = dict(r)
+            pick["_side"] = side
+            pick["_sma20"] = sma20
+            picks.append(pick)
+        except Exception:
+            continue
+    picks.sort(key=lambda x: -abs(float(x.get("gap_pct") or 0.0)))
+    return picks
 
-    picks = []
-    for r in rows:
-        if _is_news_tagged(r.get("catalyst")):
-            continue
-        gp = float(r.get("gap_pct") or 0.0)
-        if not (1.5 <= abs(gp) <= 10.0):
-            continue
-        if float(r.get("buy_q") or 0) <= 0 or float(r.get("sell_q") or 0) <= 0:
-            continue
+
+def _load_cached_rsi3_map(today_str: str) -> Dict[str, float]:
+    """Compute prior RSI(3) from cached Fyers 1D closes if available (fast, 0 API calls)."""
+    out: Dict[str, float] = {}
+    try:
+        import pickle
+        p = HISTORY_PATH.parent / "fyers_n300_cache" / "d1_closes_2025_2026.pkl"
+        if not p.exists():
+            return out
+        d1 = pickle.load(open(p, "rb"))
+        for sym, cmap in d1.items():
+            prior = [k for k in sorted(cmap.keys()) if k < today_str]
+            if len(prior) < 4:
+                continue
+            vals = [float(cmap[x]) for x in prior[-4:]]
+            diffs = [vals[i] - vals[i - 1] for i in range(1, len(vals))]
+            g = sum(d for d in diffs if d > 0)
+            l = abs(sum(d for d in diffs if d < 0))
+            out[sym] = 100.0 if l <= 1e-9 else (100.0 - 100.0 / (1.0 + g / l))
+    except Exception:
+        pass
+    return out
+
+
+def _select_pre40_top10_fades(
+    full_pool: List[Dict[str, Any]],
+    today_str: str,
+    metrics: Optional[Dict[str, Any]] = None,
+) -> Dict[str, List[Dict[str, Any]]]:
+    """Select Top-10 widest gaps (2-10%) from full 1,006 NSE universe for all 5 proven fade strategies."""
+    if metrics is None:
+        try:
+            from backend_py.engine.market_engine import MarketEngine
+            metrics = getattr(MarketEngine.get_instance(), "stock_metrics", {}) or {}
+        except Exception:
+            metrics = {}
+    rsi3_map = _load_cached_rsi3_map(today_str)
+    pool = [r for r in (full_pool or []) if 2.0 <= abs(float(r.get("gap_pct") or 0.0)) <= 10.0]
+    pool.sort(key=lambda r: -abs(float(r.get("gap_pct") or 0.0)))
+    top10 = pool[:10]
+
+    out: Dict[str, List[Dict[str, Any]]] = {
+        "pre40_top10_base_fade": [],
+        "pre40_top10_gap_gt35_fade": [],
+        "pre40_top10_c2_counter_ma20": [],
+        "pre40_top10_c1_2day_exhaust": [],
+        "pre40_top10_c3_rsi3_extreme": [],
+    }
+    for r in top10:
         sym = str(r.get("symbol") or "").strip().upper()
+        gp = float(r.get("gap_pct") or 0.0)
+        ag = abs(gp)
+        side = "SHORT" if gp > 0 else "LONG"
         m = metrics.get(sym) or {}
         sma20 = float(m.get("sma20") or m.get("ma20") or 0.0)
-        sma200 = float(m.get("sma200") or 0.0)
-        hi20 = float(m.get("high21D") or 0.0)
-        lo20 = float(m.get("low21D") or 0.0)
         prev_c = float(r.get("prev_close") or m.get("prevClose") or 0.0)
-        prev_o = float(m.get("open") or 0.0)
-        iep = float(r.get("iep") or 0.0)
+        perf1d = float(m.get("perf1D") or m.get("todayChangePercent") or 0.0) / 100.0
+        rsi3 = rsi3_map.get(sym)
 
-        # Skip high-continuation traps
-        if lo20 > 0 and iep > 0 and gp < 0 and lo20 <= iep <= lo20 * 1.015:
-            continue  # Gap Down right at 20d Low support (50% continued down)
-        if hi20 > 0 and iep > 0 and gp >= 7.0 and iep > hi20:
-            continue  # +7%..+10% Breakout Gap Up (43.9% continued up)
-        if gp <= -3.0 and prev_o > 0 and prev_c > prev_o:
-            continue  # Gap Down after Green Day (47.3% continued down)
+        item = dict(r)
+        item["_side"] = side
+        item["_sma20"] = sma20
+        item["_prev_ret"] = perf1d
+        item["_rsi3"] = rsi3
 
-        tags = []
-        prio = 0
-        if gp < 0 and lo20 > 0 and iep > 0 and iep < lo20:
-            if -7.0 <= gp <= -5.0:
-                tags.append("GDN_BD20L_5to7(82.8%)")
-                prio = max(prio, 6)
-            elif gp <= -3.0:
-                tags.append("GDN_BD20L(69.5%)")
-                prio = max(prio, 5)
-        if gp <= -3.0 and prev_o > 0 and prev_c < prev_o:
-            tags.append("GDN_AFTER_RED(61.4%)")
-            prio = max(prio, 4)
-        if gp <= -3.0 and sma200 > 0 and prev_c < sma200:
-            tags.append("GDN_BELOW_MA200(63.6%)")
-            prio = max(prio, 4)
-        if sma20 > 0 and prev_c > 0:
-            if (gp > 0 and prev_c < sma20) or (gp < 0 and prev_c > sma20):
-                tags.append("COUNTER_MA20")
-                prio = max(prio, 3)
-        if gp > 0 and hi20 > 0 and iep > 0:
-            if abs(iep - hi20) / hi20 <= 0.015:
-                tags.append("GUP_20DH_RESIST(63%)")
-                prio = max(prio, 3)
-            elif 3.0 <= gp <= 5.0 and iep > hi20:
-                tags.append("GUP_BO3to5(57.9%)")
-                prio = max(prio, 3)
-
-        # Require at least one proven edge tag when metrics exist
-        if sma20 > 0 and prio == 0:
-            continue
-
-        r_copy = dict(r)
-        r_copy["_prio"] = prio
-        r_copy["_setup_tag"] = " + ".join(tags) if tags else "TECH_GAP"
-        picks.append(r_copy)
-
-    picks.sort(key=lambda r: (-int(r.get("_prio") or 0), -abs(float(r.get("gap_pct") or 0.0))))
-    return picks[:PREOPEN_TRADES_N]
+        out["pre40_top10_base_fade"].append(item)
+        if ag >= 3.5:
+            out["pre40_top10_gap_gt35_fade"].append(item)
+        if sma20 > 0 and prev_c > 0 and ((gp > 0 and prev_c < sma20) or (gp < 0 and prev_c > sma20)):
+            out["pre40_top10_c2_counter_ma20"].append(item)
+        if (gp > 0 and perf1d >= 0.01) or (gp < 0 and perf1d <= -0.01):
+            out["pre40_top10_c1_2day_exhaust"].append(item)
+        if rsi3 is not None and ((gp > 0 and rsi3 >= 80.0) or (gp < 0 and rsi3 <= 20.0)):
+            out["pre40_top10_c3_rsi3_extreme"].append(item)
+    return out
 
 
 def _preopen_stop_hit(call: Dict[str, Any], px: float) -> bool:
@@ -4718,107 +7690,179 @@ def _resolve_preopen_0930_outcomes(target_calls: List[Dict[str, Any]], today_str
 
 
 def _scan_preopen_dip_strategy(today_str: str, existing_keys: set) -> List[Dict[str, Any]]:
-    """09:12-09:14: reads Top-30 Gainers + Top-10 Losers, logs the 10 traded gaps; 09:15+ marks them live."""
+    """09:12-09:18: fires all 6 proven pre-open fade strategies (<1s, decoupled from news)
+    plus News-Driven Gap-Ups separately; 09:16+ marks them live."""
     now = _now_ist()
     hhmm = now.strftime("%H:%M")
-    # The 09:14 call is an auction call. Before the window there is nothing to call and after
-    # 09:45 a late start must not fabricate a trade out of a finished auction.
     if hhmm < "09:08" or hhmm > "09:45":
         return []
     watch_all = _prepare_preopen_watchlist(today_str)
-    if not watch_all:
+    full_pool = _PREOPEN_FULL_CACHE.get(today_str) or watch_all
+    if not full_pool and not watch_all:
         return []
-    watch = _select_preopen_trades(watch_all)
-    if not watch:
-        return []
+    gap_watch = _select_preopen_gap_914(full_pool)
+    pre40_groups = _select_pre40_top10_fades(full_pool, today_str)
 
     new_calls: List[Dict[str, Any]] = []
     fno_set = set(_load_fno_symbols())
     now_iso = now.isoformat()
+    entry_src = "PREOPEN_IEP" if hhmm <= "09:14" else "PREOPEN_IEP_FALLBACK"
     from backend_py.engine.angel_snap_recorder import angel_snap_recorder
 
-    # 1) Create all 40 Pre-Open Watchlist entries by 09:14 so user sees them in Strategy History
-    for w in watch:
-        sym = w["symbol"]
-        if (today_str, "intraday_preopen_dip_buy", sym) in existing_keys:
-            continue
-        pred = _preopen_prediction(w)
-        # Measured: the gap direction carries the edge into 09:40; the 09:14 book imbalance did
-        # not (it was the losing side of the trade in the live rows). The prediction is kept as
-        # context on the row, not as the side selector.
-        side = "SHORT" if float(w["gap_pct"]) >= 0 else "LONG"
-        ep = round(w["iep"], 2)
-        sl = round(ep * (1.0 - PREOPEN_STOP_PCT) if side == "LONG" else ep * (1.0 + PREOPEN_STOP_PCT), 2)
-        tgt = None  # time exit at 09:30; a 2% target cut the winners short in the replay
-        imb = f"Buy {w['buy_q']:,} vs Sell {w['sell_q']:,}"
-        stag = w.get("_setup_tag") or "TECH_GAP"
-        reason = (f"[{stag}] Gap {w['gap_pct']:+.2f}% reverse fade | "
-                  f"09:14 read {pred['dir']} {pred['conf']}% ({pred['why']}) | {w['catalyst']} | "
-                  f"PreOpen ₹{w['tov_cr']}Cr | {imb} | 2% stop, exit 09:30")
-        cat_lbl = "News" if "NEWS" in str(w["catalyst"]).upper() or "CATALYST" in str(w["catalyst"]).upper() else "Technical"
-        new_calls.append({
-            "id": f"{today_str}_intraday_preopen_dip_buy_{sym}",
-            "date": today_str,
-            "time": "09:14",
-            "strategy_id": "intraday_preopen_dip_buy",
-            "strategy_name": "Pre-Open 40 Scalping",
-            "category": "Scalping",
-            "symbol": sym,
-            "index_tag": _get_index_bucket(sym),
-            "catalyst_tag": cat_lbl,
-            "pred_dir": pred["dir"],
-            "pred_conf": pred["conf"],
-            "pred_basis": pred["why"],
-            "pred_method": pred["method"],
-            "gap_pct": w["gap_pct"],
-            "m15_pct": 0.0,
-            "move_since_open_pct": 0.0,
-            "is_fno": sym in fno_set,
-            "side": side,
-            "entry_price": ep,
-            "stop_loss": sl,
-            "initial_stop_loss": sl,
-            "target_price": tgt,
-            "exit_rule": "TIME_0930",
-            "selection": f"TOP_{PREOPEN_TRADES_N}_GAP_CONTINUATION",
-            "rvol": 1.0,
-            "delta_pct": 0.0,
-            "prev_delta_pct": 0.0,
-            "prev_deltas": [],
-            "buy_vol": w["buy_q"],
-            "sell_vol": w["sell_q"],
-            "orderflow_source": "PREOPEN_DEPTH",
-            "reason": reason,
-            "status": "OPEN",
-            "ltp": ep,
-            "exit_price": None,
-            "exit_time": None,
-            "net_pnl": 0.0,
-            "return_pct": 0.0,
-            "friction": MIS_COST,
-            "data_source": "NSE_PREOPEN_40",
-            "data_timestamp": _PREOPEN_CACHE_TS.get(today_str),
-            "created_at": now_iso,
-        })
-        existing_keys.add((today_str, "intraday_preopen_dip_buy", sym))
+    # 1c) Technical Pre-Open Fade Strategies FIRST (<1s, never blocked by news lookup)
+    #     Window widened from 09:12-09:14 to 09:12-09:18 (one shot per symbol per day).
+    if "09:12" <= hhmm <= "09:18":
+        for w in gap_watch:
+            sym = w["symbol"]
+            if (today_str, PREOPEN_GAP_914_ID, sym) in existing_keys:
+                continue
+            side = w["_side"]
+            ep = round(w["iep"], 2)
+            sl = round(ep * (1.0 + PREOPEN_STOP_PCT) if side == "SHORT" else ep * (1.0 - PREOPEN_STOP_PCT), 2)
+            ma20 = float(w.get("_sma20") or 0.0)
+            reason = (f"[GAP_FADE_MA20] Gap {w['gap_pct']:+.2f}% -> {side} "
+                      f"(IEP {ep:.2f} vs MA20 {ma20:.2f}) | 2% stop, exit 09:30")
+            new_calls.append({
+                "id": f"{today_str}_{PREOPEN_GAP_914_ID}_{sym}",
+                "date": today_str,
+                "time": "09:14",
+                "signal_time": hhmm,
+                "entry_source": entry_src,
+                "strategy_id": PREOPEN_GAP_914_ID,
+                "strategy_name": "Pre-Open Gap (09:14)",
+                "category": "Scalping",
+                "symbol": sym,
+                "index_tag": _get_index_bucket(sym),
+                "catalyst_tag": "Technical",
+                "setup_tag": "GAP_FADE_MA20",
+                "gap_pct": w["gap_pct"],
+                "m15_pct": 0.0,
+                "move_since_open_pct": 0.0,
+                "is_fno": sym in fno_set,
+                "side": side,
+                "entry_price": ep,
+                "stop_loss": sl,
+                "initial_stop_loss": sl,
+                "target_price": None,
+                "exit_rule": "TIME_0930",
+                "selection": "FULL_1006_GAP_2.0_5.0_COUNTER_MA20",
+                "rvol": 1.0,
+                "delta_pct": 0.0,
+                "prev_delta_pct": 0.0,
+                "prev_deltas": [],
+                "buy_vol": w["buy_q"],
+                "sell_vol": w["sell_q"],
+                "orderflow_source": "PREOPEN_DEPTH",
+                "reason": reason,
+                "status": "OPEN",
+                "ltp": ep,
+                "exit_price": None,
+                "exit_time": None,
+                "net_pnl": 0.0,
+                "return_pct": 0.0,
+                "friction": MIS_COST,
+                "data_source": "NSE_PREOPEN_GAP_914",
+                "data_timestamp": _PREOPEN_CACHE_TS.get(today_str),
+                "created_at": now_iso,
+            })
+            existing_keys.add((today_str, PREOPEN_GAP_914_ID, sym))
 
-    # 1b) News-Driven Gap-Ups Only (Material News + Gap >= +1.5%): SHORT by default; LONG only if too positive (Gap >= +5% & 2x Buy/Sell)
-    news_watch = [
-        r for r in watch_all
-        if ("MATERIAL" in str(r.get("catalyst") or "").upper() or "CATALYST" in str(r.get("catalyst") or "").upper())
-        and float(r.get("gap_pct") or 0.0) >= 1.5
-    ]
+        _pre40_labels = {
+            "pre40_top10_base_fade": ("Pre-Open 40 Top-10 Fade (2-10%)", "TOP10_BASE_FADE"),
+            "pre40_top10_gap_gt35_fade": ("Pre-Open 40 Gap >=3.5% Fade", "TOP10_GAP_GT35_FADE"),
+            "pre40_top10_c2_counter_ma20": ("Pre-Open 40 Counter-MA20 Fade", "TOP10_COUNTER_MA20"),
+            "pre40_top10_c1_2day_exhaust": ("Pre-Open 40 2-Day Exhaustion Fade", "TOP10_2DAY_EXHAUST"),
+            "pre40_top10_c3_rsi3_extreme": ("Pre-Open 40 RSI(3) Extreme Fade", "TOP10_RSI3_EXTREME"),
+        }
+        for sid, items in pre40_groups.items():
+            sname, tag = _pre40_labels[sid]
+            for w in items:
+                sym = w["symbol"]
+                if (today_str, sid, sym) in existing_keys:
+                    continue
+                side = w["_side"]
+                ep = round(w["iep"], 2)
+                sl = round(ep * (1.0 + PREOPEN_STOP_PCT) if side == "SHORT" else ep * (1.0 - PREOPEN_STOP_PCT), 2)
+                extra = ""
+                if sid == "pre40_top10_c2_counter_ma20":
+                    extra = f" | prev vs MA20 {w.get('_sma20', 0):.2f}"
+                elif sid == "pre40_top10_c1_2day_exhaust":
+                    extra = f" | prev1D {w.get('_prev_ret', 0)*100:+.2f}%"
+                elif sid == "pre40_top10_c3_rsi3_extreme" and w.get("_rsi3") is not None:
+                    extra = f" | RSI3 {w['_rsi3']:.1f}"
+                new_calls.append({
+                    "id": f"{today_str}_{sid}_{sym}",
+                    "date": today_str,
+                    "time": "09:14",
+                    "signal_time": hhmm,
+                    "entry_source": entry_src,
+                    "strategy_id": sid,
+                    "strategy_name": sname,
+                    "category": "Scalping",
+                    "symbol": sym,
+                    "index_tag": _get_index_bucket(sym),
+                    "catalyst_tag": "Technical",
+                    "setup_tag": tag,
+                    "gap_pct": w["gap_pct"],
+                    "m15_pct": 0.0,
+                    "move_since_open_pct": 0.0,
+                    "is_fno": sym in fno_set,
+                    "side": side,
+                    "entry_price": ep,
+                    "stop_loss": sl,
+                    "initial_stop_loss": sl,
+                    "target_price": None,
+                    "exit_rule": "TIME_0930",
+                    "selection": tag,
+                    "rvol": 1.0,
+                    "delta_pct": 0.0,
+                    "prev_delta_pct": 0.0,
+                    "prev_deltas": [],
+                    "buy_vol": w["buy_q"],
+                    "sell_vol": w["sell_q"],
+                    "orderflow_source": "PREOPEN_DEPTH",
+                    "reason": f"[{tag}] Gap {w['gap_pct']:+.2f}% -> {side}{extra} | 2% stop, exit 09:30",
+                    "status": "OPEN",
+                    "ltp": ep,
+                    "exit_price": None,
+                    "exit_time": None,
+                    "net_pnl": 0.0,
+                    "return_pct": 0.0,
+                    "friction": MIS_COST,
+                    "data_source": "NSE_PREOPEN_FULL_1006",
+                    "data_timestamp": _PREOPEN_CACHE_TS.get(today_str),
+                    "created_at": now_iso,
+                })
+                existing_keys.add((today_str, sid, sym))
+
+    # 1b) News-Driven Gap-Ups Only (Material News + Gap >= +1.5%): enrich catalyst lazily AFTER technical calls
+    news_watch: List[Dict[str, Any]] = []
+    if watch_all:
+        try:
+            from concurrent.futures import ThreadPoolExecutor
+            from backend_py.engine.news_catalyst_service import NewsCatalystService
+            need_news = [r for r in watch_all if float(r.get("gap_pct") or 0.0) >= 1.5 and r.get("catalyst") == "TECHNICAL_TAPE"]
+            if need_news:
+                ncs = NewsCatalystService.get_instance()
+                with ThreadPoolExecutor(max_workers=11) as pool:
+                    infos = list(pool.map(lambda r: ncs.get_stock_catalyst_info(r["symbol"]), need_news))
+                for r, info in zip(need_news, infos):
+                    r["catalyst"] = (info or {}).get("catalyst_verdict") or "TECHNICAL_TAPE"
+                    r["news_note"] = (info or {}).get("latest_news") or ""
+        except Exception:
+            pass
+        news_watch = [
+            r for r in watch_all
+            if ("MATERIAL" in str(r.get("catalyst") or "").upper() or "CATALYST" in str(r.get("catalyst") or "").upper())
+            and float(r.get("gap_pct") or 0.0) >= 1.5
+        ]
     for w in news_watch:
         sym = w["symbol"]
         if (today_str, "news_driven_gap_ups", sym) in existing_keys:
             continue
         ep = round(w["iep"], 2)
-        bq = float(w.get("buy_q") or 0.0)
-        sq = float(w.get("sell_q") or 0.0)
-        pred_ng = _preopen_prediction(w)
-        too_positive = (pred_ng.get("dir") == "UP" and float(pred_ng.get("conf") or 0.0) >= 90.0 and bq > sq)
-        side_ng = "LONG" if too_positive else "SHORT"
-        sl = round(ep * (1.0 + PREOPEN_STOP_PCT), 2) if side_ng == "SHORT" else round(ep * (1.0 - PREOPEN_STOP_PCT), 2)
+        side_ng = "SHORT"
+        sl = round(ep * (1.0 + PREOPEN_STOP_PCT), 2)
         new_calls.append({
             "id": f"{today_str}_news_driven_gap_ups_{sym}",
             "date": today_str,
@@ -4862,7 +7906,7 @@ def _scan_preopen_dip_strategy(today_str: str, existing_keys: set) -> List[Dict[
 
     # 2) At/after 09:16 IST, enrich today's Pre-Open & News-Driven Gap-Up records with live LTP, 09:15 Move %, and Bid/Ask Delta
     if hhmm >= "09:16":
-        syms = list(dict.fromkeys([w["symbol"] for w in watch] + [w["symbol"] for w in news_watch]))
+        syms = list(dict.fromkeys([w["symbol"] for w in news_watch] + [w["symbol"] for w in gap_watch]))
         m1_map: Dict[str, Any] = {}
         live_px_map: Dict[str, float] = {}
         try:
@@ -4949,12 +7993,12 @@ def _scan_preopen_dip_strategy(today_str: str, existing_keys: set) -> List[Dict[
             except Exception:
                 pass
 
-        wmap = {w["symbol"]: w for w in (watch + news_watch)}
+        wmap = {w["symbol"]: w for w in watch_all}
         with _LOCK:
             hist = _load_history()
             changed = False
             for c in hist.get("calls", []):
-                if c.get("date") == today_str and c.get("strategy_id") in ("intraday_preopen_dip_buy", "news_driven_gap_ups"):
+                if c.get("date") == today_str and c.get("strategy_id") in PREOPEN_ALL_LIVE_IDS:
                     s = c["symbol"]
                     w = wmap.get(s)
                     if not w:
@@ -5145,6 +8189,8 @@ def _ofp_load_daily_by_sym(today_str: str) -> Dict[str, List[tuple]]:
 def _scan_orderflow_pocket_pivot(today_str: str, existing_keys: set) -> List[Dict[str, Any]]:
     """Order Flow Pocket Pivot (swing): daily signal from the last completed session, entry next open."""
     out: List[Dict[str, Any]] = []
+    if is_swing_paused():
+        return out
     sid = "orderflow_pocket_pivot_swing"
     if sid in RETIRED_STRATEGY_IDS:
         return out
@@ -5242,6 +8288,8 @@ def _scan_orderflow_pocket_pivot(today_str: str, existing_keys: set) -> List[Dic
 def _scan_swing_lab_strategies(today_str: str, existing_keys: set) -> List[Dict[str, Any]]:
     """Pulls live Swing Lab signals & open positions into Strategy History."""
     out: List[Dict[str, Any]] = []
+    if is_swing_paused():
+        return out
     if "swing_lab_vcp" in RETIRED_STRATEGY_IDS or not ("09:15" <= _now_ist().strftime("%H:%M") <= "15:25"):
         return out
     try:
@@ -5501,6 +8549,9 @@ def _scan_news_flash_30m_strategy(today_str: str, existing_keys: set) -> List[Di
         return out
     now = _now_ist()
     hhmm = now.strftime("%H:%M")
+    if is_strategies_paused():
+        _fast_state_write({"at": now.isoformat(), "hhmm": hhmm, "window": False, "paused": True})
+        return []
     if now.weekday() >= 5 or not ("09:30" <= hhmm <= "14:45"):
         return out
     used_today = sum(1 for k in existing_keys
@@ -5610,6 +8661,889 @@ def _scan_news_flash_30m_strategy(today_str: str, existing_keys: set) -> List[Di
     return out
 
 
+# ── News: live SHORT calls from fresh NSE news (ML + exact Angel One 1m candles) ──
+_NEWS_LIVE_SID = "news_live"
+_NEWS_LIVE_MAX_PER_DAY = 12
+_NEWS_LIVE_HOLD_MIN = 30
+_NEWS_LIVE_TP_PCT = 1.5
+_NEWS_LIVE_SL_PCT = 5.0
+# Loosened on 25 Dec 2026 to give ~1-2 calls/day (2026 OOS cash: 301 trades over 218 sessions,
+# WR 68.4%, PF 1.22, avg +0.141%/trade; before: 52 trades, WR 76.9%, PF 2.22).
+_NEWS_LIVE_PMOVE_MIN = 0.90
+_NEWS_LIVE_BEAR_MIN = 0.02
+_NEWS_LIVE_PBIG_MIN = 0.40
+_NEWS_LIVE_RVOL_MIN = 1.5
+# How old a filing may be when the news loop scores it. Was 240 s (4 min): that was too
+# tight when Angel 1m candle calls returned 403 rate-limit, so the filing aged out while
+# the loop retried the exact candles (e.g. SBCL on 28 Dec 2026). Now 15 min so retries fit.
+_NEWS_LIVE_FRESH_SEC = 900.0
+# Three News rules run live side by side (user request 25 Dec 2026): one filing feed, the same
+# exact 1m entry and exits, three gate sets -> three rows in Strategy History.
+_NEWS_LIVE_RULES = (
+    {"sid": _NEWS_LIVE_SID, "name": "News",
+     "pmove": _NEWS_LIVE_PMOVE_MIN, "bear": _NEWS_LIVE_BEAR_MIN,
+     "pbig": _NEWS_LIVE_PBIG_MIN, "rvol": _NEWS_LIVE_RVOL_MIN},
+    {"sid": "news_live_mid", "name": "News RVOL 2.0",
+     "pmove": 0.95, "bear": 0.14, "pbig": 0.50, "rvol": 2.0},
+    {"sid": "news_live_strict", "name": "News Strict",
+     "pmove": 0.95, "bear": 0.14, "pbig": 0.50, "rvol": 2.5},
+)
+_NEWS_LIVE_SIDS = {r["sid"] for r in _NEWS_LIVE_RULES}
+_NEWS_LIVE_EVAL: Dict[str, float] = {}
+_NEWS_LIVE_TRY: Dict[str, float] = {}
+_NEWS_LIVE_WAIT_LOG: Dict[str, float] = {}
+
+
+def _news_live_wait_log(fkey: str, msg: str, now_ts: float) -> None:
+    """Prints a waiting line at most once per 30 s for one filing (no log flood)."""
+    if now_ts - float(_NEWS_LIVE_WAIT_LOG.get(fkey) or 0.0) < 30.0:
+        return
+    _NEWS_LIVE_WAIT_LOG[fkey] = now_ts
+    print(msg, flush=True)
+
+
+def _news_live_bars(sym: str, today_str: str) -> Dict[str, List[float]]:
+    """Today's exact Angel One 1m bars for one symbol (quote bars are never used)."""
+    df1 = _fetch_angel_1m_df(sym, today_str, max_age=20.0)
+    if df1 is None or not len(df1):
+        return {}
+    bars: Dict[str, List[float]] = {}
+    try:
+        for dt, r in df1.iterrows():
+            if dt.strftime("%Y-%m-%d") != today_str:
+                continue
+            bars[dt.strftime("%H:%M")] = [float(r["open"]), float(r["high"]),
+                                           float(r["low"]), float(r["close"]),
+                                           float(r["volume"] or 0.0)]
+    except Exception:
+        return {}
+    return bars
+
+
+def _news_live_decision(sc: Dict[str, Any], rule: Optional[Dict[str, Any]] = None) -> Optional[Dict[str, Any]]:
+    """News SHORT rule check. `rule` is one of _NEWS_LIVE_RULES; default = News 1-2/day (loose).
+
+    Loose rule (news_live, 2026 OOS cash: 301 trades over 218 sessions, WR 68.4%, PF 1.22, avg
+    +0.141%): pMove >= 0.90, bear > 0.02, pBig >= 0.40, RVOL >= 1.5x, day return < 0.
+    Middle rule (news_live_mid, cash 52 trades, WR 76.9%, PF 2.22): pMove >= 0.95, bear > 0.14,
+    pBig >= 0.50, RVOL >= 2.0x, day return < 0.
+    Strict rule (news_live_strict, cash 44 trades, WR 81.8%, PF 3.59): same as middle but
+    RVOL >= 2.5x.
+    """
+    r = rule or _NEWS_LIVE_RULES[0]
+    try:
+        p_move = float(sc.get("pMove") or 0.0)
+        bear = float(sc.get("bear") or 0.0)
+        p_big = float(sc.get("pBig") or 0.0)
+        rvol = float(sc.get("rvol") or 0.0)
+        day_ret = float(sc.get("dayRet") or 0.0)
+    except Exception:
+        return None
+    if (p_move >= float(r["pmove"]) and bear > float(r["bear"])
+            and p_big >= float(r["pbig"]) and rvol >= float(r["rvol"])
+            and day_ret < 0.0):
+        return {"side": "SHORT", "rule": r["sid"], "strategy_id": r["sid"],
+                "strategy_name": r["name"],
+                "tp_pct": _NEWS_LIVE_TP_PCT, "sl_pct": _NEWS_LIVE_SL_PCT}
+    return None
+
+
+# ── DEMO ONLY (user request 24 Dec 2026): random News call every ~5 min, removed after 10 min ──
+_NEWS_LIVE_DEMO_EVERY = (240.0, 300.0)
+_NEWS_LIVE_DEMO_LIFE_SEC = 600.0
+_NEWS_LIVE_DEMO_STATE: Dict[str, float] = {"last_add": 0.0, "last_check": 0.0, "next_after": 0.0}
+
+
+def _news_live_demo_tick(now: datetime.datetime) -> None:
+    """DEMO ONLY. Adds one random News call every 4-5 min and removes it 10 min later.
+
+    Demo rows carry `demo: True` and are the only rows this function removes. Turn the
+    demo off by removing the `_news_live_demo_tick(now)` call in `_news_live_fast_loop`.
+    """
+    t = now.timestamp()
+    if t - float(_NEWS_LIVE_DEMO_STATE.get("last_check") or 0.0) < 2.0:
+        return
+    _NEWS_LIVE_DEMO_STATE["last_check"] = t
+    today_str = now.strftime("%Y-%m-%d")
+    hhmm = now.strftime("%H:%M")
+    active = (now.weekday() < 5 and "09:15" <= hhmm <= "15:30")
+    changed = False
+    added: Optional[Dict[str, Any]] = None
+    removed_n = 0
+    with _LOCK:
+        hist = _load_history()
+        calls = hist.get("calls", [])
+        demo_rows = [c for c in calls if c.get("demo") is True]
+        if float(_NEWS_LIVE_DEMO_STATE.get("last_add") or 0.0) <= 0.0 and demo_rows:
+            for c in demo_rows:
+                try:
+                    ts = datetime.datetime.fromisoformat(str(c.get("created_at") or "")).timestamp()
+                    if ts > float(_NEWS_LIVE_DEMO_STATE["last_add"] or 0.0):
+                        _NEWS_LIVE_DEMO_STATE["last_add"] = ts
+                except Exception:
+                    continue
+        if float(_NEWS_LIVE_DEMO_STATE.get("next_after") or 0.0) <= 0.0:
+            _NEWS_LIVE_DEMO_STATE["next_after"] = random.uniform(*_NEWS_LIVE_DEMO_EVERY)
+        new_calls: List[Dict[str, Any]] = []
+        for c in calls:
+            if c.get("demo") is True:
+                exp = 0.0
+                try:
+                    exp = datetime.datetime.fromisoformat(str(c.get("demo_expires_at") or "")).timestamp()
+                except Exception:
+                    exp = 0.0
+                if not exp or t >= exp or c.get("date") != today_str:
+                    removed_n += 1
+                    changed = True
+                    continue
+            new_calls.append(c)
+        calls = new_calls
+        last_add = float(_NEWS_LIVE_DEMO_STATE.get("last_add") or 0.0)
+        if active and (last_add <= 0.0 or (t - last_add) >= float(_NEWS_LIVE_DEMO_STATE.get("next_after") or 0.0)):
+            try:
+                syms = [x for x in _load_universe_symbols() if x]
+            except Exception:
+                syms = []
+            used = {str(c.get("symbol") or "").upper() for c in calls
+                    if c.get("strategy_id") == _NEWS_LIVE_SID and c.get("date") == today_str}
+            pool = [x for x in syms if x not in used] or syms
+            if pool:
+                sym = random.choice(pool)
+                ep = 0.0
+                try:
+                    from backend_py.engine import news_flash_rule_f as _rf
+                    ep = float((_rf._live_quote(sym) or {}).get("ltp") or 0.0)
+                except Exception:
+                    ep = 0.0
+                if ep <= 0:
+                    ep = random.uniform(80.0, 900.0)
+                ep = round(ep, 2)
+                tgt = round(ep * (1.0 - _NEWS_LIVE_TP_PCT / 100.0), 2)
+                sl = round(ep * (1.0 + _NEWS_LIVE_SL_PCT / 100.0), 2)
+                now_iso = now.isoformat()
+                expires = (now + datetime.timedelta(seconds=_NEWS_LIVE_DEMO_LIFE_SEC)).isoformat()
+                j1 = round(random.uniform(-2.8, -0.4), 2)
+                added = {
+                    "id": f"{today_str}_{_NEWS_LIVE_SID}_demo_{sym}_{now.strftime('%H%M%S')}",
+                    "date": today_str,
+                    "time": hhmm,
+                    "strategy_id": _NEWS_LIVE_SID,
+                    "strategy_name": "News",
+                    "category": "Intraday",
+                    "symbol": sym,
+                    "index_tag": _get_index_bucket(sym),
+                    "catalyst_tag": "News",
+                    "is_fno": False,
+                    "side": "SHORT",
+                    "entry_price": ep,
+                    "stop_loss": sl,
+                    "initial_stop_loss": sl,
+                    "target_price": tgt,
+                    "rvol": round(random.uniform(2.6, 6.0), 2),
+                    "delta_pct": j1,
+                    "prev_delta_pct": 0.0,
+                    "prev_deltas": [],
+                    "buy_vol": 0.0,
+                    "sell_vol": 0.0,
+                    "orderflow_source": "NEWS_DEMO",
+                    "reason": (f"DEMO (random test call, removed after 10 min) | {sym} random | "
+                               f"TP {_NEWS_LIVE_TP_PCT}% / SL {_NEWS_LIVE_SL_PCT}% | exit"),
+                    "status": "OPEN",
+                    "ltp": ep,
+                    "exit_price": None,
+                    "exit_time": None,
+                    "net_pnl": 0.0,
+                    "return_pct": 0.0,
+                    "friction": MIS_COST,
+                    "data_source": "DEMO",
+                    "source": "DEMO_RANDOM",
+                    "hold_minutes": 10,
+                    "entry_at": now_iso,
+                    "created_at": now_iso,
+                    "demo": True,
+                    "demo_expires_at": expires,
+                }
+                calls.append(added)
+                changed = True
+                _NEWS_LIVE_DEMO_STATE["last_add"] = t
+                _NEWS_LIVE_DEMO_STATE["next_after"] = random.uniform(*_NEWS_LIVE_DEMO_EVERY)
+        if changed:
+            hist["calls"] = calls
+            hist["last_scan_at"] = now.strftime("%Y-%m-%d %H:%M:%S IST")
+            _save_history(hist)
+    if added:
+        print(f"[StrategyLiveTracker] NEWS DEMO call SHORT {added['symbol']} @ {added['entry_price']} "
+              f"TP {added['target_price']} SL {added['stop_loss']} (auto-remove in 10 min)", flush=True)
+    if removed_n:
+        print(f"[StrategyLiveTracker] NEWS DEMO removed {removed_n} expired call(s)", flush=True)
+
+
+def _news_live_exit(c: Dict[str, Any], cur_px: float, now, hhmm: str, today_str: str):
+    """Exit rule for News: target, stop loss, or the 30-minute time exit."""
+    ep = float(c.get("entry_price") or 0.0)
+    if ep <= 0 or not cur_px or cur_px <= 0:
+        return None
+    if c.get("date") != today_str:
+        return cur_px, "TIME_30M", hhmm
+    is_short = c.get("side") == "SHORT"
+    tgt = float(c.get("target_price") or 0.0)
+    sl = float(c.get("stop_loss") or 0.0)
+    if is_short:
+        if sl > 0 and cur_px >= sl:
+            return sl, "SL", hhmm
+        if tgt > 0 and cur_px <= tgt:
+            return tgt, "TARGET", hhmm
+    else:
+        if sl > 0 and cur_px <= sl:
+            return sl, "SL", hhmm
+        if tgt > 0 and cur_px >= tgt:
+            return tgt, "TARGET", hhmm
+    entry_dt = None
+    for key in ("entry_at", "created_at"):
+        v = c.get(key)
+        if not v:
+            continue
+        try:
+            entry_dt = datetime.datetime.fromisoformat(str(v)[:19])
+            break
+        except Exception:
+            continue
+    if entry_dt is not None:
+        now_naive = now.replace(tzinfo=None) if getattr(now, "tzinfo", None) else now
+        if now_naive >= entry_dt + datetime.timedelta(minutes=_NEWS_LIVE_HOLD_MIN):
+            return cur_px, "TIME_30M", hhmm
+    return None
+
+
+def _scan_news_live_strategy(today_str: str, existing_keys: set) -> List[Dict[str, Any]]:
+    """News: high win-rate SHORT call when fresh NSE news passes the saved models.
+
+    Non-routine NSE filing (kind ROUTINE_DISCLOSURE, clarifications and replies skipped;
+    the old Flash-News title-word filter is NOT used, because it skipped "Outcome of Board
+    Meeting" which is 34 of the 52 tested trades), cash only (non-F&O), filing minute
+    09:30-14:45 IST, exact Angel One 1m candles only (entry = close of the filing-minute bar):
+      SHORT when pMove >= 0.90, down-big minus up-big > 0.02, pBig >= 0.40,
+      RVOL >= 1.5x and day return < 0 -> TP -1.5%, SL +5%, else exit after 30 min.
+    Backtest 2026 walk-forward OOS (16,961 NSE filings, 218 sessions, 0.06% cost, stop counted
+    first when both hit), gates loosened on 25 Dec 2026 to give 1-2 calls/day: all 364 trades
+    WR 65.4%, PF 1.09, avg +0.061%/trade; cash-only subset (what live trades) 301 trades
+    = ~1.4 calls/day, WR 68.4%, PF 1.22, avg +0.141%/trade. Calls come in bursts: 99 of 218
+    sessions have 0 calls, 79 have 1-2 calls, 40 have 3+ calls (max 10 in a day).
+    Before this loosen: cash-only 52 trades, WR 76.9%, PF 2.22, avg +0.529%/trade.
+    """
+    out: List[Dict[str, Any]] = []
+    now = _now_ist()
+    hhmm = now.strftime("%H:%M")
+    if now.weekday() >= 5 or not ("09:15" <= hhmm <= "14:46"):
+        return out
+    room = {r["sid"]: _NEWS_LIVE_MAX_PER_DAY - sum(
+        1 for k in existing_keys
+        if isinstance(k, tuple) and len(k) >= 2 and k[0] == today_str and k[1] == r["sid"])
+        for r in _NEWS_LIVE_RULES}
+    if all(v <= 0 for v in room.values()):
+        return out
+    try:
+        from backend_py.engine.news_catalyst_service import news_catalyst_service
+        items = news_catalyst_service.get_fresh_news_filings(max_age_sec=_NEWS_LIVE_FRESH_SEC, limit=60) or []
+    except Exception as exc:
+        print(f"[StrategyLiveTracker] news live scan error: {exc}")
+        return out
+    if not items:
+        return out
+    fno_set = set(_load_fno_symbols())
+    now_iso = now.isoformat()
+    now_ts = time.time()
+    for it in items:
+        sym = str(it.get("symbol") or "").strip().upper()
+        if not sym or sym in fno_set:
+            continue
+        if all((today_str, r["sid"], sym) in existing_keys for r in _NEWS_LIVE_RULES):
+            continue
+        kind = str(it.get("kind") or "").upper()
+        if kind == "ROUTINE_DISCLOSURE":
+            continue
+        title = str(it.get("title") or it.get("description") or "").strip()
+        if not title:
+            continue
+        low = title.lower()
+        if "clarification" in low or low.startswith("reply to"):
+            continue
+        try:
+            ts = float(it.get("pub_ts") or 0.0)
+        except Exception:
+            ts = 0.0
+        if ts <= 0:
+            continue
+        try:
+            fdt = datetime.datetime.fromtimestamp(ts, IST)
+        except Exception:
+            continue
+        fmin = fdt.hour * 60 + fdt.minute
+        if fmin < 9 * 60 + 30 or fmin > 14 * 60 + 45:
+            continue
+        fkey = f"{sym}|{int(round(ts))}|{title[:60]}"
+        if fkey in _NEWS_LIVE_EVAL:
+            continue
+        # Wait for the filing minute to close so the 1m bar holds the full minute volume.
+        minute_end = fdt.replace(second=0, microsecond=0) + datetime.timedelta(minutes=1)
+        if now < minute_end + datetime.timedelta(seconds=3):
+            continue
+        if now_ts - float(_NEWS_LIVE_TRY.get(fkey) or 0.0) < 4.0:
+            continue
+        _NEWS_LIVE_TRY[fkey] = now_ts
+        bars = _news_live_bars(sym, today_str)
+        if not bars:
+            _news_live_wait_log(fkey, f"[StrategyLiveTracker] news wait {sym} NO_BARS", now_ts)
+            continue  # exact candles not ready yet; retry while the filing is still fresh
+        try:
+            from backend_py.engine import news_flash_rule_f as _rf
+            q = _rf._live_quote(sym)
+            if float(q.get("ltp") or 0.0) <= 0 or float(q.get("prev_close") or 0.0) <= 0:
+                _news_live_wait_log(fkey, f"[StrategyLiveTracker] news wait {sym} NO_QUOTE ltp {q.get('ltp')} pc {q.get('prev_close')}", now_ts)
+                continue  # quote not ready yet; retry next scan
+            ctx = _rf._ctx_from_bars(sym, kind, title, now, q, bars, fdt)
+            if ctx is None or float(ctx.get("entry") or 0.0) <= 0:
+                _news_live_wait_log(fkey, f"[StrategyLiveTracker] news wait {sym} NO_CTX bars {len(bars)} fdt {fdt.strftime('%H:%M')}", now_ts)
+                continue
+            sc = _rf.score_filing(title, kind, ctx)
+        except Exception as exc:
+            print(f"[StrategyLiveTracker] news score error {sym}: {exc}", flush=True)
+            continue
+        _NEWS_LIVE_EVAL[fkey] = now_ts
+        decs = []
+        for r in _NEWS_LIVE_RULES:
+            d_r = _news_live_decision(sc, r)
+            if d_r and room.get(r["sid"], 0) > 0 and (today_str, r["sid"], sym) not in existing_keys:
+                decs.append((r, d_r))
+        if not decs:
+            print(f"[StrategyLiveTracker] news eval {sym} NONE pMove {sc.get('pMove')} bear {sc.get('bear')} "
+                  f"pBig {sc.get('pBig')} RVOL {sc.get('rvol')} dayRet {sc.get('dayRet')} | {title[:70]}", flush=True)
+            continue
+        ep = round(float(ctx["entry"]), 2)
+        if ep <= 0:
+            continue
+        j1 = float(sc.get("jump1") or ctx.get("jump1") or 0.0)
+        rv = float(sc.get("rvol") or 0.0)
+        for r, dec in decs:
+            sid = r["sid"]
+            side = dec["side"]
+            sl_pct = dec["sl_pct"] / 100.0
+            tp_pct = dec["tp_pct"] / 100.0
+            if side == "SHORT":
+                sl = round(ep * (1.0 + sl_pct), 2)
+                tgt = round(ep * (1.0 - tp_pct), 2)
+            else:
+                sl = round(ep * (1.0 - sl_pct), 2)
+                tgt = round(ep * (1.0 + tp_pct), 2)
+            reason = (f"NEWS {side} (ML, {r['name']}) | pMove {float(sc.get('pMove') or 0):.2f} "
+                      f"bear {float(sc.get('bear') or 0):.2f} pBig {float(sc.get('pBig') or 0):.2f} | "
+                      f"RVOL {rv:.1f}x dayRet {float(sc.get('dayRet') or 0):+.2f}% | "
+                      f"TP {dec['tp_pct']}% / SL {dec['sl_pct']}% | exit {_NEWS_LIVE_HOLD_MIN} min | {title[:100]}")
+            out.append({
+                "id": f"{today_str}_{sid}_{sym}",
+                "date": today_str,
+                "time": hhmm,
+                "strategy_id": sid,
+                "strategy_name": r["name"],
+                "category": "Intraday",
+                "symbol": sym,
+                "index_tag": _get_index_bucket(sym),
+                "catalyst_tag": "News",
+                "is_fno": False,
+                "side": side,
+                "entry_price": ep,
+                "stop_loss": sl,
+                "initial_stop_loss": sl,
+                "target_price": tgt,
+                "rvol": round(rv, 2),
+                "delta_pct": round(j1, 2),
+                "prev_delta_pct": 0.0,
+                "prev_deltas": [],
+                "buy_vol": 0.0,
+                "sell_vol": 0.0,
+                "orderflow_source": "NEWS_CALL",
+                "reason": reason,
+                "status": "OPEN",
+                "ltp": ep,
+                "exit_price": None,
+                "exit_time": None,
+                "net_pnl": 0.0,
+                "return_pct": 0.0,
+                "friction": MIS_COST,
+                "data_source": "ANGEL_1M_EXACT",
+                "source": "NSE_EXCHANGE",
+                "hold_minutes": _NEWS_LIVE_HOLD_MIN,
+                "entry_at": now_iso,
+                "created_at": now_iso,
+                "filing_key": fkey,
+            })
+            existing_keys.add((today_str, sid, sym))
+            room[sid] = room.get(sid, 0) - 1
+            print(f"[StrategyLiveTracker] NEWS call {r['name']} {side} {sym} @ {ep} TP {tgt} SL {sl} "
+                  f"pMove {sc.get('pMove')} bear {sc.get('bear')} pBig {sc.get('pBig')} "
+                  f"RVOL {rv:.1f}x dayRet {sc.get('dayRet')} | {title[:80]}", flush=True)
+    if len(_NEWS_LIVE_EVAL) > 500:
+        for k in list(_NEWS_LIVE_EVAL)[:200]:
+            _NEWS_LIVE_EVAL.pop(k, None)
+    if len(_NEWS_LIVE_TRY) > 500:
+        for k in list(_NEWS_LIVE_TRY)[:200]:
+            _NEWS_LIVE_TRY.pop(k, None)
+    if len(_NEWS_LIVE_WAIT_LOG) > 500:
+        for k in list(_NEWS_LIVE_WAIT_LOG)[:200]:
+            _NEWS_LIVE_WAIT_LOG.pop(k, None)
+    return out
+
+
+_CHARTINK_HIST_CACHE: Dict[str, Any] = {"date": "", "bars": {}}
+_CHARTINK_LAST_SCAN = 0.0
+
+
+def _scan_chartink_bo_live(today_str: str, existing_keys: set) -> List[Dict[str, Any]]:
+    """Live scanner for Chartink Short-Term Breakout (hold15 & hold20) across the full liquid NSE universe.
+
+    Combines historical daily closes/volumes from data/ohlcv_3y (cached once/day) with live Angel One
+    quotes (ltp + cumulative volume) for today's bar so real-time breakouts like FINEORG appear live.
+    """
+    if is_swing_paused():
+        return []
+    global _CHARTINK_LAST_SCAN
+    now_t = time.time()
+    if now_t - _CHARTINK_LAST_SCAN < 120.0:
+        return []
+    _CHARTINK_LAST_SCAN = now_t
+    now = _now_ist()
+    if now.weekday() >= 5 or not ("09:20" <= now.strftime("%H:%M") <= "15:35"):
+        return []
+
+    universe = _load_universe_symbols()
+    if not universe:
+        return []
+
+    if _CHARTINK_HIST_CACHE.get("date") != today_str:
+        bars_map: Dict[str, tuple] = {}
+        d3y = ROOT_DIR / "data" / "ohlcv_3y"
+        for sym in universe:
+            fp = d3y / f"{sym}.json"
+            if not fp.exists():
+                continue
+            try:
+                raw = json.loads(fp.read_text(encoding="utf-8"))
+                cands = raw.get("candles", []) if isinstance(raw, dict) else raw
+                if len(cands) < 130:
+                    continue
+                tail = cands[-130:]
+                last_d = str(tail[-1][0])[:10]
+                cs = [float(x[4]) for x in tail]
+                vs = [float(x[5] or 0.0) for x in tail]
+                bars_map[sym] = (last_d, cs, vs)
+            except Exception:
+                continue
+        _CHARTINK_HIST_CACHE["date"] = today_str
+        _CHARTINK_HIST_CACHE["bars"] = bars_map
+
+    bars_map = _CHARTINK_HIST_CACHE.get("bars") or {}
+    if not bars_map:
+        return []
+
+    try:
+        from backend_py.engine.live_data_router import get_quotes as _router_quotes
+        quotes = _router_quotes(list(bars_map.keys()), max_age_seconds=15.0) or {}
+    except Exception:
+        quotes = {}
+
+    matches: List[Dict[str, Any]] = []
+    new_calls: List[Dict[str, Any]] = []
+    now_iso = now.isoformat()
+    hhmm = now.strftime("%H:%M")
+    meta_map = _strategy_meta_map()
+
+    today_dt = datetime.date.fromisoformat(today_str)
+    for sym, (last_d, cs_base, vs_base) in bars_map.items():
+        # Never compare today's live price against stale (>7d old) history (causes fake +40..96% "day" gains)
+        try:
+            if (today_dt - datetime.date.fromisoformat(last_d)).days > 7:
+                continue
+        except Exception:
+            continue
+        q = quotes.get(sym) or {}
+        ltp = float(q.get("ltp") or 0.0)
+        qvol = float(q.get("volume") or 0.0)
+        if ltp > 0 and last_d < today_str:
+            c = cs_base + [ltp]
+            v = vs_base + [qvol]
+            sig_d = today_str
+        else:
+            c = cs_base
+            v = vs_base
+            sig_d = last_d
+        if len(c) < 126:
+            continue
+        i = len(c) - 1
+        c_now, c_prev = c[i], c[i - 1]
+        if not (c_now > c_prev > 0):
+            continue
+        hi5 = max(c[i - 4:i + 1])
+        base120 = max(c[i - 125:i - 5])
+        if base120 <= 0 or hi5 <= base120 * 1.05:
+            continue
+        sma5_v = sum(v[i - 4:i + 1]) / 5.0
+        if not (sma5_v > 0 and v[i] > sma5_v):
+            continue
+        win = min(20, i + 1)
+        turn20 = sum(c[j] * v[j] for j in range(i - win + 1, i + 1)) / win
+        is_liquid = (c_now >= 50.0 and turn20 >= 5e7)
+        if not is_liquid:
+            continue
+        bo_pct = (hi5 / base120 - 1.0) * 100.0
+        vol_ratio = v[i] / sma5_v
+        day_chg_pct = (c_now / c_prev - 1.0) * 100.0
+        matches.append({
+            "symbol": sym,
+            "signal_date": sig_d,
+            "close": round(c_now, 2),
+            "day_chg_pct": round(day_chg_pct, 2),
+            "breakout_pct": round(bo_pct, 2),
+            "vol_vs_sma5": round(vol_ratio, 2),
+            "avg_turnover_cr": round(turn20 / 1e7, 2),
+            "is_liquid": True,
+        })
+        if sig_d != today_str:
+            continue
+        for sid, hold_d, pf_lbl in (
+            ("swing_chartink_bo_hold15", 15, "1.40"),
+            ("swing_chartink_bo_hold20", 20, "1.48"),
+        ):
+            if sid in RETIRED_STRATEGY_IDS or (today_str, sid, sym) in existing_keys:
+                continue
+            ep = round(c_now, 2)
+            net_ret = -0.0028  # 0.28% delivery round-trip friction
+            new_calls.append({
+                "id": f"{today_str}_{sid}_{sym}",
+                "date": today_str,
+                "time": hhmm,
+                "symbol": sym,
+                "strategy_id": sid,
+                "strategy_name": (meta_map.get(sid) or {}).get("name", f"Chartink Breakout ({hold_d}D Hold)"),
+                "category": "Swing",
+                "side": "LONG",
+                "is_fno": False,
+                "entry_price": ep,
+                "stop_loss": None,
+                "initial_stop_loss": None,
+                "target_price": None,
+                "friction": 0.0028,
+                "ltp": ep,
+                "ltp_source": "angelone",
+                "last_ltp_at": now.isoformat(timespec="seconds"),
+                "status": "OPEN",
+                "exit_price": None,
+                "exit_time": None,
+                "return_pct": round(net_ret * 100.0, 2),
+                "net_pnl": round(net_ret * CAP_PER_TRADE, 2),
+                "rvol": round(vol_ratio, 2),
+                "reason": (
+                    f"Chartink BO +{bo_pct:.1f}% vs 120d max | Day {day_chg_pct:+.2f}% | "
+                    f"Vol {vol_ratio:.2f}x SMA5 | Turn ₹{turn20 / 1e7:.1f}Cr | Hold {hold_d}D (PF {pf_lbl}, 0.28% cost)"
+                ),
+                "source": "ANGEL_LIVE_CHARTINK",
+                "detected_at": now_iso,
+            })
+
+    try:
+        matches.sort(key=lambda x: (x["breakout_pct"], x["vol_vs_sma5"]), reverse=True)
+        out_p = ROOT_DIR / "data" / "chartink_short_term_breakout_live.json"
+        out_p.write_text(json.dumps({
+            "generated_at": now.isoformat(timespec="seconds"),
+            "source_folder": "data/ohlcv_3y+angel_live",
+            "latest_signal_date": today_str if matches else "",
+            "universe_scanned": len(bars_map),
+            "total_matches": len(matches),
+            "liquid_matches": len(matches),
+            "delivery_friction_pct": 0.28,
+            "top5_high_conviction": matches[:5],
+            "all_matches": matches,
+        }, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+    return new_calls
+
+
+_SPRING_SIDS = (
+    ("swing_52w_low_spring_h15_rv15", "h15_rv15_matches", 15),
+    ("swing_52w_low_spring_h20", "h20_matches", 20),
+)
+_SPRING_REFRESH_TRY: Dict[str, Any] = {"date": None}
+
+
+def _scan_52w_low_spring_live(today_str: str, existing_keys: set) -> List[Dict[str, Any]]:
+    """Turns the nightly 52W Low Spring scanner output into live swing calls.
+
+    scripts/scan_52w_low_spring.py writes completed-session signals to
+    data/swing_52w_low_spring_live.json. The backtest enters at the next session's open
+    and holds 15/20 sessions, so signals dated the previous trading day become calls today
+    at today's open. No rule is changed here; only the saved scanner output is read.
+    """
+    if is_swing_paused():
+        return []
+    out: List[Dict[str, Any]] = []
+    now = _now_ist()
+    hhmm = now.strftime("%H:%M")
+    if now.weekday() >= 5 or hhmm < "09:15":
+        return out
+    try:
+        prev_d = str(_angel_ref_load(today_str).get("prev_date") or "")
+    except Exception:
+        prev_d = ""
+    if not prev_d:
+        return out
+    p = ROOT_DIR / "data" / "swing_52w_low_spring_live.json"
+    try:
+        data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    except Exception:
+        data = {}
+    if str(data.get("latest_signal_date") or "") != prev_d:
+        # The saved scanner output is for an older session. Refresh it once each morning
+        # before 09:25 from the local daily files, then read it again.
+        if hhmm <= "09:25" and _SPRING_REFRESH_TRY.get("date") != today_str:
+            _SPRING_REFRESH_TRY["date"] = today_str
+            try:
+                import subprocess as _sp
+                import sys as _sys
+                _sp.run([_sys.executable, str(ROOT_DIR / "scripts" / "scan_52w_low_spring.py")],
+                        cwd=str(ROOT_DIR), timeout=90, check=False,
+                        stdout=_sp.DEVNULL, stderr=_sp.DEVNULL)
+                data = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+            except Exception:
+                pass
+    if not data:
+        return out
+    meta_map = _strategy_meta_map()
+    wanted = []
+    for sid, key, hold in _SPRING_SIDS:
+        if sid in RETIRED_STRATEGY_IDS:
+            continue
+        for it in (data.get(key) or []):
+            if str(it.get("signal_date") or "") == prev_d:
+                sym = str(it.get("symbol") or "").strip().upper()
+                if sym:
+                    wanted.append((sid, hold, sym, it))
+    if not wanted:
+        return out
+    quotes: Dict[str, Any] = {}
+    try:
+        from backend_py.engine.live_data_router import get_quotes as _router_quotes
+        quotes = _router_quotes(sorted({w[2] for w in wanted}), max_age_seconds=20.0) or {}
+    except Exception:
+        quotes = {}
+    now_iso = now.isoformat()
+    for sid, hold, sym, it in wanted:
+        if (today_str, sid, sym) in existing_keys:
+            continue
+        q = quotes.get(sym) or {}
+        if not q:
+            continue
+        ep = float(q.get("open") or 0.0) or float(q.get("ltp") or 0.0)
+        if ep <= 0:
+            continue
+        m = meta_map.get(sid) or {}
+        out.append({
+            "id": f"{today_str}_{sid}_{sym}",
+            "date": today_str,
+            "time": "09:15",
+            "symbol": sym,
+            "strategy_id": sid,
+            "strategy_name": m.get("name", sid),
+            "category": "Swing",
+            "side": "LONG",
+            "is_fno": False,
+            "entry_price": round(ep, 2),
+            "stop_loss": None,
+            "initial_stop_loss": None,
+            "target_price": None,
+            "friction": 0.0028,
+            "ltp": round(float(q.get("ltp") or ep), 2),
+            "ltp_source": "live_data_router",
+            "last_ltp_at": now_iso,
+            "status": "OPEN",
+            "exit_price": None,
+            "exit_time": None,
+            "return_pct": -0.28,
+            "net_pnl": round(-0.0028 * CAP_PER_TRADE, 2),
+            "rvol": float(it.get("rvol20") or 0.0),
+            "signal_date": prev_d,
+            "hold_sessions": hold,
+            "reason": (f"52W Low Spring signal {prev_d}: Low {float(it.get('low') or 0):.2f} swept 252D Low "
+                       f"{float(it.get('l252') or 0):.2f}, Lower Wick {float(it.get('lower_wick_pct') or 0):.0f}%, "
+                       f"RVOL {float(it.get('rvol20') or 0):.2f}x | Entry next open {ep:.2f} | "
+                       f"Hold {hold} sessions, 0.28% cost"),
+            "source": "SWING_52W_SPRING_LIVE",
+            "detected_at": now_iso,
+        })
+        existing_keys.add((today_str, sid, sym))
+    return out
+
+
+def _scan_boom_gainers_fade(today_str: str, existing_keys: set) -> List[Dict[str, Any]]:
+    """Live scanner for the 7 BOOM / Top Gainers Fade SHORT strategies (09:30, 09:45, 10:00 IST)."""
+    if is_strategies_paused():
+        return []
+    now = _now_ist()
+    hhmm = now.strftime("%H:%M")
+    if hhmm < "09:30" or hhmm > "15:15":
+        return []
+
+    specs = (
+        ("top5_gain_0930_fade_s",    "Top 5 Gainers Fade (09:30)",                        "09:30", "09:30", 5,  "ANY",        0.025),
+        ("t5_0945_redbar_sl25",      "BOOM · Top 5 Gainers Red Bar Fade (09:45)",         "09:45", "09:30", 5,  "RED",        0.025),
+        ("t10_0945_below_vwap_sl25", "BOOM · Top 10 Gainers <VWAP Fade (09:45)",          "09:45", "09:30", 10, "BELOW_VWAP", 0.025),
+        ("t10_0945_redbar_sl20",     "BOOM · Top 10 Gainers Red Bar Fade (09:45 · 2.0%)", "09:45", "09:30", 10, "RED",        0.020),
+        ("top10_gain_redbar_s",      "Top 10 Gainers Red Bar Fade (09:45)",               "09:45", "09:30", 10, "RED",        0.025),
+        ("t15_0945_redbar_sl25",     "BOOM · Top 15 Gainers Red Bar Fade (09:45)",        "09:45", "09:30", 15, "RED",        0.025),
+        ("t10_1000_redbar_sl25",     "BOOM · Top 10 Gainers Red Bar Fade (10:00)",        "10:00", "09:45", 10, "RED",        0.025),
+    )
+    active_specs = [sp for sp in specs if sp[0] not in RETIRED_STRATEGY_IDS and hhmm >= sp[2]]
+    if not active_specs:
+        return []
+
+    live_dir = ROOT_DIR / "data" / "live_15m"
+    # Load today's 15m bars (prefer in-memory _LIVE_BARS, fall back to disk file)
+    with _LIVE_BARS_LOCK:
+        b_today = {s: dict(v) for s, v in (_LIVE_BARS.get("bars") or {}).items() if isinstance(v, dict)}
+    if len(b_today) < 100:
+        p_today = live_dir / f"{today_str}.json"
+        if p_today.exists():
+            try:
+                b_today = json.loads(p_today.read_text(encoding="utf-8"))
+            except Exception:
+                return []
+    if len(b_today) < 100:
+        return []
+
+    # Previous completed trading session's last close (holiday/weekend safe)
+    prev_files = sorted(
+        p for p in live_dir.glob("202*-??-??.json")
+        if "_m1" not in p.name and p.stem < today_str and p.stat().st_size > 200_000
+    )
+    if not prev_files:
+        return []
+    try:
+        b_prev = json.loads(prev_files[-1].read_text(encoding="utf-8"))
+    except Exception:
+        return []
+
+    prev_close: Dict[str, float] = {}
+    for sym, rows in b_prev.items():
+        if isinstance(rows, dict) and rows:
+            lk = sorted(rows.keys())[-1]
+            v = rows[lk]
+            if isinstance(v, list) and len(v) >= 4 and float(v[3]) > 0:
+                prev_close[sym] = float(v[3])
+
+    def _vwap_upto(rows: Dict[str, Any], upto: str) -> float:
+        cpv, cv = 0.0, 0.0
+        for k in sorted(rows.keys()):
+            if k > upto:
+                break
+            q = rows[k]
+            if not (isinstance(q, list) and len(q) >= 5):
+                continue
+            tp = (float(q[1]) + float(q[2]) + float(q[3])) / 3.0
+            vol = float(q[4])
+            cpv += tp * vol
+            cv += vol
+        return (cpv / cv) if cv > 0 else 0.0
+
+    # Cache ranked lists per (trigger_t, bar_t)
+    ranked_cache: Dict[tuple, List[Dict[str, Any]]] = {}
+    fno_set = set(_load_fno_symbols())
+    now_iso = now.isoformat()
+    out: List[Dict[str, Any]] = []
+
+    for sid, sname, trig_t, bar_t, top_n, cond, sl_pct in active_specs:
+        ck = (trig_t, bar_t)
+        if ck not in ranked_cache:
+            items: List[Dict[str, Any]] = []
+            for sym, rows in b_today.items():
+                pc = prev_close.get(sym, 0.0)
+                if pc <= 0 or not isinstance(rows, dict) or trig_t not in rows:
+                    continue
+                q_trig = rows[trig_t]
+                q_bar = rows.get(bar_t) or q_trig
+                if not (isinstance(q_trig, list) and len(q_trig) >= 5 and isinstance(q_bar, list) and len(q_bar) >= 5):
+                    continue
+                ep = float(q_trig[0]) if trig_t == "09:30" else float(q_bar[3])
+                if ep <= 0:
+                    continue
+                gain_pct = (ep - pc) / pc * 100.0
+                if gain_pct <= 0.5:
+                    continue
+                last_k = sorted(rows.keys())[-1]
+                ltp = float(rows[last_k][3]) if (isinstance(rows[last_k], list) and len(rows[last_k]) >= 4) else ep
+                vw = _vwap_upto(rows, bar_t)
+                items.append({
+                    "symbol": sym,
+                    "ep": round(ep, 2),
+                    "ltp": round(ltp, 2),
+                    "pc": round(pc, 2),
+                    "gain_pct": round(gain_pct, 2),
+                    "is_red": float(q_bar[3]) < float(q_bar[0]),
+                    "below_vwap": vw > 0 and float(q_bar[3]) < vw,
+                    "vwap": round(vw, 2),
+                })
+            items.sort(key=lambda x: x["gain_pct"], reverse=True)
+            ranked_cache[ck] = items
+
+        top_slice = ranked_cache[ck][:top_n]
+        for rank_idx, it in enumerate(top_slice, 1):
+            if cond == "RED" and not it["is_red"]:
+                continue
+            if cond == "BELOW_VWAP" and not it["below_vwap"]:
+                continue
+            sym = it["symbol"]
+            if (today_str, sid, sym) in existing_keys:
+                continue
+            ep = it["ep"]
+            ltp = it["ltp"]
+            sl = round(ep * (1.0 + sl_pct), 2)
+            fric = 0.0012
+            ret = ((ep - ltp) / ep - fric) if ep > 0 else 0.0
+            cond_txt = {"ANY": "Top gainer fade", "RED": f"{bar_t} bar RED", "BELOW_VWAP": f"{bar_t} <VWAP {it['vwap']:.2f}"}[cond]
+            reason = f"#{rank_idx} Gainer (+{it['gain_pct']:.2f}% vs prev {it['pc']:.2f}) | {cond_txt} | SL {sl_pct*100:.1f}% | exit 15:15"
+            out.append({
+                "id": f"{today_str}_{sid}_{sym}",
+                "date": today_str,
+                "time": trig_t,
+                "strategy_id": sid,
+                "strategy_name": sname,
+                "category": "Intraday",
+                "symbol": sym,
+                "is_fno": sym in fno_set,
+                "side": "SHORT",
+                "entry_price": ep,
+                "stop_loss": sl,
+                "target_price": None,
+                "rvol": 0.0,
+                "delta_pct": None,
+                "prev_delta_pct": None,
+                "prev_deltas": [],
+                "buy_vol": 0.0,
+                "sell_vol": 0.0,
+                "orderflow_source": "TOP_GAINERS_FADE",
+                "reason": reason,
+                "status": "OPEN",
+                "ltp": ltp,
+                "exit_price": None,
+                "exit_time": None,
+                "net_pnl": round(CAP_PER_TRADE * ret, 2),
+                "return_pct": round(ret * 100.0, 2),
+                "friction": fric,
+                "data_source": "LIVE_15M_TOP_GAINERS",
+                "created_at": now_iso,
+            })
+            existing_keys.add((today_str, sid, sym))
+    return out
+
+
 def scan_all_strategies(force: bool = False) -> Dict[str, Any]:
     """Runs all strategies on live data, updates OPEN calls, and persists 10-day history."""
     global _LAST_SCAN_AT, _LAST_STATUS
@@ -5617,6 +9551,9 @@ def scan_all_strategies(force: bool = False) -> Dict[str, Any]:
     today_str = now.strftime("%Y-%m-%d")
     hhmm = now.strftime("%H:%M")
 
+    if not force and is_strategies_paused():
+        _LAST_STATUS = "paused"
+        return get_strategy_history_report()
     if not force and now.weekday() >= 5:
         _LAST_STATUS = "weekend_paused"
         return get_strategy_history_report()
@@ -5627,16 +9564,39 @@ def scan_all_strategies(force: bool = False) -> Dict[str, Any]:
         calls: List[Dict[str, Any]] = hist.get("calls", [])
         existing_keys = {(c.get("date"), c.get("strategy_id"), c.get("symbol")) for c in calls}
 
-    # 1) Pre-Open 40 Dip/News Buy (09:12+) FIRST and save immediately so today's calls appear in <1s
+    # 1) Pre-Open Gap (09:14) & News-Driven Gap-Ups (09:12+) FIRST and save immediately so today's calls appear in <1s
     preopen_calls = _scan_preopen_dip_strategy(today_str, existing_keys)
     preopen_calls.extend(_scan_flash_news_strategy(today_str, existing_keys))
     preopen_calls.extend(_scan_gap_go_aligned_tick())
+    preopen_calls.extend(_scan_fno_gapdn_bounce_tick())
+    preopen_calls.extend(_scan_gappey_tick())
+    preopen_calls.extend(_scan_expiry_straddle_tick())
+    preopen_calls.extend(_scan_boom_gainers_fade(today_str, existing_keys))
+    chartink_bo_calls = _scan_chartink_bo_live(today_str, existing_keys)
+    chartink_bo_calls.extend(_scan_52w_low_spring_live(today_str, existing_keys))
+    if chartink_bo_calls:
+        with _LOCK:
+            hist = _load_history()
+            all_c = hist.get("calls", [])
+            seen_cb = {c.get("id") for c in all_c}
+            added_cb = False
+            for nc in chartink_bo_calls:
+                if nc["id"] not in seen_cb:
+                    all_c.append(nc)
+                    seen_cb.add(nc["id"])
+                    existing_keys.add((nc.get("date"), nc.get("strategy_id"), nc.get("symbol")))
+                    _notify_call_telegram(nc, hhmm)
+                    added_cb = True
+            if added_cb:
+                hist["calls"] = all_c
+                hist["last_scan_at"] = now.strftime("%Y-%m-%d %H:%M:%S IST")
+                _save_history(hist)
     if preopen_calls:
         with _LOCK:
             hist = _load_history()
             calls = [
         c for c in hist.get("calls", [])
-        if str(c.get("category") or "").lower() in ("intraday", "scalping")
+        if (str(c.get("category") or "").lower() in ("intraday", "scalping") or str(c.get("strategy_id") or "") in LIVE_SWING_IDS)
         and not str(c.get("strategy_id") or "").startswith("swing_lab_")
     ]
             seen_ids = {c.get("id") for c in calls}
@@ -5721,7 +9681,7 @@ def scan_all_strategies(force: bool = False) -> Dict[str, Any]:
         hist = _load_history()
         calls = [
         c for c in hist.get("calls", [])
-        if str(c.get("category") or "").lower() in ("intraday", "scalping")
+        if (str(c.get("category") or "").lower() in ("intraday", "scalping") or str(c.get("strategy_id") or "") in LIVE_SWING_IDS)
         and not str(c.get("strategy_id") or "").startswith("swing_lab_")
     ]
         seen_ids = {c.get("id") for c in calls}
@@ -5736,14 +9696,15 @@ def scan_all_strategies(force: bool = False) -> Dict[str, Any]:
         now = _now_ist()
         hhmm = now.strftime("%H:%M")
         # Update OPEN calls with latest LTP & check SL / Target / 15:15 EOD
-        open_syms = list({c["symbol"] for c in calls if c.get("status") == "OPEN" and c["symbol"] not in latest_prices})
+        open_syms = list({c["symbol"] for c in calls if c.get("status") == "OPEN" and c["symbol"] not in latest_prices
+                          and c.get("strategy_id") != EXPIRY_STRADDLE_ID})
         extra_ltps = _fetch_missing_ltps(open_syms)
 
         # Resolve 09:30 Pre-Open & News Gap-Ups using exact 09:15-09:30 1m candles (handles late starts cleanly)
         if hhmm >= "09:30":
             pre_to_resolve = [
                 c for c in calls
-                if c.get("strategy_id") in ("intraday_preopen_dip_buy", "news_driven_gap_ups")
+                if c.get("strategy_id") in PREOPEN_ALL_LIVE_IDS
                 and c.get("date") == today_str
                 and (
                     c.get("status") == "OPEN"
@@ -5759,6 +9720,8 @@ def scan_all_strategies(force: bool = False) -> Dict[str, Any]:
 
         for c in calls:
             is_today_intraday = (c.get("date") == today_str and c.get("category") == "Intraday")
+            if c.get("strategy_id") == EXPIRY_STRADDLE_ID:
+                continue  # priced and closed by _scan_expiry_straddle_tick on NSE option-chain quotes
             if c.get("strategy_id") == _NEWS_FLASH_SID:
                 if c.get("status") != "OPEN":
                     continue
@@ -5788,7 +9751,36 @@ def scan_all_strategies(force: bool = False) -> Dict[str, Any]:
                 c["return_pct"] = round(net_nf * 100.0, 2)
                 c["net_pnl"] = round(net_nf * CAP_PER_TRADE, 2)
                 continue
-            if c.get("strategy_id") in ("intraday_preopen_dip_buy", "news_driven_gap_ups") and c.get("date") == today_str:
+            if c.get("strategy_id") in _NEWS_LIVE_SIDS:
+                if c.get("status") != "OPEN":
+                    continue
+                sym = c["symbol"]
+                lp = latest_prices.get(sym)
+                cur_px = lp["close"] if lp else extra_ltps.get(sym)
+                if not cur_px or cur_px <= 0:
+                    continue
+                ep_n = float(c["entry_price"])
+                fric_n = float(c.get("friction", MIS_COST))
+                is_short_n = c.get("side") == "SHORT"
+                dec_n = _news_live_exit(c, cur_px, now, hhmm, today_str)
+                if dec_n is None:
+                    c["ltp"] = round(cur_px, 2)
+                    raw_n = ((ep_n - cur_px) / ep_n) if is_short_n else ((cur_px - ep_n) / ep_n)
+                    net_n = raw_n - fric_n
+                    c["return_pct"] = round(net_n * 100.0, 2)
+                    c["net_pnl"] = round(net_n * CAP_PER_TRADE, 2)
+                    continue
+                ex_n, st_n, ex_time_n = dec_n
+                raw_n = ((ep_n - ex_n) / ep_n) if is_short_n else ((ex_n - ep_n) / ep_n)
+                net_n = raw_n - fric_n
+                c["ltp"] = round(cur_px, 2)
+                c["exit_price"] = round(ex_n, 2)
+                c["exit_time"] = ex_time_n or hhmm
+                c["status"] = st_n
+                c["return_pct"] = round(net_n * 100.0, 2)
+                c["net_pnl"] = round(net_n * CAP_PER_TRADE, 2)
+                continue
+            if c.get("strategy_id") in PREOPEN_ALL_LIVE_IDS and c.get("date") == today_str:
                 if c.get("status") != "OPEN":
                     continue  # 09:30/09:40 time exit: never re-open a finished call
                 sym = c["symbol"]
@@ -5812,15 +9804,68 @@ def scan_all_strategies(force: bool = False) -> Dict[str, Any]:
                         c["exit_price"] = round(cur_px, 2)
                         c["exit_time"] = hhmm
                 continue
+            if c.get("status") == "OPEN" and c.get("strategy_id") == "intraday_fno_gapdn_bounce":
+                sym = c["symbol"]
+                lp = latest_prices.get(sym)
+                cur_px = lp["close"] if lp else extra_ltps.get(sym)
+                if cur_px and cur_px > 0:
+                    ep = float(c["entry_price"])
+                    sl = float(c["stop_loss"])
+                    fric = float(c.get("friction", MIS_COST))
+                    if c.get("date") != today_str:
+                        ex, st, ex_time = cur_px, "TIME_0940", "09:40"
+                    elif cur_px <= sl:
+                        ex, st, ex_time = sl, "SL", hhmm
+                    elif hhmm >= "09:40":
+                        ex, st, ex_time = cur_px, "TIME_0940", hhmm
+                    else:
+                        ex, st, ex_time = None, None, None
+                    if st is not None:
+                        net_ret = ((ex - ep) / ep) - fric
+                        c["ltp"] = round(ex, 2)
+                        c["exit_price"] = round(ex, 2)
+                        c["exit_time"] = ex_time
+                        c["status"] = st
+                        c["return_pct"] = round(net_ret * 100.0, 2)
+                        c["net_pnl"] = round(net_ret * CAP_PER_TRADE, 2)
+                    else:
+                        net_ret = ((cur_px - ep) / ep) - fric
+                        c["ltp"] = round(cur_px, 2)
+                        c["return_pct"] = round(net_ret * 100.0, 2)
+                        c["net_pnl"] = round(net_ret * CAP_PER_TRADE, 2)
+                continue
             if c.get("status") != "OPEN" and not (force and is_today_intraday):
                 continue
             sym = c["symbol"]
             lp = latest_prices.get(sym)
             cur_px = lp["close"] if lp else extra_ltps.get(sym)
             if not cur_px or cur_px <= 0:
+                # Never leave prior-day intraday calls stuck OPEN when quotes are missing.
+                if c.get("status") == "OPEN" and c.get("category") == "Intraday" and c.get("date") != today_str:
+                    _fb_px = float(c.get("ltp") or c.get("entry_price") or 0.0)
+                    if _fb_px > 0:
+                        _ep_fb = float(c.get("entry_price") or _fb_px)
+                        _is_sh_fb = c.get("side") == "SHORT"
+                        _raw_fb = ((_ep_fb - _fb_px) / _ep_fb) if _is_sh_fb else ((_fb_px - _ep_fb) / _ep_fb)
+                        _net_fb = _raw_fb - float(c.get("friction", MIS_COST))
+                        c["ltp"] = round(_fb_px, 2)
+                        c["exit_price"] = round(_fb_px, 2)
+                        c["exit_time"] = "15:25"
+                        c["status"] = "EOD_1525"
+                        c["return_pct"] = round(_net_fb * 100.0, 2)
+                        c["net_pnl"] = round(_net_fb * CAP_PER_TRADE, 2)
                 continue
 
             ep = float(c["entry_price"])
+            if c.get("stop_loss") is None:
+                # Swing rows with no stop loss (Chartink hold) are marked to market only.
+                _is_short_ns = c.get("side") == "SHORT"
+                _raw_ns = ((ep - cur_px) / ep) if _is_short_ns else ((cur_px - ep) / ep)
+                _net_ns = _raw_ns - (float(c.get("friction", MIS_COST)) if c.get("category") == "Intraday" else 0.0)
+                c["ltp"] = round(cur_px, 2)
+                c["return_pct"] = round(_net_ns * 100.0, 2)
+                c["net_pnl"] = round(_net_ns * CAP_PER_TRADE, 2)
+                continue
             sl = float(c["stop_loss"])
             tgt = float(c["target_price"]) if c.get("target_price") is not None else None
             fric = float(c.get("friction", MIS_COST))
@@ -5832,10 +9877,7 @@ def scan_all_strategies(force: bool = False) -> Dict[str, Any]:
             # Walk actual 15m bars chronologically for intraday calls so intraday SL/Target hits are never missed
             if is_intraday and lp and lp.get("bars"):
                 entry_t = str(c.get("time") or "09:15")
-                eod_limit = "15:00" if c.get("strategy_id") in (
-                    "intraday_5m_pdh_sweep_short", "intraday_pdh_pdl_sweep_v2",
-                    "ssrn_fake_volume_churn_v2", "ssrn_material_news_drive", "ssrn_fake_breakout_v2", "ssrn_fake_breakout_v2_new", "ssrn_real_inst_big_flow",
-                ) else "15:15"
+                eod_limit = "15:25"
                 walk_sl = float(c.get("initial_stop_loss") or sl)
                 walk_be = False
                 last_valid_bar = None
@@ -5852,6 +9894,9 @@ def scan_all_strategies(force: bool = False) -> Dict[str, Any]:
                         if tgt is not None and b["low"] <= tgt:
                             ex, st, ex_time = tgt, "TARGET", b["time"]
                             break
+                        if not walk_be and _evaluate_breakeven_lsv1(c, float(b["low"])):
+                            walk_be = True
+                            walk_sl = float(c["stop_loss"])
                     else:
                         if b["low"] <= walk_sl:
                             ex, st, ex_time = walk_sl, "SL", b["time"]
@@ -5859,8 +9904,11 @@ def scan_all_strategies(force: bool = False) -> Dict[str, Any]:
                         if tgt is not None and b["high"] >= tgt:
                             ex, st, ex_time = tgt, "TARGET", b["time"]
                             break
+                        if not walk_be and _evaluate_breakeven_lsv1(c, float(b["high"])):
+                            walk_be = True
+                            walk_sl = float(c["stop_loss"])
                 if st is None and (hhmm >= eod_limit or lp.get("date") != today_str) and last_valid_bar is not None:
-                    ex, st, ex_time = float(last_valid_bar["close"]), "EOD_1515", str(last_valid_bar["time"])
+                    ex, st, ex_time = float(last_valid_bar["close"]), "EOD_1525", str(last_valid_bar["time"])
             else:
                 if _evaluate_breakeven_lsv1(c, cur_px):
                     sl = float(c["stop_loss"])
@@ -5870,8 +9918,8 @@ def scan_all_strategies(force: bool = False) -> Dict[str, Any]:
                     ex, st = sl, "SL"
                 elif hit_tgt:
                     ex, st = tgt, "TARGET"
-                elif is_intraday and (hhmm >= "15:15" or (lp and lp.get("date") != today_str)):
-                    ex, st = cur_px, "EOD_1515"
+                elif is_intraday and (hhmm >= "15:25" or c.get("date") != today_str or (lp and lp.get("date") != today_str)):
+                    ex, st = cur_px, "EOD_1525"
 
             if st is None and c.get("strategy_id") == "orderflow_pocket_pivot_swing":
                 try:
@@ -5915,12 +9963,71 @@ def scan_all_strategies(force: bool = False) -> Dict[str, Any]:
 
 def _build_leaderboard(calls: List[Dict[str, Any]], today_str: str) -> List[Dict[str, Any]]:
     meta_map = _strategy_meta_map()
+    # 577-session full-universe backtest (scripts/rank_all_live_strategies.py) for the intraday
+    # sweep / gap strategies that have no row in the preset backtest bank. Net PnL is on
+    # Rs 1,00,000 per trade, so /1000 turns it into the additive total return % the page prints.
+    _rank_bt: Dict[str, Dict[str, Any]] = {}
+    try:
+        _rp = Path(__file__).resolve().parents[2] / "data" / "all_strategies_final_ranking.json"
+        if _rp.exists():
+            _rd = json.loads(_rp.read_text(encoding="utf-8"))
+            for _row in _rd.get("ranking") or []:
+                _sid = str(_row.get("strategy_id") or "")
+                if _sid and _row.get("trades"):
+                    _rank_bt[_sid] = {
+                        "total_return_pct": round(float(_row.get("net_pnl") or 0.0) / 1000.0, 1),
+                        "profit_factor": _row.get("pf"),
+                        "win_rate": _row.get("wr"),
+                        "total_trades": _row.get("trades"),
+                    }
+    except Exception as exc:
+        print(f"[StrategyLiveTracker] ranking backtest load warning: {exc}")
+    # Multi-touch EQH 340-session backtest (data/backtest_eqh_multitouch_340d.json).
+    # The ranking file has only the 2D EQH row, so the 3D and 15D rows had no BT numbers.
+    # Combine IS + OOS: return is the additive sum of avg_net * n; PF is built from the
+    # per-trade gross win/loss implied by avg_net and PF (L = avg_net / (PF - 1)).
+    try:
+        _ep = Path(__file__).resolve().parents[2] / "data" / "backtest_eqh_multitouch_340d.json"
+        if _ep.exists():
+            _ed = json.loads(_ep.read_text(encoding="utf-8"))
+            _eres = _ed.get("results") or {}
+            for _sid, _ek in (("intraday_eqh_15d_sweep", "EQH_15D_2t_030"),):
+                _row = _eres.get(_ek)
+                if not isinstance(_row, dict) or _sid in _rank_bt:
+                    continue
+                _is, _oos = _row.get("IS") or {}, _row.get("OOS") or {}
+                _n1, _n2 = int(_is.get("n") or 0), int(_oos.get("n") or 0)
+                _tot = _n1 + _n2
+                if _tot <= 0:
+                    continue
+                _ret = (_is.get("avg_net") or 0.0) * _n1 + (_oos.get("avg_net") or 0.0) * _n2
+                _wr = ((_is.get("wr") or 0.0) * _n1 + (_oos.get("wr") or 0.0) * _n2) / _tot
+                _gw = _gl = 0.0
+                for _n, _sp in ((_n1, _is), (_n2, _oos)):
+                    _pf = float(_sp.get("pf") or 0.0)
+                    _an = float(_sp.get("avg_net") or 0.0)
+                    if _n > 0 and _pf > 1.0:
+                        _loss = _an / (_pf - 1.0)
+                        _gl += _n * _loss
+                        _gw += _n * _loss * _pf
+                _rank_bt[_sid] = {
+                    "total_return_pct": round(_ret, 1),
+                    "profit_factor": round(_gw / _gl, 2) if _gl > 0 else None,
+                    "win_rate": round(_wr, 1),
+                    "total_trades": _tot,
+                }
+    except Exception as exc:
+        print(f"[StrategyLiveTracker] EQH backtest load warning: {exc}")
     by_sid: Dict[str, List[Dict[str, Any]]] = {sid: [] for sid in meta_map}
     for c in calls:
         sid = str(c.get("strategy_id"))
         if sid in RETIRED_STRATEGY_IDS:
             continue
-        by_sid.setdefault(sid, []).append(c)
+        # A strategy that has no live meta is not running; its old calls must not add a ghost
+        # row to the leaderboard.
+        if sid not in by_sid:
+            continue
+        by_sid[sid].append(c)
 
     board: List[Dict[str, Any]] = []
     for sid, scalls in by_sid.items():
@@ -5928,7 +10035,7 @@ def _build_leaderboard(calls: List[Dict[str, Any]], today_str: str) -> List[Dict
         today_c = [c for c in scalls if c.get("date") == today_str]
         # The live leaderboard is ranked on TODAY's calls (user request): a strategy with no
         # call today shows zeros; the all-time net PnL stays in `all_time_net_pnl`.
-        closed = [c for c in today_c if c.get("status") in ("TARGET", "SL", "EOD_1515", "CLOSED", "TIME_0930", "TIME_0940", "TIME_30M", "SL_HIT")]
+        closed = [c for c in today_c if c.get("status") in ("TARGET", "SL", "EOD_1515", "EOD_1525", "EOD_1528", "CLOSED", "TIME_0930", "TIME_0940", "TIME_30M", "SL_HIT")]
         open_c = [c for c in today_c if c.get("status") == "OPEN"]
         eval_pool = today_c
         wins = [c for c in eval_pool if float(c.get("return_pct", 0)) > 0.25]
@@ -5956,6 +10063,34 @@ def _build_leaderboard(calls: List[Dict[str, Any]], today_str: str) -> List[Dict
         _pat_bt_defaults = {
             # Rule F OOS (Jun 2025-Oct 2026, 0.06% cost): 178 trades, avg net +0.188%,
             # WR 80.3%, PF 1.53. Total is the sum of per-trade net % (additive).
+            "news_live": {"total_return_pct": 42.6, "profit_factor": 1.22, "win_rate": 68.4, "total_trades": 301},
+            "news_live_mid": {"total_return_pct": 27.5, "profit_factor": 2.22, "win_rate": 76.9, "total_trades": 52},
+            "news_live_strict": {"total_return_pct": 32.6, "profit_factor": 3.59, "win_rate": 81.8, "total_trades": 44},
+            # New FVG / Order-Flow finalists (205 F&O, 577d, 0.06% cost, 1m exits).
+            # Total is the additive sum of per-trade net percent.
+            "intraday_fvg_morning_short": {"total_return_pct": 53.2, "profit_factor": 1.12, "win_rate": 42.8, "total_trades": 1262},
+            # NIFTY expiry-day long ATM straddle at 09:21, stop -50% / target +50% of premium.
+            # data/nifty_expiry_daily_results.json: 57 usable expiry sessions, 1 trade each,
+            # WR 75.4%, PF 2.00, OOS PF 1.42, PF without top 5 = 1.56 (modelled premiums, IV x1.15).
+            # Return is the additive sum of per-trade net % on premium.
+            "intraday_nifty_expiry_straddle": {"total_return_pct": 1159.0, "profit_factor": 2.00, "win_rate": 75.4, "total_trades": 57},
+            # Chartink 'Short term breakouts' test (data/chartink_short_term_breakout_backtest.json):
+            # 969 stocks, 0.28% cost, next-open entry, 20-session hold. Return is the 20-slot portfolio.
+            "swing_chartink_short_term_breakout": {"total_return_pct": 32.4, "profit_factor": 1.48, "win_rate": 50.9, "total_trades": 3006},
+            # Same Chartink breakout test (data/chartink_short_term_breakout_backtest.json):
+            # exits hold15 (3248 trades) and hold20 (3006 trades). These two rows had no
+            # backtest numbers on the board before 27 Dec 2026.
+            "swing_chartink_bo_hold15": {"total_return_pct": 109.04, "profit_factor": 1.40, "win_rate": 50.68, "total_trades": 3248},
+            "swing_chartink_bo_hold20": {"total_return_pct": 32.42, "profit_factor": 1.48, "win_rate": 50.93, "total_trades": 3006},
+            # 52W Low Spring (LONG) (data/backtest_swing_52w_htf_sweeps.json, 1006 NSE stocks, 3Y daily, 0.28% cost)
+            "swing_52w_low_spring_h15_rv15": {"total_return_pct": 478.0, "profit_factor": 1.44, "win_rate": 51.62, "total_trades": 339},
+            "swing_52w_low_spring_h20": {"total_return_pct": 1774.8, "profit_factor": 1.42, "win_rate": 52.93, "total_trades": 1145},
+            # Best ICT candidate (data/ict_round2_results.json, 15m R20_RVOL+DELTA): PAPER ONLY.
+            # 160 F&O stocks, 577 sessions, 0.06% cost, 148 trades, WR 45.27%,
+            # PF 1.19, avg net +0.057%/trade. Train (before 2025-10-01): 37 trades PF 0.57.
+            # OOS: 111 trades PF 1.44, PF without top 5 = 0.96. Return = additive sum of net %.
+            "intraday_ict_rvol_delta_15m": {"total_return_pct": 8.4, "profit_factor": 1.19, "win_rate": 45.27, "total_trades": 148},
+            "intraday_preopen_gap_914": {"total_return_pct": 703.7, "profit_factor": 2.02, "win_rate": 58.7, "total_trades": 1258},
             "news_flash_rule_f": {"total_return_pct": 33.46, "profit_factor": 1.53, "win_rate": 80.3, "total_trades": 178},
             "scalping_cup_and_handle": {"total_return_pct": -0.95, "profit_factor": 0.64, "win_rate": 36.7, "total_trades": 713},
             "scalping_symmetrical_triangle": {"total_return_pct": -0.58, "profit_factor": 0.81, "win_rate": 34.7, "total_trades": 245},
@@ -5990,7 +10125,7 @@ def _build_leaderboard(calls: List[Dict[str, Any]], today_str: str) -> List[Dict
                         }
         except Exception:
             pass
-        bt = _bt_map.get(sid) or _pat_bt_defaults.get(sid) or {}
+        bt = _bt_map.get(sid) or _pat_bt_defaults.get(sid) or _rank_bt.get(sid) or {}
 
         board.append({
             "strategy_id": sid,
@@ -6013,6 +10148,7 @@ def _build_leaderboard(calls: List[Dict[str, Any]], today_str: str) -> List[Dict
             "bt_profit_factor": bt.get("profit_factor"),
             "bt_win_rate": bt.get("win_rate"),
             "bt_trades": bt.get("total_trades"),
+            "paper_only": bool(meta.get("paper_only")) or sid in PAPER_ONLY_STRATEGY_IDS,
             "verdict": verdict,
         })
 
@@ -6089,8 +10225,9 @@ _DAY_OPEN_CACHE: Dict[str, float] = {}
 
 
 def _evaluate_breakeven_lsv1(c: Dict[str, Any], favorable_px: float) -> bool:
-    """Auto-BE is currently disabled so trades wait for initial SL or Target."""
-    return False
+    """Move SL to Break-Even (covering MIS friction) once favorable move reaches +1.0R (OOS PF 1.171 vs 1.138 static)."""
+    if c.get("no_be"):
+        return False
     try:
         ep = float(c["entry_price"])
         init_sl = float(c.get("initial_stop_loss") or c["stop_loss"])
@@ -6099,7 +10236,7 @@ def _evaluate_breakeven_lsv1(c: Dict[str, Any], favorable_px: float) -> bool:
         if ep <= 0 or favorable_px <= 0:
             return False
         r_dist = abs(ep - init_sl)
-        be_trig = min(0.8 * r_dist, 0.0075 * ep) if r_dist > 0 else (0.0075 * ep)
+        be_trig = r_dist if r_dist > 0 else (0.0075 * ep)
         fav_move = (ep - favorable_px) if is_short else (favorable_px - ep)
         if fav_move >= be_trig:
             be_sl = round(ep * (1.0 - fric), 2) if is_short else round(ep * (1.0 + fric), 2)
@@ -6123,12 +10260,11 @@ def _bg_load_day_opens(missing: List[str]) -> None:
     global _DAY_OPEN_RUNNING
     try:
         try:
-            from backend_py.engine.angel_engine import angel_engine
-            if angel_engine.is_connected() or angel_engine.authenticate():
-                q = angel_engine.get_quotes(missing, max_age_seconds=60.0) or {}
-                for s, v in q.items():
-                    if v and v.get("open"):
-                        _DAY_OPEN_CACHE[s] = float(v["open"])
+            from backend_py.engine.live_data_router import get_quotes as _router_quotes
+            q = _router_quotes(missing, max_age_seconds=60.0) or {}
+            for s, v in q.items():
+                if v and v.get("open"):
+                    _DAY_OPEN_CACHE[s] = float(v["open"])
         except Exception:
             pass
         # Angel cannot quote a few small names (BI, SHALPAINTS). The first 1-minute bar
@@ -6284,7 +10420,8 @@ def _attach_live_footprint(calls: List[Dict[str, Any]]) -> None:
     says why. It never shows the scan-time estimate dressed up as a live number.
     """
     open_syms = list({c["symbol"] for c in calls
-                      if c.get("symbol") and c.get("status") == "OPEN"})
+                      if c.get("symbol") and c.get("status") == "OPEN"
+                      and c.get("strategy_id") != EXPIRY_STRADDLE_ID})
     if not open_syms:
         return
     _subscribe_open_symbols(open_syms)
@@ -6319,18 +10456,17 @@ def _bg_fetch_missing_ltps(syms: List[str]) -> None:
     try:
         rem = list(syms)
         try:
-            from backend_py.engine.angel_engine import angel_engine
-            if angel_engine.is_connected() or angel_engine.authenticate():
+            from backend_py.engine.live_data_router import get_quotes as _router_quotes
+            fetched = _router_quotes(rem, max_age_seconds=1.5) or {}
+            if fetched:
                 got = []
-                for i in range(0, len(rem), 50):
-                    fetched = angel_engine.get_quotes(rem[i:i + 50], max_age_seconds=1.5)
-                    for s, q in (fetched or {}).items():
-                        if q and q.get("ltp"):
-                            _LTP_REFRESH_CACHE[s] = float(q["ltp"])
-                            _LTP_REFRESH_CACHE_TS[s] = time.time()
-                            if q.get("open"):
-                                _DAY_OPEN_CACHE[s] = float(q["open"])
-                            got.append(s)
+                for s, q in fetched.items():
+                    if q and q.get("ltp"):
+                        _LTP_REFRESH_CACHE[s] = float(q["ltp"])
+                        _LTP_REFRESH_CACHE_TS[s] = time.time()
+                        if q.get("open"):
+                            _DAY_OPEN_CACHE[s] = float(q["open"])
+                        got.append(s)
                 rem = [s for s in rem if s not in got]
         except Exception:
             pass
@@ -6363,15 +10499,15 @@ def _refresh_open_ltps_live(calls: List[Dict[str, Any]]) -> None:
     today_str = _now_ist().strftime("%Y-%m-%d")
     open_syms = list({
         c["symbol"] for c in calls
-        if c.get("symbol") and (
+        if c.get("symbol") and c.get("strategy_id") != EXPIRY_STRADDLE_ID and (
             c.get("status") == "OPEN"
-            or (c.get("strategy_id") == "intraday_preopen_dip_buy" and c.get("date") == today_str)
+            or (c.get("strategy_id") == "intraday_preopen_gap_914" and c.get("date") == today_str)
         )
     })
     if not open_syms:
         return
     pre40_syms = list({c["symbol"] for c in calls
-                       if c.get("symbol") and c.get("strategy_id") == "intraday_preopen_dip_buy"
+                       if c.get("symbol") and c.get("strategy_id") == "intraday_preopen_gap_914"
                        and c.get("date") == today_str})
     _refresh_day_opens(pre40_syms)
     quotes: Dict[str, float] = {}
@@ -6430,11 +10566,12 @@ def _refresh_open_ltps_live(calls: List[Dict[str, Any]]) -> None:
 
     try:
         be_updated = False
+        hhmm = _now_ist().strftime("%H:%M")
         # Resolve 09:30 Pre-Open & News Gap-Ups using exact 09:15-09:30 1m candles (handles late starts cleanly)
         if hhmm >= "09:30":
             pre_to_resolve = [
                 c for c in calls
-                if c.get("strategy_id") in ("intraday_preopen_dip_buy", "news_driven_gap_ups")
+                if c.get("strategy_id") in PREOPEN_ALL_LIVE_IDS
                 and c.get("date") == today_str
                 and (
                     c.get("status") == "OPEN"
@@ -6449,7 +10586,7 @@ def _refresh_open_ltps_live(calls: List[Dict[str, Any]]) -> None:
                 _resolve_preopen_0930_outcomes(pre_to_resolve, today_str)
 
         for c in calls:
-            is_pre40_today = (c.get("strategy_id") in ("intraday_preopen_dip_buy", "news_driven_gap_ups") and c.get("date") == today_str)
+            is_pre40_today = (c.get("strategy_id") in PREOPEN_ALL_LIVE_IDS and c.get("date") == today_str)
             if c.get("status") != "OPEN" and not is_pre40_today:
                 continue
             cur_px = quotes.get(c["symbol"])
@@ -6511,15 +10648,26 @@ def _refresh_open_ltps_live(calls: List[Dict[str, Any]]) -> None:
         if be_updated:
             with _LOCK:
                 hist = _load_history()
-                by_id = {x.get("id"): x for x in calls if x.get("be_triggered")}
+                by_id = {x.get("id"): x for x in calls if x.get("be_triggered") or x.get("vwap_touched")}
+                dirty = False
                 for hc in hist.get("calls", []):
                     src = by_id.get(hc.get("id"))
-                    if src and src.get("be_triggered") and not hc.get("be_triggered"):
+                    if not src:
+                        continue
+                    if src.get("be_triggered") and not hc.get("be_triggered"):
                         hc["initial_stop_loss"] = src.get("initial_stop_loss")
                         hc["be_triggered"] = True
                         hc["be_price"] = src.get("be_price")
                         hc["stop_loss"] = src.get("stop_loss")
-                _save_history(hist)
+                        dirty = True
+                    if src.get("vwap_touched") and not hc.get("vwap_touched"):
+                        hc["vwap"] = src.get("vwap")
+                        hc["vwap_touched"] = True
+                        hc["vwap_touch_time"] = src.get("vwap_touch_time")
+                        hc["vwap_tg_sent"] = bool(src.get("vwap_tg_sent"))
+                        dirty = True
+                if dirty:
+                    _save_history(hist)
     except Exception:
         pass
 
@@ -6541,11 +10689,11 @@ def _maybe_seed_preopen_today(today_str: str, hhmm: str) -> None:
                 hist = _load_history()
                 calls = [
         c for c in hist.get("calls", [])
-        if str(c.get("category") or "").lower() in ("intraday", "scalping")
+        if (str(c.get("category") or "").lower() in ("intraday", "scalping") or str(c.get("strategy_id") or "") in LIVE_SWING_IDS)
         and not str(c.get("strategy_id") or "").startswith("swing_lab_")
     ]
                 need = [c for c in calls if c.get("date") == today_str
-                        and c.get("strategy_id") in ("intraday_preopen_dip_buy", "news_driven_gap_ups")
+                        and c.get("strategy_id") in PREOPEN_ALL_LIVE_IDS
                         and float(c.get("m15_pct") or 0.0) == 0.0 and float(c.get("delta_pct") or 0.0) == 0.0]
                 if need:
                     upd = False
@@ -6576,10 +10724,13 @@ def _maybe_seed_preopen_today(today_str: str, hhmm: str) -> None:
             hist = _load_history()
             calls = [
         c for c in hist.get("calls", [])
-        if str(c.get("category") or "").lower() in ("intraday", "scalping")
+        if (str(c.get("category") or "").lower() in ("intraday", "scalping") or str(c.get("strategy_id") or "") in LIVE_SWING_IDS)
         and not str(c.get("strategy_id") or "").startswith("swing_lab_")
     ]
-        if any(c.get("strategy_id") == "intraday_preopen_dip_buy" and c.get("date") == today_str for c in calls):
+        # Seed when either today's pre-open strategy is missing (old code saved dip_buy
+        # but no gap calls, e.g. after a restart inside 09:12-09:14).
+        has_gap = any(c.get("strategy_id") == PREOPEN_GAP_914_ID and c.get("date") == today_str for c in calls)
+        if has_gap:
             return
         _PREOPEN_AUTO_TS = time.time()
         existing_keys = {(c.get("date"), c.get("strategy_id"), c.get("symbol")) for c in calls}
@@ -6590,7 +10741,7 @@ def _maybe_seed_preopen_today(today_str: str, hhmm: str) -> None:
             hist = _load_history()
             calls = [
         c for c in hist.get("calls", [])
-        if str(c.get("category") or "").lower() in ("intraday", "scalping")
+        if (str(c.get("category") or "").lower() in ("intraday", "scalping") or str(c.get("strategy_id") or "") in LIVE_SWING_IDS)
         and not str(c.get("strategy_id") or "").startswith("swing_lab_")
     ]
             seen = {c.get("id") for c in calls}
@@ -6601,7 +10752,7 @@ def _maybe_seed_preopen_today(today_str: str, hhmm: str) -> None:
             hist["calls"] = calls
             hist["last_scan_at"] = _now_ist().strftime("%Y-%m-%d %H:%M:%S IST")
             _save_history(hist)
-        print(f"[StrategyLiveTracker] auto-seeded {len(new_calls)} Pre-Open 40 calls for {today_str}")
+        print(f"[StrategyLiveTracker] auto-seeded {len(new_calls)} Pre-Open Gap 9:14 calls for {today_str}")
     except Exception as exc:
         print(f"[StrategyLiveTracker] preopen auto-seed error: {exc}")
 
@@ -6667,7 +10818,8 @@ def _get_angel_taken_trades(today_str: str, hhmm: str) -> List[Dict[str, Any]]:
                     "status": "OPEN" if net_qty != 0 else "CLOSED",
                 })
             if parsed:
-                q_map = angel_engine.get_quotes([x["symbol"] for x in parsed], max_age_seconds=5.0)
+                from backend_py.engine.live_data_router import get_quotes as _router_quotes
+                q_map = _router_quotes([x["symbol"] for x in parsed], max_age_seconds=5.0)
                 for row in parsed:
                     sym = row["symbol"]
                     q = q_map.get(sym) or {}
@@ -6725,6 +10877,66 @@ def _get_angel_taken_trades(today_str: str, hhmm: str) -> List[Dict[str, Any]]:
     return trades
 
 
+_TAKEN_TRADES_REFRESHING = False
+
+
+def _taken_trades_nowait(today_str: str, hhmm: str) -> List[Dict[str, Any]]:
+    """Return taken trades without waiting for the broker positions call.
+
+    The page polls this endpoint every second, and it used to call the Angel One
+    positions API itself every 6 s. A slow broker answer froze the whole report (and
+    the page). A fresh cache returns at once; a stale one returns the last known rows
+    while one background thread refreshes them.
+    """
+    global _TAKEN_TRADES_REFRESHING
+    now_t = time.time()
+    if _TAKEN_TRADES_CACHE["date"] == today_str:
+        if (now_t - _TAKEN_TRADES_CACHE["ts"]) < 6.0:
+            return list(_TAKEN_TRADES_CACHE["trades"])
+        trades = list(_TAKEN_TRADES_CACHE["trades"])
+    else:
+        trades = []
+        if _TAKEN_TRADES_PATH.exists():
+            try:
+                raw_s = json.loads(_TAKEN_TRADES_PATH.read_text(encoding="utf-8"))
+                if raw_s.get("date") == today_str:
+                    trades = [r for r in (raw_s.get("trades") or []) if isinstance(r, dict)]
+            except Exception:
+                pass
+    if not _TAKEN_TRADES_REFRESHING:
+        _TAKEN_TRADES_REFRESHING = True
+
+        def _refresh():
+            global _TAKEN_TRADES_REFRESHING
+            try:
+                _get_angel_taken_trades(today_str, hhmm)
+            except Exception:
+                pass
+            finally:
+                _TAKEN_TRADES_REFRESHING = False
+
+        try:
+            threading.Thread(target=_refresh, daemon=True, name="angel-taken-trades-refresh").start()
+        except Exception:
+            _TAKEN_TRADES_REFRESHING = False
+    return trades
+
+
+def _visible_live_calls(raw_calls: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Intraday/scalping calls (+ live Chartink BO swing calls when not paused) shown in Strategy History."""
+    hide_swing = is_swing_paused()
+    return [
+        c for c in raw_calls
+        if (
+            str(c.get("category") or "").lower() in ("intraday", "scalping")
+            or (not hide_swing and str(c.get("strategy_id") or "") in LIVE_SWING_IDS)
+        )
+        and not str(c.get("strategy_id") or "").startswith("swing_lab_")
+        and not (hide_swing and _is_swing_strategy_id(str(c.get("strategy_id") or ""), str(c.get("category") or "")))
+        and str(c.get("strategy_id") or "") not in RETIRED_STRATEGY_IDS
+    ]
+
+
 def _rule_f_rows(today_only: Optional[str] = None) -> List[Dict[str, Any]]:
     """Flash News Rule F calls as Strategy History rows.
 
@@ -6732,6 +10944,8 @@ def _rule_f_rows(today_only: Optional[str] = None) -> List[Dict[str, Any]]:
     scanner loop. It was never written into the tracker history file, so the strategy
     had no row in Strategy History, no filter pill and no leaderboard entry.
     """
+    if "news_flash_rule_f" in RETIRED_STRATEGY_IDS:
+        return []
     try:
         from backend_py.engine import news_flash_rule_f as _rf
         snap = _rf.get_state_snapshot()
@@ -6800,17 +11014,13 @@ def _rule_f_rows(today_only: Optional[str] = None) -> List[Dict[str, Any]]:
 def get_strategy_history_report(strategy_id: Optional[str] = None) -> Dict[str, Any]:
     with _LOCK:
         hist = _load_history()
-    calls = [
-        c for c in hist.get("calls", [])
-        if str(c.get("category") or "").lower() in ("intraday", "scalping")
-        and not str(c.get("strategy_id") or "").startswith("swing_lab_")
-    ]
+    calls = _visible_live_calls(hist.get("calls", []))
     now = _now_ist()
     hhmm = now.strftime("%H:%M")
     if now.weekday() < 5 and "09:08" <= hhmm <= "09:25":
         _maybe_seed_preopen_today(now.strftime("%Y-%m-%d"), hhmm)
         with _LOCK:
-            calls = _load_history().get("calls", [])
+            calls = _visible_live_calls(_load_history().get("calls", []))
     calls.extend(_rule_f_rows())
     if now.weekday() < 5 and "09:15" <= hhmm <= "15:35":
         # Today only. Refreshing every OPEN row ever stored meant hundreds of symbols on
@@ -6830,7 +11040,7 @@ def get_strategy_history_report(strategy_id: Optional[str] = None) -> Dict[str, 
     for c in filtered:
         if not c.get("index_tag") and c.get("symbol"):
             c["index_tag"] = _get_index_bucket(c["symbol"])
-        if c.get("strategy_id") == "intraday_preopen_dip_buy":
+        if c.get("strategy_id") == "intraday_preopen_gap_914":
             ep_v = float(c.get("entry_price") or 0.0)
             ltp_v = float(c.get("ltp") or ep_v)
             base_v = float(c.get("day_open") or 0.0) or ep_v
@@ -6876,7 +11086,8 @@ def get_strategy_history_report(strategy_id: Optional[str] = None) -> Dict[str, 
         "today_calls": list(reversed(today_calls)),
         "history_calls": list(reversed(filtered[-500:])),
         "leaderboard": board,
-        "taken_trades": _get_angel_taken_trades(today_str, hhmm),
+        "taken_trades": _taken_trades_nowait(today_str, hhmm),
+        "tg_prefs": get_strategy_tg_prefs(),
     }
 
 
@@ -6891,10 +11102,8 @@ def get_live_snapshot(strategy_id: Optional[str] = None) -> Dict[str, Any]:
     hhmm = now.strftime("%H:%M")
     with _LOCK:
         hist = _load_history()
-    calls = [c for c in hist.get("calls", [])
+    calls = [c for c in _visible_live_calls(hist.get("calls", []))
              if c.get("date") == today_str
-             and str(c.get("category") or "").lower() in ("intraday", "scalping")
-             and not str(c.get("strategy_id") or "").startswith("swing_lab_")
              and (not strategy_id or c.get("strategy_id") == strategy_id)]
     calls.extend(r for r in _rule_f_rows(today_only=today_str)
                  if not strategy_id or strategy_id == "news_flash_rule_f")
@@ -6904,7 +11113,7 @@ def get_live_snapshot(strategy_id: Optional[str] = None) -> Dict[str, Any]:
     for c in calls:
         if not c.get("index_tag") and c.get("symbol"):
             c["index_tag"] = _get_index_bucket(c["symbol"])
-        if c.get("strategy_id") == "intraday_preopen_dip_buy":
+        if c.get("strategy_id") == "intraday_preopen_gap_914":
             ep_v = float(c.get("entry_price") or 0.0)
             ltp_v = float(c.get("ltp") or ep_v)
             base_v = float(c.get("day_open") or 0.0) or ep_v
@@ -6920,12 +11129,13 @@ def get_live_snapshot(strategy_id: Optional[str] = None) -> Dict[str, Any]:
                    "target_price", "exit_price", "exit_time", "friction", "is_fno", "ltp",
                    "ltp_source", "last_ltp_at", "status", "net_pnl", "return_pct",
                    "move_since_open_pct", "day_open", "gap_pct", "m15_pct", "rvol",
-                   "delta_pct", "prev_delta_pct", "delta_shift", "prev_deltas",
+                   "delta_pct", "m5_delta_pct", "prev_delta_pct", "delta_shift", "prev_deltas",
                    "buy_vol", "sell_vol", "orderflow_source", "reason",
                    "delta_live_pct", "delta_live_buy", "delta_live_sell", "delta_live_bars",
                    "delta_live_from", "delta_live_to", "delta_live_as_of", "delta_live_src",
                    "fp_1m", "index_tag", "catalyst_tag", "pred_dir", "pred_conf",
-                   "vwap", "vwap_touched", "vwap_touch_time")
+                   "vwap", "vwap_touched", "vwap_touch_time",
+                   "no_be", "rating_stars", "setup_tag", "bar_time")
     slim = [{k: c.get(k) for k in live_fields} for c in calls]
     for c in slim:
         if isinstance(c.get("prev_deltas"), list):
@@ -6933,19 +11143,14 @@ def get_live_snapshot(strategy_id: Optional[str] = None) -> Dict[str, Any]:
         if isinstance(c.get("reason"), str) and len(c["reason"]) > 400:
             c["reason"] = c["reason"][:400]
 
-    all_calls = [
-        c for c in hist.get("calls", [])
-        if str(c.get("category") or "").lower() in ("intraday", "scalping")
-        and not str(c.get("strategy_id") or "").startswith("swing_lab_")
-    ]
+    all_calls = _visible_live_calls(hist.get("calls", []))
     all_calls.extend(_rule_f_rows())
-    all_today = [c for c in all_calls if c.get("date") == today_str]
-    # The tiles must not move when the page swaps the fast snapshot for the full report. This
-    # path used to compute the win rate and profit factor from today's rows only, so the same
-    # board read 48.8% / 1.19 on the 1 s poll and 47.5% / 1.0 every 30th tick.
+    # Match get_strategy_history_report and strategy-history.html exactly:
+    # apply strategy_id filter consistently and use return_pct > 0.25 for win rate.
     eval_calls = [c for c in all_calls if not strategy_id or c.get("strategy_id") == strategy_id]
-    wins = [c for c in eval_calls if float(c.get("net_pnl", 0)) > 0]
-    losses = [c for c in eval_calls if float(c.get("net_pnl", 0)) < 0]
+    eval_today = [c for c in eval_calls if c.get("date") == today_str]
+    wins = [c for c in eval_calls if float(c.get("return_pct", 0)) > 0.25]
+    losses = [c for c in eval_calls if float(c.get("return_pct", 0)) <= 0.25]
     gw = sum(float(c.get("net_pnl", 0)) for c in wins)
     gl = abs(sum(float(c.get("net_pnl", 0)) for c in losses))
     return {
@@ -6953,15 +11158,16 @@ def get_live_snapshot(strategy_id: Optional[str] = None) -> Dict[str, Any]:
         "today_date": today_str,
         "last_scan_at": hist.get("last_scan_at") or _LAST_SCAN_AT,
         "today_calls": list(reversed(slim)),
-        "taken_trades": _get_angel_taken_trades(today_str, hhmm),
+        "taken_trades": _taken_trades_nowait(today_str, hhmm),
+        "tg_prefs": get_strategy_tg_prefs(),
         "summary": {
-            "total_calls": len(all_calls),
-            "today_calls": len(all_today),
-            "open_calls": sum(1 for c in all_calls if c.get("status") == "OPEN"),
-            "closed_calls": sum(1 for c in all_calls if c.get("status") != "OPEN"),
+            "total_calls": len(eval_calls),
+            "today_calls": len(eval_today),
+            "open_calls": sum(1 for c in eval_calls if c.get("status") == "OPEN"),
+            "closed_calls": sum(1 for c in eval_calls if c.get("status") != "OPEN"),
             "win_rate_pct": round(len(wins) / len(eval_calls) * 100.0, 1) if eval_calls else 0.0,
             "profit_factor": round((gw / gl) if gl > 0 else (99.0 if gw > 0 else 0.0), 2),
-            "total_net_pnl": round(sum(float(c.get("net_pnl", 0)) for c in all_calls), 2),
+            "total_net_pnl": round(sum(float(c.get("net_pnl", 0)) for c in eval_calls), 2),
         },
     }
 
@@ -6986,7 +11192,9 @@ def start_background_loop() -> None:
         try:
             scan_all_strategies(force=True)
         except Exception as exc:
+            import traceback
             print(f"[StrategyLiveTracker] initial scan error: {exc}")
+            traceback.print_exc()
 
         while True:
             wait = 180
@@ -7008,7 +11216,9 @@ def start_background_loop() -> None:
                 elif now.weekday() < 5 and ("08:40" <= hhmm < "09:45" or "14:58" <= hhmm <= "15:25"):
                     wait = 60
             except Exception as exc:
+                import traceback
                 print(f"[StrategyLiveTracker] loop error: {exc}")
+                traceback.print_exc()
             time.sleep(wait)
 
     def _preopen_fast_loop():
@@ -7017,13 +11227,13 @@ def start_background_loop() -> None:
             try:
                 now = _now_ist()
                 hhmm = now.strftime("%H:%M")
-                if now.weekday() < 5 and "09:08" <= hhmm <= "15:30":
+                if not is_strategies_paused() and now.weekday() < 5 and "09:08" <= hhmm <= "15:30":
                     today_str = now.strftime("%Y-%m-%d")
                     with _LOCK:
                         hist = _load_history()
                         calls = [
         c for c in hist.get("calls", [])
-        if str(c.get("category") or "").lower() in ("intraday", "scalping")
+        if (str(c.get("category") or "").lower() in ("intraday", "scalping") or str(c.get("strategy_id") or "") in LIVE_SWING_IDS)
         and not str(c.get("strategy_id") or "").startswith("swing_lab_")
     ]
                         existing_keys = {(c.get("date"), c.get("strategy_id"), c.get("symbol")) for c in calls}
@@ -7033,7 +11243,7 @@ def start_background_loop() -> None:
                             hist = _load_history()
                             calls = [
         c for c in hist.get("calls", [])
-        if str(c.get("category") or "").lower() in ("intraday", "scalping")
+        if (str(c.get("category") or "").lower() in ("intraday", "scalping") or str(c.get("strategy_id") or "") in LIVE_SWING_IDS)
         and not str(c.get("strategy_id") or "").startswith("swing_lab_")
     ]
                             seen_ids = {c.get("id") for c in calls}
@@ -7049,7 +11259,10 @@ def start_background_loop() -> None:
                                 _save_history(hist)
             except Exception as exc:
                 print(f"[StrategyLiveTracker] preopen fast loop error: {exc}")
-            time.sleep(20 if "09:12" <= _now_ist().strftime("%H:%M") <= "09:45" else 60)
+            _now_m = _now_ist().strftime("%H:%M")
+            # The 09:14 strategy only creates calls in 09:12-09:14: poll every 5 s there so
+            # a 20 s sleep can never jump over the whole window.
+            time.sleep(5 if "09:12" <= _now_m <= "09:14" else (20 if _now_m <= "09:45" else 60))
 
     def _flash_news_fast_loop():
         # News Flash 30m needs the filing when it lands, not on the 30 s scan pass. The news
@@ -7077,7 +11290,7 @@ def start_background_loop() -> None:
                             hist = _load_history()
                             calls = [
         c for c in hist.get("calls", [])
-        if str(c.get("category") or "").lower() in ("intraday", "scalping")
+        if (str(c.get("category") or "").lower() in ("intraday", "scalping") or str(c.get("strategy_id") or "") in LIVE_SWING_IDS)
         and not str(c.get("strategy_id") or "").startswith("swing_lab_")
     ]
                             seen_ids = {c.get("id") for c in calls}
@@ -7098,14 +11311,71 @@ def start_background_loop() -> None:
                 print(f"[StrategyLiveTracker] news flash fast loop error: {exc}")
                 time.sleep(2.0)
 
+    def _news_live_fast_loop():
+        # The News strategy needs the fresh filing at once: the 1 s NSE reader keeps the
+        # wire current, this loop scores each new filing on exact 1m candles and writes
+        # the call to Strategy History within ~1 min (the filing minute must close first).
+        time.sleep(14)
+        day = None
+        keys = set()
+        while True:
+            try:
+                now = _now_ist()
+                hhmm = now.strftime("%H:%M")
+                today_str = now.strftime("%Y-%m-%d")
+                # 25 Dec 2026: demo tick switched OFF. The random SHORT demo rows were read as real
+                # News calls and judged as failures; only real model calls go to the News tab now.
+                # _news_live_demo_tick(now)
+                if now.weekday() < 5 and "09:15" <= hhmm <= "14:46":
+                    if day != today_str:
+                        day = today_str
+                        _NEWS_LIVE_EVAL.clear()
+                        _NEWS_LIVE_TRY.clear()
+                        _NEWS_LIVE_WAIT_LOG.clear()
+                        with _LOCK:
+                            hist = _load_history()
+                            keys = {(c.get("date"), c.get("strategy_id"), c.get("symbol"))
+                                    for c in hist.get("calls", [])
+                                    if c.get("strategy_id") in _NEWS_LIVE_SIDS and not c.get("demo")}
+                    new_calls = _scan_news_live_strategy(today_str, keys)
+                    if new_calls:
+                        with _LOCK:
+                            hist = _load_history()
+                            calls = [
+                                c for c in hist.get("calls", [])
+                                if (str(c.get("category") or "").lower() in ("intraday", "scalping") or str(c.get("strategy_id") or "") in LIVE_SWING_IDS)
+                                and not str(c.get("strategy_id") or "").startswith("swing_lab_")
+                            ]
+                            seen_ids = {c.get("id") for c in calls}
+                            added = False
+                            for nc in new_calls:
+                                if nc["id"] not in seen_ids:
+                                    calls.append(nc)
+                                    seen_ids.add(nc["id"])
+                                    added = True
+                            if added:
+                                hist["calls"] = calls
+                                hist["last_scan_at"] = now.strftime("%Y-%m-%d %H:%M:%S IST")
+                                _save_history(hist)
+                    time.sleep(1.0)
+                else:
+                    time.sleep(10.0)
+            except Exception as exc:
+                print(f"[StrategyLiveTracker] news live fast loop error: {exc}")
+                time.sleep(2.0)
+
     t = threading.Thread(target=_loop, daemon=True, name="strategy-live-tracker-loop")
     t.start()
     t_po = threading.Thread(target=_preopen_fast_loop, daemon=True, name="strategy-preopen-fast-loop")
     t_po.start()
-    t_fn = threading.Thread(target=_flash_news_fast_loop, daemon=True, name="strategy-flash-news-fast-loop")
-    t_fn.start()
-    try:
-        from backend_py.engine import news_flash_rule_f
-        news_flash_rule_f.start_background()
-    except Exception as exc:
-        print(f"[StrategyLiveTracker] flash rule F start error: {exc}")
+    if _NEWS_FLASH_SID not in RETIRED_STRATEGY_IDS:
+        t_fn = threading.Thread(target=_flash_news_fast_loop, daemon=True, name="strategy-flash-news-fast-loop")
+        t_fn.start()
+    t_nl = threading.Thread(target=_news_live_fast_loop, daemon=True, name="strategy-news-live-fast-loop")
+    t_nl.start()
+    if "news_flash_rule_f" not in RETIRED_STRATEGY_IDS:
+        try:
+            from backend_py.engine import news_flash_rule_f
+            news_flash_rule_f.start_background()
+        except Exception as exc:
+            print(f"[StrategyLiveTracker] flash rule F start error: {exc}")

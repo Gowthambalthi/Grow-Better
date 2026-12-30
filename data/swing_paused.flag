@@ -1,0 +1,2 @@
+paused_at=2026-12-29T15:24:00+05:30
+reason=Temporarily paused and hidden all swing strategies until later work. Delete this file, set HIDE_SWING = false in public/strategy-history.html, and restart server to resume.

@@ -120,7 +120,7 @@ button{font:500 11.5px "JetBrains Mono";background:#fff;border:1px solid var(--l
 button.on{background:#eef2ff;border-color:var(--blue);color:var(--blue)}
 .mg{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;margin-top:8px}
 #mcw{position:relative;height:460px;border:1px solid var(--line)}#mc{position:absolute;inset:0}#mo{position:absolute;inset:0;pointer-events:none;z-index:3}
-#fpw{display:none;position:relative;height:230px;border:1px solid var(--line);border-top:0;background:#fff}
+#fpw{display:none;position:relative;height:320px;border:1px solid var(--line);border-top:0;background:#fff}
 #cvdw{display:none;position:relative;height:74px;border:1px solid var(--line);border-top:0;background:#fff}
 #cvdw.on{display:block}
 #cvdt{position:absolute;left:8px;top:2px;font:600 9px 'JetBrains Mono',monospace;color:#6b7385;letter-spacing:.02em}
@@ -128,7 +128,7 @@ button.on{background:#eef2ff;border-color:var(--blue);color:var(--blue)}
 .bt-ico{padding:0 4px;font-size:11px;line-height:16px;border:1px solid #d9dee6;border-radius:4px;background:#fff;cursor:pointer;color:#4b5563}
 .bt-ico:hover{background:#eef2f7}
 #fpw.on{display:block}
-#fpt{position:absolute;left:8px;top:3px;font:600 9.5px 'JetBrains Mono',monospace;color:#64748b;letter-spacing:.4px;z-index:2}
+#fpt{position:absolute;left:8px;right:8px;top:3px;font:600 9.5px 'JetBrains Mono',monospace;color:#64748b;letter-spacing:.4px;z-index:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #fp2{position:absolute;left:0;right:0;top:18px;bottom:0;z-index:1}
 #fpcv{position:absolute;left:0;top:18px;width:100%;height:calc(100% - 18px);pointer-events:none;z-index:5}
 .lv h4{margin:10px 0 3px;font-size:10px;color:var(--muted);letter-spacing:.8px}
@@ -725,13 +725,12 @@ function bar() {
 }
 $("mtfs").onclick = e => { if (e.target.dataset.tf) { MTF = e.target.dataset.tf; loadChart(); } };
 $("mlay").onclick = e => { const k = e.target.dataset.l; if (k) { LAY[k] = !LAY[k]; bar(); layers(); levels(); if (k === "trades") tload(); if (k === "footprints") { if (LAY.footprints) fpZoom(); drawFootprintPane(); if (LAY.footprints) setTimeout(() => $("fpw").scrollIntoView({block: "nearest"}), 40); } requestAnimationFrame(over); } };
-// The footprint needs room for its price rows. When it is switched on and the bars are too thin
-// to read, the chart moves to the last bars. Scroll back out at any time.
+// Zoom the top chart to the same last N candles as the Volume Prints pane.
 function fpZoom() {
   if (!MD || !MC || !MD.candles.length) return;
-  // Volume Prints always opens on exactly the last N bars (default 10), no padding.
   const n = MD.candles.length, want = Math.max(3, Math.round(BSET.bars)), ts = MC.timeScale();
-  ts.setVisibleLogicalRange({from: Math.max(0, n - want), to: n + 1});
+  // Half-bar padding on each side so all N bars are fully visible, none cut at the edge.
+  ts.setVisibleLogicalRange({from: Math.max(0, n - want - 0.3), to: n + 0.3});
 }
 async function loadChart() {
   bar();
@@ -743,6 +742,8 @@ async function loadChart() {
   const d = await (await fetch(`/api/sm/chart?sym=${encodeURIComponent(MSYM)}&tf=${MTF}`)).json();
   if (d.error) { $("mlv").innerHTML = `<div class="down">${esc(d.error)}</div>`; return; }
   MD = d;
+  const _srcTag = d.source === "angelone" ? " · Angel One" : (d.source === "yahoo_fallback" ? " · Yahoo fallback" : "");
+  $("msub").textContent = (s ? `${s.sector} · ${s.side === "bull" ? "BULLISH" : "BEARISH"} #${s.rank} OF ${s.side === "bull" ? D.bull.length : D.bear.length}` : ix ? "INDEX" : "") + _srcTag;
   if (!MC) {
     MC = LightweightCharts.createChart($("mc"), {layout: {background: {color: "#ffffff"}, textColor: "#6b7385", fontFamily: "JetBrains Mono", fontSize: 11},
       grid: {vertLines: {color: "#f0f2f5"}, horzLines: {color: "#f0f2f5"}}, timeScale: {timeVisible: true, borderColor: "#d9dee6", rightOffset: 6, tickMarkFormatter: istTickMark},
@@ -763,16 +764,19 @@ async function loadChart() {
   MS.setData(d.candles.map(({volume, ...c}) => c));
   MS.priceScale().applyOptions({autoScale: true}); MC.priceScale("right").applyOptions({autoScale: true});
   const n = d.candles.length;
-  // When Volume Prints is on, open on the last bars so the ladder is readable at once.
   const _zdef = {"1m": 220, "5m": 150, "15m": 130, "60m": 120, "1d": 200}[MTF];
   const _z = LAY.footprints ? Math.max(3, Math.round(BSET.bars)) : _zdef;
-  MC.timeScale().setVisibleLogicalRange({from: Math.max(0, n - _z), to: n + 6});
+  MC.timeScale().setVisibleLogicalRange({from: Math.max(0, n - _z - (LAY.footprints ? 0.3 : 0)), to: n + (LAY.footprints ? 0.3 : 6)});
   price(d.ltp, d.prev); layers(); levels(); tpanel(); renderAiButtons();
   if (LAY.trades) tload();
   // The side split is read from the 1m tape (5 days). It arrives after the candles, so the
   // layers are redrawn once it is here. Older bars fall back to the bar shape, marked PROXY.
   const wantSym = MSYM;
-  loadFlow1m(wantSym).then(f => { if (!f || wantSym !== MSYM) return; FLW.key = null; bsetUI(); layers(); levels(); over(); });
+  // Candles are on screen now. Load the tape first, then the 1m model, and redraw after each
+  // one arrives, so the flow panels fill in piece by piece instead of waiting for both.
+  const redrawFlow = () => { if (wantSym !== MSYM) return; FLW.key = null; bsetUI(); layers(); levels(); over(); };
+  loadGenuine(wantSym).then(redrawFlow);
+  loadFlow1m(wantSym).then(f => { if (f) redrawFlow(); });
   if (LAY.footprints) fpZoom();
   if (LAY.ob || LAY.fvg || LAY.trades || LAY.bigflow || LAY.footprints || LAY.cvd) requestAnimationFrame(over);
 }
@@ -799,11 +803,9 @@ function layers() {
   const r = MD.read || {}, ch = r.chart || {};
   MV.setData(LAY.vwap ? (ch.vwap || []) : []);
   const cs = MD.candles || [];
-  if (MVOL) MVOL.setData(LAY.vol ? cs.map(c => ({time: c.time, value: Number(c.volume || 0), color: c.close >= c.open ? "rgba(47,158,95,.36)" : "rgba(214,69,93,.36)"})) : []);
-  if (MDEL) {
-    const fl = LAY.delta ? calcCandleFlow(cs, candleFlows(cs, MTF)) : [];
-    MDEL.setData(fl.map(f => ({time: f.time, value: Math.abs(f.delta), color: f.delta >= 0 ? "rgba(22,163,74,.75)" : "rgba(220,38,38,.75)"})));
-  }
+  const flAll = calcCandleFlow(cs, candleFlows(cs, MTF));
+  if (MVOL) MVOL.setData(LAY.vol ? cs.map((c, i) => ({time: c.time, value: flAll[i] ? flAll[i].volume : Number(c.volume || 0), color: c.close >= c.open ? "rgba(47,158,95,.36)" : "rgba(214,69,93,.36)"})) : []);
+  if (MDEL) MDEL.setData(LAY.delta ? flAll.map(f => ({time: f.time, value: Math.abs(f.delta), color: f.delta >= 0 ? "rgba(22,163,74,.75)" : "rgba(220,38,38,.75)"})) : []);
   SMK = (LAY.structure ? (ch.events || []).map(e => ({time: e.time, position: e.dir === "bull" ? "belowBar" : "aboveBar", color: e.dir === "bull" ? "#2f9e5f" : "#d6455d", shape: e.dir === "bull" ? "arrowUp" : "arrowDown", text: e.type})) : []); tmarks();
   PL.forEach(l => MS.removePriceLine(l)); PL = [];
   const lq = r.liquidity || {};
@@ -1149,17 +1151,62 @@ function tsel(idx) {
 $("tstrat").onchange = e => { TSTRAT = e.target.value; tload(); };
 $("texit").onchange = e => { TEXIT = e.target.value; tload(); };
 setInterval(() => { if ($("modal").style.display === "flex") tload(); }, 60000);
-// The real tape grows during the session. Refresh it while the chart is open so new bars and
-// new price rows reach the ladder without reopening the chart.
-setInterval(async () => {
-  if ($("modal").style.display !== "flex" || !LAY.footprints || !MSYM) return;
-  await loadGenuine(MSYM);
-  FLW.key = null; bsetUI(); layers(); levels(); over();
-}, 20000);
+// The chart is fetched once when it opens; liveCandle then moves the last close only. New bars
+// would keep volume 0 and closed bars would keep the partial volume from the load time, so the
+// footprint's Vol and B / S totals went wrong on a chart left open. Refresh the candles, the 1m
+// model and the real tape while the chart is open; the user's zoom is kept.
+let _candBusy = false;
+async function refreshCandles() {
+  if (_candBusy || $("modal").style.display !== "flex" || !MD || !MC || !MSYM) return;
+  _candBusy = true;
+  const sym = MSYM, tf = MTF;
+  try {
+    const [d] = await Promise.all([
+      fetch(`/api/sm/chart?sym=${encodeURIComponent(sym)}&tf=${tf}`).then(r => r.json()),
+      loadFlow1m(sym).catch(() => null)
+    ]);
+    if (!d || d.error || sym !== MSYM || tf !== MTF || !Array.isArray(d.candles) || !d.candles.length) return;
+    const vr = MC.timeScale().getVisibleLogicalRange(), oldN = MD.candles.length;
+    const atEnd = !!(vr && vr.to >= oldN - 1.5);
+    MD = d;
+    MS.setData(d.candles.map(({volume, ...c}) => c));
+    MS.priceScale().applyOptions({autoScale: true});
+    layers(); levels(); tpanel();
+    if (LAY.footprints && atEnd) fpZoom();
+    else if (vr) {
+      const added = Math.max(0, d.candles.length - oldN);
+      MC.timeScale().setVisibleLogicalRange({from: vr.from + added, to: vr.to + added});
+    }
+    FLW.key = null; bsetUI(); over();
+  } catch (e) {}
+  _candBusy = false;
+}
+setInterval(refreshCandles, 8000);
+// Live tape poll: the broker footprint is in memory, so poll it every 3 s and take the forming
+// bar's volume from it at once (the candle feed can trail by a few seconds).
+let _tapeBusy = false;
+async function refreshTape() {
+  if (_tapeBusy || $("modal").style.display !== "flex" || !MD || !MD.candles || !MD.candles.length || !MSYM) return;
+  _tapeBusy = true;
+  try {
+    const sym = MSYM;
+    await loadGenuine(sym, true);
+    if (sym !== MSYM) return;
+    const cs = MD.candles, last = cs[cs.length - 1];
+    if (last) {
+      const f = candleFlows(cs, MTF)[cs.length - 1];
+      const tv = f && f.src === "real" ? Math.round(f.b + f.s) : 0;
+      if (tv > 0 && tv > Number(last.volume || 0)) last.volume = tv;
+    }
+    FLW.key = null; bsetUI(); layers(); levels(); over();
+  } catch (e) {}
+  _tapeBusy = false;
+}
+setInterval(refreshTape, 3000);
 // ---------- settings: how big a trade must be, and how many bars the footprint shows ----------
 // Saved in this browser, so the size you pick is the size you keep.
 const BSET_KEY = "ml.flow.settings.v1";
-const BSET = Object.assign({rvol: 3.0, body: 0.35, bars: 10}, (() => { try { return JSON.parse(localStorage.getItem(BSET_KEY)) || {}; } catch (e) { return {}; } })());
+const BSET = Object.assign({rvol: 3.0, body: 0.35, bars: 7}, (() => { try { const s = JSON.parse(localStorage.getItem(BSET_KEY)) || {}; s.bars = 7; return s; } catch (e) { return {}; } })());
 function bsetSave() { try { localStorage.setItem(BSET_KEY, JSON.stringify(BSET)); } catch (e) {} }
 let F1 = null;      // the 1m tape: {sym, bars: [{t, px, h, l, v, buy, sell}], at}
 let GFP = {sym: null, bars: [], at: 0, ok: false};   // real per-price tape from the broker
@@ -1176,8 +1223,8 @@ function bsetUI() {
 // tape than the old rule, which only looked at the colour of one big candle.
 // Real per-price buy / sell, recorded by the main app from the broker SNAP_QUOTE stream. Only
 // today's session is in memory, so an older chart keeps the 1m model. Cached for 20 s.
-async function loadGenuine(sym) {
-  if (GFP.sym === sym && Date.now() - GFP.at < 20000) return GFP;
+async function loadGenuine(sym, force) {
+  if (!force && GFP.sym === sym && Date.now() - GFP.at < 2000) return GFP;
   try {
     const d = await (await fetch(`/api/sm/footprint?sym=${encodeURIComponent(sym)}`)).json();
     GFP = {sym, bars: (d && d.ok && Array.isArray(d.bars)) ? d.bars : [], at: Date.now(), ok: !!(d && d.ok)};
@@ -1185,8 +1232,7 @@ async function loadGenuine(sym) {
   return GFP;
 }
 async function loadFlow1m(sym) {
-  await loadGenuine(sym);
-  if (F1 && F1.sym === sym) return F1;
+  if (F1 && F1.sym === sym && Date.now() - F1.at < 30000) return F1;
   try {
     const d = await (await fetch(`/api/sm/chart?sym=${encodeURIComponent(sym)}&tf=1m`)).json();
     if (!d || d.error || !Array.isArray(d.candles) || d.candles.length < 5) return null;
@@ -1224,34 +1270,42 @@ function candleFlows(candles, tf) {
   const cs = candles || [];
   const key = `${MSYM}|${tf}|${cs.length}|${cs.length ? cs.at(-1).close + ":" + cs.at(-1).volume : ""}|${F1 ? F1.at : 0}|${GFP.at}`;
   if (FLW.key === key) return FLW.data;
-  const m = new Map();
-  // Real tape first: the broker stream gives each trade's price and side, so a covered bar is
-  // exact. A bar the tape covers is never mixed with the 1m model.
+  const realM = new Map(), f1M = new Map();
+  // Real tape: the broker stream gives each trade's price and side. The recorder starts
+  // mid-session, so a bucket can hold only a few tape rows and a tiny part of its volume.
   if (GFP.sym === MSYM && GFP.bars && GFP.bars.length) {
     for (const r of GFP.bars) {
       const k = barKey(Math.floor(r.ts / 1000), tf);
-      const a = m.get(k) || {b: 0, s: 0, rows: [], real: true};
-      a.b += Number(r.buy || 0); a.s += Number(r.sell || 0); a.real = true;
+      const a = realM.get(k) || {b: 0, s: 0, rows: []};
+      a.b += Number(r.buy || 0); a.s += Number(r.sell || 0);
       a.rows.push({t: Math.floor(r.ts / 1000), px: Number(r.close), h: Number(r.high), l: Number(r.low),
                    buy: Number(r.buy || 0), sell: Number(r.sell || 0), lv: r.levels || null});
-      m.set(k, a);
+      realM.set(k, a);
     }
   }
   if (F1 && F1.sym === MSYM) {
     for (const r of F1.bars) {
       const k = barKey(r.t, tf);
-      const a = m.get(k);
-      if (a && a.real) continue;                 // real tape wins for this bar
-      const b = a || {b: 0, s: 0, rows: []};
-      b.b += r.buy; b.s += r.sell; b.rows.push(r);
-      m.set(k, b);
+      const a = f1M.get(k) || {b: 0, s: 0, rows: []};
+      a.b += r.buy; a.s += r.sell; a.rows.push(r);
+      f1M.set(k, a);
     }
   }
   const data = cs.map(c => {
-    const a = m.get(barKey(c.time, tf));
-    if (a) return {b: a.b, s: a.s, rows: a.rows, src: a.real ? "real" : "1m"};
-    const v = Number(c.volume || 0), bp = shapeSplit(c);
-    return {b: v * bp, s: v * (1 - bp), rows: null, src: "est"};
+    const k = barKey(c.time, tf), vol = Number(c.volume || 0);
+    const g = realM.get(k);
+    const gv = g ? g.b + g.s : 0;
+    // Use the real tape when it covers the bar. A partial tape bar (10:45 showed 1.8K
+    // against a 54.5K candle) falls back to the 1m model. No upper cap: if the candle volume is
+    // stale and smaller than the tape, the tape is the fuller number, not the candle.
+    const tp = g && gv > 0 ? {b: g.b, s: g.s, rows: g.rows} : null;
+    if (g && (vol <= 0 || gv >= vol * 0.85)) {
+      return {b: g.b, s: g.s, rows: g.rows, src: "real", tape: tp};
+    }
+    const a = f1M.get(k);
+    if (a) return {b: a.b, s: a.s, rows: a.rows, src: "1m", tape: tp};
+    const v = vol, bp = shapeSplit(c);
+    return {b: v * bp, s: v * (1 - bp), rows: null, src: "est", tape: tp};
   });
   FLW = {key, data};
   return data;
@@ -1260,9 +1314,12 @@ function calcCandleFlow(candles, flows) {
   let cum = 0;
   const fl = flows || [];
   return (candles || []).map((c, i) => {
-    const v = Number(c.volume || 0), cl = Number(c.close), f = fl[i];
-    const buyVol = f ? Math.round(f.b) : Math.round(v * shapeSplit(c));
-    const sellVol = f ? Math.max(0, Math.round(f.s)) : Math.max(0, Math.round(v - buyVol));
+    const cv = Number(c.volume || 0), cl = Number(c.close), f = fl[i];
+    const buyVol = f ? Math.round(f.b) : Math.round(cv * shapeSplit(c));
+    const sellVol = f ? Math.max(0, Math.round(f.s)) : Math.max(0, Math.round(cv - buyVol));
+    // The forming candle can come from the feed with volume 0 while the real tape already has
+    // its trades. Use the tape total then, so Delta % and the volume bars are not zero.
+    const v = cv > 0 ? cv : (f ? buyVol + sellVol : 0);
     const delta = buyVol - sellVol;
     cum += delta;
     const deltaPct = v > 0 ? (delta / v * 100) : 0;
@@ -1271,21 +1328,26 @@ function calcCandleFlow(candles, flows) {
 }
 const FP_BINS = 8;
 function fmtShort(n) { return Math.abs(n) >= 1e5 ? (n / 1e5).toFixed(2) + "L" : Math.abs(n) >= 1e3 ? (n / 1e3).toFixed(1) + "K" : String(Math.round(n)); }
-// Volume at price for the last N bars: the 1m tape is placed at each 1m close's price; a bar
-// without the tape is spread over its range with more weight near its close (PROXY).
+// Volume at price for the last N bars, from the recorded broker tape only. Each 1m tape row's
+// real price levels are summed into the bar's price rows. When no tape exists for a bar (or
+// only a tiny slice), the ladder stays empty: no 1m model numbers are invented.
 function footprintBars(candles, flows, nb, wantN) {
   const cs = candles || [], fl = flows || [], out = [], want = Math.max(3, Math.round(wantN || BSET.bars)), N = Math.max(3, nb || FP_BINS), idxs = [];
-  for (let i = cs.length - 1; i >= 0 && idxs.length < want; i--) if (Number(cs[i].volume || 0) > 0) idxs.push(i);
+  // Exactly the last N candles of the chart, including the forming candle, so the pane
+  // always shows the same bars as the last N normal candles above it.
+  for (let i = cs.length - 1; i >= 0 && idxs.length < want; i--) idxs.push(i);
   idxs.reverse();
   for (const i of idxs) {
-    const c = cs[i], f = fl[i] || {b: 0, s: 0, rows: null, src: "est"};
+    const c = cs[i], f = fl[i] || {};
     const lo = Number(c.low), hi = Number(c.high), rng = (hi - lo) || 1e-9;
     const bins = Array.from({length: N}, (_, k) => ({px: lo + rng * (k + 0.5) / N, b: 0, s: 0}));
     const at = p => Math.max(0, Math.min(N - 1, Math.floor((p - lo) / rng * N)));
-    if (f.rows && f.rows.length) {
-      // Spread each 1m bar over the price steps its own high-low covers, so a 5m bar shows a full
-      // ladder instead of one cell per minute.
-      f.rows.forEach(r => {
+    const tp = f.tape && f.tape.rows && f.tape.rows.length ? f.tape : null;
+    const vol = Number(c.volume || 0), tapeTot = tp ? tp.b + tp.s : 0;
+    const cov = tapeTot > 0 ? (vol > 0 ? tapeTot / vol : 1) : 0;
+    const useTape = !!(tp && tapeTot > 0 && (vol <= 0 || cov >= 0.20));
+    if (useTape) {
+      tp.rows.forEach(r => {
         if (r.lv) {                              // real price rows from the broker tape
           for (const p in r.lv) {
             const k = at(Number(p)), lv = r.lv[p] || {};
@@ -1294,23 +1356,14 @@ function footprintBars(candles, flows, nb, wantN) {
           }
           return;
         }
-        const k1 = at(r.l != null ? r.l : r.px), k2 = at(r.h != null ? r.h : r.px);
-        const lo = Math.min(k1, k2), hi = Math.max(k1, k2), kc = at(r.px), span = hi - lo;
-        let sum = 0; const ws = [];
-        for (let k = lo; k <= hi; k++) { const w = span > 0 ? (1 - 0.9 * Math.abs(k - kc) / (span + 1)) : 1; ws.push(w); sum += w; }
-        for (let k = lo, i = 0; k <= hi; k++, i++) { const fw = ws[i] / (sum || 1); bins[k].b += r.buy * fw; bins[k].s += r.sell * fw; }
+        const k = at(Number(r.px));
+        bins[k].b += Number(r.buy || 0); bins[k].s += Number(r.sell || 0);
       });
-    } else {
-      const v = Number(c.volume || 0), bp = v > 0 ? Math.min(1, f.b / v) : shapeSplit(c), k0 = at(Number(c.close));
-      const w = bins.map((_, k) => 1 / (1 + Math.abs(k - k0) * 1.2)), ws = w.reduce((a, x) => a + x, 0) || 1;
-      bins.forEach((bn, k) => { const t = v * w[k] / ws; bn.b = t * bp; bn.s = t * (1 - bp); });
     }
-    // Force the ladder to add up to the bar's own buy and sell totals, so a cell never disagrees
-    // with the B / S numbers in the side panel.
     const sb = bins.reduce((a, z) => a + z.b, 0), ss = bins.reduce((a, z) => a + z.s, 0);
-    if (sb > 0 && f.b > 0) bins.forEach(z => { z.b *= f.b / sb; });
-    if (ss > 0 && f.s > 0) bins.forEach(z => { z.s *= f.s / ss; });
-    out.push({time: c.time, open: Number(c.open), close: Number(c.close), lo, hi, bins, b: f.b, s: f.s, rows: f.rows, src: f.src});
+    out.push({time: c.time, open: Number(c.open), close: Number(c.close), lo, hi, bins,
+              b: useTape ? sb : 0, s: useTape ? ss : 0, rows: useTape ? tp.rows : null,
+              src: !useTape ? "none" : cov >= 0.85 ? "real" : "part", cov});
   }
   return out;
 }
@@ -1357,9 +1410,10 @@ function drawFootprint(x) {
   });
   x.textAlign = "left"; x.textBaseline = "alphabetic";
 }
-// Volume Prints in its own chart below the candles. The candle chart stays clean, and the ladder
-// hangs under the price in a separate pane, aligned to the same bars by the shared time scale.
-let MC2 = null, MS2 = null, _fpSync = false;
+// Volume Prints pane: a footprint chart of only the last N bars (7). Sell volume is red
+// on the left of each candle, buy volume is green on the right, the POC row has a gold
+// outline, and each bar's delta and total volume print below it (standard bid x ask layout).
+let _fpSync = false;
 function drawFootprintPane() {
   const wrap = $("fpw"), cv = $("fpcv");
   const on = !!(LAY.footprints && MD && MD.candles && MD.candles.length && $("modal").style.display === "flex");
@@ -1367,115 +1421,96 @@ function drawFootprintPane() {
   if (!on) return;
   const W = $("fp2").clientWidth, H = $("fp2").clientHeight;
   if (!W || H < 40) return;
-  // A real candle chart of the same bars, with the same look as the price chart above. Its own
-  // price scale fits these bars, and the footprint cells are drawn on the candles.
-  if (!MC2) {
-    MC2 = LightweightCharts.createChart($("fp2"), {
-      layout: {background: {color: "#ffffff"}, textColor: "#6b7385", fontFamily: "JetBrains Mono", fontSize: 10},
-      grid: {vertLines: {color: "#f4f6f9"}, horzLines: {color: "#f4f6f9"}},
-      timeScale: {timeVisible: true, borderColor: "#e2e7ee", rightOffset: 6, tickMarkFormatter: istTickMark},
-      rightPriceScale: {borderColor: "#e2e7ee"}, crosshair: {mode: 0},
-      localization: {timeFormatter: t => new Date(t * 1000).toLocaleString("en-IN", {timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit"})}});
-    // Light candles, so the dark footprint cells on both sides stand out from the candle body.
-    MS2 = MC2.addCandlestickSeries({upColor: "#c2e5cf", downColor: "#f4c9ce", borderVisible: false, wickUpColor: "#b3dcc3", wickDownColor: "#eab8be"});
-    // Scroll or zoom in either chart and the other follows, so the two stay on the same bars.
-    MC2.timeScale().subscribeVisibleLogicalRangeChange(r => {
-      if (!r || _fpSync || !MC) return;
-      _fpSync = true; MC.timeScale().setVisibleLogicalRange(r); _fpSync = false;
-    });
-  }
-  if (MC2._lastW !== W || MC2._lastH !== H) {
-    MC2.applyOptions({width: W, height: H});
-    MC2._lastW = W; MC2._lastH = H;
-  }
-  const cs = MD.candles, key = cs.length + "|" + cs[cs.length - 1].time + "|" + cs[cs.length - 1].close + "|" + cs[cs.length - 1].volume;
-  if (MC2._dataKey !== key) {
-    MS2.setData(cs.map(({volume, ...c}) => c));
-    MC2.priceScale("right").applyOptions({autoScale: true});
-    MC2._dataKey = key;
-    // The price scale is only ready after a layout pass; draw the cells once more on the next
-    // frame, otherwise every coordinate is null on the first pass and the ladder is blank.
-    if (!MC2._again) { MC2._again = true; setTimeout(() => { MC2._again = false; if (LAY.footprints) drawFootprintPane(); }, 60); }
-  }
-  const vr = MC.timeScale().getVisibleLogicalRange();
-  if (vr && (!MC2._lastVr || Math.abs(vr.from - MC2._lastVr.from) > 0.02 || Math.abs(vr.to - MC2._lastVr.to) > 0.02)) {
-    MC2._lastVr = {from: vr.from, to: vr.to};
-    _fpSync = true; MC2.timeScale().setVisibleLogicalRange(vr); _fpSync = false;
-  }
   const dpr = devicePixelRatio || 1;
-  if (cv.width !== W * dpr || cv.height !== H * dpr) { cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + "px"; cv.style.height = H + "px"; }
+  if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) {
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cv.style.width = W + "px"; cv.style.height = H + "px";
+  }
   const x = cv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.clearRect(0, 0, W, H);
-  const ts = MC2.timeScale();
-  // The spacing must come from the pane chart itself. MC and MC2 can hold different ranges (the
-  // sync is ignored while the tab is hidden), and the old code then sized the cells and the
-  // labels for the wrong bar spacing.
-  const vr2 = ts.getVisibleLogicalRange();
-  const bars = vr2 ? Math.max(1, vr2.to - vr2.from) : (vr ? Math.max(1, vr.to - vr.from) : 10), slot = ts.width() / bars;
-  // One ladder per bar on screen, not only the last N, so the whole pane reads like the footprint
-  // chart. The side panel still lists the last "Footprint bars" rows.
-  const fp = footprintBars(cs, candleFlows(cs, MTF), 10, Math.ceil(bars) + 4);
+  const cs = MD.candles, want = Math.max(3, Math.round(BSET.bars));
+  // Exactly the last N candles of the chart, including the forming candle. Price rows use
+  // only the recorded broker tape; bars with no tape stay empty (no model numbers).
+  const fp = footprintBars(cs, candleFlows(cs, MTF), 8, want);
   if (!fp.length) return;
-  const shown = fp.filter(b => { const xa = ts.timeToCoordinate(b.time); return xa != null && xa > -slot && xa < W; });
-  if (!shown.length) return;
-  // The candle comes from the chart itself. Cells sit on both sides of it at their real price,
-  // so the pane is a candle chart with the footprint on the candles.
-  // Gap, candle slot and cell width all grow with the bar spacing, so the cells never sit on the
-  // candle: narrow bars (15m, 1H) get thin cells, wide bars (1D, 24 bars) get roomy ones.
-  const gap = Math.min(6, Math.max(0.6, slot * 0.10)), cw = Math.max(1.5, Math.min(9, slot * 0.16));
-  const wmax = Math.max(1.5, (slot - gap - cw) / 2), wide = wmax >= 12;
-  const real = shown.filter(b => b.src === "real").length;
-  $("fpt").textContent = `VOLUME PRINTS \u00b7 ${shown.length} BARS ON SCREEN \u00b7 ${MTF} \u00b7 ${real === shown.length ? "REAL (BROKER TAPE)" : "REAL " + real + " / MODEL " + (shown.length - real) + " (MODEL = ESTIMATE FROM CANDLE SHAPE, NOT TAPE)"}`;
-  // Label every Nth bar when the bars are tight, and drop alternate labels to a second row, so
-  // the numbers never touch at any zoom level.
-  const stag = slot < 24 ? 10 : 0;
-  const lastD = [-1e9, -1e9], lastT = [-1e9, -1e9];
-  // Each value gets a light plate, so it stays readable on top of the candles and cells.
-  const tag = (t, bg, fg, font, cx, ty) => {
-    x.font = font + " JetBrains Mono, monospace"; x.textAlign = "center"; x.textBaseline = "alphabetic";
-    const tw = x.measureText(t).width;
-    x.fillStyle = bg; x.fillRect(cx - tw / 2 - 1.5, ty - 7.5, tw + 3, 9.5);
-    x.fillStyle = fg; x.fillText(t, cx, ty);
-  };
-  shown.forEach((bar, idx) => {
-    const xa = ts.timeToCoordinate(bar.time);
-    const est = bar.src === "est", cx = xa + slot / 2, xBuy = xa + slot - gap - wmax;
-    const step = (bar.hi - bar.lo) / 10;
-    const rowH = Math.max(1, Math.abs((MS2.priceToCoordinate(bar.hi - step) || 0) - (MS2.priceToCoordinate(bar.hi) || 0)));
-    bar.bins.forEach(k => {
-      const y = MS2.priceToCoordinate(k.px);
-      if (y == null) return;
-      if (k.s > 0) { x.fillStyle = est ? "rgba(178,88,98,.72)" : "rgba(150,34,52,.96)"; x.fillRect(xa, y - rowH / 2, wmax, rowH); }
-      if (k.b > 0) { x.fillStyle = est ? "rgba(62,140,108,.72)" : "rgba(18,98,64,.96)"; x.fillRect(xBuy, y - rowH / 2, wmax, rowH); }
-      if (wide && rowH >= 8) {
-        x.font = "600 7px JetBrains Mono, monospace"; x.textBaseline = "middle"; x.fillStyle = "#fff";
-        if (k.s > 0) { const t = fmtShort(k.s); if (x.measureText(t).width <= wmax - 2) { x.textAlign = "center"; x.fillText(t, xa + wmax / 2, y); } }
-        if (k.b > 0) { const t = fmtShort(k.b); if (x.measureText(t).width <= wmax - 2) { x.textAlign = "center"; x.fillText(t, xBuy + wmax / 2, y); } }
-      }
-    });
-    const dlt = bar.b - bar.s, tot = bar.b + bar.s, yh = MS2.priceToCoordinate(bar.hi);
-    x.font = "700 8px JetBrains Mono, monospace"; x.textAlign = "center"; x.textBaseline = "alphabetic";
-    x.fillStyle = dlt >= 0 ? "#0f766e" : "#b91c1c";
-    if (xa < 12) return;                       // the column is cut by the left edge
-    // Place a label only when it clears the last one on its row; else try the second row; else
-    // skip it. This keeps every number apart at any bar count and any zoom. Below 16 px per bar
-    // no number can be read, so the ladder shows colour only.
-    if (slot < 16) return;
-    const dT = (dlt >= 0 ? "+" : "") + fmtShort(dlt), tT = (slot >= 62 ? "Tot " : "") + fmtShort(tot);
-    x.font = "700 8px JetBrains Mono, monospace";
-    let wd = x.measureText(dT).width;
-    let drow = cx - lastD[0] >= wd + 3 ? 0 : (stag && cx - lastD[1] >= wd + 3 ? 1 : -1);
-    if (drow >= 0) {
-      lastD[drow] = cx;
-      const dy = drow * stag;
-      if (yh != null && yh - 4 - dy > 9) tag(dT, "rgba(255,255,255,.85)", dlt >= 0 ? "#0f766e" : "#b91c1c", "700 8px", cx, yh - 4 - dy);
+  const real = fp.filter(b => b.src === "real").length, part = fp.filter(b => b.src === "part").length, none = fp.filter(b => b.src === "none").length;
+  $("fpt").textContent = `VOLUME PRINTS \u00b7 LAST ${fp.length} BARS (${MTF}) \u00b7 SELL left / BUY right \u00b7 POC gold \u00b7 ` + (real === fp.length ? "REAL (BROKER TAPE)" : `REAL ${real}/${fp.length}` + (part ? ` \u00b7 PARTIAL ${part}` : "") + (none ? ` \u00b7 ${none} NO TAPE (NOT RECORDED)` : ""));
+  // Fit the price scale to these few bars only.
+  let lo = Infinity, hi = -Infinity;
+  fp.forEach(b => { lo = Math.min(lo, b.lo); hi = Math.max(hi, b.hi); });
+  const pad = Math.max((hi - lo) * 0.08, 0.01); lo -= pad; hi += pad;
+  const R = 54, T = 18, B = 34, L = 4;
+  const x0 = L, x1 = Math.max(x0 + 50, W - R), y0 = T, y1 = Math.max(y0 + 40, H - B);
+  const yOf = p => y0 + (hi - p) / (hi - lo) * (y1 - y0);
+  x.font = "500 9px 'JetBrains Mono', monospace"; x.textBaseline = "middle"; x.textAlign = "left";
+  for (let g = 0; g <= 4; g++) {
+    const p = lo + (hi - lo) * g / 4, y = yOf(p);
+    x.strokeStyle = "#eef1f5"; x.lineWidth = 1;
+    x.beginPath(); x.moveTo(x0, y); x.lineTo(x1, y); x.stroke();
+    x.fillStyle = "#6b7385"; x.fillText(p >= 1000 ? p.toFixed(0) : p.toFixed(2), x1 + 4, y);
+  }
+  const n = fp.length, slot = (x1 - x0) / n;
+  const bw = Math.max(2, Math.min(6, slot * 0.045));
+  const cg = Math.max(1.5, slot * 0.025);
+  const wmax = Math.max(6, Math.min(120, (slot - 2 * bw - 2 * cg - 8) / 2));
+  const fmtT = t => new Date(t * 1000).toLocaleTimeString("en-IN", {timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit"});
+  fp.forEach((bar, i) => {
+    const cx = x0 + slot * (i + 0.5), has = bar.src !== "none";
+    x.font = "600 9px 'JetBrains Mono', monospace"; x.textAlign = "center"; x.textBaseline = "alphabetic";
+    x.fillStyle = "#64748b"; x.fillText(fmtT(bar.time), cx, 11);
+    // candle: thin wick and body between the two ladders
+    const up = bar.close >= bar.open;
+    x.strokeStyle = up ? "#2f9e5f" : "#d6455d"; x.lineWidth = 1;
+    x.beginPath(); x.moveTo(cx, yOf(bar.hi)); x.lineTo(cx, yOf(bar.lo)); x.stroke();
+    x.fillStyle = up ? "#2f9e5f" : "#d6455d";
+    const yO = yOf(bar.open), yC = yOf(bar.close), bTop = Math.min(yO, yC), bH = Math.max(1, Math.abs(yO - yC));
+    x.fillRect(cx - bw, bTop, bw * 2, bH);
+    const nb = bar.bins.length;
+    const rowH = Math.max(1, Math.abs(yOf(bar.lo) - yOf(bar.hi)) / nb);
+    const xs = cx - bw - cg - wmax, xb = cx + bw + cg;
+    let maxB = 0, maxS = 0, poc = 0, pocV = 0;
+    if (has) {
+      bar.bins.forEach((k, j) => {
+        maxB = Math.max(maxB, k.b); maxS = Math.max(maxS, k.s);
+        if (k.b + k.s > pocV) { pocV = k.b + k.s; poc = j; }
+      });
     }
-    // Keep the totals above the chart's time axis, so they do not print on the date labels.
-    // The totals need more room than the deltas, so they only print when the bars are spaced out.
-    if (slot >= 20) {
-      x.font = "600 7px JetBrains Mono, monospace";
-      wd = x.measureText(tT).width;
-      const trow = cx - lastT[0] >= wd + 14 ? 0 : (stag && cx - lastT[1] >= wd + 14 ? 1 : -1);
-      if (trow >= 0) { lastT[trow] = cx; tag(tT, "rgba(255,255,255,.85)", "#64748b", "600 7px", cx, H - 42 - trow * stag); }
+    if (has && pocV > 0) {
+      // POC row: the price level with the biggest total volume gets a gold backdrop.
+      const py = yOf(bar.bins[poc].px);
+      x.fillStyle = "rgba(245,158,11,.16)";
+      x.fillRect(xs, py - rowH / 2, wmax, rowH);
+      x.fillRect(xb, py - rowH / 2, wmax, rowH);
+      bar.bins.forEach(k => {
+        const y = yOf(k.px), rh = Math.max(1, rowH - 0.8);
+        // Same red / green hues as the normal candles, darker for bigger volume.
+        const aS = 0.48 + 0.52 * (maxS > 0 ? k.s / maxS : 0);
+        const aB = 0.48 + 0.52 * (maxB > 0 ? k.b / maxB : 0);
+        if (k.s > 0) { x.fillStyle = `rgba(214,69,93,${aS.toFixed(3)})`; x.fillRect(xs, y - rh / 2, wmax, rh); }
+        if (k.b > 0) { x.fillStyle = `rgba(47,158,95,${aB.toFixed(3)})`; x.fillRect(xb, y - rh / 2, wmax, rh); }
+        if (rowH >= 7) {
+          x.font = `700 ${rowH >= 12 ? 8 : rowH >= 9 ? 7 : 6}px 'JetBrains Mono', monospace`; x.textBaseline = "middle"; x.fillStyle = "#fff";
+          if (k.s > 0) { const t = fmtShort(k.s); if (x.measureText(t).width <= wmax - 3) { x.textAlign = "center"; x.fillText(t, xs + wmax / 2, y); } }
+          if (k.b > 0) { const t = fmtShort(k.b); if (x.measureText(t).width <= wmax - 3) { x.textAlign = "center"; x.fillText(t, xb + wmax / 2, y); } }
+        }
+      });
+      // Gold outline on the POC row, both side cells.
+      x.strokeStyle = "#d4a017"; x.lineWidth = 1.4;
+      x.strokeRect(xs - 0.5, py - rowH / 2 + 0.5, wmax + 1, Math.max(1, rowH - 1));
+      x.strokeRect(xb - 0.5, py - rowH / 2 + 0.5, wmax + 1, Math.max(1, rowH - 1));
+    }
+    // Delta and total volume under each bar: real tape only, never model numbers.
+    x.textAlign = "center"; x.textBaseline = "alphabetic";
+    if (!has) {
+      x.font = "600 8px 'JetBrains Mono', monospace"; x.fillStyle = "#94a3b8";
+      x.fillText("No tape", cx, H - 18);
+    } else {
+      const dlt = bar.b - bar.s, tot = bar.b + bar.s;
+      x.font = "700 9px 'JetBrains Mono', monospace";
+      x.fillStyle = dlt >= 0 ? "#0f766e" : "#b91c1c";
+      x.fillText(`Δ ${dlt >= 0 ? "+" : ""}${fmtShort(dlt)}`, cx, H - 18);
+      x.font = "600 8px 'JetBrains Mono', monospace"; x.fillStyle = "#64748b";
+      const tag = bar.src === "real" ? "" : ` (part ${Math.round((bar.cov || 0) * 100)}%)`;
+      x.fillText(`Vol ${fmtShort(tot)}${tag}`, cx, H - 5);
     }
   });
   x.textAlign = "left"; x.textBaseline = "alphabetic";
@@ -1486,7 +1521,7 @@ function renderFlowPanels(candles) {
   const fl = calcCandleFlow(candles, flows);
   if (!fl.length || fl.every(x => !x.volume)) return "";
   const last = fl.at(-1), out = [];
-  const fmtV = n => Math.abs(n) >= 1e5 ? (n / 1e5).toFixed(1) + "L" : Math.abs(n) >= 1e3 ? (n / 1e3).toFixed(1) + "K" : String(n);
+  const fmtV = n => Math.abs(n) >= 1e5 ? (n / 1e5).toFixed(1) + "L" : Math.abs(n) >= 1e3 ? (n / 1e3).toFixed(1) + "K" : String(Math.round(n));
   const fmtT = t => new Date(t * 1000).toLocaleTimeString("en-IN", {timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit"});
   const fmtP = v => Number(v).toLocaleString("en-IN", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const fmtD = t => MTF === "1d" ? new Date(t * 1000).toLocaleDateString("en-IN", {timeZone: "Asia/Kolkata", day: "2-digit", month: "short"}) + " " + fmtT(t) : fmtT(t);
@@ -1511,26 +1546,60 @@ function renderFlowPanels(candles) {
           <button class="bt-ico" data-bt="edit" title="Edit big trade size">✏</button></div>`;
       }).join("") || `<div class="muted">none >= ${BSET.rvol.toFixed(1)}x of the 20-bar average on either side</div>`;
     const srcNote = bf.buys.concat(bf.sells).filter(x => x.src === "est").length;
-    out.push(`<h4>BIG TRADES (LAST 100 BARS, BUY OR SELL >= ${BSET.rvol.toFixed(1)}X ITS 20-BAR AVERAGE)</h4><div><span class="up"><b>Buyers: ${bf.buys.length}</b>${lb ? ` (₹${fmtP(lb.close)})` : ""}</span> · <span class="down"><b>Sellers: ${bf.sells.length}</b>${ls ? ` (₹${fmtP(ls.close)})` : ""}</span></div>${bigList}<div class="muted" style="font-size:9.5px;margin-top:3px">buy / sell from the 1m tape (5 days)${srcNote ? `; ${srcNote} older bars from the bar shape (PROXY)` : ""}</div>`);
+    out.push(`<h4>BIG TRADES (LAST 100 BARS, BUY OR SELL >= ${BSET.rvol.toFixed(1)}X ITS 20-BAR AVERAGE)</h4><div><span class="up"><b>Buyers: ${bf.buys.length}</b>${lb ? ` (₹${fmtP(lb.close)})` : ""}</span> · <span class="down"><b>Sellers: ${bf.sells.length}</b>${ls ? ` (₹${fmtP(ls.close)})` : ""}</span></div>${bigList}<div class="muted" style="font-size:9.5px;margin-top:3px">buy / sell: real broker tape where recorded; 1m model (5 days) for the rest${srcNote ? `; ${srcNote} older bars from the bar shape (PROXY)` : ""}</div>`);
   }
   if (LAY.footprints) {
-    const fpBars = footprintBars(candles, flows), fpN = fpBars.length, fpReal = fpBars.filter(b => b.src === "real").length;
+    const fpBars = footprintBars(candles, flows), fpN = fpBars.length;
+    const fpReal = fpBars.filter(b => b.src === "real").length, fpPart = fpBars.filter(b => b.src === "part").length, fpNone = fpBars.filter(b => b.src === "none").length;
     const fpRows = fpBars.slice().reverse().map(f => {
       const d = f.b - f.s, tot = f.b + f.s, dp = tot > 0 ? d / tot * 100 : 0;
+      if (f.src === "none") return `<div style="display:grid;grid-template-columns:72px 1fr 1fr 44px;gap:4px;font:500 10px 'JetBrains Mono',monospace;padding:2px 0;border-bottom:1px solid #f1f3f6">
+        <span class="muted">${fmtD(f.time)}</span><span class="muted" style="grid-column:2/5">no tape recorded</span></div>`;
+      const tag = f.src === "part" ? ` <span class="muted">(${Math.round(f.cov * 100)}% tape)</span>` : "";
       return `<div style="display:grid;grid-template-columns:72px 1fr 1fr 44px;gap:4px;font:500 10px 'JetBrains Mono',monospace;padding:2px 0;border-bottom:1px solid #f1f3f6">
-        <span class="muted">${fmtD(f.time)}</span><span class="up">B ${fmtV(f.b)}</span><span class="down">S ${fmtV(f.s)}</span>
+        <span class="muted">${fmtD(f.time)}</span><span class="up">B ${fmtV(f.b)}</span><span class="down">S ${fmtV(f.s)}${tag}</span>
         <span class="${d >= 0 ? "up" : "down"}" style="text-align:right;font-weight:700">${dp >= 0 ? "+" : ""}${dp.toFixed(0)}%</span></div>`;
     }).join("");
-    out.push(`<h4>VOLUME PRINTS (LAST ${fpN} BARS, ${MTF})</h4><div class="muted" style="font-size:9.5px;margin-bottom:2px">B / S per bar · ${fpReal} REAL from the broker tape${fpReal < fpN ? ` · ${fpN - fpReal} from the 1m model` : ""}</div>${fpRows}`);
+    out.push(`<h4>VOLUME PRINTS (LAST ${fpN} BARS, ${MTF})</h4><div class="muted" style="font-size:9.5px;margin-bottom:2px">B / S per bar from the real broker tape · ${fpReal} REAL${fpPart ? ` + ${fpPart} PARTIAL` : ""}${fpNone ? ` · ${fpNone} not recorded (no tape)` : ""}</div>${fpRows}`);
   }
   if (LAY.depth) {
-    const bins = {};
-    fl.slice(-40).forEach(f => { const k = (Math.round(f.close * 2) / 2).toFixed(2); const b = bins[k] = bins[k] || {px: k, b: 0, s: 0}; b.b += f.buyVol; b.s += f.sellVol; });
-    const depthRows = Object.values(bins).sort((a, b) => (b.b + b.s) - (a.b + a.s)).slice(0, 5).map(d =>
-      `<div style="display:grid;grid-template-columns:56px 1fr 1fr;gap:4px;font:500 10px 'JetBrains Mono',monospace;padding:2px 0">
-        <span>₹${d.px}</span><span class="up">Bid ${fmtV(d.b)}</span><span class="down" style="text-align:right">Ask ${fmtV(d.s)}</span></div>`
+    // Traded volume at each price for the same last N bars as Volume Prints, from the real broker
+    // tape price rows only. Bid = trade at bid (sell aggressor), Ask = trade at ask (buy
+    // aggressor). Bars without recorded tape are left out (no model rows).
+    const want = Math.max(3, Math.round(BSET.bars)), start = Math.max(0, candles.length - want);
+    const lv = new Map();
+    let nTape = 0;
+    flows.slice(start).forEach((f, j) => {
+      const tp = f.tape, cv = Number((candles[start + j] || {}).volume || 0), tv = tp ? tp.b + tp.s : 0;
+      // Same rule as Volume Prints: need at least 20% of the bar's volume in the tape.
+      if (!tp || !tp.rows || !tp.rows.length || !(tv > 0) || (cv > 0 && tv / cv < 0.20)) return;
+      nTape++;
+      tp.rows.forEach(r => {
+        if (r.lv) {
+          for (const p in r.lv) {
+            const k = Number(p).toFixed(2), x = lv.get(k) || {px: Number(p), bid: 0, ask: 0};
+            const v = r.lv[p] || {};
+            x.bid += Number(v.bidVol || 0); x.ask += Number(v.askVol || 0);
+            lv.set(k, x);
+          }
+        } else {
+          const k = Number(r.px).toFixed(2), x = lv.get(k) || {px: Number(r.px), bid: 0, ask: 0};
+          x.bid += Number(r.sell || 0); x.ask += Number(r.buy || 0);
+          lv.set(k, x);
+        }
+      });
+    });
+    const rows = [...lv.values()].filter(x => x.bid + x.ask > 0).sort((a, b) => (b.bid + b.ask) - (a.bid + a.ask));
+    const dep = rows.slice(0, 7).map(d =>
+      `<div style="display:grid;grid-template-columns:1fr 66px 1fr;gap:4px;font:500 10px 'JetBrains Mono',monospace;padding:2px 0;border-bottom:1px solid #f1f3f6">
+        <span class="down">Bid ${fmtV(Math.round(d.bid))}</span><span style="text-align:center">₹${fmtP(d.px)}</span><span class="up" style="text-align:right">Ask ${fmtV(Math.round(d.ask))}</span></div>`
     ).join("");
-    out.push(`<h4>MARKET DEPTH (TOP VOLUME LEVELS)</h4>${depthRows}`);
+    const totBid = Math.round(rows.reduce((a, d) => a + d.bid, 0)), totAsk = Math.round(rows.reduce((a, d) => a + d.ask, 0));
+    out.push(`<h4>MARKET DEPTH (TRADED VOLUME AT PRICE, LAST ${want} BARS)</h4>` +
+      `<div class="muted" style="font-size:9.5px;margin-bottom:2px">Bid = trade at bid (sell) · Ask = trade at ask (buy) · ${nTape ? `REAL TAPE · ${nTape}/${want} bars` + (nTape < want ? ` · ${want - nTape} no tape` : "") : "no tape recorded for these bars"}</div>` +
+      (dep ? `<div style="display:grid;grid-template-columns:1fr 66px 1fr;gap:4px;font:600 10px 'JetBrains Mono',monospace"><span class="down">Bid</span><span style="text-align:center;color:#64748b">Price</span><span class="up" style="text-align:right">Ask</span></div>` +
+      `${dep}` +
+      `<div style="display:grid;grid-template-columns:1fr 66px 1fr;gap:4px;font:600 10px 'JetBrains Mono',monospace;margin-top:3px"><span class="down">${fmtV(totBid)}</span><span style="text-align:center;color:#64748b">Total</span><span class="up" style="text-align:right">${fmtV(totAsk)}</span></div>` : ""));
   }
   return out.join("");
 }
@@ -1630,7 +1699,8 @@ function tdraw(x, pw) {
       if (yX != null) { x.setLineDash([3, 3]); x.strokeStyle = t.R > 0 ? "#15803d" : "#b91c1c"; x.beginPath(); x.moveTo(a, yE); x.lineTo(b, yX); x.stroke(); x.setLineDash([]);
         x.fillStyle = x.strokeStyle; x.beginPath(); x.arc(b, yX, 3, 0, 7); x.fill(); }
     }
-    const lab = open ? `${t.status === "SIGNAL" ? "SIGNAL" : "LIVE"} ${t.side > 0 ? "LONG" : "SHORT"} · SL ${t.stop}${t.target ? " · T " + t.target : ""}` : `${t.side > 0 ? "LONG" : "SHORT"} ${t.R > 0 ? "+" : ""}${t.R}R${t.pct != null ? " · " + (t.pct > 0 ? "+" : "") + t.pct + "%" : ""}`;
+    const stratTag = (TR.live_call && TR.strat) ? ` · ${TR.strat}` : "";
+    const lab = open ? `${t.status === "SIGNAL" ? "SIGNAL" : "LIVE"} ${t.side > 0 ? "LONG" : "SHORT"}${stratTag} · SL ${t.stop}${t.target ? " · T " + t.target : ""}` : `${t.side > 0 ? "LONG" : "SHORT"}${stratTag} ${t.R > 0 ? "+" : ""}${t.R}R${t.pct != null ? " · " + (t.pct > 0 ? "+" : "") + t.pct + "%" : ""}`;
     x.font = "700 10px JetBrains Mono, monospace";
     const w = x.measureText(lab).width + 10, top = Math.max(16, Math.min(yE, yS, yT ?? yE) - 4), lx = Math.max(2, Math.min(a, pw - w - 4));
     x.fillStyle = open ? "#2563eb" : t.R > 0 ? "#16a34a" : "#dc2626";
@@ -1818,7 +1888,7 @@ function sTiles() {
     : s.error ? `server not reachable — retrying…`
     : s.building ? `counting every F&O stock on ${STF}-minute candles…`
     : !(s.stocks > 0) ? `no ${STF}-minute bars yet — the feed is loading, this page retries by itself…`
-    : thin ? `one session holds only ${Math.floor(375 / STF)} ${STF}-minute candles — structure needs ${s.min_candles}. Pick 5, 15 or 30 min.`
+    : thin ? (s.candles ? `only ${s.candles} ${STF}-minute candle${s.candles === 1 ? "" : "s"} so far — this view needs ${s.min_candles}.${STF > 5 ? " The 5-minute view shows counts first." : ""}` : `this view needs ${s.min_candles} ${STF}-minute candles.`)
     : `every F&O stock, ${modeLabel} · ${STF}-minute candles` + (s.stocks ? ` · ${s.counted || s.stocks} stocks counted` : "");
   const k = SOPEN, rawRows = k && s && !noData && s.events[k];
   if (!rawRows) { $("sevents").innerHTML = ""; return; }

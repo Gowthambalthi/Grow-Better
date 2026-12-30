@@ -38,6 +38,7 @@ from backend_py.engine.market_eye_engine import MarketEyeEngine
 from backend_py.engine import mentor_facts
 from backend_py.engine.my_trades_engine import my_trades_engine
 from backend_py.engine.angel_engine import angel_engine
+from backend_py.engine.fyers_engine import fyers_engine
 from backend_py.engine.sector_map_engine import SectorMapEngine
 from backend_py.engine.orderflow_engine import orderflow_engine
 from backend_py.engine.coiled_spring_engine import coiled_spring_engine
@@ -477,12 +478,14 @@ def api_broker_angelone_quotes(symbols: Optional[str] = None):
     sym_list = [s.strip().upper() for s in (symbols or "").split(",") if s.strip()]
     if not sym_list:
         sym_list = ["RELIANCE", "TCS", "HDFCBANK", "INFY", "INDUSINDBK", "CUB", "APOLLOHOSP", "AXISBANK", "EIHOTEL", "MAXHEALTH"]
-    quotes = angel_engine.get_quotes(sym_list)
+    from backend_py.engine.live_data_router import get_quotes as _router_quotes
+    quotes = _router_quotes(sym_list)
     market_engine.update_from_angel_quotes(quotes)
     return {"success": True, "count": len(quotes), "quotes": quotes}
 
 def api_broker_angelone_candles(symbol: str = "TCS", from_date: str = "2024-01-01", to_date: str = "2024-11-20", interval: str = "ONE_DAY"):
-    candles = angel_engine.get_historical_candles(symbol, from_date, to_date, interval)
+    from backend_py.engine.live_data_router import get_historical_candles as _router_candles
+    candles = _router_candles(symbol, from_date, to_date, interval)
     return {"success": True, "symbol": symbol, "count": len(candles), "candles": candles}
 
 def api_backtests_angelone_summary():
@@ -652,7 +655,8 @@ def api_watchlist():
 def api_watchlist_highlights():
     items = []
     syms = sorted(USER_WATCHLIST)
-    quotes = angel_engine.get_quotes(syms) if angel_engine and angel_engine.is_connected() else {}
+    from backend_py.engine.live_data_router import get_quotes as _router_quotes
+    quotes = _router_quotes(syms) or {}
     for sym in syms:
         m = market_engine.stock_metrics.get(sym, {})
         q = quotes.get(sym, {})
@@ -690,7 +694,8 @@ def api_watchlist_prices(symbols: Optional[str] = None):
     else:
         sym_list = sorted(USER_WATCHLIST)
     prices = {}
-    quotes = angel_engine.get_quotes(sym_list) if angel_engine and angel_engine.is_connected() else {}
+    from backend_py.engine.live_data_router import get_quotes as _router_quotes
+    quotes = _router_quotes(sym_list) or {}
     for sym in sym_list:
         m = market_engine.stock_metrics.get(sym, {})
         q = quotes.get(sym, {})
@@ -849,7 +854,45 @@ def _cc_symbol(u: str) -> str:
 
 
 _CC_INDEX = {"NIFTY": "NIFTY 50", "BANKNIFTY": "NIFTY BANK",
-             "FINNIFTY": "NIFTY FINANCIAL SERVICES", "MIDCPNIFTY": "NIFTY MIDCAP 100"}
+             "FINNIFTY": "NIFTY FINANCIAL SERVICES", "MIDCPNIFTY": "NIFTY MIDCAP SELECT"}
+
+_FNO_LOT_CACHE = {"mtime": None, "sizes": {}}
+
+
+def _fno_lot_size(symbol: str) -> Optional[int]:
+    """Contract lot size from the broker scrip master cache; None if absent."""
+    key = _cc_symbol(symbol)
+    path = os.path.join(BASE_DIR, ".freebuff", "angel_master.json")
+    try:
+        mt = os.path.getmtime(path)
+    except OSError:
+        return None
+    if _FNO_LOT_CACHE["mtime"] != mt:
+        sizes = {}
+        try:
+            with open(path, "r", encoding="utf-8") as fh:
+                for it in json.load(fh):
+                    if str(it.get("exch_seg") or "") not in ("NFO", "BFO"):
+                        continue
+                    if str(it.get("instrumenttype") or "") not in ("OPTIDX", "FUTIDX"):
+                        continue
+                    name = str(it.get("name") or "").upper()
+                    lot = int(float(it.get("lotsize") or 0))
+                    if name and lot > 0 and name not in sizes:
+                        sizes[name] = lot
+        except Exception:
+            return None
+        _FNO_LOT_CACHE["sizes"] = sizes
+        _FNO_LOT_CACHE["mtime"] = mt
+    return _FNO_LOT_CACHE["sizes"].get(key)
+
+
+def _fno_market_state(dte: Optional[int]) -> str:
+    ist = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30)))
+    open_now = ist.weekday() < 5 and (9, 15) <= (ist.hour, ist.minute) <= (15, 30)
+    if not open_now:
+        return "CLOSED"
+    return "EXPIRY" if dte == 0 else "LIVE"
 
 
 def _num(v) -> float:
@@ -886,6 +929,10 @@ def api_fno_cc_dashboard(underlying: Optional[str] = None, symbol: Optional[str]
     u = (underlying or symbol or "NIFTY").strip().upper()
     key = _cc_symbol(u)
     ch = nse_options.chain(key, expiry)
+    if ch and (expiry or "").strip().lower() in ("next", "next_expiry"):
+        exps = ch.get("expiries") or []
+        if len(exps) > 1:
+            ch = nse_options.chain(key, exps[1]) or ch
     if not ch:
         why = ("Only NSE indices are on this chain feed; SENSEX is a BSE index."
                if key not in nse_options.SYMBOLS
@@ -901,10 +948,16 @@ def api_fno_cc_dashboard(underlying: Optional[str] = None, symbol: Optional[str]
     row = snaps.get(idx_name) or {}
     prev = _num(row.get("previousClose"))
     last = _num(row.get("last")) or ch["spot"]
-    vix = _num((snaps.get("INDIA VIX") or {}).get("last"))
+    vix_row = snaps.get("INDIA VIX") or {}
+    vix = _num(vix_row.get("last"))
+    vix_prev = _num(vix_row.get("previousClose"))
+    vix_block = {"value": vix or None,
+                 "changePct": round((vix / vix_prev - 1) * 100, 2) if vix and vix_prev else None}
     exp_label = datetime.datetime.strptime(ch["expiry"], "%Y-%m-%d").strftime("%d %b")
     straddle = ch["straddle"]
     spot = round(last, 2)
+    lot = _fno_lot_size(key)
+    state = _fno_market_state(ch["dte"])
 
     oi_rows = []
     for st in ch["strikes"]:
@@ -921,16 +974,17 @@ def api_fno_cc_dashboard(underlying: Optional[str] = None, symbol: Optional[str]
         "atm": ch["atm"], "spot": spot,
         "spotChange": round(last - prev, 2) if prev else None,
         "spotChangePct": round((last / prev - 1) * 100, 2) if prev else None,
-        "atmIv": ch["atmIv"], "lotSize": None, "expiryLabel": exp_label,
+        "atmIv": ch["atmIv"], "lotSize": lot, "expiryLabel": exp_label,
         "range": {"lo": round(spot - straddle, 0), "hi": round(spot + straddle, 0), "pts": straddle},
         "walls": ch["walls"],
         "straddle": {"price": straddle,
                      "expectedMovePct": round(straddle / spot * 100, 2) if spot else None},
         "ivRank": {"value": None},
         "pcr": ch["pcr"], "maxPain": ch["maxPain"],
-        "vix": {"value": vix or None},
+        "vix": vix_block,
         "ohlc": {"o": _num(row.get("open")) or None, "h": _num(row.get("dayHigh")) or None,
-                 "l": _num(row.get("dayLow")) or None, "c": spot},
+                 "l": _num(row.get("dayLow")) or None, "c": spot,
+                 "prevClose": prev or None},
         "chgLabel": "since previous close",
     }
     return {
@@ -938,11 +992,11 @@ def api_fno_cc_dashboard(underlying: Optional[str] = None, symbol: Optional[str]
         "expiry": ch["expiry"], "expiryLabel": exp_label, "dte": ch["dte"],
         "sampledAt": int(time.time() * 1000),
         "header": header,
-        "instruments": {"lotSize": None, "fut": f"{u} FUT"},
+        "instruments": {"lotSize": lot, "fut": f"{u} FUT"},
         "futures": {"available": False},
         "oiAction": oi_rows,
         "strikes": ch["strikes"],
-        "state": "CLOSED",
+        "state": state,
         "basis": "NSE option-chain-v3 (real OI, premium, IV, volume)",
     }
 
@@ -1247,11 +1301,11 @@ def api_watchlist_alerts_context(symbol: str):
         px, prev, dh, dl = 83919.71, 83024.31, 84250.00, 82950.10
         chg, pchg = 895.40, 1.08
     else:
-        # Check angel_engine cached quotes or stock_metrics
-        q = getattr(angel_engine, "_quote_cache", {}).get(sym)
-        if not q and angel_engine and angel_engine.is_connected() and sym in angel_engine.symbol_to_token:
-            quotes = angel_engine.get_quotes([sym])
-            q = quotes.get(sym)
+        # Check router cached quotes, broker cache or stock_metrics
+        from backend_py.engine.live_data_router import get_quotes as _router_quotes
+        q = _router_quotes([sym], max_age_seconds=2.0).get(sym)
+        if not q:
+            q = getattr(angel_engine, "_quote_cache", {}).get(sym)
         if q:
             px = float(q.get("ltp") or q.get("close") or 1000.0)
             prev = float(q.get("close") or px)
@@ -1562,54 +1616,71 @@ async def api_fno_builder_analyze(request: Request):
 
     spot = ch["spot"]
     dte = max(ch["dte"], 0)
+    lot_raw = _fno_lot_size(_cc_symbol(u))
+    lot = lot_raw or 1
+    state = _fno_market_state(dte)
+
+    def session_date():
+        ts = ch.get("timestamp")
+        for fmt in ("%d-%b-%Y %H:%M:%S", "%Y-%m-%d %H:%M:%S"):
+            try:
+                return datetime.datetime.strptime(str(ts), fmt).date().isoformat()
+            except Exception:
+                pass
+        return datetime.date.today().isoformat()
+
     rows = {st["strike"]: st for st in ch["strikes"]}
     legs, unpriced, credit = [], [], 0.0
-    total_greeks = {"delta": 0.0, "theta": 0.0, "vega": 0.0}
+    total_greeks = {"deltaTotal": 0.0, "thetaPerDay": 0.0, "vega": 0.0}
 
     for leg in legs_in:
         try:
             strike = float(leg.get("strike"))
             typ = str(leg.get("type") or "CE").upper()
-            side = str(leg.get("side") or "buy").lower()
+            side = str(leg.get("side") or "BUY").upper()
             lots = float(leg.get("lots") or 1)
         except Exception:
             continue
+        if side not in ("BUY", "SELL"):
+            side = "SELL" if side.startswith("S") else "BUY"
         row = rows.get(strike)
         opt = (row or {}).get("ce" if typ == "CE" else "pe")
         if not opt or not opt.get("ltp"):
             unpriced.append({"strike": strike, "type": typ, "side": side})
             continue
         premium = float(opt["ltp"])
-        sign = -1.0 if side == "buy" else 1.0
-        credit += sign * premium * lots
+        mult = 1.0 if side == "BUY" else -1.0
+        qty = lots * lot
+        credit += -mult * premium * qty
         iv = float(opt.get("iv") or ch["atmIv"] or 0)
         _, delta, theta, vega = _bs(spot, strike, iv, dte, typ)
-        mult = 1.0 if side == "buy" else -1.0
-        total_greeks["delta"] += mult * delta * lots
-        total_greeks["theta"] += mult * theta * lots
-        total_greeks["vega"] += mult * vega * lots
+        total_greeks["deltaTotal"] += mult * delta * qty
+        total_greeks["thetaPerDay"] += mult * theta * qty
+        total_greeks["vega"] += mult * vega * qty
         legs.append({
             "strike": strike, "type": typ, "side": side, "lots": lots,
-            "ltp": premium, "iv": round(iv, 2),
-            "value": round(sign * premium * lots, 2),
-            "greeks": {"delta": round(mult * delta, 3),
-                       "theta": round(mult * theta, 2),
-                       "vega": round(mult * vega, 2)},
+            "ltp": premium, "premium": premium, "iv": round(iv, 2),
+            "value": round(-mult * premium * qty, 2),
+            "greeks": {"delta": round(mult * delta * qty, 3),
+                       "theta": round(mult * theta * qty, 2),
+                       "vega": round(mult * vega * qty, 2)},
         })
 
     if not legs:
         return {"status": "no_data", "underlying": u,
                 "message": "No leg could be priced from the NSE chain.",
-                "unpriced": unpriced, "expiry": expiry,
-                "priceSource": "last_session", "sessionDate": ch.get("timestamp")}
+                "unpriced": unpriced, "expiry": expiry, "lotSize": lot_raw,
+                "priceSource": "last_session", "sessionDate": session_date()}
+
+    def leg_intrinsic(lg, s):
+        k = lg["strike"]
+        return max(0.0, s - k) if lg["type"] == "CE" else max(0.0, k - s)
 
     def pnl_at(s):
         total = 0.0
         for lg in legs:
-            k, lots = lg["strike"], lg["lots"]
-            intr = max(0.0, s - k) if lg["type"] == "CE" else max(0.0, k - s)
-            pos = 1.0 if lg["side"] == "buy" else -1.0
-            total += pos * (intr - lg["ltp"]) * lots
+            pos = 1.0 if lg["side"] == "BUY" else -1.0
+            total += pos * (leg_intrinsic(lg, s) - lg["ltp"]) * lg["lots"] * lot
         return total
 
     lo = min([spot * 0.8] + [lg["strike"] * 0.9 for lg in legs])
@@ -1626,33 +1697,81 @@ async def api_fno_builder_analyze(request: Request):
         total = 0.0
         for lg in legs:
             val, _, _, _ = _bs(p["s"], lg["strike"], lg["iv"] or 1.0, dte, lg["type"])
-            pos = 1.0 if lg["side"] == "buy" else -1.0
-            total += pos * (val - lg["ltp"]) * lg["lots"]
+            pos = 1.0 if lg["side"] == "BUY" else -1.0
+            total += pos * (val - lg["ltp"]) * lg["lots"] * lot
         t0.append({"s": p["s"], "pnl": round(total, 2)})
 
     vals = [p["pnl"] for p in pts]
     max_profit, max_loss = max(vals), min(vals)
-    net_short = sum(1 for lg in legs if lg["side"] == "sell") > 0
+    upside_slope = sum((1.0 if lg["side"] == "BUY" else -1.0) * lg["lots"] * lot
+                       for lg in legs if lg["type"] == "CE")
+    unlimited_profit = upside_slope > 0
+    unlimited_loss = upside_slope < 0
     breakevens = []
-    for a, b in zip(pts, pts[1:]):
-        if (a["pnl"] <= 0 <= b["pnl"]) or (a["pnl"] >= 0 >= b["pnl"]):
-            if b["pnl"] != a["pnl"]:
-                breakevens.append(round(a["s"] - a["pnl"] * (b["s"] - a["s"]) / (b["pnl"] - a["pnl"]), 2))
+    kinks = sorted(set([0.0] + [lg["strike"] for lg in legs]))
+    edges = kinks + [kinks[-1] * 1.5 + spot]
+    for x0, x1 in zip(edges, edges[1:]):
+        y0, y1 = pnl_at(x0), pnl_at(x1)
+        be = None
+        if y0 == 0 and x0 > 0:
+            be = x0
+        elif y0 * y1 < 0:
+            be = x0 - y0 * (x1 - x0) / (y1 - y0)
+        elif y1 == 0:
+            be = x1
+        if be is not None and be > 0:
+            be = round(be, 2)
+            if not breakevens or abs(be - breakevens[-1]) > 0.01:
+                breakevens.append(be)
+
+    sigma = float(ch.get("atmIv") or 0) / 100.0
+    T = max(dte, 1) / 365.0
+    pop = 50.0
+    if sigma > 0 and spot > 0:
+        sd_ln = sigma * math.sqrt(T)
+        lo_s = spot * math.exp(-5 * sd_ln)
+        hi_s = spot * math.exp(5 * sd_ln)
+        n = 800
+        ds = (hi_s - lo_s) / n
+        mu = math.log(spot) - 0.5 * sigma * sigma * T
+        prob = 0.0
+        for i in range(n):
+            s_mid = lo_s + (i + 0.5) * ds
+            if s_mid > 0 and pnl_at(s_mid) > 0:
+                z = (math.log(s_mid) - mu) / sd_ln
+                prob += math.exp(-0.5 * z * z) * ds / (s_mid * sd_ln * math.sqrt(2 * math.pi))
+        pop = round(max(0.0, min(1.0, prob)) * 100, 1)
+
+    net_intrinsic = 0.0
+    net_time_value = 0.0
+    for lg in legs:
+        pos = 1.0 if lg["side"] == "BUY" else -1.0
+        intr = leg_intrinsic(lg, spot)
+        net_intrinsic += pos * intr * lg["lots"] * lot
+        net_time_value += pos * (lg["ltp"] - intr) * lg["lots"] * lot
+    reward_risk = None
+    if not unlimited_profit and not unlimited_loss and max_loss < 0:
+        reward_risk = round(max_profit / abs(max_loss), 2)
+    sd_val = round(spot * (ch["atmIv"] or 0) / 100 * math.sqrt(max(dte, 1) / 365), 2)
 
     return {
         "status": "success", "underlying": u, "expiry": expiry,
         "legs": legs, "unpriced": unpriced, "credit": round(credit, 2),
-        "spot": spot, "lotSize": None,
-        "priceSource": "last_session", "sessionDate": ch.get("timestamp"),
-        "margin": {"required": None,
-                   "note": "contract lot not on the NSE chain feed"},
-        "greeks": {k: round(v, 3) for k, v in total_greeks.items()},
+        "spot": spot, "lotSize": lot_raw,
+        "priceSource": "live" if state in ("LIVE", "EXPIRY") else "last_session",
+        "sessionDate": session_date(),
+        "margin": None,
+        "greeks": {k: round(v, 2 if k == "thetaPerDay" else 3) for k, v in total_greeks.items()},
         "payoff": {
             "points": pts, "t0Points": t0, "breakevens": breakevens[:4],
             "maxProfit": round(max_profit, 2), "maxLoss": round(max_loss, 2),
-            "unlimitedProfit": bool(net_short and abs(max_profit) < abs(max_loss)),
-            "unlimitedLoss": bool(net_short and abs(max_loss) >= abs(max_profit)),
-            "sd": round(spot * (ch["atmIv"] or 0) / 100 * math.sqrt(max(dte, 1) / 365), 2),
+            "unlimitedProfit": unlimited_profit, "unlimitedLoss": unlimited_loss,
+            "rewardRisk": reward_risk, "timeValue": round(net_time_value, 2),
+            "intrinsicValue": round(net_intrinsic, 2), "pop": pop,
+            "sd": {
+                "s1": [round(spot - sd_val, 2), round(spot + sd_val, 2)],
+                "s2": [round(spot - 2 * sd_val, 2), round(spot + 2 * sd_val, 2)],
+            },
         },
     }
 
@@ -2218,6 +2337,273 @@ def _api_news_flash_calls(limit: int = 40):
     return news_flash_rule_f.get_flash_calls(limit=int(limit))
 
 
+_RDB_NIFTY50 = {
+    "ADANIENT", "ADANIPORTS", "APOLLOHOSP", "ASIANPAINT", "AXISBANK", "BAJAJ-AUTO", "BAJFINANCE",
+    "BAJAJFINSV", "BEL", "BHARTIARTL", "CIPLA", "COALINDIA", "DRREDDY", "EICHERMOT", "GRASIM",
+    "HCLTECH", "HDFCBANK", "HDFCLIFE", "HEROMOTOCO", "HINDALCO", "HINDUNILVR", "ICICIBANK",
+    "ITC", "INDUSINDBK", "INFY", "JSWSTEEL", "KOTAKBANK", "LT", "M&M", "MARUTI", "NTPC",
+    "NESTLEIND", "ONGC", "POWERGRID", "RELIANCE", "SBILIFE", "SHRIRAMFIN", "SBIN", "SUNPHARMA",
+    "TCS", "TATACONSUM", "TATAMOTORS", "TATASTEEL", "TECHM", "TITAN", "TRENT", "ULTRACEMCO", "WIPRO",
+}
+_RDB_NIFTY100 = {
+    "ABB", "AMBUJACEM", "BANKBARODA", "BOSCHLTD", "BPCL", "CANBK", "CHOLAFIN", "COLPAL",
+    "DLF", "GAIL", "GODREJCP", "HAVELLS", "HAL", "IOC", "IRCTC", "IRFC", "JINDALSTEL",
+    "JIOFIN", "LICI", "MOTHERSON", "PIDILITIND", "PFC", "PNB", "RECLTD", "SIEMENS",
+    "SRF", "TATAPOWER", "TORNTPHARM", "UNITDSPR", "VBL", "VEDL", "ZOMATO", "ZYDUSLIFE",
+}
+_RDB_CACHE: Dict[str, Any] = {"key": None, "at": 0.0, "data": None}
+
+
+def _rdb_num(v: Any) -> float:
+    try:
+        return float(v)
+    except Exception:
+        return 0.0
+
+
+def _rdb_classify(title: str, materiality: str, category: str) -> Dict[str, Any]:
+    import re as _re
+    t = str(title or "").lower()
+    routine = bool(_re.search(
+        r"loss\s+of\s+share|duplicate\s+share|newspaper|board\s+meeting|concall|transcript|"
+        r"audio\s+recording|investor\s+presentation|trading\s+window|esop|esos|esps|allotment\s+of|"
+        r"section\s*194|form\s*15[gh]|record\s+date|analyst\s+meet|regulation\s*(29|31|39|47)|"
+        r"postal\s+ballot|shareholders?\s+meeting|commercial\s+paper|non[-\s]*convertible|"
+        r"sweat\s+equity|credit\s+rating|clarification|reply\s+to", t))
+    if routine:
+        return {"category": "Routine Compliance", "isValidNews": False, "probability": 18,
+                "validityLabel": "Routine / Low Impact", "validityColor": "#94a3b8"}
+    mat = str(materiality or "").upper()
+    cat = str(category or "").upper()
+    if _re.search(r"\b(financial\s+results?|results?|profit|revenue|ebitda|net\s+income)\b", t) or cat in ("QUARTERLY_RESULTS", "RESULTS"):
+        c = "Earnings"
+    elif _re.search(r"\b(order|orders|bagged|awarded|contract|contracts)\b", t) or cat in ("MAJOR_ORDER_WIN", "ORDER"):
+        c = "Order Win"
+    elif _re.search(r"\b(dividend|buyback|bonus|split)\b", t) or cat in ("DIVIDEND_DECLARATION", "DIVIDEND_CAPITAL", "CAPITAL"):
+        c = "Dividend / Capital"
+    elif _re.search(r"\b(acqui\w*|merger|demerger|amalgamation)\b", t) or cat in ("STRATEGIC_MA", "CORPORATE_ACTION"):
+        c = "M&A"
+    elif _re.search(r"\b(usfda|anda|approval|approv\w+)\b", t) or cat in ("RATING_UPGRADE", "RATING_DOWNGRADE", "RATING"):
+        c = "Regulatory / Rating"
+    elif _re.search(r"\b(appoint\w*|resign\w*|cessation|managing\s+director|ceo)\b", t) or cat == "MANAGEMENT":
+        c = "Management"
+    else:
+        c = "Corporate Filing"
+    valid = mat in _NEWS_MATERIAL or cat in _NEWS_BUCKET or c != "Corporate Filing"
+    return {"category": c, "isValidNews": bool(valid), "probability": (76 if valid else 22),
+            "validityLabel": ("\u2705 Valid Catalyst" if valid else "Routine / Low Impact"),
+            "validityColor": ("#059669" if valid else "#94a3b8")}
+
+
+def _rdb_quote(me: Any, sym: str):
+    q = (getattr(me, "angel_quotes", {}) or {}).get(sym) or {}
+    m = (getattr(me, "stock_metrics", {}) or {}).get(sym) or {}
+    ltp = (_rdb_num(q.get("ltp")) or _rdb_num(m.get("ltp")) or _rdb_num(m.get("last")) or
+           _rdb_num(m.get("close")) or _rdb_num(m.get("price")))
+    prev = (_rdb_num(q.get("close")) or _rdb_num(q.get("prevClose")) or _rdb_num(q.get("prev_close")) or
+            _rdb_num(m.get("prevClose")) or _rdb_num(m.get("prev_close")) or _rdb_num(m.get("close")))
+    return ltp, prev
+
+
+def _rdb_build() -> Dict[str, Any]:
+    import json as _json
+    import time as _time
+    import datetime as _dt
+    from collections import deque
+    flash_path = os.path.join(BASE_DIR, "data", "news", "flash.jsonl")
+    cls_path = os.path.join(BASE_DIR, "data", "news", "all_filings_classified.json")
+    init_path = os.path.join(BASE_DIR, "data", "news", "filing_initial_prices.json")
+    try:
+        key = (os.path.getmtime(flash_path), os.path.getmtime(cls_path))
+    except Exception:
+        key = None
+    now_t = _time.time()
+    if _RDB_CACHE.get("data") is not None and _RDB_CACHE.get("key") == key and (now_t - _RDB_CACHE.get("at", 0.0)) < 10.0:
+        return _RDB_CACHE["data"]
+    try:
+        init_prices = _json.load(open(init_path, encoding="utf-8"))
+    except Exception:
+        init_prices = {}
+    me = None
+    try:
+        from backend_py.engine.market_engine import MarketEngine
+        me = MarketEngine.get_instance()
+    except Exception:
+        me = None
+    raws: List[Dict[str, Any]] = []
+    try:
+        from backend_py.engine.news_catalyst_service import news_catalyst_service
+        wire = news_catalyst_service.get_live_wire(limit=200).get("items") or []
+        for w in wire:
+            sym = str(w.get("symbol") or "").strip().upper()
+            if not sym:
+                continue
+            raws.append({"symbol": sym, "name": w.get("companyName") or sym,
+                         "title": w.get("title") or "", "ts": int(_rdb_num(w.get("pub_ts")) * 1000),
+                         "url": w.get("link") or "", "kind": w.get("kind") or "NEWS",
+                         "materiality": ("ORDER" if w.get("takeTrade") else "OTHER"),
+                         "category": w.get("kind") or "NEWS", "live": True})
+    except Exception:
+        pass
+    try:
+        for row in _stored_filings(limit=300):
+            raws.append(row)
+    except Exception:
+        pass
+    try:
+        with open(flash_path, encoding="utf-8", errors="ignore") as fh:
+            for line in deque(fh, maxlen=1000):
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    it = _json.loads(line)
+                except Exception:
+                    continue
+                if isinstance(it, dict) and it.get("symbol"):
+                    raws.append(it)
+    except Exception:
+        pass
+    seen = set()
+    items: List[Dict[str, Any]] = []
+    ist = _dt.timezone(_dt.timedelta(hours=5, minutes=30))
+    for raw in raws:
+        sym = str(raw.get("symbol") or "").strip().upper()
+        if not sym:
+            continue
+        ts = int(_rdb_num(raw.get("filingTs") or raw.get("ts") or raw.get("firstSeenAt") or 0))
+        title = str(raw.get("title") or raw.get("rawTitle") or raw.get("headline") or "").strip()
+        if not title:
+            continue
+        dkey = (sym, (ts // 60000) if ts > 0 else title[:30])
+        if dkey in seen:
+            continue
+        seen.add(dkey)
+        ltp, prev = _rdb_quote(me, sym) if me is not None else (0.0, 0.0)
+        init = init_prices.get(f"{sym}:{ts}") or {}
+        init_price = _rdb_num(init.get("price"))
+        raw_price = _rdb_num(raw.get("price") or raw.get("ltp"))
+        cur = ltp if ltp > 0 else (raw_price if raw_price > 0 else init_price)
+        paf = _rdb_num(raw.get("priceAtFiling")) or init_price or (prev if prev > 0 else cur)
+        post_pts = round(cur - paf, 2) if (cur > 0 and paf > 0) else 0.0
+        post_pct = round(post_pts / paf * 100.0, 2) if (cur > 0 and paf > 0) else 0.0
+        if raw.get("postNewsMovePct") is not None:
+            post_pct = _rdb_num(raw.get("postNewsMovePct"))
+            post_pts = round(paf * post_pct / 100.0, 2) if paf > 0 else 0.0
+        day_pct = round((cur - prev) / prev * 100.0, 2) if (cur > 0 and prev > 0) else _rdb_num(raw.get("dayMovePct"))
+        if post_pct >= 2.0:
+            verdict, vlabel, vcolor = "SURGE", "\U0001f680 Strong Surge", "#059669"
+        elif post_pct >= 0.3:
+            verdict, vlabel, vcolor = "MOMENTUM_UP", "\U0001f4c8 Positive Move", "#10b981"
+        elif post_pct <= -2.0:
+            verdict, vlabel, vcolor = "DROP", "\U0001f53b Sharp Drop", "#dc2626"
+        elif post_pct <= -0.3:
+            verdict, vlabel, vcolor = "FADE", "\U0001f4c9 Drifted Lower", "#ef4444"
+        else:
+            verdict, vlabel, vcolor = "FLAT", "\u2696\ufe0f Flat / Unmoved", "#64748b"
+        if day_pct >= 1.0:
+            dw, dwc, dwt = f"\U0001f3c6 Bulls Won (+{day_pct:.1f}%)", "#059669", "BULLS"
+        elif day_pct >= 0.2:
+            dw, dwc, dwt = f"\U0001f4c8 Bulls Ahead (+{day_pct:.1f}%)", "#10b981", "BULLS"
+        elif day_pct <= -1.0:
+            dw, dwc, dwt = f"\U0001f43b Bears Won ({day_pct:.1f}%)", "#dc2626", "BEARS"
+        elif day_pct <= -0.2:
+            dw, dwc, dwt = f"\U0001f4c9 Bears Ahead ({day_pct:.1f}%)", "#ef4444", "BEARS"
+        else:
+            dw, dwc, dwt = f"\u2696\ufe0f Draw / Flat ({day_pct:+.1f}%)", "#64748b", "DRAW"
+        info = _rdb_classify(title, str(raw.get("materiality") or ""), str(raw.get("category") or ""))
+        prob = info["probability"]
+        if raw.get("probability") is not None and info["isValidNews"]:
+            prob = max(prob, int(round(_rdb_num(raw.get("probability")))))
+        company = str(raw.get("name") or raw.get("companyName") or "").strip()
+        if not company or company.upper() == sym:
+            company = title.split(" has informed")[0][:60] or sym
+        try:
+            ftime = _dt.datetime.fromtimestamp(ts / 1000.0, ist).strftime("%d-%b %H:%M IST") if ts > 0 else ""
+        except Exception:
+            ftime = ""
+        tier = "NIFTY 50" if sym in _RDB_NIFTY50 else ("NIFTY 100" if sym in _RDB_NIFTY100 else "NSE EQUITIES")
+        url = str(raw.get("url") or raw.get("link") or "") or None
+        if url and not url.startswith(("http://", "https://")):
+            url = None
+        items.append({
+            "id": raw.get("id") or f"NEWS-{sym}-{ts}",
+            "symbol": sym, "companyName": company, "tier": tier, "title": title,
+            "category": info["category"], "filingTime": ftime, "filingTs": ts, "url": url,
+            "priceAtFiling": round(paf, 2), "ltp": round(cur, 2), "prevClose": round(prev, 2),
+            "postNewsMovePts": post_pts, "postNewsMovePct": post_pct,
+            "dayMovePts": round(cur - prev, 2) if prev > 0 else 0.0, "dayMovePct": day_pct,
+            "verdict": verdict, "verdictLabel": vlabel, "verdictColor": vcolor,
+            "probability": prob, "dayWinner": dw, "dayWinnerColor": dwc, "dayWinnerType": dwt,
+            "isValidNews": info["isValidNews"], "validityLabel": info["validityLabel"],
+            "validityColor": info["validityColor"],
+            "isLive": bool(raw.get("live") or (ts > 0 and (now_t - ts / 1000.0) < 3600)),
+        })
+    items.sort(key=lambda x: -(x.get("filingTs") or 0))
+    total = len(items)
+    gainers = sum(1 for i in items if i["postNewsMovePct"] > 0.05)
+    losers = sum(1 for i in items if i["postNewsMovePct"] < -0.05)
+    unmoved = sum(1 for i in items if abs(i["postNewsMovePct"]) <= 0.05)
+    avg_day = round(sum(i["dayMovePct"] or 0 for i in items) / total, 2) if total else 0.0
+    data = {
+        "ok": True,
+        "asOf": _dt.datetime.now(ist).isoformat(),
+        "summary": {
+            "totalCount": total,
+            "validCatalystsCount": sum(1 for i in items if i["isValidNews"]),
+            "routineComplianceCount": sum(1 for i in items if not i["isValidNews"]),
+            "gainersCount": gainers, "losersCount": losers, "unmovedCount": unmoved,
+            "bullsWonCount": sum(1 for i in items if i["dayWinnerType"] == "BULLS"),
+            "bearsWonCount": sum(1 for i in items if i["dayWinnerType"] == "BEARS"),
+            "drawsCount": sum(1 for i in items if i["dayWinnerType"] == "DRAW"),
+            "winRatePct": round(gainers / (gainers + losers or 1) * 100.0, 1),
+            "avgDayMovePct": avg_day,
+        },
+        "items": items,
+        "source": "stored NSE filings (flash.jsonl + classified filings + live wire); reaction is price since filing vs current quote",
+    }
+    _RDB_CACHE["key"], _RDB_CACHE["at"], _RDB_CACHE["data"] = key, now_t, data
+    return data
+
+
+def _api_news_reaction_database(limit: int = 800, search: str = "", category: str = "", verdict: str = ""):
+    db = _rdb_build()
+    items = list(db.get("items") or [])
+    if search:
+        q = str(search).lower().strip()
+        items = [i for i in items if q in str(i.get("symbol", "")).lower()
+                 or q in str(i.get("companyName", "")).lower() or q in str(i.get("title", "")).lower()]
+    if category and str(category).upper() != "ALL":
+        cat = str(category).lower().strip()
+        items = [i for i in items if cat in str(i.get("category", "")).lower()]
+    if verdict and str(verdict).upper() != "ALL":
+        v = str(verdict).upper().strip()
+        if v == "GAINERS":
+            items = [i for i in items if i["postNewsMovePct"] > 0.05]
+        elif v == "LOSERS":
+            items = [i for i in items if i["postNewsMovePct"] < -0.05]
+        elif v == "UNMOVED":
+            items = [i for i in items if abs(i["postNewsMovePct"]) <= 0.05]
+        elif v == "VALID_CATALYSTS":
+            items = [i for i in items if i["isValidNews"]]
+        elif v == "ROUTINE":
+            items = [i for i in items if not i["isValidNews"]]
+    try:
+        mx = max(10, min(int(limit or 800), 2000))
+    except Exception:
+        mx = 800
+    return {
+        "ok": True,
+        "asOf": db.get("asOf"),
+        "summary": db.get("summary"),
+        "source": db.get("source"),
+        "totalMatching": len(items),
+        "returned": len(items[:mx]),
+        "items": items[:mx],
+    }
+
+
+register_dual_endpoint("/news/reaction-database", _api_news_reaction_database)
 register_dual_endpoint("/news/flash-calls", _api_news_flash_calls)
 
 # Watchlist Groups & System Groups
@@ -2235,6 +2621,7 @@ register_dual_endpoint("/watchlist/batch", api_watchlist_batch, methods=["POST"]
 register_dual_endpoint("/watchlist/prices", api_watchlist_prices)
 
 # F&O Command Center (Options Lens) & F&O Brain
+register_dual_endpoint("/fno/cc/dashboard", api_fno_cc_dashboard)
 register_dual_endpoint("/fno/cc/futures", api_fno_cc_futures)
 register_dual_endpoint("/fno/cc/day-change", lambda symbols="NIFTY,BANKNIFTY": fno_engine.get_day_changes(symbols=symbols))
 register_dual_endpoint("/fno/cc/oi-movie", api_fno_cc_oi_movie)
@@ -2882,7 +3269,17 @@ def _tf_minutes(tf: str) -> int:
             "15m": 15, "15minute": 15, "1h": 60, "60m": 60, "60minute": 60}.get(t, 0)
 
 
-def _patch_last_candle_live(candles, ltp: float, tf: str):
+def _live_1m_bars(symbol: str):
+    """Real 1-minute bars from the exchange tick tape (SNAP_QUOTE recorder), if any."""
+    try:
+        from backend_py.engine.angel_snap_recorder import angel_snap_recorder
+        bars = angel_snap_recorder.get_genuine_bars(symbol)
+        return [bars[k] for k in sorted(bars or {})]
+    except Exception:
+        return []
+
+
+def _patch_last_candle_live(candles, ltp: float, tf: str, symbol: str = ""):
     """Puts the live price on the last candle.
 
     The 1-minute bars come from a delayed feed, so the newest candle sat one to two
@@ -2920,10 +3317,16 @@ def _patch_last_candle_live(candles, ltp: float, tf: str):
         last["close"] = round(ltp, 2)
         return candles
     prev_close = float(candles[-1].get("close") or ltp)
-    candles.append({
+    # Build the new bucket from real 1-minute exchange bars when the tape has them,
+    # instead of guessing open = previous close and a one-tick high/low. That guess
+    # made the live candle look different from TradingView (wrong body and wicks).
+    b_ms = int(bucket.timestamp() * 1000)
+    e_ms = b_ms + mins * 60000
+    sub = [b for b in _live_1m_bars(symbol) if b_ms <= int(b.get("timestamp") or 0) < e_ms]
+    new_bar = {
         "time": bucket.isoformat(),
         "date": bucket.isoformat(),
-        "timestamp": int(bucket.timestamp() * 1000),
+        "timestamp": b_ms,
         "open": round(prev_close, 2),
         "high": round(max(prev_close, ltp), 2),
         "low": round(min(prev_close, ltp), 2),
@@ -2931,7 +3334,29 @@ def _patch_last_candle_live(candles, ltp: float, tf: str):
         "volume": 0,
         "delta": 0,
         "priceRows": [],
-    })
+    }
+    if sub:
+        try:
+            o = float(sub[0].get("open") or ltp)
+            h = max(float(b.get("high") or ltp) for b in sub)
+            l = min(float(b.get("low") or ltp) for b in sub)
+            c = round(ltp, 2)
+            vol = sum(int(b.get("volume") or 0) for b in sub)
+            buy = sum(int(b.get("buyVolume") or 0) for b in sub)
+            sell = sum(int(b.get("sellVolume") or 0) for b in sub)
+            new_bar.update({
+                "open": round(o, 2),
+                "high": round(max(h, ltp, o, c), 2),
+                "low": round(min(l, ltp, o, c), 2),
+                "close": c,
+                "volume": vol,
+                "delta": buy - sell or sum(int(b.get("delta") or 0) for b in sub),
+                "buyVolume": buy,
+                "sellVolume": sell,
+            })
+        except Exception:
+            pass
+    candles.append(new_bar)
     return candles
 
 
@@ -2961,13 +3386,16 @@ def _build_intraday_candles(clean_sym: str, symbol: str, eff_interval: str, inte
     sc = orderflow_engine.get_session_candles(clean_sym, None, inter_raw)
     if not sc:
         return {}
+    actual_broker = orderflow_engine.get_last_source(clean_sym, inter_raw)
+    if actual_broker == "unknown":
+        actual_broker = "yahoo_fallback"
     bt = orderflow_engine.get_big_trades(clean_sym, 0, 0, 2.0, 0, inter_raw).get("trades", [])
     return {
         "success": True,
         "symbol": symbol,
         "interval": eff_interval,
-        "source": "orderflow_engine_unified",
-        "broker": "angelone",
+        "source": f"orderflow_engine_{actual_broker}",
+        "broker": actual_broker,
         **_of_provenance(sc),
         "candles": sc,
         "bigTrades": bt,
@@ -3023,7 +3451,7 @@ def _live_bar_response(resp: Dict[str, Any], symbol: str, tf: str) -> Dict[str, 
     if ltp <= 0:
         return resp
     try:
-        candles = _patch_last_candle_live(resp.get("candles") or [], ltp, tf)
+        candles = _patch_last_candle_live(resp.get("candles") or [], ltp, tf, symbol=symbol)
     except Exception:
         return resp
     out = dict(resp)
@@ -3072,9 +3500,10 @@ def _build_chart_data(symbol: str, tf: str = "5m"):
     clean_sym = (symbol or "INFY").strip().upper()
     q = getattr(market_engine, "angel_quotes", {}).get(clean_sym) or {}
     m = market_engine.stock_metrics.get(clean_sym, {})
-    if not q and angel_engine and angel_engine.is_connected():
+    if not q:
         try:
-            quotes = angel_engine.get_quotes([clean_sym], max_age_seconds=2.0)
+            from backend_py.engine.live_data_router import get_quotes as _router_quotes
+            quotes = _router_quotes([clean_sym], max_age_seconds=2.0)
             q = quotes.get(clean_sym, {})
         except Exception:
             q = {}
@@ -3091,7 +3520,7 @@ def _build_chart_data(symbol: str, tf: str = "5m"):
 
     # High-resolution session candles from orderflow_engine with footprint bid/ask
     candles_raw = orderflow_engine.get_session_candles(clean_sym, interval=tf) or []
-    candles_raw = _patch_last_candle_live(candles_raw, ltp, tf)
+    candles_raw = _patch_last_candle_live(candles_raw, ltp, tf, symbol=clean_sym)
     
     if not candles_raw:
         bars = _pattern_bars(clean_sym, limit=60)
@@ -3615,8 +4044,8 @@ async def market_lab_universe():
 
     quotes: Dict[str, Any] = {}
     try:
-        if angel_engine.is_connected():
-            quotes = angel_engine.get_quotes(syms) or {}
+        from backend_py.engine.live_data_router import get_quotes as _router_quotes
+        quotes = _router_quotes(syms) or {}
     except Exception as _exc:
         print(f"[Server] market-lab universe quotes: {type(_exc).__name__}: {_exc}")
 
@@ -4164,9 +4593,10 @@ async def historical_candles(
         except Exception:
             pass
 
-    if angel_engine and angel_engine.is_connected() and is_htf:
+    if is_htf:
         try:
-            angel_candles = angel_engine.get_historical_candles(clean_sym, from_d, to_d, "ONE_DAY")
+            from backend_py.engine.live_data_router import get_historical_candles as _router_candles
+            angel_candles = _router_candles(clean_sym, from_d, to_d, "ONE_DAY")
             if angel_candles and len(angel_candles) > 0:
                 if is_weekly:
                     angel_candles = resample_candles_weekly(angel_candles)
@@ -4383,19 +4813,6 @@ async def orderflow_session_profile(symbol: str, date: Optional[str] = None, day
     return orderflow_engine.get_session_profile(symbol, date, days=days)
 
 
-@app.get("/api/intraday/pdh-sweep/report")
-@app.get("/api/intraday/pdh-sweep/live")
-async def pdh_sweep_live_report():
-    from backend_py.engine import pdh_sweep_live
-    return pdh_sweep_live.get_report()
-
-
-@app.post("/api/intraday/pdh-sweep/scan")
-async def pdh_sweep_live_scan(force: bool = True, max_symbols: int = 250):
-    from backend_py.engine import pdh_sweep_live
-    return await asyncio.to_thread(pdh_sweep_live.scan_live_session, force, max_symbols)
-
-
 def _index_quote_payload() -> Dict[str, Dict[str, float]]:
     """NIFTY / BANKNIFTY in the shape the pages' index tiles read.
 
@@ -4496,6 +4913,51 @@ async def market_events_stream(request: Request):
     return StreamingResponse(_gen(), media_type="text/event-stream", headers=_SSE_HEADERS)
 
 
+@app.get("/fyers/login")
+async def fyers_login(redirect_uri: Optional[str] = None):
+    return RedirectResponse(url=fyers_engine.get_login_url(redirect_uri=redirect_uri))
+
+
+@app.get("/fyers/callback")
+async def fyers_callback(auth_code: Optional[str] = None, s: Optional[str] = None, code: Optional[str] = None):
+    if not auth_code:
+        return HTMLResponse(
+            "<h2>Fyers Login Failed</h2><p>Missing <code>auth_code</code> parameter.</p>",
+            status_code=400,
+        )
+    res = await asyncio.to_thread(fyers_engine.exchange_auth_code, auth_code)
+    if res.get("success"):
+        prof = res.get("profile") or {}
+        name = prof.get("name") or prof.get("fy_id") or "Connected"
+        return HTMLResponse(
+            f"<h2>Fyers Connected!</h2>"
+            f"<p>Account: <b>{name}</b></p>"
+            f"<p><a href='/strategy-history.html'>Return to Strategy History</a></p>"
+        )
+    return HTMLResponse(
+        f"<h2>Fyers Auth Error</h2><p>{res.get('error', 'Unknown error')}</p>",
+        status_code=400,
+    )
+
+
+@app.get("/api/fyers/status")
+async def api_fyers_status():
+    return {
+        "connected": fyers_engine.is_connected(),
+        "app_id": fyers_engine.app_id,
+        "redirect_uri": fyers_engine.redirect_uri,
+        "login_url": fyers_engine.get_login_url(),
+        "profile": fyers_engine.profile if fyers_engine.is_connected() else None,
+    }
+
+
+@app.post("/api/fyers/exchange")
+async def api_fyers_exchange(req: Request):
+    body = await req.json()
+    raw = str(body.get("auth_code") or body.get("url") or "").strip()
+    return await asyncio.to_thread(fyers_engine.exchange_auth_code, raw)
+
+
 @app.get("/api/strategies/live-history")
 async def strategies_live_history(strategy_id: Optional[str] = None, lite: bool = False):
     from backend_py.engine import strategy_live_tracker
@@ -4516,6 +4978,25 @@ async def strategies_live_scan(force: bool = True):
 async def strategies_telegram_report(force: bool = True):
     from backend_py.engine import strategy_live_tracker
     return await asyncio.to_thread(strategy_live_tracker.send_1530_telegram_report, force)
+
+
+@app.post("/api/strategies/pause")
+async def strategies_pause(req: Request):
+    from backend_py.engine import strategy_live_tracker
+    body = await req.json()
+    paused = bool(body.get("paused", True))
+    return await asyncio.to_thread(strategy_live_tracker.set_strategies_paused, paused)
+
+
+@app.post("/api/strategies/tg-pref")
+async def strategies_tg_pref(req: Request):
+    from backend_py.engine import strategy_live_tracker
+    body = await req.json()
+    sid = str(body.get("strategy_id") or "").strip()
+    enabled = bool(body.get("enabled", True))
+    if not sid:
+        return {"success": False, "error": "missing strategy_id"}
+    return await asyncio.to_thread(strategy_live_tracker.set_strategy_tg_pref, sid, enabled)
 
 @app.post("/mentor/price-action")
 @app.post("/api/mentor/price-action")
@@ -5005,12 +5486,6 @@ async def startup_event():
         print(f"[Server] smc_intraday warm skipped: {type(_exc).__name__}: {_exc}")
 
     try:
-        from backend_py.engine import pdh_sweep_live
-        pdh_sweep_live.start_background_loop()
-    except Exception as _exc:
-        print(f"[Server] pdh_sweep_live loop skipped: {type(_exc).__name__}: {_exc}")
-
-    try:
         from backend_py.engine import strategy_live_tracker
         strategy_live_tracker.start_background_loop()
     except Exception as _exc:
@@ -5045,6 +5520,9 @@ async def startup_event():
         _lab_proc = {"p": None}
 
         def _ensure_market_lab():
+            # Reversible pause flag so Smart Money / Market Lab stops consuming broker API quota
+            if _os.path.exists(_os.path.join(BASE_DIR, "data", "smart_money_paused.flag")):
+                return
             with _lab_lock:
                 _proc = _lab_proc["p"]
                 if _proc is not None and _proc.poll() is None:
@@ -5140,8 +5618,9 @@ async def startup_event():
                     # left out of every quote batch and the index tiles never
                     # ticked. Ask for them explicitly on each cycle.
                     try:
+                        from backend_py.engine.live_data_router import get_quotes as _router_quotes
                         idx_quotes = await loop.run_in_executor(
-                            None, angel_engine.get_quotes, ["NIFTY", "BANKNIFTY"], 2.0
+                            None, _router_quotes, ["NIFTY", "BANKNIFTY"], 2.0
                         )
                         if idx_quotes:
                             market_engine.update_from_angel_quotes(idx_quotes)
@@ -5150,13 +5629,13 @@ async def startup_event():
 
                     if priority_clean:
                         p_quotes = await loop.run_in_executor(
-                            None, lambda: angel_engine.get_quotes(priority_clean, max_age_seconds=2.0)
+                            None, lambda: _router_quotes(priority_clean, max_age_seconds=2.0)
                         )
                         if p_quotes:
                             market_engine.update_from_angel_quotes(p_quotes)
 
                     if chunk:
-                        quotes = await loop.run_in_executor(None, angel_engine.get_quotes, chunk)
+                        quotes = await loop.run_in_executor(None, _router_quotes, chunk)
                         if quotes:
                             market_engine.update_from_angel_quotes(quotes)
 

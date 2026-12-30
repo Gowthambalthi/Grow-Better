@@ -1862,7 +1862,7 @@
   <div id="ruleFLiveBox" style="background:var(--card-bg, #ffffff); border:1px solid #fca5a5; border-radius:8px; padding:12px 16px; margin-bottom:16px;">
     <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
       <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-        <span style="font-size:13px; font-weight:800; color:#b91c1c;">⚡ Flash News — Rule F LIVE CALLS (SHORT)</span>
+        <span style="font-size:13px; font-weight:800; color:#b91c1c;">⚡ Flash News — Rule F LIVE CALLS TODAY (SHORT)</span>
         <span id="ruleFMarketBadge" style="font-size:10.5px; font-weight:700; background:#f1f5f9; color:#475569; padding:2px 8px; border-radius:12px;">Loading...</span>
         <span style="font-size:10.5px; color:#64748b;">09:15–14:45 IST · TP +0.75% · exit 30m · cost 0.06%</span>
       </div>
@@ -1870,6 +1870,7 @@
     </div>
     <div style="font-size:10.5px; color:#64748b; margin-top:3px;">Backtest OOS: 178 trades · WR 80.3% · avg +0.188%/trade · PF 1.53 · TP hit 77%. Live scores use the saved models on live quotes + 1-min bars, so live scores can differ a little from the backtest.</div>
     <div id="ruleFCallsList" style="display:flex; flex-direction:column; gap:5px; margin-top:8px;"></div>
+    <div id="ruleFLiveNews" style="border-top:1px dashed #e2e8f0; margin-top:8px;"></div>
   </div>
 
   <!-- KPI Strip -->
@@ -5682,26 +5683,71 @@
   let _ruleFCallsSnapshot = null;
   function _ruleFEsc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(ch) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]; }); }
   function _ruleFFmt(v) { return v == null ? '—' : ((Number(v) >= 0 ? '+' : '') + Number(v).toFixed(2) + '%'); }
+  function _ruleFTime(ms, withSec) {
+    if (!ms) return '—';
+    try {
+      const o = { timeZone: 'Asia/Kolkata', hour12: false, hour: '2-digit', minute: '2-digit' };
+      if (withSec) o.second = '2-digit';
+      return new Date(ms).toLocaleTimeString('en-IN', o);
+    } catch (e) { return '—'; }
+  }
   function renderRuleFLive() {
     const d = _ruleFCallsSnapshot;
     if (!d) return;
     const market = d.market || {};
-    const today = (d.live && d.live.today) || {};
-    const calls = d.calls || [];
+    const live = d.live || {};
+    const today = live.today || {};
+    const calls = d.callsToday || [];
+    const hist = d.calls || [];
+    const news = d.news || [];
     const badge = document.getElementById('ruleFMarketBadge');
     if (badge) {
-      badge.textContent = market.open ? '● LIVE' : '○ market closed';
-      badge.style.background = market.open ? '#dcfce7' : '#f1f5f9';
-      badge.style.color = market.open ? '#15803d' : '#475569';
+      if (market.scanning && market.open) {
+        badge.textContent = '● LIVE · scanner on';
+        badge.style.background = '#dcfce7'; badge.style.color = '#15803d';
+      } else if (market.scanning) {
+        badge.textContent = '● FEED CONNECTED · market closed';
+        badge.style.background = '#dbeafe'; badge.style.color = '#1d4ed8';
+      } else {
+        badge.textContent = '○ scanner off';
+        badge.style.background = '#f1f5f9'; badge.style.color = '#475569';
+      }
     }
     const stats = document.getElementById('ruleFStats');
     if (stats) {
-      stats.textContent = 'Today: ' + (today.open || 0) + ' open · ' + (today.closed || 0) + ' closed · WR ' + (today.winRate != null ? today.winRate + '%' : '—') + ' · avg ' + _ruleFFmt(today.avgNetPct) + ' · ' + ((d.live && d.live.evaluatedToday) || 0) + ' filings scored';
+      stats.textContent = 'Today: ' + (today.open || 0) + ' open · ' + (today.closed || 0) + ' closed · WR ' +
+        (today.winRate != null ? today.winRate + '%' : '—') + ' · avg ' + _ruleFFmt(today.avgNetPct) +
+        ' · ' + (live.evaluatedToday || 0) + ' filings scored today' +
+        ' · ' + (live.newsLastHour || 0) + ' live filings (last hour)' +
+        ' · last scan ' + _ruleFTime(live.lastScanAt ? new Date(live.lastScanAt).getTime() : 0, true) + ' IST';
+    }
+    const newsBox = document.getElementById('ruleFLiveNews');
+    if (newsBox) {
+      if (!news.length) {
+        newsBox.innerHTML = '<div style="font-size:10.5px; color:#64748b; margin-top:6px;">Live NSE feed: no fresh filing in the last hour.</div>';
+      } else {
+        const newest = news[0] && news[0].pubTs ? new Date(news[0].pubTs).getTime() : 0;
+        const fresh = live.newsAgeSec != null ? (' · newest ' + _ruleFTime(newest, true) + ' IST (' + Math.max(0, Math.round(live.newsAgeSec)) + 's ago)') : '';
+        newsBox.innerHTML = '<div style="font-size:10.5px; font-weight:700; color:#0f766e; margin-top:8px;">● Live NSE filing feed connected' + fresh + '</div>' +
+          news.slice(0, 5).map(function(n) {
+            const t = n.pubTs ? _ruleFTime(new Date(n.pubTs).getTime(), false) : '—';
+            return '<div style="font-size:10.5px; color:#475569; margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' +
+              '<span style="color:#64748b; font-family:monospace;">' + _ruleFEsc(t) + '</span> ' +
+              '<b>' + _ruleFEsc(n.symbol || '—') + '</b> · ' + _ruleFEsc(n.kind || 'NEWS') + ' · ' + _ruleFEsc((n.title || '').slice(0, 140)) + '</div>';
+          }).join('');
+      }
     }
     const box = document.getElementById('ruleFCallsList');
     if (!box) return;
     if (!calls.length) {
-      box.innerHTML = '<div style="font-size:11.5px; color:#64748b; padding:4px 0;">' + (market.scanning ? 'No Rule F live SHORT call yet today. The scanner reads fresh NSE filings every 1s in the entry window.' : 'Rule F scanner is not running yet — restart the server to start live scanning.') + '</div>';
+      let msg = market.scanning
+        ? (market.entryWindow ? 'Scanner is live. No Rule F SHORT call yet today.' : 'Scanner is live and watching the NSE filing feed. Rule F only takes SHORT calls in 09:15–14:45 IST. No call today yet.')
+        : 'Rule F scanner is not running — restart the server.';
+      const last = hist[0];
+      if (last) {
+        msg += ' Last call: ' + _ruleFEsc(last.symbol) + ' ' + _ruleFEsc(last.date) + ' ' + _ruleFEsc(last.time) + ' IST (' + _ruleFEsc(last.status) + ' ' + _ruleFFmt(last.returnPct) + ').';
+      }
+      box.innerHTML = '<div style="font-size:11.5px; color:#64748b; padding:4px 0;">' + msg + '</div>';
       return;
     }
     box.innerHTML = calls.slice(0, 8).map(function(c) {
@@ -5740,6 +5786,7 @@
   let _alertsDbSearch = '';
 
   window.loadAlertsDatabase = function() {
+    if (window.loadRuleFLive) window.loadRuleFLive();
     const badge = document.getElementById('alertsDbBadge');
     const tbody = document.getElementById('alertsDbTableBody');
     if (badge) badge.textContent = 'Loading...';

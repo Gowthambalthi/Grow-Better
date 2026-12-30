@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Premium Trading Strategy 1 | Grow Better</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.10);
+      --green: #059669;
+      --green-bg: rgba(5, 150, 105, 0.10);
+      --red: #dc2626;
+      --red-bg: rgba(220, 38, 38, 0.10);
+      --amber: #d97706;
+      --amber-bg: rgba(217, 119, 6, 0.10);
+      --blue: #0284c7;
+      --blue-bg: rgba(2, 132, 199, 0.10);
+      --text: #0f172a;
+      --muted: #64748b;
+      --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 20px 44px;
+    }
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .hero h1 {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 13.5px;
+      margin-top: 5px;
+      max-width: 780px;
+      line-height: 1.45;
+    }
+    .banner {
+      background: var(--amber-bg);
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      color: #92400e;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin-bottom: 18px;
+    }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .kpi-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .pos { color: var(--green); }
+    .neg { color: var(--red); }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .panel-head {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #f8fafc;
+    }
+    .panel-head h2 {
+      font-size: 14.5px;
+      font-weight: 700;
+    }
+    .panel-body {
+      padding: 15px 16px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .rule-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+    }
+    .rule-list li {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .rule-key {
+      min-width: 118px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding-top: 2px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th {
+      text-align: left;
+      padding: 10px 12px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #f1f5f9;
+      white-space: nowrap;
+    }
+    tr.highlight td {
+      background: rgba(5, 150, 105, 0.07);
+      font-weight: 600;
+    }
+    tr:hover td { background: #f8fafc; }
+    tr.highlight:hover td { background: rgba(5, 150, 105, 0.11); }
+    .mono { font-family: var(--mono); }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .pill-pass { background: var(--green-bg); color: var(--green); }
+    .pill-fail { background: var(--red-bg); color: var(--red); }
+    .pill-ctrl { background: var(--blue-bg); color: var(--blue); }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .btn {
+      border: 1px solid var(--card-border);
+      background: var(--card);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .foot {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="badge">Premium Trading Strategy 1 · S7 Short Sweep</div>
+        <h1>Filtered High Sweep Short (2R)</h1>
+        <p>
+          Derived from the TraderLibrary <strong>#lab</strong> failed-high sweep blueprint (Experiment #1), validated across
+          <strong>930 liquid NSE stocks</strong> (2023-09-18 to 2026-12-28) with strict chronological Train/Holdout split,
+          next-bar open execution, conservative stop-first ordering, and <strong>0.28%</strong> round-trip Zerodha/NSE friction.
+        </p>
+      </div>
+      <div>
+        <a class="btn" href="/board.html">← Back to Board</a>
+      </div>
+    </div>
+
+    <div class="banner">
+      <strong>Execution &amp; Statistical Note:</strong> Overnight short positions on NSE cannot be taken in cash equity delivery—execute
+      via <strong>F&amp;O / stock futures</strong> (or intraday MIS only if adapted). Train 95% CI slightly spans zero
+      (<code>[-0.070, +0.199] R</code>); Out-of-Sample Holdout (73.8 wks, N=769) is statistically positive
+      (<code>[+0.086, +0.267] R</code>).
+    </div>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="kpi-label">OOS Win Rate (Holdout)</div>
+        <div class="kpi-val pos">50.3%</div>
+        <div class="kpi-sub">95% Wilson CI: [46.8%, 53.9%] · N=769</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">OOS Expectancy E(R)</div>
+        <div class="kpi-val pos">+0.177 R</div>
+        <div class="kpi-sub">95% CI: [+0.086, +0.267] R</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">OOS Profit Factor</div>
+        <div class="kpi-val pos">1.36</div>
+        <div class="kpi-sub">Train PF: 1.11 (N=359, +0.064 R)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Universe &amp; Sample</div>
+        <div class="kpi-val">930</div>
+        <div class="kpi-sub">of 1,006 NSE stocks (≥260 daily bars)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Friction Assumed</div>
+        <div class="kpi-val">0.28%</div>
+        <div class="kpi-sub">Round-trip Zerodha/NSE delivery cost</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel" style="margin-bottom:0;">
+        <div class="panel-head">
+          <h2>Exact Strategy Rulebook (Daily)</h2>
+          <span class="pill pill-pass">SHORT · 2R</span>
+        </div>
+        <div class="panel-body">
+          <ul class="rule-list">
+            <li><span class="rule-key">Trend Filter</span><span>Close strictly below <strong>EMA(200)</strong> (downtrend context; avoids fighting Stage 2 leaders).</span></li>
+            <li><span class="rule-key">Frozen Level</span><span><code>H20</code> = highest high of the <strong>prior 20 completed bars</strong> (excludes signal bar).</span></li>
+            <li><span class="rule-key">First Breach</span><span>Signal bar trades above <code>H20</code> (<code>high &gt; H20</code>) and prior bar did not (<code>prevHigh &lt;= H20</code>).</span></li>
+            <li><span class="rule-key">Rejection</span><span>Closes strictly back below <code>H20</code> (<code>close &lt; H20</code>) — failed breakout / trapped buyers.</span></li>
+            <li><span class="rule-key">Volume Surge</span><span>Signal bar volume <strong>&ge; 1.5&times;</strong> the 20-bar average volume.</span></li>
+            <li><span class="rule-key">Weak Close</span><span>Close in bottom <strong>40%</strong> of bar range: <code>(close - low) / (high - low) &lt;= 0.40</code>.</span></li>
+            <li><span class="rule-key">Entry</span><span>Short at <strong>next session open</strong> (no close-print lookahead).</span></li>
+            <li><span class="rule-key">Stop Loss</span><span>Behind the swing: <code>signal_high + 0.15 &times; prior ATR(14)</code>. Reject if risk &lt; 0.4% or &gt; 15%.</span></li>
+            <li><span class="rule-key">Exit / Target</span><span><strong>2.0 R</strong> fixed target or <strong>15 trading bars</strong> max hold (time exit).</span></li>
+            <li><span class="rule-key">Sizing</span><span>0.5%–1.0% account risk per trade, computed <em>after</em> fees + slippage.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-bottom:0;">
+        <div class="panel-head">
+          <h2>Why This Beat Bare Sweeps</h2>
+          <span class="pill pill-ctrl">RESEARCH FINDINGS</span>
+        </div>
+        <div class="panel-body">
+          <ul class="rule-list">
+            <li><span class="rule-key">Bare Long Sweep</span><span>Underperformed random entries on NSE (<code>30.5%</code> vs <code>31.9%</code> WR at 2R OOS; <code>-0.278 R</code> vs <code>-0.166 R</code>). Exact match to TraderLibrary's IQTrend warning.</span></li>
+            <li><span class="rule-key">Close Filter Lift</span><span>Requiring a close back below <code>H20</code> lifted short expectancy by <strong>+0.106 R</strong> (Train) and <strong>+0.050 R</strong> (OOS) vs shorting all high breaks.</span></li>
+            <li><span class="rule-key">Regime Matters</span><span>Fading failed highs <em>below</em> EMA(200) with institutional volume turned negative expectancy into <strong>+0.177 R</strong> OOS.</span></li>
+            <li><span class="rule-key">R-Multiple Def</span><span><code>R = (Gross PnL - 0.28% &times; Entry) / |Entry - Stop|</code>. Stop checked before target on same-bar ambiguity.</span></li>
+            <li><span class="rule-key">Data Source</span><span><code>data/backtest_traderlibrary_sweeps.json</code> generated by <code>scripts/backtest_traderlibrary_sweeps.py</code>.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>NSE Backtest Comparison: Train (IS) vs Holdout (OOS)</h2>
+        <span class="mono" style="font-size:11.5px;color:var(--muted);">IS &le; 2025-06-30 (88.4w) · OOS &gt; 2025-06-30 (73.8w)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Strategy</th>
+              <th>Split</th>
+              <th>N</th>
+              <th>Calls/Wk</th>
+              <th>Win Rate (95% Wilson CI)</th>
+              <th>Expectancy E(R) (95% CI)</th>
+              <th>PF</th>
+              <th>Verdict</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td><strong>S7 Filtered High Sweep Short (2R)</strong></td>
+              <td>Train</td>
+              <td class="mono">359</td>
+              <td class="mono">4.1</td>
+              <td class="mono">42.6% [37.6, 47.8]</td>
+              <td class="mono pos">+0.064 [-0.070, +0.199]</td>
+              <td class="mono pos">1.11</td>
+              <td><span class="pill pill-pass">PREMIUM #1</span></td>
+            </tr>
+            <tr class="highlight">
+              <td><strong>S7 Filtered High Sweep Short (2R)</strong></td>
+              <td>OOS</td>
+              <td class="mono">769</td>
+              <td class="mono">10.4</td>
+              <td class="mono">50.3% [46.8, 53.9]</td>
+              <td class="mono pos">+0.177 [+0.086, +0.267]</td>
+              <td class="mono pos">1.36</td>
+              <td><span class="pill pill-pass">PASS OOS</span></td>
+            </tr>
+            <tr>
+              <td>S4 Failed High Short (1.5R, Exp #1)</td>
+              <td>Train / OOS</td>
+              <td class="mono">5,031 / 10,154</td>
+              <td class="mono">56.9 / 137.6</td>
+              <td class="mono">44.3% / 43.0%</td>
+              <td class="mono neg">-0.093 / -0.137</td>
+              <td class="mono">0.85 / 0.79</td>
+              <td><span class="pill pill-fail">RAW SIGNAL</span></td>
+            </tr>
+            <tr>
+              <td>S4 Control: All High Breaks Short (1.5R)</td>
+              <td>Train / OOS</td>
+              <td class="mono">6,234 / 12,823</td>
+              <td class="mono">70.5 / 173.8</td>
+              <td class="mono">41.1% / 42.0%</td>
+              <td class="mono neg">-0.199 / -0.187</td>
+              <td class="mono">0.71 / 0.73</td>
+              <td><span class="pill pill-ctrl">CONTROL</span></td>
+            </tr>
+            <tr>
+              <td>S1 Bare Sweep Long (2R)</td>
+              <td>Train / OOS</td>
+              <td class="mono">5,231 / 11,400</td>
+              <td class="mono">59.2 / 154.5</td>
+              <td class="mono">32.1% / 30.5%</td>
+              <td class="mono neg">-0.209 / -0.278</td>
+              <td class="mono">0.73 / 0.66</td>
+              <td><span class="pill pill-fail">NO EDGE</span></td>
+            </tr>
+            <tr>
+              <td>S2 Random Control Long (2R)</td>
+              <td>Train / OOS</td>
+              <td class="mono">5,031 / 10,216</td>
+              <td class="mono">56.9 / 138.4</td>
+              <td class="mono">32.1% / 31.9%</td>
+              <td class="mono neg">-0.186 / -0.166</td>
+              <td class="mono">0.75 / 0.77</td>
+              <td><span class="pill pill-ctrl">CONTROL</span></td>
+            </tr>
+            <tr>
+              <td>S3 Filtered Sweep Long (2R, Cal ~4/wk)</td>
+              <td>Train / OOS</td>
+              <td class="mono">139 / 275</td>
+              <td class="mono">1.6 / 3.7</td>
+              <td class="mono">35.2% / 32.4%</td>
+              <td class="mono neg">-0.108 / -0.189</td>
+              <td class="mono">0.83 / 0.72</td>
+              <td><span class="pill pill-fail">REJECT</span></td>
+            </tr>
+            <tr>
+              <td>S5 Breakout &amp; First Retest Long (2R, Cal ~5/wk)</td>
+              <td>Train / OOS</td>
+              <td class="mono">201 / 389</td>
+              <td class="mono">2.3 / 5.3</td>
+              <td class="mono">32.3% / 35.0%</td>
+              <td class="mono neg">-0.228 / -0.133</td>
+              <td class="mono">0.69 / 0.79</td>
+              <td><span class="pill pill-fail">REJECT</span></td>
+            </tr>
+            <tr>
+              <td>S6 Low-Vol Expansion Long (2R, Cal ~5/wk)</td>
+              <td>Train / OOS</td>
+              <td class="mono">188 / 364</td>
+              <td class="mono">2.1 / 4.9</td>
+              <td class="mono">36.2% / 27.5%</td>
+              <td class="mono neg">-0.097 / -0.323</td>
+              <td class="mono">0.87 / 0.60</td>
+              <td><span class="pill pill-fail">REJECT</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <h2>Pine Script v6 Indicator — Premium Trading Strategy 1</h2>
+        <button class="btn" onclick="copyPine()">Copy Script</button>
+      </div>
+      <div class="panel-body">
+<pre id="pineCode">//@version=6
+indicator("Premium Trading Strategy 1 — Filtered High Sweep Short (2R)", overlay=true)
+
+ema200 = ta.ema(close, 200)
+h20    = ta.highest(high, 20)[1]
+avgVol = ta.sma(volume, 20)[1]
+atr14  = ta.atr(14)[1]
+
+barRange = high - low
+closePos = barRange > 0 ? (close - low) / barRange : 0.5
+
+isFirstBreach = high > h20 and high[1] <= h20
+isRejected    = close < h20
+volSurge      = avgVol > 0 and (volume / avgVol) >= 1.5
+weakClose     = closePos <= 0.40
+belowEma200   = close < ema200
+
+signal = belowEma200 and isFirstBreach and isRejected and volSurge and weakClose
+
+plot(ema200, "EMA 200", color=color.new(color.orange, 0), linewidth=2)
+plot(h20, "Frozen 20d High", color=color.new(color.red, 35), style=plot.style_stepline)
+plotshape(signal, title="Short Sweep Signal", style=shape.triangledown,
+          location=location.abovebar, color=color.red, size=size.small, text="PTS1")
+
+alertcondition(signal, "PTS1 High Sweep Short", "Premium Trading Strategy 1 signal on {{ticker}} (Daily)")</pre>
+        <div class="foot">Note: Signal fires on completed daily bar; entry is next session open, stop = signal high + 0.15 &times; prior ATR(14), target = 2R, max hold = 15 sessions.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function copyPine() {
+      const txt = document.getElementById('pineCode').textContent;
+      navigator.clipboard.writeText(txt).then(() => {
+        const b = event.target;
+        const old = b.textContent;
+        b.textContent = 'Copied!';
+        setTimeout(() => b.textContent = old, 1400);
+      });
+    }
+  </script>
+  <script src="/gb-shell.js"></script>
+</body>
+</html>

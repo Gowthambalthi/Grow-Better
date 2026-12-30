@@ -378,10 +378,11 @@ def _with_indices(board: Dict[str, Any]) -> Dict[str, Any]:
         me = MarketEngine.get_instance()
         aq_pool = getattr(me, "angel_quotes", {})
         board_syms = [s["sym"] for s in out.get("stocks", []) if s.get("sym")]
-        # Fetch fresh live Angel One quotes for board stocks if any missing or stale (>10s)
-        if angel_engine and angel_engine.is_connected() and board_syms:
+        # Fetch fresh live quotes for board stocks if any missing or stale (>10s)
+        if board_syms:
             try:
-                fresh = angel_engine.get_quotes(board_syms[:50], max_age_seconds=10.0)
+                from backend_py.engine.live_data_router import get_quotes as _router_quotes
+                fresh = _router_quotes(board_syms[:50], max_age_seconds=10.0)
                 if fresh:
                     me.update_from_angel_quotes(fresh)
                     aq_pool = getattr(me, "angel_quotes", {})

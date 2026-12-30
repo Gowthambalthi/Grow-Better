@@ -164,12 +164,6 @@ def _tape_seed(symbols: List[str]) -> None:
     been running that long. The bars are the feed's own, so the seeded points
     are real trades, five minutes apart.
     """
-    try:
-        from backend_py.engine.angel_engine import angel_engine
-        if not angel_engine or not angel_engine.is_connected():
-            return
-    except Exception:
-        return
     today = time.strftime("%Y-%m-%d")
     # the candle endpoint rate-limits quickly, so seed only the handful the page
     # leads with; the live tape covers the rest as it fills
@@ -177,7 +171,8 @@ def _tape_seed(symbols: List[str]) -> None:
         bars = None
         for attempt in range(3):
             try:
-                bars = angel_engine.get_historical_candles(sym, today, today + " 15:30", "5minute")
+                from backend_py.engine.live_data_router import get_historical_candles as _router_candles
+                bars = _router_candles(sym, today, today + " 15:30", "5minute")
             except Exception:
                 bars = None
             if bars:
@@ -435,16 +430,9 @@ def _live_quotes(symbols: List[str]) -> Dict[str, Dict[str, Any]]:
         from backend_py.engine.market_engine import MarketEngine
         me = MarketEngine.get_instance()
         pool = dict(getattr(me, "angel_quotes", {}) or {})
-        try:
-            from backend_py.engine.angel_engine import angel_engine
-        except Exception:
-            angel_engine = None
-        if angel_engine is not None and angel_engine.is_connected() and symbols:
-            fresh = {}
-            for i in range(0, min(len(symbols), 250), 50):
-                got = angel_engine.get_quotes(symbols[i:i + 50], max_age_seconds=30.0)
-                if got:
-                    fresh.update(got)
+        if symbols:
+            from backend_py.engine.live_data_router import get_quotes as _router_quotes
+            fresh = _router_quotes(symbols[:250], max_age_seconds=30.0) or {}
             if fresh:
                 me.update_from_angel_quotes(fresh)
                 pool.update(fresh)

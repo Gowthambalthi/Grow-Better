@@ -346,11 +346,11 @@ _LAST_BROKER = {}
 def broker_candles(sym, tf):
     """Intraday candles from the host app (Angel One broker feed), or None.
 
-    Yahoo's NSE intraday bars are about 15 minutes behind the tape: at 10:46 the chart ended
-    at the 10:30 bar while TradingView was at 10:45. The host app holds the broker's own 1m
-    candles for today, so while the market is open the chart reads those instead.
-    When the host is briefly rate-limited, keep the last good broker series so the chart
-    does not jump back to the delayed Yahoo copy.
+    Yahoo's NSE intraday bars are about 15 minutes behind the tape and have different
+    opening wicks/OHLC prints than TradingView/Angel One. While the market is open
+    the chart reads broker bars instead. When the host is briefly rate-limited (or
+    falls back to Yahoo), keep the last good Angel One series so the chart does not
+    jump back to the mismatched Yahoo copy.
     """
     spec = _BROKER_TF.get(tf)
     if not spec or not M.is_open():
@@ -358,16 +358,24 @@ def broker_candles(sym, tf):
     inter, days = spec
     u = f"{HOST}/api/orderflow/historical-candles/{urllib.parse.quote(sym)}?interval={inter}&days={days}"
     try:
-        d = M.get_json(u, 4)
+        d = M.get_json(u, 15)
         cs = (d or {}).get("candles") or []
+        broker_src = str((d or {}).get("broker") or "")
         if len(cs) < 30:
             return _LAST_BROKER.get((sym, tf))
+        # If the host fell back to Yahoo while we already hold real Angel One bars,
+        # keep the Angel One bars so candles stay identical to the broker chart.
+        if broker_src and broker_src != "angelone" and (sym, tf) in _LAST_BROKER:
+            return _LAST_BROKER[(sym, tf)]
         idx = pd.to_datetime([c.get("time") or c.get("date") for c in cs], utc=True)
         df = pd.DataFrame([{k: float(c.get(k) or 0.0) for k in ("open", "high", "low", "close", "volume")} for c in cs], index=idx)
         df = df[(df[["open", "high", "low", "close"]] > 0).all(axis=1)]
         if len(df) < 30:
             return _LAST_BROKER.get((sym, tf))
-        _LAST_BROKER[(sym, tf)] = df
+        is_broker = (broker_src == "angelone")
+        if is_broker:
+            _LAST_BROKER[(sym, tf)] = df
+        df.attrs["source"] = "angelone" if is_broker else (broker_src or "yahoo_fallback")
         return df
     except Exception:
         return _LAST_BROKER.get((sym, tf))
@@ -394,16 +402,19 @@ def chart(sym, tf="5m"):
     if cached and (now_t - cached[0]) < 4.0:
         return cached[1]
     df = None
+    src = "yahoo"
     ltp = prev = mtime = None
     if tf in _BROKER_TF:
         bdf = broker_candles(sym, tf)
         if bdf is not None:
             df = bdf
+            src = bdf.attrs.get("source", "angelone")
             ltp = round(float(df["close"].iloc[-1]), 2)
             mtime = int(df.index[-1].timestamp())
             prev = _prev_close(df)
     y = INDICES.get(sym, sym if sym.startswith("^") else sym + ".NS")
     if df is None:
+        src = "yahoo_fallback"
         rng = {"1m": "5d", "5m": "1mo", "15m": "60d", "60m": "2y", "1d": "5y"}[tf]
         d = M.get_json(f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.parse.quote(y)}?interval={tf}&range={rng}", 5)["chart"]["result"][0]
         o = d["indicators"]["quote"][0]
@@ -421,7 +432,7 @@ def chart(sym, tf="5m"):
             except Exception:
                 pass
     rd = smc.read(df, 2 if tf in ("1m", "5m") else 3, daily) if len(df) >= 30 else None
-    out = {"sym": sym, "tf": tf, "ltp": ltp, "prev": prev, "time": mtime,
+    out = {"sym": sym, "tf": tf, "source": src, "ltp": ltp, "prev": prev, "time": mtime,
            "candles": [{"time": int(t.timestamp()), "open": r.open, "high": r.high, "low": r.low, "close": r.close, "volume": r.volume}
                        for t, r in df.iterrows()], "read": rd}
     _CHART_CACHE[ck] = (now_t, out)

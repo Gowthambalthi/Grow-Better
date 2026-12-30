@@ -9,10 +9,13 @@ Rule F (from docs/NEWS-PROFIT-IMPROVED-BACKTEST.md):
   avg +0.188%/trade, PF 1.53, H1 +0.107% / H2 +0.264%, TP hit rate 77%.
   Entry window in OOS: 09:17-14:45 IST. Live window used here: 09:15-14:45 IST.
 
-Live scores come from the saved models (move_v5 + wide_v4) on live quotes and 1-minute
-bars. Bar/history features that are not available live are left at 0, so live scores
-can differ a little from the saved OOS scores. The live tracker is separate from the
-older "news_flash_30m" strategy and does not trade; it only records calls and outcomes.
+Live scores come from the saved models (move_v5 + wide_v4) on live quotes and EXACT
+Angel One 1-minute candles (the same 1m bars as the OOS backtest: wick, volume, day
+return and RVOL come from the broker candles, never from quote-polled bars). Filings
+whose exact candles are not ready wait for the next scan; they are never scored on
+quote-built bars. Entry is the exact close of the filing-minute 1m candle. The live
+tracker is separate from the older "news_flash_30m" strategy and does not trade; it
+only records calls and outcomes.
 """
 
 import datetime
@@ -69,6 +72,8 @@ _STATE: Optional[Dict[str, Any]] = None
 _THREAD_STARTED = False
 _LAST_ERROR: Optional[str] = None
 _LAST_SCAN_AT: Optional[str] = None
+_SAVE_LAST: float = 0.0
+_QUOTE_CACHE: Dict[str, Any] = {}
 
 
 # ── time helpers ─────────────────────────────────────────────────────────────
@@ -141,9 +146,17 @@ def _save_state(st: Dict[str, Any]) -> None:
     try:
         os.makedirs(os.path.dirname(STATE_PATH), exist_ok=True)
         tmp = f"{STATE_PATH}.{os.getpid()}.tmp"
-        with open(tmp, "w", encoding="utf-8") as fh:
-            json.dump(st, fh, separators=(",", ":"), default=str)
-        os.replace(tmp, STATE_PATH)
+        payload = json.dumps(st, separators=(",", ":"), default=str)
+        for attempt in range(3):
+            try:
+                with open(tmp, "w", encoding="utf-8") as fh:
+                    fh.write(payload)
+                os.replace(tmp, STATE_PATH)
+                return
+            except Exception:
+                if attempt == 2:
+                    raise
+                time.sleep(0.05)
     except Exception as exc:
         print(f"[NewsFlashRuleF] state save error: {exc}")
 
@@ -195,36 +208,30 @@ def _mat_for(disp_kind: str, event_type: str, orig_kind: str) -> str:
             "GOVERNANCE": "BOARD"}.get(ev, "OTHER")
 
 
-def _merged_1m_bars(sym: str, today: str, use_angel: bool = False) -> Dict[str, List[float]]:
-    """Today's 1m bars for one symbol: live sampler bars, then Angel 1m candles as base."""
+def _merged_1m_bars(sym: str, today: str, use_angel: bool = True) -> Dict[str, List[float]]:
+    """Today's EXACT 1m bars for one symbol from Angel One candles.
+
+    Quote-built 1m bars are not used: they miss wicks between polls and carry partial
+    volume, so RVOL came out 0.0 on most filings and the Rule-F scores were wrong.
+    Returns {} when exact candles are not ready; the caller retries on the next scan.
+    """
     bars: Dict[str, List[float]] = {}
-    slt = None
     try:
         from backend_py.engine import strategy_live_tracker as slt
-        with slt._LIVE_BARS_LOCK:
-            m1 = dict((slt._LIVE_BARS.get("m1") or {}).get(sym) or {})
-        for k, v in m1.items():
-            if isinstance(v, list) and len(v) >= 5:
-                bars[str(k)] = [float(x) for x in v[:5]]
+        df1 = slt._fetch_angel_1m_df(sym, today)
+        if df1 is None or not len(df1):
+            return bars
+        for dt, r in df1.iterrows():
+            try:
+                if dt.strftime("%Y-%m-%d") != today:
+                    continue
+                bars[dt.strftime("%H:%M")] = [float(r["open"]), float(r["high"]),
+                                              float(r["low"]), float(r["close"]),
+                                              float(r["volume"] or 0)]
+            except Exception:
+                continue
     except Exception:
         pass
-    if use_angel and slt is not None:
-        try:
-            df1 = slt._fetch_angel_1m_df(sym, today)
-            if df1 is not None and len(df1):
-                for dt, r in df1.iterrows():
-                    try:
-                        if dt.strftime("%Y-%m-%d") != today:
-                            continue
-                        bars.setdefault(dt.strftime("%H:%M"), [])
-                        if not bars[dt.strftime("%H:%M")]:
-                            bars[dt.strftime("%H:%M")] = [float(r["open"]), float(r["high"]),
-                                                           float(r["low"]), float(r["close"]),
-                                                           float(r["volume"] or 0)]
-                    except Exception:
-                        continue
-        except Exception:
-            pass
     return bars
 
 
@@ -337,7 +344,20 @@ def _ctx_from_bars(sym: str, kind: str, title: str, now: datetime.datetime,
     }
 
 
-def _live_quote(sym: str) -> Dict[str, Any]:
+def _live_quote(sym: str, ttl: float = 2.0) -> Dict[str, Any]:
+    """Short cache in front of the quote/bar read, so a 1 s scan does not refetch the same name."""
+    now_t = time.time()
+    hit = _QUOTE_CACHE.get(sym)
+    if hit and (now_t - hit[0]) < ttl:
+        return dict(hit[1])
+    out = _live_quote_uncached(sym)
+    if len(_QUOTE_CACHE) > 400:
+        _QUOTE_CACHE.clear()
+    _QUOTE_CACHE[sym] = (now_t, dict(out))
+    return out
+
+
+def _live_quote_uncached(sym: str) -> Dict[str, Any]:
     """Live quote + 1-minute bar metrics for one symbol. No network call unless cached quote is old."""
     out: Dict[str, Any] = {"ltp": 0.0, "prev_close": 0.0, "day_high": 0.0, "day_low": 0.0,
                            "day_open": 0.0, "sector": "", "rvol": 0.0, "jump1": 0.0, "jump5": 0.0}
@@ -348,8 +368,8 @@ def _live_quote(sym: str) -> Dict[str, Any]:
         q = pool.get(sym) or {}
         if not q:
             try:
-                from backend_py.engine.angel_engine import angel_engine
-                got = angel_engine.get_quotes([sym], max_age_seconds=5.0) or {}
+                from backend_py.engine.live_data_router import get_quotes as _router_quotes
+                got = _router_quotes([sym], max_age_seconds=5.0) or {}
                 q = got.get(sym) or {}
             except Exception:
                 q = {}
@@ -644,7 +664,7 @@ def _update_open_calls(st: Dict[str, Any], now: datetime.datetime) -> None:
         target = float(c.get("target") or 0.0)
         if not sym or entry <= 0:
             continue
-        q = _live_quote(sym)
+        q = _live_quote(sym, ttl=0.5)
         ltp = float(q.get("ltp") or 0.0)
         if ltp <= 0:
             # no fresh price: after the day ends, close flat at entry
@@ -672,7 +692,7 @@ def scan(now: Optional[datetime.datetime] = None, force: bool = False) -> Dict[s
     are added to the 1m-bar sampler. A slow quote or the first model call therefore does
     not hold up the state read used by /api/news/flash-calls and Strategy History.
     """
-    global _LAST_ERROR, _LAST_SCAN_AT
+    global _LAST_ERROR, _LAST_SCAN_AT, _SAVE_LAST
     now = now or _now_ist()
     today = now.strftime("%Y-%m-%d")
     added: List[Dict[str, Any]] = []
@@ -708,13 +728,6 @@ def scan(now: Optional[datetime.datetime] = None, force: bool = False) -> Dict[s
                 continue
             known.add(key)
             pending.append({"key": key, "sym": sym, "title": title, "kind": kind, "ts": ts, "fdt": fdt})
-        if pending:
-            # Names outside the scan universe need 1m bars too (rvol / jump1 / jump5).
-            try:
-                from backend_py.engine import strategy_live_tracker as _slt
-                _slt._live_bars_add_symbols([p["sym"] for p in pending])
-            except Exception:
-                pass
 
     prepared: List[Dict[str, Any]] = []
     for item in pending:
@@ -729,20 +742,16 @@ def scan(now: Optional[datetime.datetime] = None, force: bool = False) -> Dict[s
         if float(q.get("ltp") or 0.0) <= 0 or float(q.get("prev_close") or 0.0) <= 0:
             # quote not ready yet; retry on next scan while the filing is still fresh
             continue
-        target_hm = fdt.strftime("%H:%M")
-        bars = _merged_1m_bars(sym, today, use_angel=False)
-        use_angel = (not bars) or (min(bars) > "09:20") or (len([k for k in bars if k <= target_hm]) < 21)
-        if use_angel:
-            bars = _merged_1m_bars(sym, today, use_angel=True)
+        # Exact Angel One 1m candles only. When they are not ready (broker candle window
+        # busy or the filing minute has not printed yet), the filing waits for the next
+        # scan while it is still fresh. No score is ever taken from quote-built bars.
+        bars = _merged_1m_bars(sym, today)
+        if not bars:
+            continue
         ctx = _ctx_from_bars(sym, item["kind"], item["title"], now, q, bars, fdt)
-        fallback = False
         if ctx is None:
-            age = (now - fdt).total_seconds()
-            if age < 120.0:
-                # bars not ready yet; retry on the next scan while the filing is still fresh
-                continue
-            ctx = _build_ctx(sym, item["kind"], item["title"], now, q)
-            fallback = True
+            # No exact 1m bar at the filing minute yet (or at all): retry next scan.
+            continue
         if float(ctx.get("entry") or 0.0) <= 0:
             ctx["entry"] = float(q.get("ltp") or 0.0)
         try:
@@ -758,16 +767,19 @@ def scan(now: Optional[datetime.datetime] = None, force: bool = False) -> Dict[s
             "pDownBig": sc["pDownBig"], "bear": sc["bear"],
             "rvol": sc["rvol"], "dayRet": sc["dayRet"],
             "jump1": sc["jump1"], "jump5": sc["jump5"],
-            "bars": 0 if fallback else int(ctx.get("_bars") or 0),
-            "noBars": bool(fallback),
+            "bars": int(ctx.get("_bars") or 0),
+            "noBars": False,
+            "src": "ANGEL_1M_EXACT",
         }
-        prepared.append({**item, "q": q, "sc": sc, "rec": rec})
+        prepared.append({**item, "q": q, "sc": sc, "rec": rec, "entry": float(ctx.get("entry") or 0.0)})
 
     with _LOCK:
+        dirty = False
         for item in prepared:
             key = item["key"]
             if key in st["evaluated"]:
                 continue
+            dirty = True
             st["evaluated"][key] = item["rec"]
             # keep the evaluated map bounded
             if len(st["evaluated"]) > 400:
@@ -796,9 +808,15 @@ def scan(now: Optional[datetime.datetime] = None, force: bool = False) -> Dict[s
             if recent:
                 item["rec"]["skip"] = "symbol_cooldown"
                 continue
-            call = _new_call(sym, item["title"], item["kind"], item["ts"], item["q"], sc, now)
+            # Entry = exact close of the filing-minute 1m candle (same as the OOS backtest);
+            # fall back to the live LTP only when the exact close is missing.
+            q_call = dict(item["q"])
+            if float(item.get("entry") or 0.0) > 0:
+                q_call["ltp"] = float(item["entry"])
+            call = _new_call(sym, item["title"], item["kind"], item["ts"], q_call, sc, now)
             st["calls"].append(call)
             added.append(call)
+            dirty = True
             print(f"[NewsFlashRuleF] SHORT call {sym} @ {call['entry']} TP {call['target']} "
                   f"pMove {call['pMove']} bear {call['bear']} pBig {call['pBig']} "
                   f"rvol {call['rvol']} dayRet {call['dayRet']}")
@@ -806,8 +824,14 @@ def scan(now: Optional[datetime.datetime] = None, force: bool = False) -> Dict[s
         cutoff = (now - datetime.timedelta(days=KEEP_DAYS)).strftime("%Y-%m-%d")
         st["calls"] = [c for c in st["calls"] if str(c.get("date") or "") >= cutoff][-300:]
         st["updatedAt"] = now.isoformat()
-        _save_state(st)
+        # Write the file only when something changed, or every 5 s. Saving every 1 s scan
+        # hit a Windows file lock and churned the disk while the board was reading state.
+        now_t = time.time()
+        if dirty or force or (now_t - _SAVE_LAST) >= 5.0:
+            _save_state(st)
+            _SAVE_LAST = now_t
         _LAST_SCAN_AT = now.isoformat()
+        _LAST_ERROR = None
     return {"added": len(added), "calls": added}
 
 
@@ -826,9 +850,12 @@ def _loop() -> None:
         try:
             now = _now_ist()
             t = _hhmm(now)
-            if now.weekday() < 5 and "09:10" <= t <= "15:40":
+            # Start before the 09:15 entry window so the scanner is visibly alive and
+            # the day's evaluated book resets before the first filing. Calls are still
+            # only created inside the entry window (09:15-14:45 IST).
+            if now.weekday() < 5 and "08:30" <= t <= "15:40":
                 scan(now)
-                wait = 1.0 if _in_entry_window(now) else 3.0
+                wait = 1.0 if _in_entry_window(now) else (3.0 if _market_open(now) else 5.0)
         except Exception as exc:
             print(f"[NewsFlashRuleF] loop error: {exc}")
         time.sleep(wait)
@@ -879,8 +906,11 @@ def _live_wire(limit: int = 30, max_age_sec: float = 3600.0) -> List[Dict[str, A
             ts = 0.0
         if ts <= 0 or (now_ts - ts) > max_age_sec or (ts - now_ts) > 300:
             continue
+        sym = str(it.get("symbol") or "").strip().upper()
+        if not sym:
+            continue
         out.append({
-            "symbol": str(it.get("symbol") or "").strip().upper(),
+            "symbol": sym,
             "title": str(it.get("title") or "")[:240],
             "description": str(it.get("description") or "")[:300],
             "kind": str(it.get("kind") or "NEWS"),
@@ -1011,10 +1041,14 @@ def get_flash_calls(limit: int = 40) -> Dict[str, Any]:
     with _LOCK:
         st = _load_state()
         calls = list(st.get("calls") or [])
-        evaluated = list((st.get("evaluated") or {}).values())
+        # Only today's evaluated book counts as "today". Before the first pre-open scan
+        # the file still holds yesterday's rows; counting them showed 148 as if scored today.
+        same_day = st.get("evalDate") == today
+        evaluated = list((st.get("evaluated") or {}).values()) if same_day else []
     calls.sort(key=lambda c: str(c.get("entryAt") or c.get("createdAt") or ""), reverse=True)
     calls_today = [c for c in calls if c.get("date") == today]
     live = _live_wire(limit=30, max_age_sec=3600.0)
+    newest_news_ts = max([int(x.get("pubTs") or 0) for x in live], default=0)
     ev_today = sorted(evaluated, key=lambda e: str(e.get("at") or ""), reverse=True)
     return {
         "success": True,
@@ -1030,8 +1064,11 @@ def get_flash_calls(limit: int = 40) -> Dict[str, Any]:
         "live": {
             "today": _summarize(calls_today),
             "all": _summarize(calls),
-            "evaluatedToday": len(st.get("evaluated") or {}),
-            "evaluatedPassedToday": sum(1 for e in (st.get("evaluated") or {}).values() if e.get("passed")),
+            "evaluatedToday": len(evaluated),
+            "evaluatedPassedToday": sum(1 for e in evaluated if e.get("passed")),
+            "newsLastHour": len(live),
+            "newestNewsAt": newest_news_ts,
+            "newsAgeSec": (round(time.time() - newest_news_ts / 1000.0, 1) if newest_news_ts > 0 else None),
             "lastScanAt": _LAST_SCAN_AT,
             "lastError": _LAST_ERROR,
         },
@@ -1040,6 +1077,6 @@ def get_flash_calls(limit: int = 40) -> Dict[str, Any]:
         "evaluated": ev_today[:40],
         "news": live,
         "note": ("Live SHORT calls from fresh NSE filings. Scores come from the saved Rule-F models "
-                 "on live quotes and 1-minute bars (unavailable features are 0), so live scores can "
-                 "differ a little from the OOS backtest scores. Backtest used 1-minute bars."),
+                 "on live quotes and exact Angel One 1-minute candles (backtest used 1-minute bars). "
+                 "Entry is the exact close of the filing-minute candle."),
     }

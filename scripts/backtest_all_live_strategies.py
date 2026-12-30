@@ -66,6 +66,18 @@ def summarize(trades: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
+def _is_top_sweep_or_doji(o: float, h: float, l: float, c: float, lvl: float, min_wick: float, near_pct: float = 0.0020) -> bool:
+    if lvl <= 0:
+        return False
+    rng = h - l
+    if rng <= 0:
+        return False
+    hi_w = (h - max(o, c)) / rng
+    body_r = abs(c - o) / rng
+    at_or_near_top = h >= lvl * (1.0 - near_pct) and c <= lvl
+    return at_or_near_top and (hi_w >= min_wick or (body_r <= 0.25 and hi_w >= 0.35))
+
+
 def sim_exit(future: List[Dict[str, Any]], side: str, ep: float, sl: float, tgt: float) -> Dict[str, Any]:
     ex_px = future[-1]["c"]
     for fb in future:
@@ -187,7 +199,7 @@ def run_15m_strategies(symbols: List[str], fno_set: set):
                 hi_w = (h - max(o, c)) / rng
                 lo_w = (min(o, c) - l) / rng
                 vr = v / vol20
-                future = [fb for fb in dbars[j + 1:] if fb["t"] <= "15:15"]
+                future = [fb for fb in dbars[j + 1:] if fb["t"] <= "15:25"]
                 if not future:
                     continue
 
@@ -221,25 +233,25 @@ def run_15m_strategies(symbols: List[str], fno_set: set):
                     elif pdl > 0 and l < pdl and c > pdl and lo_w >= 0.70:
                         _try_add("Old_Fake_Breakout_V2", "LONG", 2.0)
 
-                if "09:30" <= t <= "11:30" and vr >= req_vr:
-                    # V4 (NF, 65%, 1.5R), V5 (Unfiltered, 70%, 2.0R), V6 (NF, 70%, 1.5R)
-                    if hi_w >= 0.65 and ((pdh_fresh and h > pdh and c < pdh) or (orb_hi > 0 and h > orb_hi and c < orb_hi)):
+                if "09:30" <= t <= "14:45" and vr >= req_vr:
+                    # V4 (NF, 65%, 1.5R), V5 (Unfiltered, 70%, 2.0R), V6 (NF, 70%, 1.5R) — sweeps & near-PDH/ORB Doji-at-top
+                    if (pdh_fresh and _is_top_sweep_or_doji(o, h, l, c, pdh, 0.65)) or (orb_hi > 0 and _is_top_sweep_or_doji(o, h, l, c, orb_hi, 0.65)):
                         _try_add("V4_NF_15m", "SHORT", 1.5, 0.008)
-                    if hi_w >= 0.70 and ((pdh > 0 and h > pdh and c < pdh) or (orb_hi > 0 and h > orb_hi and c < orb_hi)):
+                    if (pdh > 0 and _is_top_sweep_or_doji(o, h, l, c, pdh, 0.70)) or (orb_hi > 0 and _is_top_sweep_or_doji(o, h, l, c, orb_hi, 0.70)):
                         _try_add("V5_Unfilt_15m", "SHORT", 2.0, 0.010)
-                    if hi_w >= 0.70 and ((pdh_fresh and h > pdh and c < pdh) or (orb_hi > 0 and h > orb_hi and c < orb_hi)):
+                    if (pdh_fresh and _is_top_sweep_or_doji(o, h, l, c, pdh, 0.70)) or (orb_hi > 0 and _is_top_sweep_or_doji(o, h, l, c, orb_hi, 0.70)):
                         _try_add("V6_NF_15m", "SHORT", 1.5, 0.008)
 
                     # V8 Confluence
                     if pdh > 0 and orb_hi > 0 and abs(pdh - orb_hi) / pdh <= 0.008:
                         z_lo = min(pdh, orb_hi)
-                        if h > z_lo and c < z_lo and hi_w >= 0.70:
+                        if _is_top_sweep_or_doji(o, h, l, c, z_lo, 0.70):
                             _try_add("V8_Confluence_15m", "SHORT", 2.0, 0.010)
 
                     # V9 (3D) & V9 (3D NF)
-                    if h3_max > 0 and h > h3_max and c < h3_max and hi_w >= 0.70:
+                    if h3_max > 0 and _is_top_sweep_or_doji(o, h, l, c, h3_max, 0.70):
                         _try_add("V9_3D_15m", "SHORT", 2.0, 0.010)
-                    if h3_fresh and h > h3_max and c < h3_max and hi_w >= 0.70:
+                    if h3_fresh and _is_top_sweep_or_doji(o, h, l, c, h3_max, 0.70):
                         _try_add("V9_NF_3D_15m", "SHORT", 2.0, 0.010)
 
     return split_date, {k: {"IS": summarize(v["IS"]), "OOS": summarize(v["OOS"])} for k, v in res.items()}
@@ -366,7 +378,7 @@ def run_5m_1m_strategies(symbols: List[str], fno_set: set):
                             rk_g = abs(ep_g - sl_g)
                             if 0 < rk_g / ep_g <= 0.03:
                                 tgt_g = (ep_g + 1.5 * rk_g) if side_g == "LONG" else (ep_g - 1.5 * rk_g)
-                                fut5 = [fb for fb in bars5[j5 + 1:] if fb["t"] <= "15:15"]
+                                fut5 = [fb for fb in bars5[j5 + 1:] if fb["t"] <= "15:25"]
                                 if fut5:
                                     res["Gap_Go_Aligned"][split_k].append(sim_exit(fut5, side_g, ep_g, sl_g, tgt_g))
                             break
@@ -389,7 +401,7 @@ def run_5m_1m_strategies(symbols: List[str], fno_set: set):
                 low5 = (min(o5, c5) - l5) / rng5
                 body5 = abs(c5 - o5) / rng5
                 vr5 = v5 / vol20_5
-                fut5 = [fb for fb in bars5[j5 + 1:] if fb["t"] <= "15:15"]
+                fut5 = [fb for fb in bars5[j5 + 1:] if fb["t"] <= "15:25"]
                 if not fut5:
                     continue
 
@@ -406,8 +418,8 @@ def run_5m_1m_strategies(symbols: List[str], fno_set: set):
                     taken_today.add(sname)
                     res[sname][split_k].append(sim_exit(fut5, side, ep, sl, tgt))
 
-                if t5 <= "11:30" and vr5 >= req_vr:
-                    if hiw5 >= 0.70 and ((pdh_fresh and h5 > pdh and c5 < pdh) or (orb_hi > 0 and h5 > orb_hi and c5 < orb_hi)):
+                if t5 <= "14:45" and vr5 >= req_vr:
+                    if (pdh_fresh and _is_top_sweep_or_doji(o5, h5, l5, c5, pdh, 0.70)) or (orb_hi > 0 and _is_top_sweep_or_doji(o5, h5, l5, c5, orb_hi, 0.70)):
                         _try_5m("V7_NF_5m", "SHORT", 1.5, 0.008)
                     if hiw5 >= 0.60 and ((pdh > 0 and h5 > pdh and c5 < pdh) or (h3_max > 0 and h5 > h3_max and c5 < h3_max) or (orb_hi > 0 and h5 > orb_hi and c5 < orb_hi)):
                         _try_5m("V10_Unfilt_5m", "SHORT", 1.5, 0.008)

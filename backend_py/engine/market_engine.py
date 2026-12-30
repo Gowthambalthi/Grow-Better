@@ -1161,8 +1161,9 @@ class MarketEngine:
         if state and now - float(state.get("finished", 0.0)) < ttl and int(state.get("size", 0)) >= len(syms):
             return
         try:
-            from backend_py.engine.angel_engine import angel_engine
-            if not angel_engine or not angel_engine.is_connected():
+            from backend_py.engine.live_data_router import provider_status
+            _ps = provider_status()
+            if not (_ps.get("fyers") or _ps.get("angel") or _ps.get("yahoo")):
                 return
         except Exception:
             return
@@ -1171,10 +1172,10 @@ class MarketEngine:
 
         def _run():
             try:
-                for i in range(0, len(syms), 50):
-                    quotes = angel_engine.get_quotes(syms[i:i + 50], max_age_seconds=30.0)
-                    if quotes:
-                        self.update_from_angel_quotes(quotes)
+                from backend_py.engine.live_data_router import get_quotes as _router_quotes
+                quotes = _router_quotes(syms, max_age_seconds=30.0)
+                if quotes:
+                    self.update_from_angel_quotes(quotes)
             except Exception:
                 pass
             finally:
@@ -1413,7 +1414,8 @@ class MarketEngine:
                 if not getattr(self, "angel_quotes", None):
                     syms_to_fetch = c_stocks[:50] if c_stocks else list(self.stock_metrics.keys())[:50]
                     if syms_to_fetch:
-                        fresh_quotes = angel_engine.get_quotes(syms_to_fetch)
+                        from backend_py.engine.live_data_router import get_quotes as _router_quotes
+                        fresh_quotes = _router_quotes(syms_to_fetch)
                         if fresh_quotes:
                             self.update_from_angel_quotes(fresh_quotes)
         except Exception:
@@ -2019,14 +2021,13 @@ class MarketEngine:
         last_sync = self._index_quotes_ttl.get(idx_key, 0.0)
         if (now - last_sync) > 10.0:
             try:
-                from backend_py.engine.angel_engine import angel_engine
-                if angel_engine and angel_engine.is_connected():
-                    chunk_syms = [s for s in sym_list[:120] if s in angel_engine.symbol_to_token]
-                    if chunk_syms:
-                        fresh_quotes = angel_engine.get_quotes(chunk_syms)
-                        if fresh_quotes:
-                            self.update_from_angel_quotes(fresh_quotes)
-                    self._index_quotes_ttl[idx_key] = now
+                from backend_py.engine.live_data_router import get_quotes as _router_quotes
+                chunk_syms = list(sym_list[:120])
+                if chunk_syms:
+                    fresh_quotes = _router_quotes(chunk_syms)
+                    if fresh_quotes:
+                        self.update_from_angel_quotes(fresh_quotes)
+                self._index_quotes_ttl[idx_key] = now
             except Exception:
                 pass
 

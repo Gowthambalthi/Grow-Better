@@ -750,24 +750,11 @@ def _rocket_row(r: Dict[str, Any], scan_type: str, timeframe: str) -> Optional[D
 def _live_quotes(symbols: List[str]) -> Dict[str, Dict[str, Any]]:
     """Best-effort live quotes from the connected broker (max 50 symbols per call)."""
     try:
-        from backend_py.engine.angel_engine import angel_engine
+        from backend_py.engine.live_data_router import get_quotes as _router_quotes
+        uniq = list(dict.fromkeys([s for s in symbols if s]))
+        return _router_quotes(uniq) or {}
     except Exception:
         return {}
-    try:
-        if not angel_engine or not angel_engine.is_connected():
-            return {}
-    except Exception:
-        return {}
-    out: Dict[str, Dict[str, Any]] = {}
-    uniq = list(dict.fromkeys([s for s in symbols if s]))
-    for i in range(0, len(uniq), 50):
-        try:
-            q = angel_engine.get_quotes(uniq[i:i + 50])
-        except Exception:
-            break
-        if q:
-            out.update(q)
-    return out
 
 
 def rocket_scan(scanType: str = "breakout", trend: str = "uptrend", timeframe: str = "daily",

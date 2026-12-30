@@ -153,9 +153,7 @@ class OrderFlowEngine:
         if ckey in cache and (now_t - cache[ckey][0]) < (6.0 if _open else 20.0):
             return cache[ckey][1]
         try:
-            from backend_py.engine.angel_engine import angel_engine
-            if not (angel_engine and angel_engine.is_connected()):
-                return []
+            from backend_py.engine.live_data_router import get_historical_candles as _router_candles
             iv = {"minute": "1m", "1minute": "1m", "1m": "1m",
                   "5minute": "5m", "5m": "5m",
                   "15minute": "15m", "15m": "15m",
@@ -169,7 +167,7 @@ class OrderFlowEngine:
                 sessions = 5
                 start_d = (today - datetime.timedelta(days=sessions + 4)).isoformat()
                 end_d = today.isoformat()
-            raw = angel_engine.get_historical_candles(clean, start_d, end_d, iv) or []
+            raw = _router_candles(clean, start_d, end_d, iv) or []
             out: List[Dict[str, Any]] = []
             for b in raw:
                 d = b.get("date")
@@ -191,7 +189,7 @@ class OrderFlowEngine:
                             "volume": int(b.get("volume") or 0),
                             "priceRows": []})
             if not out:
-                return []
+                return cache.get(ckey, (0, []))[1]
             days = sorted({str(c["date"])[:10] for c in out})[-sessions:]
             res = [c for c in out if str(c["date"])[:10] in days]
             while len(res) > 1:
@@ -202,7 +200,8 @@ class OrderFlowEngine:
                     break
             if res:
                 cache[ckey] = (now_t, res)
-            return res
+                return res
+            return cache.get(ckey, (0, []))[1]
         except Exception:
             return cache.get(ckey, (0, []))[1]
 
@@ -584,6 +583,12 @@ class OrderFlowEngine:
         }
 
 
+    def get_last_source(self, symbol: str, interval: str = "5minute") -> str:
+        """Returns the actual feed that produced the latest session candles."""
+        clean = self._normalize_symbol(symbol)
+        src_map = getattr(self, "_last_source", {}) or {}
+        return src_map.get((clean, str(interval).lower()), "unknown")
+
     def get_session_candles(self, symbol: str, date_str: Optional[str] = None, interval: str = "5minute") -> List[Dict[str, Any]]:
         """
         Returns real-time intraday candlesticks for a symbol from Yahoo Finance / Angel One NSE feed
@@ -604,29 +609,35 @@ class OrderFlowEngine:
         if skey in sc_cache and (now_t - sc_cache[skey][0]) < sc_ttl:
             return sc_cache[skey][1]
 
+        src_map = getattr(self, "_last_source", None)
+        if src_map is None:
+            src_map = {}
+            self._last_source = src_map
+        src_key = (clean, str(interval).lower())
+
         from backend_py.engine.angel_engine import angel_engine
         today_str = datetime.date.today().strftime("%Y-%m-%d")
         target_date = date_str[:10] if date_str else today_str
 
-        # 1. Yahoo Finance NSE consolidated intraday feed first for live/recent sessions:
-        #    matches TradingView NSE OHLCV to the exact paisa & volume, preserving full
-        #    09:15 - 15:30 IST session bars (including 15:15, 15:20, 15:25).
+        # 1. Angel One's own bars are the exact exchange prints (same open, high, low,
+        #    close and volume as NSE / TradingView). Read them FIRST for every session,
+        #    open or closed. Yahoo's NSE intraday copy builds different candles (wrong
+        #    opens and phantom wicks), so it is only a last resort when the broker has
+        #    no bars. A failed fresh fetch keeps the last broker series (see
+        #    _fetch_broker_candles) instead of silently swapping to Yahoo mid-chart.
         if not date_str:
-            # While the exchange is open the broker's own bars win over Yahoo. Yahoo's NSE
-            # intraday copy is delayed, so the chart sat behind the tape and its newest bar
-            # carried less volume than the real one. The broker bars are the same prints the
-            # user sees in Angel One: same open/high/low/close and same volume.
-            if mkt_open:
-                broker_now = self._fetch_broker_candles(clean, interval, None)
-                if broker_now and len(broker_now) >= 5:
-                    res = self._enrich_candles_with_orderflow(clean, broker_now)
-                    if res:
-                        sc_cache[skey] = (now_t, res)
-                        return res
+            broker_now = self._fetch_broker_candles(clean, interval, None)
+            if broker_now and len(broker_now) >= 5:
+                res = self._enrich_candles_with_orderflow(clean, broker_now)
+                if res:
+                    src_map[src_key] = "angelone"
+                    sc_cache[skey] = (now_t, res)
+                    return res
             y_candles = self._fetch_yahoo_candles(clean, interval=interval)
             if y_candles and len(y_candles) >= 5:
                 res = self._enrich_candles_with_orderflow(clean, y_candles)
                 if res:
+                    src_map[src_key] = "yahoo_fallback"
                     sc_cache[skey] = (now_t, res)
                 return res
 
@@ -635,6 +646,7 @@ class OrderFlowEngine:
         if broker and len(broker) >= 5:
             res = self._enrich_candles_with_orderflow(clean, broker)
             if res:
+                src_map[src_key] = "angelone"
                 sc_cache[skey] = (now_t, res)
             return res
 
@@ -647,8 +659,9 @@ class OrderFlowEngine:
                     for d_back in range(1, 4):
                         candidate_dates.append((datetime.date.today() - datetime.timedelta(days=d_back)).strftime("%Y-%m-%d"))
 
+                from backend_py.engine.live_data_router import get_historical_candles as _router_candles
                 for d_cand in candidate_dates:
-                    angel_candles = angel_engine.get_historical_candles(clean, d_cand, d_cand, iv_a)
+                    angel_candles = _router_candles(clean, d_cand, d_cand, iv_a)
                     if angel_candles and len(angel_candles) >= 10:
                         out = []
                         for c in angel_candles:

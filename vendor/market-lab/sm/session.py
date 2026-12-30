@@ -67,8 +67,10 @@ def events(bars, tf=5, pdh=None, pdl=None, pdc=None, open_px=None):
     if df is None:
         return []
     try:
-        a = S.analyse(df, 2)
-        ev = a["events"]
+        # Only the two steps the counts need. S.analyse also builds EMAs/ATR/regime over
+        # the whole frame, which fails on a short early-session frame (ema50.iloc[-10])
+        # and used to throw away every event count until 10 candles existed.
+        ev, _ = S.structure_events(df, S.label_swings(S.swings(df, 2)))
     except Exception:
         return []
     out = []
@@ -150,10 +152,11 @@ def _row(sym, s, e):
     }
 
 
-# Structure and order blocks need a run of candles before they mean anything. One session
-# holds about 75 five-minute bars, so 5 / 15 / 30 minutes are fine and an hour is not: the
-# 1-hour view says so instead of printing a row of zeroes that would read as "nothing happened".
-MIN_CANDLES = 10
+# Structure and order blocks need a run of candles before they mean anything. A swing with
+# look-ahead 2 needs 5 candles (one pivot), so 5 is the true minimum: the 15-minute view can
+# count from about 10:30 instead of waiting for 10 candles at 11:45, and 30 / 60 minutes fill
+# as the session grows. Fewer than 5 still shows "—" with the real candle count and the wait.
+MIN_CANDLES = 5
 
 
 def count(stocks, tf=5):
@@ -162,11 +165,15 @@ def count(stocks, tf=5):
     tiles = {k: 0 for k in KINDS}
     rows = {k: [] for k in KINDS}
     short = 0
+    max_candles = 0
     for sym, s in (stocks or {}).items():
         bars = s.get("bars")
         if not bars:
             continue
-        if (len(bars) * 5) // tf < MIN_CANDLES:
+        avail = (len(bars) * 5) // tf
+        if avail > max_candles:
+            max_candles = avail
+        if avail < MIN_CANDLES:
             short += 1
             continue
         for e in events(bars, tf, s.get("pdh"), s.get("pdl"), s.get("pdc"), s.get("open")):
@@ -179,7 +186,8 @@ def count(stocks, tf=5):
         rows[k].sort(key=lambda r: (r["m"], r["sym"]))
     with_bars = sum(1 for s in (stocks or {}).values() if s.get("bars"))
     return {"tf": tf, "tiles": tiles, "events": rows, "stocks": with_bars,
-            "counted": with_bars - short, "short": short, "min_candles": MIN_CANDLES}
+            "counted": with_bars - short, "short": short, "candles": max_candles,
+            "min_candles": MIN_CANDLES}
 
 
 def session(stocks, tf=5, ttl=10.0):

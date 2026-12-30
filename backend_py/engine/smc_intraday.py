@@ -57,9 +57,8 @@ def _fetch(sym: str, start: str, end: str) -> List[Dict[str, Any]]:
     except Exception:
         pass
     try:
-        from backend_py.engine.angel_engine import AngelEngine
-        eng = AngelEngine()
-        bars = eng.get_historical_candles(sym, start, end, TF)
+        from backend_py.engine.live_data_router import get_historical_candles as _router_candles
+        bars = _router_candles(sym, start, end, TF)
         return bars or []
     except Exception:
         return []
@@ -300,8 +299,8 @@ def build(force: bool = False) -> Optional[Dict[str, Any]]:
     atr_of = {u["sym"]: u["atr"] for u in uni}
     moves: Dict[str, float] = {}
     try:
-        from backend_py.engine.angel_engine import angel_engine
-        quotes = angel_engine.get_quotes([u["sym"] for u in uni]) or {}
+        from backend_py.engine.live_data_router import get_quotes as _router_quotes
+        quotes = _router_quotes([u["sym"] for u in uni]) or {}
         for sym, q in quotes.items():
             pct = q.get("changePercent")
             if pct is None and q.get("close"):

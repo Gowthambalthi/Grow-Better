@@ -377,9 +377,9 @@ class MyTradesEngine:
             "SHRIRAMFIN": {"price": 989.95, "chg": -0.60, "high": 1008.90, "low": 985.00, "vol": 2150000, "rvol": 1.4, "sec": "NBFC", "tag": "Support Bounce"}
         }
 
-        # Fetch authentic live market quotes from Angel One for all symbols
-        from backend_py.engine.angel_engine import angel_engine
-        quotes = angel_engine.get_quotes(list(all_syms)) if angel_engine and angel_engine.is_connected() else {}
+        # Fetch authentic live market quotes for all symbols
+        from backend_py.engine.live_data_router import get_quotes as _router_quotes
+        quotes = _router_quotes(list(all_syms)) or {}
         if quotes:
             self.market_engine.update_from_angel_quotes(quotes)
 
