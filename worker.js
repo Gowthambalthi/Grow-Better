@@ -7,29 +7,35 @@ const LIVE_LINK_URL =
   'https://raw.githubusercontent.com/Gowthambalthi/Grow-Better/main/public/live-link.json';
 
 let cache = { base: '', at: 0 };
-const CACHE_MS = 15000;
+const CACHE_MS = 10000;
+
+async function readLiveBase() {
+  const bust = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+  try {
+    const res = await fetch(`${LIVE_LINK_URL}?ts=${bust}`, {
+      headers: { 'cache-control': 'no-cache', 'pragma': 'no-cache' },
+    });
+    const text = await res.text();
+    if (res.ok) {
+      const data = JSON.parse(text);
+      if (data && typeof data.base === 'string' && /^https:\/\//i.test(data.base)) {
+        return { base: data.base.replace(/\/+$/, ''), status: res.status };
+      }
+    }
+    return { base: '', status: res.status, error: `bad response: ${text.slice(0, 120)}` };
+  } catch (e) {
+    return { base: '', status: 0, error: String(e && e.message ? e.message : e) };
+  }
+}
 
 async function getLiveBase(force) {
   const now = Date.now();
   if (!force && cache.base && now - cache.at < CACHE_MS) return cache.base;
-  try {
-    const res = await fetch(`${LIVE_LINK_URL}?ts=${now}-${Math.random().toString(36).slice(2)}`, {
-      cache: 'no-store',
-      cf: { cacheTtl: 0, cacheEverything: false },
-      headers: {
-        'cache-control': 'no-cache, no-store, max-age=0',
-        'pragma': 'no-cache',
-        'user-agent': 'grow-better-worker',
-      },
-    });
-    if (res.ok) {
-      const data = await res.json();
-      if (data && typeof data.base === 'string' && /^https:\/\//i.test(data.base)) {
-        cache = { base: data.base.replace(/\/+$/, ''), at: now };
-        return cache.base;
-      }
-    }
-  } catch (_) {}
+  const result = await readLiveBase();
+  if (result.base) {
+    cache = { base: result.base, at: now };
+    return result.base;
+  }
   return cache.base;
 }
 
@@ -40,8 +46,8 @@ function jsonError(status, message) {
   });
 }
 
-async function proxyApi(request, url, forceBase) {
-  const base = await getLiveBase(forceBase);
+async function proxyApi(request, url) {
+  let base = await getLiveBase(false);
   if (!base) return jsonError(503, 'Live engine link is not ready');
 
   const headers = new Headers(request.headers);
@@ -70,6 +76,7 @@ async function proxyApi(request, url, forceBase) {
   if ((!upstream || (!upstream.ok && upstream.status !== 404)) && request.method === 'GET') {
     const fresh = await getLiveBase(true);
     if (fresh && fresh !== base) {
+      base = fresh;
       try {
         upstream = await fetch(fresh + url.pathname + url.search, init);
         fetchError = null;
@@ -104,8 +111,16 @@ async function proxyApi(request, url, forceBase) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+
+    if (url.pathname === '/__livecheck') {
+      const result = await readLiveBase();
+      return new Response(JSON.stringify(result), {
+        headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
+      });
+    }
+
     if (url.pathname.startsWith('/api/')) {
-      return proxyApi(request, url, false);
+      return proxyApi(request, url);
     }
     return env.ASSETS.fetch(request);
   },
