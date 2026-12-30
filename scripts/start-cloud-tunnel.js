@@ -21,7 +21,9 @@ const LOG_FILE = path.join(ROOT, 'logs', 'live-cloud-url.txt');
 // The engine always listens on 4000. Ignore inherited PORT env values (some
 // terminals/apps set PORT to their own internal port).
 const TARGET_PORT = 4000;
-const RECYCLE_MS = 55 * 60 * 1000;
+// Renew every 45 minutes. The old session stays valid for 60 minutes, so the
+// old link keeps working while the new link is built and deployed to Cloudflare.
+const RECYCLE_MS = 45 * 60 * 1000;
 const SSH_ARGS = [
   '-o', 'StrictHostKeyChecking=no',
   '-o', 'UserKnownHostsFile=/dev/null',
@@ -141,7 +143,7 @@ function handleTunnelOutput(text) {
       console.log(`LOCAL BROWSER URL: http://localhost:${TARGET_PORT}`);
       console.log('=================================================================');
       console.log('Open the live link in any browser. If Pinggy shows a Caution page, click Enter site once.');
-      console.log('The link opens the strategy-history dashboard. Pinggy link lasts 60 minutes; this script renews it every 55 minutes.');
+      console.log('The link opens the strategy-history dashboard. Pinggy link lasts 60 minutes; this script renews it every 45 minutes.');
       console.log('=================================================================\n');
 
       notifyTelegram(liveLink);
