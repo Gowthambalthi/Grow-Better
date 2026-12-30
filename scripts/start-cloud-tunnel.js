@@ -105,20 +105,21 @@ function handleTunnelOutput(text) {
       clean.match(/https:\/\/[a-z0-9.-]+\.free\.pinggy\.net/i);
     if (match) {
       currentUrl = match[0];
+      const liveLink = `${currentUrl}/live.html`;
       retryDelay = 15000;
       try { fs.writeFileSync(LOG_FILE, currentUrl, 'utf8'); } catch (_) {}
 
       console.log('\n=================================================================');
       console.log('YOUR LIVE CLOUD TRADING URL IS READY!');
       console.log('=================================================================');
-      console.log(`PUBLIC CLOUD URL:  ${currentUrl}`);
+      console.log(`PUBLIC LIVE LINK:  ${liveLink}`);
       console.log(`LOCAL BROWSER URL: http://localhost:${TARGET_PORT}`);
       console.log('=================================================================');
-      console.log('Open the public link on mobile or any browser.');
-      console.log('Free Pinggy link lasts 60 minutes; this script renews it every 55 minutes.');
+      console.log('Open the live link in any browser. If Pinggy shows a Caution page, click Enter site once.');
+      console.log('The link opens the strategy-history dashboard. Pinggy link lasts 60 minutes; this script renews it every 55 minutes.');
       console.log('=================================================================\n');
 
-      notifyTelegram(currentUrl);
+      notifyTelegram(liveLink);
       startWatchdog();
       startRecycleTimer();
     }
