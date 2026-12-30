@@ -13,8 +13,14 @@ async function getLiveBase(force) {
   const now = Date.now();
   if (!force && cache.base && now - cache.at < CACHE_MS) return cache.base;
   try {
-    const res = await fetch(`${LIVE_LINK_URL}?ts=${now}`, {
-      headers: { 'cache-control': 'no-cache', 'user-agent': 'grow-better-worker' },
+    const res = await fetch(`${LIVE_LINK_URL}?ts=${now}-${Math.random().toString(36).slice(2)}`, {
+      cache: 'no-store',
+      cf: { cacheTtl: 0, cacheEverything: false },
+      headers: {
+        'cache-control': 'no-cache, no-store, max-age=0',
+        'pragma': 'no-cache',
+        'user-agent': 'grow-better-worker',
+      },
     });
     if (res.ok) {
       const data = await res.json();
@@ -53,20 +59,28 @@ async function proxyApi(request, url, forceBase) {
     init.body = await request.arrayBuffer();
   }
 
-  let upstream;
+  let upstream = null;
+  let fetchError = null;
   try {
     upstream = await fetch(base + url.pathname + url.search, init);
   } catch (e) {
-    return jsonError(502, `Live engine unreachable: ${e.message}`);
+    fetchError = e;
   }
 
-  if (!upstream.ok && upstream.status !== 404 && request.method === 'GET') {
+  if ((!upstream || (!upstream.ok && upstream.status !== 404)) && request.method === 'GET') {
     const fresh = await getLiveBase(true);
     if (fresh && fresh !== base) {
       try {
         upstream = await fetch(fresh + url.pathname + url.search, init);
-      } catch (_) {}
+        fetchError = null;
+      } catch (e) {
+        fetchError = e;
+      }
     }
+  }
+
+  if (!upstream) {
+    return jsonError(502, `Live engine unreachable: ${fetchError ? fetchError.message : 'unknown error'}`);
   }
 
   const outHeaders = new Headers(upstream.headers);
