@@ -10,7 +10,7 @@
  * - Watchdog checks the public URL every 45 seconds; recycles on failure.
  * - Keeps Windows awake with scripts/keep-awake.ps1.
  */
-const { spawn, exec } = require('child_process');
+const { spawn, exec, spawnSync } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 const https = require('https');
@@ -98,6 +98,30 @@ function notifyTelegramError(title, detail) {
   } catch (_) {}
 }
 
+function publishLiveLink(baseUrl) {
+  try {
+    const file = path.join(ROOT, 'public', 'live-link.json');
+    const body = JSON.stringify({ base: baseUrl, updatedAt: new Date().toISOString() }, null, 2) + '\n';
+    if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === body) return;
+    fs.writeFileSync(file, body, 'utf8');
+    const git = (args) => spawnSync('git', args, {
+      cwd: ROOT,
+      encoding: 'utf8',
+      env: Object.assign({}, process.env, { GIT_TERMINAL_PROMPT: '0' }),
+    });
+    git(['add', 'public/live-link.json']);
+    const commit = git(['commit', '-m', `chore(live): publish live tunnel URL ${new Date().toISOString()}`]);
+    if (commit.status === 0) {
+      const push = git(['push', 'origin', 'main']);
+      console.log(push.status === 0
+        ? 'Published live tunnel URL to GitHub for the Cloudflare page.'
+        : 'Could not push live tunnel URL to GitHub.');
+    }
+  } catch (e) {
+    console.log(`Publish live link failed: ${e.message}`);
+  }
+}
+
 function handleTunnelOutput(text) {
   const clean = text.replace(/\x1b\[[0-9;]*m/g, '');
   if (!currentUrl) {
@@ -108,6 +132,7 @@ function handleTunnelOutput(text) {
       const liveLink = `${currentUrl}/live.html`;
       retryDelay = 15000;
       try { fs.writeFileSync(LOG_FILE, currentUrl, 'utf8'); } catch (_) {}
+      publishLiveLink(currentUrl);
 
       console.log('\n=================================================================');
       console.log('YOUR LIVE CLOUD TRADING URL IS READY!');
