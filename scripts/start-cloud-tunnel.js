@@ -18,6 +18,7 @@ const fs = require('fs');
 const https = require('https');
 
 const ROOT = path.join(__dirname, '..');
+try { require('dotenv').config({ path: path.join(ROOT, '.env') }); } catch (_) {}
 const CLOUDFLARED = path.join(ROOT, 'tools', 'cloudflared.exe');
 const LOG_FILE = path.join(ROOT, 'logs', 'live-cloud-url.txt');
 const TARGET_PORT = process.env.PORT || 4000;
@@ -78,6 +79,21 @@ function notifyTelegram(url) {
 }
 
 let retryDelay = 15000;
+let lastErrorAlertAt = 0;
+
+function notifyTelegramError(title, detail) {
+  // Keep tunnel error alerts at most one every 2 minutes.
+  const now = Date.now();
+  if (now - lastErrorAlertAt < 120000) return;
+  lastErrorAlertAt = now;
+  try {
+    const { sendPhoneNotification } = require('../common/notifications/telegramService');
+    const msg = `🔴 <b>Grow Better cloud tunnel error</b>\n\n` +
+      `<b>${title}</b>\n${detail}\n\n` +
+      `<i>Time: ${new Date().toLocaleString()}</i>`;
+    sendPhoneNotification(msg, { dedupeKey: `tunnel-error:${title}:${Math.floor(now / 600000)}` }).catch(() => {});
+  } catch (_) {}
+}
 
 function startTunnel() {
   if (shuttingDown) return;
@@ -130,12 +146,14 @@ function startTunnel() {
       retryDelay = 15000;
     }
     console.log(`⚠️ Cloudflare tunnel disconnected (exit code ${code}). Reconnecting in ${Math.round(retryDelay / 1000)}s...`);
+    notifyTelegramError('Tunnel disconnected', `Cloudflare tunnel closed (exit code ${code}). Reconnecting in ${Math.round(retryDelay / 1000)}s. The local engine on port ${TARGET_PORT} is not affected.`);
     setTimeout(startTunnel, retryDelay);
   });
 
   tunnelProc.on('error', (err) => {
     if (shuttingDown) return;
     console.error(`⚠️ Cloudflare tunnel error: ${err.message}. Retrying in 5s...`);
+    notifyTelegramError('Tunnel process error', `${err.message}. Retrying in 5s. The local engine on port ${TARGET_PORT} is not affected.`);
     setTimeout(startTunnel, 5000);
   });
 }
@@ -171,6 +189,7 @@ function startWatchdog() {
 function handleFailure() {
   if (failureCount >= 2) {
     console.log(`\n⚠️  [Watchdog] Public URL (${currentUrl}) became unreachable. Recycling tunnel to generate fresh live link...`);
+    notifyTelegramError('Public URL unreachable', `Health check failed for ${currentUrl}. Recycling the tunnel and creating a new link.`);
     failureCount = 0;
     if (tunnelProc) {
       try { tunnelProc.kill(); } catch (_) {}
